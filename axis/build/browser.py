@@ -8,6 +8,7 @@ from __future__ import annotations
 import asyncio
 import time
 from dataclasses import dataclass, field
+from urllib.parse import urlparse
 
 from ._paths import OBSERVER_JS, obs_stability
 from .templates import origin_of
@@ -70,6 +71,7 @@ class Browser:
         self.t = Tracker()
         self.page_loads = 0
         self.origin: str | None = None     # 정하면 다른 출처 문서 이동을 막고, non-GET을 이 출처 기준으로 클릭 탓으로 봄
+        self.background: set = set()       # 페이지를 열기만 해도 나가는 non-GET (method, path) - 분석 beacon 등
 
     async def start(self):
         self.browser = await self.pw.chromium.launch(headless=self.headless)
@@ -151,7 +153,8 @@ class Browser:
     async def _route(self, route):
         req = route.request
         if req.method not in ("GET", "HEAD", "OPTIONS"):
-            mine = self.origin is None or (origin_of(req.url) == self.origin and req.resource_type != "ping")
+            mine = self.origin is None or (origin_of(req.url) == self.origin and req.resource_type != "ping"
+                                           and (req.method, urlparse(req.url).path) not in self.background)
             (self.t.nonget if mine else self.t.nonget_other).append((req.method, req.url))
             await route.abort()
         elif self.origin and req.is_navigation_request() and self._top(req) and origin_of(req.url) != self.origin:
@@ -189,8 +192,14 @@ class Browser:
         self.t.main_status = None
         self.t.inflight.clear()
         self.page_loads += 1
+        before = len(self.t.nonget)
         resp = await self.page.goto(url, wait_until="domcontentloaded", timeout=30000)
         await self.settle(quiet_ms, max_ms)
+        # 클릭 없이 로드만으로 나간 non-GET = 배경 요청. 이후 클릭 때 같은 (method, path)는 클릭 탓으로 안 봄 (차단은 그대로)
+        for m, u in self.t.nonget[before:]:
+            self.background.add((m, urlparse(u).path))
+        self.t.nonget_other += self.t.nonget[before:]
+        del self.t.nonget[before:]
         return resp.status if resp else self.t.main_status
 
     # ── 관측 ──

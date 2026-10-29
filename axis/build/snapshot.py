@@ -6,6 +6,10 @@ from dataclasses import dataclass
 from ._paths import models
 
 M = models
+# clean_realm=true면 관측기는 깨끗한 realm의 toString만 쓴다(observer.js checkIntegrity). 그래서 페이지가 이걸 바꿔도
+# 관측 결과(이름/키)는 영향이 없다. 관측기는 이걸 unprotected로 세서 ok=false를 내므로 빌더 쪽에서만 허용한다.
+# 실측: sauce-demo.myshopify.com 첫 페이지 (2026-10-29). 관측기 쪽 분류 수정은 관측기 담당이 결정.
+HARMLESS_WHEN_CLEAN = {"Function.prototype.toString (replaced)"}
 
 
 @dataclass
@@ -39,7 +43,10 @@ class Snap:
 
     @property
     def integrity_ok(self) -> bool:
-        return bool(self.obs.get("integrity", {}).get("ok", True))
+        i = self.obs.get("integrity") or {}
+        if i.get("ok", True):
+            return True
+        return bool(i.get("clean_realm")) and set(i.get("unprotected_polluted") or []) <= HARMLESS_WHEN_CLEAN
 
 
 def locator_of(el: dict) -> "M.Locator":
