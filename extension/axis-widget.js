@@ -29,12 +29,18 @@
   }
   var cfg = readConfig();
   if (!cfg) return;
-  var api = cfg.transport || function (path, body) {
+  var send = cfg.transport || function (path, body) {
     return fetch(cfg.server + path, { method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify(body), keepalive: path === '/event' }).then(function (r) {
       return r.json().then(function (j) { if (!r.ok) throw new Error(j.detail || r.status); return j; });
     });
   };
+  var TIMEOUT_MS = 8000;
+  function api(path, body) {   // 서버가 멈춰도 안내가 영원히 '확인 중'에 걸리지 않게
+    return Promise.race([send(path, body), new Promise(function (_, rej) {
+      setTimeout(function () { rej(new Error('응답 시간 초과')); }, TIMEOUT_MS);
+    })]);
+  }
   var KEY = 'axis-widget:' + cfg.site;
 
   // ───────────── 상태 (sessionStorage에 저장되는 부분) ─────────────
@@ -95,7 +101,10 @@
     }
     var r = G.axisObserve.resolve(loc, o);
     if (r.index != null && nodes[r.index]) return { el: nodes[r.index], result: 'exact', via: 'role_name' };
-    try { var c = loc.css && document.querySelector(loc.css); if (c) return { el: c, result: 'fuzzy', via: 'css' }; } catch (x) { /* bad css */ }
+    try {   // 폴백 css가 여러 요소(행마다 같은 버튼)에 맞으면 엉뚱한 줄을 가리킬 수 있어서 딱 하나일 때만
+      var cs = loc.css ? document.querySelectorAll(loc.css) : [];
+      if (cs.length === 1) return { el: cs[0], result: 'fuzzy', via: 'css' };
+    } catch (x) { /* bad css */ }
     try {
       var x = loc.xpath && document.evaluate(loc.xpath, document, null, 9, null).singleNodeValue;
       if (x) return { el: x, result: 'fuzzy', via: 'xpath' };
@@ -250,37 +259,43 @@
   // w = /where 결과. 다음 위치를 정한다(순수 함수).
   function decide(plan, pos, w, filled) {
     var steps = plan.steps, n = steps.length, sid = w.state_id, j;
-    if (!sid || w.verdict === 'none') return { kind: 'lost' };
+    if (!sid || w.verdict === 'none' || w.verdict === 'different') return { kind: 'lost' };
     if (plan.goal.state_id && sid === plan.goal_state) return { kind: 'goal' };
     if (pos < n && sid === steps[pos].src) {
       if (steps[pos].in_place && filled[pos]) return pos + 1 < n ? { kind: 'advance', pos: pos + 1 } : { kind: 'goal' };
       return { kind: 'stay', pos: pos };
     }
     for (j = pos + 1; j < n; j++) if (steps[j].src === sid) return { kind: 'advance', pos: j };
-    for (j = pos - 1; j >= 0; j--) if (steps[j].src === sid) return { kind: 'back', pos: j };
-    if (w.verdict === 'different') return { kind: 'lost' };
+    for (j = 0; j < pos; j++) if (steps[j].src === sid) return { kind: 'back', pos: j };   // 그 화면의 첫 단계부터(입력칸 먼저)
     return { kind: 'replan' };
   }
 
-  var busy = false, again = null;
+  // epoch: 그만하기/끝/새 질문/시작 때 올린다. 그 전에 나간 /where·/replan 응답은 도착해도 버린다
+  // (안 그러면 그만한 안내가 응답 하나로 되살아나 sessionStorage에 다시 저장됨).
+  var busy = false, again = null, epoch = 0;
+  function bump() { epoch++; busy = false; again = null; }
   function check(reason) {
     if (!S.plan || ['guide', 'lost', 'pick', 'confirm'].indexOf(S.phase) < 0) return Promise.resolve();
     if (busy) { again = reason; return Promise.resolve(); }
     busy = true;
-    return doCheck(reason).catch(function (err) {
+    var my = epoch;
+    return doCheck(reason, my).catch(function (err) {
+      if (my !== epoch) return;
       setTier('red', '서버와 연결이 안 돼요: ' + err.message);
       render();
     }).then(function () {
+      if (my !== epoch) return;
       busy = false;
       if (again) { var r = again; again = null; return check(r); }
     });
   }
-  function doCheck(reason) {
+  function doCheck(reason, my) {
     var t0 = performance.now(), sn = snap(), step = cur();
     showIntegrity(sn.obs.integrity);
     var expected = step ? step.src : S.plan.goal_state;
     var tw = performance.now();
     return api('/where', { site: cfg.site, snapshot: brief(sn.obs), expected_state: expected }).then(function (w) {
+      if (my !== epoch) return;
       var locMs = performance.now() - tw, d = decide(S.plan, S.pos, w, S.filled), did = S.lastDid || 'none';
       S.lastDid = null;
       var ev = { expected_state: expected, observed_state: w.state_id, observed_skeleton: sn.obs.signature.skeleton_hash,
@@ -300,6 +315,7 @@
       if (d.kind === 'replan') {
         var tr = performance.now();
         return api('/replan', { site: cfg.site, session_id: S.sid, current: brief(sn.obs), goal: S.plan.goal }).then(function (r) {
+          if (my !== epoch) return;
           lat.plan_ms = performance.now() - tr;
           if (!r.plan) {
             clearHl(); S.phase = 'lost';
@@ -329,7 +345,7 @@
     note.plan_step = S.pos;
     if (!step) { if (!alreadyLogged) post(ev, lat, t0, note, 'ok'); return finish('state'); }
     ev.action_id = step.action_id;
-    if (step.irreversible === 'yes' && !S.confirmed[S.pos]) {
+    if (step.confirm && !S.confirmed[S.pos]) {
       clearHl(); S.phase = 'confirm'; save(); render();
       if (!alreadyLogged) post(ev, lat, t0, note, 'ok');
       return;
@@ -348,6 +364,7 @@
     }
     var g = ground(step, sn.obs, sn.nodes);
     lat.ground_ms = performance.now() - tg;
+    if (g.el && g.el === hl.el && S.phase === 'guide' && note.reason === 'dom') { place(); return; }   // 바뀐 것 없음
     ev.ground_result = g.result; ev.ground_via = g.via;
     S.phase = 'guide';
     if (!g.el) {
@@ -369,6 +386,7 @@
   }
 
   function finish(how) {
+    bump();
     clearHl();
     var step = cur();
     S.phase = 'done';
@@ -389,6 +407,7 @@
       post({ action_id: step && step.action_id, user_did: 'reject', locate_verdict: 'none' }, {}, performance.now(),
         { plan_step: S.pos, reason: 'stop', decision: 'stop' }, 'abort');
     }
+    bump();
     offAll();
     clearHl();
     forget();
@@ -401,8 +420,9 @@
 
   // ───────────── 하이라이트 ─────────────
   function highlight(target, step) {
+    var same = hl.el === target;
     hl.el = target; hl.step = step;
-    try { target.scrollIntoView({ block: 'center', inline: 'nearest' }); } catch (e) { /* old browsers */ }
+    if (!same) { try { target.scrollIntoView({ block: 'center', inline: 'nearest' }); } catch (e) { /* old browsers */ } }
     $('.ring').classList.toggle('danger', step.irreversible === 'yes');
     var tip = step.text;
     if (step.kind === 'type' && step.slot) tip += step.slot.placeholder ? ' (입력칸 안내 문구: "' + step.slot.placeholder + '")' : '';
@@ -456,12 +476,16 @@
   function ask(q) {
     q = (q || '').trim();
     if (!q) return;
+    bump();
+    var my = epoch;
     S = Object.assign(fresh(), { phase: 'panel', query: q });
     S.lat = { t_enter: performance.now() };
     setStatus('찾는 중…');
     var sn = snap();
     showIntegrity(sn.obs.integrity);
     return api('/plan', { site: cfg.site, query: q, current: brief(sn.obs), client: cfg.client }).then(function (r) {
+      if (my !== epoch) return;
+      delete r.current;          // 관측 URL(쿼리 포함)은 저장하지 않음
       S.sid = r.session_id; S.result = r; S.plan = r.plan; S.entryUrl = r.entry_url;
       S.lat.server_ms = r.latency_ms.total_ms;
       setStatus(r.candidates.length ? '' : '이 사이트 지도에서 찾지 못했어요. 다른 말로 적어 보세요.');
@@ -482,6 +506,7 @@
     });
   }
   function start() {
+    bump();
     S.phase = 'guide'; S.pos = 0;
     S.lat.t_start = performance.now();
     setTier('green', '');
@@ -498,6 +523,7 @@
     $('.fab').setAttribute('aria-expanded', String(!$('.panel').hidden));
     $('.fab').hidden = guiding;
     $('.bar').hidden = !guiding;
+    var dlgWasHidden = $('.dialog').hidden;
     $('.dialog').hidden = p !== 'confirm';
     host.setAttribute('data-phase', p);
     host.setAttribute('data-pos', String(S.pos));
@@ -510,7 +536,7 @@
     if (hl.el) host.setAttribute('data-hl', '1'); else { host.removeAttribute('data-hl'); host.removeAttribute('data-hl-rect'); }
     renderPanel();
     if (guiding) renderBar();
-    if (p === 'confirm') renderDialog();
+    if (p === 'confirm' && dlgWasHidden) renderDialog();   // 열려 있는 동안 다시 그리면 체크가 풀림
   }
   function renderPanel() {
     var r = S.result, cands = $('.cands'), prev = $('.preview');
@@ -535,6 +561,7 @@
       S.plan.steps.forEach(function (s) {
         var li = el('li', {}, s.text);
         if (s.irreversible === 'yes') li.appendChild(el('span', { class: 'badge' }, '되돌릴 수 없음'));
+        else if (s.confirm) li.appendChild(el('span', { class: 'badge unk' }, '확인 필요'));
         else if (s.warning) li.appendChild(el('span', { class: 'badge unk' }, '결과 모름'));
         if (s.hint) li.appendChild(el('span', { class: 'sub' }, s.hint));
         ol.appendChild(li);
@@ -593,6 +620,7 @@
   }
   function renderDialog() {
     var step = cur();
+    $('#axis-dlg-t').textContent = step.irreversible === 'yes' ? '되돌릴 수 없는 단계예요' : '결과를 되돌리지 못할 수도 있는 단계예요';
     $('#axis-dlg-d').textContent = (step.hint ? step.hint + '. ' : '') + (step.warning || '') + ' (다음 단계: ' + step.text + ')';
     var ack = $('.ack'), show = $('.show');
     ack.checked = false; show.disabled = true;

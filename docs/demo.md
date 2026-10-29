@@ -14,7 +14,7 @@ python -m tests.fixtures.mini_admin --port 8000 --widget http://127.0.0.1:8765/w
 open http://127.0.0.1:8000/                                                    # 3) 오른쪽 아래 "도움"
 # 4) 확장(선택): chrome://extensions → 개발자 모드 → "압축해제된 확장 프로그램 로드" → extension/ 폴더
 #    → https://www.gov.uk/ 에서도 "도움"이 뜸 (서버는 1)이 떠 있어야 함)
-python -m tests.test_demo_e2e                                                  # 5) 자동 확인 (약 25초, --govuk는 외부 접속)
+python -m tests.test_demo_e2e                                                  # 5) 자동 확인 (약 20초, --govuk는 외부 접속, --rebuild는 +40초)
 ```
 
 - 지도는 `maps/`에 체크인돼 있어서 빌드 없이 바로 된다. 다시 만들려면(약 50초):
@@ -40,7 +40,7 @@ python -m tests.test_demo_e2e                                                  #
 | 2:50-3:30 | 재경로: 다시 요청 → 시작 → 테두리 대신 상단 **Help**를 누름 | Help 화면에서 "다른 화면으로 오셨네요. 여기서 가는 길을 다시 찾았어요." 새 경로 첫 단계(Help 화면의 Orders 링크)에 테두리 |
 | 3:30-3:50 | 주소창에 `/no-such-page` | 빨간 막대 "지도에 없는 화면이에요" + "여기서 다시 찾기" / "시작 화면으로 가기" |
 | 3:50-4:30 | gov.uk 탭(확장): 도움 → "연금 얼마 받는지 알고 싶어" → 시작 | 후보 "국가 연금 예상 수령액 확인하기", 'Check your State Pension forecast' 링크에 테두리. 직접 누르면 "도착했어요!" |
-| 4:30-5:00 | 숫자: Enter→첫 테두리 p50 31 ms / p95 34 ms(로컬), LLM 호출 0, 위험 엔드포인트 hit 0(사용자가 직접 누른 1회만 기록), StepEvent는 `axis.db`에 | 터미널에 `python -m tests.test_demo_e2e` 마지막 JSON |
+| 4:30-5:00 | 숫자: Enter→첫 테두리 p50 27 ms / p95 33 ms(로컬), LLM 호출 0, 위험 엔드포인트 hit 0(사용자가 직접 누른 1회만 기록), StepEvent는 `axis.db`에 | 터미널에 `python -m tests.test_demo_e2e` 마지막 JSON |
 
 말로 할 것: 지도가 없을 때(LLM이 매 화면을 읽는 방식)와의 LLM 호출/지연 비교는 베이스라인이 아직 없어서 이번엔 "우리 쪽 0회"만 보여 준다.
 
@@ -59,10 +59,10 @@ python -m tests.test_demo_e2e                                                  #
 | 위험 판정 | 빌더의 이름 패턴/네트워크 근거 그대로. 위젯이 따로 판단 안 함 |
 | 지도 없는 베이스라인 비교 | 없음 |
 
-## 4. 측정 (2026-10-29, `python -m tests.test_demo_e2e --runs 20 --govuk`, 맥 로컬, headless Chromium)
+## 4. 측정 (2026-10-29, 리뷰 수정 뒤 최종 실행 `python -m tests.test_demo_e2e --runs 20 --govuk`, 맥 로컬, headless Chromium)
 
 - 12개 항목 전부 통과(`ALL PASS`): 정적 검사 1 + 운영자 모드 8(i-iii, iv-v, vi, x 입력 단계, xi 키보드, vii, viii, ix) + DB/LLM 1 + 확장 1 + gov.uk 1.
-- Enter → 첫 테두리 (위젯 안에서 잼: Enter→미리보기 + 시작 클릭→테두리, 사람이 시작을 누르는 시간 제외), 20회: **p50 31.2 ms, p95 34.2 ms**(최대 34.4). 나눠 보면 미리보기 p50 15.7 / p95 16.9 ms, 시작→테두리 p50 15.8 / p95 18.1 ms(관측기 스냅샷 + /where 1회 + resolve), 서버 /plan 처리 p50 1.4 / p95 1.7 ms. Playwright가 잰 클릭 포함 전체 벽시계는 p50 146 ms(자동화 오버헤드 포함).
+- Enter → 첫 테두리 (위젯 안에서 잼: Enter→미리보기 + 시작 클릭→테두리, 사람이 시작을 누르는 시간 제외), 20회: **p50 27.2 ms, p95 32.7 ms**(최대 33.1). 나눠 보면 미리보기 p50 11.3 / p95 17.3 ms, 시작→테두리 p50 15.7 / p95 17.1 ms(관측기 스냅샷 + /where 1회 + resolve), 서버 /plan 처리 p50 1.4 / p95 1.8 ms. Playwright가 잰 클릭 포함 전체 벽시계는 p50 146 ms(자동화 오버헤드 포함). 리뷰 수정 전 실행은 p50 31.2 / p95 34.2 ms였다(같은 조건, 실행마다 몇 ms 흔들림).
 - LLM 호출: 0(코드에 LLM 경로 없음, step_events `SUM(llm_calls)=0`, 브라우저에서 127.0.0.1 밖으로 나간 요청 0).
 - 위젯이 누른 것 없음: 확인 창까지 가서 멈춤 → 취소 엔드포인트(`POST /api/orders/<id>/cancel`) hit 0, POST 전체 0. 사용자가 직접 누름 → 정확히 1(`POST /api/orders/1003/cancel`). 위젯 코드에 `click()/dispatchEvent/submit/requestSubmit/new MouseEvent/.value=` 없음(테스트가 검사).
 - 재경로: 대시보드에서 Help로 새면 새 경로 첫 단계 출발 = Help 상태(`s_cdc8b9d7fb`). 지도 밖(404) → `lost`, 빨강.
@@ -70,7 +70,7 @@ python -m tests.test_demo_e2e                                                  #
 - 오염 페이지(메인 월드에서 `getAttribute('aria-label')`이 `PATCHED`): 페이지는 `PATCHED`를 보지만 관측기는 깨끗한 realm으로 우회 → `integrity=neutralized`, 위젯이 "기본 기능 일부를 바꿨지만 우회했어요" 안내를 띄우고 **안내는 정상**(첫 테두리가 Orders 링크 위치와 일치).
 - 입력 단계: 입력칸에만 테두리 + 안내 문구(placeholder), 값은 안 채움. 사용자가 친 값(`widget`)은 step_events 어디에도 없음.
 - 확장(MV3, headless Chromium + persistent context + `--load-extension`): 같은 취소 흐름 통과, 메인 월드에서 `axisObserve`/`__axisWidget` 안 보임(격리 월드 확인), 마지막 버튼 hit 0.
-- gov.uk(확장, 익명, robots.txt에서 `/`, `/check-state-pension` 허용 확인, 폼 없음, 문서 로드 사이 1초 이상): "연금 얼마 받는지 알고 싶어" → 1위 "국가 연금 예상 수령액 확인하기", 실제 링크에 테두리(위치 일치), 사람처럼 누르니 `/check-state-pension` 도착 → "도착했어요". "자동차세 내고 싶어" → 'Tax your vehicle' 링크에 테두리. 이 실행의 문서 로드 3회(모두 200). 디버깅까지 합친 오늘 gov.uk 문서 로드는 총 6회.
+- gov.uk(확장, 익명, robots.txt에서 `/`, `/check-state-pension` 허용 확인, 폼 없음, 문서 로드 사이 1초 이상): "연금 얼마 받는지 알고 싶어" → 1위 "국가 연금 예상 수령액 확인하기", 실제 링크에 테두리(위치 일치), 사람처럼 누르니 `/check-state-pension` 도착 → "도착했어요". "자동차세 내고 싶어" → 'Tax your vehicle' 링크에 테두리. 이 실행의 문서 로드 3회(모두 200). 디버깅과 두 번의 전체 실행까지 합친 오늘 gov.uk 문서 로드는 총 9회(실행 1회당 최대 15 제한은 테스트가 검사). 첫 실행에서 두 줄로 접힌 링크의 테두리 가운데가 글자 사이 빈칸이라 클릭이 안 먹었다 → 스크립트 사용자가 가운데가 누를 수 있는 요소가 아니면 첫 줄 글자를 누르게 고쳤다(위젯 문제는 아님, 테두리 위치는 맞았음).
 - StepEvent: 세션 27, 이벤트 91 (plan/검증/재경로/중단/도착이 outcome·verdict·tier·ground_result·지연 분해와 함께 들어감).
 
 ## 5. API (서버 v0, `axis/serve/app.py`)
@@ -89,6 +89,9 @@ python -m tests.test_demo_e2e                                                  #
 - `axis.db`: `models.STEP_EVENTS_DDL` 그대로. `/plan`이 GuideSession 1행 + plan 이벤트 1행을 쓰고, 위젯이 검증마다 `/event`로 1행(expected/observed state, verdict, action, ground_result/via, tier, user_did, outcome, capture/locate/ground/total ms). `step_idx`는 세션 안 이벤트 순번이고 경로상 단계 번호는 `note.plan_step`.
 
 ## 6. 알려진 한계
+
+- 독립 리뷰(1회)에서 나온 것 중 고친 것: 그만하기/끝 뒤에 늦게 온 /where·/replan 응답이 안내를 되살리던 문제(epoch로 버림), `different` 판정에서 "도착"으로 보던 것(→ 길 잃음), 기대 상태가 uncertain인데 다른 상태가 same이면 기대 상태를 고르던 것, risk unknown이지만 위험해서 안 누른 행동(`Save changes`)에 확인 창이 없던 것, DOM 변화마다 다시 스크롤/이벤트 기록/확인 체크 풀림, css 폴백이 여러 개에 맞아도 첫 요소를 고르던 것, 뒤로 가기 때 입력칸을 건너뛰던 것, 요청 시간 제한 없음(8초), projection 메모 누수, 모르는 goal에 500, 라벨 쓰기 실패 시 정리.
+- 리뷰에서 나왔지만 **안 고친 것**: (1) 진행 상태가 페이지 sessionStorage에 있다. 확장 모드에서도 사이트가 요청문과 경로를 읽을 수 있고, 위조한 경로(`confirm=false`)를 넣으면 위젯이 확인 없이 테두리를 그릴 수 있다. 확장은 `chrome.storage.session`(백그라운드 경유)으로 옮겨야 한다. 저장하는 건 요청문, 경로, 고른 행 이름이고 관측 URL은 뺐다. (2) 후보를 바꿔 고르면(`choose`) 세션의 goal_label_id/goal_rank가 처음 자동 선택 값으로 남는다. (3) 위젯 shadow root가 open이라 페이지가 위젯 입력칸을 읽을 수 있고, `<axis-help>`를 먼저 만들어 두면 위젯이 안 뜬다. (4) 그만하기와 응답이 겹치는 경합은 코드로만 막았고 테스트는 없다.
 
 - 진행 판정은 "화면 상태가 바뀌었나"뿐이다. 클릭이 화면을 안 바꾸는 단계(제자리 click)는 테두리 요소를 눌렀는지로, 입력 단계는 change/Enter 또는 "입력을 마쳤어요" 버튼으로 넘어간다. 값이 맞는지는 모른다.
 - 목표가 행동이고 도착 화면을 모르면(취소 확정, gov.uk 'Tax your vehicle') 사용자가 그 요소를 누른 순간 "끝"으로 본다. 결과(성공/실패)는 확인 안 함.
@@ -113,7 +116,8 @@ python -m tests.test_demo_e2e                                                  #
 7. **where_am_i 입력 URL 정규화**: 빌더 템플릿은 쿼리 키를 정렬해서 쓰는데 `url_matches`는 들어온 문자열을 그대로 본다. 서버가 path + 정렬한 쿼리로 바꿔서 넘긴다(`store.norm_path`). models 쪽에 공용 함수가 있으면 좋다.
 8. **슬롯 항목 고르기 규칙**: 빌더 slot 바인딩(같은 role+within+frame, 묶음 css)을 위젯이 다시 구현했다(`slotItems`). 관측기 `resolve`에 슬롯 바인딩(이름으로 고르기)을 넣는 게 맞다(빌더 `SLOT_JS`와 중복).
 9. **gov.uk 사본의 site 이름**: `manifest.site=govuk`, 폴더/서버 site id = `govuk-demo`. 서버는 폴더 이름을 쓴다.
-10. **tier 규칙**: same→green, uncertain/different→yellow(지도 안 같은 URL+UI인데 골격만 다름), none→red, 지도 안 다른 상태(same/uncertain)→재경로. 기대 상태가 후보에 same/uncertain으로 있으면 최고 후보보다 우선. 임계값(0.85/0.60)은 스키마 기본값 그대로.
+10. **tier/진행 규칙**: same→green, uncertain→yellow("확인해 주세요"), different·none→빨강(길 잃음, 여기서 다시 찾기/시작 화면), 지도 안 다른 상태(same/uncertain)→재경로. 서버 응답 `tier`는 different를 yellow로 내지만 위젯은 different를 길 잃음으로 처리한다. 기대 상태는 최고 후보와 판정 등급이 같을 때만 우선. 임계값(0.85/0.60)은 스키마 기본값 그대로.
+13. **확인 창 규칙**: `irreversible=yes`이거나, `unknown`이지만 빌더가 위험해서 안 누른(`not_executed_risky`) 행동이면 확인 창 먼저(`step.confirm`). 예산 때문에 안 누른 링크(gov.uk 'Tax your vehicle')는 "결과 모름" 배지만.
 11. **위젯 파일 형식**: "단일 ES module"을 요청받았지만 운영자 태그가 `type=module` 없는 `<script async>`이고 content script도 모듈이 아니라서 import/export 없는 단일 IIFE 파일로 했다.
 12. **mini_admin 픽스처 수정**: `serve(port, inject)`와 CLI `--port/--widget`을 추가했다(기본값은 예전과 같음, 빌더 테스트 영향 없음).
 

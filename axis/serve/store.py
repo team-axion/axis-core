@@ -18,16 +18,15 @@ from axis.serve.search import BM25
 from axis.serve.steps import step_payload
 
 # ───────────── models.plan()이 쓰는 projection을 그래프마다 한 번만 만든다 ─────────────
+# 결과를 그 그래프의 G.graph에 둔다(그래프가 사라지면 같이 사라짐). 지도는 불변이라 무효화할 일이 없다.
 _orig_projection = M._projection
-_proj_cache: dict[int, tuple] = {}
 
 
 def _cached_projection(G):
-    hit = _proj_cache.get(id(G))
-    if hit is None or hit[0] is not G:
-        hit = (G, _orig_projection(G))
-        _proj_cache[id(G)] = hit
-    return hit[1]
+    H = G.graph.get("_axis_projection")
+    if H is None:
+        H = G.graph["_axis_projection"] = _orig_projection(G)
+    return H
 
 
 M._projection = _cached_projection
@@ -127,9 +126,9 @@ def locate(sm: SiteMap, snapshot: dict, expected: Optional[str] = None) -> dict:
     path = norm_path(snapshot.get("url", ""))
     cands = M.where_am_i(sm.gv, path, ui, sig)
     pick = cands[0] if cands else None
-    if expected:
+    if expected and pick:   # 기대 상태는 최고 후보와 판정 등급이 같을 때만 우선(uncertain 기대 < same 다른 상태)
         for sid, cmp in cands:
-            if sid == expected and cmp.verdict != "different":
+            if sid == expected and cmp.verdict == pick[1].verdict:
                 pick = (sid, cmp)
                 break
     if pick is None:

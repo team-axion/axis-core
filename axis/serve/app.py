@@ -171,6 +171,8 @@ def create_app(maps_root: Path = ROOT / "maps", db_path: Path = ROOT / "axis.db"
         goal = {"state_id": req.goal.get("state_id"), "action_id": req.goal.get("action_id")}
         if (goal["state_id"] is None) == (goal["action_id"] is None):
             raise HTTPException(400, "goal needs exactly one of state_id / action_id")
+        if goal["state_id"] and goal["state_id"] not in sm.gv.states or goal["action_id"] and goal["action_id"] not in sm.gv.actions:
+            raise HTTPException(400, f"goal not in map {sm.gv.manifest.version_id}: {goal}")
         p = make_plan(sm, src, goal)
         latency = {"plan_ms": ms(tp), "llm_ms": 0.0, "total_ms": ms(t)}
         if req.session_id and events.has_session(req.session_id):

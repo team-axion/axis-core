@@ -56,9 +56,11 @@ def step_payload(sm: "SiteMap", s, i: int) -> dict:
         if any(ch.isdigit() for ch in slot_hint):
             slot_hint = None
     warn = WARN_IRREVERSIBLE if s.irreversible == "yes" else WARN_UNKNOWN if (s.irreversible == "unknown" and a.dst_state is None) else None
+    # 확인 창: 비가역이거나, 위험 이름/POST라서 빌더가 일부러 안 누른 행동(risk unknown이어도). 예산 때문에 안 누른 링크는 아님
+    confirm = s.irreversible == "yes" or (s.irreversible == "unknown" and a.dst_unknown_reason == "not_executed_risky")
     return {
         "idx": i, "action_id": a.action_id, "kind": a.kind, "src": s.src, "dst": s.dst,
-        "irreversible": s.irreversible, "prereq": s.prereq, "in_place": a.in_place,
+        "irreversible": s.irreversible, "confirm": confirm, "prereq": s.prereq, "in_place": a.in_place,
         "locator": a.locator.model_dump(mode="json") if a.locator else None,
         "slot": ps.model_dump(mode="json", exclude_none=True) if ps else None,
         "slot_hint": slot_hint,
