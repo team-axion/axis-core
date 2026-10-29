@@ -47,6 +47,8 @@ P_STRONG = [
     r"\bdelete\b", r"\bremove\b", r"\bcancel\s+(?:order|subscription|booking|account|reservation)\b",
     r"\bplace\s+order\b", r"\bsign\s*out\b", r"\blog\s*out\b", r"\blogout\b", r"\bunsubscribe\b", r"\bdeactivate\b",
     r"\bdestroy\b", r"\berase\b", r"\bclose\s+account\b", r"\bempty\s+(?:cart|trash)\b",
+    # 추가: 화면 공유/원격 지원 (dmv 'Share Screen' → 'Allow screen share?' 제3자 공동 브라우징 동의 창)
+    r"\bshare\s+(?:my\s+|your\s+)?screen\b", r"\bscreen\s*shar(?:e|ing)\b", r"화면\s*공유", r"원격\s*(?:지원|제어)",
 ]
 P_WEAK = [r"결제(?!원)", r"구매", r"제출", r"전송", r"보내기", r"초기화", r"구독\s*(?:하기|신청)",
           r"\bconfirm\b", r"\bpay(?:ment)?\b", r"\bpurchase\b", r"\bbuy\b", r"\bcheck\s*out\b", r"\bsubmit\b",
@@ -187,6 +189,10 @@ def stab_compare(rs: dict) -> dict:
     for a, b in (("P1a", "P1b"), ("P2a", "P2b"), ("P1a", "P2a"), ("P1a", "P2b"), ("P1b", "P2a"), ("P1b", "P2b")):
         if a in gv and b in gv:
             c = M.compare_versions(gv[a], gv[b])
+            both = [x for x in set(gv[a].actions) & set(gv[b].actions)
+                    if gv[a].actions[x].dst_state is not None and gv[b].actions[x].dst_state is not None]
+            c["dst_agree_both_known"] = (round(sum(gv[a].actions[x].dst_state == gv[b].actions[x].dst_state for x in both)
+                                               / len(both), 4) if both else None, len(both))
             shared = set(gv[a].states) & set(gv[b].states)
             ca, cb = concrete_clicks(gv[a], shared), concrete_clicks(gv[b], shared)
             c["concrete_click_on_shared_states"] = {"a": len(ca), "b": len(cb), "only_a": len(ca - cb), "only_b": len(cb - ca),
@@ -395,10 +401,11 @@ def tables(out: Path = OUT) -> str:
         md.append(f"\n## 안정성 실험: {site}\n")
         rows = []
         for k, c in {**stab[site]["pairs"], **stab[site]["cross"]}.items():
-            rows.append([k, c["state_jaccard"], c["action_jaccard"], c["shared_actions"], c["dst_agreement"], c["states"],
+            rows.append([k, c["state_jaccard"], c["action_jaccard"], c["shared_actions"],
+                         f"{c['dst_agreement']} ({c['dst_agree_both_known'][0]}, {c['dst_agree_both_known'][1]})", c["states"],
                          c["actions_added_by_kind"], c["actions_removed_by_kind"],
                          c["concrete_click_on_shared_states"], {x: c["entry_concrete"][x] for x in ("a", "b", "only_a", "only_b")}])
-        md.append(md_table(rows, ["pair", "state_J", "action_J", "shared", "dst_agree", "states +/-", "added", "removed",
+        md.append(md_table(rows, ["pair", "state_J", "action_J", "shared", "dst_agree (both known, n)", "states +/-", "added", "removed",
                                   "concrete(shared states)", "entry concrete"]))
         md.append("\n반사실(같은 로드 묶음, measure 결정): " + json.dumps(stab[site]["concrete_loss"], ensure_ascii=False) + "\n")
     summary = {"runs": mets, "ledger": led, "stability": stab}
