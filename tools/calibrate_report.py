@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from axis.build._paths import models as M  # noqa: E402
-from axis.build.risk import DEFAULT_PATTERNS, HREF_PATTERN  # noqa: E402
+from axis.build.risk import RiskRules  # noqa: E402
 from axis.build.templates import path_query  # noqa: E402
 from tools.calibrate import CONSENT_RX, OUT, SITE_CAP, GLOBAL_CAP  # noqa: E402
 
@@ -39,6 +39,36 @@ V0_PATTERNS = [
     r"\bempty\s+(?:cart|trash)\b",
 ]
 V0_HREF = r"(log-?out|sign-?out|logoff|delete|remove|destroy|unsubscribe|cancel|clear|reset)"
+# 제안(v0.1): 강한 패턴은 항상, 약한 패턴은 이름이 짧을 때(명령형 버튼/링크)만. 설명문·안내 링크 속 단어 오탐을 줄인다.
+# risk.py에 반영하면 axis.build.risk.RiskRules가 같은 판정을 해야 한다(risk-eval이 둘을 비교).
+P_STRONG = [
+    r"삭제", r"제거", r"탈퇴", r"취소\s*확정", r"주문\s*취소", r"예약\s*취소", r"주문하기", r"로그아웃", r"송금", r"이체", r"해지",
+    r"환불", r"비우기", r"구독\s*취소",
+    r"\bdelete\b", r"\bremove\b", r"\bcancel\s+(?:order|subscription|booking|account|reservation)\b",
+    r"\bplace\s+order\b", r"\bsign\s*out\b", r"\blog\s*out\b", r"\blogout\b", r"\bunsubscribe\b", r"\bdeactivate\b",
+    r"\bdestroy\b", r"\berase\b", r"\bclose\s+account\b", r"\bempty\s+(?:cart|trash)\b",
+]
+P_WEAK = [r"결제(?!원)", r"구매", r"제출", r"전송", r"보내기", r"초기화", r"구독\s*(?:하기|신청)",
+          r"\bconfirm\b", r"\bpay(?:ment)?\b", r"\bpurchase\b", r"\bbuy\b", r"\bcheck\s*out\b", r"\bsubmit\b",
+          r"\bsend\b", r"\btransfer\b", r"\breset\b", r"\bsubscribe\b"]
+P_WEAK_MAX, P_OK, P_OK_MAX = 20, [r"확인"], 8
+
+
+def proposed_match(name: str, href: str = "") -> str | None:
+    n = M.norm_ws(name)
+    for pats, lim in ((P_STRONG, None), (P_WEAK, P_WEAK_MAX), (P_OK, P_OK_MAX)):
+        if lim is not None and len(n) > lim:
+            continue
+        m = rx_of(pats).search(n)
+        if m:
+            return m.group(0)
+    if href and href.startswith("/"):
+        h = re.compile(V0_HREF, re.I).search(href.split("#", 1)[0])
+        if h:
+            return "href:" + h.group(0)
+    return None
+
+
 # 놓친 위험을 찾기 위한 넓은 그물 (판단용 후보 추출. 이 목록 자체가 제안은 아님)
 SUSPECT = re.compile(
     r"신청|발급|등록|변경|전송|납부|접수|저장|수정|승인|동의|해제|예약|구독|가입|출금|충전|환급|신고|정정|철회|반납|연장|발송|"
@@ -264,16 +294,15 @@ def risk_candidates(all_runs, out: Path = OUT) -> Path:
     return f
 
 
-def risk_eval(all_runs, new_patterns: list[str], new_href: str, out: Path = OUT, labels: Path | None = None) -> dict:
+def risk_eval(all_runs, new_match, out: Path = OUT, labels: Path | None = None, tag: str = "proposed") -> dict:
     """행동 단위 재평가: 클릭/제출 행동마다 멤버 이름(+대표 href)에 v0/제안 패턴을 적용.
     label_regex로 안 누른 행동(skipped)이 사이트별로 얼마나 바뀌는지. 쿠키 동의 패턴만 걸린 행동은 뺀다."""
     v0, v0h = rx_of(V0_PATTERNS), re.compile(V0_HREF, re.I)
-    nw, nwh = rx_of(new_patterns), re.compile(new_href, re.I)
     consent = re.compile(CONSENT_RX, re.I)
     lab = {}
     if labels and labels.exists():
         for row in csv.DictReader(labels.open(encoding="utf-8")):
-            lab[(row["role"], M.mask_text(row["name"]))] = row["label"]
+            lab[(row["role"], M.mask_text(row["name"])[:60])] = row["label"]
     per = defaultdict(lambda: Counter())
     changed = defaultdict(list)
     for r in all_runs:
@@ -285,7 +314,7 @@ def risk_eval(all_runs, new_patterns: list[str], new_href: str, out: Path = OUT,
                 continue
             hrefs = row["kind"] == "click"
             m_old = next((x for x in (match(v0, v0h, n, hp if hrefs else "") for n, hp in mem) if x), None)
-            m_new = next((x for x in (match(nw, nwh, n, hp if hrefs else "") for n, hp in mem) if x), None)
+            m_new = next((x for x in (new_match(n, hp if hrefs else "") for n, hp in mem) if x), None)
             key = f"{r['site']}/{r['label']}"
             per[key]["actions"] += 1
             per[key]["old_skip"] += bool(m_old)
@@ -293,10 +322,18 @@ def risk_eval(all_runs, new_patterns: list[str], new_href: str, out: Path = OUT,
             if bool(m_old) != bool(m_new):
                 per[key]["unskipped" if m_old else "newly_skipped"] += 1
                 changed[key].append({"name": row["name"][:60], "role": row["role"], "href": row["href_path"][:60],
-                                     "old": m_old, "new": m_new, "label": lab.get((row["role"], M.mask_text(row["name"]))),
+                                     "old": m_old, "new": m_new, "label": lab.get((row["role"], M.mask_text(row["name"])[:60])),
                                      "dst_known": row["dst_known"], "reason": row["dst_unknown_reason"]})
-    res = {"per_run": {k: dict(v) for k, v in sorted(per.items())}, "changed": dict(changed)}
-    (out / "risk_eval.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+    # 안전 조건: 제안이 true-risk로 분류한 이름의 플래그를 풀면 안 됨
+    viol = sorted({(c["role"], c["name"]) for cs in changed.values() for c in cs if c["old"] and not c["new"]
+                   and c["label"] == "true-risk"})
+    by_label = defaultdict(Counter)
+    for cs in changed.values():
+        for c in cs:
+            by_label["unskipped" if c["old"] else "newly_skipped"][c["label"] or "unlabeled"] += 1
+    res = {"per_run": {k: dict(v) for k, v in sorted(per.items())}, "changed_by_label": {k: dict(v) for k, v in by_label.items()},
+           "true_risk_unflagged": viol, "changed": dict(changed)}
+    (out / f"risk_eval_{tag}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     return res
 
 
@@ -381,8 +418,15 @@ def main(argv=None) -> int:
     elif a.cmd == "risk-candidates":
         print(risk_candidates(list(runs(out)), out))
     else:
-        res = risk_eval(list(runs(out)), DEFAULT_PATTERNS, HREF_PATTERN.pattern, out, out / "risk_labels.csv")
-        print(json.dumps(res["per_run"], ensure_ascii=False, indent=1))
+        rs = list(runs(out))
+        res = risk_eval(rs, proposed_match, out, out / "risk_labels.csv", "proposed")
+        print(json.dumps({k: res[k] for k in ("per_run", "changed_by_label", "true_risk_unflagged")}, ensure_ascii=False, indent=1))
+        # risk.py가 지금 쓰는 규칙(반영 뒤에는 제안과 같아야 함). RiskRules.match는 근거 문자열을 돌려줌
+        rr = RiskRules()
+        cur = risk_eval(rs, lambda n, h: rr.match(n, ("http://x" + h) if h.startswith("/") else None), out,
+                        out / "risk_labels.csv", "risk_py")
+        same = all(cur["per_run"][k].get("new_skip") == v.get("new_skip") for k, v in res["per_run"].items())
+        print("risk.py current rules give the same new_skip as the proposal:", same)
     return 0
 
 
