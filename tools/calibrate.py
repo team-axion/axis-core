@@ -532,21 +532,26 @@ def site_gap(out: Path = OUT):
         time.sleep(left)
 
 
-def phase_base(sites: list[str], out: Path = OUT, stab_sites=STAB_DEFAULT):
+def phase_base(sites: list[str], out: Path = OUT, stab_sites=STAB_DEFAULT, label: str = "base", url: str | None = None):
+    """url/label: 조정 실행(예: 게이트 페이지를 건너뛰고 실제 홈에서 시작). robots는 그 URL로 다시 확인."""
     for site in sites:
-        if (out / site / "base" / "run_info.json").exists():
-            print(f"[skip] {site}/base done")
+        if (out / site / label / "run_info.json").exists():
+            print(f"[skip] {site}/{label} done")
             continue
+        start = url or SITES[site]
         st = prepare_site(site, SITES[site], out)
         if st is None:
             continue
+        if url and not robots_check(url).get("start_allowed", True):
+            print(f"[robots] {site} {url} disallowed -> skip")
+            continue
         site_gap(out)
         alloc = BASE_ALLOC["stab" if site in stab_sites else "other"]
-        info = run_one(site, SITES[site], "base", dict(BASE), alloc, out)
+        info = run_one(site, start, label, dict(BASE), alloc, out)
         after_build(site, info, out)
 
 
-def phase_stab(sites: list[str], out: Path = OUT):
+def phase_stab(sites: list[str], out: Path = OUT, url: str | None = None):
     order = ["P1a", "P2a", "P1b", "P2b"]
     for site in sites:
         todo = [lab for lab in order if not (out / site / lab / "run_info.json").exists()]
@@ -561,7 +566,7 @@ def phase_stab(sites: list[str], out: Path = OUT):
             alloc = left // (len(todo) - j)
             if j:
                 time.sleep(BUILD_GAP_S)
-            info = run_one(site, SITES[site], lab, {**STAB, **P[lab[:2]]}, alloc, out, max_wall_s=900)
+            info = run_one(site, url or SITES[site], lab, {**STAB, **P[lab[:2]]}, alloc, out, max_wall_s=900)
             after_build(site, info, out)
 
 
@@ -655,6 +660,8 @@ def main(argv=None) -> int:
     ap.add_argument("cmd", choices=["selftest", "base", "stab", "status"])
     ap.add_argument("--sites", nargs="*")
     ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--url", help="start URL override (one site; recorded in run_info)")
+    ap.add_argument("--label", default="base", help="run label for base (e.g. base_main)")
     a = ap.parse_args(argv)
     install()
     out = Path(a.out)
@@ -665,9 +672,9 @@ def main(argv=None) -> int:
         status(out)
         return 0
     if a.cmd == "base":
-        phase_base(a.sites or [s for s in SITES if s != "sauce"], out)
+        phase_base(a.sites or [s for s in SITES if s != "sauce"], out, label=a.label, url=a.url)
     else:
-        phase_stab(a.sites or list(STAB_DEFAULT), out)
+        phase_stab(a.sites or list(STAB_DEFAULT), out, url=a.url)
     status(out)
     return 0
 
