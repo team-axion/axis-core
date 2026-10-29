@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>AXIS 데모 v0 — 시작</title>
+<style>
+  body { font-family: system-ui, "Apple SD Gothic Neo", sans-serif; max-width: 720px; margin: 40px auto; line-height: 1.6; color: #111827; }
+  code { background: #f3f4f6; padding: 1px 4px; border-radius: 4px; }
+  .box { border: 1px solid #d1d5db; border-radius: 10px; padding: 12px 16px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<h1>AXIS 데모 v0</h1>
+<p>운영자가 아래 <b>스크립트 태그 한 줄</b>만 넣으면 오른쪽 아래에 <b>도움</b> 버튼이 생깁니다. 이 페이지에도 같은 태그가 들어 있습니다.</p>
+<pre class="box"><code>&lt;script src="http://127.0.0.1:8765/widget.js" data-site="mini-admin" async&gt;&lt;/script&gt;</code></pre>
+<div class="box">
+  <p><b>직접 해 보기</b> (서버와 mini_admin이 떠 있어야 함, <code>docs/demo.md</code> 참고)</p>
+  <ol>
+    <li><a href="http://127.0.0.1:8000/">mini_admin 열기 (127.0.0.1:8000)</a> — 태그가 들어간 테스트 관리자 사이트</li>
+    <li>오른쪽 아래 <b>도움</b> → "주문 취소하고 싶어" 입력 → Enter</li>
+    <li>가는 길 미리보기(마지막 단계에 빨간 "되돌릴 수 없음") 확인 → <b>안내 시작</b></li>
+    <li>테두리가 표시된 곳을 직접 누르며 따라가기. 엉뚱한 곳을 누르면 경로를 다시 찾습니다.</li>
+  </ol>
+  <p>이 페이지 자체는 지도에 없는 화면이라, 여기서 요청하면 "지도에 없는 화면" 안내와 시작 화면 링크가 나옵니다.</p>
+</div>
+<p>서버 상태: <a href="http://127.0.0.1:8765/health">/health</a>, 지도: <a href="http://127.0.0.1:8765/maps">/maps</a></p>
+<script src="http://127.0.0.1:8765/widget.js" data-site="mini-admin" async></script>
+</body>
+</html>
