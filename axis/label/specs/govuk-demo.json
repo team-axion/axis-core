@@ -1,0 +1,38 @@
+{
+  "label_set": "ls-manual-ko-v0",
+  "notes": "gov.uk 보정 지도(govuk-20261029-fab69f, 상태 11) 데모용 수동 한국어 라벨 (이율원, 2026-10-29). 지도에 있는 상태/행동만. 운전면허 화면은 지도에 없음.",
+  "states": [
+    {"url_template": "/", "ui_key": "o=;e=;s=",
+     "labels": ["GOV.UK 첫 화면 가기", "영국 정부 서비스 찾기"],
+     "actions": [
+       {"role": "link", "name": "Tax your vehicle", "goal": ["자동차세 내기", "차량 세금 납부하기"],
+        "hint": "'Tax your vehicle' 링크가 자동차세 납부 안내로 가요"},
+       {"role": "link", "name": "Check MOT history of a vehicle", "goal": ["자동차 정기검사(MOT) 이력 조회하기"]},
+       {"role": "link", "name": "Universal Credit", "goal": ["유니버설 크레딧(통합 복지수당) 알아보기"]},
+       {"role": "link", "name": "Check your State Pension age", "goal": ["연금 받는 나이 확인하기"]},
+       {"role": "link", "name": "Departments", "region": "main", "goal": ["정부 부처 목록 보기"]}]},
+    {"url_template": "/help/*", "ui_key": "o=;e=;s=",
+     "labels": ["쿠키 설정 보기", "쿠키 정책 알아보기"]},
+    {"url_template": "/", "ui_key": "o=;e=button:Hide navigation menu;s=",
+     "labels": ["전체 메뉴 열기", "주제별 메뉴 보기"]},
+    {"url_template": "/", "ui_key": "o=;e=button:Hide search menu;s=",
+     "labels": ["검색창 열기", "사이트 검색 메뉴 보기"]},
+    {"url_template": "/*", "ui_key": "o=;e=;s=",
+     "labels": ["국세청(HMRC) 온라인 서비스 로그인 방법 보기", "세금 계정 만들기", "세금 신고 계정 가입 안내 보기"]},
+    {"url_template": "/evisa", "ui_key": "o=;e=;s=",
+     "labels": ["전자 비자(eVisa) 확인하기", "영국 체류 자격 확인하기", "비자 상태 보기"]},
+    {"url_template": "/check-state-pension", "ui_key": "o=;e=button:Check how much pension you could get , Hide This Section;s=",
+     "labels": ["국가 연금 예상 수령액 확인하기", "연금 얼마 받는지 알아보기", "연금 예상액 조회하기"]},
+    {"url_template": "/browse/*", "ui_key": "o=;e=;s=",
+     "labels": ["복지 혜택 알아보기", "정부 지원금 찾기", "수당 신청 정보 보기"],
+     "actions": [
+       {"role": "link", "name": "Sign in to your Universal Credit account", "goal": ["유니버설 크레딧 계정 로그인하기"]},
+       {"role": "link", "name": "Sign in to your childcare account", "goal": ["보육 지원 계정 로그인하기"]}]},
+    {"url_template": "/government/*/*", "ui_key": "o=;e=;s=",
+     "labels": ["2026 예산안 보기", "정부 예산 발표 확인하기"]},
+    {"url_template": "/find-a-job", "ui_key": "o=;e=;s=",
+     "labels": ["일자리 찾기", "구직 정보 보기", "취업 공고 찾아보기"]},
+    {"url_template": "/guidance/*", "ui_key": "o=;e=;s=",
+     "labels": ["GOV.UK 앱 다운로드하기", "정부 앱 설치 방법 보기"]}
+  ]
+}

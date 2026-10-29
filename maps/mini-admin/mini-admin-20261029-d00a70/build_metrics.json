@@ -1,0 +1,83 @@
+{
+ "version_id": "mini-admin-20261029-d00a70",
+ "build_status": "ok",
+ "wall_s": 49.59,
+ "clicks": 31,
+ "page_loads": 48,
+ "open_pages_at_end": 1,
+ "cap_hits": [],
+ "counters": {
+  "volatile_regions": 4,
+  "clicks": 31,
+  "self_loops": 3,
+  "off_site_links": 13,
+  "popups_closed": 1,
+  "form_type": 15,
+  "search_submits": 1,
+  "inferred": 133,
+  "inplace_not_repeated": 16,
+  "form_select": 2,
+  "skipped_risky": 4,
+  "dialogs_dismissed": 1,
+  "nonget_blocked": 1
+ },
+ "volatile_regions": {
+  "s_1973bcad41": [
+   "main>region:Recommended"
+  ],
+  "s_63a62868d3": [
+   "main>region:Recommended"
+  ],
+  "s_40eca2636b": [
+   "main>region:Recommended"
+  ],
+  "s_97d859572e": [
+   "main>region:Recommended"
+  ]
+ },
+ "merged_states_on_final_templating": 0,
+ "duplicate_action_ids_merged": 0,
+ "warnings": [],
+ "validator_errors": [],
+ "validator_warnings": [],
+ "validator_metrics": {
+  "states": 13,
+  "actions": 194,
+  "actions_by_kind": {
+   "click": 163,
+   "type": 15,
+   "submit": 14,
+   "select": 2
+  },
+  "entry_states": [
+   "s_1973bcad41"
+  ],
+  "reachable_states": 13,
+  "unreachable_states": 0,
+  "unknown_dst": 48,
+  "unknown_dst_rate": 0.2474,
+  "unknown_dst_rate_transition": 0.2712,
+  "unknown_dst_by_reason": {
+   "off_site": 26,
+   "not_executed_budget": 16,
+   "not_executed_risky": 6
+  },
+  "in_place_actions": 31,
+  "inferred_actions(observed_n=0)": 166,
+  "risk": {
+   "yes": 5,
+   "no": 188,
+   "unknown": 1
+  },
+  "param_slot_actions": 26,
+  "collection_item_actions": 9,
+  "states_with_volatile_regions": 4,
+  "actions_with_stability": 194,
+  "is_dag(excl. self-loops)": false,
+  "nontrivial_scc": 1,
+  "labels": 0,
+  "label_sets": [],
+  "validation_runs": 0
+ },
+ "skipped_risky_actions": 6
+}
