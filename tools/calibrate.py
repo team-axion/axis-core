@@ -138,6 +138,12 @@ class Guard:
         self.counted.add(req)
         self._log(req.url, "redirect_hop" + (":over_cap" if self.count > self.cap else ""), True)
 
+    def take_prefetch(self, url: str):
+        """speculation rules prefetch로 처리된 클릭 이동: 서버에는 prefetch 요청이 갔지만 route/request 이벤트에 안 보인다
+        (로컬 재현, Playwright 1.64.1). 막을 수 없으니 세기만 한다. 빌더의 클릭 최악 비용 예약에 이동 1이 이미 들어 있다."""
+        self.count += 1
+        self._log(url, "prefetch_nav" + (":over_cap" if self.count > self.cap else ""), True)
+
     def stop(self, why: str):
         if not self.stopped:
             self.stopped = why
@@ -290,11 +296,35 @@ class BudgetBrowser(Browser):
         return r
 
 
+# 문서에서 읽는 값은 전부 문자열(페이지가 Map을 바꿔도 되게): navigation 항목의 timeOrigin, deliveryType, speculation rules 원문
+NAV_JS = """() => { const n = performance.getEntriesByType('navigation')[0] || {};
+  const r = Array.from(document.querySelectorAll('script[type=speculationrules]')).map((s) => s.textContent.slice(0, 4000));
+  return JSON.stringify([String(performance.timeOrigin), n.deliveryType || '', r]); }"""
+
+
+def eager_rules(texts: list[str]) -> list[str]:
+    """immediate/eager 규칙(로드만으로 여러 문서를 미리 받음)과 eagerness 없는 list 규칙(기본 immediate)."""
+    bad = []
+    for t in texts:
+        try:
+            spec = json.loads(t)
+        except Exception:  # noqa: BLE001
+            bad.append("unparsable speculationrules")
+            continue
+        for kind in ("prefetch", "prerender"):
+            for rule in spec.get(kind) or []:
+                eg = rule.get("eagerness") or ("immediate" if "urls" in rule or rule.get("source") == "list" else "conservative")
+                if eg in ("immediate", "eager"):
+                    bad.append(f"{kind}:{eg}")
+    return bad
+
+
 class CalExplorer(Explorer):
     def __init__(self, *a, **kw):
         super().__init__(*a, **kw)
         REC.explorer = self
         self._cand = None
+        self._nav_origin = None
 
     def out_of_budget(self):
         g = GUARD
@@ -322,6 +352,25 @@ class CalExplorer(Explorer):
 
     async def snapshot(self):
         s = await super().snapshot()
+        try:
+            t_origin, dtype, rules = json.loads(await self.br.page.evaluate(NAV_JS))
+            if GUARD and t_origin != self._nav_origin:
+                if dtype == "navigational-prefetch":
+                    GUARD.take_prefetch(s.url)
+                if rules:
+                    GUARD.events.append({"t": now_iso(), "note": f"speculationrules on {path_query(s.url)[:80]}: "
+                                                                 f"{[r[:120] for r in rules][:2]}"})
+                    bad = eager_rules(rules)
+                    if bad:
+                        GUARD.stop(f"eager speculation rules {bad[:3]} at {path_query(s.url)[:80]} (prefetch not countable)")
+                        # 이미 나갔을 수 있는 prefetch를 장부에 보수적으로 올림: 같은 출처 링크 수 (Chrome immediate 상한 50)
+                        n = await self.br.page.evaluate(
+                            "() => Array.from(document.links).filter((a) => a.origin === location.origin).length")
+                        for _ in range(min(50, int(n or 0))):
+                            GUARD.take_prefetch(s.url + "#eager-estimate")
+            self._nav_origin = t_origin
+        except Exception as e:  # noqa: BLE001
+            print("  rec nav error", type(e).__name__, e)
         try:
             REC.on_snapshot(s, self)
         except Exception as e:  # noqa: BLE001
@@ -651,6 +700,37 @@ def selftest() -> int:
         ok &= bool(info["stopped"]) and after == [] and info["doc_loads_counted"] == len(docs) and info["redirect_hops"] >= 1
     finally:
         s2.shutdown()
+    for eag, expect_stop in (("conservative", False), ("immediate", True)):
+        sh: list = []
+        spec = ('<script type="speculationrules">{"prefetch":[{"source":"document","where":{"href_matches":"/*"},'
+                f'"eagerness":"{eag}"}}]}}</script>')
+
+        class S(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                sh.append((self.path, self.headers.get("Sec-Purpose")))
+                body = (f"<!doctype html><title>{self.path}</title>{spec}<main><a href='/x'>X</a> <a href='/y'>Y</a>"
+                        "</main>").encode()
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html")
+                self.end_headers()
+                self.wfile.write(body)
+
+            def log_message(self, *a):
+                pass
+        s3 = http.server.ThreadingHTTPServer(("127.0.0.1", 0), S)
+        threading.Thread(target=s3.serve_forever, daemon=True).start()
+        try:
+            info = run_one("spec-" + eag, f"http://127.0.0.1:{s3.server_address[1]}/", "r",
+                           dict(depth=1, max_states=12, max_clicks=30, loads=3, delay_ms=0), 100, tmp, log_quiet=True)
+        finally:
+            s3.shutdown()
+        docs = [p for p, _ in sh if p != "/robots.txt"]
+        pf = sum(1 for _, sp in sh if sp)
+        print(f"  [spec {eag}] stopped={info['stopped']!r} server_docs={len(docs)} (prefetch {pf}) counted="
+              f"{info['doc_loads_counted']}")
+        ok &= bool(info["stopped"]) == expect_stop
+        if not expect_stop:
+            ok &= info["doc_loads_counted"] == len(docs) and pf >= 1
     print("SELFTEST", "OK" if ok else "FAILED", tmp)
     return 0 if ok else 1
 
