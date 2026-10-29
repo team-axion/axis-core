@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "AXIS observer spike (content script)",
+  "version": "0.1",
+  "description": "Runs observer.js as a content script (isolated world) and leaves a summary on <html data-axis-cs>.",
+  "content_scripts": [{
+    "matches": ["http://127.0.0.1/*", "http://localhost/*"],
+    "js": ["observer.js", "cs.js"],
+    "run_at": "document_idle",
+    "all_frames": false
+  }]
+}

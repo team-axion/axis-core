@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Frames and shadow</title></head>
+<body>
+<header><nav aria-label="Main"><a href="/">Home</a></nav></header>
+<main>
+<h1>Frames and shadow DOM</h1>
+<iframe id="same" src="frame_child.html" title="Same-origin child" width="500" height="200"></iframe>
+<iframe id="xo" title="Cross-origin child" width="500" height="120"></iframe>
+<open-widget><span slot="label">Slotted label</span></open-widget>
+<closed-widget></closed-widget>
+<nested-host></nested-host>
+</main>
+<script>
+// cross-origin: same server, other hostname (127.0.0.1 <-> localhost) = other origin and other site
+var other = location.hostname === '127.0.0.1' ? 'localhost' : '127.0.0.1';
+document.getElementById('xo').src = location.protocol + '//' + other + ':' + location.port + '/xo_child.html';
+customElements.define('open-widget', class extends HTMLElement {
+  constructor(){ super(); const r = this.attachShadow({mode:'open'});
+    r.innerHTML = '<nav aria-label="Shadow nav"><button>Shadow button</button><a href="/sh">Shadow link</a></nav>' +
+                  '<button><slot name="label"></slot></button><button aria-label="Shadow icon">☰</button>'; }
+});
+customElements.define('closed-widget', class extends HTMLElement {
+  constructor(){ super(); const r = this.attachShadow({mode:'closed'});
+    r.innerHTML = '<style>:host{display:block}</style><button>Closed shadow button</button><a href="/cl">Closed link</a>'; }
+});
+customElements.define('inner-el', class extends HTMLElement {
+  constructor(){ super(); this.attachShadow({mode:'open'}).innerHTML = '<button>Deep button</button>'; }
+});
+customElements.define('nested-host', class extends HTMLElement {
+  constructor(){ super(); this.attachShadow({mode:'open'}).innerHTML = '<section aria-label="Nested region"><inner-el></inner-el></section>'; }
+});
+</script>
+</body></html>

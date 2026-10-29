@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Hidden</title>
+<style>
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.overlay{position:fixed;left:0;top:300px;width:100%;height:120px;background:rgba(0,0,0,.4)}
+</style></head>
+<body>
+<main>
+<h1>Hidden variants</h1>
+<button>Visible</button>
+<button style="display:none">Display none</button>
+<button style="visibility:hidden">Visibility hidden</button>
+<button style="opacity:0">Opacity zero</button>
+<div style="opacity:0"><button>Opacity zero parent</button></div>
+<div aria-hidden="true"><button>Inside aria-hidden</button></div>
+<button aria-hidden="true">Aria-hidden self</button>
+<div inert><button>Inside inert</button></div>
+<button style="position:absolute;left:-9999px">Offscreen left</button>
+<a class="sr-only" href="#c">SR only link</a>
+<button style="width:0;height:0;padding:0;border:0;overflow:hidden">Zero size</button>
+<button hidden>Hidden attribute</button>
+<div style="display:none"><a href="/x">Link in display none</a></div>
+<div style="visibility:hidden"><a href="/y">Link in visibility hidden</a><a style="visibility:visible" href="/z">Visible child of hidden</a></div>
+<div style="height:1400px"></div>
+<button>Below the fold</button>
+<div style="position:absolute;top:310px;left:10px"><button>Covered by overlay</button></div>
+<div class="overlay"></div>
+<div style="content-visibility:hidden"><button>Content visibility hidden</button></div>
+</main>
+</body></html>

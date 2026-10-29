@@ -1,0 +1,27 @@
+diff --git a/axis/normalize/page.py b/axis/normalize/page.py
+index 3e4d0d9..d491dc6 100644
+--- a/axis/normalize/page.py
++++ b/axis/normalize/page.py
+@@ -83,6 +83,8 @@ ARIA_ROLE = {
+     "SearchBox": "searchbox", "textField": "textbox", "TextField": "textbox",
+     "ComboBoxMenuButton": "combobox", "ComboBoxSelect": "combobox",
+     "ListBoxOption": "option", "MenuListOption": "option",
++    # Chromium 156에서 실제로 키에 섞여 나온 내부 role (spike/observer report §10)
++    "Date": "textbox", "DateTime": "textbox", "InputTime": "textbox", "ColorWell": "button",
+ }
+ 
+ # ───────────────────────── 텍스트 ─────────────────────────
+@@ -343,10 +345,11 @@ def elements(root: N) -> list[dict]:
+         if n.interactive:
+             i += 1
+             n.ref = f"e{i}"
+-            base = f"{ctx}|{n.role}|{mask_text(n.name)}"
++            # key는 ARIA role로 만든다 (Chromium 내부 role이 키에 섞이면 관측기 key_src·스키마 element_key와 어긋남)
++            aria = ARIA_ROLE.get(n.role, n.role)
++            base = f"{ctx}|{aria}|{mask_text(n.name)}"
+             nth = seen.get(base, 0)
+             seen[base] = nth + 1
+-            aria = ARIA_ROLE.get(n.role, n.role)
+             interaction = INTERACTION.get(n.role, "click")
+             if n.expandable and interaction == "click":
+                 interaction = "expand"

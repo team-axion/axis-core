@@ -1,0 +1,325 @@
+"""
+스키마 검증 테스트. pytest로 돌려도 되고, pytest가 없으면 `python test_schema.py`로 돈다.
+예시 지도 maps/demo-shop/v0 가 (1) 로드되고 (2) 검증을 통과하고 (3) 경로 질의가 기대대로 나오는지,
+그리고 검증기가 깨진 지도를 실제로 잡아내는지 본다.
+"""
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import sqlite3
+import tempfile
+import time
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+
+import numpy as np
+from pydantic import ValidationError
+
+from models import (STEP_EVENTS_DDL, VOLATILE_REGION_RATIO, Action, GraphVersion, GuideSession, LandmarkStep, Latency,
+                    Locator, ParamSlot, Signature, Stability, StepEvent, UIState, action_id_of, compare_signatures,
+                    compare_versions, derive_edge_delete, element_key_of, entry_point_coverage, insert_session,
+                    insert_step_event, is_stable, load_embeddings, load_version, plan, resolve_active, short_hash,
+                    to_dot, to_networkx, validate, where_am_i)
+
+HERE = Path(__file__).parent
+SITE = HERE / "maps" / "demo-shop"
+IDS = json.loads((SITE / "ids.v0.json").read_text())
+S, A = IDS["states"], IDS["actions"]
+inv_a = {v: k for k, v in A.items()}
+
+
+def names(p):
+    return [inv_a[x] for x in p.action_ids]
+
+
+def _load():
+    gv = load_version(resolve_active(SITE))
+    return gv, to_networkx(gv)
+
+
+def test_load_and_validate():
+    t0 = time.perf_counter()
+    gv, G = _load()
+    ms = (time.perf_counter() - t0) * 1000
+    rep = validate(gv)
+    print(f"  load+graph {ms:.1f} ms, nodes={G.number_of_nodes()} edges={G.number_of_edges()} "
+          f"unknown_dst={G.graph['unknown_dst_actions'].__len__()}")
+    print(f"  errors={rep.errors} warnings={rep.warnings}")
+    print(f"  unknown_dst_rate={rep.metrics['unknown_dst_rate']} by_reason={rep.metrics['unknown_dst_by_reason']} "
+          f"reachable={rep.metrics['reachable_states']}/{rep.metrics['states']} is_dag={rep.metrics['is_dag(excl. self-loops)']}")
+    assert rep.ok and not rep.warnings
+    assert rep.metrics["states"] == 7 and rep.metrics["actions"] == 13   # rev2: +open_recommended (12 -> 13)
+    assert rep.metrics["unknown_dst"] == 2 and rep.metrics["reachable_states"] == 7
+    assert G.number_of_edges() == 11          # 13 - dst unknown 2
+    assert ms < 200
+
+
+def test_shortest_path_home_to_order():
+    gv, G = _load()
+    p = plan(gv, G, S["home"], goal_state=S["order"])[0]
+    print("  home->order:", names(p), "cost", p.cost)
+    assert names(p) == ["orders_from_header", "view_order"]
+    assert p.steps[-1].slot == "order_row"     # 마지막 단계는 런타임에 주문 행을 묶어야 함
+
+
+def test_alternative_path_same_state():
+    gv, G = _load()
+    ps = plan(gv, G, S["home"], goal_state=S["orders"], k=3)
+    print("  home->orders k=3:", [names(p) for p in ps])
+    assert [names(p) for p in ps] == [["orders_from_header"], ["account_from_header", "orders_from_sidenav"]]
+
+
+def test_reroute_after_detour():
+    gv, G = _load()
+    p = plan(gv, G, S["account"], goal_state=S["order"])[0]   # 사용자가 '내 계정'으로 새버린 경우
+    print("  reroute account->order:", names(p))
+    assert names(p) == ["orders_from_sidenav", "view_order"]
+
+
+def test_form_requires_expansion():
+    gv, G = _load()
+    p = plan(gv, G, S["home"], goal_state=S["product"])[0]
+    print("  home->product:", [(inv_a[s.action_id], s.kind, s.slot, s.prereq) for s in p.steps])
+    assert names(p) == ["type_query", "submit_search", "open_product"]
+    assert p.steps[0].prereq and p.steps[0].slot == "query"
+
+
+def test_goal_is_irreversible_action():
+    gv, G = _load()
+    p = plan(gv, G, S["home"], goal_action=A["confirm_cancel"])[0]
+    print("  home->confirm_cancel:", names(p), "ends_irreversible", p.ends_irreversible)
+    assert names(p) == ["orders_from_header", "view_order", "open_cancel", "confirm_cancel"]
+    assert p.ends_irreversible and p.steps[-1].dst is None
+    # 비가역 행동은 중간 경유지로 안 쓰인다
+    assert all(s.irreversible != "yes" for s in p.steps[:-1])
+
+
+def test_labels_and_embeddings():
+    gv, _ = _load()
+    X, ids, meta = load_embeddings(gv, "ls-manual-0")
+    assert X.shape == (len(ids), meta.dim) and np.allclose(np.linalg.norm(X, axis=1), 1, atol=1e-5)
+    goal_labels = [l for l in gv.labels if l.action_id == A["confirm_cancel"]]
+    print("  labels", len(gv.labels), "emb", X.shape, "label->goal action:", [l.text for l in goal_labels])
+    assert goal_labels
+
+
+def test_entry_point_coverage():
+    gv, _ = _load()
+    cov = entry_point_coverage(gv, ["/sales/order/history/", "/sales/order/view/order_id/000000999",
+                                    "/checkout/cart/"])
+    print("  entry_point_coverage", round(cov, 3))
+    assert abs(cov - 2 / 3) < 1e-9
+
+
+def _copy_v0(tmp: Path) -> Path:
+    dst = tmp / "demo-shop"
+    shutil.copytree(SITE, dst)
+    return dst / "v0"
+
+
+def test_validator_catches_broken_maps():
+    base = Path(os.environ.get("TMPDIR", tempfile.gettempdir()))
+    with tempfile.TemporaryDirectory(dir=base) as td:
+        v = _copy_v0(Path(td))
+        lines = (v / "actions.jsonl").read_text().splitlines()
+        # 1) dst를 없는 상태로 바꾸고 2) 행 하나를 복제
+        d = json.loads(lines[4]); d["dst_state"] = "s_doesnotexist"
+        lines[4] = json.dumps(d)
+        lines.append(lines[0])
+        (v / "actions.jsonl").write_text("\n".join(lines) + "\n")
+        rep = validate(load_version(v))
+        codes = sorted({e.split()[0] for e in rep.errors})
+        print("  broken map error codes:", codes)
+        assert {"E_DANGLING_DST", "E_DUP_ACTION", "E_CONTENT_HASH", "E_COUNTS"} <= set(codes)
+    # 3) 모델 수준 거부: dst null인데 사유 없음 / 입력값 저장 시도
+    good = json.loads((SITE / "v0" / "actions.jsonl").read_text().splitlines()[0])
+    for bad, why in [({**good, "dst_state": None}, "dst null without reason"),
+                     ({**good, "param_slot": {**good["param_slot"], "value": "my secret query"}}, "typed value stored")]:
+        try:
+            Action.model_validate(bad)
+            raise AssertionError(f"accepted: {why}")
+        except ValidationError as ex:
+            print(f"  rejected ({why}): {ex.errors()[0]['type']}")
+
+
+def test_noise_derived_version():
+    gv, _ = _load()
+    base = Path(os.environ.get("TMPDIR", tempfile.gettempdir()))
+    with tempfile.TemporaryDirectory(dir=base) as td:
+        root = Path(td) / "demo-shop"
+        shutil.copytree(SITE, root)
+        vdir = derive_edge_delete(gv, root, rate=0.2, seed=7, version_id="v0-noise-ed20-s7")
+        gv2 = load_version(vdir)
+        rep = validate(gv2)
+        print(f"  derived {gv2.manifest.version_id} parent={gv2.manifest.parent_id} "
+              f"actions {len(gv.action_list)}->{len(gv2.action_list)} errors={rep.errors} "
+              f"warnings={rep.warnings}")
+        assert rep.ok and gv2.manifest.parent_id == "v0" and gv2.manifest.builder.method == "noise-injected"
+
+
+def test_step_event_sqlite_roundtrip():
+    conn = sqlite3.connect(":memory:")
+    conn.executescript(STEP_EVENTS_DDL)
+    now = datetime(2026, 11, 1, tzinfo=timezone.utc)
+    insert_session(conn, GuideSession(session_id="sess1", started_at=now, site="demo-shop", version_id="v0",
+                                      label_set="ls-manual-0", mode="map", client="simulator",
+                                      query="주문 취소하고 싶어", goal_action_id=A["confirm_cancel"]))
+    insert_step_event(conn, StepEvent(session_id="sess1", step_idx=0, ts=now, expected_state=S["home"],
+                                      observed_state=S["home"], locate_verdict="same", action_id=A["orders_from_header"],
+                                      ground_result="exact", ground_via="role_name", tier="green", user_did="followed",
+                                      latency=Latency(capture_ms=120, locate_ms=3, llm_ms=900, total_ms=1100),
+                                      llm_calls=1, tokens_in=850, tokens_out=40))
+    insert_step_event(conn, StepEvent(session_id="sess1", step_idx=1, ts=now, expected_state=S["orders"],
+                                      observed_state=S["account"], locate_verdict="different", outcome="replan",
+                                      error_class="user", user_did="other"))
+    row = conn.execute("SELECT count(*), sum(llm_calls), group_concat(outcome) FROM step_events").fetchone()
+    print("  sqlite rows/llm_calls/outcomes:", row)
+    assert row == (2, 1, "ok,replan")
+
+
+def test_dot_export():
+    gv, _ = _load()
+    dot = to_dot(gv)
+    assert dot.startswith("digraph") and "color=red" in dot
+
+
+# ───────────────────────── rev2: volatile 영역 / stability / ui.selected / 재빌드 안정성 ─────────────────────────
+RECO_KEY = "main>region:Recommended for you"
+RECO = [LandmarkStep(role="main"), LandmarkStep(role="region", name="Recommended for you")]
+
+
+def test_volatile_region_in_demo_map():
+    gv, G = _load()
+    home = gv.states[S["home"]]
+    a = gv.actions[A["open_recommended"]]
+    rep = validate(gv)
+    print(f"  home.volatile_regions={home.volatile_regions} parts={sorted(home.signature.parts)}")
+    print(f"  open_recommended region={a.region} slot={a.param_slot.source} stability={a.stability.seen}/{a.stability.loads}"
+          f" weight={G[a.src_state][a.dst_state][a.action_id]['weight']} builder.config={gv.manifest.builder.config}")
+    assert home.volatile_regions == [RECO_KEY] and RECO_KEY in home.signature.parts
+    assert a.region == RECO_KEY and a.param_slot.source == "collection_item"
+    assert rep.metrics["states_with_volatile_regions"] == 1 and rep.metrics["actions_with_stability"] >= 5
+    assert gv.manifest.builder.config["stability_threshold"] == 0.8 and gv.manifest.builder.config["loads_per_page"] == 5
+    assert not rep.warnings
+
+
+def _observed_home_sig(home_sig: Signature, seed: int) -> Signature:
+    """다시 로드한 홈 화면: 추천 영역 골격만 바뀜 (항목에 '세일' 배지 버튼이 생기거나 사라짐)."""
+    pf = {k: list(v) for k, v in home_sig.part_features.items()}
+    pf[RECO_KEY] = sorted(short_hash(f"{RECO_KEY}/reload{seed}/{i}", 8) for i in range(4))
+    feats = sorted({f for fs in pf.values() for f in fs})
+    return Signature(skeleton_hash=short_hash("\n".join(feats), 16), features=feats,
+                     parts={k: short_hash("\n".join(v), 16) for k, v in pf.items()}, part_features=pf)
+
+
+def test_where_am_i_ignores_volatile_regions():
+    gv, _ = _load()
+    home = gv.states[S["home"]]
+    obs = _observed_home_sig(home.signature, seed=1)
+    with_v = where_am_i(gv, "/", UIState(), obs)[0]
+    without_v = where_am_i(gv, "/", UIState(), obs, use_volatile=False)[0]
+    print(f"  ignore volatile: {with_v[1].verdict} by={with_v[1].by} jaccard={with_v[1].score} ignored={with_v[1].ignored}")
+    print(f"  no ignore     : {without_v[1].verdict} by={without_v[1].by} jaccard={without_v[1].score} "
+          f"differing={without_v[1].differing_parts}")
+    assert with_v[0] == S["home"] and with_v[1].verdict == "same" and with_v[1].score == 1.0
+    assert without_v[1].score < with_v[1].score and without_v[1].differing_parts == [RECO_KEY]
+    # chrome(검색창 영역)이 바뀌면 volatile 무시와 상관없이 same이 아니어야 함
+    bad = home.signature.model_copy(update={"parts": {**home.signature.parts, "banner>search": "0" * 16}})
+    assert compare_signatures(home.signature, bad, home.volatile_regions).by != "parts"
+
+
+def test_validator_warns_unstable_concrete_in_volatile_region():
+    gv, _ = _load()
+    def with_extra(stab, slot=None, name="Blue lamp"):
+        loc = Locator(role="link", name=None if slot else name, name_match="slot" if slot else "masked", within=RECO,
+                      css="section.reco li a")
+        ek = element_key_of(loc, slot.name if slot else None)
+        a = Action(action_id=action_id_of(S["home"], "click", ek), src_state=S["home"], dst_state=S["product"],
+                   kind="click", locator=loc, element_key=ek, param_slot=slot, region=loc.region_key(), stability=stab)
+        g = GraphVersion(gv.dir, gv.manifest, gv.state_list, gv.action_list + [a], {}, [], [], [])
+        return [w for w in validate(g).warnings if w.startswith("W_VOLATILE_CONCRETE")]
+    w_bad = with_extra(Stability(loads=5, seen=2))
+    w_ok = with_extra(Stability(loads=5, seen=5), name="See all recommendations")
+    w_slot = with_extra(Stability(loads=5, seen=2), slot=ParamSlot(name="x", source="collection_item", value_kind="item"))
+    print(f"  seen 2/5 concrete -> {w_bad}\n  seen 5/5 concrete -> {w_ok}\n  collection_item -> {w_slot}")
+    assert len(w_bad) == 1 and not w_ok and not w_slot
+    try:
+        Stability(loads=3, seen=4)
+        raise AssertionError("seen > loads accepted")
+    except ValidationError as ex:
+        print(f"  rejected stability seen>loads: {ex.errors()[0]['type']}")
+
+
+def test_ui_selected_and_current_rules():
+    # 폼 값(체크박스/radio/native select)은 ui에 안 들어가므로 State를 안 바꾼다; aria-current는 ui.current(키 밖)
+    a = UIState(selected=["tab:Reviews"])
+    b = UIState(selected=["tab:Reviews"], current=["link:Inbox"])
+    c = UIState(selected=["tab:Details"])
+    print(f"  key(a)={a.key()} key(b)={b.key()} key(c)={c.key()}")
+    assert a.key() == b.key() and a.key() != c.key()
+
+
+# --- 재빌드 안정성 시뮬레이션: 홈 추천 영역이 로드마다 다른 상품 6개(40개 중 무작위)를 보여 준다 ---
+POOL = [f"Product {chr(65 + i // 10)}{'xyzwvutsrq'[i % 10]} lamp" for i in range(40)]   # 숫자 없는 이름 (마스킹에 안 접히게)
+
+
+def _simulate_build(base: GraphVersion, seed: int, collapse: bool, loads: int = 5, threshold: float = 0.8):
+    """빌더 흉내. collapse=False: 지금 빌더처럼 한 번 로드해서 보인 추천 항목마다 구체 행동.
+    collapse=True: loads번 로드, seen/loads < threshold면 불안정 -> 영역 슬롯 하나로 접음 (schema §2.2 규칙)."""
+    import random
+    rng = random.Random(seed)
+    shown = [rng.sample(POOL, 6) for _ in range(loads if collapse else 1)]
+    seen = Counter(n for load in shown for n in load)
+    keep = [a for a in base.action_list if a.region != RECO_KEY]
+    reco = []
+    stable = {n for n, c in seen.items() if is_stable(Stability(loads=len(shown), seen=c), threshold)}
+    unstable_ratio = 1 - len(stable) / len(seen)
+    for n in sorted(seen):
+        if collapse and n not in stable:
+            continue
+        loc = Locator(role="link", name=n, within=RECO, css="section.reco li a")
+        ek = element_key_of(loc)
+        reco.append(Action(action_id=action_id_of(S["home"], "click", ek), src_state=S["home"], dst_state=S["product"],
+                           kind="click", locator=loc, element_key=ek, region=RECO_KEY,
+                           stability=Stability(loads=len(shown), seen=seen[n])))
+    if collapse and unstable_ratio > VOLATILE_REGION_RATIO:
+        reco.append(base.actions[A["open_recommended"]])      # 영역 슬롯 = v0와 같은 action_id
+    acts = keep + reco
+    gv = GraphVersion(base.dir.parent / f"sim-{seed}", base.manifest, list(base.state_list), acts, {}, [], [], [])
+    return gv, round(unstable_ratio, 3)
+
+
+def test_compare_versions_rebuild_stability():
+    gv, _ = _load()
+    same = compare_versions(gv, gv)
+    assert same["state_jaccard"] == 1.0 and same["action_jaccard"] == 1.0 and same["dst_agreement"] == 1.0
+    naive_a, _ = _simulate_build(gv, 1, collapse=False)
+    naive_b, _ = _simulate_build(gv, 2, collapse=False)
+    col_a, ra = _simulate_build(gv, 1, collapse=True)
+    col_b, rb = _simulate_build(gv, 2, collapse=True)
+    n = compare_versions(naive_a, naive_b)
+    c = compare_versions(col_a, col_b)
+    v0c = compare_versions(gv, col_a)
+    print(f"  WITHOUT collapse (1 load/build): actions {len(naive_a.action_list)} vs {len(naive_b.action_list)} -> {n}")
+    print(f"  WITH collapse (5 loads, thr 0.8; unstable ratio {ra}/{rb}): actions {len(col_a.action_list)} vs "
+          f"{len(col_b.action_list)} -> {c}")
+    print(f"  v0 vs collapsed build#1: action_jaccard={v0c['action_jaccard']} dst_agreement={v0c['dst_agreement']}")
+    assert n["action_jaccard"] < 0.85 and c["action_jaccard"] == 1.0 and v0c["action_jaccard"] == 1.0
+    assert n["state_jaccard"] == c["state_jaccard"] == 1.0 and c["dst_agreement"] == 1.0
+
+
+if __name__ == "__main__":
+    fails = 0
+    for name, fn in list(globals().items()):
+        if name.startswith("test_") and callable(fn):
+            try:
+                fn()
+                print(f"PASS {name}")
+            except Exception as ex:  # noqa: BLE001
+                fails += 1
+                print(f"FAIL {name}: {type(ex).__name__}: {ex}")
+    print(f"\n{'ALL PASSED' if not fails else f'{fails} FAILED'}")
+    raise SystemExit(1 if fails else 0)

@@ -1,0 +1,37 @@
+{
+  "schema_version": "axis-graph/1",
+  "version_id": "v0",
+  "site": "demo-shop",
+  "base_url": "http://localhost:7770",
+  "created_at": "2026-10-29T12:00:00Z",
+  "builder": {
+    "method": "manual",
+    "config": {
+      "note": "hand-made example for schema review",
+      "stability_threshold": 0.8,
+      "loads_per_page": 5
+    },
+    "tool_version": "make_demo_shop.py"
+  },
+  "env": {
+    "fingerprint": "none (hand-made; Magento-like shop)",
+    "locale": "en-US"
+  },
+  "account_role": "customer",
+  "build_cost": {
+    "wall_s": 0.0,
+    "clicks": 0,
+    "page_loads": 0,
+    "llm_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0
+  },
+  "build_status": "ok",
+  "content_hash": "3c2f0b3cdad26034",
+  "counts": {
+    "states": 7,
+    "actions": 13
+  },
+  "notes": "상태 7, 행동 13. 스키마 합의용 손 예시. rev2: 홈 추천 영역 volatile.",
+  "parent_id": null
+}

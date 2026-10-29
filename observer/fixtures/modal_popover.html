@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Modal</title></head>
+<body>
+<header><nav aria-label="Main"><a href="/">Home</a><a href="/orders">Orders</a></nav></header>
+<main><h1>Order #1234</h1><p>Placed 2026-10-01</p><button popovertarget="pop">Cancel order</button><a href="/orders">Back</a></main>
+<div id="pop" popover><p>Are you sure?</p><button>Yes, cancel</button></div>
+<script>document.getElementById('pop').showPopover();</script>
+</body></html>

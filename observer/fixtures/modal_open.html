@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Modal</title>
+<style>.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.5)} [role=dialog]{position:fixed;top:100px;left:100px;width:400px;background:#fff;padding:20px}</style></head>
+<body>
+<header><nav aria-label="Main"><a href="/">Home</a><a href="/orders">Orders</a></nav></header>
+<main><h1>Order #1234</h1><p>Placed 2026-10-01</p><button>Cancel order</button><a href="/orders">Back</a></main>
+<div class="backdrop"></div>
+<div role="alertdialog" aria-modal="true" aria-labelledby="dt"><h2 id="dt">Cancel this order?</h2>
+<button>Yes, cancel</button><button>Keep order</button></div>
+</body></html>

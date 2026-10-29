@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Landmarks</title></head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden">Skip to content</a>
+<header>
+  <a href="/"><img src="logo.png" alt="Acme home"></a>
+  <nav aria-label="Main">
+    <ul><li><a href="/shop">Shop</a></li><li><a href="/about">About</a></li><li><a href="/help">Help</a></li></ul>
+  </nav>
+  <nav aria-label="Account"><a href="/login">Log in</a><a href="/cart">Cart (3)</a></nav>
+  <form role="search" action="/s"><input type="search" name="q" aria-label="Search site"><button>Search</button></form>
+</header>
+<main id="main">
+  <h1>Welcome</h1>
+  <section aria-labelledby="news-h">
+    <h2 id="news-h">News</h2>
+    <article><h3><a href="/n/1">Story one</a></h3><p>Text</p><a href="/about">About</a></article>
+    <article><h3><a href="/n/2">Story two</a></h3><p>Text</p><a href="/about">About</a></article>
+  </section>
+  <section><h2>Unnamed section</h2><a href="/about">About</a></section>
+  <form aria-label="Newsletter">
+    <label for="em">Email address</label><input id="em" type="email" placeholder="you@example.com">
+    <button type="submit">Subscribe</button>
+  </form>
+  <form><label>Unnamed form field <input name="x"></label></form>
+  <aside aria-label="Related"><a href="/r1">Related 1</a><a href="/r2">Related 2</a></aside>
+  <article><header><h2>Article header (not banner)</h2><a href="/about">About</a></header>
+    <footer><a href="/about">About</a></footer></article>
+</main>
+<aside><a href="/promo">Promo</a></aside>
+<footer>
+  <nav aria-label="Footer"><a href="/about">About</a><a href="/terms">Terms</a><a href="/help">Help</a></nav>
+  <p>© 2026 Acme</p>
+</footer>
+</body></html>

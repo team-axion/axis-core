@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Hostile page</title>
+<script>
+// A page that monkeypatches DOM APIs in its main world (some sites/polyfills do similar things).
+window.pageMarker = 1;
+var _ga = Element.prototype.getAttribute;
+Element.prototype.getAttribute = function (n) { return n === 'aria-label' ? 'PATCHED' : _ga.call(this, n); };
+</script></head>
+<body><header><nav aria-label="Main"><a href="/">Home</a></nav></header>
+<main><h1>Hostile</h1><button aria-label="Close">x</button><a href="/a">Link</a></main></body></html>

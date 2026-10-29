@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Portal home</title></head>
+<body>
+<!-- rev2 fixture: portal main page whose 'Recommended for you' feed changes on every load (items, prices, order,
+     optional 'Sponsored' heading per item) while header / search / nav / shortcuts / footer stay the same.
+     ?samename=1 adds an identical 'Save' button to every item (nth artifact check).
+     ?mixed=1 makes card TYPES vary per load too (product / video / poll), i.e. the feed's role structure changes. -->
+<header>
+  <a href="/">Portal</a>
+  <nav aria-label="Main"><a href="/news">News</a> <a href="/shop">Shop</a> <a href="/mail">Mail</a></nav>
+  <form role="search" action="/search"><input type="search" name="q" aria-label="Search the portal" placeholder="Search"><button>Search</button></form>
+</header>
+<main>
+  <h1>Today</h1>
+  <section aria-label="Recommended for you" class="reco">
+    <h2>Recommended for you</h2>
+    <ul id="feed"></ul>
+    <a href="/reco">See all recommendations</a>
+  </section>
+  <section aria-label="Shortcuts">
+    <h2>Shortcuts</h2>
+    <ul><li><a href="/weather">Weather</a></li><li><a href="/maps">Maps</a></li><li><a href="/calendar">Calendar</a></li></ul>
+  </section>
+</main>
+<footer><a href="/help">Help</a> <a href="/terms">Terms</a></footer>
+<script>
+(function () {
+  var POOL = ['Oak desk lamp', 'Linen throw', 'Ceramic mug', 'Walnut tray', 'Wool beanie', 'Canvas tote', 'Steel bottle',
+    'Bamboo board', 'Cotton apron', 'Glass vase', 'Leather wallet', 'Copper kettle', 'Felt slippers', 'Rattan basket',
+    'Silk scarf', 'Pine shelf', 'Marble coaster', 'Hemp rope', 'Brass hook', 'Clay planter', 'Denim jacket',
+    'Velvet pillow', 'Cedar box', 'Jute rug', 'Tin lantern', 'Cork board', 'Maple spoon', 'Slate tile', 'Agate bowl',
+    'Birch stool'];
+  var samename = /samename=1/.test(location.search), mixed = /mixed=1/.test(location.search);
+  var a = POOL.slice();
+  for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+  var n = 4 + Math.floor(Math.random() * 4);           // 4..7 items
+  var ul = document.getElementById('feed');
+  a.slice(0, n).forEach(function (name) {
+    var li = document.createElement('li');
+    var html = '';
+    if (Math.random() < 0.4) html += '<h3>Sponsored</h3>';
+    var slug = name.toLowerCase().replace(/ /g, '-');
+    var kind = mixed ? Math.random() : 0;
+    if (kind > 0.8) {          // poll card
+      html += '<div role="radiogroup" aria-label="Do you like ' + name + '?"><label><input type="radio" name="p-' + slug + '"> Yes</label>' +
+        '<label><input type="radio" name="p-' + slug + '"> No</label></div><button>Vote</button>';
+    } else if (kind > 0.6) {   // video card
+      html += '<article><a href="/v/' + slug + '">' + name + ' video</a><button>Play video</button>' +
+        '<ul><li><a href="/t/' + slug + '">#' + slug + '</a></li></ul></article>';
+    } else {
+      html += '<a href="/p/' + slug + '">' + name + '</a> <span class="price">$' + (5 + Math.random() * 95).toFixed(2) + '</span>';
+      if (Math.random() < 0.5) html += ' <button>Add ' + name + ' to cart</button>';
+    }
+    if (samename) html += ' <button>Save</button>';
+    li.innerHTML = html;
+    ul.appendChild(li);
+  });
+})();
+</script>
+</body></html>

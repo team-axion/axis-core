@@ -1,0 +1,31 @@
+# AXIS core (state-action graph + shared observer)
+
+사이트를 미리 상태-행동 그래프로 지도화하고, 자연어 요청에 대해 지도에서 경로를 찾아 화면에 안내한다.
+기존 `team-axion/AXIS` 코드는 그대로 두고, 여기는 새 구조(2026-10-29 방향)로 시작한 레포다.
+
+## 구성
+- `schema/` 스키마 axis-graph/1 (rev2): `schema.md`(스펙), `models.py`(pydantic + 로더 + 검증 + 경로 + compare_versions), `maps/demo-shop/v0`(손으로 만든 예제 지도), `CHANGELOG.md`
+- `observer/` 위젯과 빌더가 같이 쓰는 페이지 내 JS 관측기 `observer.js`, 안정성 헬퍼 `stability.py`, 스파이크 측정 코드와 결과 `report.md`
+- `axis/crawl`, `axis/normalize` 기존 AXIS의 CDP 캡처/정규화(관측기 비교 기준선, `page.py`는 ARIA role 키 패치 반영)
+- `axis/build` 빌더(클릭 탐색기): 아직 없음
+- `tests/` 기존 AXIS 픽스처(합성 쇼핑몰, UI 페이지)와 `test_ui_states.py`
+- `docs/team-brief.md` 중간보고(11/21)까지 방향/역할/일정
+
+## 준비
+```
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt && playwright install chromium
+```
+
+## 확인 명령
+```
+(cd schema && python test_schema.py && python models.py maps/demo-shop/v0)   # 스키마 17개 테스트, 예제 지도 검증
+python -m tests.test_ui_states                                               # 10/10
+(cd observer && python run_compare.py --local-only --out results/ci && python test_inpage.py && python test_ui_selected.py && python test_rev2_edges.py)
+```
+`observer/test_volatile.py`는 난수 피드를 쓰는 불안정 테스트다(5번 로드 + 임계값 0.8이면 우연히 안정 판정되는 요소가 생김). 임계값/로드 횟수는 빌더에서 실사이트로 정한다.
+
+## 상태 (2026-10-29)
+- 있음: 스키마, 예제 지도, 관측기(CDP 대비 요소 재현율 99.7%, 정밀도 100%, 50페이지 측정), 안정성 헬퍼
+- 없음: 빌더(그래프 추출 파이프라인), 라벨러, 검색, 서버, 위젯, 평가 하네스
+- 결정 기록: 관측기는 위젯/빌더 공용 JS 하나. 상세는 `schema/schema.md` §9

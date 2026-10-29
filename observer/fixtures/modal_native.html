@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Modal</title></head>
+<body>
+<header><nav aria-label="Main"><a href="/">Home</a><a href="/orders">Orders</a></nav></header>
+<main><h1>Order #1234</h1><p>Placed 2026-10-01</p><button>Cancel order</button><a href="/orders">Back</a></main>
+<dialog id="d" aria-label="Cancel this order?"><h2>Cancel this order?</h2><button>Yes, cancel</button><button>Keep order</button></dialog>
+<script>document.getElementById('d').showModal();</script>
+</body></html>

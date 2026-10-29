@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Widgets</title>
+<style>
+.icon::before{content:"\2715"} .withpseudo::before{content:"Go "} .card{display:block}
+[role=menu][hidden]{display:none}
+</style></head>
+<body>
+<main>
+<h1>Widgets</h1>
+<!-- icon-only buttons -->
+<button aria-label="Close"><svg width="16" height="16" aria-hidden="true"><path d="M0 0L16 16"/></svg></button>
+<button><svg width="16" height="16" role="img"><title>Settings</title><path d="M0 0L16 16"/></svg></button>
+<button class="icon" aria-label="Dismiss"></button>
+<button class="icon"></button>
+<button title="Print page"><svg width="16" height="16" aria-hidden="true"></svg></button>
+<a href="/cart" aria-label="Cart, 3 items"><svg width="16" height="16" aria-hidden="true"></svg><span>3</span></a>
+<button class="withpseudo">now</button>
+<!-- custom role=button divs -->
+<div role="button" tabindex="0">Custom div button</div>
+<div role="button">No tabindex div button</div>
+<span onclick="void 0" style="cursor:pointer">Pointer-only span</span>
+<div tabindex="0">Focusable div text</div>
+<div tabindex="-1">Programmatic focus div</div>
+<div tabindex="0"></div>
+<!-- tabs -->
+<div role="tablist" aria-label="Product info">
+  <button role="tab" aria-selected="true" aria-controls="p1" id="t1">Description</button>
+  <button role="tab" aria-selected="false" aria-controls="p2" id="t2">Reviews (12)</button>
+  <button role="tab" aria-selected="false" aria-controls="p3" id="t3">Shipping</button>
+</div>
+<div role="tabpanel" id="p1" aria-labelledby="t1"><p>Desc text</p><a href="/more">Read more</a></div>
+<div role="tabpanel" id="p2" aria-labelledby="t2" hidden><button>Write review</button></div>
+<!-- menus -->
+<button aria-haspopup="menu" aria-expanded="true" aria-controls="m1">Categories</button>
+<ul role="menu" id="m1"><li role="menuitem">Shoes</li><li role="menuitem">Bags</li><li role="menuitemcheckbox" aria-checked="true">Sale only</li></ul>
+<button aria-haspopup="true" aria-expanded="false" aria-controls="m2">More</button>
+<ul role="menu" id="m2" hidden><li role="menuitem">Hidden item</li></ul>
+<details open><summary>Open details</summary><a href="/d1">Inside open details</a></details>
+<details><summary>Closed details</summary><a href="/d2">Inside closed details</a></details>
+<!-- form controls -->
+<form aria-label="Controls">
+<label><input type="checkbox" checked> Remember me</label>
+<span role="checkbox" aria-checked="mixed" tabindex="0">Mixed custom</span>
+<label><input type="radio" name="r" checked> Radio A</label><label><input type="radio" name="r"> Radio B</label>
+<button role="switch" aria-checked="false">Dark mode</button>
+<button aria-pressed="true">Bold</button>
+<button disabled>Disabled native</button>
+<button aria-disabled="true">Disabled aria</button>
+<fieldset disabled><legend>Shipping</legend><input aria-label="Zip in disabled fieldset"></fieldset>
+<label for="sel">Sort by</label><select id="sel"><option>Featured</option><option selected>Price, low to high</option></select>
+<select aria-label="Multi" multiple><option>One</option><option>Two</option></select>
+<label for="ta">Message</label><textarea id="ta"></textarea>
+<span id="lb1">Billing</span><span id="lb2" hidden>street</span><input aria-labelledby="lb1 lb2">
+<input placeholder="Placeholder only">
+<input title="Title only">
+<input placeholder="Placeholder" title="Title wins">
+<input type="submit" value="Send it">
+<input type="submit">
+<input type="image" alt="Image submit" src="x.png">
+<input type="password" aria-label="Password">
+<input type="email" aria-label="Email">
+<input type="number" aria-label="Qty" value="1">
+<input type="date" aria-label="Date">
+<input type="search" aria-label="Find">
+<input type="range" aria-label="Volume">
+<input list="dl" aria-label="Browser"><datalist id="dl"><option value="Chrome"></option></datalist>
+<input type="file" aria-label="Upload">
+<input type="color" aria-label="Color">
+<div role="combobox" aria-expanded="false" aria-label="Custom combo" tabindex="0"></div>
+<div contenteditable="true" aria-label="Rich text"></div>
+<label>Qty <select><option>1</option><option>2</option></select> units</label>
+</form>
+<a href="/p"><img src="x.png" alt="Red shoe"> Red shoe $40</a>
+<a href="/q" aria-describedby="d1">Described link</a><span id="d1">extra description</span>
+<a href="/r">  Multi
+   line   link  </a>
+<a href="/s"><div class="card">Block</div><div class="card">children</div></a>
+<a href="/t" aria-current="page">Current page link</a>
+<a>Anchor without href</a>
+<div role="link" tabindex="0">Custom link</div>
+<ul role="listbox" aria-label="Sizes"><li role="option" aria-selected="true">S</li><li role="option" aria-selected="false">M</li></ul>
+<button style="text-transform:uppercase">Shout</button>
+<input type="submit" style="text-transform:uppercase">
+<input type="submit" value="Add to Cart" style="text-transform:uppercase">
+<a href="/cap" style="text-transform:capitalize">capital letters here</a>
+<a href="/u">Full<span>&nbsp;</span>article</a>
+<a href="/v"><b>Two</b> <i>words</i></a>
+<a href="/w"><span>Pre </span><span>post</span></a>
+<div role="tree"><div role="treeitem" aria-expanded="false">Folder</div></div>
+</main>
+</body></html>
