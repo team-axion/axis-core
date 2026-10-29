@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import time
 from dataclasses import dataclass, field
 from urllib.parse import urlparse
@@ -16,6 +17,20 @@ from .templates import origin_of
 VIEWPORT = {"width": 1280, "height": 900}   # axis.crawl.capture.new_context와 같음
 LOCALE = "ko-KR"
 MEDIA = {"image", "media", "font"}
+
+# 페이지가 전역 Map을 바꾸면(실측: www.nl.go.kr) Playwright 메인 월드 스크립트가 객체/배열 인자를 못 풀고
+# ("TypeError: refs.set is not a function"), 객체 반환값은 에러 없이 None이 된다(Playwright 1.64.1, 로컬 재현).
+# 그래서 인자와 반환값을 JSON 문자열(스칼라)로만 주고받는다. undefined는 Playwright처럼 null로.
+_JSON_CALLS: dict[str, str] = {}
+
+
+def _json_call(js: str) -> str:
+    w = _JSON_CALLS.get(js)
+    if w is None:
+        w = _JSON_CALLS[js] = ("async (s) => JSON.stringify(await (" + js + ")(JSON.parse(s)), "
+                               "(k, v) => v === undefined ? null : v)")
+    return w
+
 
 # 관측 직후 각 요소의 폼/target 정보 (관측기가 안 내는 DOM 사실. 요소 순서 = __axisObsNodes = element.i)
 EXTRAS_JS = """() => {
@@ -165,6 +180,11 @@ class Browser:
         else:
             await route.continue_()
 
+    async def call(self, js: str, arg=None):
+        """page.evaluate(js, arg)와 같지만 인자/반환을 JSON 문자열로 (페이지가 Map을 바꿔도 동작)."""
+        out = await self.page.evaluate(_json_call(js), json.dumps(arg))
+        return None if out is None else json.loads(out)
+
     # ── 대기 / 이동 ──
     async def settle(self, quiet_ms: int = 500, max_ms: int = 8000) -> dict:
         """wait-for-stability: 요청이 quiet_ms 동안 없고 DOM 변이가 quiet_ms 동안 없을 때까지, 최대 max_ms.
@@ -175,7 +195,7 @@ class Browser:
         while left() > 0:
             try:
                 await self.page.wait_for_load_state("domcontentloaded", timeout=max(1, left() * 1000))
-                js = asyncio.ensure_future(self.page.evaluate(obs_stability.QUIET_JS, [quiet_ms, max(quiet_ms, int(left() * 1000))]))
+                js = asyncio.ensure_future(self.call(obs_stability.QUIET_JS, [quiet_ms, max(quiet_ms, int(left() * 1000))]))
                 while left() > 0 and not net_quiet():
                     await asyncio.sleep(0.05)
                 r = await js
@@ -204,17 +224,17 @@ class Browser:
 
     # ── 관측 ──
     async def observe(self) -> tuple[dict, dict]:
-        obs = await self.page.evaluate(OBSERVER_JS, {"debug": True})
-        extras = await self.page.evaluate(EXTRAS_JS)
+        obs = await self.call(OBSERVER_JS, {"debug": True})
+        extras = await self.call(EXTRAS_JS)
         return obs, extras
 
     async def handle(self, loc: dict, pick: int = 0):
         """locator → 관측기 resolve(위젯과 같은 코드) → 그 요소의 핸들. 못 찾으면 (None, resolve 결과).
         슬롯 locator면 pick번째 후보."""
         if loc.get("name_match") == "slot":
-            r = await self.page.evaluate(SLOT_JS, [loc, pick])
+            r = await self.call(SLOT_JS, [loc, pick])
         else:
-            r = await self.page.evaluate(RESOLVE_JS, loc)
+            r = await self.call(RESOLVE_JS, loc)
         if r.get("index") is None:
             return None, r
         h = await self.page.evaluate_handle(NODE_JS, r["index"])
