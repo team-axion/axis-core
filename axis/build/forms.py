@@ -38,7 +38,8 @@ def usable(el: dict) -> bool:
 
 def plans(snap: Snap, keep) -> list[FormPlan]:
     """keep(el) -> bool: 안정성 규칙상 구체 행동으로 둘 요소인가."""
-    forms = [FormPlan(f["method"], f["action"], f["search"]) for f in snap.extras["forms"]]
+    forms = [FormPlan(f["method"], f["action"] if isinstance(f["action"], str) else "", f["search"])
+             for f in snap.extras["forms"]]
     loose: list[FormPlan] = []
     for el in snap.elements:
         if not usable(el) or not keep(el):

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""페이지가 전역 Map/Set을 바꿔도 빌더가 도는지 (실측: www.nl.go.kr 시작 페이지에서 E_BUILD_ABORTED
+"""페이지가 전역 Map을 바꿔도 빌더가 도는지 (실측: www.nl.go.kr 시작 페이지에서 E_BUILD_ABORTED
 "TypeError: refs.set is not a function", 2026-10-29 보정 실행). 로컬 픽스처만.
 
     python -m tests.test_page_globals          (레포 루트에서, 약 20초)
@@ -24,7 +24,11 @@ HEAD = "<script>window.Map = function () { this.k = 1; };</script>"   # 관측�
 PAGES = {
     "/": "<title>Home</title><nav aria-label='Main'><a href='/a'>Alpha</a> <a href='/b'>Beta</a></nav>"
          "<main><button onclick=\"document.getElementById('p').hidden = !document.getElementById('p').hidden\" "
-         "aria-expanded='false'>Menu</button><div id='p' hidden><a href='/b'>Beta again</a></div></main>",
+         "aria-expanded='false'>Menu</button><div id='p' hidden><a href='/b'>Beta again</a></div>"
+         # <input name=action>이 form.action을 가려도 action은 URL 문자열이어야 함 (리뷰 지적)
+         "<form method='get' action='/b'><input type='hidden' name='action' value='x'>"
+         "<input type='search' name='q' aria-label='Query'><button>Go</button></form></main>"
+         "<script>document.querySelector('input[name=action]').jQuery361 = {events: 1};</script>",   # jQuery식 expando
     "/a": "<title>A</title><main><a href='/'>Home</a></main>",
     "/b": "<title>B</title><main><a href='/'>Home</a></main>",
 }

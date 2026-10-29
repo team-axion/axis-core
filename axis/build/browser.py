@@ -19,8 +19,10 @@ LOCALE = "ko-KR"
 MEDIA = {"image", "media", "font"}
 
 # 페이지가 전역 Map을 바꾸면(실측: www.nl.go.kr) Playwright 메인 월드 스크립트가 객체/배열 인자를 못 풀고
-# ("TypeError: refs.set is not a function"), 객체 반환값은 에러 없이 None이 된다(Playwright 1.64.1, 로컬 재현).
-# 그래서 인자와 반환값을 JSON 문자열(스칼라)로만 주고받는다. undefined는 Playwright처럼 null로.
+# ("TypeError: refs.set is not a function" at parseEvaluationResultValue), 객체 반환값은 에러 없이 None이 된다
+# (Playwright 1.64.1, 로컬 재현). 그때만 인자/반환을 JSON 문자열(스칼라)로 주고받는 경로로 바꾼다.
+# 기본 경로로 쓰지 않는 이유: 페이지의 JSON/toJSON(Prototype.js 등)을 타게 되고, 관측기 integrity 결과도 그 함수를 거친다.
+_SERIALIZER_BROKEN = ("parseEvaluationResultValue", "serializeAsCallArgument")
 _JSON_CALLS: dict[str, str] = {}
 
 
@@ -42,7 +44,7 @@ EXTRAS_JS = """() => {
     const submit = !!f && ((t === 'button' && (ty === '' || ty === 'submit')) || (t === 'input' && (ty === 'submit' || ty === 'image')));
     return { form: f ? forms.indexOf(f) : -1, submit };
   });
-  const fs = forms.map((f) => ({ method: (f.getAttribute('method') || 'get').toLowerCase(), action: f.action,
+  const fs = forms.map((f) => ({ method: (f.getAttribute('method') || 'get').toLowerCase(), action: Object.getOwnPropertyDescriptor(HTMLFormElement.prototype, 'action').get.call(f),
                                  search: f.getAttribute('role') === 'search' || !!f.querySelector('input[type=search]') }));
   return { info, forms: fs };
 }"""
@@ -87,6 +89,7 @@ class Browser:
         self.page_loads = 0
         self.origin: str | None = None     # 정하면 다른 출처 문서 이동을 막고, non-GET을 이 출처 기준으로 클릭 탓으로 봄
         self.background: set = set()       # 페이지를 열기만 해도 나가는 non-GET (method, path) - 분석 beacon 등
+        self.json_mode = False             # Playwright 직렬화가 깨진 페이지를 만나면 True (call 참고)
 
     async def start(self):
         self.browser = await self.pw.chromium.launch(headless=self.headless)
@@ -181,7 +184,18 @@ class Browser:
             await route.continue_()
 
     async def call(self, js: str, arg=None):
-        """page.evaluate(js, arg)와 같지만 인자/반환을 JSON 문자열로 (페이지가 Map을 바꿔도 동작)."""
+        """page.evaluate(js, arg). 우리 스크립트는 전부 객체를 돌려주므로, Playwright 직렬화가 깨진 게 보이면
+        (UtilityScript 예외 또는 객체 대신 None) 이 브라우저는 그 뒤로 JSON 문자열 경로를 쓴다."""
+        if not self.json_mode:
+            try:
+                out = await self.page.evaluate(js, arg)
+            except Exception as e:  # noqa: BLE001
+                if not any(k in str(e) for k in _SERIALIZER_BROKEN):
+                    raise
+                out = None
+            if out is not None:
+                return out
+            self.json_mode = True
         out = await self.page.evaluate(_json_call(js), json.dumps(arg))
         return None if out is None else json.loads(out)
 
