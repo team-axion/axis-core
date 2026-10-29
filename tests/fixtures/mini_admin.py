@@ -131,6 +131,7 @@ def simple(title: str, text: str) -> str:
 
 class H(http.server.BaseHTTPRequestHandler):
     hits: list  # 서버마다 serve()가 채움
+    inject: str = ""  # 데모/위젯 테스트: 모든 HTML 응답의 </body> 앞(없으면 끝)에 넣을 HTML (예: 위젯 <script>)
 
     def _send(self, code: int, html: str, headers: dict | None = None):
         self.send_response(code)
@@ -138,6 +139,8 @@ class H(http.server.BaseHTTPRequestHandler):
         for k, v in (headers or {}).items():
             self.send_header(k, v)
         self.end_headers()
+        if self.inject and html:
+            html = html.replace("</body>", self.inject + "</body>") if "</body>" in html else html + self.inject
         self.wfile.write(html.encode())
 
     def do_GET(self):
@@ -173,11 +176,13 @@ class H(http.server.BaseHTTPRequestHandler):
         pass
 
 
-def serve():
-    """서버를 띄우고 (server, origin)을 돌려준다. srv.hits = [(method, path), ...]. 끝나면 srv.shutdown()."""
+def serve(port: int = 0, inject: str = ""):
+    """서버를 띄우고 (server, origin)을 돌려준다. srv.hits = [(method, path), ...]. 끝나면 srv.shutdown().
+    inject: 모든 HTML 응답 끝에 넣을 HTML(위젯 운영자 <script> 흉내). srv.handler.inject로 실행 중에 바꿀 수 있다."""
     hits: list = []
-    handler = type("MiniAdminHandler", (H,), {"hits": hits})
-    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    handler = type("MiniAdminHandler", (H,), {"hits": hits, "inject": inject})
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", port), handler)
+    srv.handler = handler
     srv.hits = hits
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return srv, f"http://127.0.0.1:{srv.server_address[1]}"
@@ -189,6 +194,13 @@ def dangerous_hits(srv) -> list:
 
 
 if __name__ == "__main__":
-    s, o = serve()
-    print(o)
+    import argparse
+    ap = argparse.ArgumentParser(description="mini_admin 픽스처 서버 (데모: --port 8000 --widget http://127.0.0.1:8765/widget.js)")
+    ap.add_argument("--port", type=int, default=0)
+    ap.add_argument("--widget", default="", help="위젯 스크립트 URL. 주면 모든 페이지에 운영자 <script> 태그를 넣음")
+    ap.add_argument("--site", default="mini-admin", help="위젯 data-site 값")
+    a = ap.parse_args()
+    tag = f'<script src="{a.widget}" data-site="{a.site}" async></script>' if a.widget else ""
+    s, o = serve(a.port, tag)
+    print(o, flush=True)
     threading.Event().wait()
