@@ -126,7 +126,12 @@ replay(`python -m axis.build.replay`): dst가 알려지고 위험 yes가 아닌 
 ```
 $PY -m axis.build --url https://<target>/ --site <id> --out maps --depth 1 --max-states 20 --delay-ms 1000 --respect-robots
 ```
-처음엔 `--depth 1`, 작은 상한, `--delay-ms 1000`으로. 끝나면 `build_metrics.json`의 `warnings`, `unknown_dst_by_reason`, `page_loads`를 보고, `schema/models.py <version_dir>`로 다시 검증, replay로 정확도를 본다. 같은 설정으로 두 번 빌드해 `compare_versions`로 재빌드 안정성을 보면 loads/threshold를 정할 수 있다.
+처음엔 `--depth 1`, 작은 상한(`--max-page-loads`), `--delay-ms 1000`으로.
+
+**실측: sauce-demo.myshopify.com 스모크 (2026-10-29, 익명, 폼 없음, robots.txt 읽음, depth 1, max-states 20, delay 1000 ms, loads 2)**
+- 첫 시도는 시작 페이지에서 중단됐다: 관측기 integrity `ok=false`, `unprotected_polluted=["Function.prototype.toString (replaced)"]`(Shopify 스크립트가 바꿈). 같은 페이지 로드에서 같은 출처 POST(`/.well-known/shopify/monorail/unstable/produce_batch` 2번, `/api/collect`)가 클릭 없이 나갔다(전부 abort).
+- 고친 것: clean_realm이면 관측기는 페이지의 toString을 안 쓰므로 그 한 항목만 빌더에서 허용(`snapshot.HARMLESS_WHEN_CLEAN`, 관측기 분류는 관측기 담당이 정할 일). 로드만으로 나가는 non-GET (method, path)는 "배경 요청"으로 기억하고 클릭 탓으로 안 본다(차단은 그대로).
+- 다시 실행: `--max-page-loads 36` → `build_status=partial`(page-load 상한), wall 201 s, goto 19 + 클릭 16(두 시도 + 진단 1회 합쳐 문서 로드 37). 상태 8(`/`, `/search`, `/pages/about-us`, `/account/login`, `/account/register`, `/collections/all`, `/blogs/news`, `/collections/frontpage/products/*`), 행동 249(click 223, type 14, submit 11, select 1), 검증 오류 0 / 경고 0, entry에서 8/8 도달. unknown_dst_rate 0.486(off_site 64, not_executed_budget 38, not_executed_risky 19 = `Check Out` 이름 패턴 8 + POST 폼 제출 11: SUBMIT 8, Sign In, Create, Add to Cart). 클릭 탓 non-GET 0, 새 탭 1개 닫음, 끝에 열린 탭 1. 끝나면 `build_metrics.json`의 `warnings`, `unknown_dst_by_reason`, `page_loads`를 보고, `schema/models.py <version_dir>`로 다시 검증, replay로 정확도를 본다. 같은 설정으로 두 번 빌드해 `compare_versions`로 재빌드 안정성을 보면 loads/threshold를 정할 수 있다.
 
 ## 10. 이율원이 정할 것
 
