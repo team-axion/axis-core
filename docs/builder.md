@@ -33,6 +33,7 @@ $PY -m tests.test_builder                                          # 로컬 픽�
 | `--url` / `--site` / `--out` | 필수 | 시작 URL(entry 상태) / 사이트 id / maps 루트 |
 | `--depth` | 2 | BFS 깊이. 이 깊이의 상태는 관측·기록만 하고 안 누른다(새 요소는 `not_executed_budget`) |
 | `--max-states` / `--max-clicks` / `--max-wall-s` | 150 / 400 / 1800 | 상한. 하나라도 걸리면 `build_status=partial` |
+| `--max-page-loads` | 1000 | goto 로드 + 클릭(이동으로 셈)이 이 값을 넘을 수 있으면 클릭을 멈춤(클릭 하나의 최악 비용만큼 미리 멈춤) |
 | `--loads` | 3 | URL로 열 수 있는 상태를 새로 로드하는 횟수(안정성 측정) |
 | `--stability-threshold` | 0.8 | `seen/loads`가 이 값 이상이면 구체 행동 |
 | `--delay-ms` | 300 | 이동/클릭 전 대기(예의) |

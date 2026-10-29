@@ -41,6 +41,7 @@ class Config:
     quiet_ms: int = 500
     max_wait_ms: int = 8000
     max_wall_s: float = 1800
+    max_page_loads: int = 1000
     explore_search: bool = False
 
 
@@ -143,6 +144,9 @@ class Explorer:
             return "max_clicks"
         if time.monotonic() - self.t0 > self.cfg.max_wall_s:
             return "max_wall_s"
+        # 클릭 하나의 최악 비용 = 클릭 이동 1 + 새 상태 로드 max(1, loads-1) + 복귀 1. 클릭도 페이지 로드로 센다(보수적)
+        if self.br.page_loads + self.c["clicks"] + max(1, self.cfg.loads - 1) + 2 > self.cfg.max_page_loads:
+            return "max_page_loads"
         return None
 
     async def pause(self):

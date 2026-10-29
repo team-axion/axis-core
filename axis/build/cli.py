@@ -16,6 +16,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--max-states", type=int, default=150)
     ap.add_argument("--max-clicks", type=int, default=400)
     ap.add_argument("--max-wall-s", type=float, default=1800, help="wall-clock cap in seconds")
+    ap.add_argument("--max-page-loads", type=int, default=1000,
+                    help="stop clicking before goto loads + clicks could exceed this (polite cap for real sites)")
     ap.add_argument("--loads", type=int, default=3, help="fresh loads per URL-reachable state for stability")
     ap.add_argument("--stability-threshold", type=float, default=0.8)
     ap.add_argument("--delay-ms", type=int, default=300, help="polite delay before each navigation/click")
@@ -40,7 +42,7 @@ def main(argv: list[str] | None = None) -> int:
                       loads=a.loads, stability_threshold=a.stability_threshold, delay_ms=a.delay_ms,
                       headless=a.headless, block_regex=a.block_regex, seed=a.seed, respect_robots=a.robots,
                       explore_search=a.explore_search, activate=a.activate, block_media=a.block_media,
-                      max_wall_s=a.max_wall_s, quiet_ms=a.quiet_ms, max_wait_ms=a.max_wait_ms,
+                      max_wall_s=a.max_wall_s, max_page_loads=a.max_page_loads, quiet_ms=a.quiet_ms, max_wait_ms=a.max_wait_ms,
                       account_role=a.account_role, log=(lambda *_: None) if a.quiet else print)
     print(summary(res))
     for e in res.metrics["validator_errors"]:

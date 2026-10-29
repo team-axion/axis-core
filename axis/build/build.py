@@ -82,7 +82,7 @@ async def abuild_graph(url: str, site: str, out: str | Path, *, depth: int = 2, 
                        max_clicks: int = 400, loads: int = 3, stability_threshold: float = 0.8, delay_ms: int = 300,
                        headless: bool = True, block_regex: list[str] | None = None, seed: int = 0,
                        respect_robots: bool | None = None, explore_search: bool = False, activate: bool = False,
-                       block_media: bool = False, max_wall_s: float = 1800, quiet_ms: int = 500,
+                       block_media: bool = False, max_wall_s: float = 1800, max_page_loads: int = 1000, quiet_ms: int = 500,
                        max_wait_ms: int = 8000, account_role: str = "anon", log=print) -> BuildResult:
     from playwright.async_api import async_playwright
 
@@ -90,7 +90,8 @@ async def abuild_graph(url: str, site: str, out: str | Path, *, depth: int = 2, 
     respect_robots = default_robots(url) if respect_robots is None else respect_robots
     cfg = Config(depth=depth, max_states=max_states, max_clicks=max_clicks, loads=loads,
                  stability_threshold=stability_threshold, delay_ms=delay_ms, quiet_ms=quiet_ms,
-                 max_wait_ms=max_wait_ms, max_wall_s=max_wall_s, explore_search=explore_search)
+                 max_wait_ms=max_wait_ms, max_wall_s=max_wall_s, max_page_loads=max_page_loads,
+                 explore_search=explore_search)
     rules = RiskRules(block_regex or [])
     robots = Robots(url, respect_robots, log)
     if not robots.allowed(url):
