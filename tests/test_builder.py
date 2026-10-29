@@ -61,6 +61,14 @@ def test_risk_regex():
     for ok in ["Orders", "Search", "Dashboard", "Open filters", "Add to Cart", "Close", "Profile", "Print", "Archive"]:
         assert r.match(ok) is None, ok
     assert r.match("Bye", "http://x/logout") and RiskRules(["archive"]).match("Archive")
+    # 보정(2026-10-29): 약한 단어(pay/payment/submit/결제/제출)는 이름 20자 이하, '확인'은 8자 이하에서만
+    for ok in ["Find out if you’ll pay tax on your pension", "Accepted Payment Methods and Fees",
+               "금융인증서 금융결제원 인증서로 로그인", "법령검색 방법 상세내용 확인", "Submit Proof of Insurance form"]:
+        assert r.match(ok) is None, ok
+    for bad in ["확인", "주문 확인", "Make a Payment", "구독하기", "Subscribe", "Share Screen", "원격지원",
+                "Transfer money to another account now", "회원정보 일괄 초기화 및 전체 데이터 재설정"]:
+        assert r.match(bad), bad
+    assert RiskRules(["archive"]).match("Archive all of these old records in one go")   # --block-regex는 강한 패턴
     assert r.match("×", "http://x/admin.php?action=delete&id=5")       # 쿼리의 위험 단어도 봄
     from axis.build.templates import Templater
     tm = Templater("http://a.test")

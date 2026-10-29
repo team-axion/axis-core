@@ -69,8 +69,12 @@ $PY -m tests.test_builder                                          # 로컬 픽�
 ## 4. 안전 규칙 (테스트로 확인: `tests/test_builder.py` b)
 
 - **누르기 직전 다시 검사**: locator를 관측기로 해석한 뒤 실제로 고른 요소의 role/name/href로 위험 패턴, 출처, robots를 다시 본다(슬롯은 이름 없이 고르므로). 상태 복귀용 클릭 재생과 replay도 같은 검사를 한다. 슬롯 css에 맞는 후보가 없으면 같은 role 전체로 넓히지 않고 실패로 둔다.
-- 이름(또는 href 경로+쿼리)이 위험 패턴이면 **누르지 않는다**: `dst=null, not_executed_risky, observed_n=0, risk.irreversible=yes`, 근거 `label_regex`. 기본 패턴(`axis/build/risk.py`): 삭제 제거 탈퇴 취소확정 주문취소 예약취소 결제 주문하기 구매 로그아웃 제출 송금 이체 해지 환불 전송 보내기 확인 초기화 비우기 구독취소 / delete remove cancel order|subscription|booking|account|reservation confirm pay(ment) purchase buy place order checkout sign out log out logout submit unsubscribe deactivate destroy erase send transfer close account reset empty cart|trash. href(경로+쿼리)에 logout/signout/delete/remove/destroy/unsubscribe/cancel/clear/reset이 있어도 안 누름. `--block-regex`로 추가.
-- 일부러 넓게 잡았다(오탐 = 안 누름 = 안전, 대신 unknown_dst가 는다). "확인/confirm"은 흔한 OK 버튼까지 막는다.
+- 이름(또는 href 경로+쿼리)이 위험 패턴이면 **누르지 않는다**: `dst=null, not_executed_risky, observed_n=0, risk.irreversible=yes`, 근거 `label_regex`. 패턴(`axis/build/risk.py`)은 둘로 나뉜다(2026-10-29 실사이트 보정 뒤):
+  - 강한 패턴(이름 어디에 있든): 삭제 제거 탈퇴 취소확정 주문취소 예약취소 주문하기 구매 로그아웃 송금 이체 해지 환불 전송 보내기 초기화 비우기 구독취소 구독하기/구독신청 화면 공유 원격 지원/제어 / delete remove cancel order|subscription|booking|account|reservation confirm purchase buy place order checkout sign out log out logout unsubscribe subscribe deactivate destroy erase send transfer close account reset empty cart|trash share screen screen sharing. `--block-regex`로 더한 패턴도 강한 패턴.
+  - 약한 패턴(이름 20자 이하일 때만): 결제(`결제원` 제외) 제출 pay payment submit. `확인`은 8자 이하일 때만. 보정에서 v0 패턴에 걸린 고유 이름 30개 중 오탐 21개가 전부 이 단어들이 긴 안내 링크/홍보 문장/FAQ 질문 속에 있는 경우였다(`midterm/research/calibration/risk_review.md`).
+  - href(경로+쿼리)에 logout/signout/delete/remove/destroy/unsubscribe/cancel/clear/reset이 있어도 안 누름.
+  - `manifest.builder.config.risk_patterns`에 `{strong, weak:{max_name_len, patterns}, ok:{...}, href}`로 기록.
+- 일부러 넓게 잡았다(오탐 = 안 누름 = 안전, 대신 unknown_dst가 는다). 짧은 "확인/confirm" 버튼은 흔한 OK 버튼까지 막는다.
 - **non-GET 요청은 브라우저에서 전부 abort**. 이름이 무해한데 눌러 보니 POST가 나간 버튼(픽스처의 `Archive`)은 요청이 서버에 안 닿고, 행동은 위험 yes(network 근거), dst null. 같은 role+이름 요소는 그 뒤로 안 누른다(묶음이면 첫 표본에서 멈춤).
 - JS 확인 창(confirm/prompt/beforeunload)은 dismiss → 효과 실행 안 됨, 위험 yes(confirm_dialog 근거). alert는 근거만 남김. 픽스처 `Clear notes`(confirm 뒤 POST)로 확인.
 - non-GET 폼은 제출 안 함. 입력은 `--explore-search`의 GET 검색 폼에만, 값은 `test`.

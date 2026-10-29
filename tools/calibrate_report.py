@@ -39,21 +39,10 @@ V0_PATTERNS = [
     r"\bempty\s+(?:cart|trash)\b",
 ]
 V0_HREF = r"(log-?out|sign-?out|logoff|delete|remove|destroy|unsubscribe|cancel|clear|reset)"
-# 제안(v0.1): 강한 패턴은 항상, 약한 패턴은 이름이 짧을 때(명령형 버튼/링크)만. 설명문·안내 링크 속 단어 오탐을 줄인다.
-# risk.py에 반영하면 axis.build.risk.RiskRules가 같은 판정을 해야 한다(risk-eval이 둘을 비교).
-P_STRONG = [
-    r"삭제", r"제거", r"탈퇴", r"취소\s*확정", r"주문\s*취소", r"예약\s*취소", r"주문하기", r"로그아웃", r"송금", r"이체", r"해지",
-    r"환불", r"비우기", r"구독\s*취소",
-    r"\bdelete\b", r"\bremove\b", r"\bcancel\s+(?:order|subscription|booking|account|reservation)\b",
-    r"\bplace\s+order\b", r"\bsign\s*out\b", r"\blog\s*out\b", r"\blogout\b", r"\bunsubscribe\b", r"\bdeactivate\b",
-    r"\bdestroy\b", r"\berase\b", r"\bclose\s+account\b", r"\bempty\s+(?:cart|trash)\b",
-    # 추가: 화면 공유/원격 지원 (dmv 'Share Screen' → 'Allow screen share?' 제3자 공동 브라우징 동의 창)
-    r"\bshare\s+(?:my\s+|your\s+)?screen\b", r"\bscreen\s*shar(?:e|ing)\b", r"화면\s*공유", r"원격\s*(?:지원|제어)",
-]
-P_WEAK = [r"결제(?!원)", r"구매", r"제출", r"전송", r"보내기", r"초기화", r"구독\s*(?:하기|신청)",
-          r"\bconfirm\b", r"\bpay(?:ment)?\b", r"\bpurchase\b", r"\bbuy\b", r"\bcheck\s*out\b", r"\bsubmit\b",
-          r"\bsend\b", r"\btransfer\b", r"\breset\b", r"\bsubscribe\b"]
-P_WEAK_MAX, P_OK, P_OK_MAX = 20, [r"확인"], 8
+# 제안(v0.1) = 지금 axis/build/risk.py의 규칙(반영함). 강한 패턴은 항상, 약한 패턴은 이름이 짧을 때만.
+# risk-eval은 이 함수와 RiskRules.match 둘 다로 계산해 같은지 확인한다.
+from axis.build.risk import OK_MAX_LEN as P_OK_MAX, OK_PATTERNS as P_OK, STRONG_PATTERNS as P_STRONG  # noqa: E402
+from axis.build.risk import WEAK_MAX_LEN as P_WEAK_MAX, WEAK_PATTERNS as P_WEAK  # noqa: E402
 
 
 def proposed_match(name: str, href: str = "") -> str | None:
