@@ -1,0 +1,66 @@
+"""관측 한 번 = Snap. 상태 키(url_template, ui_key), 시그니처, 요소 → Locator 변환."""
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from ._paths import models
+
+M = models
+
+
+@dataclass
+class Snap:
+    url: str
+    obs: dict
+    extras: dict           # {info: [per element], forms: [...]}
+    template: str
+
+    @property
+    def ui(self) -> "M.UIState":
+        u = self.obs["ui"]
+        return M.UIState(overlays=u["overlays"], expanded=u["expanded"], selected=u["selected"], current=u["current"])
+
+    @property
+    def key(self) -> tuple[str, str]:
+        return (self.template, self.ui.key())
+
+    @property
+    def signature(self) -> "M.Signature":
+        s = self.obs["signature"]
+        return M.Signature(skeleton_hash=s["skeleton_hash"], features=s["features"], parts=s.get("parts") or {},
+                           part_features=s.get("part_features") or {})
+
+    @property
+    def elements(self) -> list[dict]:
+        return self.obs["elements"]
+
+    def extra(self, el: dict) -> dict:
+        return self.extras["info"][el["i"]]
+
+    @property
+    def integrity_ok(self) -> bool:
+        return bool(self.obs.get("integrity", {}).get("ok", True))
+
+
+def locator_of(el: dict) -> "M.Locator":
+    return M.Locator(role=el.get("role"), name=el.get("name") or "", name_match="masked",
+                     within=[M.LandmarkStep(role=w["role"], name=w.get("name") or None) for w in el["within"]],
+                     nth=el["nth"], css=el.get("css"), xpath=el.get("xpath"), frame_path=el.get("frame_path") or [])
+
+
+def slot_locator(el: dict) -> "M.Locator":
+    """collection_item 슬롯: 같은 within + role, 이름은 런타임에 param_slot으로 묶는다."""
+    return M.Locator(role=el.get("role"), name=None, name_match="slot",
+                     within=[M.LandmarkStep(role=w["role"], name=w.get("name") or None) for w in el["within"]],
+                     nth=0, css=el.get("css"), frame_path=el.get("frame_path") or [])
+
+
+def loc_json(loc: "M.Locator") -> dict:
+    """관측기 resolve()에 넘기는 형태."""
+    return loc.model_dump(mode="json", exclude_none=True)
+
+
+def flags(el: dict) -> str:
+    """요소 정체성에 넣는 상태(펼침/선택/눌림/체크). 같은 키라도 상태가 바뀌면 다른 행동(닫기, 탭 되돌리기)."""
+    st = el.get("states") or {}
+    return ",".join(f"{k}={st[k]}" for k in ("expanded", "selected", "pressed", "checked") if k in st)

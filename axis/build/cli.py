@@ -1,0 +1,52 @@
+"""python -m axis.build --url <start_url> --site <site_id> --out <maps_root> [...]"""
+from __future__ import annotations
+
+import argparse
+import sys
+
+from .build import build_graph, summary
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="python -m axis.build", description="AXIS click-BFS builder v0 (axis-graph/1)")
+    ap.add_argument("--url", required=True, help="start URL (entry state)")
+    ap.add_argument("--site", required=True, help="site id (maps/<site>/...)")
+    ap.add_argument("--out", required=True, help="maps root directory")
+    ap.add_argument("--depth", type=int, default=2)
+    ap.add_argument("--max-states", type=int, default=150)
+    ap.add_argument("--max-clicks", type=int, default=400)
+    ap.add_argument("--max-wall-s", type=float, default=1800, help="wall-clock cap in seconds")
+    ap.add_argument("--loads", type=int, default=3, help="fresh loads per URL-reachable state for stability")
+    ap.add_argument("--stability-threshold", type=float, default=0.8)
+    ap.add_argument("--delay-ms", type=int, default=300, help="polite delay before each navigation/click")
+    ap.add_argument("--quiet-ms", type=int, default=500, help="wait-for-stability quiet window (DOM + network)")
+    ap.add_argument("--max-wait-ms", type=int, default=8000, help="wait-for-stability cap")
+    g = ap.add_mutually_exclusive_group()
+    g.add_argument("--headless", dest="headless", action="store_true", default=True)
+    g.add_argument("--headed", dest="headless", action="store_false")
+    ap.add_argument("--block-regex", action="append", default=[], help="extra destructive-name regex (repeatable)")
+    ap.add_argument("--seed", type=int, default=0)
+    r = ap.add_mutually_exclusive_group()
+    r.add_argument("--respect-robots", dest="robots", action="store_true", default=None,
+                   help="honor robots.txt (default: on for non-localhost hosts)")
+    r.add_argument("--ignore-robots", dest="robots", action="store_false")
+    ap.add_argument("--explore-search", action="store_true", help="type 'test' into GET search forms and submit")
+    ap.add_argument("--block-media", action="store_true", help="abort image/media/font requests")
+    ap.add_argument("--account-role", default="anon")
+    ap.add_argument("--activate", action="store_true", help="write maps/<site>/ACTIVE if validation has 0 errors")
+    ap.add_argument("--quiet", action="store_true", help="less progress output")
+    a = ap.parse_args(argv)
+    res = build_graph(a.url, a.site, a.out, depth=a.depth, max_states=a.max_states, max_clicks=a.max_clicks,
+                      loads=a.loads, stability_threshold=a.stability_threshold, delay_ms=a.delay_ms,
+                      headless=a.headless, block_regex=a.block_regex, seed=a.seed, respect_robots=a.robots,
+                      explore_search=a.explore_search, activate=a.activate, block_media=a.block_media,
+                      max_wall_s=a.max_wall_s, quiet_ms=a.quiet_ms, max_wait_ms=a.max_wait_ms,
+                      account_role=a.account_role, log=(lambda *_: None) if a.quiet else print)
+    print(summary(res))
+    for e in res.metrics["validator_errors"]:
+        print("ERROR", e)
+    return 0 if res.report.ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
