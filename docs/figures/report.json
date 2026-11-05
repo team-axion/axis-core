@@ -1,0 +1,662 @@
+{
+ "govuk": {
+  "figures": {
+   "overview": {
+    "texts": 110,
+    "overlaps": 0,
+    "out_of_bounds": 0,
+    "overflow": 0,
+    "min_font": 14,
+    "svg": "govuk/overview.svg",
+    "png": "govuk/overview.png",
+    "size": [
+     1920,
+     1080
+    ]
+   },
+   "state_card": {
+    "texts": 126,
+    "overlaps": 0,
+    "out_of_bounds": 0,
+    "overflow": 0,
+    "min_font": 14,
+    "svg": "govuk/state_card.svg",
+    "png": "govuk/state_card.png",
+    "size": [
+     1920,
+     1080
+    ]
+   },
+   "trace": {
+    "texts": 69,
+    "overlaps": 0,
+    "out_of_bounds": 0,
+    "overflow": 0,
+    "min_font": 14,
+    "svg": "govuk/trace.svg",
+    "png": "govuk/trace.png",
+    "size": [
+     1920,
+     1080
+    ]
+   },
+   "before_after": {
+    "texts": 54,
+    "overlaps": 0,
+    "out_of_bounds": 0,
+    "overflow": 0,
+    "min_font": 14,
+    "svg": "before_after.svg",
+    "png": "before_after.png",
+    "size": [
+     1920,
+     1080
+    ]
+   }
+  },
+  "card_state": "s_df53cddef7",
+  "route": null,
+  "trace_note": null,
+  "stats": {
+   "states": 11,
+   "actions": 373,
+   "actions_by_kind": {
+    "click": 362,
+    "type": 4,
+    "submit": 7
+   },
+   "unknown_dst": 323,
+   "off_site": 33,
+   "unknown_dst_rate_excl_off_site": 0.8529,
+   "reachable": 11,
+   "inferred": 362,
+   "in_place": 6,
+   "risk": {
+    "yes": 22,
+    "no": 101,
+    "unknown": 250
+   },
+   "wall_s": 89.14,
+   "clicks": 12,
+   "page_loads": 31,
+   "llm_calls": 0,
+   "aggregated_edges": 44,
+   "builder": "click-bfs",
+   "build_metrics": true
+  }
+ },
+ "sauce": {
+  "figures": {
+   "overview": {
+    "texts": 110,
+    "overlaps": 0,
+    "out_of_bounds": 0,
+    "overflow": 0,
+    "min_font": 14,
+    "svg": "sauce/overview.svg",
+    "png": "sauce/overview.png",
+    "size": [
+     1920,
+     1080
+    ]
+   },
+   "state_card": {
+    "texts": 126,
+    "overlaps": 0,
+    "out_of_bounds": 0,
+    "overflow": 0,
+    "min_font": 14,
+    "svg": "sauce/state_card.svg",
+    "png": "sauce/state_card.png",
+    "size": [
+     1920,
+     1080
+    ]
+   },
+   "trace": {
+    "texts": 48,
+    "overlaps": 0,
+    "out_of_bounds": 0,
+    "overflow": 0,
+    "min_font": 14,
+    "svg": "sauce/trace.svg",
+    "png": "sauce/trace.png",
+    "size": [
+     1920,
+     1080
+    ]
+   }
+  },
+  "card_state": "s_73a409a3f0",
+  "route": null,
+  "trace_note": null,
+  "stats": {
+   "states": 8,
+   "actions": 249,
+   "actions_by_kind": {
+    "click": 223,
+    "type": 14,
+    "select": 1,
+    "submit": 11
+   },
+   "unknown_dst": 105,
+   "off_site": 64,
+   "unknown_dst_rate_excl_off_site": 0.2216,
+   "reachable": 8,
+   "inferred": 231,
+   "in_place": 52,
+   "risk": {
+    "no": 208,
+    "yes": 16,
+    "unknown": 25
+   },
+   "wall_s": 277.11,
+   "clicks": 18,
+   "page_loads": 29,
+   "llm_calls": 0,
+   "aggregated_edges": 50,
+   "builder": "click-bfs",
+   "build_metrics": true
+  }
+ },
+ "dmv": {
+  "figures": {
+   "overview": {
+    "texts": 131,
+    "overlaps": 0,
+    "out_of_bounds": 0,
+    "overflow": 0,
+    "min_font": 14,
+    "svg": "dmv/overview.svg",
+    "png": "dmv/overview.png",
+    "size": [
+     1920,
+     1080
+    ]
+   },
+   "state_card": {
+    "texts": 126,
+    "overlaps": 0,
+    "out_of_bounds": 0,
+    "overflow": 0,
+    "min_font": 14,
+    "svg": "dmv/state_card.svg",
+    "png": "dmv/state_card.png",
+    "size": [
+     1920,
+     1080
+    ]
+   },
+   "trace": {
+    "texts": 76,
+    "overlaps": 0,
+    "out_of_bounds": 0,
+    "overflow": 0,
+    "min_font": 14,
+    "svg": "dmv/trace.svg",
+    "png": "dmv/trace.png",
+    "size": [
+     1920,
+     1080
+    ]
+   }
+  },
+  "card_state": "s_b6e9d009a0",
+  "route": null,
+  "trace_note": null,
+  "stats": {
+   "states": 12,
+   "actions": 345,
+   "actions_by_kind": {
+    "click": 318,
+    "type": 14,
+    "select": 1,
+    "submit": 12
+   },
+   "unknown_dst": 250,
+   "off_site": 69,
+   "unknown_dst_rate_excl_off_site": 0.6558,
+   "reachable": 12,
+   "inferred": 322,
+   "in_place": 38,
+   "risk": {
+    "no": 235,
+    "yes": 27,
+    "unknown": 83
+   },
+   "wall_s": 219.22,
+   "clicks": 25,
+   "page_loads": 35,
+   "llm_calls": 0,
+   "aggregated_edges": 50,
+   "builder": "click-bfs",
+   "build_metrics": true
+  }
+ },
+ "datago": {
+  "figures": {
+   "overview": {
+    "texts": 117,
+    "overlaps": 0,
+    "out_of_bounds": 0,
+    "overflow": 0,
+    "min_font": 14,
+    "svg": "datago/overview.svg",
+    "png": "datago/overview.png",
+    "size": [
+     1920,
+     1080
+    ]
+   },
+   "state_card": {
+    "texts": 128,
+    "overlaps": 0,
+    "out_of_bounds": 0,
+    "overflow": 0,
+    "min_font": 14,
+    "svg": "datago/state_card.svg",
+    "png": "datago/state_card.png",
+    "size": [
+     1920,
+     1080
+    ]
+   },
+   "trace": {
+    "texts": 76,
+    "overlaps": 0,
+    "out_of_bounds": 0,
+    "overflow": 0,
+    "min_font": 14,
+    "svg": "datago/trace.svg",
+    "png": "datago/trace.png",
+    "size": [
+     1920,
+     1080
+    ]
+   }
+  },
+  "card_state": "s_f932ffcb42",
+  "route": null,
+  "trace_note": null,
+  "stats": {
+   "states": 12,
+   "actions": 701,
+   "actions_by_kind": {
+    "click": 697,
+    "type": 4
+   },
+   "unknown_dst": 650,
+   "off_site": 318,
+   "unknown_dst_rate_excl_off_site": 0.8668,
+   "reachable": 12,
+   "inferred": 674,
+   "in_place": 36,
+   "risk": {
+    "unknown": 226,
+    "no": 453,
+    "yes": 22
+   },
+   "wall_s": 154.27,
+   "clicks": 28,
+   "page_loads": 40,
+   "llm_calls": 0,
+   "aggregated_edges": 11,
+   "builder": "click-bfs",
+   "build_metrics": true
+  }
+ },
+ "konkuk": {
+  "figures": {
+   "overview": {
+    "texts": 83,
+    "overlaps": 0,
+    "out_of_bounds": 0,
+    "overflow": 0,
+    "min_font": 14,
+    "svg": "konkuk/overview.svg",
+    "png": "konkuk/overview.png",
+    "size": [
+     1920,
+     1080
+    ]
+   },
+   "state_card": {
+    "texts": 127,
+    "overlaps": 0,
+    "out_of_bounds": 0,
+    "overflow": 0,
+    "min_font": 14,
+    "svg": "konkuk/state_card.svg",
+    "png": "konkuk/state_card.png",
+    "size": [
+     1920,
+     1080
+    ]
+   },
+   "trace": {
+    "texts": 28,
+    "overlaps": 0,
+    "out_of_bounds": 0,
+    "overflow": 0,
+    "min_font": 14,
+    "svg": "konkuk/trace.svg",
+    "png": "konkuk/trace.png",
+    "size": [
+     1920,
+     1080
+    ]
+   }
+  },
+  "card_state": "s_367ae6fdd9",
+  "route": null,
+  "trace_note": null,
+  "stats": {
+   "states": 4,
+   "actions": 216,
+   "actions_by_kind": {
+    "click": 200,
+    "type": 4,
+    "select": 12
+   },
+   "unknown_dst": 162,
+   "off_site": 48,
+   "unknown_dst_rate_excl_off_site": 0.6786,
+   "reachable": 4,
+   "inferred": 194,
+   "in_place": 42,
+   "risk": {
+    "no": 102,
+    "yes": 11,
+    "unknown": 103
+   },
+   "wall_s": 383.46,
+   "clicks": 23,
+   "page_loads": 19,
+   "llm_calls": 0,
+   "aggregated_edges": 10,
+   "builder": "click-bfs",
+   "build_metrics": true
+  }
+ },
+ "mini-admin": {
+  "figures": {
+   "overview": {
+    "texts": 133,
+    "overlaps": 0,
+    "out_of_bounds": 0,
+    "overflow": 0,
+    "min_font": 14,
+    "svg": "mini-admin/overview.svg",
+    "png": "mini-admin/overview.png",
+    "size": [
+     1920,
+     1080
+    ]
+   },
+   "state_card": {
+    "texts": 126,
+    "overlaps": 0,
+    "out_of_bounds": 0,
+    "overflow": 0,
+    "min_font": 14,
+    "svg": "mini-admin/state_card.svg",
+    "png": "mini-admin/state_card.png",
+    "size": [
+     1920,
+     1080
+    ]
+   },
+   "trace": {
+    "texts": 78,
+    "overlaps": 0,
+    "out_of_bounds": 0,
+    "overflow": 0,
+    "min_font": 14,
+    "svg": "mini-admin/trace.svg",
+    "png": "mini-admin/trace.png",
+    "size": [
+     1920,
+     1080
+    ]
+   },
+   "route": {
+    "texts": 111,
+    "overlaps": 0,
+    "out_of_bounds": 0,
+    "overflow": 0,
+    "min_font": 14,
+    "svg": "mini-admin/route.svg",
+    "png": "mini-admin/route.png",
+    "size": [
+     1920,
+     1080
+    ]
+   }
+  },
+  "card_state": "s_63a62868d3",
+  "route": {
+   "query": "주문 취소하고 싶어",
+   "goal": {
+    "state_id": null,
+    "action_id": "a_dc1482c9ad"
+   },
+   "steps": [
+    "a_6ceeca0ee9",
+    "a_f89cef5832",
+    "a_dc1482c9ad"
+   ],
+   "ends_irreversible": true
+  },
+  "trace_note": null,
+  "stats": {
+   "states": 13,
+   "actions": 194,
+   "actions_by_kind": {
+    "click": 163,
+    "type": 15,
+    "select": 2,
+    "submit": 14
+   },
+   "unknown_dst": 48,
+   "off_site": 26,
+   "unknown_dst_rate_excl_off_site": 0.131,
+   "reachable": 13,
+   "inferred": 166,
+   "in_place": 31,
+   "risk": {
+    "no": 188,
+    "unknown": 1,
+    "yes": 5
+   },
+   "wall_s": 49.59,
+   "clicks": 31,
+   "page_loads": 48,
+   "llm_calls": 0,
+   "aggregated_edges": 96,
+   "builder": "click-bfs",
+   "build_metrics": true
+  }
+ },
+ "govuk-demo": {
+  "figures": {
+   "overview": {
+    "texts": 110,
+    "overlaps": 0,
+    "out_of_bounds": 0,
+    "overflow": 0,
+    "min_font": 14,
+    "svg": "govuk-demo/overview.svg",
+    "png": "govuk-demo/overview.png",
+    "size": [
+     1920,
+     1080
+    ]
+   },
+   "state_card": {
+    "texts": 126,
+    "overlaps": 0,
+    "out_of_bounds": 0,
+    "overflow": 0,
+    "min_font": 14,
+    "svg": "govuk-demo/state_card.svg",
+    "png": "govuk-demo/state_card.png",
+    "size": [
+     1920,
+     1080
+    ]
+   },
+   "trace": {
+    "texts": 69,
+    "overlaps": 0,
+    "out_of_bounds": 0,
+    "overflow": 0,
+    "min_font": 14,
+    "svg": "govuk-demo/trace.svg",
+    "png": "govuk-demo/trace.png",
+    "size": [
+     1920,
+     1080
+    ]
+   },
+   "route": {
+    "texts": 83,
+    "overlaps": 0,
+    "out_of_bounds": 0,
+    "overflow": 0,
+    "min_font": 14,
+    "svg": "govuk-demo/route.svg",
+    "png": "govuk-demo/route.png",
+    "size": [
+     1920,
+     1080
+    ]
+   }
+  },
+  "card_state": "s_df53cddef7",
+  "route": {
+   "query": "연금 얼마 받는지 알고 싶어",
+   "goal": {
+    "state_id": "s_ce299672a8",
+    "action_id": null
+   },
+   "steps": [
+    "a_0e26f1b725"
+   ],
+   "ends_irreversible": false
+  },
+  "trace_note": null,
+  "stats": {
+   "states": 11,
+   "actions": 373,
+   "actions_by_kind": {
+    "click": 362,
+    "type": 4,
+    "submit": 7
+   },
+   "unknown_dst": 323,
+   "off_site": 33,
+   "unknown_dst_rate_excl_off_site": 0.8529,
+   "reachable": 11,
+   "inferred": 362,
+   "in_place": 6,
+   "risk": {
+    "yes": 22,
+    "no": 101,
+    "unknown": 250
+   },
+   "wall_s": 89.14,
+   "clicks": 12,
+   "page_loads": 31,
+   "llm_calls": 0,
+   "aggregated_edges": 44,
+   "builder": "click-bfs",
+   "build_metrics": true
+  }
+ },
+ "demo-shop": {
+  "figures": {
+   "overview": {
+    "texts": 78,
+    "overlaps": 0,
+    "out_of_bounds": 0,
+    "overflow": 0,
+    "min_font": 14,
+    "svg": "demo-shop/overview.svg",
+    "png": "demo-shop/overview.png",
+    "size": [
+     1920,
+     1080
+    ]
+   },
+   "state_card": {
+    "texts": 82,
+    "overlaps": 0,
+    "out_of_bounds": 0,
+    "overflow": 0,
+    "min_font": 14,
+    "svg": "demo-shop/state_card.svg",
+    "png": "demo-shop/state_card.png",
+    "size": [
+     1920,
+     1080
+    ]
+   },
+   "route": {
+    "texts": 59,
+    "overlaps": 0,
+    "out_of_bounds": 0,
+    "overflow": 0,
+    "min_font": 14,
+    "svg": "demo-shop/route.svg",
+    "png": "demo-shop/route.png",
+    "size": [
+     1920,
+     1080
+    ]
+   }
+  },
+  "card_state": "s_df53cddef7",
+  "route": {
+   "query": "주문 취소",
+   "goal": {
+    "state_id": null,
+    "action_id": "a_6241e7ceaf"
+   },
+   "steps": [
+    "a_90e26b7615",
+    "a_2020b61763",
+    "a_d3266e24cf",
+    "a_6241e7ceaf"
+   ],
+   "ends_irreversible": true
+  },
+  "trace_note": "builder.method=manual (손으로 만든 예시) → 탐색 순서 없음, 그림 생략",
+  "stats": {
+   "states": 7,
+   "actions": 13,
+   "actions_by_kind": {
+    "click": 9,
+    "type": 1,
+    "select": 1,
+    "submit": 2
+   },
+   "unknown_dst": 2,
+   "off_site": 1,
+   "unknown_dst_rate_excl_off_site": 0.0833,
+   "reachable": 7,
+   "inferred": 1,
+   "in_place": 2,
+   "risk": {
+    "no": 12,
+    "yes": 1
+   },
+   "wall_s": 0.0,
+   "clicks": 0,
+   "page_loads": 0,
+   "llm_calls": 0,
+   "aggregated_edges": 9,
+   "builder": "manual",
+   "build_metrics": false
+  }
+ }
+}

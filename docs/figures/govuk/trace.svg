@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic','Nanum Gothic',sans-serif">
+<defs><marker id="ar-blue" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#1D5FD6"/></marker><marker id="ar-grey" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#AEB6C2"/></marker><marker id="ar-red" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#D1302A"/></marker><marker id="ar-ink" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#5B6474"/></marker></defs>
+<rect width="1920" height="1080" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="30" font-weight="700" fill="#1F2937">govuk — 빌더가 상태를 찾은 순서 (click-BFS)</text>
+<text x="40" y="84" font-size="16" fill="#5B6474">govuk-20261029-fab69f · depth=1 · loads/page=3 · 출처: 빌드 로그 log_base1.txt ('+ state #k' 줄 11개, 상태 수와 일치)</text>
+<text x="40" y="175" font-size="16" font-weight="700" fill="#5B6474">d0</text>
+<text x="40" y="365" font-size="16" font-weight="700" fill="#5B6474">d1</text>
+<path d="M191.1,170 C262.3,170 327.3,227 327.3,336" fill="none" stroke="#8FB0EA" stroke-width="2.2" marker-end="url(#ar-blue)"/>
+<path d="M191.1,170 C333.5,170 485.5,227 485.5,336" fill="none" stroke="#8FB0EA" stroke-width="2.2" marker-end="url(#ar-blue)"/>
+<path d="M191.1,170 C404.6,170 643.6,227 643.6,336" fill="none" stroke="#8FB0EA" stroke-width="2.2" marker-end="url(#ar-blue)"/>
+<path d="M191.1,170 C475.8,170 801.8,227 801.8,336" fill="none" stroke="#8FB0EA" stroke-width="2.2" marker-end="url(#ar-blue)"/>
+<path d="M191.1,170 C547,170 960,227 960,336" fill="none" stroke="#8FB0EA" stroke-width="2.2" marker-end="url(#ar-blue)"/>
+<path d="M191.1,170 C618.2,170 1118.2,227 1118.2,336" fill="none" stroke="#8FB0EA" stroke-width="2.2" marker-end="url(#ar-blue)"/>
+<path d="M191.1,170 C689.4,170 1276.4,227 1276.4,336" fill="none" stroke="#8FB0EA" stroke-width="2.2" marker-end="url(#ar-blue)"/>
+<path d="M191.1,170 C760.5,170 1434.5,227 1434.5,336" fill="none" stroke="#8FB0EA" stroke-width="2.2" marker-end="url(#ar-blue)"/>
+<path d="M191.1,170 C831.7,170 1592.7,227 1592.7,336" fill="none" stroke="#8FB0EA" stroke-width="2.2" marker-end="url(#ar-blue)"/>
+<path d="M191.1,170 C902.9,170 1750.9,227 1750.9,336" fill="none" stroke="#8FB0EA" stroke-width="2.2" marker-end="url(#ar-blue)"/>
+<circle cx="169.1" cy="170" r="22" fill="#1D5FD6" stroke="#fff" stroke-width="2"/>
+<text x="169.1" y="175" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">0</text>
+<text x="169.1" y="214" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Welcome to GOV.UK</text>
+<text x="169.1" y="234" font-size="14" fill="#5B6474" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">/</text>
+<circle cx="327.3" cy="360" r="22" fill="#3F6FC9" stroke="#fff" stroke-width="2"/>
+<text x="327.3" y="365" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="327.3" y="404" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Cookies on GOV.UK</text>
+<text x="327.3" y="424" font-size="14" fill="#5B6474" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">/help/*</text>
+<circle cx="485.5" cy="360" r="22" fill="#3F6FC9" stroke="#fff" stroke-width="2"/>
+<text x="485.5" y="365" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="485.5" y="404" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Welcome to GOV.UK ·</text>
+<text x="485.5" y="424" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">펼침 Hide navigatio…</text>
+<text x="485.5" y="444" font-size="14" fill="#5B6474" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">/</text>
+<circle cx="643.6" cy="360" r="22" fill="#3F6FC9" stroke="#fff" stroke-width="2"/>
+<text x="643.6" y="365" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="643.6" y="404" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Welcome to GOV.UK ·</text>
+<text x="643.6" y="424" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">펼침 Hide search me…</text>
+<text x="643.6" y="444" font-size="14" fill="#5B6474" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">/</text>
+<circle cx="801.8" cy="360" r="22" fill="#3F6FC9" stroke="#fff" stroke-width="2"/>
+<text x="801.8" y="365" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="801.8" y="404" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">HMRC online</text>
+<text x="801.8" y="424" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">services: sign in or…</text>
+<text x="801.8" y="444" font-size="14" fill="#5B6474" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">/*</text>
+<circle cx="960" cy="360" r="22" fill="#3F6FC9" stroke="#fff" stroke-width="2"/>
+<text x="960" y="365" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<text x="960" y="404" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">eVisas: access and</text>
+<text x="960" y="424" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">use your online im…</text>
+<text x="960" y="444" font-size="14" fill="#5B6474" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">/evisa</text>
+<circle cx="1118.2" cy="360" r="22" fill="#3F6FC9" stroke="#fff" stroke-width="2"/>
+<text x="1118.2" y="365" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<text x="1118.2" y="404" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Check your State</text>
+<text x="1118.2" y="424" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Pension forecast</text>
+<text x="1118.2" y="444" font-size="14" fill="#5B6474" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">/check-state-pension</text>
+<circle cx="1276.4" cy="360" r="22" fill="#3F6FC9" stroke="#fff" stroke-width="2"/>
+<text x="1276.4" y="365" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+<text x="1276.4" y="404" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Benefits</text>
+<text x="1276.4" y="424" font-size="14" fill="#5B6474" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">/browse/*</text>
+<circle cx="1434.5" cy="360" r="22" fill="#3F6FC9" stroke="#fff" stroke-width="2"/>
+<text x="1434.5" y="365" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">8</text>
+<text x="1434.5" y="404" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Budget 2026</text>
+<text x="1434.5" y="424" font-size="14" fill="#5B6474" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">/government/*/*</text>
+<circle cx="1592.7" cy="360" r="22" fill="#3F6FC9" stroke="#fff" stroke-width="2"/>
+<text x="1592.7" y="365" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">9</text>
+<text x="1592.7" y="404" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Find a job</text>
+<text x="1592.7" y="424" font-size="14" fill="#5B6474" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">/find-a-job</text>
+<circle cx="1750.9" cy="360" r="22" fill="#3F6FC9" stroke="#fff" stroke-width="2"/>
+<text x="1750.9" y="365" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">10</text>
+<text x="1750.9" y="404" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Download the</text>
+<text x="1750.9" y="424" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">GOV.UK app</text>
+<text x="1750.9" y="444" font-size="14" fill="#5B6474" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">/guidance/*</text>
+<text x="336.3" y="330" font-size="14" fill="#1D5FD6" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">‘View cookies’</text>
+<text x="494.5" y="330" font-size="14" fill="#1D5FD6" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">‘Show navigation me…</text>
+<text x="652.6" y="330" font-size="14" fill="#1D5FD6" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">‘Show search menu’</text>
+<text x="810.8" y="330" font-size="14" fill="#1D5FD6" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">‘‹page_item›’</text>
+<text x="969" y="330" font-size="14" fill="#1D5FD6" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">‘eVisas: access and u…</text>
+<text x="1127.2" y="330" font-size="14" fill="#1D5FD6" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">‘Check your State Pe…</text>
+<text x="1285.4" y="330" font-size="14" fill="#1D5FD6" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">‘‹browse_item›’</text>
+<text x="1443.5" y="330" font-size="14" fill="#1D5FD6" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">‘Budget 2026’</text>
+<text x="1601.7" y="330" font-size="14" fill="#1D5FD6" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">‘Find a job’</text>
+<text x="1759.9" y="330" font-size="14" fill="#1D5FD6" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">‘Get the GOV.UK app’</text>
+<text x="40" y="512" font-size="16" font-weight="700" fill="#1F2937">상태마다 기록한 행동 수 (발견 순서대로)</text>
+<rect x="323.4" y="498" width="18" height="18" rx="3" fill="#1D5FD6" stroke="#1D5FD6" stroke-width="1.2"/>
+<text x="349.4" y="512" font-size="15" fill="#5B6474">눌러 봐서 도착 앎</text>
+<rect x="480.1" y="498" width="18" height="18" rx="3" fill="#AEB6C2" stroke="#AEB6C2" stroke-width="1.2"/>
+<text x="506.1" y="512" font-size="15" fill="#5B6474">추론(눌러 보지 않음)</text>
+<rect x="655.3" y="498" width="18" height="18" rx="3" fill="#fff" stroke="#8A94A6" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="681.3" y="512" font-size="15" fill="#5B6474">도착 모름</text>
+<rect x="134.1" y="857.3" width="70" height="110.7" rx="3" fill="#1D5FD6" stroke="#1D5FD6" stroke-width="1.2"/>
+<rect x="134.1" y="847.1" width="70" height="8.2" rx="3" fill="#AEB6C2" stroke="#AEB6C2" stroke-width="1.2"/>
+<rect x="134.1" y="601.2" width="70" height="243.9" rx="3" fill="#fff" stroke="#8A94A6" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="169.1" y="593.2" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle">36</text>
+<rect x="292.3" y="959.8" width="70" height="8.2" rx="3" fill="#AEB6C2" stroke="#AEB6C2" stroke-width="1.2"/>
+<rect x="292.3" y="754.9" width="70" height="202.9" rx="3" fill="#fff" stroke="#8A94A6" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="327.3" y="746.9" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle">21</text>
+<rect x="450.5" y="867.6" width="70" height="100.4" rx="3" fill="#AEB6C2" stroke="#AEB6C2" stroke-width="1.2"/>
+<rect x="450.5" y="570.5" width="70" height="295.1" rx="3" fill="#fff" stroke="#8A94A6" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="485.5" y="562.5" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle">39</text>
+<rect x="608.6" y="857.3" width="70" height="110.7" rx="3" fill="#AEB6C2" stroke="#AEB6C2" stroke-width="1.2"/>
+<rect x="608.6" y="580.7" width="70" height="274.6" rx="3" fill="#fff" stroke="#8A94A6" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="643.6" y="572.7" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle">38</text>
+<rect x="766.8" y="939.3" width="70" height="28.7" rx="3" fill="#AEB6C2" stroke="#AEB6C2" stroke-width="1.2"/>
+<rect x="766.8" y="591" width="70" height="346.3" rx="3" fill="#fff" stroke="#8A94A6" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="801.8" y="583" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle">37</text>
+<rect x="925" y="949.5" width="70" height="18.5" rx="3" fill="#AEB6C2" stroke="#AEB6C2" stroke-width="1.2"/>
+<rect x="925" y="601.2" width="70" height="346.3" rx="3" fill="#fff" stroke="#8A94A6" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="960" y="593.2" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle">36</text>
+<rect x="1083.2" y="939.3" width="70" height="28.7" rx="3" fill="#AEB6C2" stroke="#AEB6C2" stroke-width="1.2"/>
+<rect x="1083.2" y="550" width="70" height="387.3" rx="3" fill="#fff" stroke="#8A94A6" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="1118.2" y="542" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle">41</text>
+<rect x="1241.4" y="949.5" width="70" height="18.5" rx="3" fill="#AEB6C2" stroke="#AEB6C2" stroke-width="1.2"/>
+<rect x="1241.4" y="703.7" width="70" height="243.9" rx="3" fill="#fff" stroke="#8A94A6" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="1276.4" y="695.7" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle">26</text>
+<rect x="1399.5" y="949.5" width="70" height="18.5" rx="3" fill="#AEB6C2" stroke="#AEB6C2" stroke-width="1.2"/>
+<rect x="1399.5" y="724.1" width="70" height="223.4" rx="3" fill="#fff" stroke="#8A94A6" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="1434.5" y="716.1" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle">24</text>
+<rect x="1557.7" y="949.5" width="70" height="18.5" rx="3" fill="#AEB6C2" stroke="#AEB6C2" stroke-width="1.2"/>
+<rect x="1557.7" y="611.5" width="70" height="336" rx="3" fill="#fff" stroke="#8A94A6" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="1592.7" y="603.5" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle">35</text>
+<rect x="1715.9" y="949.5" width="70" height="18.5" rx="3" fill="#AEB6C2" stroke="#AEB6C2" stroke-width="1.2"/>
+<rect x="1715.9" y="560.2" width="70" height="387.3" rx="3" fill="#fff" stroke="#8A94A6" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="1750.9" y="552.2" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle">40</text>
+<line x1="60" y1="972" x2="1860" y2="972" stroke="#CBD2DC" stroke-width="1.5"/>
+<text x="40" y="1052" font-size="15" fill="#5B6474">로그 기준: 확장 11번, 끝났을 때 상태 11 · 기록 행동 373 · 클릭 12 · 페이지 로드 31. 클릭은 시작 화면 확장 때만 늘어남(depth=1이라 d1 상태는 요소만 기록).</text>
+</svg>

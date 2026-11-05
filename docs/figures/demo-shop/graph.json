@@ -1,0 +1,605 @@
+{
+ "format": "axis-viz/1",
+ "site": "demo-shop",
+ "version_id": "v0",
+ "base_url": "http://localhost:7770",
+ "builder": "manual",
+ "created_at": "2026-10-29T12:00:00+00:00",
+ "stats": {
+  "states": 7,
+  "actions": 13,
+  "actions_by_kind": {
+   "click": 9,
+   "type": 1,
+   "select": 1,
+   "submit": 2
+  },
+  "unknown_dst": 2,
+  "off_site": 1,
+  "unknown_dst_rate_excl_off_site": 0.0833,
+  "reachable": 7,
+  "inferred": 1,
+  "in_place": 2,
+  "risk": {
+   "no": 12,
+   "yes": 1
+  },
+  "wall_s": 0.0,
+  "clicks": 0,
+  "page_loads": 0,
+  "llm_calls": 0,
+  "aggregated_edges": 9,
+  "builder": "manual",
+  "build_metrics": false
+ },
+ "width": 1920,
+ "height": 1080,
+ "graph_right": 1325.5895198917178,
+ "nodes": [
+  {
+   "id": "s_df53cddef7",
+   "label": "Home Page",
+   "title": "Home Page",
+   "url": "/",
+   "ui": [],
+   "entry": true,
+   "depth": 0,
+   "x": 66.0,
+   "cy": 578.0,
+   "w": 177.6,
+   "h": 62,
+   "r": 26.0,
+   "n_actions": 6,
+   "in_place": 1,
+   "risky": 0,
+   "unknown": {
+    "off_site": 1
+   },
+   "volatile": [
+    "main>region:Recommended for you"
+   ]
+  },
+  {
+   "id": "s_697569e049",
+   "label": "Search results",
+   "title": "Search results",
+   "url": "/catalogsearch/result/?q=*",
+   "ui": [],
+   "entry": false,
+   "depth": 1,
+   "x": 354.1,
+   "cy": 440.0,
+   "w": 224.8,
+   "h": 62,
+   "r": 20.5,
+   "n_actions": 2,
+   "in_place": 1,
+   "risky": 0,
+   "unknown": {},
+   "volatile": []
+  },
+  {
+   "id": "s_d2de2452c9",
+   "label": "Product page",
+   "title": "Product page",
+   "url": "/*.html",
+   "ui": [],
+   "entry": false,
+   "depth": 1,
+   "x": 354.1,
+   "cy": 532.0,
+   "w": 224.8,
+   "h": 62,
+   "r": 13.0,
+   "n_actions": 0,
+   "in_place": 0,
+   "risky": 0,
+   "unknown": {},
+   "volatile": []
+  },
+  {
+   "id": "s_77512885a5",
+   "label": "My Account",
+   "title": "My Account",
+   "url": "/customer/account/",
+   "ui": [],
+   "entry": false,
+   "depth": 1,
+   "x": 354.1,
+   "cy": 624.0,
+   "w": 224.8,
+   "h": 62,
+   "r": 18.3,
+   "n_actions": 1,
+   "in_place": 0,
+   "risky": 0,
+   "unknown": {},
+   "volatile": []
+  },
+  {
+   "id": "s_939a3b1f9a",
+   "label": "My Orders",
+   "title": "My Orders",
+   "url": "/sales/order/history/",
+   "ui": [],
+   "entry": false,
+   "depth": 1,
+   "x": 354.1,
+   "cy": 716.0,
+   "w": 224.8,
+   "h": 62,
+   "r": 18.3,
+   "n_actions": 1,
+   "in_place": 0,
+   "risky": 0,
+   "unknown": {},
+   "volatile": []
+  },
+  {
+   "id": "s_0d67d6b65b",
+   "label": "Order # (detail)",
+   "title": "Order # (detail)",
+   "url": "/sales/order/view/order_id/*",
+   "ui": [],
+   "entry": false,
+   "depth": 2,
+   "x": 731.2,
+   "cy": 578.0,
+   "w": 207.0,
+   "h": 62,
+   "r": 18.3,
+   "n_actions": 1,
+   "in_place": 0,
+   "risky": 0,
+   "unknown": {},
+   "volatile": []
+  },
+  {
+   "id": "s_c150adaef2",
+   "label": "Order detail + cancel confirm dialog",
+   "title": "Order detail + cancel confirm dialog",
+   "url": "/sales/order/view/order_id/*",
+   "ui": [
+    "확인 창 Cancel this order?"
+   ],
+   "entry": false,
+   "depth": 3,
+   "x": 1048.8,
+   "cy": 578.0,
+   "w": 222.8,
+   "h": 62,
+   "r": 20.5,
+   "n_actions": 2,
+   "in_place": 0,
+   "risky": 1,
+   "unknown": {
+    "not_executed_risky": 1
+   },
+   "volatile": []
+  }
+ ],
+ "edges": [
+  {
+   "src": "s_df53cddef7",
+   "dst": "s_697569e049",
+   "n": 1,
+   "n_obs": 1,
+   "n_risk": 0,
+   "cls": "fwd",
+   "style": "obs",
+   "d": "M243.6,578 C288.6,578 288.6,440 333.6,440",
+   "names": [
+    "Search"
+   ],
+   "label_at": [
+    306.0,
+    463.1
+   ]
+  },
+  {
+   "src": "s_697569e049",
+   "dst": "s_d2de2452c9",
+   "n": 1,
+   "n_obs": 1,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "obs",
+   "d": "M578.9,432 L591.9,432 Q596.9,432 596.9,437 L596.9,535 Q596.9,540 591.9,540 L578.9,540",
+   "names": [
+    "‹product_item›"
+   ],
+   "label_at": [
+    596.9,
+    432.0
+   ]
+  },
+  {
+   "src": "s_df53cddef7",
+   "dst": "s_939a3b1f9a",
+   "n": 1,
+   "n_obs": 1,
+   "n_risk": 0,
+   "cls": "fwd",
+   "style": "obs",
+   "d": "M243.6,578 C289.7,578 289.7,716 335.8,716",
+   "names": [
+    "My Orders"
+   ],
+   "label_at": [
+    307.6,
+    692.9
+   ]
+  },
+  {
+   "src": "s_df53cddef7",
+   "dst": "s_77512885a5",
+   "n": 1,
+   "n_obs": 1,
+   "n_risk": 0,
+   "cls": "fwd",
+   "style": "obs",
+   "d": "M243.6,578 C289.7,578 289.7,624 335.8,624",
+   "names": [
+    "My Account"
+   ],
+   "label_at": [
+    307.6,
+    616.3
+   ]
+  },
+  {
+   "src": "s_df53cddef7",
+   "dst": "s_d2de2452c9",
+   "n": 1,
+   "n_obs": 1,
+   "n_risk": 0,
+   "cls": "fwd",
+   "style": "obs",
+   "d": "M243.6,578 C292.3,578 292.3,532 341.1,532",
+   "names": [
+    "‹reco_item›"
+   ],
+   "label_at": [
+    311.2,
+    539.7
+   ]
+  },
+  {
+   "src": "s_77512885a5",
+   "dst": "s_939a3b1f9a",
+   "n": 1,
+   "n_obs": 1,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "obs",
+   "d": "M578.9,616 L601.9,616 Q606.9,616 606.9,621 L606.9,719 Q606.9,724 601.9,724 L578.9,724",
+   "names": [
+    "My Orders"
+   ],
+   "label_at": [
+    606.9,
+    616.0
+   ]
+  },
+  {
+   "src": "s_939a3b1f9a",
+   "dst": "s_0d67d6b65b",
+   "n": 1,
+   "n_obs": 1,
+   "n_risk": 0,
+   "cls": "fwd",
+   "style": "obs",
+   "d": "M578.9,716 C645.9,716 645.9,578 712.9,578",
+   "names": [
+    "‹order_row›"
+   ],
+   "label_at": [
+    671.9,
+    601.1
+   ]
+  },
+  {
+   "src": "s_0d67d6b65b",
+   "dst": "s_c150adaef2",
+   "n": 1,
+   "n_obs": 1,
+   "n_risk": 0,
+   "cls": "fwd",
+   "style": "obs",
+   "d": "M938.3,578 C983.3,578 983.3,578 1028.3,578",
+   "names": [
+    "Cancel Order"
+   ],
+   "label_at": [
+    1000.7,
+    578.0
+   ]
+  },
+  {
+   "src": "s_c150adaef2",
+   "dst": "s_0d67d6b65b",
+   "n": 1,
+   "n_obs": 1,
+   "n_risk": 0,
+   "cls": "back",
+   "style": "obs",
+   "d": "M1030.3,587 C984.3,587 984.3,587 938.3,587",
+   "names": [
+    "No"
+   ],
+   "label_at": [
+    998.9,
+    587.0
+   ]
+  }
+ ],
+ "sinks": [
+  {
+   "reason": "off_site",
+   "ko": "외부 사이트로 나감",
+   "n": 1,
+   "states": 1,
+   "x": 40,
+   "y": 984,
+   "w": 262,
+   "h": 60
+  },
+  {
+   "reason": "not_executed_risky",
+   "ko": "위험해서 안 누름",
+   "n": 1,
+   "states": 1,
+   "x": 316,
+   "y": 984,
+   "w": 262,
+   "h": 60
+  }
+ ],
+ "actions": {
+  "s_df53cddef7": [
+   {
+    "id": "a_679e6bf360",
+    "kind": "type",
+    "role": "searchbox",
+    "name": "Search entire store here...",
+    "risk": "no",
+    "risk_reason": "입력만 함",
+    "dst": "s_df53cddef7",
+    "dst_label": "Home Page",
+    "reason": null,
+    "observed_n": 1,
+    "in_place": true,
+    "slot": "query",
+    "region": "banner>search"
+   },
+   {
+    "id": "a_e3a3c55d44",
+    "kind": "submit",
+    "role": "button",
+    "name": "Search",
+    "risk": "no",
+    "risk_reason": "검색은 조회만 함",
+    "dst": "s_697569e049",
+    "dst_label": "Search results",
+    "reason": null,
+    "observed_n": 1,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>search"
+   },
+   {
+    "id": "a_90e26b7615",
+    "kind": "click",
+    "role": "link",
+    "name": "My Orders",
+    "risk": "no",
+    "risk_reason": "navigation only",
+    "dst": "s_939a3b1f9a",
+    "dst_label": "My Orders",
+    "reason": null,
+    "observed_n": 1,
+    "in_place": false,
+    "slot": null,
+    "region": "banner"
+   },
+   {
+    "id": "a_cc956d541f",
+    "kind": "click",
+    "role": "link",
+    "name": "My Account",
+    "risk": "no",
+    "risk_reason": "navigation only",
+    "dst": "s_77512885a5",
+    "dst_label": "My Account",
+    "reason": null,
+    "observed_n": 1,
+    "in_place": false,
+    "slot": null,
+    "region": "banner"
+   },
+   {
+    "id": "a_b84095c5f3",
+    "kind": "click",
+    "role": "link",
+    "name": "‹reco_item›",
+    "risk": "no",
+    "risk_reason": "navigation only",
+    "dst": "s_d2de2452c9",
+    "dst_label": "Product page",
+    "reason": null,
+    "observed_n": 2,
+    "in_place": false,
+    "slot": "reco_item",
+    "region": "main>region:Recommended for you"
+   },
+   {
+    "id": "a_d99b04df95",
+    "kind": "click",
+    "role": "link",
+    "name": "Help Center",
+    "risk": "no",
+    "risk_reason": "외부 링크",
+    "dst": null,
+    "dst_label": null,
+    "reason": "off_site",
+    "observed_n": 1,
+    "in_place": false,
+    "slot": null,
+    "region": "contentinfo"
+   }
+  ],
+  "s_697569e049": [
+   {
+    "id": "a_6ce747be1b",
+    "kind": "select",
+    "role": "combobox",
+    "name": "Sort By",
+    "risk": "no",
+    "risk_reason": "navigation only",
+    "dst": "s_697569e049",
+    "dst_label": "Search results",
+    "reason": null,
+    "observed_n": 1,
+    "in_place": true,
+    "slot": "sort",
+    "region": "main"
+   },
+   {
+    "id": "a_36892854bb",
+    "kind": "click",
+    "role": "link",
+    "name": "‹product_item›",
+    "risk": "no",
+    "risk_reason": "navigation only",
+    "dst": "s_d2de2452c9",
+    "dst_label": "Product page",
+    "reason": null,
+    "observed_n": 3,
+    "in_place": false,
+    "slot": "product_item",
+    "region": "main"
+   }
+  ],
+  "s_77512885a5": [
+   {
+    "id": "a_515c263770",
+    "kind": "click",
+    "role": "link",
+    "name": "My Orders",
+    "risk": "no",
+    "risk_reason": "navigation only",
+    "dst": "s_939a3b1f9a",
+    "dst_label": "My Orders",
+    "reason": null,
+    "observed_n": 1,
+    "in_place": false,
+    "slot": null,
+    "region": "complementary>navigation:My Account"
+   }
+  ],
+  "s_939a3b1f9a": [
+   {
+    "id": "a_2020b61763",
+    "kind": "click",
+    "role": "link",
+    "name": "‹order_row›",
+    "risk": "no",
+    "risk_reason": "navigation only",
+    "dst": "s_0d67d6b65b",
+    "dst_label": "Order # (detail)",
+    "reason": null,
+    "observed_n": 2,
+    "in_place": false,
+    "slot": "order_row",
+    "region": "main"
+   }
+  ],
+  "s_0d67d6b65b": [
+   {
+    "id": "a_d3266e24cf",
+    "kind": "click",
+    "role": "button",
+    "name": "Cancel Order",
+    "risk": "no",
+    "risk_reason": "확인 다이얼로그만 연다",
+    "dst": "s_c150adaef2",
+    "dst_label": "Order detail + cancel confirm dialog",
+    "reason": null,
+    "observed_n": 1,
+    "in_place": false,
+    "slot": null,
+    "region": "main"
+   }
+  ],
+  "s_c150adaef2": [
+   {
+    "id": "a_1e3252f687",
+    "kind": "click",
+    "role": "button",
+    "name": "No",
+    "risk": "no",
+    "risk_reason": "navigation only",
+    "dst": "s_0d67d6b65b",
+    "dst_label": "Order # (detail)",
+    "reason": null,
+    "observed_n": 1,
+    "in_place": false,
+    "slot": null,
+    "region": "alertdialog:Cancel this order?"
+   },
+   {
+    "id": "a_6241e7ceaf",
+    "kind": "submit",
+    "role": "button",
+    "name": "Yes, cancel",
+    "risk": "yes",
+    "risk_reason": "주문이 취소되며 되돌릴 수 없음",
+    "dst": null,
+    "dst_label": null,
+    "reason": "not_executed_risky",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "alertdialog:Cancel this order?"
+   }
+  ]
+ },
+ "route": {
+  "query": "주문 취소",
+  "goal_text": "주문 취소를 확정할 수 있어요",
+  "steps": [
+   {
+    "action_id": "a_90e26b7615",
+    "kind": "click",
+    "src": "s_df53cddef7",
+    "dst": "s_939a3b1f9a",
+    "irreversible": "no",
+    "text": "'My Orders' 링크를 누르세요"
+   },
+   {
+    "action_id": "a_2020b61763",
+    "kind": "click",
+    "src": "s_939a3b1f9a",
+    "dst": "s_0d67d6b65b",
+    "irreversible": "no",
+    "text": "목록에서 'Order # (detail)' 항목을 고르세요"
+   },
+   {
+    "action_id": "a_d3266e24cf",
+    "kind": "click",
+    "src": "s_0d67d6b65b",
+    "dst": "s_c150adaef2",
+    "irreversible": "no",
+    "text": "'Cancel Order' 버튼을 누르세요"
+   },
+   {
+    "action_id": "a_6241e7ceaf",
+    "kind": "submit",
+    "src": "s_c150adaef2",
+    "dst": null,
+    "irreversible": "yes",
+    "text": "'Yes, cancel' 버튼을 누르세요"
+   }
+  ]
+ }
+}

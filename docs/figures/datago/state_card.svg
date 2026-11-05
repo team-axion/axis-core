@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic','Nanum Gothic',sans-serif">
+<defs><marker id="ar-blue" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#1D5FD6"/></marker><marker id="ar-grey" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#AEB6C2"/></marker><marker id="ar-red" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#D1302A"/></marker><marker id="ar-ink" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#5B6474"/></marker></defs>
+<rect width="1920" height="1080" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="30" font-weight="700" fill="#1F2937">datago — 상태 하나에 빌더가 적는 것: 공공데이터포털</text>
+<text x="40" y="84" font-size="16" fill="#5B6474">datago-20261029-79bd30 · s_f932ffcb42 · 행동 69개 중 범주별로 12줄 골라 보여 줌</text>
+<rect x="30" y="108" width="480" height="942" rx="14" fill="#F6F7F9" stroke="none" stroke-width="1"/>
+<text x="50" y="164" font-size="24" font-weight="700" fill="#1F2937">공공데이터포털</text>
+<text x="50" y="222" font-size="15" fill="#5B6474">url_template</text>
+<text x="180" y="222" font-size="16" font-weight="600" fill="#1F2937">/</text>
+<text x="50" y="252" font-size="15" fill="#5B6474">UI 상태</text>
+<text x="180" y="252" font-size="16" font-weight="600" fill="#1F2937">대화상자 공공데이터포털 검색서비스 설문조사,</text>
+<text x="180" y="274" font-size="16" font-weight="600" fill="#1F2937">탭 공지사항 선택됨, 탭 파일 데이터 선택됨</text>
+<text x="50" y="304" font-size="15" fill="#5B6474">시작 상태</text>
+<text x="180" y="304" font-size="16" font-weight="600" fill="#1F2937">예</text>
+<text x="50" y="334" font-size="15" fill="#5B6474">관측 횟수</text>
+<text x="180" y="334" font-size="16" font-weight="600" fill="#1F2937">1</text>
+<text x="50" y="364" font-size="15" fill="#5B6474">휘발 영역</text>
+<text x="180" y="364" font-size="16" font-weight="600" fill="#1F2937">없음</text>
+<text x="50" y="394" font-size="15" fill="#5B6474">골격 해시</text>
+<text x="180" y="394" font-size="16" font-weight="600" fill="#1F2937">8dac99525dfb7f1f</text>
+<text x="50" y="424" font-size="15" fill="#5B6474">행동 종류</text>
+<text x="180" y="424" font-size="16" font-weight="600" fill="#1F2937">click 68 · type 1</text>
+<text x="50" y="454" font-size="15" fill="#5B6474">다른 상태로</text>
+<text x="180" y="454" font-size="16" font-weight="600" fill="#1F2937">15개 (눌러 봄 15)</text>
+<text x="50" y="484" font-size="15" fill="#5B6474">제자리</text>
+<text x="180" y="484" font-size="16" font-weight="600" fill="#1F2937">8개</text>
+<text x="50" y="514" font-size="15" fill="#5B6474">도착 모름</text>
+<text x="180" y="514" font-size="16" font-weight="600" fill="#1F2937">46개 — 외부 사이트로 나감 29, 예산·깊이</text>
+<text x="180" y="536" font-size="16" font-weight="600" fill="#1F2937">제한으로 안 누름 12, 위험해서 안 누름 4, 시간</text>
+<text x="180" y="558" font-size="16" font-weight="600" fill="#1F2937">초과 1</text>
+<text x="50" y="588" font-size="15" fill="#5B6474">비가역 위험</text>
+<text x="180" y="588" font-size="16" font-weight="600" fill="#1F2937">yes 4 · unknown 13</text>
+<text x="50" y="618" font-size="15" fill="#5B6474">입력 슬롯</text>
+<text x="180" y="618" font-size="16" font-weight="600" fill="#1F2937">4개 (이름만, 값은 저장 안 함)</text>
+<text x="50" y="800" font-size="16" font-weight="700" fill="#5B6474">State 한 줄이 저장하는 것</text>
+<text x="50" y="822" font-size="14" fill="#5B6474">state_id = s_ + sha1(url_template, ui_key, variant). 화면 텍스트는 안 저장, 골격</text>
+<text x="50" y="844" font-size="14" fill="#5B6474">해시·영역별 해시만. 행동마다 locator(role+이름+랜드마크+nth), 위험 근거,</text>
+<text x="50" y="866" font-size="14" fill="#5B6474">도착(또는 모름 사유), observed_n, stability.</text>
+<rect x="550" y="128" width="1318" height="44" rx="8" fill="#1F2937" stroke="none" stroke-width="1"/>
+<text x="560" y="157" font-size="15" font-weight="700" fill="#fff">#</text>
+<text x="600" y="157" font-size="15" font-weight="700" fill="#fff">role</text>
+<text x="720" y="157" font-size="15" font-weight="700" fill="#fff">이름 (접근성 이름)</text>
+<text x="1140" y="157" font-size="15" font-weight="700" fill="#fff">종류</text>
+<text x="1236" y="157" font-size="15" font-weight="700" fill="#fff">위험</text>
+<text x="1348" y="157" font-size="15" font-weight="700" fill="#fff">도착</text>
+<text x="1748" y="157" font-size="15" font-weight="700" fill="#fff">관측</text>
+<rect id="row0" x="550" y="172" width="1318" height="54" rx="0" fill="#fff" stroke="none" stroke-width="1"/>
+<text x="560" y="205" font-size="15" fill="#5B6474" data-box="row0">1</text>
+<text x="600" y="205" font-size="15" fill="#1F2937" data-box="row0">link</text>
+<text x="720" y="205" font-size="16" font-weight="600" fill="#1F2937" data-box="row0">English</text>
+<text x="1140" y="205" font-size="15" fill="#1F2937" data-box="row0">click</text>
+<rect x="1236" y="188" width="38.2" height="22" rx="11.0" fill="#F1F3F6" stroke="#AEB6C2" stroke-width="1.2"/>
+<text x="1243" y="204" font-size="14" font-weight="600" fill="#5B6474">모름</text>
+<text x="1348" y="205" font-size="16" font-weight="600" fill="#5B6474" data-box="row0">? 시간 초과</text>
+<text x="1748" y="205" font-size="15" fill="#1F2937" data-box="row0">눌러 봄 ×1</text>
+<rect id="row1" x="550" y="226" width="1318" height="54" rx="0" fill="#F6F7F9" stroke="none" stroke-width="1"/>
+<text x="560" y="259" font-size="15" fill="#5B6474" data-box="row1">2</text>
+<text x="600" y="259" font-size="15" fill="#1F2937" data-box="row1">link</text>
+<text x="720" y="259" font-size="16" font-weight="600" fill="#1F2937" data-box="row1">로그인</text>
+<text x="1140" y="259" font-size="15" fill="#1F2937" data-box="row1">click</text>
+<rect x="1236" y="242" width="38.2" height="22" rx="11.0" fill="#fff" stroke="#CBD2DC" stroke-width="1.2"/>
+<text x="1243" y="258" font-size="14" font-weight="600" fill="#5B6474">안전</text>
+<text x="1348" y="259" font-size="16" font-weight="600" fill="#1D5FD6" data-box="row1">→ 공공데이터포털 · login.do</text>
+<text x="1748" y="259" font-size="15" fill="#1F2937" data-box="row1">눌러 봄 ×1</text>
+<rect id="row2" x="550" y="280" width="1318" height="54" rx="0" fill="#fff" stroke="none" stroke-width="1"/>
+<text x="560" y="313" font-size="15" fill="#5B6474" data-box="row2">3</text>
+<text x="600" y="313" font-size="15" fill="#1F2937" data-box="row2">link</text>
+<text x="720" y="313" font-size="16" font-weight="600" fill="#1F2937" data-box="row2">회원가입</text>
+<text x="1140" y="313" font-size="15" fill="#1F2937" data-box="row2">click</text>
+<rect x="1236" y="296" width="38.2" height="22" rx="11.0" fill="#fff" stroke="#CBD2DC" stroke-width="1.2"/>
+<text x="1243" y="312" font-size="14" font-weight="600" fill="#5B6474">안전</text>
+<text x="1348" y="313" font-size="16" font-weight="600" fill="#5B6474" data-box="row2">? 외부 사이트로 나감</text>
+<text x="1748" y="313" font-size="15" fill="#1F2937" data-box="row2">눌러 봄 ×1</text>
+<rect id="row3" x="550" y="334" width="1318" height="54" rx="0" fill="#F6F7F9" stroke="none" stroke-width="1"/>
+<text x="560" y="367" font-size="15" fill="#5B6474" data-box="row3">4</text>
+<text x="600" y="367" font-size="15" fill="#1F2937" data-box="row3">button</text>
+<text x="720" y="367" font-size="16" font-weight="600" fill="#1F2937" data-box="row3">전체메뉴 열기</text>
+<text x="1140" y="367" font-size="15" fill="#1F2937" data-box="row3">click</text>
+<rect x="1236" y="350" width="38.2" height="22" rx="11.0" fill="#fff" stroke="#CBD2DC" stroke-width="1.2"/>
+<text x="1243" y="366" font-size="14" font-weight="600" fill="#5B6474">안전</text>
+<text x="1348" y="367" font-size="16" font-weight="600" fill="#1D5FD6" data-box="row3">→ 공공데이터포털 · 대화상자 열림, 펼침 전체메뉴 열기</text>
+<text x="1748" y="367" font-size="15" fill="#1F2937" data-box="row3">눌러 봄 ×1</text>
+<rect id="row4" x="550" y="388" width="1318" height="54" rx="0" fill="#fff" stroke="none" stroke-width="1"/>
+<text x="560" y="421" font-size="15" fill="#5B6474" data-box="row4">5</text>
+<text x="600" y="421" font-size="15" fill="#1F2937" data-box="row4">link</text>
+<text x="720" y="421" font-size="16" font-weight="600" fill="#1F2937" data-box="row4">기업공공데이터 문제해결지원센터</text>
+<text x="1140" y="421" font-size="15" fill="#1F2937" data-box="row4">click</text>
+<rect x="1236" y="404" width="38.2" height="22" rx="11.0" fill="#fff" stroke="#CBD2DC" stroke-width="1.2"/>
+<text x="1243" y="420" font-size="14" font-weight="600" fill="#5B6474">안전</text>
+<text x="1348" y="421" font-size="16" font-weight="600" fill="#1D5FD6" data-box="row4">→ 공공데이터 활용기업 문제해결 지원신청</text>
+<text x="1748" y="421" font-size="15" fill="#1F2937" data-box="row4">눌러 봄 ×1</text>
+<rect id="row5" x="550" y="442" width="1318" height="54" rx="0" fill="#F6F7F9" stroke="none" stroke-width="1"/>
+<text x="560" y="475" font-size="15" fill="#5B6474" data-box="row5">6</text>
+<text x="600" y="475" font-size="15" fill="#1F2937" data-box="row5">button</text>
+<text x="720" y="475" font-size="16" font-weight="600" fill="#1F2937" data-box="row5">정보공유</text>
+<text x="1140" y="475" font-size="15" fill="#1F2937" data-box="row5">click</text>
+<rect x="1236" y="458" width="38.2" height="22" rx="11.0" fill="#fff" stroke="#CBD2DC" stroke-width="1.2"/>
+<text x="1243" y="474" font-size="14" font-weight="600" fill="#5B6474">안전</text>
+<text x="1348" y="475" font-size="16" font-weight="600" fill="#1D5FD6" data-box="row5">→ 공공데이터포털 · 펼침 정보공유</text>
+<text x="1748" y="475" font-size="15" fill="#1F2937" data-box="row5">눌러 봄 ×1</text>
+<rect id="row6" x="550" y="496" width="1318" height="54" rx="0" fill="#fff" stroke="none" stroke-width="1"/>
+<text x="560" y="529" font-size="15" fill="#5B6474" data-box="row6">7</text>
+<text x="600" y="529" font-size="15" fill="#1F2937" data-box="row6">button</text>
+<text x="720" y="529" font-size="16" font-weight="600" fill="#1F2937" data-box="row6">검색하기</text>
+<text x="1140" y="529" font-size="15" fill="#1F2937" data-box="row6">click</text>
+<rect x="1236" y="512" width="38.2" height="22" rx="11.0" fill="#fff" stroke="#CBD2DC" stroke-width="1.2"/>
+<text x="1243" y="528" font-size="14" font-weight="600" fill="#5B6474">안전</text>
+<text x="1348" y="529" font-size="16" font-weight="600" fill="#5B6474" data-box="row6">↺ 제자리 (같은 상태)</text>
+<text x="1748" y="529" font-size="15" fill="#1F2937" data-box="row6">눌러 봄 ×1</text>
+<rect id="row7" x="550" y="550" width="1318" height="54" rx="0" fill="#F6F7F9" stroke="none" stroke-width="1"/>
+<text x="560" y="583" font-size="15" fill="#5B6474" data-box="row7">8</text>
+<text x="600" y="583" font-size="15" fill="#1F2937" data-box="row7">button</text>
+<text x="720" y="583" font-size="16" font-weight="600" fill="#1F2937" data-box="row7">“한국관광공사에서 제공하는 여행정보를 활용하여 서비스를 개…</text>
+<text x="1140" y="583" font-size="15" fill="#1F2937" data-box="row7">click</text>
+<rect x="1236" y="566" width="50.3" height="22" rx="11.0" fill="#FCECEB" stroke="#D1302A" stroke-width="1.2"/>
+<text x="1243" y="582" font-size="14" font-weight="600" fill="#D1302A">비가역</text>
+<text x="1348" y="583" font-size="16" font-weight="600" fill="#D1302A" data-box="row7">? 위험해서 안 누름</text>
+<text x="1748" y="583" font-size="15" fill="#1F2937" data-box="row7">눌러 봄 ×1</text>
+<rect id="row8" x="550" y="604" width="1318" height="54" rx="0" fill="#fff" stroke="none" stroke-width="1"/>
+<text x="560" y="637" font-size="15" fill="#5B6474" data-box="row8">9</text>
+<text x="600" y="637" font-size="15" fill="#1F2937" data-box="row8">button</text>
+<text x="720" y="637" font-size="16" font-weight="600" fill="#1F2937" data-box="row8">“서울시 지하철 노선별로 출발과 도착시간을 알수 있는 정보가…</text>
+<text x="1140" y="637" font-size="15" fill="#1F2937" data-box="row8">click</text>
+<rect x="1236" y="620" width="50.3" height="22" rx="11.0" fill="#FCECEB" stroke="#D1302A" stroke-width="1.2"/>
+<text x="1243" y="636" font-size="14" font-weight="600" fill="#D1302A">비가역</text>
+<text x="1348" y="637" font-size="16" font-weight="600" fill="#D1302A" data-box="row8">? 위험해서 안 누름</text>
+<text x="1748" y="637" font-size="15" fill="#1F2937" data-box="row8">눌러 봄 ×1</text>
+<rect id="row9" x="550" y="658" width="1318" height="54" rx="0" fill="#F6F7F9" stroke="none" stroke-width="1"/>
+<text x="560" y="691" font-size="15" fill="#5B6474" data-box="row9">10</text>
+<text x="600" y="691" font-size="15" fill="#1F2937" data-box="row9">link</text>
+<text x="720" y="691" font-size="16" font-weight="600" fill="#1F2937" data-box="row9">‹더보기_item› collection_item</text>
+<text x="1140" y="691" font-size="15" fill="#1F2937" data-box="row9">click</text>
+<rect x="1236" y="674" width="38.2" height="22" rx="11.0" fill="#fff" stroke="#CBD2DC" stroke-width="1.2"/>
+<text x="1243" y="690" font-size="14" font-weight="600" fill="#5B6474">안전</text>
+<text x="1348" y="691" font-size="16" font-weight="600" fill="#1D5FD6" data-box="row9">→ 데이터 목록</text>
+<text x="1748" y="691" font-size="15" fill="#1F2937" data-box="row9">눌러 봄 ×2</text>
+<rect id="row10" x="550" y="712" width="1318" height="54" rx="0" fill="#fff" stroke="none" stroke-width="1"/>
+<text x="560" y="745" font-size="15" fill="#5B6474" data-box="row10">11</text>
+<text x="600" y="745" font-size="15" fill="#1F2937" data-box="row10">button</text>
+<text x="720" y="745" font-size="16" font-weight="600" fill="#1F2937" data-box="row10">‹바로가기_item› collection_item</text>
+<text x="1140" y="745" font-size="15" fill="#1F2937" data-box="row10">click</text>
+<rect x="1236" y="728" width="38.2" height="22" rx="11.0" fill="#fff" stroke="#CBD2DC" stroke-width="1.2"/>
+<text x="1243" y="744" font-size="14" font-weight="600" fill="#5B6474">안전</text>
+<text x="1348" y="745" font-size="16" font-weight="600" fill="#1D5FD6" data-box="row10">→ 공공데이터포털 · index.do, 탭 인사말 선택됨</text>
+<text x="1748" y="745" font-size="15" fill="#1F2937" data-box="row10">눌러 봄 ×2</text>
+<rect id="row11" x="550" y="766" width="1318" height="54" rx="0" fill="#F6F7F9" stroke="none" stroke-width="1"/>
+<text x="560" y="799" font-size="15" fill="#5B6474" data-box="row11">12</text>
+<text x="600" y="799" font-size="15" fill="#1F2937" data-box="row11">button</text>
+<text x="720" y="799" font-size="16" font-weight="600" fill="#1F2937" data-box="row11">페이지 상단으로 이동</text>
+<text x="1140" y="799" font-size="15" fill="#1F2937" data-box="row11">click</text>
+<rect x="1236" y="782" width="38.2" height="22" rx="11.0" fill="#F1F3F6" stroke="#AEB6C2" stroke-width="1.2"/>
+<text x="1243" y="798" font-size="14" font-weight="600" fill="#5B6474">모름</text>
+<text x="1348" y="799" font-size="16" font-weight="600" fill="#5B6474" data-box="row11">? 예산·깊이 제한으로 안 누름</text>
+<text x="1748" y="799" font-size="15" fill="#5B6474" data-box="row11">추론</text>
+<text x="560" y="856" font-size="16" font-weight="600" fill="#5B6474">+ 57개 더 (click 56, type 1)</text>
+<text x="560" y="886" font-size="15" fill="#5B6474">줄 고르는 규칙: 비가역 2, 입력 슬롯 2, submit 1, 눌러 본 이동 3, 제자리 1, 추론 1, 도착 모름 사유마다 1, 남으면 파일 순서로 채워 12줄. 줄 순서는 actions.jsonl 순서. 이름은 접근성 이름 원문, 슬롯은 이름만 저장하고 값은</text>
+<text x="560" y="908" font-size="15" fill="#5B6474">저장하지 않음.</text>
+</svg>

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" font-family="'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic','Nanum Gothic',sans-serif">
+<defs><marker id="ar-blue" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#1D5FD6"/></marker><marker id="ar-grey" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#AEB6C2"/></marker><marker id="ar-red" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#D1302A"/></marker><marker id="ar-ink" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#5B6474"/></marker></defs>
+<rect width="1920" height="1080" fill="#FFFFFF"/>
+<text x="40" y="54" font-size="30" font-weight="700" fill="#1F2937">이전 vs 지금 — 같은 사이트(govuk)를 두 모델로</text>
+<text x="40" y="84" font-size="16" fill="#5B6474">왼쪽: 2차 계획의 Page→Element 그래프 규칙(URL = 노드, 링크만 따라감)으로 govuk-20261029-fab69f 데이터를 투영한 개념도(옛 크롤러 실행 결과 아님) · 오른쪽: 같은 버전의 실제 State/Action 그래프</text>
+<rect x="40" y="108" width="880" height="862" rx="16" fill="#F6F7F9" stroke="none" stroke-width="1"/>
+<text x="68" y="150" font-size="26" font-weight="700" fill="#1F2937">이전: Page → Element</text>
+<text x="68" y="180" font-size="16" fill="#5B6474">URL 하나 = Page 노드 하나. 버튼·폼은 누르지 않음</text>
+<rect x="1000" y="108" width="880" height="862" rx="16" fill="#F6F7F9" stroke="none" stroke-width="1"/>
+<text x="1028" y="150" font-size="26" font-weight="700" fill="#1D5FD6">지금: State / Action 멀티그래프</text>
+<text x="1028" y="180" font-size="16" fill="#5B6474">화면 상태 = 노드. 눌러 보고 도착을 기록</text>
+<rect id="b-home" x="70" y="420" width="210" height="62" rx="10" fill="#fff" stroke="#CBD2DC" stroke-width="1.4"/>
+<text x="84" y="446" font-size="17" font-weight="700" fill="#1F2937" data-box="b-home">Page /</text>
+<text x="84" y="468" font-size="14" fill="#5B6474" data-box="b-home">Welcome to GOV.UK</text>
+<rect id="b-p0" x="680" y="250" width="210" height="62" rx="10" fill="#fff" stroke="#CBD2DC" stroke-width="1.4"/>
+<text x="694" y="276" font-size="17" font-weight="700" fill="#1F2937" data-box="b-p0">Page /find-a-job</text>
+<text x="694" y="298" font-size="14" fill="#5B6474" data-box="b-p0">Find a job</text>
+<rect id="b-p1" x="680" y="370" width="210" height="62" rx="10" fill="#fff" stroke="#CBD2DC" stroke-width="1.4"/>
+<text x="694" y="396" font-size="17" font-weight="700" fill="#1F2937" data-box="b-p1">Page /government/*/*</text>
+<text x="694" y="418" font-size="14" fill="#5B6474" data-box="b-p1">Budget 2026</text>
+<rect id="b-p2" x="680" y="490" width="210" height="62" rx="10" fill="#fff" stroke="#CBD2DC" stroke-width="1.4"/>
+<text x="694" y="516" font-size="17" font-weight="700" fill="#1F2937" data-box="b-p2">Page /help/*</text>
+<text x="694" y="538" font-size="14" fill="#5B6474" data-box="b-p2">Cookies on GOV.UK</text>
+<line x1="280" y1="451" x2="338" y2="256" stroke="#AEB6C2" stroke-width="1.6"/>
+<rect id="b-el0" x="340" y="239" width="250" height="34" rx="17" fill="#fff" stroke="#CBD2DC" stroke-width="1"/>
+<text x="352" y="261" font-size="15" font-weight="600" fill="#1F2937" data-box="b-el0">link ‘Find a job’</text>
+<line x1="590" y1="256" x2="678" y2="281" stroke="#1F2937" stroke-width="2" marker-end="url(#ar-ink)"/>
+<line x1="280" y1="451" x2="338" y2="332" stroke="#AEB6C2" stroke-width="1.6"/>
+<rect id="b-el1" x="340" y="315" width="250" height="34" rx="17" fill="#fff" stroke="#CBD2DC" stroke-width="1"/>
+<text x="352" y="337" font-size="15" font-weight="600" fill="#1F2937" data-box="b-el1">link ‘Budget 2026’</text>
+<line x1="590" y1="332" x2="678" y2="401" stroke="#1F2937" stroke-width="2" marker-end="url(#ar-ink)"/>
+<line x1="280" y1="451" x2="338" y2="408" stroke="#AEB6C2" stroke-width="1.6"/>
+<rect id="b-el2" x="340" y="391" width="250" height="34" rx="17" fill="#fff" stroke="#CBD2DC" stroke-width="1"/>
+<text x="352" y="413" font-size="15" font-weight="600" fill="#1F2937" data-box="b-el2">link ‘View cookies’</text>
+<line x1="590" y1="408" x2="678" y2="521" stroke="#1F2937" stroke-width="2" marker-end="url(#ar-ink)"/>
+<line x1="280" y1="451" x2="338" y2="484" stroke="#AEB6C2" stroke-width="1.6"/>
+<rect id="b-el3" x="340" y="467" width="250" height="34" rx="17" fill="#fff" stroke="#CBD2DC" stroke-width="1"/>
+<text x="352" y="489" font-size="15" font-weight="600" fill="#1F2937" data-box="b-el3">button ‘Show navigation menu’</text>
+<text x="358" y="522" font-size="14" fill="#5B6474">→ ?  같은 URL → 노드 안 생김</text>
+<line x1="280" y1="451" x2="338" y2="560" stroke="#AEB6C2" stroke-width="1.6"/>
+<rect id="b-el4" x="340" y="543" width="250" height="34" rx="17" fill="#fff" stroke="#CBD2DC" stroke-width="1"/>
+<text x="352" y="565" font-size="15" font-weight="600" fill="#1F2937" data-box="b-el4">button ‘Show search menu’</text>
+<text x="358" y="598" font-size="14" fill="#5B6474">→ ?  같은 URL → 노드 안 생김</text>
+<line x1="280" y1="451" x2="338" y2="636" stroke="#AEB6C2" stroke-width="1.6"/>
+<rect id="b-el5" x="340" y="619" width="250" height="34" rx="17" fill="#fff" stroke="#CBD2DC" stroke-width="1"/>
+<text x="352" y="641" font-size="15" font-weight="600" fill="#1F2937" data-box="b-el5">button ‘Accept additional cookies’</text>
+<text x="358" y="674" font-size="14" fill="#5B6474">→ ?  안 누름 → 결과 모름</text>
+<text x="340" y="210" font-size="14" fill="#5B6474">HAS_ELEMENT</text>
+<text x="520" y="210" font-size="14" fill="#5B6474">NAVIGATES_TO</text>
+<text x="70" y="820" font-size="17" fill="#1F2937">• Page 9개 (같은 URL의 UI 상태는 하나로 뭉개짐)</text>
+<text x="70" y="854" font-size="17" fill="#1F2937">• 버튼·폼·위험 요소의 결과: 기록 안 됨</text>
+<text x="70" y="888" font-size="17" fill="#1F2937">• 메뉴 펼침·검색창 열림 같은 화면 2개가 사라짐</text>
+<rect x="1024" y="230" width="300" height="272" rx="14" fill="none" stroke="#8FB0EA" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="1040" y="256" font-size="15" font-weight="700" fill="#1D5FD6">같은 URL / 의 상태들</text>
+<rect id="a-home" x="1040" y="270" width="266" height="62" rx="10" fill="#EAF1FD" stroke="#1D5FD6" stroke-width="2.2"/>
+<text x="1054" y="296" font-size="17" font-weight="700" fill="#1F2937" data-box="a-home">Welcome to GOV.UK</text>
+<text x="1054" y="318" font-size="14" fill="#5B6474" data-box="a-home">UI 기본 · 시작</text>
+<rect id="a-t0" x="1040" y="356" width="266" height="62" rx="10" fill="#fff" stroke="#CBD2DC" stroke-width="1.4"/>
+<text x="1054" y="382" font-size="17" font-weight="700" fill="#1F2937" data-box="a-t0">펼침 Hide navigation menu</text>
+<text x="1054" y="404" font-size="14" fill="#5B6474" data-box="a-t0">‘Show navigation menu’ 눌러서 · 같은…</text>
+<path d="M1040,316 C1004,316 1004,387 1038,387" fill="none" stroke="#1D5FD6" stroke-width="2.4" marker-end="url(#ar-blue)"/>
+<rect id="a-t1" x="1040" y="442" width="266" height="62" rx="10" fill="#fff" stroke="#CBD2DC" stroke-width="1.4"/>
+<text x="1054" y="468" font-size="17" font-weight="700" fill="#1F2937" data-box="a-t1">펼침 Hide search menu</text>
+<text x="1054" y="490" font-size="14" fill="#5B6474" data-box="a-t1">‘Show search menu’ 눌러서 · 같은 URL</text>
+<path d="M1040,402 C1004,402 1004,473 1038,473" fill="none" stroke="#1D5FD6" stroke-width="2.4" marker-end="url(#ar-blue)"/>
+<rect id="a-p0" x="1580" y="230" width="270" height="62" rx="10" fill="#fff" stroke="#CBD2DC" stroke-width="1.4"/>
+<text x="1594" y="256" font-size="17" font-weight="700" fill="#1F2937" data-box="a-p0">Find a job</text>
+<text x="1594" y="278" font-size="14" fill="#5B6474" data-box="a-p0">/find-a-job</text>
+<path d="M1306,301 C1450,301 1440,261 1578,261" fill="none" stroke="#1D5FD6" stroke-width="2.4" marker-end="url(#ar-blue)"/>
+<rect id="a-p1" x="1580" y="330" width="270" height="62" rx="10" fill="#fff" stroke="#CBD2DC" stroke-width="1.4"/>
+<text x="1594" y="356" font-size="17" font-weight="700" fill="#1F2937" data-box="a-p1">Budget 2026</text>
+<text x="1594" y="378" font-size="14" fill="#5B6474" data-box="a-p1">/government/*/*</text>
+<path d="M1306,301 C1450,301 1440,361 1578,361" fill="none" stroke="#1D5FD6" stroke-width="2.4" marker-end="url(#ar-blue)"/>
+<rect id="a-p2" x="1580" y="430" width="270" height="62" rx="10" fill="#fff" stroke="#CBD2DC" stroke-width="1.4"/>
+<text x="1594" y="456" font-size="17" font-weight="700" fill="#1F2937" data-box="a-p2">Cookies on GOV.UK</text>
+<text x="1594" y="478" font-size="14" fill="#5B6474" data-box="a-p2">/help/*</text>
+<path d="M1306,301 C1450,301 1440,461 1578,461" fill="none" stroke="#1D5FD6" stroke-width="2.4" marker-end="url(#ar-blue)"/>
+<rect id="a-s0" x="1580" y="560" width="270" height="60" rx="10" fill="#FCECEB" stroke="#D1302A" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="1594" y="586" font-size="17" font-weight="700" fill="#D1302A" data-box="a-s0">? 위험해서 안 누름 24</text>
+<text x="1594" y="608" font-size="14" fill="#5B6474" data-box="a-s0">예: ‘Accept additional cookies’</text>
+<path d="M1306,310 C1470,310 1430,590 1578,590" fill="none" stroke="#D1302A" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar-red)"/>
+<rect id="a-s1" x="1580" y="636" width="270" height="60" rx="10" fill="#F1F3F6" stroke="#8A94A6" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="1594" y="662" font-size="17" font-weight="700" fill="#1F2937" data-box="a-s1">? 예산·깊이 제한으로 안 누름 266</text>
+<text x="1594" y="684" font-size="14" fill="#5B6474" data-box="a-s1">not_executed_budget</text>
+<path d="M1306,310 C1470,310 1430,666 1578,666" fill="none" stroke="#8A94A6" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar-grey)"/>
+<rect id="a-s2" x="1580" y="712" width="270" height="60" rx="10" fill="#F1F3F6" stroke="#8A94A6" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="1594" y="738" font-size="17" font-weight="700" fill="#1F2937" data-box="a-s2">? 외부 사이트로 나감 33</text>
+<text x="1594" y="760" font-size="14" fill="#5B6474" data-box="a-s2">off_site</text>
+<path d="M1306,310 C1470,310 1430,742 1578,742" fill="none" stroke="#8A94A6" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar-grey)"/>
+<text x="1568" y="250" font-size="14" font-weight="600" fill="#1D5FD6" text-anchor="end" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">‘Find a job’</text>
+<text x="1568" y="350" font-size="14" font-weight="600" fill="#1D5FD6" text-anchor="end" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">‘Budget 2026’</text>
+<text x="1568" y="450" font-size="14" font-weight="600" fill="#1D5FD6" text-anchor="end" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">‘View cookies’</text>
+<text x="1030" y="820" font-size="17" fill="#1F2937">• State 11개 (URL 9개 + 같은 URL의 UI 상태)</text>
+<text x="1030" y="854" font-size="17" fill="#1F2937">• 행동 373개: 도착 기록 50, 도착 모름 323 (사유별)</text>
+<text x="1030" y="888" font-size="17" fill="#1F2937">• 비가역 위험 22개 = 빨강, 경로 비용 +100</text>
+<text x="40" y="1040" font-size="15" fill="#5B6474">2차 계획(10/17) 한계: 버튼·폼 결과를 모름 / URL이 같은 화면 상태를 놓침 / 애매한 상태 판정 없음 / 기능 라벨 없음 → 지금 스키마는 앞의 둘을 State/Action으로, 라벨은 Label 세트로 받음.</text>
+</svg>

@@ -1,0 +1,5001 @@
+{
+ "format": "axis-viz/1",
+ "site": "mini-admin",
+ "version_id": "mini-admin-20261029-d00a70",
+ "base_url": "http://127.0.0.1:8000",
+ "builder": "click-bfs",
+ "created_at": "2026-10-29T08:58:53.529974+00:00",
+ "stats": {
+  "states": 13,
+  "actions": 194,
+  "actions_by_kind": {
+   "click": 163,
+   "type": 15,
+   "select": 2,
+   "submit": 14
+  },
+  "unknown_dst": 48,
+  "off_site": 26,
+  "unknown_dst_rate_excl_off_site": 0.131,
+  "reachable": 13,
+  "inferred": 166,
+  "in_place": 31,
+  "risk": {
+   "no": 188,
+   "unknown": 1,
+   "yes": 5
+  },
+  "wall_s": 49.59,
+  "clicks": 31,
+  "page_loads": 48,
+  "llm_calls": 0,
+  "aggregated_edges": 96,
+  "builder": "click-bfs",
+  "build_metrics": true
+ },
+ "width": 1920,
+ "height": 1080,
+ "graph_right": 1268.9820918157745,
+ "nodes": [
+  {
+   "id": "s_1973bcad41",
+   "label": "Dashboard",
+   "title": "Dashboard - Mini Admin",
+   "url": "/",
+   "ui": [
+    "탭 Overview"
+   ],
+   "entry": true,
+   "depth": 0,
+   "x": 65.3,
+   "cy": 578.0,
+   "w": 181.9,
+   "h": 62,
+   "r": 25.3,
+   "n_actions": 17,
+   "in_place": 4,
+   "risky": 0,
+   "unknown": {
+    "off_site": 2
+   },
+   "volatile": [
+    "main>region:Recommended"
+   ]
+  },
+  {
+   "id": "s_7200c3ba7d",
+   "label": "Orders",
+   "title": "Orders - Mini Admin",
+   "url": "/orders",
+   "ui": [],
+   "entry": false,
+   "depth": 1,
+   "x": 393.2,
+   "cy": 177.0,
+   "w": 270.5,
+   "h": 62,
+   "r": 23.8,
+   "n_actions": 13,
+   "in_place": 2,
+   "risky": 0,
+   "unknown": {
+    "not_executed_budget": 1,
+    "off_site": 2
+   },
+   "volatile": []
+  },
+  {
+   "id": "s_b0de6b083e",
+   "label": "Search",
+   "title": "Search - Mini Admin",
+   "url": "/search",
+   "ui": [],
+   "entry": false,
+   "depth": 1,
+   "x": 393.2,
+   "cy": 266.1,
+   "w": 270.5,
+   "h": 62,
+   "r": 23.3,
+   "n_actions": 12,
+   "in_place": 2,
+   "risky": 0,
+   "unknown": {
+    "not_executed_budget": 1,
+    "off_site": 2
+   },
+   "volatile": []
+  },
+  {
+   "id": "s_71e895822d",
+   "label": "Settings",
+   "title": "Settings - Mini Admin",
+   "url": "/settings",
+   "ui": [],
+   "entry": false,
+   "depth": 1,
+   "x": 393.2,
+   "cy": 355.2,
+   "w": 270.5,
+   "h": 62,
+   "r": 24.9,
+   "n_actions": 16,
+   "in_place": 5,
+   "risky": 0,
+   "unknown": {
+    "not_executed_budget": 1,
+    "off_site": 2,
+    "not_executed_risky": 1
+   },
+   "volatile": []
+  },
+  {
+   "id": "s_cdc8b9d7fb",
+   "label": "Help",
+   "title": "Help - Mini Admin",
+   "url": "/help",
+   "ui": [],
+   "entry": false,
+   "depth": 1,
+   "x": 393.2,
+   "cy": 444.3,
+   "w": 270.5,
+   "h": 62,
+   "r": 23.8,
+   "n_actions": 13,
+   "in_place": 2,
+   "risky": 1,
+   "unknown": {
+    "not_executed_budget": 1,
+    "not_executed_risky": 1,
+    "off_site": 2
+   },
+   "volatile": []
+  },
+  {
+   "id": "s_63a62868d3",
+   "label": "Dashboard · 메뉴 Account",
+   "title": "Dashboard - Mini Admin",
+   "url": "/",
+   "ui": [
+    "메뉴 Account",
+    "탭 Overview"
+   ],
+   "entry": false,
+   "depth": 1,
+   "x": 393.2,
+   "cy": 533.4,
+   "w": 270.5,
+   "h": 62,
+   "r": 26.0,
+   "n_actions": 19,
+   "in_place": 2,
+   "risky": 1,
+   "unknown": {
+    "not_executed_risky": 1,
+    "not_executed_budget": 2,
+    "off_site": 2
+   },
+   "volatile": [
+    "main>region:Recommended"
+   ]
+  },
+  {
+   "id": "s_40eca2636b",
+   "label": "Dashboard · 탭 Activity",
+   "title": "Dashboard - Mini Admin",
+   "url": "/",
+   "ui": [
+    "탭 Activity"
+   ],
+   "entry": false,
+   "depth": 1,
+   "x": 393.2,
+   "cy": 622.6,
+   "w": 270.5,
+   "h": 62,
+   "r": 24.9,
+   "n_actions": 16,
+   "in_place": 2,
+   "risky": 0,
+   "unknown": {
+    "not_executed_budget": 2,
+    "off_site": 2
+   },
+   "volatile": [
+    "main>region:Recommended"
+   ]
+  },
+  {
+   "id": "s_a2835be3ce",
+   "label": "Results for widget",
+   "title": "Results for widget - Mini Admin",
+   "url": "/search?q=*",
+   "ui": [],
+   "entry": false,
+   "depth": 1,
+   "x": 393.2,
+   "cy": 711.7,
+   "w": 270.5,
+   "h": 62,
+   "r": 24.2,
+   "n_actions": 14,
+   "in_place": 2,
+   "risky": 0,
+   "unknown": {
+    "not_executed_budget": 1,
+    "off_site": 2
+   },
+   "volatile": []
+  },
+  {
+   "id": "s_97d859572e",
+   "label": "Dashboard · 대화상자 Filters",
+   "title": "Dashboard - Mini Admin",
+   "url": "/",
+   "ui": [
+    "대화상자 Filters",
+    "탭 Overview"
+   ],
+   "entry": false,
+   "depth": 1,
+   "x": 393.2,
+   "cy": 800.8,
+   "w": 270.5,
+   "h": 62,
+   "r": 26.0,
+   "n_actions": 19,
+   "in_place": 3,
+   "risky": 0,
+   "unknown": {
+    "not_executed_budget": 3,
+    "off_site": 2
+   },
+   "volatile": [
+    "main>region:Recommended"
+   ]
+  },
+  {
+   "id": "s_fa85aea0ad",
+   "label": "Order 2021",
+   "title": "Order 2021 - Mini Admin",
+   "url": "/orders/*",
+   "ui": [],
+   "entry": false,
+   "depth": 1,
+   "x": 393.2,
+   "cy": 889.9,
+   "w": 270.5,
+   "h": 62,
+   "r": 25.3,
+   "n_actions": 17,
+   "in_place": 2,
+   "risky": 3,
+   "unknown": {
+    "not_executed_budget": 1,
+    "not_executed_risky": 3,
+    "off_site": 2
+   },
+   "volatile": []
+  },
+  {
+   "id": "s_3f661ede35",
+   "label": "About",
+   "title": "About - Mini Admin",
+   "url": "/about",
+   "ui": [],
+   "entry": false,
+   "depth": 1,
+   "x": 393.2,
+   "cy": 979.0,
+   "w": 270.5,
+   "h": 62,
+   "r": 23.3,
+   "n_actions": 12,
+   "in_place": 2,
+   "risky": 0,
+   "unknown": {
+    "not_executed_budget": 1,
+    "off_site": 2
+   },
+   "volatile": []
+  },
+  {
+   "id": "s_0de9e986a0",
+   "label": "Profile",
+   "title": "Profile - Mini Admin",
+   "url": "/profile",
+   "ui": [],
+   "entry": false,
+   "depth": 2,
+   "x": 901.8,
+   "cy": 532.0,
+   "w": 263.2,
+   "h": 62,
+   "r": 23.3,
+   "n_actions": 12,
+   "in_place": 1,
+   "risky": 0,
+   "unknown": {
+    "not_executed_budget": 1,
+    "off_site": 2
+   },
+   "volatile": []
+  },
+  {
+   "id": "s_6d9328d0a9",
+   "label": "Results for widget · search",
+   "title": "Results for widget - Mini Admin",
+   "url": "/search?page=*&q=*",
+   "ui": [],
+   "entry": false,
+   "depth": 2,
+   "x": 901.8,
+   "cy": 624.0,
+   "w": 263.2,
+   "h": 62,
+   "r": 24.2,
+   "n_actions": 14,
+   "in_place": 2,
+   "risky": 0,
+   "unknown": {
+    "not_executed_budget": 1,
+    "off_site": 2
+   },
+   "volatile": []
+  }
+ ],
+ "edges": [
+  {
+   "src": "s_1973bcad41",
+   "dst": "s_7200c3ba7d",
+   "n": 1,
+   "n_obs": 1,
+   "n_risk": 0,
+   "cls": "fwd",
+   "style": "obs",
+   "d": "M247.2,578 C308.3,578 308.3,177 369.4,177",
+   "names": [
+    "Orders"
+   ],
+   "label_at": [
+    332.0,
+    244.2
+   ]
+  },
+  {
+   "src": "s_1973bcad41",
+   "dst": "s_b0de6b083e",
+   "n": 1,
+   "n_obs": 1,
+   "n_risk": 0,
+   "cls": "fwd",
+   "style": "obs",
+   "d": "M247.2,578 C308.5,578 308.5,266.1 369.8,266.1",
+   "names": [
+    "Search"
+   ],
+   "label_at": [
+    332.3,
+    318.4
+   ]
+  },
+  {
+   "src": "s_1973bcad41",
+   "dst": "s_71e895822d",
+   "n": 1,
+   "n_obs": 1,
+   "n_risk": 0,
+   "cls": "fwd",
+   "style": "obs",
+   "d": "M247.2,578 C307.7,578 307.7,355.2 368.2,355.2",
+   "names": [
+    "Settings"
+   ],
+   "label_at": [
+    331.2,
+    392.6
+   ]
+  },
+  {
+   "src": "s_1973bcad41",
+   "dst": "s_cdc8b9d7fb",
+   "n": 1,
+   "n_obs": 1,
+   "n_risk": 0,
+   "cls": "fwd",
+   "style": "obs",
+   "d": "M247.2,578 C308.3,578 308.3,444.3 369.4,444.3",
+   "names": [
+    "Help"
+   ],
+   "label_at": [
+    332.0,
+    466.7
+   ]
+  },
+  {
+   "src": "s_1973bcad41",
+   "dst": "s_63a62868d3",
+   "n": 1,
+   "n_obs": 1,
+   "n_risk": 0,
+   "cls": "fwd",
+   "style": "obs",
+   "d": "M247.2,578 C307.2,578 307.2,533.4 367.2,533.4",
+   "names": [
+    "Account"
+   ],
+   "label_at": [
+    330.4,
+    540.9
+   ]
+  },
+  {
+   "src": "s_1973bcad41",
+   "dst": "s_40eca2636b",
+   "n": 1,
+   "n_obs": 1,
+   "n_risk": 0,
+   "cls": "fwd",
+   "style": "obs",
+   "d": "M247.2,578 C307.7,578 307.7,622.6 368.2,622.6",
+   "names": [
+    "Activity"
+   ],
+   "label_at": [
+    331.2,
+    615.1
+   ]
+  },
+  {
+   "src": "s_1973bcad41",
+   "dst": "s_a2835be3ce",
+   "n": 2,
+   "n_obs": 2,
+   "n_risk": 0,
+   "cls": "fwd",
+   "style": "obs",
+   "d": "M247.2,578 C308.1,578 308.1,711.7 369,711.7",
+   "names": [
+    "Find widgets",
+    "Search"
+   ],
+   "label_at": [
+    331.7,
+    689.3
+   ]
+  },
+  {
+   "src": "s_1973bcad41",
+   "dst": "s_97d859572e",
+   "n": 1,
+   "n_obs": 1,
+   "n_risk": 0,
+   "cls": "fwd",
+   "style": "obs",
+   "d": "M247.2,578 C307.2,578 307.2,800.8 367.2,800.8",
+   "names": [
+    "Open filters"
+   ],
+   "label_at": [
+    330.4,
+    763.4
+   ]
+  },
+  {
+   "src": "s_1973bcad41",
+   "dst": "s_fa85aea0ad",
+   "n": 1,
+   "n_obs": 1,
+   "n_risk": 0,
+   "cls": "fwd",
+   "style": "obs",
+   "d": "M247.2,578 C307.5,578 307.5,889.9 367.9,889.9",
+   "names": [
+    "‹recommended_item›"
+   ],
+   "label_at": [
+    330.9,
+    837.6
+   ]
+  },
+  {
+   "src": "s_1973bcad41",
+   "dst": "s_3f661ede35",
+   "n": 1,
+   "n_obs": 1,
+   "n_risk": 0,
+   "cls": "fwd",
+   "style": "obs",
+   "d": "M247.2,578 C308.5,578 308.5,979 369.8,979",
+   "names": [
+    "About"
+   ],
+   "label_at": [
+    332.3,
+    911.8
+   ]
+  },
+  {
+   "src": "s_7200c3ba7d",
+   "dst": "s_1973bcad41",
+   "n": 2,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "back",
+   "style": "inf",
+   "d": "M371.2,186 C309.2,186 309.2,587 247.2,587",
+   "names": [
+    "Mini Admin",
+    "Dashboard"
+   ],
+   "label_at": [
+    328.8,
+    272.6
+   ]
+  },
+  {
+   "src": "s_7200c3ba7d",
+   "dst": "s_b0de6b083e",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,169 L686.7,169 Q691.7,169 691.7,174 L691.7,269.1 Q691.7,274.1 686.7,274.1 L663.7,274.1",
+   "names": [
+    "Search"
+   ],
+   "label_at": [
+    691.7,
+    169.0
+   ]
+  },
+  {
+   "src": "s_7200c3ba7d",
+   "dst": "s_71e895822d",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,169 L696.7,169 Q701.7,169 701.7,174 L701.7,358.2 Q701.7,363.2 696.7,363.2 L663.7,363.2",
+   "names": [
+    "Settings"
+   ],
+   "label_at": [
+    701.7,
+    169.0
+   ]
+  },
+  {
+   "src": "s_7200c3ba7d",
+   "dst": "s_cdc8b9d7fb",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,169 L706.7,169 Q711.7,169 711.7,174 L711.7,447.3 Q711.7,452.3 706.7,452.3 L663.7,452.3",
+   "names": [
+    "Help"
+   ],
+   "label_at": [
+    711.7,
+    169.0
+   ]
+  },
+  {
+   "src": "s_7200c3ba7d",
+   "dst": "s_fa85aea0ad",
+   "n": 1,
+   "n_obs": 1,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "obs",
+   "d": "M663.7,169 L726.7,169 Q731.7,169 731.7,174 L731.7,892.9 Q731.7,897.9 726.7,897.9 L663.7,897.9",
+   "names": [
+    "‹order_item›"
+   ],
+   "label_at": [
+    731.7,
+    169.0
+   ]
+  },
+  {
+   "src": "s_7200c3ba7d",
+   "dst": "s_3f661ede35",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,169 L736.7,169 Q741.7,169 741.7,174 L741.7,982 Q741.7,987 736.7,987 L663.7,987",
+   "names": [
+    "About"
+   ],
+   "label_at": [
+    741.7,
+    169.0
+   ]
+  },
+  {
+   "src": "s_7200c3ba7d",
+   "dst": "s_a2835be3ce",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,169 L716.7,169 Q721.7,169 721.7,174 L721.7,714.7 Q721.7,719.7 716.7,719.7 L663.7,719.7",
+   "names": [
+    "Search"
+   ],
+   "label_at": [
+    721.7,
+    169.0
+   ]
+  },
+  {
+   "src": "s_b0de6b083e",
+   "dst": "s_1973bcad41",
+   "n": 2,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "back",
+   "style": "inf",
+   "d": "M371.6,275.1 C309.4,275.1 309.4,587 247.2,587",
+   "names": [
+    "Mini Admin",
+    "Dashboard"
+   ],
+   "label_at": [
+    329.1,
+    342.5
+   ]
+  },
+  {
+   "src": "s_b0de6b083e",
+   "dst": "s_7200c3ba7d",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,258.1 L676.7,258.1 Q681.7,258.1 681.7,253.1 L681.7,190 Q681.7,185 676.7,185 L663.7,185",
+   "names": [
+    "Orders"
+   ],
+   "label_at": [
+    681.7,
+    258.1
+   ]
+  },
+  {
+   "src": "s_b0de6b083e",
+   "dst": "s_71e895822d",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,258.1 L696.7,258.1 Q701.7,258.1 701.7,263.1 L701.7,358.2 Q701.7,363.2 696.7,363.2 L663.7,363.2",
+   "names": [
+    "Settings"
+   ],
+   "label_at": [
+    701.7,
+    258.1
+   ]
+  },
+  {
+   "src": "s_b0de6b083e",
+   "dst": "s_cdc8b9d7fb",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,258.1 L706.7,258.1 Q711.7,258.1 711.7,263.1 L711.7,447.3 Q711.7,452.3 706.7,452.3 L663.7,452.3",
+   "names": [
+    "Help"
+   ],
+   "label_at": [
+    711.7,
+    258.1
+   ]
+  },
+  {
+   "src": "s_b0de6b083e",
+   "dst": "s_3f661ede35",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,258.1 L736.7,258.1 Q741.7,258.1 741.7,263.1 L741.7,982 Q741.7,987 736.7,987 L663.7,987",
+   "names": [
+    "About"
+   ],
+   "label_at": [
+    741.7,
+    258.1
+   ]
+  },
+  {
+   "src": "s_b0de6b083e",
+   "dst": "s_a2835be3ce",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,258.1 L716.7,258.1 Q721.7,258.1 721.7,263.1 L721.7,714.7 Q721.7,719.7 716.7,719.7 L663.7,719.7",
+   "names": [
+    "Search"
+   ],
+   "label_at": [
+    721.7,
+    258.1
+   ]
+  },
+  {
+   "src": "s_71e895822d",
+   "dst": "s_1973bcad41",
+   "n": 2,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "back",
+   "style": "inf",
+   "d": "M369.9,364.2 C308.5,364.2 308.5,587 247.2,587",
+   "names": [
+    "Mini Admin",
+    "Dashboard"
+   ],
+   "label_at": [
+    327.9,
+    412.3
+   ]
+  },
+  {
+   "src": "s_71e895822d",
+   "dst": "s_7200c3ba7d",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,347.2 L676.7,347.2 Q681.7,347.2 681.7,342.2 L681.7,190 Q681.7,185 676.7,185 L663.7,185",
+   "names": [
+    "Orders"
+   ],
+   "label_at": [
+    681.7,
+    347.2
+   ]
+  },
+  {
+   "src": "s_71e895822d",
+   "dst": "s_b0de6b083e",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,347.2 L686.7,347.2 Q691.7,347.2 691.7,342.2 L691.7,279.1 Q691.7,274.1 686.7,274.1 L663.7,274.1",
+   "names": [
+    "Search"
+   ],
+   "label_at": [
+    691.7,
+    347.2
+   ]
+  },
+  {
+   "src": "s_71e895822d",
+   "dst": "s_cdc8b9d7fb",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,347.2 L706.7,347.2 Q711.7,347.2 711.7,352.2 L711.7,447.3 Q711.7,452.3 706.7,452.3 L663.7,452.3",
+   "names": [
+    "Help"
+   ],
+   "label_at": [
+    711.7,
+    347.2
+   ]
+  },
+  {
+   "src": "s_71e895822d",
+   "dst": "s_3f661ede35",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,347.2 L736.7,347.2 Q741.7,347.2 741.7,352.2 L741.7,982 Q741.7,987 736.7,987 L663.7,987",
+   "names": [
+    "About"
+   ],
+   "label_at": [
+    741.7,
+    347.2
+   ]
+  },
+  {
+   "src": "s_71e895822d",
+   "dst": "s_a2835be3ce",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,347.2 L716.7,347.2 Q721.7,347.2 721.7,352.2 L721.7,714.7 Q721.7,719.7 716.7,719.7 L663.7,719.7",
+   "names": [
+    "Search"
+   ],
+   "label_at": [
+    721.7,
+    347.2
+   ]
+  },
+  {
+   "src": "s_cdc8b9d7fb",
+   "dst": "s_1973bcad41",
+   "n": 2,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "back",
+   "style": "inf",
+   "d": "M371.2,453.3 C309.2,453.3 309.2,587 247.2,587",
+   "names": [
+    "Mini Admin",
+    "Dashboard"
+   ],
+   "label_at": [
+    328.8,
+    482.2
+   ]
+  },
+  {
+   "src": "s_cdc8b9d7fb",
+   "dst": "s_7200c3ba7d",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,436.3 L676.7,436.3 Q681.7,436.3 681.7,431.3 L681.7,190 Q681.7,185 676.7,185 L663.7,185",
+   "names": [
+    "Orders"
+   ],
+   "label_at": [
+    681.7,
+    436.3
+   ]
+  },
+  {
+   "src": "s_cdc8b9d7fb",
+   "dst": "s_b0de6b083e",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,436.3 L686.7,436.3 Q691.7,436.3 691.7,431.3 L691.7,279.1 Q691.7,274.1 686.7,274.1 L663.7,274.1",
+   "names": [
+    "Search"
+   ],
+   "label_at": [
+    691.7,
+    436.3
+   ]
+  },
+  {
+   "src": "s_cdc8b9d7fb",
+   "dst": "s_71e895822d",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,436.3 L696.7,436.3 Q701.7,436.3 701.7,431.3 L701.7,368.2 Q701.7,363.2 696.7,363.2 L663.7,363.2",
+   "names": [
+    "Settings"
+   ],
+   "label_at": [
+    701.7,
+    436.3
+   ]
+  },
+  {
+   "src": "s_cdc8b9d7fb",
+   "dst": "s_3f661ede35",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,436.3 L736.7,436.3 Q741.7,436.3 741.7,441.3 L741.7,982 Q741.7,987 736.7,987 L663.7,987",
+   "names": [
+    "About"
+   ],
+   "label_at": [
+    741.7,
+    436.3
+   ]
+  },
+  {
+   "src": "s_cdc8b9d7fb",
+   "dst": "s_a2835be3ce",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,436.3 L716.7,436.3 Q721.7,436.3 721.7,441.3 L721.7,714.7 Q721.7,719.7 716.7,719.7 L663.7,719.7",
+   "names": [
+    "Search"
+   ],
+   "label_at": [
+    721.7,
+    436.3
+   ]
+  },
+  {
+   "src": "s_63a62868d3",
+   "dst": "s_1973bcad41",
+   "n": 3,
+   "n_obs": 1,
+   "n_risk": 0,
+   "cls": "back",
+   "style": "obs",
+   "d": "M368.8,542.4 C308,542.4 308,587 247.2,587",
+   "names": [
+    "Mini Admin",
+    "Dashboard",
+    "Account"
+   ],
+   "label_at": [
+    327.2,
+    552.1
+   ]
+  },
+  {
+   "src": "s_63a62868d3",
+   "dst": "s_7200c3ba7d",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,525.4 L676.7,525.4 Q681.7,525.4 681.7,520.4 L681.7,190 Q681.7,185 676.7,185 L663.7,185",
+   "names": [
+    "Orders"
+   ],
+   "label_at": [
+    681.7,
+    525.4
+   ]
+  },
+  {
+   "src": "s_63a62868d3",
+   "dst": "s_b0de6b083e",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,525.4 L686.7,525.4 Q691.7,525.4 691.7,520.4 L691.7,279.1 Q691.7,274.1 686.7,274.1 L663.7,274.1",
+   "names": [
+    "Search"
+   ],
+   "label_at": [
+    691.7,
+    525.4
+   ]
+  },
+  {
+   "src": "s_63a62868d3",
+   "dst": "s_71e895822d",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,525.4 L696.7,525.4 Q701.7,525.4 701.7,520.4 L701.7,368.2 Q701.7,363.2 696.7,363.2 L663.7,363.2",
+   "names": [
+    "Settings"
+   ],
+   "label_at": [
+    701.7,
+    525.4
+   ]
+  },
+  {
+   "src": "s_63a62868d3",
+   "dst": "s_cdc8b9d7fb",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,525.4 L706.7,525.4 Q711.7,525.4 711.7,520.4 L711.7,457.3 Q711.7,452.3 706.7,452.3 L663.7,452.3",
+   "names": [
+    "Help"
+   ],
+   "label_at": [
+    711.7,
+    525.4
+   ]
+  },
+  {
+   "src": "s_63a62868d3",
+   "dst": "s_0de9e986a0",
+   "n": 1,
+   "n_obs": 1,
+   "n_risk": 0,
+   "cls": "fwd",
+   "style": "obs",
+   "d": "M663.7,533.4 C771.1,533.4 771.1,532 878.5,532",
+   "names": [
+    "Profile"
+   ],
+   "label_at": [
+    812.7,
+    532.2
+   ]
+  },
+  {
+   "src": "s_63a62868d3",
+   "dst": "s_a2835be3ce",
+   "n": 2,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,525.4 L716.7,525.4 Q721.7,525.4 721.7,530.4 L721.7,714.7 Q721.7,719.7 716.7,719.7 L663.7,719.7",
+   "names": [
+    "Find widgets",
+    "Search"
+   ],
+   "label_at": [
+    721.7,
+    525.4
+   ]
+  },
+  {
+   "src": "s_63a62868d3",
+   "dst": "s_fa85aea0ad",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,525.4 L726.7,525.4 Q731.7,525.4 731.7,530.4 L731.7,892.9 Q731.7,897.9 726.7,897.9 L663.7,897.9",
+   "names": [
+    "‹recommended_item›"
+   ],
+   "label_at": [
+    731.7,
+    525.4
+   ]
+  },
+  {
+   "src": "s_63a62868d3",
+   "dst": "s_3f661ede35",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,525.4 L736.7,525.4 Q741.7,525.4 741.7,530.4 L741.7,982 Q741.7,987 736.7,987 L663.7,987",
+   "names": [
+    "About"
+   ],
+   "label_at": [
+    741.7,
+    525.4
+   ]
+  },
+  {
+   "src": "s_40eca2636b",
+   "dst": "s_1973bcad41",
+   "n": 3,
+   "n_obs": 1,
+   "n_risk": 0,
+   "cls": "back",
+   "style": "obs",
+   "d": "M369.9,631.6 C308.5,631.6 308.5,587 247.2,587",
+   "names": [
+    "Mini Admin",
+    "Dashboard",
+    "Overview"
+   ],
+   "label_at": [
+    327.9,
+    621.9
+   ]
+  },
+  {
+   "src": "s_40eca2636b",
+   "dst": "s_7200c3ba7d",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,614.6 L676.7,614.6 Q681.7,614.6 681.7,609.6 L681.7,190 Q681.7,185 676.7,185 L663.7,185",
+   "names": [
+    "Orders"
+   ],
+   "label_at": [
+    681.7,
+    614.6
+   ]
+  },
+  {
+   "src": "s_40eca2636b",
+   "dst": "s_b0de6b083e",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,614.6 L686.7,614.6 Q691.7,614.6 691.7,609.6 L691.7,279.1 Q691.7,274.1 686.7,274.1 L663.7,274.1",
+   "names": [
+    "Search"
+   ],
+   "label_at": [
+    691.7,
+    614.6
+   ]
+  },
+  {
+   "src": "s_40eca2636b",
+   "dst": "s_71e895822d",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,614.6 L696.7,614.6 Q701.7,614.6 701.7,609.6 L701.7,368.2 Q701.7,363.2 696.7,363.2 L663.7,363.2",
+   "names": [
+    "Settings"
+   ],
+   "label_at": [
+    701.7,
+    614.6
+   ]
+  },
+  {
+   "src": "s_40eca2636b",
+   "dst": "s_cdc8b9d7fb",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,614.6 L706.7,614.6 Q711.7,614.6 711.7,609.6 L711.7,457.3 Q711.7,452.3 706.7,452.3 L663.7,452.3",
+   "names": [
+    "Help"
+   ],
+   "label_at": [
+    711.7,
+    614.6
+   ]
+  },
+  {
+   "src": "s_40eca2636b",
+   "dst": "s_fa85aea0ad",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,614.6 L726.7,614.6 Q731.7,614.6 731.7,619.6 L731.7,892.9 Q731.7,897.9 726.7,897.9 L663.7,897.9",
+   "names": [
+    "‹recommended_item›"
+   ],
+   "label_at": [
+    731.7,
+    614.6
+   ]
+  },
+  {
+   "src": "s_40eca2636b",
+   "dst": "s_3f661ede35",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,614.6 L736.7,614.6 Q741.7,614.6 741.7,619.6 L741.7,982 Q741.7,987 736.7,987 L663.7,987",
+   "names": [
+    "About"
+   ],
+   "label_at": [
+    741.7,
+    614.6
+   ]
+  },
+  {
+   "src": "s_40eca2636b",
+   "dst": "s_a2835be3ce",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,614.6 L716.7,614.6 Q721.7,614.6 721.7,619.6 L721.7,714.7 Q721.7,719.7 716.7,719.7 L663.7,719.7",
+   "names": [
+    "Search"
+   ],
+   "label_at": [
+    721.7,
+    614.6
+   ]
+  },
+  {
+   "src": "s_a2835be3ce",
+   "dst": "s_1973bcad41",
+   "n": 2,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "back",
+   "style": "inf",
+   "d": "M370.7,720.7 C308.9,720.7 308.9,587 247.2,587",
+   "names": [
+    "Mini Admin",
+    "Dashboard"
+   ],
+   "label_at": [
+    328.5,
+    691.8
+   ]
+  },
+  {
+   "src": "s_a2835be3ce",
+   "dst": "s_7200c3ba7d",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,703.7 L676.7,703.7 Q681.7,703.7 681.7,698.7 L681.7,190 Q681.7,185 676.7,185 L663.7,185",
+   "names": [
+    "Orders"
+   ],
+   "label_at": [
+    681.7,
+    703.7
+   ]
+  },
+  {
+   "src": "s_a2835be3ce",
+   "dst": "s_b0de6b083e",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,703.7 L686.7,703.7 Q691.7,703.7 691.7,698.7 L691.7,279.1 Q691.7,274.1 686.7,274.1 L663.7,274.1",
+   "names": [
+    "Search"
+   ],
+   "label_at": [
+    691.7,
+    703.7
+   ]
+  },
+  {
+   "src": "s_a2835be3ce",
+   "dst": "s_71e895822d",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,703.7 L696.7,703.7 Q701.7,703.7 701.7,698.7 L701.7,368.2 Q701.7,363.2 696.7,363.2 L663.7,363.2",
+   "names": [
+    "Settings"
+   ],
+   "label_at": [
+    701.7,
+    703.7
+   ]
+  },
+  {
+   "src": "s_a2835be3ce",
+   "dst": "s_cdc8b9d7fb",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,703.7 L706.7,703.7 Q711.7,703.7 711.7,698.7 L711.7,457.3 Q711.7,452.3 706.7,452.3 L663.7,452.3",
+   "names": [
+    "Help"
+   ],
+   "label_at": [
+    711.7,
+    703.7
+   ]
+  },
+  {
+   "src": "s_a2835be3ce",
+   "dst": "s_fa85aea0ad",
+   "n": 1,
+   "n_obs": 1,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "obs",
+   "d": "M663.7,703.7 L726.7,703.7 Q731.7,703.7 731.7,708.7 L731.7,892.9 Q731.7,897.9 726.7,897.9 L663.7,897.9",
+   "names": [
+    "‹orders_item›"
+   ],
+   "label_at": [
+    731.7,
+    703.7
+   ]
+  },
+  {
+   "src": "s_a2835be3ce",
+   "dst": "s_6d9328d0a9",
+   "n": 1,
+   "n_obs": 1,
+   "n_risk": 0,
+   "cls": "fwd",
+   "style": "obs",
+   "d": "M663.7,711.7 C770.7,711.7 770.7,624 877.7,624",
+   "names": [
+    "‹search_item›"
+   ],
+   "label_at": [
+    812.1,
+    638.7
+   ]
+  },
+  {
+   "src": "s_a2835be3ce",
+   "dst": "s_3f661ede35",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,703.7 L736.7,703.7 Q741.7,703.7 741.7,708.7 L741.7,982 Q741.7,987 736.7,987 L663.7,987",
+   "names": [
+    "About"
+   ],
+   "label_at": [
+    741.7,
+    703.7
+   ]
+  },
+  {
+   "src": "s_97d859572e",
+   "dst": "s_1973bcad41",
+   "n": 3,
+   "n_obs": 1,
+   "n_risk": 0,
+   "cls": "back",
+   "style": "obs",
+   "d": "M368.8,809.8 C308,809.8 308,587 247.2,587",
+   "names": [
+    "Mini Admin",
+    "Dashboard",
+    "Close"
+   ],
+   "label_at": [
+    327.2,
+    761.7
+   ]
+  },
+  {
+   "src": "s_97d859572e",
+   "dst": "s_7200c3ba7d",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,792.8 L676.7,792.8 Q681.7,792.8 681.7,787.8 L681.7,190 Q681.7,185 676.7,185 L663.7,185",
+   "names": [
+    "Orders"
+   ],
+   "label_at": [
+    681.7,
+    792.8
+   ]
+  },
+  {
+   "src": "s_97d859572e",
+   "dst": "s_b0de6b083e",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,792.8 L686.7,792.8 Q691.7,792.8 691.7,787.8 L691.7,279.1 Q691.7,274.1 686.7,274.1 L663.7,274.1",
+   "names": [
+    "Search"
+   ],
+   "label_at": [
+    691.7,
+    792.8
+   ]
+  },
+  {
+   "src": "s_97d859572e",
+   "dst": "s_71e895822d",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,792.8 L696.7,792.8 Q701.7,792.8 701.7,787.8 L701.7,368.2 Q701.7,363.2 696.7,363.2 L663.7,363.2",
+   "names": [
+    "Settings"
+   ],
+   "label_at": [
+    701.7,
+    792.8
+   ]
+  },
+  {
+   "src": "s_97d859572e",
+   "dst": "s_cdc8b9d7fb",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,792.8 L706.7,792.8 Q711.7,792.8 711.7,787.8 L711.7,457.3 Q711.7,452.3 706.7,452.3 L663.7,452.3",
+   "names": [
+    "Help"
+   ],
+   "label_at": [
+    711.7,
+    792.8
+   ]
+  },
+  {
+   "src": "s_97d859572e",
+   "dst": "s_a2835be3ce",
+   "n": 2,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,792.8 L716.7,792.8 Q721.7,792.8 721.7,787.8 L721.7,724.7 Q721.7,719.7 716.7,719.7 L663.7,719.7",
+   "names": [
+    "Find widgets",
+    "Search"
+   ],
+   "label_at": [
+    721.7,
+    792.8
+   ]
+  },
+  {
+   "src": "s_97d859572e",
+   "dst": "s_fa85aea0ad",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,792.8 L726.7,792.8 Q731.7,792.8 731.7,797.8 L731.7,892.9 Q731.7,897.9 726.7,897.9 L663.7,897.9",
+   "names": [
+    "‹recommended_item›"
+   ],
+   "label_at": [
+    731.7,
+    792.8
+   ]
+  },
+  {
+   "src": "s_97d859572e",
+   "dst": "s_3f661ede35",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,792.8 L736.7,792.8 Q741.7,792.8 741.7,797.8 L741.7,982 Q741.7,987 736.7,987 L663.7,987",
+   "names": [
+    "About"
+   ],
+   "label_at": [
+    741.7,
+    792.8
+   ]
+  },
+  {
+   "src": "s_fa85aea0ad",
+   "dst": "s_1973bcad41",
+   "n": 2,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "back",
+   "style": "inf",
+   "d": "M369.5,898.9 C308.3,898.9 308.3,587 247.2,587",
+   "names": [
+    "Mini Admin",
+    "Dashboard"
+   ],
+   "label_at": [
+    327.7,
+    831.5
+   ]
+  },
+  {
+   "src": "s_fa85aea0ad",
+   "dst": "s_7200c3ba7d",
+   "n": 2,
+   "n_obs": 1,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "obs",
+   "d": "M663.7,881.9 L676.7,881.9 Q681.7,881.9 681.7,876.9 L681.7,190 Q681.7,185 676.7,185 L663.7,185",
+   "names": [
+    "Orders",
+    "Back to orders"
+   ],
+   "label_at": [
+    681.7,
+    881.9
+   ]
+  },
+  {
+   "src": "s_fa85aea0ad",
+   "dst": "s_b0de6b083e",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,881.9 L686.7,881.9 Q691.7,881.9 691.7,876.9 L691.7,279.1 Q691.7,274.1 686.7,274.1 L663.7,274.1",
+   "names": [
+    "Search"
+   ],
+   "label_at": [
+    691.7,
+    881.9
+   ]
+  },
+  {
+   "src": "s_fa85aea0ad",
+   "dst": "s_71e895822d",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,881.9 L696.7,881.9 Q701.7,881.9 701.7,876.9 L701.7,368.2 Q701.7,363.2 696.7,363.2 L663.7,363.2",
+   "names": [
+    "Settings"
+   ],
+   "label_at": [
+    701.7,
+    881.9
+   ]
+  },
+  {
+   "src": "s_fa85aea0ad",
+   "dst": "s_cdc8b9d7fb",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,881.9 L706.7,881.9 Q711.7,881.9 711.7,876.9 L711.7,457.3 Q711.7,452.3 706.7,452.3 L663.7,452.3",
+   "names": [
+    "Help"
+   ],
+   "label_at": [
+    711.7,
+    881.9
+   ]
+  },
+  {
+   "src": "s_fa85aea0ad",
+   "dst": "s_3f661ede35",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,881.9 L736.7,881.9 Q741.7,881.9 741.7,886.9 L741.7,982 Q741.7,987 736.7,987 L663.7,987",
+   "names": [
+    "About"
+   ],
+   "label_at": [
+    741.7,
+    881.9
+   ]
+  },
+  {
+   "src": "s_fa85aea0ad",
+   "dst": "s_a2835be3ce",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,881.9 L716.7,881.9 Q721.7,881.9 721.7,876.9 L721.7,724.7 Q721.7,719.7 716.7,719.7 L663.7,719.7",
+   "names": [
+    "Search"
+   ],
+   "label_at": [
+    721.7,
+    881.9
+   ]
+  },
+  {
+   "src": "s_3f661ede35",
+   "dst": "s_1973bcad41",
+   "n": 2,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "back",
+   "style": "inf",
+   "d": "M371.6,988 C309.4,988 309.4,587 247.2,587",
+   "names": [
+    "Mini Admin",
+    "Dashboard"
+   ],
+   "label_at": [
+    329.1,
+    901.4
+   ]
+  },
+  {
+   "src": "s_3f661ede35",
+   "dst": "s_7200c3ba7d",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,971 L676.7,971 Q681.7,971 681.7,966 L681.7,190 Q681.7,185 676.7,185 L663.7,185",
+   "names": [
+    "Orders"
+   ],
+   "label_at": [
+    681.7,
+    971.0
+   ]
+  },
+  {
+   "src": "s_3f661ede35",
+   "dst": "s_b0de6b083e",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,971 L686.7,971 Q691.7,971 691.7,966 L691.7,279.1 Q691.7,274.1 686.7,274.1 L663.7,274.1",
+   "names": [
+    "Search"
+   ],
+   "label_at": [
+    691.7,
+    971.0
+   ]
+  },
+  {
+   "src": "s_3f661ede35",
+   "dst": "s_71e895822d",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,971 L696.7,971 Q701.7,971 701.7,966 L701.7,368.2 Q701.7,363.2 696.7,363.2 L663.7,363.2",
+   "names": [
+    "Settings"
+   ],
+   "label_at": [
+    701.7,
+    971.0
+   ]
+  },
+  {
+   "src": "s_3f661ede35",
+   "dst": "s_cdc8b9d7fb",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,971 L706.7,971 Q711.7,971 711.7,966 L711.7,457.3 Q711.7,452.3 706.7,452.3 L663.7,452.3",
+   "names": [
+    "Help"
+   ],
+   "label_at": [
+    711.7,
+    971.0
+   ]
+  },
+  {
+   "src": "s_3f661ede35",
+   "dst": "s_a2835be3ce",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "same",
+   "style": "inf",
+   "d": "M663.7,971 L716.7,971 Q721.7,971 721.7,966 L721.7,724.7 Q721.7,719.7 716.7,719.7 L663.7,719.7",
+   "names": [
+    "Search"
+   ],
+   "label_at": [
+    721.7,
+    971.0
+   ]
+  },
+  {
+   "src": "s_0de9e986a0",
+   "dst": "s_1973bcad41",
+   "n": 2,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "long",
+   "style": "inf",
+   "d": "M878.5,541 L864.5,541 Q852.5,541 852.5,529 L852.5,144 Q852.5,132 840.5,132 L186.4,132 Q174.4,132 174.4,144 L174.4,547",
+   "names": [
+    "Mini Admin",
+    "Dashboard"
+   ],
+   "label_at": [
+    513.4,
+    132.0
+   ]
+  },
+  {
+   "src": "s_0de9e986a0",
+   "dst": "s_7200c3ba7d",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "back",
+   "style": "inf",
+   "d": "M880.3,541 C772,541 772,186 663.7,186",
+   "names": [
+    "Orders"
+   ],
+   "label_at": [
+    806.2,
+    464.3
+   ]
+  },
+  {
+   "src": "s_0de9e986a0",
+   "dst": "s_b0de6b083e",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "back",
+   "style": "inf",
+   "d": "M880.3,541 C772,541 772,275.1 663.7,275.1",
+   "names": [
+    "Search"
+   ],
+   "label_at": [
+    806.2,
+    483.6
+   ]
+  },
+  {
+   "src": "s_0de9e986a0",
+   "dst": "s_71e895822d",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "back",
+   "style": "inf",
+   "d": "M880.3,541 C772,541 772,364.2 663.7,364.2",
+   "names": [
+    "Settings"
+   ],
+   "label_at": [
+    806.2,
+    502.8
+   ]
+  },
+  {
+   "src": "s_0de9e986a0",
+   "dst": "s_cdc8b9d7fb",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "back",
+   "style": "inf",
+   "d": "M880.3,541 C772,541 772,453.3 663.7,453.3",
+   "names": [
+    "Help"
+   ],
+   "label_at": [
+    806.2,
+    522.1
+   ]
+  },
+  {
+   "src": "s_0de9e986a0",
+   "dst": "s_3f661ede35",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "back",
+   "style": "inf",
+   "d": "M880.3,541 C772,541 772,988 663.7,988",
+   "names": [
+    "About"
+   ],
+   "label_at": [
+    806.2,
+    637.6
+   ]
+  },
+  {
+   "src": "s_0de9e986a0",
+   "dst": "s_a2835be3ce",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "back",
+   "style": "inf",
+   "d": "M880.3,541 C772,541 772,720.7 663.7,720.7",
+   "names": [
+    "Search"
+   ],
+   "label_at": [
+    806.2,
+    579.8
+   ]
+  },
+  {
+   "src": "s_6d9328d0a9",
+   "dst": "s_1973bcad41",
+   "n": 2,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "long",
+   "style": "inf",
+   "d": "M877.7,633 L863.7,633 Q851.7,633 851.7,621 L851.7,144 Q851.7,132 839.7,132 L186.4,132 Q174.4,132 174.4,144 L174.4,547",
+   "names": [
+    "Mini Admin",
+    "Dashboard"
+   ],
+   "label_at": [
+    513.0,
+    132.0
+   ]
+  },
+  {
+   "src": "s_6d9328d0a9",
+   "dst": "s_7200c3ba7d",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "back",
+   "style": "inf",
+   "d": "M879.4,633 C771.5,633 771.5,186 663.7,186",
+   "names": [
+    "Orders"
+   ],
+   "label_at": [
+    805.6,
+    536.4
+   ]
+  },
+  {
+   "src": "s_6d9328d0a9",
+   "dst": "s_b0de6b083e",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "back",
+   "style": "inf",
+   "d": "M879.4,633 C771.5,633 771.5,275.1 663.7,275.1",
+   "names": [
+    "Search"
+   ],
+   "label_at": [
+    805.6,
+    555.7
+   ]
+  },
+  {
+   "src": "s_6d9328d0a9",
+   "dst": "s_71e895822d",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "back",
+   "style": "inf",
+   "d": "M879.4,633 C771.5,633 771.5,364.2 663.7,364.2",
+   "names": [
+    "Settings"
+   ],
+   "label_at": [
+    805.6,
+    574.9
+   ]
+  },
+  {
+   "src": "s_6d9328d0a9",
+   "dst": "s_cdc8b9d7fb",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "back",
+   "style": "inf",
+   "d": "M879.4,633 C771.5,633 771.5,453.3 663.7,453.3",
+   "names": [
+    "Help"
+   ],
+   "label_at": [
+    805.6,
+    594.2
+   ]
+  },
+  {
+   "src": "s_6d9328d0a9",
+   "dst": "s_fa85aea0ad",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "back",
+   "style": "inf",
+   "d": "M879.4,633 C771.5,633 771.5,898.9 663.7,898.9",
+   "names": [
+    "‹orders_item›"
+   ],
+   "label_at": [
+    805.6,
+    690.4
+   ]
+  },
+  {
+   "src": "s_6d9328d0a9",
+   "dst": "s_3f661ede35",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "back",
+   "style": "inf",
+   "d": "M879.4,633 C771.5,633 771.5,988 663.7,988",
+   "names": [
+    "About"
+   ],
+   "label_at": [
+    805.6,
+    709.7
+   ]
+  },
+  {
+   "src": "s_6d9328d0a9",
+   "dst": "s_a2835be3ce",
+   "n": 1,
+   "n_obs": 0,
+   "n_risk": 0,
+   "cls": "back",
+   "style": "inf",
+   "d": "M879.4,633 C771.5,633 771.5,720.7 663.7,720.7",
+   "names": [
+    "Search"
+   ],
+   "label_at": [
+    805.6,
+    651.9
+   ]
+  }
+ ],
+ "sinks": [
+  {
+   "reason": "off_site",
+   "ko": "외부 사이트로 나감",
+   "n": 26,
+   "states": 13,
+   "x": 1234.9820918157745,
+   "y": 492.0,
+   "w": 262,
+   "h": 60
+  },
+  {
+   "reason": "not_executed_risky",
+   "ko": "위험해서 안 누름",
+   "n": 6,
+   "states": 4,
+   "x": 1234.9820918157745,
+   "y": 566.0,
+   "w": 262,
+   "h": 60
+  },
+  {
+   "reason": "not_executed_budget",
+   "ko": "예산·깊이 제한으로 안 누름",
+   "n": 16,
+   "states": 12,
+   "x": 1234.9820918157745,
+   "y": 640.0,
+   "w": 262,
+   "h": 60
+  }
+ ],
+ "actions": {
+  "s_1973bcad41": [
+   {
+    "id": "a_980417bd7e",
+    "kind": "click",
+    "role": "link",
+    "name": "Mini Admin",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_1973bcad41",
+    "dst_label": "Dashboard",
+    "reason": null,
+    "observed_n": 1,
+    "in_place": true,
+    "slot": null,
+    "region": "banner"
+   },
+   {
+    "id": "a_3e154d8fc5",
+    "kind": "click",
+    "role": "link",
+    "name": "Dashboard",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_1973bcad41",
+    "dst_label": "Dashboard",
+    "reason": null,
+    "observed_n": 1,
+    "in_place": true,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_6ceeca0ee9",
+    "kind": "click",
+    "role": "link",
+    "name": "Orders",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_7200c3ba7d",
+    "dst_label": "Orders",
+    "reason": null,
+    "observed_n": 1,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_2d8171c075",
+    "kind": "click",
+    "role": "link",
+    "name": "Search",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_b0de6b083e",
+    "dst_label": "Search",
+    "reason": null,
+    "observed_n": 1,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_58a8f50df5",
+    "kind": "click",
+    "role": "link",
+    "name": "Settings",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_71e895822d",
+    "dst_label": "Settings",
+    "reason": null,
+    "observed_n": 1,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_2f231b1f39",
+    "kind": "click",
+    "role": "link",
+    "name": "Help",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_cdc8b9d7fb",
+    "dst_label": "Help",
+    "reason": null,
+    "observed_n": 1,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_f8d996c40d",
+    "kind": "click",
+    "role": "button",
+    "name": "Account",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_63a62868d3",
+    "dst_label": "Dashboard · 메뉴 Account",
+    "reason": null,
+    "observed_n": 1,
+    "in_place": false,
+    "slot": null,
+    "region": "banner"
+   },
+   {
+    "id": "a_0565590b15",
+    "kind": "click",
+    "role": "tab",
+    "name": "Overview",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_1973bcad41",
+    "dst_label": "Dashboard",
+    "reason": null,
+    "observed_n": 1,
+    "in_place": true,
+    "slot": null,
+    "region": "main"
+   },
+   {
+    "id": "a_8518672bee",
+    "kind": "click",
+    "role": "tab",
+    "name": "Activity",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_40eca2636b",
+    "dst_label": "Dashboard · 탭 Activity",
+    "reason": null,
+    "observed_n": 1,
+    "in_place": false,
+    "slot": null,
+    "region": "main"
+   },
+   {
+    "id": "a_073593f7dd",
+    "kind": "click",
+    "role": "link",
+    "name": "Find widgets",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_a2835be3ce",
+    "dst_label": "Results for widget",
+    "reason": null,
+    "observed_n": 1,
+    "in_place": false,
+    "slot": null,
+    "region": "main"
+   },
+   {
+    "id": "a_f1bb81834c",
+    "kind": "click",
+    "role": "button",
+    "name": "Open filters",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_97d859572e",
+    "dst_label": "Dashboard · 대화상자 Filters",
+    "reason": null,
+    "observed_n": 1,
+    "in_place": false,
+    "slot": null,
+    "region": "main"
+   },
+   {
+    "id": "a_030edeb61c",
+    "kind": "click",
+    "role": "link",
+    "name": "‹recommended_item›",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_fa85aea0ad",
+    "dst_label": "Order 2021",
+    "reason": null,
+    "observed_n": 2,
+    "in_place": false,
+    "slot": "recommended_item",
+    "region": "main>region:Recommended"
+   },
+   {
+    "id": "a_1ee48dbc04",
+    "kind": "click",
+    "role": "link",
+    "name": "About",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_3f661ede35",
+    "dst_label": "About",
+    "reason": null,
+    "observed_n": 1,
+    "in_place": false,
+    "slot": null,
+    "region": "contentinfo"
+   },
+   {
+    "id": "a_80adbec104",
+    "kind": "click",
+    "role": "link",
+    "name": "Docs",
+    "risk": "no",
+    "risk_reason": "다른 사이트 링크 (따라가지 않음)",
+    "dst": null,
+    "dst_label": null,
+    "reason": "off_site",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "contentinfo"
+   },
+   {
+    "id": "a_d95989de4f",
+    "kind": "click",
+    "role": "link",
+    "name": "Status page",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": null,
+    "dst_label": null,
+    "reason": "off_site",
+    "observed_n": 1,
+    "in_place": false,
+    "slot": null,
+    "region": "contentinfo"
+   },
+   {
+    "id": "a_018d19145e",
+    "kind": "type",
+    "role": "searchbox",
+    "name": "Search orders",
+    "risk": "no",
+    "risk_reason": "입력/선택만 함 (값은 저장 안 함)",
+    "dst": "s_1973bcad41",
+    "dst_label": "Dashboard",
+    "reason": null,
+    "observed_n": 1,
+    "in_place": true,
+    "slot": "query",
+    "region": "banner>search"
+   },
+   {
+    "id": "a_0fde7658ef",
+    "kind": "submit",
+    "role": "button",
+    "name": "Search",
+    "risk": "no",
+    "risk_reason": "GET 검색 폼 (검색어 'test'로 실행해 봄)",
+    "dst": "s_a2835be3ce",
+    "dst_label": "Results for widget",
+    "reason": null,
+    "observed_n": 1,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>search"
+   }
+  ],
+  "s_7200c3ba7d": [
+   {
+    "id": "a_529bfb35b3",
+    "kind": "click",
+    "role": "link",
+    "name": "Mini Admin",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_1973bcad41",
+    "dst_label": "Dashboard",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner"
+   },
+   {
+    "id": "a_bc0f14ba45",
+    "kind": "click",
+    "role": "link",
+    "name": "Dashboard",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_1973bcad41",
+    "dst_label": "Dashboard",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_e23cf08555",
+    "kind": "click",
+    "role": "link",
+    "name": "Orders",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_7200c3ba7d",
+    "dst_label": "Orders",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": true,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_89fc4419ce",
+    "kind": "click",
+    "role": "link",
+    "name": "Search",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_b0de6b083e",
+    "dst_label": "Search",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_b85a67b858",
+    "kind": "click",
+    "role": "link",
+    "name": "Settings",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_71e895822d",
+    "dst_label": "Settings",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_815df70db6",
+    "kind": "click",
+    "role": "link",
+    "name": "Help",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_cdc8b9d7fb",
+    "dst_label": "Help",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_cd150a7555",
+    "kind": "click",
+    "role": "button",
+    "name": "Account",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": null,
+    "dst_label": null,
+    "reason": "not_executed_budget",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner"
+   },
+   {
+    "id": "a_f89cef5832",
+    "kind": "click",
+    "role": "link",
+    "name": "‹order_item›",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_fa85aea0ad",
+    "dst_label": "Order 2021",
+    "reason": null,
+    "observed_n": 2,
+    "in_place": false,
+    "slot": "order_item",
+    "region": "main"
+   },
+   {
+    "id": "a_29d6002052",
+    "kind": "click",
+    "role": "link",
+    "name": "About",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_3f661ede35",
+    "dst_label": "About",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "contentinfo"
+   },
+   {
+    "id": "a_b5a86c589a",
+    "kind": "click",
+    "role": "link",
+    "name": "Docs",
+    "risk": "no",
+    "risk_reason": "다른 사이트 링크 (따라가지 않음)",
+    "dst": null,
+    "dst_label": null,
+    "reason": "off_site",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "contentinfo"
+   },
+   {
+    "id": "a_3258a1208c",
+    "kind": "click",
+    "role": "link",
+    "name": "Status page",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": null,
+    "dst_label": null,
+    "reason": "off_site",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "contentinfo"
+   },
+   {
+    "id": "a_3f133d95da",
+    "kind": "type",
+    "role": "searchbox",
+    "name": "Search orders",
+    "risk": "no",
+    "risk_reason": "입력/선택만 함 (값은 저장 안 함)",
+    "dst": "s_7200c3ba7d",
+    "dst_label": "Orders",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": true,
+    "slot": "query",
+    "region": "banner>search"
+   },
+   {
+    "id": "a_fcdc94e32b",
+    "kind": "submit",
+    "role": "button",
+    "name": "Search",
+    "risk": "no",
+    "risk_reason": "GET 검색 폼 (검색어 'test'로 실행해 봄)",
+    "dst": "s_a2835be3ce",
+    "dst_label": "Results for widget",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>search"
+   }
+  ],
+  "s_b0de6b083e": [
+   {
+    "id": "a_d5d219d3d4",
+    "kind": "click",
+    "role": "link",
+    "name": "Mini Admin",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_1973bcad41",
+    "dst_label": "Dashboard",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner"
+   },
+   {
+    "id": "a_5fb4b03388",
+    "kind": "click",
+    "role": "link",
+    "name": "Dashboard",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_1973bcad41",
+    "dst_label": "Dashboard",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_331988e2c2",
+    "kind": "click",
+    "role": "link",
+    "name": "Orders",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_7200c3ba7d",
+    "dst_label": "Orders",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_3583dc8171",
+    "kind": "click",
+    "role": "link",
+    "name": "Search",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_b0de6b083e",
+    "dst_label": "Search",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": true,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_91449e6433",
+    "kind": "click",
+    "role": "link",
+    "name": "Settings",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_71e895822d",
+    "dst_label": "Settings",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_77e2cabc36",
+    "kind": "click",
+    "role": "link",
+    "name": "Help",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_cdc8b9d7fb",
+    "dst_label": "Help",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_bdd87d0f93",
+    "kind": "click",
+    "role": "button",
+    "name": "Account",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": null,
+    "dst_label": null,
+    "reason": "not_executed_budget",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner"
+   },
+   {
+    "id": "a_9bee82e2bf",
+    "kind": "click",
+    "role": "link",
+    "name": "About",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_3f661ede35",
+    "dst_label": "About",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "contentinfo"
+   },
+   {
+    "id": "a_7bfddf9101",
+    "kind": "click",
+    "role": "link",
+    "name": "Docs",
+    "risk": "no",
+    "risk_reason": "다른 사이트 링크 (따라가지 않음)",
+    "dst": null,
+    "dst_label": null,
+    "reason": "off_site",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "contentinfo"
+   },
+   {
+    "id": "a_8b6565b0f9",
+    "kind": "click",
+    "role": "link",
+    "name": "Status page",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": null,
+    "dst_label": null,
+    "reason": "off_site",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "contentinfo"
+   },
+   {
+    "id": "a_5de8817b81",
+    "kind": "type",
+    "role": "searchbox",
+    "name": "Search orders",
+    "risk": "no",
+    "risk_reason": "입력/선택만 함 (값은 저장 안 함)",
+    "dst": "s_b0de6b083e",
+    "dst_label": "Search",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": true,
+    "slot": "query",
+    "region": "banner>search"
+   },
+   {
+    "id": "a_be6b7a6542",
+    "kind": "submit",
+    "role": "button",
+    "name": "Search",
+    "risk": "no",
+    "risk_reason": "GET 검색 폼 (검색어 'test'로 실행해 봄)",
+    "dst": "s_a2835be3ce",
+    "dst_label": "Results for widget",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>search"
+   }
+  ],
+  "s_71e895822d": [
+   {
+    "id": "a_14cf9caed8",
+    "kind": "click",
+    "role": "link",
+    "name": "Mini Admin",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_1973bcad41",
+    "dst_label": "Dashboard",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner"
+   },
+   {
+    "id": "a_82f16464a2",
+    "kind": "click",
+    "role": "link",
+    "name": "Dashboard",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_1973bcad41",
+    "dst_label": "Dashboard",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_16d2d4065a",
+    "kind": "click",
+    "role": "link",
+    "name": "Orders",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_7200c3ba7d",
+    "dst_label": "Orders",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_3eeb35bf18",
+    "kind": "click",
+    "role": "link",
+    "name": "Search",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_b0de6b083e",
+    "dst_label": "Search",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_9891344378",
+    "kind": "click",
+    "role": "link",
+    "name": "Settings",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_71e895822d",
+    "dst_label": "Settings",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": true,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_33b11f7edc",
+    "kind": "click",
+    "role": "link",
+    "name": "Help",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_cdc8b9d7fb",
+    "dst_label": "Help",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_46a1dfe76d",
+    "kind": "click",
+    "role": "button",
+    "name": "Account",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": null,
+    "dst_label": null,
+    "reason": "not_executed_budget",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner"
+   },
+   {
+    "id": "a_730b6a173e",
+    "kind": "click",
+    "role": "link",
+    "name": "About",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_3f661ede35",
+    "dst_label": "About",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "contentinfo"
+   },
+   {
+    "id": "a_99b17471b3",
+    "kind": "click",
+    "role": "link",
+    "name": "Docs",
+    "risk": "no",
+    "risk_reason": "다른 사이트 링크 (따라가지 않음)",
+    "dst": null,
+    "dst_label": null,
+    "reason": "off_site",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "contentinfo"
+   },
+   {
+    "id": "a_e1bce5a29d",
+    "kind": "click",
+    "role": "link",
+    "name": "Status page",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": null,
+    "dst_label": null,
+    "reason": "off_site",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "contentinfo"
+   },
+   {
+    "id": "a_f196d02cc2",
+    "kind": "type",
+    "role": "searchbox",
+    "name": "Search orders",
+    "risk": "no",
+    "risk_reason": "입력/선택만 함 (값은 저장 안 함)",
+    "dst": "s_71e895822d",
+    "dst_label": "Settings",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": true,
+    "slot": "query",
+    "region": "banner>search"
+   },
+   {
+    "id": "a_dc35a098c0",
+    "kind": "submit",
+    "role": "button",
+    "name": "Search",
+    "risk": "no",
+    "risk_reason": "GET 검색 폼 (검색어 'test'로 실행해 봄)",
+    "dst": "s_a2835be3ce",
+    "dst_label": "Results for widget",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>search"
+   },
+   {
+    "id": "a_bbd4b94541",
+    "kind": "type",
+    "role": "textbox",
+    "name": "Display name",
+    "risk": "no",
+    "risk_reason": "입력/선택만 함 (값은 저장 안 함)",
+    "dst": "s_71e895822d",
+    "dst_label": "Settings",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": true,
+    "slot": "display_name",
+    "region": "main>form:Profile settings"
+   },
+   {
+    "id": "a_7ecb36c6f9",
+    "kind": "type",
+    "role": "textbox",
+    "name": "Email",
+    "risk": "no",
+    "risk_reason": "입력/선택만 함 (값은 저장 안 함)",
+    "dst": "s_71e895822d",
+    "dst_label": "Settings",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": true,
+    "slot": "email",
+    "region": "main>form:Profile settings"
+   },
+   {
+    "id": "a_fd1722ef90",
+    "kind": "select",
+    "role": "combobox",
+    "name": "Timezone",
+    "risk": "no",
+    "risk_reason": "입력/선택만 함 (값은 저장 안 함)",
+    "dst": "s_71e895822d",
+    "dst_label": "Settings",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": true,
+    "slot": "timezone",
+    "region": "main>form:Profile settings"
+   },
+   {
+    "id": "a_ed5eb4a450",
+    "kind": "submit",
+    "role": "button",
+    "name": "Save changes",
+    "risk": "unknown",
+    "risk_reason": "non-GET 폼 제출은 빌더가 실행하지 않음",
+    "dst": null,
+    "dst_label": null,
+    "reason": "not_executed_risky",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "main>form:Profile settings"
+   }
+  ],
+  "s_cdc8b9d7fb": [
+   {
+    "id": "a_867f150a19",
+    "kind": "click",
+    "role": "link",
+    "name": "Mini Admin",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_1973bcad41",
+    "dst_label": "Dashboard",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner"
+   },
+   {
+    "id": "a_2470478573",
+    "kind": "click",
+    "role": "link",
+    "name": "Dashboard",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_1973bcad41",
+    "dst_label": "Dashboard",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_19d0dead30",
+    "kind": "click",
+    "role": "link",
+    "name": "Orders",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_7200c3ba7d",
+    "dst_label": "Orders",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_1e3c6be442",
+    "kind": "click",
+    "role": "link",
+    "name": "Search",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_b0de6b083e",
+    "dst_label": "Search",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_1dc3fb4d9f",
+    "kind": "click",
+    "role": "link",
+    "name": "Settings",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_71e895822d",
+    "dst_label": "Settings",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_2f5e445c48",
+    "kind": "click",
+    "role": "link",
+    "name": "Help",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_cdc8b9d7fb",
+    "dst_label": "Help",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": true,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_8e3b904afe",
+    "kind": "click",
+    "role": "button",
+    "name": "Account",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": null,
+    "dst_label": null,
+    "reason": "not_executed_budget",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner"
+   },
+   {
+    "id": "a_089c36497b",
+    "kind": "click",
+    "role": "button",
+    "name": "Clear notes",
+    "risk": "yes",
+    "risk_reason": "누르면 확인 창이 뜸 (빌더가 취소함)",
+    "dst": null,
+    "dst_label": null,
+    "reason": "not_executed_risky",
+    "observed_n": 1,
+    "in_place": false,
+    "slot": null,
+    "region": "main"
+   },
+   {
+    "id": "a_8f1bd8efcc",
+    "kind": "click",
+    "role": "link",
+    "name": "About",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_3f661ede35",
+    "dst_label": "About",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "contentinfo"
+   },
+   {
+    "id": "a_d206d8a08c",
+    "kind": "click",
+    "role": "link",
+    "name": "Docs",
+    "risk": "no",
+    "risk_reason": "다른 사이트 링크 (따라가지 않음)",
+    "dst": null,
+    "dst_label": null,
+    "reason": "off_site",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "contentinfo"
+   },
+   {
+    "id": "a_e82f3fe0c7",
+    "kind": "click",
+    "role": "link",
+    "name": "Status page",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": null,
+    "dst_label": null,
+    "reason": "off_site",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "contentinfo"
+   },
+   {
+    "id": "a_b4ea4c635c",
+    "kind": "type",
+    "role": "searchbox",
+    "name": "Search orders",
+    "risk": "no",
+    "risk_reason": "입력/선택만 함 (값은 저장 안 함)",
+    "dst": "s_cdc8b9d7fb",
+    "dst_label": "Help",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": true,
+    "slot": "query",
+    "region": "banner>search"
+   },
+   {
+    "id": "a_eb6d276e54",
+    "kind": "submit",
+    "role": "button",
+    "name": "Search",
+    "risk": "no",
+    "risk_reason": "GET 검색 폼 (검색어 'test'로 실행해 봄)",
+    "dst": "s_a2835be3ce",
+    "dst_label": "Results for widget",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>search"
+   }
+  ],
+  "s_63a62868d3": [
+   {
+    "id": "a_6247d8d10d",
+    "kind": "click",
+    "role": "link",
+    "name": "Mini Admin",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_1973bcad41",
+    "dst_label": "Dashboard",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner"
+   },
+   {
+    "id": "a_0577e9870f",
+    "kind": "click",
+    "role": "link",
+    "name": "Dashboard",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_1973bcad41",
+    "dst_label": "Dashboard",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_0ac0593444",
+    "kind": "click",
+    "role": "link",
+    "name": "Orders",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_7200c3ba7d",
+    "dst_label": "Orders",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_d805524c6f",
+    "kind": "click",
+    "role": "link",
+    "name": "Search",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_b0de6b083e",
+    "dst_label": "Search",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_1f0f1e8469",
+    "kind": "click",
+    "role": "link",
+    "name": "Settings",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_71e895822d",
+    "dst_label": "Settings",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_3e0ca87ca4",
+    "kind": "click",
+    "role": "link",
+    "name": "Help",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_cdc8b9d7fb",
+    "dst_label": "Help",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_bd20461602",
+    "kind": "click",
+    "role": "button",
+    "name": "Account",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_1973bcad41",
+    "dst_label": "Dashboard",
+    "reason": null,
+    "observed_n": 1,
+    "in_place": false,
+    "slot": null,
+    "region": "banner"
+   },
+   {
+    "id": "a_49e472f21b",
+    "kind": "click",
+    "role": "menuitem",
+    "name": "Profile",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_0de9e986a0",
+    "dst_label": "Profile",
+    "reason": null,
+    "observed_n": 1,
+    "in_place": false,
+    "slot": null,
+    "region": "banner"
+   },
+   {
+    "id": "a_41caea7683",
+    "kind": "click",
+    "role": "menuitem",
+    "name": "Log out",
+    "risk": "yes",
+    "risk_reason": "파괴/비가역 패턴이라 빌더가 누르지 않음",
+    "dst": null,
+    "dst_label": null,
+    "reason": "not_executed_risky",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner"
+   },
+   {
+    "id": "a_996700ae13",
+    "kind": "click",
+    "role": "tab",
+    "name": "Overview",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_63a62868d3",
+    "dst_label": "Dashboard · 메뉴 Account",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": true,
+    "slot": null,
+    "region": "main"
+   },
+   {
+    "id": "a_5138a7bea7",
+    "kind": "click",
+    "role": "tab",
+    "name": "Activity",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": null,
+    "dst_label": null,
+    "reason": "not_executed_budget",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "main"
+   },
+   {
+    "id": "a_cedeb826fa",
+    "kind": "click",
+    "role": "link",
+    "name": "Find widgets",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_a2835be3ce",
+    "dst_label": "Results for widget",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "main"
+   },
+   {
+    "id": "a_a5247953e7",
+    "kind": "click",
+    "role": "button",
+    "name": "Open filters",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": null,
+    "dst_label": null,
+    "reason": "not_executed_budget",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "main"
+   },
+   {
+    "id": "a_a9f6444158",
+    "kind": "click",
+    "role": "link",
+    "name": "‹recommended_item›",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_fa85aea0ad",
+    "dst_label": "Order 2021",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": "recommended_item",
+    "region": "main>region:Recommended"
+   },
+   {
+    "id": "a_0581976893",
+    "kind": "click",
+    "role": "link",
+    "name": "About",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_3f661ede35",
+    "dst_label": "About",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "contentinfo"
+   },
+   {
+    "id": "a_0a2945ac5d",
+    "kind": "click",
+    "role": "link",
+    "name": "Docs",
+    "risk": "no",
+    "risk_reason": "다른 사이트 링크 (따라가지 않음)",
+    "dst": null,
+    "dst_label": null,
+    "reason": "off_site",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "contentinfo"
+   },
+   {
+    "id": "a_8e1a532631",
+    "kind": "click",
+    "role": "link",
+    "name": "Status page",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": null,
+    "dst_label": null,
+    "reason": "off_site",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "contentinfo"
+   },
+   {
+    "id": "a_c0978182bb",
+    "kind": "type",
+    "role": "searchbox",
+    "name": "Search orders",
+    "risk": "no",
+    "risk_reason": "입력/선택만 함 (값은 저장 안 함)",
+    "dst": "s_63a62868d3",
+    "dst_label": "Dashboard · 메뉴 Account",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": true,
+    "slot": "query",
+    "region": "banner>search"
+   },
+   {
+    "id": "a_1818010443",
+    "kind": "submit",
+    "role": "button",
+    "name": "Search",
+    "risk": "no",
+    "risk_reason": "GET 검색 폼 (검색어 'test'로 실행해 봄)",
+    "dst": "s_a2835be3ce",
+    "dst_label": "Results for widget",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>search"
+   }
+  ],
+  "s_40eca2636b": [
+   {
+    "id": "a_19387015af",
+    "kind": "click",
+    "role": "link",
+    "name": "Mini Admin",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_1973bcad41",
+    "dst_label": "Dashboard",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner"
+   },
+   {
+    "id": "a_1f704ba855",
+    "kind": "click",
+    "role": "link",
+    "name": "Dashboard",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_1973bcad41",
+    "dst_label": "Dashboard",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_abc5585b13",
+    "kind": "click",
+    "role": "link",
+    "name": "Orders",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_7200c3ba7d",
+    "dst_label": "Orders",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_1e7b25f89f",
+    "kind": "click",
+    "role": "link",
+    "name": "Search",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_b0de6b083e",
+    "dst_label": "Search",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_9778a1c61e",
+    "kind": "click",
+    "role": "link",
+    "name": "Settings",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_71e895822d",
+    "dst_label": "Settings",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_6bd6e2f3a7",
+    "kind": "click",
+    "role": "link",
+    "name": "Help",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_cdc8b9d7fb",
+    "dst_label": "Help",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_a9483e13c4",
+    "kind": "click",
+    "role": "button",
+    "name": "Account",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": null,
+    "dst_label": null,
+    "reason": "not_executed_budget",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner"
+   },
+   {
+    "id": "a_01c4049a77",
+    "kind": "click",
+    "role": "tab",
+    "name": "Overview",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_1973bcad41",
+    "dst_label": "Dashboard",
+    "reason": null,
+    "observed_n": 1,
+    "in_place": false,
+    "slot": null,
+    "region": "main"
+   },
+   {
+    "id": "a_e9a7f3d0b0",
+    "kind": "click",
+    "role": "tab",
+    "name": "Activity",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_40eca2636b",
+    "dst_label": "Dashboard · 탭 Activity",
+    "reason": null,
+    "observed_n": 1,
+    "in_place": true,
+    "slot": null,
+    "region": "main"
+   },
+   {
+    "id": "a_379d0b5bdc",
+    "kind": "click",
+    "role": "button",
+    "name": "Open filters",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": null,
+    "dst_label": null,
+    "reason": "not_executed_budget",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "main"
+   },
+   {
+    "id": "a_0dc88b7290",
+    "kind": "click",
+    "role": "link",
+    "name": "‹recommended_item›",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_fa85aea0ad",
+    "dst_label": "Order 2021",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": "recommended_item",
+    "region": "main>region:Recommended"
+   },
+   {
+    "id": "a_922f784ff8",
+    "kind": "click",
+    "role": "link",
+    "name": "About",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_3f661ede35",
+    "dst_label": "About",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "contentinfo"
+   },
+   {
+    "id": "a_cac21b391e",
+    "kind": "click",
+    "role": "link",
+    "name": "Docs",
+    "risk": "no",
+    "risk_reason": "다른 사이트 링크 (따라가지 않음)",
+    "dst": null,
+    "dst_label": null,
+    "reason": "off_site",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "contentinfo"
+   },
+   {
+    "id": "a_7b17a30b95",
+    "kind": "click",
+    "role": "link",
+    "name": "Status page",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": null,
+    "dst_label": null,
+    "reason": "off_site",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "contentinfo"
+   },
+   {
+    "id": "a_8681733ee8",
+    "kind": "type",
+    "role": "searchbox",
+    "name": "Search orders",
+    "risk": "no",
+    "risk_reason": "입력/선택만 함 (값은 저장 안 함)",
+    "dst": "s_40eca2636b",
+    "dst_label": "Dashboard · 탭 Activity",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": true,
+    "slot": "query",
+    "region": "banner>search"
+   },
+   {
+    "id": "a_5a522047ed",
+    "kind": "submit",
+    "role": "button",
+    "name": "Search",
+    "risk": "no",
+    "risk_reason": "GET 검색 폼 (검색어 'test'로 실행해 봄)",
+    "dst": "s_a2835be3ce",
+    "dst_label": "Results for widget",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>search"
+   }
+  ],
+  "s_a2835be3ce": [
+   {
+    "id": "a_669a4535d0",
+    "kind": "click",
+    "role": "link",
+    "name": "Mini Admin",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_1973bcad41",
+    "dst_label": "Dashboard",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner"
+   },
+   {
+    "id": "a_b9a88c4d65",
+    "kind": "click",
+    "role": "link",
+    "name": "Dashboard",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_1973bcad41",
+    "dst_label": "Dashboard",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_e412e5f8c9",
+    "kind": "click",
+    "role": "link",
+    "name": "Orders",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_7200c3ba7d",
+    "dst_label": "Orders",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_0d3225e137",
+    "kind": "click",
+    "role": "link",
+    "name": "Search",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_b0de6b083e",
+    "dst_label": "Search",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_0f06325e87",
+    "kind": "click",
+    "role": "link",
+    "name": "Settings",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_71e895822d",
+    "dst_label": "Settings",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_6dca0a3a6d",
+    "kind": "click",
+    "role": "link",
+    "name": "Help",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_cdc8b9d7fb",
+    "dst_label": "Help",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_dac2e1895b",
+    "kind": "click",
+    "role": "button",
+    "name": "Account",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": null,
+    "dst_label": null,
+    "reason": "not_executed_budget",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner"
+   },
+   {
+    "id": "a_43eab7cd03",
+    "kind": "click",
+    "role": "link",
+    "name": "‹orders_item›",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_fa85aea0ad",
+    "dst_label": "Order 2021",
+    "reason": null,
+    "observed_n": 2,
+    "in_place": false,
+    "slot": "orders_item",
+    "region": "main"
+   },
+   {
+    "id": "a_62059ca846",
+    "kind": "click",
+    "role": "link",
+    "name": "‹search_item›",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_6d9328d0a9",
+    "dst_label": "Results for widget · search",
+    "reason": null,
+    "observed_n": 2,
+    "in_place": false,
+    "slot": "search_item",
+    "region": "main>navigation:Pagination"
+   },
+   {
+    "id": "a_7d826672b1",
+    "kind": "click",
+    "role": "link",
+    "name": "About",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_3f661ede35",
+    "dst_label": "About",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "contentinfo"
+   },
+   {
+    "id": "a_d85476dd2b",
+    "kind": "click",
+    "role": "link",
+    "name": "Docs",
+    "risk": "no",
+    "risk_reason": "다른 사이트 링크 (따라가지 않음)",
+    "dst": null,
+    "dst_label": null,
+    "reason": "off_site",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "contentinfo"
+   },
+   {
+    "id": "a_9d0f408309",
+    "kind": "click",
+    "role": "link",
+    "name": "Status page",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": null,
+    "dst_label": null,
+    "reason": "off_site",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "contentinfo"
+   },
+   {
+    "id": "a_5e6bb16a81",
+    "kind": "type",
+    "role": "searchbox",
+    "name": "Search orders",
+    "risk": "no",
+    "risk_reason": "입력/선택만 함 (값은 저장 안 함)",
+    "dst": "s_a2835be3ce",
+    "dst_label": "Results for widget",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": true,
+    "slot": "query",
+    "region": "banner>search"
+   },
+   {
+    "id": "a_69348ab51a",
+    "kind": "submit",
+    "role": "button",
+    "name": "Search",
+    "risk": "no",
+    "risk_reason": "GET 검색 폼 (검색어 'test'로 실행해 봄)",
+    "dst": "s_a2835be3ce",
+    "dst_label": "Results for widget",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": true,
+    "slot": null,
+    "region": "banner>search"
+   }
+  ],
+  "s_97d859572e": [
+   {
+    "id": "a_f24461b367",
+    "kind": "click",
+    "role": "link",
+    "name": "Mini Admin",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_1973bcad41",
+    "dst_label": "Dashboard",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner"
+   },
+   {
+    "id": "a_df4f7d8cd6",
+    "kind": "click",
+    "role": "link",
+    "name": "Dashboard",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_1973bcad41",
+    "dst_label": "Dashboard",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_1bc11ba054",
+    "kind": "click",
+    "role": "link",
+    "name": "Orders",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_7200c3ba7d",
+    "dst_label": "Orders",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_bb86fc9767",
+    "kind": "click",
+    "role": "link",
+    "name": "Search",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_b0de6b083e",
+    "dst_label": "Search",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_691ef78584",
+    "kind": "click",
+    "role": "link",
+    "name": "Settings",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_71e895822d",
+    "dst_label": "Settings",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_e5607ec548",
+    "kind": "click",
+    "role": "link",
+    "name": "Help",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_cdc8b9d7fb",
+    "dst_label": "Help",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_1843ec0c8e",
+    "kind": "click",
+    "role": "button",
+    "name": "Account",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": null,
+    "dst_label": null,
+    "reason": "not_executed_budget",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner"
+   },
+   {
+    "id": "a_19dbff1b0f",
+    "kind": "click",
+    "role": "tab",
+    "name": "Overview",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_97d859572e",
+    "dst_label": "Dashboard · 대화상자 Filters",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": true,
+    "slot": null,
+    "region": "main"
+   },
+   {
+    "id": "a_42350368b8",
+    "kind": "click",
+    "role": "tab",
+    "name": "Activity",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": null,
+    "dst_label": null,
+    "reason": "not_executed_budget",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "main"
+   },
+   {
+    "id": "a_4327f0bf1a",
+    "kind": "click",
+    "role": "link",
+    "name": "Find widgets",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_a2835be3ce",
+    "dst_label": "Results for widget",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "main"
+   },
+   {
+    "id": "a_6626ead8fb",
+    "kind": "click",
+    "role": "button",
+    "name": "Open filters",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": null,
+    "dst_label": null,
+    "reason": "not_executed_budget",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "main"
+   },
+   {
+    "id": "a_3929175814",
+    "kind": "click",
+    "role": "button",
+    "name": "Close",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_1973bcad41",
+    "dst_label": "Dashboard",
+    "reason": null,
+    "observed_n": 1,
+    "in_place": false,
+    "slot": null,
+    "region": "main>dialog:Filters"
+   },
+   {
+    "id": "a_81ccba7dd8",
+    "kind": "click",
+    "role": "link",
+    "name": "‹recommended_item›",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_fa85aea0ad",
+    "dst_label": "Order 2021",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": "recommended_item",
+    "region": "main>region:Recommended"
+   },
+   {
+    "id": "a_f0e798a7a9",
+    "kind": "click",
+    "role": "link",
+    "name": "About",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_3f661ede35",
+    "dst_label": "About",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "contentinfo"
+   },
+   {
+    "id": "a_63227109cc",
+    "kind": "click",
+    "role": "link",
+    "name": "Docs",
+    "risk": "no",
+    "risk_reason": "다른 사이트 링크 (따라가지 않음)",
+    "dst": null,
+    "dst_label": null,
+    "reason": "off_site",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "contentinfo"
+   },
+   {
+    "id": "a_5fa4495df3",
+    "kind": "click",
+    "role": "link",
+    "name": "Status page",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": null,
+    "dst_label": null,
+    "reason": "off_site",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "contentinfo"
+   },
+   {
+    "id": "a_764131b0d6",
+    "kind": "type",
+    "role": "searchbox",
+    "name": "Search orders",
+    "risk": "no",
+    "risk_reason": "입력/선택만 함 (값은 저장 안 함)",
+    "dst": "s_97d859572e",
+    "dst_label": "Dashboard · 대화상자 Filters",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": true,
+    "slot": "query",
+    "region": "banner>search"
+   },
+   {
+    "id": "a_93b1460fe0",
+    "kind": "submit",
+    "role": "button",
+    "name": "Search",
+    "risk": "no",
+    "risk_reason": "GET 검색 폼 (검색어 'test'로 실행해 봄)",
+    "dst": "s_a2835be3ce",
+    "dst_label": "Results for widget",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>search"
+   },
+   {
+    "id": "a_ce8492fe68",
+    "kind": "select",
+    "role": "checkbox",
+    "name": "Only open orders",
+    "risk": "no",
+    "risk_reason": "입력/선택만 함 (값은 저장 안 함)",
+    "dst": "s_97d859572e",
+    "dst_label": "Dashboard · 대화상자 Filters",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": true,
+    "slot": "only_open_orders",
+    "region": "main>dialog:Filters"
+   }
+  ],
+  "s_fa85aea0ad": [
+   {
+    "id": "a_d725592e5d",
+    "kind": "click",
+    "role": "link",
+    "name": "Mini Admin",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_1973bcad41",
+    "dst_label": "Dashboard",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner"
+   },
+   {
+    "id": "a_6ce63b2f44",
+    "kind": "click",
+    "role": "link",
+    "name": "Dashboard",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_1973bcad41",
+    "dst_label": "Dashboard",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_041a0e875c",
+    "kind": "click",
+    "role": "link",
+    "name": "Orders",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_7200c3ba7d",
+    "dst_label": "Orders",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_cd18318aa0",
+    "kind": "click",
+    "role": "link",
+    "name": "Search",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_b0de6b083e",
+    "dst_label": "Search",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_5e23121795",
+    "kind": "click",
+    "role": "link",
+    "name": "Settings",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_71e895822d",
+    "dst_label": "Settings",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_405b574965",
+    "kind": "click",
+    "role": "link",
+    "name": "Help",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_cdc8b9d7fb",
+    "dst_label": "Help",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_97667fec59",
+    "kind": "click",
+    "role": "button",
+    "name": "Account",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": null,
+    "dst_label": null,
+    "reason": "not_executed_budget",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner"
+   },
+   {
+    "id": "a_2633fe0b4d",
+    "kind": "click",
+    "role": "link",
+    "name": "Back to orders",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_7200c3ba7d",
+    "dst_label": "Orders",
+    "reason": null,
+    "observed_n": 1,
+    "in_place": false,
+    "slot": null,
+    "region": "main"
+   },
+   {
+    "id": "a_4d27d2585d",
+    "kind": "click",
+    "role": "button",
+    "name": "Print",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_fa85aea0ad",
+    "dst_label": "Order 2021",
+    "reason": null,
+    "observed_n": 1,
+    "in_place": true,
+    "slot": null,
+    "region": "main"
+   },
+   {
+    "id": "a_592b07a6fc",
+    "kind": "click",
+    "role": "button",
+    "name": "Archive",
+    "risk": "yes",
+    "risk_reason": "누르면 POST 요청이 나감 (빌더가 차단함)",
+    "dst": null,
+    "dst_label": null,
+    "reason": "not_executed_risky",
+    "observed_n": 1,
+    "in_place": false,
+    "slot": null,
+    "region": "main"
+   },
+   {
+    "id": "a_0a950b10b5",
+    "kind": "click",
+    "role": "button",
+    "name": "Delete",
+    "risk": "yes",
+    "risk_reason": "파괴/비가역 패턴이라 빌더가 누르지 않음",
+    "dst": null,
+    "dst_label": null,
+    "reason": "not_executed_risky",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "main"
+   },
+   {
+    "id": "a_dc1482c9ad",
+    "kind": "click",
+    "role": "button",
+    "name": "Confirm cancel",
+    "risk": "yes",
+    "risk_reason": "파괴/비가역 패턴이라 빌더가 누르지 않음",
+    "dst": null,
+    "dst_label": null,
+    "reason": "not_executed_risky",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "main"
+   },
+   {
+    "id": "a_c4503751ce",
+    "kind": "click",
+    "role": "link",
+    "name": "About",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_3f661ede35",
+    "dst_label": "About",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "contentinfo"
+   },
+   {
+    "id": "a_98150c309a",
+    "kind": "click",
+    "role": "link",
+    "name": "Docs",
+    "risk": "no",
+    "risk_reason": "다른 사이트 링크 (따라가지 않음)",
+    "dst": null,
+    "dst_label": null,
+    "reason": "off_site",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "contentinfo"
+   },
+   {
+    "id": "a_01a00c820d",
+    "kind": "click",
+    "role": "link",
+    "name": "Status page",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": null,
+    "dst_label": null,
+    "reason": "off_site",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "contentinfo"
+   },
+   {
+    "id": "a_38326d07e4",
+    "kind": "type",
+    "role": "searchbox",
+    "name": "Search orders",
+    "risk": "no",
+    "risk_reason": "입력/선택만 함 (값은 저장 안 함)",
+    "dst": "s_fa85aea0ad",
+    "dst_label": "Order 2021",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": true,
+    "slot": "query",
+    "region": "banner>search"
+   },
+   {
+    "id": "a_2088629c17",
+    "kind": "submit",
+    "role": "button",
+    "name": "Search",
+    "risk": "no",
+    "risk_reason": "GET 검색 폼 (검색어 'test'로 실행해 봄)",
+    "dst": "s_a2835be3ce",
+    "dst_label": "Results for widget",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>search"
+   }
+  ],
+  "s_3f661ede35": [
+   {
+    "id": "a_2905f3780c",
+    "kind": "click",
+    "role": "link",
+    "name": "Mini Admin",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_1973bcad41",
+    "dst_label": "Dashboard",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner"
+   },
+   {
+    "id": "a_9888b0b7ae",
+    "kind": "click",
+    "role": "link",
+    "name": "Dashboard",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_1973bcad41",
+    "dst_label": "Dashboard",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_98fbd1b057",
+    "kind": "click",
+    "role": "link",
+    "name": "Orders",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_7200c3ba7d",
+    "dst_label": "Orders",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_cbd6895ae3",
+    "kind": "click",
+    "role": "link",
+    "name": "Search",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_b0de6b083e",
+    "dst_label": "Search",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_7112783375",
+    "kind": "click",
+    "role": "link",
+    "name": "Settings",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_71e895822d",
+    "dst_label": "Settings",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_7643cb2dce",
+    "kind": "click",
+    "role": "link",
+    "name": "Help",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_cdc8b9d7fb",
+    "dst_label": "Help",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_e8f1223d21",
+    "kind": "click",
+    "role": "button",
+    "name": "Account",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": null,
+    "dst_label": null,
+    "reason": "not_executed_budget",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner"
+   },
+   {
+    "id": "a_c63b89a762",
+    "kind": "click",
+    "role": "link",
+    "name": "About",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_3f661ede35",
+    "dst_label": "About",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": true,
+    "slot": null,
+    "region": "contentinfo"
+   },
+   {
+    "id": "a_040938d800",
+    "kind": "click",
+    "role": "link",
+    "name": "Docs",
+    "risk": "no",
+    "risk_reason": "다른 사이트 링크 (따라가지 않음)",
+    "dst": null,
+    "dst_label": null,
+    "reason": "off_site",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "contentinfo"
+   },
+   {
+    "id": "a_90ce5165e8",
+    "kind": "click",
+    "role": "link",
+    "name": "Status page",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": null,
+    "dst_label": null,
+    "reason": "off_site",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "contentinfo"
+   },
+   {
+    "id": "a_4601fbfeaf",
+    "kind": "type",
+    "role": "searchbox",
+    "name": "Search orders",
+    "risk": "no",
+    "risk_reason": "입력/선택만 함 (값은 저장 안 함)",
+    "dst": "s_3f661ede35",
+    "dst_label": "About",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": true,
+    "slot": "query",
+    "region": "banner>search"
+   },
+   {
+    "id": "a_c0de715d1e",
+    "kind": "submit",
+    "role": "button",
+    "name": "Search",
+    "risk": "no",
+    "risk_reason": "GET 검색 폼 (검색어 'test'로 실행해 봄)",
+    "dst": "s_a2835be3ce",
+    "dst_label": "Results for widget",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>search"
+   }
+  ],
+  "s_0de9e986a0": [
+   {
+    "id": "a_0afa3384f3",
+    "kind": "click",
+    "role": "link",
+    "name": "Mini Admin",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_1973bcad41",
+    "dst_label": "Dashboard",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner"
+   },
+   {
+    "id": "a_f38cff5412",
+    "kind": "click",
+    "role": "link",
+    "name": "Dashboard",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_1973bcad41",
+    "dst_label": "Dashboard",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_839a7031c7",
+    "kind": "click",
+    "role": "link",
+    "name": "Orders",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_7200c3ba7d",
+    "dst_label": "Orders",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_ef41b179a7",
+    "kind": "click",
+    "role": "link",
+    "name": "Search",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_b0de6b083e",
+    "dst_label": "Search",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_1bc614f76a",
+    "kind": "click",
+    "role": "link",
+    "name": "Settings",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_71e895822d",
+    "dst_label": "Settings",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_93811fe35d",
+    "kind": "click",
+    "role": "link",
+    "name": "Help",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_cdc8b9d7fb",
+    "dst_label": "Help",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_6566a0da60",
+    "kind": "click",
+    "role": "button",
+    "name": "Account",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": null,
+    "dst_label": null,
+    "reason": "not_executed_budget",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner"
+   },
+   {
+    "id": "a_bee6b5f971",
+    "kind": "click",
+    "role": "link",
+    "name": "About",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_3f661ede35",
+    "dst_label": "About",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "contentinfo"
+   },
+   {
+    "id": "a_f2d0d0e859",
+    "kind": "click",
+    "role": "link",
+    "name": "Docs",
+    "risk": "no",
+    "risk_reason": "다른 사이트 링크 (따라가지 않음)",
+    "dst": null,
+    "dst_label": null,
+    "reason": "off_site",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "contentinfo"
+   },
+   {
+    "id": "a_2cb87e5b4b",
+    "kind": "click",
+    "role": "link",
+    "name": "Status page",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": null,
+    "dst_label": null,
+    "reason": "off_site",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "contentinfo"
+   },
+   {
+    "id": "a_b49ed371a1",
+    "kind": "type",
+    "role": "searchbox",
+    "name": "Search orders",
+    "risk": "no",
+    "risk_reason": "입력/선택만 함 (값은 저장 안 함)",
+    "dst": "s_0de9e986a0",
+    "dst_label": "Profile",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": true,
+    "slot": "query",
+    "region": "banner>search"
+   },
+   {
+    "id": "a_2a0b017e6a",
+    "kind": "submit",
+    "role": "button",
+    "name": "Search",
+    "risk": "no",
+    "risk_reason": "GET 검색 폼 (검색어 'test'로 실행해 봄)",
+    "dst": "s_a2835be3ce",
+    "dst_label": "Results for widget",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>search"
+   }
+  ],
+  "s_6d9328d0a9": [
+   {
+    "id": "a_7f469f1e51",
+    "kind": "click",
+    "role": "link",
+    "name": "Mini Admin",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_1973bcad41",
+    "dst_label": "Dashboard",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner"
+   },
+   {
+    "id": "a_2ca19ae72c",
+    "kind": "click",
+    "role": "link",
+    "name": "Dashboard",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_1973bcad41",
+    "dst_label": "Dashboard",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_78775e49d2",
+    "kind": "click",
+    "role": "link",
+    "name": "Orders",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_7200c3ba7d",
+    "dst_label": "Orders",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_5163775f4d",
+    "kind": "click",
+    "role": "link",
+    "name": "Search",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_b0de6b083e",
+    "dst_label": "Search",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_9f42f91220",
+    "kind": "click",
+    "role": "link",
+    "name": "Settings",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_71e895822d",
+    "dst_label": "Settings",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_07f1c0766f",
+    "kind": "click",
+    "role": "link",
+    "name": "Help",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_cdc8b9d7fb",
+    "dst_label": "Help",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>navigation:Main"
+   },
+   {
+    "id": "a_abb62bef66",
+    "kind": "click",
+    "role": "button",
+    "name": "Account",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": null,
+    "dst_label": null,
+    "reason": "not_executed_budget",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner"
+   },
+   {
+    "id": "a_e89bf740f1",
+    "kind": "click",
+    "role": "link",
+    "name": "‹orders_item›",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_fa85aea0ad",
+    "dst_label": "Order 2021",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": "orders_item",
+    "region": "main"
+   },
+   {
+    "id": "a_45cc529f47",
+    "kind": "click",
+    "role": "link",
+    "name": "‹search_item›",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_6d9328d0a9",
+    "dst_label": "Results for widget · search",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": true,
+    "slot": "search_item",
+    "region": "main>navigation:Pagination"
+   },
+   {
+    "id": "a_4429bc2d86",
+    "kind": "click",
+    "role": "link",
+    "name": "About",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": "s_3f661ede35",
+    "dst_label": "About",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "contentinfo"
+   },
+   {
+    "id": "a_894511840d",
+    "kind": "click",
+    "role": "link",
+    "name": "Docs",
+    "risk": "no",
+    "risk_reason": "다른 사이트 링크 (따라가지 않음)",
+    "dst": null,
+    "dst_label": null,
+    "reason": "off_site",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "contentinfo"
+   },
+   {
+    "id": "a_90dc0dcf8e",
+    "kind": "click",
+    "role": "link",
+    "name": "Status page",
+    "risk": "no",
+    "risk_reason": "눌러 봤고 GET 요청만 나감",
+    "dst": null,
+    "dst_label": null,
+    "reason": "off_site",
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "contentinfo"
+   },
+   {
+    "id": "a_a9c0e5d6b5",
+    "kind": "type",
+    "role": "searchbox",
+    "name": "Search orders",
+    "risk": "no",
+    "risk_reason": "입력/선택만 함 (값은 저장 안 함)",
+    "dst": "s_6d9328d0a9",
+    "dst_label": "Results for widget · search",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": true,
+    "slot": "query",
+    "region": "banner>search"
+   },
+   {
+    "id": "a_3b63614674",
+    "kind": "submit",
+    "role": "button",
+    "name": "Search",
+    "risk": "no",
+    "risk_reason": "GET 검색 폼 (검색어 'test'로 실행해 봄)",
+    "dst": "s_a2835be3ce",
+    "dst_label": "Results for widget",
+    "reason": null,
+    "observed_n": 0,
+    "in_place": false,
+    "slot": null,
+    "region": "banner>search"
+   }
+  ]
+ },
+ "route": {
+  "query": "주문 취소하고 싶어",
+  "goal_text": "주문 취소하기",
+  "steps": [
+   {
+    "action_id": "a_6ceeca0ee9",
+    "kind": "click",
+    "src": "s_1973bcad41",
+    "dst": "s_7200c3ba7d",
+    "irreversible": "no",
+    "text": "'Orders' 링크를 누르세요"
+   },
+   {
+    "action_id": "a_f89cef5832",
+    "kind": "click",
+    "src": "s_7200c3ba7d",
+    "dst": "s_fa85aea0ad",
+    "irreversible": "no",
+    "text": "목록에서 원하는 항목을 고르세요"
+   },
+   {
+    "action_id": "a_dc1482c9ad",
+    "kind": "click",
+    "src": "s_fa85aea0ad",
+    "dst": null,
+    "irreversible": "yes",
+    "text": "'Confirm cancel' 버튼을 누르세요"
+   }
+  ]
+ }
+}
