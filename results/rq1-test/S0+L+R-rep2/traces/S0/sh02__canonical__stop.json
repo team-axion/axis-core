@@ -1,0 +1,94 @@
+{
+ "task": "sh02",
+ "site": "shop-site",
+ "split": "test",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "canonical",
+ "request": "쇼핑몰 새 소식 보고 싶어",
+ "system": "S0",
+ "mode": "stop",
+ "success": true,
+ "end": "gold_state_reached",
+ "actions": 1,
+ "turns": 1,
+ "highlights": 1,
+ "wrong_highlights": 0,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 547.5,
+ "turn_ms": [],
+ "llm_calls": 1,
+ "prompt_tokens": 210,
+ "completion_tokens": 7,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": 1,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 547.5,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "guide",
+     "pos": "0",
+     "n": "1",
+     "hl": "1",
+     "rect": "48,181,31,18",
+     "href": "http://127.0.0.1:57896/",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 337.6,
+     "tokens_in": 210,
+     "tokens_out": 7,
+     "cached": 0,
+     "errors": 0
+    }
+   },
+   "el": {
+    "role": "link",
+    "name": "Blog"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  }
+ ],
+ "candidates": [
+  [
+   "s_0fec98d9a3",
+   null
+  ],
+  [
+   "s_df53cddef7",
+   null
+  ],
+  [
+   "s_e1870e8787",
+   null
+  ],
+  [
+   "s_995f6f6b9e",
+   null
+  ],
+  [
+   null,
+   "a_d5ed101dd1"
+  ]
+ ],
+ "server_hits": [],
+ "wall_s": 0.87
+}

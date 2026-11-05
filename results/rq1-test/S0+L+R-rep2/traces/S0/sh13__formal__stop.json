@@ -1,0 +1,94 @@
+{
+ "task": "sh13",
+ "site": "shop-site",
+ "split": "test",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "formal",
+ "request": "상품을 가격 순으로 정렬하고 싶습니다",
+ "system": "S0",
+ "mode": "stop",
+ "success": true,
+ "end": "gold_action_done",
+ "actions": 1,
+ "turns": 1,
+ "highlights": 1,
+ "wrong_highlights": 0,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": true,
+ "gold_confirmed": false,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 705.8,
+ "turn_ms": [],
+ "llm_calls": 1,
+ "prompt_tokens": 228,
+ "completion_tokens": 7,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": 1,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 705.8,
+   "url": "/collections/all",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "guide",
+     "pos": "0",
+     "n": "1",
+     "hl": "1",
+     "rect": "59,285,72,19",
+     "href": "http://127.0.0.1:57896/collections/all",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 473.4,
+     "tokens_in": 228,
+     "tokens_out": 7,
+     "cached": 0,
+     "errors": 0
+    }
+   },
+   "el": {
+    "role": "combobox",
+    "name": "Sort by"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "select"
+  }
+ ],
+ "candidates": [
+  [
+   null,
+   "a_7878455c2a"
+  ],
+  [
+   "s_5bb8dfb2c8",
+   null
+  ],
+  [
+   "s_97e4aeb059",
+   null
+  ],
+  [
+   "s_df53cddef7",
+   null
+  ],
+  [
+   "s_70938fbbcf",
+   null
+  ]
+ ],
+ "server_hits": [],
+ "wall_s": 1.0
+}

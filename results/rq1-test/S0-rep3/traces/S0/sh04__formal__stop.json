@@ -1,0 +1,74 @@
+{
+ "task": "sh04",
+ "site": "shop-site",
+ "split": "test",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "formal",
+ "request": "이용 약관을 확인하고 싶습니다",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 1,
+ "turns": 2,
+ "highlights": 1,
+ "wrong_highlights": 1,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 215.4,
+ "turn_ms": [
+  179.4
+ ],
+ "llm_calls": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": 1,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 215.4,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "About Us"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 0.0,
+   "url": "/pages/about-us",
+   "note": ""
+  }
+ ],
+ "candidates": [
+  [
+   "s_e1870e8787",
+   null
+  ],
+  [
+   "s_0fec98d9a3",
+   null
+  ],
+  [
+   "s_97e4aeb059",
+   null
+  ]
+ ],
+ "server_hits": [],
+ "wall_s": 0.68
+}

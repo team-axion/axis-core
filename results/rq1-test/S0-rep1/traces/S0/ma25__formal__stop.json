@@ -1,0 +1,69 @@
+{
+ "task": "ma25",
+ "site": "mini-admin",
+ "split": "test",
+ "expected": "unreachable",
+ "naming": "direct",
+ "variant": "formal",
+ "request": "다크 테마로 변경하고 싶습니다",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 1,
+ "turns": 2,
+ "highlights": 1,
+ "wrong_highlights": 1,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 218.2,
+ "turn_ms": [
+  184.2
+ ],
+ "llm_calls": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 218.2,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "Settings"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 0.0,
+   "url": "/settings",
+   "note": ""
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/settings"
+  ]
+ ],
+ "wall_s": 0.7
+}

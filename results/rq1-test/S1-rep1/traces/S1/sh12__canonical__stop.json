@@ -1,0 +1,113 @@
+{
+ "task": "sh12",
+ "site": "shop-site",
+ "split": "test",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "canonical",
+ "request": "품절된 샌들 입고 알림 받고 싶어",
+ "system": "S1",
+ "mode": "stop",
+ "success": false,
+ "end": "not_found",
+ "actions": 2,
+ "turns": 3,
+ "highlights": 2,
+ "wrong_highlights": 2,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 810.9,
+ "turn_ms": [
+  963.4,
+  316.3
+ ],
+ "llm_calls": 3,
+ "prompt_tokens": 1921,
+ "completion_tokens": 44,
+ "said_not_found": true,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 810.9,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":0,\"irreversible\":false,\"text\":\"샌들\"}",
+      "cached": false
+     }
+    ],
+    "n_elements": 16,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "searchbox",
+    "name": "Search"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "searchbox",
+    "name": "Search",
+    "text": "샌들"
+   },
+   "did": "type"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 933.5,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":1,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 16,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "button",
+    "name": "Search"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "Search",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "not_found",
+   "sys_ms": 304.8,
+   "url": "/search?q=%EC%83%8C%EB%93%A4",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"not_found\"}",
+      "cached": false
+     }
+    ],
+    "n_elements": 0,
+    "prompt_version": "s1-v3"
+   }
+  }
+ ],
+ "server_hits": [],
+ "wall_s": 2.44
+}

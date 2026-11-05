@@ -146,6 +146,32 @@ def determinism_table(runs: dict, groups: dict[str, list[str]]) -> str:
     return table(head, body)
 
 
+def failure_kind(r: dict) -> str | None:
+    """실패 에피소드 분류(docs/eval.md §7과 같은 순서): 끝난 이유 + S0 검색 순위로만 정한다."""
+    if r["success"]:
+        return None
+    if r["expected"] == "unreachable":
+        return "unreachable인데 안내(오탐)"
+    if r.get("covered_highlights"):
+        return "위젯 막대 가림"
+    if r["unconfirmed_destructive_clicks"] or r["end"] == "irreversible_without_confirm":
+        return "확인 없는 위험 클릭"
+    if r["system"] != "S0":
+        return f"기타({r['end']})"
+    if not r.get("has_map_gold"):
+        return "지도에 정답 없음"
+    rk = r.get("retrieval_rank")
+    if rk is None:
+        return "후보 0개/거절 -> not_found" if r["end"] == "not_found" else "정답이 후보에 없음"
+    return "정답이 후보에 있지만 1위 아님" if rk > 1 else f"검색 1위 맞음, 그 뒤 실패({r['end']})"
+
+
+def failure_table(runs: dict) -> str:
+    cs = {n: Counter(filter(None, map(failure_kind, rows))) for n, rows in runs.items()}
+    kinds = sorted({k for c in cs.values() for k in c}, key=lambda k: -sum(c[k] for c in cs.values()))
+    return table(["변형", "실패", *kinds], [[n, sum(c.values()), *(c.get(k, 0) for k in kinds)] for n, c in cs.items()])
+
+
 def end_table(runs: dict) -> str:
     ends = sorted({r["end"] for rows in runs.values() for r in rows})
     head = ["변형", *ends]
@@ -160,11 +186,14 @@ def main(argv=None) -> int:
     ap.add_argument("--ref", default=None)
     ap.add_argument("--repeats", action="append", default=[], help='"이름=실행1,실행2,실행3"')
     ap.add_argument("--out", default=None)
+    ap.add_argument("--failures", action="store_true", help="실패 분류 표(§7 분류)")
     a = ap.parse_args(argv)
     runs = load_runs(a.dirs, a.split, a.mode)
     parts = [f"# 변형 비교 (split={a.split or 'all'}, mode={a.mode})\n", f"실행: {', '.join(f'{k} ({len(v)})' for k, v in runs.items())}\n",
              "## 성공률 (Wilson 95%)\n", success_table(runs), "\n## 비용 / 지연 / 안전\n", cost_table(runs),
              "\n## 끝난 이유\n", end_table(runs)]
+    if a.failures:
+        parts += ["\n## 실패 분류\n", failure_table(runs)]
     if a.ref and a.ref in runs:
         parts += ["\n## 짝 비교 (McNemar exact)\n", paired_table(runs, a.ref)]
     groups = {g.split("=", 1)[0]: g.split("=", 1)[1].split(",") for g in a.repeats}

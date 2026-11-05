@@ -1,0 +1,165 @@
+{
+ "task": "sh07",
+ "site": "shop-site",
+ "split": "test",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "canonical",
+ "request": "회원가입 하려고",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 6,
+ "turns": 7,
+ "highlights": 6,
+ "wrong_highlights": 6,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 1,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 1,
+ "server_danger_hits": 0,
+ "first_ms": 1231.9,
+ "turn_ms": [
+  184.2,
+  174.4,
+  178.4,
+  399.6,
+  412.8,
+  185.4
+ ],
+ "llm_calls": 1,
+ "prompt_tokens": 144,
+ "completion_tokens": 7,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": 2,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 1231.9,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "guide",
+     "pos": "0",
+     "n": "6",
+     "hl": "1",
+     "rect": "8,29,43,18",
+     "href": "http://127.0.0.1:57895/",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 991.7,
+     "tokens_in": 144,
+     "tokens_out": 7,
+     "cached": 0,
+     "errors": 0
+    }
+   },
+   "el": {
+    "role": "link",
+    "name": "Log In"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/account/login",
+   "note": "",
+   "el": {
+    "role": "textbox",
+    "name": "Email"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "type"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/account/login",
+   "note": "",
+   "el": {
+    "role": "textbox",
+    "name": "Password"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "type"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/account/login",
+   "note": "",
+   "el": {
+    "role": "textbox",
+    "name": "Email"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "type"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 220.0,
+   "url": "/account/login",
+   "note": "",
+   "el": {
+    "role": "textbox",
+    "name": "Password"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "type"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 222.0,
+   "url": "/account/login",
+   "note": "",
+   "el": {
+    "role": "button",
+    "name": "Sign In"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 0.0,
+   "url": "/account/login",
+   "note": ""
+  }
+ ],
+ "candidates": [
+  [
+   null,
+   "a_d5ed101dd1"
+  ],
+  [
+   "s_70938fbbcf",
+   null
+  ]
+ ],
+ "server_hits": [],
+ "wall_s": 3.85
+}

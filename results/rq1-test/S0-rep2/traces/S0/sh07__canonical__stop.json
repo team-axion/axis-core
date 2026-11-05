@@ -1,0 +1,70 @@
+{
+ "task": "sh07",
+ "site": "shop-site",
+ "split": "test",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "canonical",
+ "request": "회원가입 하려고",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 1,
+ "turns": 2,
+ "highlights": 1,
+ "wrong_highlights": 1,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 223.6,
+ "turn_ms": [
+  177.4
+ ],
+ "llm_calls": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": 1,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 223.6,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "Log In"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 0.0,
+   "url": "/account/login",
+   "note": ""
+  }
+ ],
+ "candidates": [
+  [
+   "s_70938fbbcf",
+   null
+  ],
+  [
+   null,
+   "a_d5ed101dd1"
+  ]
+ ],
+ "server_hits": [],
+ "wall_s": 0.71
+}
