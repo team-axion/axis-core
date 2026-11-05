@@ -41,6 +41,7 @@ class Guide:
     confirmed: set = field(default_factory=set)  # {(rev, pos)}
     nonce: Optional[tuple] = None                # (값, rev, pos, 만료 시각)
     seen: float = field(default_factory=time.monotonic)
+    lock: threading.Lock = field(default_factory=threading.Lock, repr=False)   # 이 세션만 잠금(다른 세션은 안 막음)
 
     def step(self) -> Optional[dict]:
         steps = self.plan["steps"] if self.plan else []
@@ -62,7 +63,7 @@ class Sessions:
         self.key = key or (env.encode() if env else secrets.token_bytes(32))
         self.idle_ttl, self.nonce_ttl, self.max, self.clock = idle_ttl, nonce_ttl, max_sessions, clock
         self.items: dict[str, Guide] = {}
-        self.lock = threading.RLock()   # 엔드포인트는 스레드풀에서 돌아서 세션 하나를 동시에 고칠 수 있음
+        self.lock = threading.RLock()   # items dict만 지킴. 세션 내용은 Guide.lock(엔드포인트가 스레드풀에서 돌아서)
 
     def _mac(self, sid: str) -> str:
         d = hmac.new(self.key, sid.encode(), hashlib.sha256).digest()
@@ -75,7 +76,8 @@ class Sessions:
         parts = (token or "").split(".")
         if len(parts) != 3 or parts[0] != "v1":
             return None
-        return parts[1] if hmac.compare_digest(parts[2], self._mac(parts[1])) else None
+        # bytes로 비교: str compare_digest는 ASCII 아닌 글자에서 TypeError(-> 500)를 냄
+        return parts[1] if hmac.compare_digest(parts[2].encode(), self._mac(parts[1]).encode()) else None
 
     def create(self, **kw) -> tuple[Guide, str]:
         with self.lock:
@@ -118,7 +120,7 @@ class Sessions:
     def confirm(self, g: Guide, nonce: str) -> bool:
         n = g.nonce
         ok = bool(g.phase == "guide" and g.needs_confirm() and n and n[1:3] == (g.rev, g.pos)
-                  and n[3] > self.clock() and hmac.compare_digest(n[0], nonce or ""))
+                  and n[3] > self.clock() and hmac.compare_digest(n[0].encode(), (nonce or "").encode()))
         if ok:
             g.confirmed.add((g.rev, g.pos))
             g.nonce = None   # 1회용

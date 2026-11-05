@@ -121,14 +121,14 @@ def router(sites: dict, events, sessions: Sessions, run_plan: Callable, log_even
     @r.post("/state")
     def state(req: TokReq):
         g = auth(req.token)
-        with sessions.lock:
+        with g.lock:
             return {**view(sessions, g), "query": g.query, "result": g.result, "lang": g.lang}
 
     @r.post("/choose")
     def choose(req: ChooseReq):
         g = auth(req.token)
         t = time.perf_counter()
-        with sessions.lock:
+        with g.lock:
             cands = g.result["candidates"]
             if req.i >= len(cands) or g.phase != "preview":
                 raise HTTPException(409, "cannot choose now")
@@ -147,7 +147,7 @@ def router(sites: dict, events, sessions: Sessions, run_plan: Callable, log_even
     def check(req: CheckReq):
         g = auth(req.token)
         t = time.perf_counter()
-        with sessions.lock:
+        with g.lock:
             if g.phase == "preview" and req.reason == "start" and g.plan:
                 g.phase, g.pos = "guide", 0
             if g.phase not in ("guide", "lost"):
@@ -155,7 +155,7 @@ def router(sites: dict, events, sessions: Sessions, run_plan: Callable, log_even
             sm = sites[g.site]
             st = g.step()
             f = req.filled or {}
-            if st and f.get("pos") == g.pos and f.get("action_id") == st["action_id"]:
+            if st and f.get("pos") == g.pos and f.get("action_id") == st["action_id"] and not g.needs_confirm():
                 g.filled.add(g.pos)
             expected = st["src"] if st else g.plan["goal_state"]
             tl = time.perf_counter()
@@ -195,7 +195,7 @@ def router(sites: dict, events, sessions: Sessions, run_plan: Callable, log_even
     @r.post("/confirm")
     def confirm(req: ConfirmReq):
         g = auth(req.token)
-        with sessions.lock:
+        with g.lock:
             if not sessions.confirm(g, req.nonce):
                 raise HTTPException(409, "confirmation nonce missing, expired, used or not for this step")
             return view(sessions, g)
@@ -203,7 +203,7 @@ def router(sites: dict, events, sessions: Sessions, run_plan: Callable, log_even
     @r.post("/pick")
     def pick(req: PickReq):
         g = auth(req.token)
-        with sessions.lock:
+        with g.lock:
             st = g.step()
             if not st or req.pos != g.pos or req.action_id != st["action_id"]:
                 raise HTTPException(409, "not the current step")

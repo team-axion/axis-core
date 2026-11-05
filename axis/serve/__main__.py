@@ -25,7 +25,8 @@ def main(argv=None) -> None:
     a = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
     uvicorn.run(create_app(Path(a.maps), Path(a.db), cors=a.cors, rate=a.rate, burst=a.burst,
-                           max_body=a.max_body), host=a.host, port=a.port, log_level="warning")
+                           max_body=a.max_body), host=a.host, port=a.port, log_level="warning",
+                proxy_headers=False)   # X-Forwarded-For로 client IP를 바꾸면 IP별 속도 제한이 무력해짐
 
 
 if __name__ == "__main__":

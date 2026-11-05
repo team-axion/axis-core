@@ -131,13 +131,13 @@
   var KEY = 'axis-widget:' + cfg.site;
 
   // ───────────── 깨끗한 내장 함수 (운영자 모드: 페이지가 먼저 바꿔 둔 addEventListener/attachShadow를 피함, 최선) ─────────────
-  // 관측기와 같은 방법: 숨긴 about:blank iframe realm에서 꺼내 쓰고 iframe은 바로 지운다. 확장(격리 월드)은 필요 없음.
+  // 관측기와 같은 방법: 숨긴 about:blank iframe realm에서 꺼내 쓰고 iframe은 바로 지운다. 확장(격리 월드)에서도 똑같이 한다
+  // (페이지가 window.chrome을 꾸며 '확장인 척'해서 이 길을 끄지 못하게).
   var N = natives();
   function natives() {
     var n = { listen: EventTarget.prototype.addEventListener, unlisten: EventTarget.prototype.removeEventListener,
       attach: Element.prototype.attachShadow, trusted: null,
       apply: function (f, o, a) { return f.apply(o, a); }, how: 'page' };
-    if (G.chrome && G.chrome.runtime && G.chrome.runtime.id) { n.how = 'isolated'; return n; }
     var f = null;
     try {
       f = document.createElement('iframe');
@@ -711,8 +711,9 @@
   }
   function choose(i) {
     setStatus(t('routing'));
-    var sn = snap();
+    var sn = snap(), my = epoch;
     return sapi('/choose', { i: i, current: brief(sn.obs) }).then(function (v) {
+      if (my !== epoch) return;
       if (!v.plan || v.chosen !== i) { setStatus(t('chooseNoRoute')); return; }
       S.result.chosen = i; apply(v);
       setStatus(''); render();
@@ -736,7 +737,7 @@
     $('.fab').setAttribute('aria-expanded', String(!$('.panel').hidden));
     $('.fab').hidden = guiding;
     $('.bar').hidden = !guiding;
-    var dlgWasHidden = $('.dialog').hidden;
+    var dlgWasHidden = $('.dialog').hidden, key = S.rev + ':' + S.pos;
     $('.dialog').hidden = p !== 'confirm';
     host.setAttribute('data-phase', p);
     host.setAttribute('data-pos', String(S.pos));
@@ -749,8 +750,11 @@
     if (hl.el) host.setAttribute('data-hl', '1'); else { host.removeAttribute('data-hl'); host.removeAttribute('data-hl-rect'); }
     renderPanel();
     if (guiding) renderBar();
-    if (p === 'confirm' && dlgWasHidden) renderDialog();   // 열려 있는 동안 다시 그리면 체크가 풀림
+    // 열려 있는 동안 다시 그리면 체크가 풀려서 같은 단계면 안 그림. 다른 확인 단계로 바뀌었으면(rev/pos) 반드시 새로 그림
+    if (p === 'confirm' && (dlgWasHidden || dlgKey !== key)) renderDialog();
+    dlgKey = p === 'confirm' ? key : null;
   }
+  var dlgKey = null;
   function renderPanel() {
     var r = S.result, cands = $('.cands'), prev = $('.preview');
     cands.hidden = !(r && r.candidates.length);

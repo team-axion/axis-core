@@ -14,6 +14,7 @@ POST /session, /session/{state,choose,check,confirm,pick,event,end}   위젯 세
 """
 from __future__ import annotations
 
+import json
 import logging
 import time
 import uuid
@@ -38,6 +39,7 @@ WIDGET = ROOT / "widget" / "axis-widget.js"
 OBSERVER = ROOT / "observer" / "observer.js"
 DEMO = ROOT / "demo"
 # 기본 CORS: 로컬 페이지(운영자 모드)와 확장(백그라운드 fetch)만. --cors로 바꾼다
+MAX_NOTE = 4096   # StepEvent.note JSON 최대 글자 수
 ORIGINS = r"^(https?://(127\.0\.0\.1|localhost)(:\d+)?|chrome-extension://[a-p]{32})$"
 
 
@@ -192,6 +194,8 @@ def create_app(maps_root: Path = ROOT / "maps", db_path: Path = ROOT / "axis.db"
                 "latency_ms": latency, "llm_calls": 0}
 
     def log_event(sid: str, step: dict, note: Optional[dict]) -> int:
+        if note and len(json.dumps(note, ensure_ascii=False)) > MAX_NOTE:   # DB가 끝없이 커지지 않게
+            raise HTTPException(413, f"note over {MAX_NOTE} chars")
         fields = {k: v for k, v in step.items() if k in M.StepEvent.model_fields
                   and k not in ("session_id", "step_idx", "ts", "note")}
         try:

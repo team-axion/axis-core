@@ -68,6 +68,7 @@ def test_session_logic():
     out["other_key"] = Sessions(key=b"j" * 32).get(tok) is None
     out["guessed_sid"] = ss.get(f"v1.{'0' * 16}.{mac}") is None
     out["garbage"] = ss.get('{"phase":"guide","confirmed":{"2":true}}') is None
+    out["non_ascii"] = ss.get(f"v1.{sid}.가나다") is None          # 예전엔 TypeError -> 500
     assert all(out.values()) and ss.get(tok) is g, out
     # 미리보기/경로에는 locator 없음
     assert all(s["locator"] is None for s in public_plan(g.plan)["steps"])
@@ -77,7 +78,7 @@ def test_session_logic():
     g.pos = 2
     v = view(ss, g)
     assert v["phase"] == "confirm" and v["step"]["locator"] is None and v["nonce"], v
-    assert not ss.confirm(g, "forged") and not ss.confirm(g, "")
+    assert not ss.confirm(g, "forged") and not ss.confirm(g, "") and not ss.confirm(g, "논스")
     clock[0] += 11                                   # nonce 만료
     assert not ss.confirm(g, v["nonce"])
     v2 = view(ss, g)
@@ -114,7 +115,8 @@ def test_session_logic():
 # ───────────────────────── 서버 제한 (토큰 버킷, 본문, JSON, CORS) ─────────────────────────
 def serve(app):
     port = E.free_port()
-    server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=port, log_level="warning"))
+    # axis.serve.__main__과 같이 proxy_headers=False (X-Forwarded-For로 IP 바꾸기 막음)
+    server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=port, log_level="warning", proxy_headers=False))
     threading.Thread(target=server.run, daemon=True).start()
     for _ in range(100):
         if server.started:
@@ -141,7 +143,7 @@ def test_limits():
     app = create_app(E.ROOT / "maps", tmp / "a.db", rate=5, burst=5, max_body=2000)
     server, port = serve(app)
     try:
-        burst = [req(port, "GET", "/health")[0] for _ in range(10)]
+        burst = [req(port, "GET", "/health", None, {"x-forwarded-for": f"10.0.0.{i}"})[0] for i in range(10)]   # XFF 바꿔도 같은 버킷
         time.sleep(1.3)                                                       # 버킷 다시 참
         j = {"content-type": "application/json"}
         big = json.dumps({"token": "x", "pad": "a" * 3000}).encode()
@@ -180,6 +182,13 @@ def test_limits():
         no = req(port2, "OPTIONS", "/session", None, {**pre, "origin": "http://127.0.0.1:8000"})[1].get("access-control-allow-origin")
         out["custom_cors"] = {"shop.example": ok, "127.0.0.1:8000": no}
         assert ok == "https://shop.example" and no is None, out
+        j = {"content-type": "application/json"}
+        tok = json.loads(req(port2, "POST", "/session", json.dumps({"site": "mini-admin", "query": "주문 취소"}).encode(), j)[2])["token"]
+        big_note = req(port2, "POST", "/session/event", json.dumps({"token": tok, "step": {}, "note": {"x": "a" * 5000}}).encode(), j)[0]
+        small_note = req(port2, "POST", "/session/event", json.dumps({"token": tok, "step": {}, "note": {"x": "a"}}).encode(), j)[0]
+        bad_nonce = req(port2, "POST", "/session/confirm", json.dumps({"token": tok, "nonce": "논스"}).encode(), j)[0]
+        out.update(note_5000=big_note, note_small=small_note, non_ascii_nonce=bad_nonce)
+        assert (big_note, small_note, bad_nonce) == (413, 200, 409), out
     finally:
         server2.should_exit = True
     RESULTS["limits"] = out
@@ -347,6 +356,7 @@ def test_synthetic_ui_and_focus(page):
 
 
 HOSTILE_PATCH = """<script>(function () {
+  window.chrome = {runtime: {id: 'fake'}};   // '확장인 척'해서 깨끗한 realm을 끄려는 시도
   var seen = window.__seen = {shadow: [], widgetListen: 0};
   var oa = Element.prototype.attachShadow;
   Element.prototype.attachShadow = function (o) { var r = oa.call(this, o); seen.shadow.push(this.localName); window.__stolenRoot = r; return r; };
