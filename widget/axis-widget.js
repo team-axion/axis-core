@@ -454,27 +454,38 @@
     api('/event', { session_id: S.sid, step: ev, note: note }).catch(function () { /* 기록 실패는 안내를 막지 않음 */ });
   }
 
-  // drift 텔레메트리 + 런타임 검증 폴백(R3, docs/pipeline.md). ID/판정만 보내고 사용자 글은 안 보낸다.
-  // locator_miss면 /verify에 관측기 요소를 주고, 서버가 비슷한 요소를 고르면 노란 테두리로 보여 준다(비가역/슬롯은 서버가 lost).
+  // drift 텔레메트리 + 런타임 검증 폴백(R3, docs/pipeline.md). ID/판정만 보내고 질의는 안 보낸다.
+  // locator_miss면 /verify에 관측기 요소(이름은 숫자 마스킹, href는 경로만)를 주고, 서버가 비슷한 요소를 고르면 노란 테두리.
+  // 같은 안내·단계는 한 번만 묻고 결과를 재사용한다(검사마다 요청/이벤트가 쌓이지 않게). 비가역/위험/슬롯은 서버가 lost.
+  var driftSeen = {};
   function drift(kind, sn, step, w) {
-    var vid = S.result && S.result.version_id, my = epoch, pos = S.pos;
-    if (!vid) return;
+    var vid = S.result && S.result.version_id, plan = S.plan, pos = S.pos;
+    if (!vid || (kind === 'locator_miss' && !step.locator)) return;     // navigate 단계는 요소가 없음
     var ev = { site: cfg.site, version_id: vid, kind: kind, session_id: S.sid || null,
       state_id: step ? step.src : S.plan.goal_state, action_id: step ? step.action_id : null };
     function report(x) { api('/telemetry/drift', Object.assign(ev, x)).catch(function () { /* 기록 실패는 안내를 막지 않음 */ }); }
     if (kind === 'replan_loop') { S.nReplan = (S.nReplan || 0) + 1; if (S.nReplan === 3) report({ replans: 3 }); return; }
     if (kind !== 'locator_miss') return report({ verdict: w.verdict, score: w.score });
-    var els = sn.obs.elements.filter(Boolean).map(function (e) {
-      return { i: e.i, role: e.role, name: e.name, within: e.within, region: e.region, href: e.href || null, vis: e.vis,
-        frame_path: e.frame_path };
-    });
-    api('/verify', { site: cfg.site, version_id: vid, action_id: step.action_id, elements: els }).then(function (v) {
-      report({ verdict: v.verdict, recovered: v.verdict === 'alternative' });
-      if (my !== epoch || S.pos !== pos || v.verdict !== 'alternative' || !sn.nodes[v.element.i]) return;
-      highlight(sn.nodes[v.element.i], step);
+    var key = S.sid + '|' + pos + '|' + step.action_id, p = driftSeen[key];
+    if (!p) {
+      var els = sn.obs.elements.filter(Boolean).map(function (e) {
+        var h = null;
+        try { h = e.href ? new URL(e.href).pathname : null; } catch (x) { /* bad href */ }
+        return { i: e.i, role: e.role, name: G.axisObserve.mask(e.name || '').slice(0, 200), within: e.within,
+          region: e.region, href: h, vis: e.vis, frame_path: e.frame_path };
+      });
+      p = driftSeen[key] = api('/verify', { site: cfg.site, version_id: vid, action_id: step.action_id, elements: els })
+        .then(function (v) {   // 요소 번호는 이 스냅샷 기준이라 노드 목록을 같이 둔다
+          report({ verdict: v.verdict, recovered: v.verdict === 'alternative' });
+          return v.verdict === 'alternative' && v.version_match ? sn.nodes[v.element.i] : null;
+        }, function () { report({ verdict: 'lost', recovered: false }); return null; });
+    }
+    p.then(function (node) {   // 그사이 안내/단계/화면이 바뀌었거나 진짜 요소를 찾았으면 버림
+      if (!node || !node.isConnected || S.plan !== plan || S.pos !== pos || S.phase !== 'guide' || hl.el) return;
+      highlight(node, step);
       setTier('yellow', '지도와 이름이 조금 달라요. 비슷한 요소를 표시했어요. 맞는지 확인하고 누르세요.');
       save(); render();
-    }, function () { report({ verdict: 'lost', recovered: false }); });
+    });
   }
 
   function finish(how) {
