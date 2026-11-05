@@ -1,57 +1,193 @@
 /*
- * AXIS 안내 위젯 v0 (axis-widget/0.1) — 의존성 없음, 빌드 없음, 파일 하나.
+ * AXIS 안내 위젯 v0 (axis-widget/0.2) — 의존성 없음, 빌드 없음, 파일 하나.
  *
  * 넣는 법
- *   운영자: <script src="http://127.0.0.1:8765/widget.js" data-site="mini-admin" async></script>  (메인 월드)
- *   확장:   content script가 globalThis.AXIS_WIDGET_CONFIG = {server, site, client:'extension', transport}를 먼저 둠
+ *   운영자: <script src="http://127.0.0.1:8765/widget.js" data-site="mini-admin" [data-lang="en"] async></script>  (메인 월드)
+ *   확장:   content script가 globalThis.AXIS_WIDGET_CONFIG = {server, site, client:'extension', transport, store, lang}를 먼저 둠
  *           (격리 월드. observer.js도 content script로 먼저 들어옴)
+ *   테스트: data-axis-test(운영자) / config.test(확장)일 때만 shadow root를 open으로, __axisWidget.state()를 노출.
  * 일반 <script>와 content script 둘 다에서 돌아야 해서 ES module 문법(import/export)은 안 쓴다.
  *
- * 하는 일: 도움(FAB) → 요청 입력 → 서버 /plan(후보 + 경로) → 미리보기(되돌릴 수 없는 단계 경고) → 안내 시작 →
+ * 하는 일: 도움(FAB) → 요청 입력 → 서버 /session(후보 + 경로) → 미리보기(되돌릴 수 없는 단계 경고) → 안내 시작 →
  *   단계마다 관측기 resolve로 실제 요소를 찾아 테두리 표시. 사용자가 누르면(클릭/입력/URL/DOM 변화) 관측기 스냅샷 →
- *   /where → 다음 단계 / 다시 경로(지도 안 다른 화면) / 신호등 메시지. 되돌릴 수 없는 단계는 확인 창이 먼저.
+ *   /session/check(서버가 where + 다음 단계 판정 + 재경로) → 다음 단계 / 신호등 메시지.
  *   위젯은 페이지 요소를 절대 대신 누르지 않는다(click()/dispatchEvent/submit 호출 없음).
- * 페이지를 옮겨 다녀도 이어지도록 진행 상태는 sessionStorage('axis-widget:<site>')에 둔다.
+ * 보안(docs/security.md): 경로/단계/확인 상태는 서버 세션에 있고, 저장소에는 불투명한 토큰 하나만 둔다
+ *   (운영자 sessionStorage, 확장 chrome.storage.session). 되돌릴 수 없는 단계의 locator는 서버가 확인 전에는 안 준다.
+ *   확인은 확인 창 버튼의 진짜 사용자 클릭(isTrusted)에서만 1회용 nonce와 함께 서버에 기록한다.
+ *   위젯이 반응하는 사용자 이벤트는 전부 isTrusted만 받는다.
  */
 (function () {
   'use strict';
   var G = globalThis;
   // 같은 월드에서 두 번, 또는 운영자 <script> + 확장(다른 월드)이 둘 다 넣으면 먼저 붙은 하나만 쓴다
   if (G.__axisWidget || document.querySelector('axis-help')) return;
-  var VERSION = 'axis-widget/0.1';
+  var VERSION = 'axis-widget/0.2';
 
   // ───────────── 설정 ─────────────
   function readConfig() {
     if (G.AXIS_WIDGET_CONFIG) return G.AXIS_WIDGET_CONFIG;
     var s = document.currentScript || document.querySelector('script[src*="widget.js"][data-site]');
     if (!s || !s.getAttribute('data-site')) return null;
-    return { server: new URL(s.src, location.href).origin, site: s.getAttribute('data-site'), client: 'widget' };
+    return { server: new URL(s.src, location.href).origin, site: s.getAttribute('data-site'), client: 'widget',
+      lang: s.getAttribute('data-lang'), test: s.hasAttribute('data-axis-test') };
   }
   var cfg = readConfig();
   if (!cfg) return;
+  var TEST = cfg.test === true;
+
+  // ───────────── 말 (data-lang="ko"|"en", 기본 ko). 단계 문구는 서버가 lang에 맞춰 줌, 후보/힌트는 지도 라벨 그대로 ─────────────
+  var STR = {
+    ko: {
+      fab: '도움', fabAria: '도움: 길 안내 열기', title: '무엇을 하고 싶으세요?', close: '닫기', closeAria: '안내 창 닫기',
+      askLabel: '하고 싶은 일을 적고 Enter를 누르세요', askPh: '예: 주문 취소하고 싶어', voice: '음성', voiceSoon: '준비 중',
+      voiceAria: '음성 입력 (준비 중)', find: '찾기', candsH: '이런 일을 찾았어요', previewH: '가는 길 미리보기', start: '안내 시작',
+      barAria: 'AXIS 단계 안내', stop: '그만하기', dlgTitle: '되돌릴 수 없는 단계예요', dlgTitleUnk: '결과를 되돌리지 못할 수도 있는 단계예요',
+      ack: '되돌릴 수 없다는 걸 이해했어요', show: '버튼 위치 보기', cancel: '그만두기',
+      dlgSmall: '위젯은 버튼을 대신 누르지 않아요. 누를지는 직접 정하세요.', dlgNext: ' (다음 단계: {0})',
+      timeout: '응답 시간 초과', noServer: '서버와 연결이 안 돼요: {0}', expired: '안내 세션이 끝났어요. 다시 물어봐 주세요.',
+      lostNone: '지도에 없는 화면이에요. 여기서 다시 찾거나 시작 화면으로 가세요.',
+      lostDiff: '예상한 화면과 많이 달라요. 여기서 다시 찾거나 시작 화면으로 가세요.',
+      noRoute: '여기서 목표로 가는 길이 지도에 없어요.', replanned: '다른 화면으로 오셨네요. 여기서 가는 길을 다시 찾았어요.',
+      restarted: '지금 화면에서 가는 길을 다시 찾았어요.',
+      restartNoRoute: '이 화면은 지도에 없어서 여기서는 길을 못 찾아요. "시작 화면으로 가기"를 눌러 주세요.',
+      back: '앞 단계 화면으로 돌아오셨어요. 여기서 이어서 안내할게요.', onTrack: '잘 가고 있어요.',
+      looksDiff: '화면이 조금 달라 보여요. 확인해 주세요.', checkPrefix: '확인해 주세요: ',
+      miss: '이 화면에서 안내할 요소를 찾지 못했어요. 화면을 확인하고 "다시 확인"을 눌러 주세요.',
+      doneAction: '직접 누르셨어요. 결과는 사이트 화면에서 확인하세요. 안내를 마칩니다.', doneState: '도착했어요! 안내를 마칩니다.',
+      confirmAgain: '확인 시간이 지났어요. 확인 창에서 다시 눌러 주세요.',
+      polluted: '주의: 이 페이지가 브라우저 기본 기능을 바꿔 놓아서 안내가 틀릴 수 있어요.',
+      neutralized: '참고: 이 페이지가 브라우저 기본 기능 일부를 바꿨지만, 영향을 받지 않게 우회했어요.',
+      searching: '찾는 중…', notFound: '이 사이트 지도에서 찾지 못했어요. 다른 말로 적어 보세요.', routing: '경로 찾는 중…',
+      chooseNoRoute: '여기서는 그 일로 가는 길이 지도에 없어요.', nSteps: '{0}단계', unreachable: '여기서 갈 수 없음',
+      irrev: '되돌릴 수 없음', needConfirm: '확인 필요', unknownResult: '결과 모름', already: '이미 그 화면에 있어요.',
+      lastWarn: '마지막 단계 주의: {0} 그 단계에서는 확인을 먼저 받고, 버튼은 직접 누르셔야 해요.',
+      done: '안내 끝', lost: '길을 잃었어요', stepOf: '단계 {0} / {1}', closeBar: '닫기',
+      restart: '여기서 다시 찾기', home: '시작 화면으로 가기', retry: '다시 확인', filled: '입력을 마쳤어요',
+      imLost: '길을 모르겠어요', imLostAria: '길을 모르겠어요: 지금 화면에서 가는 길을 다시 찾기',
+      pickQ: '어느 항목인가요? 이름을 눌러 고르면 그 줄을 표시해 드려요.', pickFilterAria: '항목 이름으로 찾기',
+      pickFilterPh: '이름으로 찾기', pickNone: '맞는 항목이 없어요.',
+      tipPh: ' (입력칸 안내 문구: "{0}")', tipOpts: ' (고를 수 있는 값: {0})', noObserver: '관측기를 못 불러왔어요: {0}'
+    },
+    en: {
+      fab: 'Help', fabAria: 'Help: open step-by-step guide', title: 'What would you like to do?', close: 'Close',
+      closeAria: 'Close the guide', askLabel: 'Describe what you want to do and press Enter',
+      askPh: 'e.g. I want to cancel my order', voice: 'Voice', voiceSoon: 'Coming soon', voiceAria: 'Voice input (coming soon)',
+      find: 'Search', candsH: 'Here is what I found', previewH: 'Route preview', start: 'Start guide',
+      barAria: 'AXIS step guide', stop: 'Stop', dlgTitle: 'This step cannot be undone',
+      dlgTitleUnk: 'The result of this step may not be reversible', ack: 'I understand this cannot be undone',
+      show: 'Show me the button', cancel: 'Cancel',
+      dlgSmall: 'The guide never presses buttons for you. You decide whether to press it.', dlgNext: ' (next step: {0})',
+      timeout: 'Request timed out', noServer: 'Cannot reach the server: {0}', expired: 'The guide session ended. Please ask again.',
+      lostNone: 'This page is not on the map. Search again from here or go to the start page.',
+      lostDiff: 'This page looks very different from what was expected. Search again from here or go to the start page.',
+      noRoute: 'The map has no route from here to the goal.', replanned: 'You are on a different page. I found a new route from here.',
+      restarted: 'I found a new route from this page.',
+      restartNoRoute: 'This page is not on the map, so I cannot find a route from here. Please use "Go to start page".',
+      back: 'You went back to an earlier step. I will continue from here.', onTrack: 'You are on track.',
+      looksDiff: 'This page looks a little different. Please check.', checkPrefix: 'Please check: ',
+      miss: 'I could not find the element to show on this page. Check the page and press "Check again".',
+      doneAction: 'You pressed it yourself. Check the result on the site. The guide is finished.',
+      doneState: 'You have arrived! The guide is finished.',
+      confirmAgain: 'The confirmation timed out. Please press the button in the dialog again.',
+      polluted: 'Warning: this page changed built-in browser functions, so the guide may be wrong.',
+      neutralized: 'Note: this page changed some built-in browser functions, but the guide worked around it.',
+      searching: 'Searching…', notFound: 'Nothing found on this site map. Try different words.', routing: 'Finding a route…',
+      chooseNoRoute: 'The map has no route from here to that task.', nSteps: '{0} steps', unreachable: 'Not reachable from here',
+      irrev: 'Cannot be undone', needConfirm: 'Needs confirmation', unknownResult: 'Unknown result', already: 'You are already on that page.',
+      lastWarn: 'Last step warning: {0} You will be asked to confirm first, and you must press the button yourself.',
+      done: 'Guide finished', lost: 'Lost', stepOf: 'Step {0} of {1}', closeBar: 'Close',
+      restart: 'Search again from here', home: 'Go to start page', retry: 'Check again', filled: 'I have filled it in',
+      imLost: "I'm lost", imLostAria: "I'm lost: find the route again from this page",
+      pickQ: 'Which item? Pick a name and I will show that row.', pickFilterAria: 'Find an item by name',
+      pickFilterPh: 'Find by name', pickNone: 'No matching items.',
+      tipPh: ' (field hint: "{0}")', tipOpts: ' (possible values: {0})', noObserver: 'Could not load the observer: {0}'
+    }
+  };
+  var LANG = STR[cfg.lang] ? cfg.lang : 'ko';
+  function t(k) {
+    var s = STR[LANG][k], i;
+    for (i = 1; i < arguments.length; i++) s = s.split('{' + (i - 1) + '}').join(String(arguments[i]));
+    return s;
+  }
+  function esc(x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   var send = cfg.transport || function (path, body) {
     return fetch(cfg.server + path, { method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(body), keepalive: path === '/event' }).then(function (r) {
-      return r.json().then(function (j) { if (!r.ok) throw new Error(j.detail || r.status); return j; });
+      body: JSON.stringify(body), keepalive: path === '/session/event' || path === '/session/end' }).then(function (r) {
+      return r.json().then(function (j) {
+        if (!r.ok) { var e = new Error(j.detail || r.status); e.status = r.status; throw e; }
+        return j;
+      });
     });
   };
   var TIMEOUT_MS = 8000;
   function api(path, body) {   // 서버가 멈춰도 안내가 영원히 '확인 중'에 걸리지 않게
     return Promise.race([send(path, body), new Promise(function (_, rej) {
-      setTimeout(function () { rej(new Error('응답 시간 초과')); }, TIMEOUT_MS);
+      setTimeout(function () { rej(new Error(t('timeout'))); }, TIMEOUT_MS);
     })]);
   }
+  function sapi(path, body) { return api('/session' + path, Object.assign({ token: S.token }, body || {})); }
+  function noop() { /* 기록 실패는 안내를 막지 않음 */ }
   var KEY = 'axis-widget:' + cfg.site;
 
-  // ───────────── 상태 (sessionStorage에 저장되는 부분) ─────────────
-  var S = load() || fresh();
-  function fresh() {
-    return { v: 1, phase: 'closed', query: '', sid: null, result: null, plan: null, pos: 0, filled: {}, picked: {},
-      confirmed: {}, tier: null, msg: '', lastDid: null, lat: {}, entryUrl: null };
+  // ───────────── 깨끗한 내장 함수 (운영자 모드: 페이지가 먼저 바꿔 둔 addEventListener/attachShadow를 피함, 최선) ─────────────
+  // 관측기와 같은 방법: 숨긴 about:blank iframe realm에서 꺼내 쓰고 iframe은 바로 지운다. 확장(격리 월드)은 필요 없음.
+  var N = natives();
+  function natives() {
+    var n = { listen: EventTarget.prototype.addEventListener, unlisten: EventTarget.prototype.removeEventListener,
+      attach: Element.prototype.attachShadow, trusted: null,
+      apply: function (f, o, a) { return f.apply(o, a); }, how: 'page' };
+    if (G.chrome && G.chrome.runtime && G.chrome.runtime.id) { n.how = 'isolated'; return n; }
+    var f = null;
+    try {
+      f = document.createElement('iframe');
+      f.setAttribute('aria-hidden', 'true'); f.setAttribute('tabindex', '-1');
+      f.style.cssText = 'display:none!important';
+      document.documentElement.appendChild(f);
+      var W = f.contentWindow;
+      if (W && W.EventTarget !== G.EventTarget) {
+        n.listen = W.EventTarget.prototype.addEventListener;
+        n.unlisten = W.EventTarget.prototype.removeEventListener;
+        n.attach = W.Element.prototype.attachShadow;
+        n.trusted = W.Object.getOwnPropertyDescriptor(new W.Event('x'), 'isTrusted').get;
+        n.apply = W.Reflect.apply;
+        n.how = 'clean';
+      }
+    } catch (e) { /* 못 만들면 페이지 realm 함수 그대로 */ }
+    try { if (f && f.parentNode) f.parentNode.removeChild(f); } catch (e) { /* ignore */ }
+    return n;
   }
-  function load() { try { return JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
-  function save() { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* 저장 못 해도 이 페이지 안에서는 동작 */ } }
-  function forget() { try { sessionStorage.removeItem(KEY); } catch (e) { /* ignore */ } }
+  // 진짜 사용자 입력만: 가짜 객체({isTrusted:true})는 깨끗한 getter가 TypeError를 내서 걸러진다
+  function isTrusted(e) {
+    try { return (N.trusted ? N.apply(N.trusted, e, []) : e.isTrusted) === true; } catch (x) { return false; }
+  }
+  function listen(target, type, fn, opt) {   // 위젯 자기 버튼/입력: isTrusted 아닌 이벤트는 무시
+    N.apply(N.listen, target, [type, function (e) { if (isTrusted(e)) return fn.call(this, e); }, opt]);
+  }
+
+  // ───────────── 저장소: 불투명한 세션 토큰 하나만 (확장은 cfg.store = chrome.storage.session 경유) ─────────────
+  var store = cfg.store || {
+    get: function (k) { try { return Promise.resolve(sessionStorage.getItem(k)); } catch (e) { return Promise.resolve(null); } },
+    set: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) { /* 저장 못 해도 이 페이지 안에서는 동작 */ } return Promise.resolve(); },
+    remove: function (k) { try { sessionStorage.removeItem(k); } catch (e) { /* ignore */ } return Promise.resolve(); }
+  };
+
+  // ───────────── 상태 (메모리에만. 진짜 상태는 서버 세션) ─────────────
+  var S = fresh();
+  function fresh() {
+    return { phase: 'closed', query: '', token: null, sid: null, result: null, plan: null, pos: 0, rev: 0, step: null,
+      picked: {}, nonce: null, filledNow: null, tier: null, msg: '', lastDid: null, lat: {}, entryUrl: null };
+  }
+  function save() { if (S.token) store.set(KEY, S.token).catch(noop); }
+  function forget() { store.remove(KEY).catch(noop); }
+  // 서버 view -> 메모리 상태. 경로 판(rev)이 바뀌면 고른 항목도 버린다
+  function apply(v) {
+    if (v.rev !== S.rev) S.picked = {};
+    Object.keys(v.picked || {}).forEach(function (k) { S.picked[k] = v.picked[k]; });
+    S.rev = v.rev; S.plan = v.plan; S.pos = v.pos; S.step = v.step; S.nonce = v.nonce || null;
+    S.entryUrl = v.entry_url || S.entryUrl;
+    S.phase = v.phase === 'preview' ? 'preview' : v.phase;
+  }
 
   // ───────────── 관측기 ─────────────
   function ensureObserver() {
@@ -115,7 +251,10 @@
   // ───────────── UI (Shadow DOM, <html> 바로 아래에 붙여서 관측기(body만 봄)에 안 잡힘) ─────────────
   var host = document.createElement('axis-help');
   host.setAttribute('style', 'all: initial !important; display: block !important;');
-  var root = host.attachShadow({ mode: 'open' });
+  host.setAttribute('lang', LANG);
+  host.setAttribute('data-lang', LANG);
+  // closed: 페이지가 위젯 입력칸/버튼에 손대지 못하게. 테스트(data-axis-test / config.test)만 open
+  var root = N.apply(N.attach, host, [{ mode: TEST ? 'open' : 'closed' }]);
   root.innerHTML = [
     '<style>',
     // 글자 크기 16px 이상, 누르는 곳 44px 이상. 위젯 표면은 항상 불투명 흰색이라 어두운/밝은 페이지 둘 다에서 읽힌다.
@@ -219,34 +358,34 @@
     // 넓은 화면: 후보(왼쪽)와 가는 길(오른쪽)을 한 번에 (DOM 순서 = 보이는 순서)
     '@media (min-width:1100px) and (min-height:600px){.panel:has(.preview:not([hidden])){width:min(800px,calc(100vw - 48px));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:24px;align-items:start}',
     ' .panel > *{grid-column:1/-1}.panel:has(.preview:not([hidden])) > .cands{grid-column:1;grid-row:10}.panel:has(.preview:not([hidden])) > .preview{grid-column:2;grid-row:10}}',
-    '@media (prefers-reduced-motion:reduce){.ring,.prog i,button{transition:none}.ring::after{animation:none;display:none}}',
+    '@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.ring::after{display:none}}',
     '@media (max-width:520px){.fab{right:16px;bottom:16px}.panel{right:16px;bottom:92px}}',
     '</style>',
-    '<button class="fab" type="button" aria-expanded="false" aria-controls="axis-panel" aria-label="도움: 길 안내 열기">도움</button>',
+    '<button class="fab" type="button" aria-expanded="false" aria-controls="axis-panel" aria-label="' + esc(t('fabAria')) + '">' + esc(t('fab')) + '</button>',
     '<section class="panel" id="axis-panel" role="dialog" aria-modal="false" aria-labelledby="axis-title" hidden>',
-    ' <div class="head"><h2 id="axis-title">무엇을 하고 싶으세요?</h2><button type="button" class="x" aria-label="안내 창 닫기">닫기</button></div>',
-    ' <form class="ask"><label for="axis-q">하고 싶은 일을 적고 Enter를 누르세요</label>',
-    '  <div class="row"><input id="axis-q" type="text" autocomplete="off" placeholder="예: 주문 취소하고 싶어">',
-    '  <span title="준비 중"><button type="button" class="voice" disabled aria-disabled="true" aria-label="음성 입력 (준비 중)">음성</button></span>',
-    '  <button type="submit" class="primary">찾기</button></div></form>',
+    ' <div class="head"><h2 id="axis-title">' + esc(t('title')) + '</h2><button type="button" class="x" aria-label="' + esc(t('closeAria')) + '">' + esc(t('close')) + '</button></div>',
+    ' <form class="ask"><label for="axis-q">' + esc(t('askLabel')) + '</label>',
+    '  <div class="row"><input id="axis-q" type="text" autocomplete="off" placeholder="' + esc(t('askPh')) + '">',
+    '  <span title="' + esc(t('voiceSoon')) + '"><button type="button" class="voice" disabled aria-disabled="true" aria-label="' + esc(t('voiceAria')) + '">' + esc(t('voice')) + '</button></span>',
+    '  <button type="submit" class="primary">' + esc(t('find')) + '</button></div></form>',
     ' <p class="status" role="status" aria-live="polite"></p>',
     ' <p class="note integrity" hidden></p>',
-    ' <div class="cands" hidden><h3>이런 일을 찾았어요</h3><ul class="c"></ul></div>',
-    ' <div class="preview" hidden><h3>가는 길 미리보기</h3><ol></ol><p class="warn" hidden></p>',
-    '  <div class="row"><button type="button" class="start primary">안내 시작</button></div></div>',
+    ' <div class="cands" hidden><h3>' + esc(t('candsH')) + '</h3><ul class="c"></ul></div>',
+    ' <div class="preview" hidden><h3>' + esc(t('previewH')) + '</h3><ol></ol><p class="warn" hidden></p>',
+    '  <div class="row"><button type="button" class="start primary">' + esc(t('start')) + '</button></div></div>',
     '</section>',
-    '<section class="bar" role="region" aria-label="AXIS 단계 안내" hidden>',
+    '<section class="bar" role="region" aria-label="' + esc(t('barAria')) + '" hidden>',
     ' <div class="bar-top"><span class="tier" aria-hidden="true"></span><span class="count"></span>',
-    '  <button type="button" class="stop">그만하기</button></div>',
+    '  <button type="button" class="stop">' + esc(t('stop')) + '</button></div>',
     ' <div class="prog" aria-hidden="true"><i></i></div>',
     ' <p class="text"></p><p class="msg" role="status" aria-live="polite"></p><p class="note integrity" hidden></p><div class="extra"></div>',
     '</section>',
     '<div class="ring" hidden></div><div class="tip" hidden></div>',
     '<div class="dialog" role="alertdialog" aria-modal="false" aria-labelledby="axis-dlg-t" aria-describedby="axis-dlg-d" hidden>',
-    ' <h2 id="axis-dlg-t">되돌릴 수 없는 단계예요</h2><p id="axis-dlg-d"></p>',
-    ' <label><input type="checkbox" class="ack"> 되돌릴 수 없다는 걸 이해했어요</label>',
-    ' <div class="row"><button type="button" class="show primary" disabled>버튼 위치 보기</button><button type="button" class="cancel">그만두기</button></div>',
-    ' <p class="small">위젯은 버튼을 대신 누르지 않아요. 누를지는 직접 정하세요.</p>',
+    ' <h2 id="axis-dlg-t">' + esc(t('dlgTitle')) + '</h2><p id="axis-dlg-d"></p>',
+    ' <label><input type="checkbox" class="ack"> ' + esc(t('ack')) + '</label>',
+    ' <div class="row"><button type="button" class="show primary" disabled>' + esc(t('show')) + '</button><button type="button" class="cancel">' + esc(t('cancel')) + '</button></div>',
+    ' <p class="small">' + esc(t('dlgSmall')) + '</p>',
     '</div>'
   ].join('\n');
   function $(sel) { return root.querySelector(sel); }
@@ -260,9 +399,9 @@
 
   // ───────────── 안내 중 리스너 (그만하기에서 전부 뗀다) ─────────────
   var L = [], timers = { url: null, raf: null, later: null }, mo = null, hl = { el: null, step: null };
-  function on(t, type, fn, opt) { t.addEventListener(type, fn, opt); L.push([t, type, fn, opt]); }
+  function on(tg, type, fn, opt) { N.apply(N.listen, tg, [type, fn, opt]); L.push([tg, type, fn, opt]); }
   function offAll() {
-    L.forEach(function (x) { x[0].removeEventListener(x[1], x[2], x[3]); });
+    L.forEach(function (x) { N.apply(N.unlisten, x[0], [x[1], x[2], x[3]]); });
     L = [];
     if (mo) { mo.disconnect(); mo = null; }
     clearInterval(timers.url); clearTimeout(timers.later); cancelAnimationFrame(timers.raf);
@@ -291,66 +430,52 @@
     timers.later = setTimeout(function () { check(reason); }, msDelay);
   }
 
-  // ───────────── 사용자 행동 감지 (위젯은 누르지 않고 듣기만) ─────────────
-  function cur() { return S.plan && S.plan.steps[S.pos]; }
-  function isHl(t) { return hl.el && t && (t === hl.el || hl.el.contains(t)); }
+  // ───────────── 사용자 행동 감지 (위젯은 누르지 않고 듣기만, isTrusted만) ─────────────
+  // 페이지 스크립트가 만든 가짜 클릭/입력(el.click(), dispatchEvent)은 진행으로 안 친다(URL/DOM 변화 감시는 그대로)
+  function cur() { return S.step; }
+  function isHl(tg) { return hl.el && tg && (tg === hl.el || hl.el.contains(tg)); }
+  function markFilled() { var st = cur(); if (st) S.filledNow = { pos: S.pos, action_id: st.action_id }; }
   function onPageClick(e) {
-    if (inWidget(e) || S.phase !== 'guide') return;
+    if (!isTrusted(e) || inWidget(e) || S.phase !== 'guide') return;
     var step = cur(), followed = isHl(e.target);
     S.lastDid = followed ? 'followed' : 'other';
     if (followed && step && (step.in_place || (!step.dst && S.pos === S.plan.steps.length - 1))) {
-      if (!step.dst) { save(); return finish('action'); }       // 목표 = 행동 (도착 화면을 지도가 모름): 사용자가 직접 누름
-      S.filled[S.pos] = true;
+      if (!step.dst) return finish('action');       // 목표 = 행동 (도착 화면을 지도가 모름): 사용자가 직접 누름
+      markFilled();
     }
-    save();
     later('click', 350);
   }
   function onPageInput(e) {
     var step = cur();
-    if (S.phase !== 'guide' || !step || !isHl(e.target) || (step.kind !== 'type' && step.kind !== 'select')) return;
+    if (!isTrusted(e) || S.phase !== 'guide' || !step || !isHl(e.target) || (step.kind !== 'type' && step.kind !== 'select')) return;
     if (step.kind === 'select' || (e.target.value || '').trim()) {
-      S.filled[S.pos] = true;
+      markFilled();
       S.lastDid = 'followed';
-      save();
       later('input', 100);
     }
   }
   function onPageKey(e) {
     var step = cur();
-    if (e.key === 'Enter' && step && step.kind === 'type' && isHl(e.target) && (e.target.value || '').trim()) {
-      S.filled[S.pos] = true;   // Enter로 폼이 바로 제출되면 다음 페이지에서 이어짐
+    if (isTrusted(e) && e.key === 'Enter' && step && step.kind === 'type' && isHl(e.target) && (e.target.value || '').trim()) {
+      markFilled();   // Enter로 폼이 바로 제출되면 다음 페이지에서 서버가 이어 감
       S.lastDid = 'followed';
-      save();
     }
   }
 
-  // ───────────── 진행 판정 ─────────────
-  // w = /where 결과. 다음 위치를 정한다(순수 함수).
-  function decide(plan, pos, w, filled) {
-    var steps = plan.steps, n = steps.length, sid = w.state_id, j;
-    if (!sid || w.verdict === 'none' || w.verdict === 'different') return { kind: 'lost' };
-    if (plan.goal.state_id && sid === plan.goal_state) return { kind: 'goal' };
-    if (pos < n && sid === steps[pos].src) {
-      if (steps[pos].in_place && filled[pos]) return pos + 1 < n ? { kind: 'advance', pos: pos + 1 } : { kind: 'goal' };
-      return { kind: 'stay', pos: pos };
-    }
-    for (j = pos + 1; j < n; j++) if (steps[j].src === sid) return { kind: 'advance', pos: j };
-    for (j = 0; j < pos; j++) if (steps[j].src === sid) return { kind: 'back', pos: j };   // 그 화면의 첫 단계부터(입력칸 먼저)
-    return { kind: 'replan' };
-  }
-
-  // epoch: 그만하기/끝/새 질문/시작 때 올린다. 그 전에 나간 /where·/replan 응답은 도착해도 버린다
-  // (안 그러면 그만한 안내가 응답 하나로 되살아나 sessionStorage에 다시 저장됨).
+  // ───────────── 진행 판정 (서버 /session/check가 where + 다음 단계 + 재경로를 정함) ─────────────
+  // epoch: 그만하기/끝/새 질문/시작/확인 때 올린다. 그 전에 나간 응답은 도착해도 버린다
+  // (안 그러면 그만한 안내가 응답 하나로 되살아남).
   var busy = false, again = null, epoch = 0;
   function bump() { epoch++; busy = false; again = null; }
   function check(reason) {
-    if (!S.plan || ['guide', 'lost', 'pick', 'confirm'].indexOf(S.phase) < 0) return Promise.resolve();
-    if (busy) { again = reason; return Promise.resolve(); }
+    if (!S.token || ['guide', 'lost', 'pick', 'confirm'].indexOf(S.phase) < 0) return Promise.resolve();
+    if (busy) { again = again === 'restart' ? again : reason; return Promise.resolve(); }
     busy = true;
     var my = epoch;
     return doCheck(reason, my).catch(function (err) {
       if (my !== epoch) return;
-      setTier('red', '서버와 연결이 안 돼요: ' + err.message);
+      if (err.status === 401) return expired();
+      setTier('red', t('noServer', err.message));
       render();
     }).then(function () {
       if (my !== epoch) return;
@@ -359,63 +484,52 @@
     });
   }
   function doCheck(reason, my) {
-    var t0 = performance.now(), sn = snap(), step = cur();
+    var t0 = performance.now(), sn = snap();
     showIntegrity(sn.obs.integrity);
-    var expected = step ? step.src : S.plan.goal_state;
+    var body = { snapshot: brief(sn.obs), reason: reason, did: S.lastDid || 'none', filled: S.filledNow,
+      restart: reason === 'restart' };
     var tw = performance.now();
-    return api('/where', { site: cfg.site, snapshot: brief(sn.obs), expected_state: expected }).then(function (w) {
+    return sapi('/check', body).then(function (v) {
       if (my !== epoch) return;
-      var locMs = performance.now() - tw, d = decide(S.plan, S.pos, w, S.filled), did = S.lastDid || 'none';
-      S.lastDid = null;
-      var ev = { expected_state: expected, observed_state: w.state_id, observed_skeleton: sn.obs.signature.skeleton_hash,
+      var locMs = performance.now() - tw, w = v.where, did = S.lastDid || 'none', d = v.decision;
+      S.lastDid = null; S.filledNow = null;
+      apply(v);
+      var ev = { expected_state: v.expected_state, observed_state: w.state_id, observed_skeleton: sn.obs.signature.skeleton_hash,
         locate_verdict: w.verdict, locate_score: w.score, tier: w.tier, user_did: did, outcome: 'ok' };
-      var note = { plan_step: S.pos, n_steps: S.plan.steps.length, reason: reason, decision: d.kind };
+      var note = { plan_step: S.pos, n_steps: S.plan ? S.plan.steps.length : 0, reason: reason, decision: d };
       var lat = { capture_ms: sn.ms, locate_ms: locMs };
-      if (d.kind === 'goal') { post(ev, lat, t0, note, 'goal_reached'); return finish('state'); }
-      if (d.kind === 'lost') {
+      if (d === 'goal') return finish('state', evBody(ev, lat, t0, note, 'goal_reached'));
+      if (d === 'lost' || d === 'noroute' || d === 'restart_noroute') {
         clearHl();
         S.phase = 'lost';
-        setTier('red', w.verdict === 'none' ? '지도에 없는 화면이에요. 여기서 다시 찾거나 시작 화면으로 가세요.'
-          : '예상한 화면과 많이 달라요. 여기서 다시 찾거나 시작 화면으로 가세요.');
+        setTier('red', d === 'noroute' ? t('noRoute') : d === 'restart_noroute' ? t('restartNoRoute')
+          : w.verdict === 'none' ? t('lostNone') : t('lostDiff'));
         post(ev, lat, t0, note, 'fallback');
-        save(); render();
+        render();
         return;
       }
-      if (d.kind === 'replan') {
-        var tr = performance.now();
-        return api('/replan', { site: cfg.site, session_id: S.sid, current: brief(sn.obs), goal: S.plan.goal }).then(function (r) {
-          if (my !== epoch) return;
-          lat.plan_ms = performance.now() - tr;
-          if (!r.plan) {
-            clearHl(); S.phase = 'lost';
-            setTier('red', '여기서 목표로 가는 길이 지도에 없어요.');
-            post(ev, lat, t0, note, 'fallback'); save(); render();
-            return;
-          }
-          S.plan = r.plan; S.pos = 0; S.filled = {}; S.picked = {}; S.confirmed = {};
-          S.phase = 'guide';
-          setTier(w.tier, '다른 화면으로 오셨네요. 여기서 가는 길을 다시 찾았어요.');
-          ev.action_id = r.plan.steps[0] && r.plan.steps[0].action_id;
-          post(ev, lat, t0, note, 'replan');
-          return showStep(sn, ev, lat, t0, note, true);
-        });
+      if (d === 'replan' || d === 'restart') {
+        setTier(w.tier, d === 'replan' ? t('replanned') : t('restarted'));
+        ev.action_id = S.plan.steps[0] && S.plan.steps[0].action_id;
+        post(ev, lat, t0, note, 'replan');
+        return showStep(sn, ev, lat, t0, note, true);
       }
-      S.pos = d.pos;
-      S.phase = 'guide';
-      setTier(w.tier, d.kind === 'back' ? '앞 단계 화면으로 돌아오셨어요. 여기서 이어서 안내할게요.'
-        : w.tier === 'green' ? '잘 가고 있어요.' : '화면이 조금 달라 보여요. 확인해 주세요.');
+      if (['stay', 'advance', 'back'].indexOf(d) < 0) { render(); return; }   // preview/done: 할 일 없음
+      setTier(w.tier, d === 'back' ? t('back') : w.tier === 'green' ? t('onTrack') : t('looksDiff'));
       return showStep(sn, ev, lat, t0, note, false);
     });
   }
 
-  // 현재 단계 표시: 되돌릴 수 없으면 확인 창 먼저, 슬롯이면 항목 고르기, 아니면 요소 찾아 테두리
+  // 현재 단계 표시: 확인 전(서버가 locator를 안 줌)이면 확인 창, 슬롯이면 항목 고르기, 아니면 요소 찾아 테두리
   function showStep(sn, ev, lat, t0, note, alreadyLogged) {
     var step = cur();
     note.plan_step = S.pos;
-    if (!step) { if (!alreadyLogged) post(ev, lat, t0, note, 'ok'); return finish('state'); }
+    if (!step) {
+      return finish('state', alreadyLogged ? null : evBody(ev, lat, t0, note, 'ok'));
+    }
     ev.action_id = step.action_id;
-    if (step.confirm && !S.confirmed[S.pos]) {
-      clearHl(); S.phase = 'confirm'; save(); render();
+    if (S.phase === 'confirm') {
+      clearHl(); render();
       if (!alreadyLogged) post(ev, lat, t0, note, 'ok');
       return;
     }
@@ -426,7 +540,7 @@
       if (hint && hint.length === 1) S.picked[step.idx] = hint[0].name;     // 힌트와 정확히 같은 이름 하나면 그걸로
       else {
         clearHl(); S.phase = 'pick'; S.pickItems = items.map(function (e) { return e.name; }).slice(0, 50);
-        save(); render();
+        render();
         if (!alreadyLogged) post(ev, lat, t0, note, 'ok');
         return;
       }
@@ -438,53 +552,68 @@
     S.phase = 'guide';
     if (!g.el) {
       clearHl();
-      setTier('red', '이 화면에서 안내할 요소를 찾지 못했어요. 화면을 확인하고 "다시 확인"을 눌러 주세요.');
+      setTier('red', t('miss'));
       ev.tier = 'red';
     } else highlight(g.el, step);
-    save(); render();
+    render();
     if (!alreadyLogged) post(ev, lat, t0, note, 'ok');
   }
 
-  function post(ev, lat, t0, note, outcome) {
-    if (!S.sid) return;
+  function evBody(ev, lat, t0, note, outcome) {
     ev.outcome = outcome;
     lat.total_ms = performance.now() - t0;
     ev.latency = {};
     Object.keys(lat).forEach(function (k) { ev.latency[k] = Math.round(lat[k] * 100) / 100; });
-    api('/event', { session_id: S.sid, step: ev, note: note }).catch(function () { /* 기록 실패는 안내를 막지 않음 */ });
+    return { step: ev, note: note };
+  }
+  function post(ev, lat, t0, note, outcome) {
+    if (!S.token) return;
+    sapi('/event', evBody(ev, lat, t0, note, outcome)).catch(noop);
+  }
+  // 세션 끝: 마지막 기록을 같이 보내서(순서 보장) 서버가 기록하고 세션을 지운다
+  function end(event) {
+    if (S.token) sapi('/end', { event: event || null }).catch(noop);
+    S.token = null;
+    forget();
   }
 
-  function finish(how) {
+  function finish(how, event) {
     bump();
     clearHl();
     var step = cur();
     S.phase = 'done';
-    setTier('green', how === 'action' ? '직접 누르셨어요. 결과는 사이트 화면에서 확인하세요. 안내를 마칩니다.'
-      : '도착했어요! 안내를 마칩니다.');
+    setTier('green', how === 'action' ? t('doneAction') : t('doneState'));
     if (how === 'action' && step) {
-      post({ action_id: step.action_id, user_did: 'followed', locate_verdict: 'none', tier: 'green' }, {}, performance.now(),
+      event = evBody({ action_id: step.action_id, user_did: 'followed', locate_verdict: 'none', tier: 'green' }, {}, performance.now(),
         { plan_step: S.pos, n_steps: S.plan.steps.length, reason: 'click', decision: 'goal_action_clicked' }, 'goal_reached');
     }
+    end(event);
     offAll();
-    forget();
     render();
   }
 
-  function stop(byUser) {
-    if (S.sid && byUser && S.plan) {
+  function stop(byUser, event) {
+    if (!event && byUser && S.plan && S.token) {
       var step = cur();
-      post({ action_id: step && step.action_id, user_did: 'reject', locate_verdict: 'none' }, {}, performance.now(),
+      event = evBody({ action_id: step && step.action_id, user_did: 'reject', locate_verdict: 'none' }, {}, performance.now(),
         { plan_step: S.pos, reason: 'stop', decision: 'stop' }, 'abort');
     }
+    end(event);
     bump();
     offAll();
     clearHl();
-    forget();
     var q = S.query;
     S = fresh();
     S.query = q;
     render();
     $('.fab').focus();
+  }
+  function expired() {   // 서버가 세션을 모름(만료/재시작/위조 토큰): 조용히 접고 다시 묻게
+    S.token = null;
+    stop(false);
+    S.phase = 'panel';
+    render();
+    setStatus(t('expired'));
   }
 
   // ───────────── 하이라이트 ─────────────
@@ -494,8 +623,8 @@
     if (!same) { try { target.scrollIntoView({ block: 'center', inline: 'nearest' }); } catch (e) { /* old browsers */ } }
     $('.ring').classList.toggle('danger', step.irreversible === 'yes');
     var tip = step.text;
-    if (step.kind === 'type' && step.slot) tip += step.slot.placeholder ? ' (입력칸 안내 문구: "' + step.slot.placeholder + '")' : '';
-    if (step.kind === 'select' && step.slot && step.slot.options) tip += ' (고를 수 있는 값: ' + step.slot.options.slice(0, 6).join(', ') + ')';
+    if (step.kind === 'type' && step.slot) tip += step.slot.placeholder ? t('tipPh', step.slot.placeholder) : '';
+    if (step.kind === 'select' && step.slot && step.slot.options) tip += t('tipOpts', step.slot.options.slice(0, 6).join(', '));
     $('.tip').textContent = tip;
     $('.ring').hidden = false; $('.tip').hidden = false;
     place();
@@ -539,47 +668,44 @@
     if (!ig) return;
     var state = !ig.ok ? 'polluted' : (ig.polluted && ig.polluted.length ? 'neutralized' : 'ok');
     host.setAttribute('data-integrity', state);
-    var msg = state === 'polluted' ? '주의: 이 페이지가 브라우저 기본 기능을 바꿔 놓아서 안내가 틀릴 수 있어요.'
-      : state === 'neutralized' ? '참고: 이 페이지가 브라우저 기본 기능 일부를 바꿨지만, 영향을 받지 않게 우회했어요.' : '';
+    var msg = state === 'polluted' ? t('polluted') : state === 'neutralized' ? t('neutralized') : '';
     $$('.integrity').forEach(function (n) { n.textContent = msg; n.hidden = !msg; });
   }
 
-  // ───────────── 질문 → 후보 + 경로 미리보기 ─────────────
+  // ───────────── 질문 → 후보 + 경로 미리보기 (서버 세션 만들기) ─────────────
   function ask(q) {
     q = (q || '').trim();
     if (!q) return;
     bump();
     var my = epoch;
+    if (S.token) sapi('/end', {}).catch(noop);   // 시작 안 한 이전 질문의 세션
     S = Object.assign(fresh(), { phase: 'panel', query: q });
     S.lat = { t_enter: performance.now() };
-    setStatus('찾는 중…');
+    setStatus(t('searching'));
     var sn = snap();
     showIntegrity(sn.obs.integrity);
-    return api('/plan', { site: cfg.site, query: q, current: brief(sn.obs), client: cfg.client }).then(function (r) {
+    return api('/session', { site: cfg.site, query: q, current: brief(sn.obs), client: cfg.client, lang: LANG }).then(function (r) {
       if (my !== epoch) return;
-      delete r.current;          // 관측 URL(쿼리 포함)은 저장하지 않음
-      S.sid = r.session_id; S.result = r; S.plan = r.plan; S.entryUrl = r.entry_url;
+      S.token = r.token; S.sid = r.session_id; S.result = r; S.plan = r.plan; S.rev = r.rev; S.entryUrl = r.entry_url;
       S.lat.server_ms = r.latency_ms.total_ms;
-      setStatus(r.candidates.length ? '' : '이 사이트 지도에서 찾지 못했어요. 다른 말로 적어 보세요.');
+      setStatus(r.candidates.length ? '' : t('notFound'));
       S.phase = r.plan ? 'preview' : 'panel';
       render();
       S.lat.preview_ms = Math.round((performance.now() - S.lat.t_enter) * 10) / 10;
-      save();
-    }).catch(function (err) { setStatus('서버와 연결이 안 돼요: ' + err.message); });
+    }).catch(function (err) { setStatus(t('noServer', err.message)); });
   }
   function choose(i) {
-    var c = S.result.candidates[i];
-    setStatus('경로 찾는 중…');
+    setStatus(t('routing'));
     var sn = snap();
-    return api('/replan', { site: cfg.site, session_id: S.sid, current: brief(sn.obs), goal: c.goal }).then(function (r) {
-      if (!r.plan) { setStatus('여기서는 그 일로 가는 길이 지도에 없어요.'); return; }
-      S.result.chosen = i; S.plan = r.plan; S.phase = 'preview';
-      setStatus(''); save(); render();
-    });
+    return sapi('/choose', { i: i, current: brief(sn.obs) }).then(function (v) {
+      if (!v.plan || v.chosen !== i) { setStatus(t('chooseNoRoute')); return; }
+      S.result.chosen = i; apply(v);
+      setStatus(''); render();
+    }).catch(function (err) { if (err.status === 401) return expired(); setStatus(t('noServer', err.message)); });
   }
   function start() {
     bump();
-    S.phase = 'guide'; S.pos = 0;
+    S.phase = 'guide'; S.pos = 0; S.step = S.plan && S.plan.steps[0] || null;
     S.lat.t_start = performance.now();
     setTier('green', '');
     save(); render(); attach();
@@ -602,7 +728,7 @@
     host.setAttribute('data-n', String(S.plan ? S.plan.steps.length : 0));
     host.setAttribute('data-tier', S.tier || '');
     host.setAttribute('data-src0', S.plan && S.plan.steps[0] ? S.plan.steps[0].src : '');
-    host.setAttribute('data-session', S.sid || '');
+    if (TEST) host.setAttribute('data-session', S.sid || '');
     host.setAttribute('data-listeners', String(L.length));
     host.setAttribute('data-latency', JSON.stringify(S.lat || {}));
     if (hl.el) host.setAttribute('data-hl', '1'); else { host.removeAttribute('data-hl'); host.removeAttribute('data-hl-rect'); }
@@ -620,10 +746,10 @@
       r.candidates.forEach(function (c, i) {
         var b = el('button', { type: 'button', 'aria-pressed': String(i === r.chosen), 'data-i': String(i) });
         b.appendChild(el('span', {}, c.text));
-        b.appendChild(el('span', { class: 'sub' }, c.state_title + ' · ' + (c.reachable ? c.n_steps + '단계' : '여기서 갈 수 없음') +
-          (c.ends_irreversible ? ' · 되돌릴 수 없음' : '')));
+        b.appendChild(el('span', { class: 'sub' }, c.state_title + ' · ' + (c.reachable ? t('nSteps', c.n_steps) : t('unreachable')) +
+          (c.ends_irreversible ? ' · ' + t('irrev') : '')));
         if (!c.reachable) b.disabled = true;
-        b.addEventListener('click', function () { choose(i); });
+        listen(b, 'click', function () { choose(i); });
         ul.appendChild(el('li')).appendChild(b);
       });
     }
@@ -632,134 +758,161 @@
       ol.textContent = '';
       S.plan.steps.forEach(function (s) {
         var li = el('li', {}, s.text);
-        if (s.irreversible === 'yes') li.appendChild(el('span', { class: 'badge' }, '되돌릴 수 없음'));
-        else if (s.confirm) li.appendChild(el('span', { class: 'badge unk' }, '확인 필요'));
-        else if (s.warning) li.appendChild(el('span', { class: 'badge unk' }, '결과 모름'));
+        if (s.irreversible === 'yes') li.appendChild(el('span', { class: 'badge' }, t('irrev')));
+        else if (s.confirm) li.appendChild(el('span', { class: 'badge unk' }, t('needConfirm')));
+        else if (s.warning) li.appendChild(el('span', { class: 'badge unk' }, t('unknownResult')));
         if (s.hint) li.appendChild(el('span', { class: 'sub' }, s.hint));
         ol.appendChild(li);
       });
-      if (!S.plan.steps.length) ol.appendChild(el('li', {}, '이미 그 화면에 있어요.'));
+      if (!S.plan.steps.length) ol.appendChild(el('li', {}, t('already')));
       var last = S.plan.steps[S.plan.steps.length - 1], warn = prev.querySelector('.warn');
       warn.hidden = !(last && last.warning);
-      warn.textContent = last && last.warning ? '마지막 단계 주의: ' + last.warning + ' 그 단계에서는 확인을 먼저 받고, 버튼은 직접 누르셔야 해요.' : '';
+      warn.textContent = last && last.warning ? t('lastWarn', last.warning) : '';
     }
   }
   function renderBar() {
     var step = cur(), n = S.plan ? S.plan.steps.length : 0, bar = $('.bar'), extra = $('.extra');
     bar.setAttribute('data-t', S.tier || '');
     $('.tier').setAttribute('data-t', S.tier || '');
-    $('.count').textContent = S.phase === 'done' ? '안내 끝' : S.phase === 'lost' ? '길을 잃었어요' : '단계 ' + (S.pos + 1) + ' / ' + n;
+    $('.count').textContent = S.phase === 'done' ? t('done') : S.phase === 'lost' ? t('lost') : t('stepOf', S.pos + 1, n);
     $('.prog i').style.setProperty('--p', (S.phase === 'done' ? 100 : n ? Math.round(100 * Math.min(S.pos + 1, n) / n) : 0) + '%');
     $('.text').textContent = S.phase === 'done' || S.phase === 'lost' || !step ? '' : step.text + (step.hint ? ' — ' + step.hint : '');
-    $('.msg').textContent = (S.tier === 'yellow' ? '확인해 주세요: ' : '') + (S.msg || '');
-    $('.stop').textContent = S.phase === 'done' ? '닫기' : '그만하기';
+    $('.msg').textContent = (S.tier === 'yellow' ? t('checkPrefix') : '') + (S.msg || '');
+    $('.stop').textContent = S.phase === 'done' ? t('closeBar') : t('stop');
     extra.textContent = '';
     if (S.phase === 'pick') renderPick(extra, step);
     if (S.phase === 'lost') {
       var row = extra.appendChild(el('div', { class: 'row' }));
-      var again = row.appendChild(el('button', { type: 'button', class: 'restart primary' }, '여기서 다시 찾기'));
-      again.addEventListener('click', restartHere);
-      if (S.entryUrl) row.appendChild(el('a', { href: S.entryUrl, class: 'home' }, '시작 화면으로 가기'));
+      var again = row.appendChild(el('button', { type: 'button', class: 'restart primary' }, t('restart')));
+      listen(again, 'click', restartHere);
+      if (S.entryUrl) row.appendChild(el('a', { href: S.entryUrl, class: 'home' }, t('home')));
     }
+    var acts = el('div', { class: 'row' });
     if (S.phase === 'guide' && S.tier === 'red' && !hl.el) {
-      var b = extra.appendChild(el('button', { type: 'button', class: 'retry' }, '다시 확인'));
-      b.addEventListener('click', function () { check('retry'); });
+      var b = acts.appendChild(el('button', { type: 'button', class: 'retry' }, t('retry')));
+      listen(b, 'click', function () { check('retry'); });
     }
     if (S.phase === 'guide' && step && step.in_place && (step.kind === 'type' || step.kind === 'select')) {
-      var d = extra.appendChild(el('button', { type: 'button', class: 'filled' }, '입력을 마쳤어요'));
-      d.addEventListener('click', function () { S.filled[S.pos] = true; S.lastDid = 'followed'; save(); check('filled'); });
+      var d = acts.appendChild(el('button', { type: 'button', class: 'filled' }, t('filled')));
+      listen(d, 'click', function () { markFilled(); S.lastDid = 'followed'; check('filled'); });
     }
+    if (S.phase === 'guide' || S.phase === 'pick') renderImLost(acts);
+    if (acts.children.length) extra.appendChild(acts);
+  }
+  // 안내 중 "길을 모르겠어요": 지금 화면에서 목표까지 경로를 다시 짠다(서버 restart)
+  function renderImLost(row) {
+    var b = row.appendChild(el('button', { type: 'button', class: 'imlost', 'aria-label': t('imLostAria') }, t('imLost')));
+    listen(b, 'click', restartHere);
   }
   function renderPick(extra, step) {
-    extra.appendChild(el('p', { class: 'sub' }, '어느 항목인가요? 이름을 눌러 고르면 그 줄을 표시해 드려요.'));
-    var f = extra.appendChild(el('input', { type: 'text', class: 'filter', 'aria-label': '항목 이름으로 찾기', placeholder: '이름으로 찾기' }));
+    extra.appendChild(el('p', { class: 'sub' }, t('pickQ')));
+    var f = extra.appendChild(el('input', { type: 'text', class: 'filter', 'aria-label': t('pickFilterAria'), placeholder: t('pickFilterPh') }));
     var box = extra.appendChild(el('div', { class: 'picks', role: 'list' }));
     function fill() {
       var q = f.value.trim().toLowerCase();
       box.textContent = '';
       (S.pickItems || []).filter(function (n) { return !q || n.toLowerCase().indexOf(q) >= 0; }).forEach(function (n) {
         var b = box.appendChild(el('div', { role: 'listitem' })).appendChild(el('button', { type: 'button', class: 'pick' }, n));
-        b.addEventListener('click', function () {
-          S.picked[step.idx] = n; S.phase = 'guide'; S.lastDid = null; save();
+        listen(b, 'click', function () {
+          S.picked[step.idx] = n; S.phase = 'guide'; S.lastDid = null;
+          sapi('/pick', { pos: S.pos, action_id: step.action_id, name: n }).catch(noop);   // 페이지를 옮겨도 기억
           var sn = snap(), t0 = performance.now();
           showStep(sn, { tier: S.tier, locate_verdict: 'same', user_did: 'followed' }, {}, t0,
             { plan_step: S.pos, reason: 'pick', decision: 'pick' }, false);
         });
       });
-      if (!box.children.length) box.appendChild(el('p', { class: 'sub' }, '맞는 항목이 없어요.'));
+      if (!box.children.length) box.appendChild(el('p', { class: 'sub' }, t('pickNone')));
     }
-    f.addEventListener('input', fill);
+    listen(f, 'input', fill);
     fill();
   }
   function renderDialog() {
     var step = cur();
-    $('#axis-dlg-t').textContent = step.irreversible === 'yes' ? '되돌릴 수 없는 단계예요' : '결과를 되돌리지 못할 수도 있는 단계예요';
-    $('#axis-dlg-d').textContent = (step.hint ? step.hint + '. ' : '') + (step.warning || '') + ' (다음 단계: ' + step.text + ')';
+    $('#axis-dlg-t').textContent = step.irreversible === 'yes' ? t('dlgTitle') : t('dlgTitleUnk');
+    $('#axis-dlg-d').textContent = (step.hint ? step.hint + '. ' : '') + (step.warning || '') + t('dlgNext', step.text);
     var ack = $('.ack'), show = $('.show');
     ack.checked = false; show.disabled = true;
     setTimeout(function () { ack.focus(); }, 0);
   }
-  function restartHere() {
-    var sn = snap();
-    return api('/replan', { site: cfg.site, session_id: S.sid, current: brief(sn.obs), goal: S.plan.goal }).then(function (r) {
-      S.entryUrl = r.entry_url || S.entryUrl;
-      if (!r.plan || r.from_entry) {
-        setTier('red', '이 화면은 지도에 없어서 여기서는 길을 못 찾아요. "시작 화면으로 가기"를 눌러 주세요.');
-        render(); return;
-      }
-      S.plan = r.plan; S.pos = 0; S.filled = {}; S.picked = {}; S.confirmed = {}; S.phase = 'guide';
-      save(); return check('restart');
-    });
-  }
+  function restartHere() { clearHl(); return check('restart'); }
 
-  // ───────────── 위젯 자체 버튼 ─────────────
-  $('.fab').addEventListener('click', function () {
+  // ───────────── 위젯 자체 버튼 (전부 listen = isTrusted만) ─────────────
+  listen($('.fab'), 'click', function () {
     if (S.phase === 'closed') S.phase = 'panel';
     else if (S.phase === 'panel' || S.phase === 'preview') S.phase = 'closed';
     render();
     if (!$('.panel').hidden) $('#axis-q').focus();
   });
-  $('.x').addEventListener('click', function () { S.phase = 'closed'; render(); $('.fab').focus(); });
-  $('.ask').addEventListener('submit', function (e) { e.preventDefault(); ask($('#axis-q').value); });
-  $('.start').addEventListener('click', function () { start(); });
-  $('.stop').addEventListener('click', function () { stop(S.phase !== 'done'); });
-  $('.ack').addEventListener('change', function () { $('.show').disabled = !$('.ack').checked; });
-  $('.show').addEventListener('click', function () {
-    S.confirmed[S.pos] = true; S.phase = 'guide'; save();
-    var sn = snap();
-    showStep(sn, { tier: 'green', locate_verdict: 'same', user_did: 'followed', expected_state: cur().src }, {}, performance.now(),
-      { plan_step: S.pos, reason: 'confirm', decision: 'confirmed' }, false);
-    attach();
-  });
-  $('.cancel').addEventListener('click', function () {
+  listen($('.x'), 'click', function () { S.phase = 'closed'; render(); $('.fab').focus(); });
+  // 제출은 항상 막고(페이지 이동 방지), 바로 앞에 진짜 사용자 입력(입력칸 Enter / 찾기 버튼 클릭)이 있을 때만 묻는다.
+  // submit 이벤트 자체는 스크립트의 form.requestSubmit()에서도 isTrusted=true라서(측정, Chromium) 믿지 않는다
+  var intent = 0;
+  listen($('#axis-q'), 'keydown', function (e) { if (e.key === 'Enter') intent = performance.now(); });
+  listen($('.ask button[type=submit]'), 'click', function () { intent = performance.now(); });
+  N.apply(N.listen, $('.ask'), ['submit', function (e) {
+    e.preventDefault();
+    var fresh = intent > 0 && performance.now() - intent < 1000;
+    intent = 0;
+    if (fresh) ask($('#axis-q').value);
+  }]);
+  listen($('.start'), 'click', function () { start(); });
+  listen($('.stop'), 'click', function () { stop(S.phase !== 'done'); });
+  listen($('.ack'), 'change', function () { $('.show').disabled = !$('.ack').checked; });
+  listen($('.show'), 'click', confirmStep);
+  listen($('.cancel'), 'click', function () {
     var step = cur();
-    post({ action_id: step && step.action_id, user_did: 'reject', locate_verdict: 'none' }, {}, performance.now(),
-      { plan_step: S.pos, reason: 'confirm', decision: 'user_reject' }, 'user_reject');
-    S.sid = null; stop(false);
+    stop(false, evBody({ action_id: step && step.action_id, user_did: 'reject', locate_verdict: 'none' }, {}, performance.now(),
+      { plan_step: S.pos, reason: 'confirm', decision: 'user_reject' }, 'user_reject'));
   });
-  root.addEventListener('keydown', function (e) {
+  listen(root, 'keydown', function (e) {
     if (e.key === 'Escape' && !$('.panel').hidden) { S.phase = 'closed'; render(); $('.fab').focus(); }
   });
-
-  // ───────────── 시작 ─────────────
-  G.__axisWidget = { version: VERSION, config: { server: cfg.server, site: cfg.site, client: cfg.client },
-    state: function () { return JSON.parse(JSON.stringify(S)); }, stop: function () { stop(true); }, decide: decide };
-  function mount() {
-    document.documentElement.appendChild(host);
-    ensureObserver().then(function () {
-      showIntegrity(G.axisObserve.integrity ? G.axisObserve.integrity() : null);
-      if (['guide', 'pick', 'confirm', 'lost'].indexOf(S.phase) >= 0 && S.plan) {
-        if (S.phase !== 'confirm') S.phase = 'guide';
-        render(); attach(); check('load');
-      } else {
-        S = fresh();             // 안내 중이 아니면 새 페이지에서는 닫힌 상태로 시작(지난 미리보기는 버림)
-        forget();
-        render();
-      }
-      host.setAttribute('data-ready', '1');
+  // 확인 창 "버튼 위치 보기": 진짜 클릭 + 체크 + 서버가 준 1회용 nonce. 서버가 확인을 기록해야 locator를 준다
+  function confirmStep() {
+    if (S.phase !== 'confirm' || !$('.ack').checked || !S.nonce) return;
+    bump();
+    var my = epoch;
+    $('.show').disabled = true;
+    return sapi('/confirm', { nonce: S.nonce }).then(function (v) {
+      if (my !== epoch) return;
+      apply(v);
+      var sn = snap();
+      showStep(sn, { tier: 'green', locate_verdict: 'same', user_did: 'followed', expected_state: cur().src }, {}, performance.now(),
+        { plan_step: S.pos, reason: 'confirm', decision: 'confirmed' }, false);
+      attach();
     }).catch(function (err) {
-      render(); setStatus('관측기를 못 불러왔어요: ' + err.message); host.setAttribute('data-ready', 'error');
+      if (my !== epoch) return;
+      if (err.status === 401) return expired();
+      setTier('yellow', t('confirmAgain'));   // nonce 만료/불일치: 서버에서 새로 받아 창을 다시 그림
+      $('.dialog').hidden = true;
+      return check('confirm');
     });
   }
-  if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
+
+  // ───────────── 시작 ─────────────
+  G.__axisWidget = { version: VERSION, config: { server: cfg.server, site: cfg.site, client: cfg.client, lang: LANG } };
+  if (TEST) { G.__axisWidget.state = function () { return JSON.parse(JSON.stringify(S)); }; G.__axisWidget.natives = N.how; }
+  // 저장된 토큰이 있으면 서버에 지금 상태를 물어 이어 간다. 서버가 모르는 토큰(만료/위조)은 조용히 버림
+  function resume(token) {
+    if (!token) return Promise.resolve(render());
+    S.token = token;
+    return sapi('/state', {}).then(function (v) {
+      if (['guide', 'confirm', 'lost'].indexOf(v.phase) < 0) throw new Error('not guiding');
+      S.sid = v.session_id; S.query = v.query; S.result = v.result;
+      apply(v);
+      render(); attach(); check('load');
+    }).catch(function () { S = fresh(); forget(); render(); });
+  }
+  function mount() {
+    document.documentElement.appendChild(host);
+    Promise.all([ensureObserver(), store.get(KEY)]).then(function (x) {
+      showIntegrity(G.axisObserve.integrity ? G.axisObserve.integrity() : null);
+      return resume(typeof x[1] === 'string' ? x[1] : null);
+    }).then(function () {
+      host.setAttribute('data-ready', '1');
+    }, function (err) {
+      render(); setStatus(t('noObserver', err.message)); host.setAttribute('data-ready', 'error');
+    });
+  }
+  if (document.body) mount(); else N.apply(N.listen, document, ['DOMContentLoaded', mount]);
 })();
