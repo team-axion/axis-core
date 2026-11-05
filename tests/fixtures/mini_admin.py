@@ -22,9 +22,13 @@ import os
 import random
 import threading
 from html import escape
+from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 os.environ.setdefault("NO_PROXY", "127.0.0.1,localhost")
+
+# 데모용 겉모습: 스타일 블록 하나만 <head>에 더한다(DOM/텍스트/속성은 그대로. tools/style_identity_check.py가 증명).
+THEME = f'<style id="mini-admin-theme">{(Path(__file__).with_name("mini_admin.css")).read_text(encoding="utf-8")}</style>'
 
 PRODUCTS = ["Widget", "Gadget", "Gizmo", "Doohickey", "Sprocket", "Bolt", "Nut", "Washer", "Bracket", "Hinge"]
 ORDERS = [1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008]
@@ -32,7 +36,7 @@ ORDERS = [1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008]
 
 def layout(title: str, body: str) -> str:
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{escape(title)} - Mini Admin</title>
-<style>[hidden]{{display:none}} .menu{{position:absolute;background:#fff;border:1px solid #888}}</style></head>
+<style>[hidden]{{display:none}} .menu{{position:absolute;background:#fff;border:1px solid #888}}</style>{THEME}</head>
 <body><header>
 <a href="/">Mini Admin</a>
 <nav aria-label="Main"><a href="/">Dashboard</a> <a href="/orders">Orders</a> <a href="/search">Search</a>
