@@ -250,13 +250,14 @@
 
   // ───────────── UI (Shadow DOM, <html> 바로 아래에 붙여서 관측기(body만 봄)에 안 잡힘) ─────────────
   var host = document.createElement('axis-help');
-  host.setAttribute('style', 'all: initial !important; display: block !important;');
+  // CSSOM으로(엄격한 CSP style-src에서도 됨. setAttribute('style')은 막힘, 측정)
+  host.style.setProperty('all', 'initial', 'important');
+  host.style.setProperty('display', 'block', 'important');
   host.setAttribute('lang', LANG);
   host.setAttribute('data-lang', LANG);
   // closed: 페이지가 위젯 입력칸/버튼에 손대지 못하게. 테스트(data-axis-test / config.test)만 open
   var root = N.apply(N.attach, host, [{ mode: TEST ? 'open' : 'closed' }]);
-  root.innerHTML = [
-    '<style>',
+  var CSS = [
     // 글자 크기 16px 이상, 누르는 곳 44px 이상. 위젯 표면은 항상 불투명 흰색이라 어두운/밝은 페이지 둘 다에서 읽힌다.
     ':host{all:initial;color-scheme:light}',
     '*{box-sizing:border-box;font-family:"Pretendard",-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;letter-spacing:normal;text-transform:none;-webkit-font-smoothing:antialiased;word-break:keep-all}',
@@ -359,8 +360,9 @@
     '@media (min-width:1100px) and (min-height:600px){.panel:has(.preview:not([hidden])){width:min(800px,calc(100vw - 48px));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:24px;align-items:start}',
     ' .panel > *{grid-column:1/-1}.panel:has(.preview:not([hidden])) > .cands{grid-column:1;grid-row:10}.panel:has(.preview:not([hidden])) > .preview{grid-column:2;grid-row:10}}',
     '@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.ring::after{display:none}}',
-    '@media (max-width:520px){.fab{right:16px;bottom:16px}.panel{right:16px;bottom:92px}}',
-    '</style>',
+    '@media (max-width:520px){.fab{right:16px;bottom:16px}.panel{right:16px;bottom:92px}}'
+  ].join('\n');
+  root.innerHTML = [
     '<button class="fab" type="button" aria-expanded="false" aria-controls="axis-panel" aria-label="' + esc(t('fabAria')) + '">' + esc(t('fab')) + '</button>',
     '<section class="panel" id="axis-panel" role="dialog" aria-modal="false" aria-labelledby="axis-title" hidden>',
     ' <div class="head"><h2 id="axis-title">' + esc(t('title')) + '</h2><button type="button" class="x" aria-label="' + esc(t('closeAria')) + '">' + esc(t('close')) + '</button></div>',
@@ -388,6 +390,19 @@
     ' <p class="small">' + esc(t('dlgSmall')) + '</p>',
     '</div>'
   ].join('\n');
+  // 스타일: 만든 스타일시트(adoptedStyleSheets)는 CSP style-src 'unsafe-inline' 없이도 적용된다(측정).
+  // 안 되는 환경이면 <style>로(엄격한 CSP에서는 모양 없이 동작만 함)
+  (function () {
+    try {
+      var sh = new CSSStyleSheet();
+      sh.replaceSync(CSS);
+      root.adoptedStyleSheets = [sh];
+      if (root.adoptedStyleSheets.length === 1) return;
+    } catch (e) { /* 아래로 */ }
+    var st = document.createElement('style');
+    st.textContent = CSS;
+    root.insertBefore(st, root.firstChild);
+  })();
   function $(sel) { return root.querySelector(sel); }
   function $$(sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); }
   function el(tag, attrs, text) {
@@ -484,7 +499,7 @@
     });
   }
   function doCheck(reason, my) {
-    var t0 = performance.now(), sn = snap();
+    var t0 = performance.now(), sn = snap(), step = cur();   // step = 확인 전 단계(drift 같은 훅이 씀)
     showIntegrity(sn.obs.integrity);
     var body = { snapshot: brief(sn.obs), reason: reason, did: S.lastDid || 'none', filled: S.filledNow,
       restart: reason === 'restart' };

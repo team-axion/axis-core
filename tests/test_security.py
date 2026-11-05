@@ -13,12 +13,16 @@
   (c) 토큰을 훔쳐 API로: locator 안 줌, 가짜 nonce 409, 가짜 토큰 401. 남은 위험(진짜 nonce를 읽어 확인) 측정만
   (d) 위젯 버튼/폼/Esc에 가짜 이벤트 -> 반응 없음, 포커스 가두지 않음
   (e) 테스트 훅 없이(closed shadow root) + 페이지가 attachShadow/addEventListener를 먼저 바꿔 둠 -> 위젯 root/버튼 못 얻음
+  (f) 엄격한 CSP(style-src 'self', 'unsafe-inline' 없음) + SRI: 모양/동작 그대로, connect-src 없으면 서버 못 부름, 틀린 SRI면 안 뜸
 확장 모드(MV3 격리 월드): 페이지가 토큰을 못 봄, 위조 sessionStorage 무시, 가짜 클릭 무시 + 진짜 클릭 양성 대조.
 """
 from __future__ import annotations
 
 import argparse
+import base64
+import hashlib
 import http.client
+import http.server
 import json
 import shutil
 import sys
@@ -378,6 +382,69 @@ def test_closed_root_hostile_page(browser):
         srv.handler.inject = E.tag(CTX["server_url"])
 
 
+def test_csp_sri(browser):
+    """(f) 운영자 페이지가 엄격한 CSP/SRI를 걸어도 위젯이 되나 (docs/security.md 넣는 법)"""
+    srv_url = CTX["server_url"]
+    sri = "sha384-" + base64.b64encode(hashlib.sha384((E.ROOT / "widget/axis-widget.js").read_bytes()).digest()).decode()
+    strict = f"default-src 'self'; script-src {srv_url}; connect-src {srv_url}; style-src 'self'; img-src 'self' data:"
+    cases = {"strict_csp": (strict, None), "strict_csp_sri": (strict, sri), "sri_wrong": (strict, "sha384-" + "A" * 64),
+             "no_connect_src": (f"default-src 'self'; script-src {srv_url}; style-src 'self'; img-src data:", None)}
+    state = {}
+
+    class H(http.server.BaseHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+
+        def do_GET(self):
+            integ = f' integrity="{state["sri"]}" crossorigin="anonymous"' if state["sri"] else ""
+            body = (f'<!doctype html><title>csp</title><main><a href="/">Home</a></main><script src="{srv_url}/widget.js"'
+                    f' data-site="mini-admin" data-axis-test{integ} async></script>').encode()
+            self.send_response(200)
+            self.send_header("content-type", "text/html; charset=utf-8")
+            self.send_header("content-security-policy", state["csp"])
+            self.end_headers()
+            self.wfile.write(body)
+
+    hs = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+    threading.Thread(target=hs.serve_forever, daemon=True).start()
+    out = {}
+    try:
+        for name, (csp, s) in cases.items():
+            state.update(csp=csp, sri=s)
+            page = browser.new_page()
+            violations = []
+            page.on("console", lambda m: violations.append(m.text[:120]) if "Content Security Policy" in m.text else None)
+            page.goto(f"http://127.0.0.1:{hs.server_address[1]}/")
+            ready = None
+            try:
+                wait_attr(page, "data-ready", "1", timeout=4000)
+                ready = "1"
+            except Exception:  # noqa: BLE001
+                pass
+            r = {"ready": ready, "style_violations": len([v for v in violations if "style" in v])}
+            if ready:
+                r["fab"] = page.evaluate(f"() => {{ const f = {W}.shadowRoot.querySelector('.fab'), cs = getComputedStyle(f);"
+                                         " return cs.position + ' ' + cs.backgroundColor; }")
+                open_ok = True
+                page.locator("axis-help .fab").click()
+                page.locator("axis-help #axis-q").fill(CANCEL_Q)
+                page.locator("axis-help #axis-q").press("Enter")
+                try:
+                    wait_attr(page, "data-phase", "preview", timeout=4000)
+                except Exception:  # noqa: BLE001
+                    open_ok = False
+                r["preview"] = open_ok
+            out[name] = r
+            page.close()
+    finally:
+        hs.shutdown()
+    styled = "fixed rgb(29, 78, 216)"
+    assert out["strict_csp"] == {"ready": "1", "style_violations": 0, "fab": styled, "preview": True}, out
+    assert out["strict_csp_sri"] == out["strict_csp"] and out["sri_wrong"]["ready"] is None, out
+    assert out["no_connect_src"]["ready"] == "1" and out["no_connect_src"]["preview"] is False, out
+    RESULTS["f_csp_sri"] = out
+
+
 # ───────────────────────── 확장 모드 ─────────────────────────
 def test_extension(p):
     srv = CTX["srv"]
@@ -458,6 +525,7 @@ def main():
         ok &= run("(b)(c) synthetic click + API forgery cannot bypass confirmation", test_confirm_bypass, page)
         ok &= run("(d) synthetic UI events ignored; keyboard works; no focus trap", test_synthetic_ui_and_focus, ctx.new_page())
         ok &= run("(e) closed shadow root vs pre-patched prototypes", test_closed_root_hostile_page, browser)
+        ok &= run("(f) strict CSP (no unsafe-inline) + SRI", test_csp_sri, browser)
         browser.close()
         if not a.no_extension:
             ok &= run("extension: token hidden, forged storage/clicks ignored", test_extension, p)

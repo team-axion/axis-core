@@ -83,15 +83,23 @@ python -m tests.test_demo_e2e                                                  #
 | `POST /replan` | `{site, current, goal, session_id?}` | `plan`, `from_entry`(지금 화면을 몰라서 entry에서 짰나) |
 | `POST /event` | `{session_id, step: StepEvent 필드, note?}` | `step_idx` |
 | `GET /widget.js`, `/observer.js`, `/demo/` | | 정적 파일 |
+| `POST /session` | `{site, query, current?, client?, k?, lang?}` | `/plan`과 같되 `token`(불투명), `rev`, `plan` locator 전부 null. **위젯은 2026-11-06부터 이것만 씀** |
+| `POST /session/state` | `{token}` | view = `{session_id, phase(preview/guide/confirm/lost/done), pos, n, rev, plan, step(지금 단계, phase=guide일 때만 locator), picked, entry_url, nonce(confirm일 때만)}` + `query, result` |
+| `POST /session/check` | `{token, snapshot, reason?, did?, filled?: {pos, action_id}, restart?}` | view + `decision`(stay/advance/back/goal/lost/replan/noroute/restart/restart_noroute) + `where`, `expected_state` |
+| `POST /session/confirm` | `{token, nonce}` | view(이제 locator 있음). nonce 틀림/만료/재사용 409 |
+| `POST /session/choose`, `/pick`, `/event`, `/end` | `{token, ...}` | 후보 바꾸기 / 고른 행 이름 / StepEvent / 세션 끝(마지막 기록 같이) |
+
+보안 설계와 남은 위험은 [`docs/security.md`](security.md). 모든 요청에 IP별 토큰 버킷(초당 50, 버킷 200), 본문 256 KiB, POST는 JSON만.
 
 - `snapshot`은 관측기 출력 중 `url, ui, signature`만(요소 목록, 화면 글자 안 보냄). 다만 URL은 쿼리까지 서버로 간다(검색어가 URL에 있으면 서버가 받는다, 저장은 안 함).
-- CORS: `127.0.0.1/localhost`(아무 포트)와 `chrome-extension://`만. 확장은 페이지 출처가 아니라 백그라운드에서 fetch.
+- CORS: 기본 `127.0.0.1/localhost`(아무 포트)와 `chrome-extension://`만, `--cors 정규식`으로 바꾼다. 확장은 페이지 출처가 아니라 백그라운드에서 fetch.
 - `axis.db`: `models.STEP_EVENTS_DDL` 그대로. `/plan`이 GuideSession 1행 + plan 이벤트 1행을 쓰고, 위젯이 검증마다 `/event`로 1행(expected/observed state, verdict, action, ground_result/via, tier, user_did, outcome, capture/locate/ground/total ms). `step_idx`는 세션 안 이벤트 순번이고 경로상 단계 번호는 `note.plan_step`.
 
 ## 6. 알려진 한계
 
 - 독립 리뷰(1회)에서 나온 것 중 고친 것: 그만하기/끝 뒤에 늦게 온 /where·/replan 응답이 안내를 되살리던 문제(epoch로 버림), `different` 판정에서 "도착"으로 보던 것(→ 길 잃음), 기대 상태가 uncertain인데 다른 상태가 same이면 기대 상태를 고르던 것, risk unknown이지만 위험해서 안 누른 행동(`Save changes`)에 확인 창이 없던 것, DOM 변화마다 다시 스크롤/이벤트 기록/확인 체크 풀림, css 폴백이 여러 개에 맞아도 첫 요소를 고르던 것, 뒤로 가기 때 입력칸을 건너뛰던 것, 요청 시간 제한 없음(8초), projection 메모 누수, 모르는 goal에 500, 라벨 쓰기 실패 시 정리.
-- 리뷰에서 나왔지만 **안 고친 것**: (1) 진행 상태가 페이지 sessionStorage에 있다. 확장 모드에서도 사이트가 요청문과 경로를 읽을 수 있고, 위조한 경로(`confirm=false`)를 넣으면 위젯이 확인 없이 테두리를 그릴 수 있다. 확장은 `chrome.storage.session`(백그라운드 경유)으로 옮겨야 한다. 저장하는 건 요청문, 경로, 고른 행 이름이고 관측 URL은 뺐다. (2) 후보를 바꿔 고르면(`choose`) 세션의 goal_label_id/goal_rank가 처음 자동 선택 값으로 남는다. (3) 위젯 shadow root가 open이라 페이지가 위젯 입력칸을 읽을 수 있고, `<axis-help>`를 먼저 만들어 두면 위젯이 안 뜬다. (4) 그만하기와 응답이 겹치는 경합은 코드로만 막았고 테스트는 없다.
+- (2026-11-06 `feat/widget-hardening`) 아래 (1)(2)(3)은 고쳤다: 진행 상태/확인은 서버 세션, 저장소엔 토큰만, 확장은 `chrome.storage.session`, `choose`가 세션 목표/순위도 고침, shadow root closed(테스트 훅만 open). `<axis-help>`를 먼저 만들어 위젯을 막는 DoS는 그대로(`docs/security.md` §4).
+- 리뷰에서 나왔지만 **안 고친 것**(2026-10-29 기준): (1) 진행 상태가 페이지 sessionStorage에 있다. 확장 모드에서도 사이트가 요청문과 경로를 읽을 수 있고, 위조한 경로(`confirm=false`)를 넣으면 위젯이 확인 없이 테두리를 그릴 수 있다. 확장은 `chrome.storage.session`(백그라운드 경유)으로 옮겨야 한다. 저장하는 건 요청문, 경로, 고른 행 이름이고 관측 URL은 뺐다. (2) 후보를 바꿔 고르면(`choose`) 세션의 goal_label_id/goal_rank가 처음 자동 선택 값으로 남는다. (3) 위젯 shadow root가 open이라 페이지가 위젯 입력칸을 읽을 수 있고, `<axis-help>`를 먼저 만들어 두면 위젯이 안 뜬다. (4) 그만하기와 응답이 겹치는 경합은 코드로만 막았고 테스트는 없다.
 
 - 진행 판정은 "화면 상태가 바뀌었나"뿐이다. 클릭이 화면을 안 바꾸는 단계(제자리 click)는 테두리 요소를 눌렀는지로, 입력 단계는 change/Enter 또는 "입력을 마쳤어요" 버튼으로 넘어간다. 값이 맞는지는 모른다.
 - 목표가 행동이고 도착 화면을 모르면(취소 확정, gov.uk 'Tax your vehicle') 사용자가 그 요소를 누른 순간 "끝"으로 본다. 결과(성공/실패)는 확인 안 함.
@@ -100,7 +108,7 @@ python -m tests.test_demo_e2e                                                  #
 - 검색은 수동 라벨 품질에 달렸다. 라벨에 없는 표현("반품")은 못 찾거나 엉뚱한 후보가 1위일 수 있다. 최저 점수 2.0, 불용어 목록은 데모 지도 두 개로만 정했다.
 - 경로 비용이 같으면 networkx 순서로 고른다("주문 검색" → 검색 폼 대신 대시보드의 'Find widgets' 링크).
 - 위젯 UI는 화면 아래/오른쪽 고정이라 그 자리의 페이지 요소를 가릴 수 있다(테두리 대상은 가운데로 스크롤). 넓은 화면(1100px 이상)에서는 미리보기 패널이 800px로 넓어져서 페이지를 더 많이 가린다. 어두운 페이지는 `demo/index.html`(어두운 랜딩)에서 눈으로만 봤고, 모바일 폭과 스크린리더 실사용 확인은 안 했다(aria 속성과 키보드 열기/닫기만 테스트).
-- 운영자 모드에서 위젯 자체(버튼, 리스너)는 페이지 realm의 DOM 함수를 쓴다. 관측기만 오염 방어가 있다.
+- 운영자 모드에서 위젯은 `addEventListener`/`attachShadow`/`isTrusted` getter를 about:blank realm에서 꺼내 쓴다(2026-11-06). 그 밖의 DOM 함수(`querySelector`, `fetch` 등)는 페이지 realm 것이다.
 - iframe 안 요소, SPA 해시 라우트, 무한 스크롤은 안 다룬다(빌더 한계와 같음).
 - 확장의 `matches`가 `http://127.0.0.1/*`(모든 포트) + gov.uk 고정. 사이트 추가는 `extension/config.js`와 manifest를 같이 고쳐야 한다. 옵션 페이지 없음.
 - 지연 숫자는 로컬(같은 맥, 지도 작음) 기준이다. 상태 수천 개 지도, 원격 서버에서는 안 쟀다.
@@ -128,7 +136,7 @@ python -m tests.test_demo_e2e                                                  #
 | 라벨러 (엄정석) | `axis/label/heuristic.py`(템플릿), `axis/label/manual.py` + `specs/*.json`(수동) | `labels_for(gv, label_set) -> list[models.Label]` + `axis.label.write.write_label_set(vdir, LabelSetMeta, labels)`(새 세트 이름으로 추가만, 쓰고 나서 검증). 목표가 행동이면 `action_id`, 단계 보조 문장은 `kind=action_hint` |
 | 검색/목표 선택 (엄정석) | `axis/serve/search.py` BM25, `store.search_goals` | `search_goals(sm, query, k) -> [{goal{state_id, action_id}, score, text, label_id, label_set, ...}]`. 임베딩/LLM 1회 선택을 넣으면 `llm_calls`, `latency_ms.llm_ms`를 채울 것 |
 | 서버/평가 (김민수) | `axis/serve/app.py`(FastAPI), `events.py`(SQLite) | 위 §5 JSON 계약, `axis.db` = `models.STEP_EVENTS_DDL`. 평가 하네스는 `step_events`를 읽으면 된다(`note`의 `plan_step/event/decision`). `error_class`, `goal_rank` 정답 대조는 하네스 몫 |
-| 위젯 다듬기 (이율원 또는 최환) | `widget/axis-widget.js`(한 파일, 그리기 함수 `renderPanel/renderBar/renderPick/renderDialog`) | 설정 `globalThis.AXIS_WIDGET_CONFIG = {server, site, client, transport?}`, 서버 계약 §5, 테스트용 host 속성 `data-phase/pos/n/tier/src0/hl/hl-rect/integrity/listeners/latency/ready`(테스트가 이걸 봄). 고친 뒤 `python tools/sync_extension.py` |
+| 위젯 다듬기 (이율원 또는 최환) | `widget/axis-widget.js`(한 파일, 그리기 함수 `renderPanel/renderBar/renderPick/renderDialog/renderImLost`, 문구 표 `STR.ko/en`) | 설정 `globalThis.AXIS_WIDGET_CONFIG = {server, site, client, transport?, store?, lang?, test?}`(운영자 태그는 `data-lang`, `data-axis-test`), 서버 계약 §5(`/session/*`), 테스트용 host 속성 `data-phase/pos/n/tier/src0/hl/hl-rect/integrity/listeners/latency/ready/lang`(+ 테스트 훅일 때 `data-session`, `__axisWidget.state()`). 사용자 이벤트는 `listen()`(isTrusted만)으로 붙일 것. 고친 뒤 `python tools/sync_extension.py` |
 
 ## 9. 겉모습 (2026-11-05, `feat/demo-style`)
 
