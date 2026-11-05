@@ -144,6 +144,6 @@ before-after1: gov.uk state 0.83 / action 0.83(after가 `/evisa` 상태 하나 �
 - `python -m tests.test_builder_v01`: **9/9 passed** (리뷰 반영 뒤 최종 코드).
 - `python -m tests.test_builder`: **10/10 passed** (최종 코드, 약 6분. test_b 서버 위험 hit 0, test_g 재빌드 Jaccard 1.0, test_i replay 30/30).
 - `cd schema && python test_schema.py`: **ALL PASSED** (기존 17개 + rev3 7개).
-- `python -m tests.test_demo_e2e` ALL PASS, `python -m tests.test_viz` 12/12, `python -m tests.test_ui_states` 10/10, `python -m tests.test_page_globals` exit 0: 최종 코드로 다시 돌린 결과는 커밋 직전 확인(최종 보고 참고).
+- `python -m tests.test_demo_e2e` ALL PASS, `python -m tests.test_viz` 12/12, `python -m tests.test_ui_states` 10/10, `python -m tests.test_page_globals` exit 0: 최종 코드(46321c5)로 다시 돌려 전부 통과, `tools/sync_extension.py --check` up to date.
 - 활성 지도 검증: mini-admin-rev3 / govuk-demo-rev3 오류 0(경고는 옛 버전과 같은 `W_LABEL_COUNT` 1개씩), demo-shop 오류 0 경고 0.
 - 독립 코드 리뷰 1회(opus): HIGH 1(iframe/shadow element_key 충돌) 고침, MEDIUM 7 중 6 고침, M7(시간 예산과 결정성)은 안 고침(decisions-log 13).
