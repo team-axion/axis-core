@@ -245,13 +245,23 @@
     if (r.index != null && nodes[r.index]) return { el: nodes[r.index], result: 'exact', via: 'role_name' };
     try {   // 폴백 css가 여러 요소(행마다 같은 버튼)에 맞으면 엉뚱한 줄을 가리킬 수 있어서 딱 하나일 때만
       var cs = !loc.css ? [] : G.axisObserve.queryCss ? G.axisObserve.queryCss(loc) : document.querySelectorAll(loc.css);   // frame/shadow 경로 따라감
-      if (cs.length === 1) return { el: cs[0], result: 'fuzzy', via: 'css' };
+      if (cs.length === 1 && sameElement(cs[0], loc, o, nodes)) return { el: cs[0], result: 'fuzzy', via: 'css' };
     } catch (x) { /* bad css */ }
     try {
       var x = loc.xpath && document.evaluate(loc.xpath, document, null, 9, null).singleNodeValue;
-      if (x) return { el: x, result: 'fuzzy', via: 'xpath' };
+      if (x && sameElement(x, loc, o, nodes)) return { el: x, result: 'fuzzy', via: 'xpath' };
     } catch (x2) { /* bad xpath */ }
-    return { el: null, result: 'miss', via: null };
+    return { el: null, result: 'miss', via: null };     // → /verify(노랑, 비가역은 서버가 대체 안 줌) 또는 빨강
+  }
+  // 위치(css/xpath) 폴백은 자리만 같은 다른 요소를 집을 수 있다(메뉴 앞에 링크가 끼면 'Dashboard'를 초록으로, 리뷰 1).
+  // 관측기가 본 role과 (마스킹한) 이름이 locator와 같을 때만 같은 요소로 본다(within/nth만 바뀐 경우)
+  function sameElement(el, loc, o, nodes) {
+    var m = G.axisObserve.mask;
+    for (var i = 0; i < o.elements.length; i++) {
+      var e = o.elements[i];
+      if (nodes[e.i] === el) return (e.role || null) === (loc.role || null) && m(e.name || '') === m(loc.name || '');
+    }
+    return false;
   }
 
   // ───────────── UI (Shadow DOM, <html> 바로 아래에 붙여서 관측기(body만 봄)에 안 잡힘) ─────────────

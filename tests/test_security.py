@@ -437,6 +437,36 @@ def test_dom_clobber(browser):
         srv.handler.inject = E.tag(CTX["server_url"])
 
 
+def test_css_fallback_wrong_element(browser):
+    """(h) 지도 locator의 role+이름이 안 맞을 때 위치 css 폴백이 다른 요소(이름/role이 다른)를 초록으로 칠하면 안 된다.
+    mini_admin_variants 'shift'(메뉴 맨 앞에 링크 추가 + Orders → All orders)에서 css가 'Dashboard'를 가리키던 문제(리뷰 1,
+    docs/pipeline.md §7-7). 고친 뒤: css 결과는 버리고 /verify(노랑) 또는 빨강으로 간다."""
+    from tests.fixtures import mini_admin_variants as V
+    vsrv, vorigin = V.serve("shift", inject=f'<script src="{CTX["server_url"]}/widget.js" data-site="mini-admin" data-axis-test async></script>')
+    try:
+        page = browser.new_page(viewport={"width": 1280, "height": 900})
+        page.goto(vorigin + "/")
+        wait_attr(page, "data-ready", "1")
+        page.locator("axis-help .fab").click()
+        page.locator("axis-help #axis-q").fill("주문 목록 보기")
+        page.locator("axis-help #axis-q").press("Enter")
+        wait_attr(page, "data-phase", "preview")
+        page.locator("axis-help .start").click()
+        page.wait_for_function(f"() => ['yellow', 'red', 'green'].includes({W}.getAttribute('data-tier'))", timeout=8000)
+        page.wait_for_timeout(1500)                                # /verify 응답까지
+        tier = attr(page, "data-tier")
+        name = None
+        if attr(page, "data-hl") == "1":
+            name = page.evaluate("() => document.elementFromPoint(...(r => [r[0] + r[2] / 2, r[1] + r[3] / 2])("
+                                 f"{W}.getAttribute('data-hl-rect').split(',').map(Number))).textContent.trim()")
+        RESULTS["h_css_fallback"] = {"tier": tier, "highlighted": name}
+        assert name in (None, "All orders"), (tier, name)
+        assert not (tier == "green" and name != "Orders"), (tier, name)
+        page.close()
+    finally:
+        vsrv.shutdown()
+
+
 def test_csp_sri(browser):
     """(f) 운영자 페이지가 엄격한 CSP/SRI를 걸어도 위젯이 되나 (docs/security.md 넣는 법)"""
     srv_url = CTX["server_url"]
@@ -582,6 +612,7 @@ def main():
         ok &= run("(e) closed shadow root vs pre-patched prototypes", test_closed_root_hostile_page, browser)
         ok &= run("(f) strict CSP (no unsafe-inline) + SRI", test_csp_sri, browser)
         ok &= run("(g) DOM clobbering of config/observer globals", test_dom_clobber, browser)
+        ok &= run("(h) css fallback must not paint a different element green", test_css_fallback_wrong_element, browser)
         browser.close()
         if not a.no_extension:
             ok &= run("extension: token hidden, forged storage/clicks ignored", test_extension, p)
