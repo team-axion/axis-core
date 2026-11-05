@@ -7,6 +7,9 @@ POST /plan    {site, query, current?: {url, ui, signature}, session_id?, client?
 POST /where   {site, snapshot: {url, ui, signature}, expected_state?}
 POST /replan  {site, current, goal: {state_id | action_id}, session_id?}
 POST /event   {session_id, step: {StepEvent 필드}, note?}
+POST /telemetry/drift  {site, version_id, kind, state_id?, action_id?, session_id?, verdict?, ...}  (사용자 글 없음, docs/pipeline.md)
+GET  /telemetry/drift?site=  버전/지점별 집계
+POST /verify  {site, action_id, elements: [관측기 요소]}  locator가 안 풀릴 때 비슷한 요소 또는 lost (LLM 없음)
 응답마다 latency_ms(서버 안 시간)와 llm_calls=0.
 """
 from __future__ import annotations
@@ -25,7 +28,9 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from axis.build._paths import ROOT, models as M
+from axis.serve import drift as DRIFT
 from axis.serve.events import EventLog
+from axis.serve.verify import verify as verify_action
 from axis.serve.store import SiteMap, load_all, locate, make_plan, plan_for_query
 
 log = logging.getLogger("axis.serve")
@@ -62,6 +67,13 @@ class ReplanReq(BaseModel):
     current: Optional[Snapshot] = None
     goal: dict[str, Optional[str]]
     session_id: Optional[str] = None
+
+
+class VerifyReq(BaseModel):
+    site: str
+    action_id: str
+    version_id: Optional[str] = None
+    elements: list[dict[str, Any]] = []
 
 
 class EventReq(BaseModel):
@@ -197,6 +209,29 @@ def create_app(maps_root: Path = ROOT / "maps", db_path: Path = ROOT / "axis.db"
         except Exception as e:  # noqa: BLE001  (잘못된 enum 값 등)
             raise HTTPException(422, str(e)[:300])
         return {"ok": True, "step_idx": idx}
+
+    @app.post("/telemetry/drift")
+    def drift_ep(ev: DRIFT.DriftEvent):
+        site(ev.site)          # 모르는 사이트는 404 (쓰레기 행 방지)
+        with events.lock, events.conn:
+            DRIFT.ensure(events.conn)
+            rid = DRIFT.insert(events.conn, ev)
+        return {"ok": True, "id": rid}
+
+    @app.get("/telemetry/drift")
+    def drift_summary(site: str, window_days: Optional[float] = None):
+        with events.lock:
+            agg = DRIFT.aggregate(events.conn, site, window_days)
+        return {"site": site, "versions": agg}
+
+    @app.post("/verify")
+    def verify_ep(req: VerifyReq):
+        t = time.perf_counter()
+        sm = site(req.site)
+        res = verify_action(sm.gv, req.action_id, req.elements)
+        return {**res, "version_id": sm.gv.manifest.version_id,
+                "version_match": req.version_id in (None, sm.gv.manifest.version_id),
+                "latency_ms": {"total_ms": ms(t)}, "llm_calls": 0}
 
     def js(p: Path) -> FileResponse:
         return FileResponse(p, media_type="text/javascript; charset=utf-8", headers={"Cache-Control": "no-store"})
