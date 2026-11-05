@@ -1,0 +1,66 @@
+{
+ "version_id": "shop-site-20261105-1c4fa6",
+ "build_status": "ok",
+ "wall_s": 39.09,
+ "clicks": 25,
+ "page_loads": 41,
+ "open_pages_at_end": 1,
+ "cap_hits": [],
+ "counters": {
+  "clicks": 25,
+  "self_loops": 2,
+  "off_site_links": 10,
+  "form_type": 21,
+  "search_submits": 1,
+  "inferred": 95,
+  "get_forms_not_filled": 3,
+  "form_select": 3,
+  "frontier_unexecuted": 2
+ },
+ "volatile_regions": {},
+ "merged_states_on_final_templating": 2,
+ "duplicate_action_ids_merged": 28,
+ "warnings": [],
+ "validator_errors": [],
+ "validator_warnings": [],
+ "validator_metrics": {
+  "states": 8,
+  "actions": 128,
+  "actions_by_kind": {
+   "click": 97,
+   "type": 17,
+   "submit": 11,
+   "select": 3
+  },
+  "entry_states": [
+   "s_df53cddef7"
+  ],
+  "reachable_states": 8,
+  "unreachable_states": 0,
+  "unknown_dst": 22,
+  "unknown_dst_rate": 0.1719,
+  "unknown_dst_rate_transition": 0.2037,
+  "unknown_dst_by_reason": {
+   "off_site": 8,
+   "error": 9,
+   "not_executed_budget": 5
+  },
+  "in_place_actions": 40,
+  "inferred_actions(observed_n=0)": 105,
+  "risk": {
+   "yes": 0,
+   "no": 122,
+   "unknown": 6
+  },
+  "param_slot_actions": 23,
+  "collection_item_actions": 3,
+  "states_with_volatile_regions": 0,
+  "actions_with_stability": 128,
+  "is_dag(excl. self-loops)": false,
+  "nontrivial_scc": 1,
+  "labels": 0,
+  "label_sets": [],
+  "validation_runs": 0
+ },
+ "skipped_risky_actions": 0
+}

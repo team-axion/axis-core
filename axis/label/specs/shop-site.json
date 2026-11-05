@@ -1,0 +1,31 @@
+{
+  "label_set": "ls-manual-ko-v0",
+  "notes": "shop_site 픽스처(합성 쇼핑몰) 평가용 수동 한국어 라벨. 평가 과제(eval/tasks)를 쓰기 전에 지도만 보고 운영자 입장에서 씀 (2026-11-06). 지도에 있는 상태/행동만.",
+  "states": [
+    {"url_template": "/", "ui_key": "o=;e=;s=",
+     "labels": ["쇼핑몰 홈 화면 가기", "추천 상품 보기", "첫 화면으로 돌아가기"]},
+    {"url_template": "/account/*", "ui_key": "o=;e=;s=",
+     "labels": ["로그인 화면 열기", "회원 계정으로 로그인하기", "회원가입 화면 열기"],
+     "actions": [
+       {"role": "button", "name": "Sign In", "goal": ["로그인 정보 제출하기"], "hint": "누르면 입력한 이메일/비밀번호로 로그인을 시도해요"},
+       {"role": "button", "name": "Create", "goal": ["회원 가입 완료하기", "계정 만들기"], "hint": "누르면 입력한 정보로 계정이 만들어져요"}]},
+    {"url_template": "/collections/all", "ui_key": "o=;e=;s=",
+     "labels": ["전체 상품 목록 보기", "상품 카탈로그 보기", "모든 상품 둘러보기"]},
+    {"url_template": "/collections/all/products/*", "ui_key": "o=;e=;s=",
+     "labels": ["상품 상세 정보 보기", "상품 가격과 옵션 확인하기"],
+     "actions": [
+       {"role": "button", "name": "Add to Cart", "goal": ["장바구니에 담기", "상품 카트에 넣기"]}]},
+    {"url_template": "/collections/frontpage/products/*", "ui_key": "o=;e=;s=",
+     "labels": ["추천 상품 상세 보기"],
+     "actions": [
+       {"role": "button", "name": "Add to Cart", "goal": ["추천 상품 장바구니에 담기"]}]},
+    {"url_template": "/blogs/news", "ui_key": "o=;e=;s=",
+     "labels": ["블로그 보기", "쇼핑몰 소식 목록 보기", "새 소식 확인하기"]},
+    {"url_template": "/blogs/news/*", "ui_key": "o=;e=;s=",
+     "labels": ["블로그 글 읽기", "소식 글 자세히 보기"],
+     "actions": [
+       {"role": "button", "name": "Post comment", "goal": ["댓글 남기기", "블로그 글에 댓글 달기"], "hint": "누르면 댓글이 바로 올라가요"}]},
+    {"url_template": "/pages/*", "ui_key": "o=;e=;s=",
+     "labels": ["회사 소개 보기", "이용 약관 보기", "쇼핑몰 안내 페이지 보기"]}
+  ]
+}
