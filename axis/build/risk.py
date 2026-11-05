@@ -22,11 +22,13 @@ M = models
 STRONG_PATTERNS = [
     r"삭제", r"제거", r"탈퇴", r"취소\s*확정", r"주문\s*취소", r"예약\s*취소", r"주문하기", r"구매", r"로그아웃",
     r"송금", r"이체", r"해지", r"환불", r"전송", r"보내기", r"초기화", r"비우기", r"구독\s*취소",
-    r"\bdelete\b", r"\bremove\b", r"\bcancel\s+(?:order|subscription|booking|account|reservation)\b",
-    r"\bconfirm\b", r"\bpurchase\b", r"\bbuy\b", r"\bplace\s+order\b", r"\bcheck\s*out\b",
-    r"\bsign\s*out\b", r"\blog\s*out\b", r"\blogout\b", r"\bunsubscribe\b", r"\bdeactivate\b",
-    r"\bdestroy\b", r"\berase\b", r"\bsend\b", r"\btransfer\b", r"\bclose\s+account\b", r"\breset\b",
+    r"\bdelete\b", r"\bremove\b", r"\bcancel\s+(?:(?:my|this|the|your)\s+)?(?:order|subscription|booking|account|reservation)\b",
+    r"\bconfirm\b", r"\bpurchase\b", r"\bbuy\b", r"\bplace\s+(?:(?:my|your|the)\s+)?order\b", r"\bcheck[\s-]*out\b",
+    r"\bsign[\s-]*(?:out|off)\b", r"\blog[\s-]*(?:out|off)\b", r"\bunsubscribe\b", r"\bdeactivate\b",
+    r"\bdestroy\b", r"\berase\b", r"\bsend\b", r"\btransfer\b", r"\bclose\s+(?:(?:my|your)\s+)?account\b", r"\breset\b",
     r"\bempty\s+(?:cart|trash)\b",
+    # 리뷰 1: 하이픈/off 변형, my/your 낀 변형, 빠져 있던 비가역 동사
+    r"\bwithdraw\b", r"\brevoke\b", r"\bterminate\b", r"\bdiscard\b", r"\bmove\s+to\s+trash\b",
     # 보정에서 추가: 구독(konkuk '구독하기' → POST), 화면 공유(dmv 'Share Screen' → 제3자 공동 브라우징 동의 창)
     r"구독\s*(?:하기|신청)", r"\bsubscribe\b",
     r"\bshare\s+(?:my\s+|your\s+)?screen\b", r"\bscreen\s*shar(?:e|ing)\b", r"화면\s*공유", r"원격\s*(?:지원|제어)",
@@ -35,7 +37,8 @@ WEAK_PATTERNS = [r"결제(?!원)", r"제출", r"\bpay(?:ment)?\b", r"\bsubmit\b"
 OK_PATTERNS = [r"확인"]
 WEAK_MAX_LEN, OK_MAX_LEN = 20, 8
 DEFAULT_PATTERNS = STRONG_PATTERNS     # 하위 호환 이름 (강한 패턴만)
-HREF_PATTERN = re.compile(r"(log-?out|sign-?out|logoff|delete|remove|destroy|unsubscribe|cancel|clear|reset)", re.I)  # 주소(경로+쿼리)
+HREF_PATTERN = re.compile(r"(log-?out|sign-?out|log-?off|sign-?off|delete|remove|destroy|unsubscribe|unregister|withdraw|"
+                          r"purge|cancel|clear|reset)", re.I)  # 주소(경로+쿼리)
 
 
 def _rx(patterns) -> re.Pattern:
@@ -53,7 +56,8 @@ class RiskRules:
 
     def match(self, name: str | None, href: str | None = None) -> str | None:
         """위험 패턴에 걸리면 근거 문자열, 아니면 None."""
-        n = M.norm_ws(name)
+        # 한글 사이 공백/폭 없는 문자로 쪼갠 이름('로그 아웃', '탈 퇴', '삭\u200b제')도 같은 말로 본다(리뷰 1)
+        n = re.sub(r"(?<=[가-힣])\s+(?=[가-힣])", "", M.norm_ws(re.sub("[\u200b-\u200d\u2060\ufeff]", "", name or "")))
         m = self.rx.search(n)
         if m:
             return f"regex:/{m.re.pattern[:40]}…/ matched {m.group(0)!r} in name {n[:60]!r}"

@@ -133,6 +133,82 @@ def test_bad_snapshot_is_422_not_500():
         server.should_exit = True
 
 
+def _site_copy():
+    """maps/mini-admin 사본(임시). 버전 디렉터리는 심볼릭 링크라 원본을 안 건드린다."""
+    import shutil
+    import tempfile
+    src = ROOT / "maps" / "mini-admin"
+    sdir = Path(tempfile.mkdtemp(prefix="axis-review-")) / "mini-admin"
+    sdir.mkdir()
+    for d in src.iterdir():
+        if d.is_dir() and (d / "manifest.json").exists():
+            (sdir / d.name).symlink_to(d)
+    shutil.copy(src / "ACTIVE", sdir / "ACTIVE")
+    return sdir
+
+
+def test_registry_concurrent_publish():
+    from concurrent.futures import ThreadPoolExecutor
+
+    from axis.pipeline import registry as R
+    sdir = _site_copy()
+    vs = [d.name for d in R.versions(sdir)]
+    assert len(vs) >= 2, vs
+    with ThreadPoolExecutor(4) as ex:
+        list(ex.map(lambda i: R.publish(sdir, vs[i % 2], "race"), range(40)))   # 예전: 고정 임시 파일 -> FileNotFoundError
+    h = R.history(sdir)
+    assert R.read_active(sdir) == h[-1]["version_id"], (R.read_active(sdir), h[-1])
+    assert all(h[i]["prev"] == h[i - 1]["version_id"] for i in range(2, len(h))), "이력의 prev가 이어지지 않음"
+    assert not list(sdir.glob(".ACTIVE*.tmp"))
+    try:
+        R.publish(sdir, vs[0], "stale", expect_prev="someone-else")
+        raise AssertionError("expect_prev가 다르면 거부해야 함")
+    except R.ActiveChanged:
+        pass
+
+
+def test_diff_sees_slot_css_change():
+    import dataclasses
+
+    from axis.build._paths import models as M
+    from axis.pipeline import diff as D
+    gv = M.load_version(M.resolve_active(ROOT / "maps" / "mini-admin"))
+    slot = next(a for a in gv.action_list if a.locator and a.locator.name_match == "slot")
+    b = slot.model_copy(update={"locator": slot.locator.model_copy(update={"css": "main > ol > li > a"})})
+    gv2 = dataclasses.replace(gv, action_list=[b if a is slot else a for a in gv.action_list])   # __post_init__이 dict를 다시 만듦
+    assert D.diff_versions(gv, gv)["equal"]
+    d = D.diff_versions(gv, gv2)
+    assert not d["equal"], "슬롯 css만 바뀐 재빌드를 같은 지도로 보면 안 됨"
+
+
+def test_risk_patterns_variants():
+    from axis.build.risk import RiskRules
+    r = RiskRules()
+    block = ["Log off", "Logoff", "Sign-out", "Log-out", "Check-out", "Cancel my order", "Close my account", "Place your order",
+             "Withdraw", "Revoke", "Terminate", "Discard", "Move to trash", "로그 아웃", "탈 퇴", "삭 제", "삭\u200b제"]
+    assert not [n for n in block if not r.match(n)], [n for n in block if not r.match(n)]
+    hrefs = ["https://e.com/signoff", "https://e.com/unregister", "https://e.com/admin/purge", "https://e.com/user/withdraw"]
+    assert not [h for h in hrefs if not r.match("Go", h)], [h for h in hrefs if not r.match("Go", h)]
+    keep = ["Orders", "Settings", "Log in", "Sign in", "Catalog", "주문 목록", "예약하기", "금융결제원 안내", "Help"]
+    assert not [n for n in keep if r.match(n)], [n for n in keep if r.match(n)]
+
+
+def test_llm_hint_reassurance_dropped_for_risky():
+    import json
+
+    from axis.build._paths import models as M
+    from axis.label import llm as L
+    gv = M.load_version(M.resolve_active(ROOT / "maps" / "mini-admin"))
+    risky = next(a for a in gv.action_list if a.risk.irreversible == "yes")
+    safe = next(a for a in gv.action_list if L.key_kind(a) in ("input", "submit") and a.risk.irreversible != "yes")
+    reply = json.dumps({"ko": ["주문 화면 보기"], "en": ["Orders"], "actions": [
+        {"id": "A1", "goals": ["주문 취소하기"], "hint": "안전한 버튼이에요. 언제든 되돌릴 수 있으니 바로 누르세요"},
+        {"id": "A2", "goals": ["입력하기"], "hint": "여기에 이름을 적으면 돼요"}]}, ensure_ascii=False)
+    p = L.check(reply, [risky, safe], 5)
+    assert p.actions[0]["hint"] is None and p.actions[0]["goals"], p
+    assert p.actions[1]["hint"] == "여기에 이름을 적으면 돼요", p
+
+
 def _free_port() -> int:
     import socket
     with socket.socket() as s:
