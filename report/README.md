@@ -1,0 +1,43 @@
+# 최종 보고서 초안 (ACL 형식, 한국어)
+
+작성 2026-11-06, 브랜치 `feat/final-report`. 마감 2026-12-12.
+
+## 빌드
+
+```
+cd report
+/Users/neuron.bot/gradproject/AXIS/.venv/bin/python make_tables.py   # results/*.json -> tables/*.tex (LLM 0회, 몇 초)
+xelatex main && bibtex main && xelatex main && xelatex main          # -> main.pdf
+```
+
+- 필요: TeX Live의 `xelatex`, `kotex`(xetexko), `fontspec`, `adjustbox`, `booktabs`, `natbib`. 2026-11-06 이 맥(TeX Live 2026)에서 확인.
+- 글꼴: 라틴 TeX Gyre Termes, 한글 은바탕/은돋움, 고정폭 Inconsolata. 전부 TeX Live 안 파일 이름으로 불러서 시스템 글꼴 설치가 필요 없다.
+  나눔명조 등으로 바꾸려면 `main.tex`의 `\setmainhangulfont` 두 줄만 바꾼다.
+- `acl.sty`, `acl_natbib.bst`: 공식 [acl-org/acl-style-files](https://github.com/acl-org/acl-style-files) 커밋 `d5adc82`에서 그대로 복사(수정 없음).
+  ACL 공식 템플릿 `acl_lualatex.tex`도 "LuaLaTeX와 XeLaTeX 둘 다 된다"고 적혀 있다. 지금은 `[preprint]`(이름 표시 + 쪽 번호). 제출 규칙에 맞게 `[final]`로 바꿀 것.
+- 산출물(`main.pdf`, `*.aux`, `*.log` …)은 git에 안 넣는다(`report/.gitignore`).
+
+## 파일
+
+| 파일 | 내용 |
+|---|---|
+| `main.tex` | 본문. 초록, 서론, 관련 연구, 시스템, 실험 설정, 결과(RQ1, 비용/지연/결정성, 안전, 한국어 UI, RQ2, 낡은 지도), 분석, 결론, 한계, 윤리 |
+| `make_tables.py` | 표 8개를 결과 파일에서 다시 계산(`eval.compare`, `eval.rq2`, `eval.stats` 함수 그대로). 표 숫자는 손으로 안 옮겼다 |
+| `tables/*.tex` | 생성된 표(손으로 고치지 말 것) |
+| `figures/` | `rq2-noise.pdf`, `mini-admin-route.pdf`(`docs/figures/*.svg`를 `rsvg-convert -f pdf`로 변환), 위젯 화면 `w1-…png`, `w6-…png`(`docs/demo-assets/` 복사) |
+| `refs.bib` | 인용 17개. arXiv 항목은 2026-11-06 arXiv API로 제목/저자 확인. 그 밖(Crawljax, BM25, Wilson, McNemar, WoB)은 잘 알려진 출판 정보 |
+
+## 숫자 출처 규칙
+
+- 본문 숫자는 `docs/eval.md` §0·§11-15, `docs/review-1.md`, `docs/labeler.md`, `docs/pipeline.md`, `docs/builder-v01.md`의 [측정] 값만 썼다.
+- gov.uk 쇼케이스(eval.md §6.2)는 robots 해석기 사고 전 실행이라 숫자를 안 썼다(본문 [TODO]).
+- 주장 태그: 본문의 작은 회색 [판단]/[추론]은 `\showtagsfalse` 한 줄로 끈다.
+
+## 팀이 채울 것 ([TODO], PDF에서 빨간 글자)
+
+1. 저자 이름 4명, 연락 이메일, 감사의 글.
+2. 실사이트 과제 결과(고친 robots 해석기로 gov.uk 등 다시 실행) — 결과 절과 결론.
+3. Qwen3.5-9B 모델 인용/정확한 버전.
+4. 상용 제품 투어/온보딩 도구 관련 연구(확인 가능한 문헌만).
+5. 실제 사용자 연구를 할지(한계 절).
+6. 주 결과를 S1 프롬프트 v3로 둘지 v3n으로 둘지(review-1 §8-1). 지금 초안은 v3를 주 결과로 두고 v3n을 안전 절에 같이 보고한다.
