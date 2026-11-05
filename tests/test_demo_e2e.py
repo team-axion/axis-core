@@ -462,7 +462,8 @@ def test_extension(p):
     except Exception as e:  # noqa: BLE001
         RESULTS["extension"] = {"status": "launch failed", "error": str(e)[:300]}
         srv.handler.inject = tag(CTX["server_url"])
-        return
+        # 예전에는 여기서 return해서 확장 검사를 못 해도 PASS로 찍혔다(리뷰 1). 건너뛰려면 --no-extension
+        raise RuntimeError("extension launch failed (use --no-extension to skip on purpose)") from e
     try:
         page = bctx.new_page()
         srv.hits.clear()
