@@ -293,6 +293,7 @@ class Explorer:
     async def scroll_probe(self, node: Node) -> None:
         """무한 스크롤: 끝까지 스크롤 → 대기, 문서 높이가 안 늘면 멈춤(최대 cfg.scroll번). 새로 붙은 요소가 있으면
         그 관측을 후보용으로 쓴다(붙은 요소는 묶음/슬롯으로만 접힘, candidates). 문서 요청은 안 늘어남(fetch만)."""
+        s_pre = await self.snapshot()           # 같은 로드의 스크롤 전 (다른 로드와 비교하면 피드 무작위 항목이 "붙은 것"이 됨)
         h0 = await self.br.page.evaluate("() => document.documentElement.scrollHeight")
         n = 0
         for _ in range(self.cfg.scroll):
@@ -304,13 +305,14 @@ class Explorer:
             h0, n = h1, n + 1
         if n == 0:
             return
+        await self.br.page.evaluate("() => window.scrollTo(0, 0)")     # 위로 돌아가서 관측 (가려짐 판정을 처음 화면과 같게)
+        await self.br.settle(self.cfg.quiet_ms, min(self.cfg.max_wait_ms, 3000))
         s3 = await self.snapshot()
-        await self.br.page.evaluate("() => window.scrollTo(0, 0)")
         if self.key_of(s3) != node.key:
             self.warn(f"W_SCROLL_CHANGED_STATE {node.key[0]}: scrolling changed the state key; ignored")
             self.at = None
             return
-        before = {ekey(e) for e in node.snap.elements if e["vis"]["ax_included"]}
+        before = {ekey(e) for e in s_pre.elements if e["vis"]["ax_included"]}
         node.appended = {ekey(e) for e in s3.elements if e["vis"]["ax_included"] and ekey(e) not in before}
         if node.appended:
             node.scroll_snap = s3
@@ -322,9 +324,13 @@ class Explorer:
     def hover_label(el: dict) -> str:
         return f"{M.HOVER_PREFIX}{el.get('role') or 'clickable'}:{M.norm_ws(el.get('name'))}"
 
-    async def hover_snapshot(self, label: str | None) -> Snap:
-        """호버 뒤 관측. label이 있으면(관측기 ui가 안 바뀌는 메뉴, aria-expanded 없음) ui.expanded에 'hover:…'를 더한다."""
+    async def hover_snapshot(self, label: str | None, revealed: tuple = ()) -> Snap:
+        """호버 뒤 관측. label이 있으면(관측기 ui가 안 바뀌는 메뉴, aria-expanded 없음) ui.expanded에 'hover:…'를 더한다.
+        revealed(처음 호버 때 새로 보인 요소 ekey)가 주어지면 그중 하나라도 지금 보일 때만 더한다(메뉴가 안 열렸으면 불일치)."""
         s = await self.snapshot()
+        vis = {ekey(e) for e in s.elements if e["vis"].get("visible") and e["vis"]["ax_included"]}
+        if revealed and not vis & set(revealed):
+            return s
         if label and label not in s.obs["ui"]["expanded"]:
             s.obs["ui"]["expanded"] = list(s.obs["ui"]["expanded"]) + [label]
         return s
@@ -356,7 +362,7 @@ class Explorer:
             self.warn(f"W_REPLAY_CLICK {node.key}: {type(e).__name__}")
             return False
         await self.br.settle(self.cfg.quiet_ms, self.cfg.max_wait_ms)
-        s = await (self.hover_snapshot(node.via[4]) if hover else self.snapshot())
+        s = await (self.hover_snapshot(node.via[4], node.via[5] if len(node.via) > 5 else ()) if hover else self.snapshot())
         self.at = None
         if self.key_of(s) != self.curkey(node):
             self.warn(f"W_REPLAY_MISMATCH replay gave {self.key_of(s)}, expected {self.curkey(node)}")
@@ -463,9 +469,6 @@ class Explorer:
                 grouped |= {id(m) for m in members}
         for e in pool:
             kind, tmpl = self.href_info(e, snap.url)
-            if ekey(e) in node.appended and kind == "same":
-                self.tm.add(e["href"])
-                kind, tmpl = self.href_info(e, snap.url)
             if id(e) not in grouped and kind == "same" and "*" in tmpl:
                 by_href.setdefault((e["ctx"], e.get("role"), tmpl), []).append(e)
         for (ctx, role, tmpl), members in by_href.items():
@@ -593,9 +596,12 @@ class Explorer:
                 self.warn(f"W_CANNOT_RESTORE {node.key}; skipping {c.ident[:80]}")
                 break
             results.append(await self.click(node, loc_json(loc), k, hkind != "anchor" and hkind != "", coll=c.kind != "el"))
-            if results[-1].nonget or results[-1].dialogs or results[-1].refused:
-                self.risky_names.setdefault(role_name, "post_navigation" if results[-1].reason == "post_navigation"
-                                            else "not_executed_risky")
+            last = results[-1]
+            if last.nonget or last.dialogs or last.refused:
+                # 같은 role+이름 오염은 실제 위험 신호(non-GET, 확인 창, 위험 패턴 거절)일 때만. off_site/robots 거절은 아님
+                if last.nonget or last.dialogs or last.reason == "not_executed_risky":
+                    self.risky_names.setdefault(role_name, "post_navigation" if last.reason == "post_navigation"
+                                                else "not_executed_risky")
                 break
         if not results:
             add(None, "error", unk, 0)
@@ -629,7 +635,7 @@ class Explorer:
         t = self.br.t
         t.reset()
         url_before = self.br.page.url
-        frames_before = [f.url for f in self.br.page.frames[1:]]
+        frames_before = self.own_frames()
         for floc, text in prefill or []:
             fh, _ = await self.br.handle(floc)
             if fh is None:
@@ -687,7 +693,7 @@ class Explorer:
             return ClickResult("null", reason="error", note="observer integrity not ok")
         moved = page_key(url) != page_key(url_before)
         note = "" if not t.dialogs else f"dialog dismissed: {t.dialogs[0][0]}"
-        frames_after = [f.url for f in self.br.page.frames[1:]]
+        frames_after = self.own_frames()
         key = self.key_of(snap)
         if key == self.curkey(node):
             self.at = node.key if not moved else None      # 같은 상태의 다른 인스턴스로 이동했으면 복귀 필요
@@ -708,14 +714,21 @@ class Explorer:
             return ClickResult("null", reason="not_executed_budget", note="max_states reached")
         return ClickResult(kind, dst, note=note)
 
+    def own_frames(self) -> list[str]:
+        """같은 출처 iframe의 URL들 (광고 등 제3자 iframe이 바뀐 것을 'iframe 안 이동'으로 보지 않게)."""
+        return [f.url for f in self.br.page.frames[1:] if origin_of(f.url) == self.origin]
+
     # ───────── 호버 메뉴 ─────────
     async def do_hovers(self, node: Node, over) -> None:
         """nav/header 안 호버 후보(EXTRAS_JS hover: aria-expanded 없음 + aria-haspopup 또는 같은 li의 숨은 링크 묶음)에
         마우스를 올려 본다. 새로 보이는 링크/버튼이 생기면 in-place 상태(ui.expanded에 'hover:<role>:<name>')와
         kind=hover 행동. 다른 상태에서 이미 연 요소는 복사 안 함(inferred_inplace, 클릭 in-place와 같은 규칙)."""
         snap = node.snap
+        if node.via and len(node.via) > 3 and node.via[3] == "hover":
+            return                  # 호버 상태 안에서 또 호버하지 않음 (복귀마다 로드 + 호버 재생 비용)
         cands = [e for e in snap.elements if F.usable(e) and e.get("role") in HOVER_ROLES and snap.extra(e).get("hover")
-                 and node.stab.decision.get(ekey(e), "concrete") == "concrete"][:self.cfg.max_hovers]
+                 and node.stab.decision.get(ekey(e), "concrete") == "concrete"]
+        tried = 0
         for el in cands:
             loc = locator_of(el)
             stab = self.stab_of(node, el)
@@ -728,8 +741,9 @@ class Explorer:
                     self.add_edge(node, "hover", loc, None, None, "inferred_inplace", oc.risk, 0, el, stab,
                                   note="hover menu opened in another state; not copied")
                 continue
-            if over() or self.out_of_budget() or not await self.reach(node):
+            if tried >= self.cfg.max_hovers or over() or self.out_of_budget() or not await self.reach(node):
                 continue
+            tried += 1
             s0 = await self.snapshot()      # 같은 로드에서 호버 직전 (피드 같은 무작위 요소를 "새로 보임"으로 안 세게)
             if self.key_of(s0) != node.key:
                 self.at = None
@@ -764,7 +778,8 @@ class Explorer:
             if plain:          # 관측기 ui는 그대로(aria-expanded 없음) → 'hover:' 표시를 붙여 다른 상태로
                 s = await self.hover_snapshot(label)
             rk = M.Risk(irreversible="no", reason="마우스만 올림 (요청 없음)", evidence=[R.ev("observed", "hover only, no request")])
-            dst = await self.arrive(s, node, (node.key, loc_json(loc), 0, "hover", label if plain else None))
+            dst = await self.arrive(s, node, (node.key, loc_json(loc), 0, "hover", label if plain else None,
+                                              tuple(sorted(ekey(e) for e in new))))
             self.outcomes[ident] = Outcome("inplace", dst, None, rk)
             if dst is None:
                 self.add_edge(node, "hover", loc, None, None, "not_executed_budget", rk, 1, el, stab, note="max_states reached")
@@ -772,8 +787,8 @@ class Explorer:
             self.c["hover_states"] += dst != node.key
             self.add_edge(node, "hover", loc, None, dst, None, rk, 1, el, stab,
                           note=f"hover reveals {len(new)} element(s): {', '.join(M.norm_ws(e.get('name'))[:20] for e in new[:4])}")
-            if self.at is not None:
-                await self.br.page.mouse.move(0, 0)
+            await self.br.page.mouse.move(0, 0)
+            self.at = None          # 메뉴가 닫혔는지 확인 안 함 → 다음 후보 전에 다시 감
 
     # ───────── 폼 ─────────
     async def do_forms(self, node: Node, click_ok: bool) -> None:

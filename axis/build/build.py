@@ -114,6 +114,10 @@ async def abuild_graph(url: str, site: str, out: str | Path, *, depth: int = 2, 
             ex.c["doc_requests"] = br.doc_requests
             ex.c["goto_loads"] = br.page_loads
             ex.c["prefetch_requests_blocked"] = br.prefetch_blocked
+            if br.offsite_redirects:
+                ex.c["offsite_redirect_hops"] = len(br.offsite_redirects)
+                ex.warn(f"W_OFFSITE_REDIRECT {len(br.offsite_redirects)} redirect hop(s) left the origin (route cannot block "
+                        f"redirects), e.g. {br.offsite_redirects[0][:100]}")
             for k, v in br.settle_stats.items():
                 ex.c[f"settle_{k}"] = v
             open_pages = len(br.ctx.pages)      # 1이어야 함 (팝업은 클릭마다 닫음)

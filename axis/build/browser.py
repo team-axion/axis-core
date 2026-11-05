@@ -118,6 +118,7 @@ class Browser:
         self.prefetch_blocked = 0          # route에서 막은 prefetch/prerender 요청
         self.known_noisy: dict[str, list[str]] = {}   # path -> 도는 영역 css (settle.py)
         self.settle_stats = Counter()      # calls / timeouts / waited_ms / noisy_ignored
+        self.offsite_redirects: list[str] = []   # 같은 출처에서 시작해 다른 출처로 간 리다이렉트 hop (route 밖, 못 막음)
         self.origin: str | None = None     # 정하면 다른 출처 문서 이동을 막고, non-GET을 이 출처 기준으로 클릭 탓으로 봄
         self.background: set = set()       # 페이지를 열기만 해도 나가는 non-GET (method, path) - 분석 beacon 등
         self.json_mode = False             # Playwright 직렬화가 깨진 페이지를 만나면 True (call 참고)
@@ -163,23 +164,27 @@ class Browser:
         self.t.websockets.append(ws.url)
 
     def _ctx_request(self, r):
-        """리다이렉트 hop은 route를 안 거친다(실측) → 여기서 센다."""
+        """리다이렉트 hop은 route를 안 거친다(실측) → 여기서 센다. 다른 출처로 가는 hop은 막을 수 없어서 기록만."""
         if r.redirected_from is not None and r.resource_type == "document" and r.method == "GET":
             self.doc_requests += 1
+            if self.origin and origin_of(r.url) != self.origin:
+                self.offsite_redirects.append(r.url[:200])
 
     def _start(self, r):
         # 오래 열려 있는 연결은 대기 계산에서 뺌. media(video/audio range 스트림)도: 끝까지 버퍼링하느라 안 끝나고
         # DOM 구조와 무관 (konkuk 자동재생 mp4 2개가 206 range 요청으로 열려 있었음, HAR 기록)
         if r.resource_type in ("eventsource", "websocket", "media"):
             return
-        path = urlparse(r.url).path
-        if path in self.t.long_paths:
+        long = r.resource_type in ST.LONG_TYPES
+        path = (origin_of(r.url), urlparse(r.url).path)     # 출처까지 (제3자 롱폴링이 이 사이트 path를 가리지 않게)
+        if long and path in self.t.long_paths:              # 문서/스크립트/이미지는 늘 기다림 (같은 path여도)
             return
-        self.t.starts[path] += 1
-        if r.resource_type in ST.LONG_TYPES and self.t.starts[path] > ST.POLL_N:
-            self.t.long_paths.add(path)                     # 한 번 대기 안에서 같은 path를 계속 부름 = 폴링
-            return
-        self.t.inflight[id(r)] = (time.monotonic(), path, r.resource_type in ST.LONG_TYPES)
+        if long:
+            self.t.starts[path] += 1
+            if self.t.starts[path] > ST.POLL_N:
+                self.t.long_paths.add(path)                 # 한 번 대기 안에서 같은 path를 계속 부름 = 폴링
+                return
+        self.t.inflight[id(r)] = (time.monotonic(), path, long)
         self.t.last_net = time.monotonic()
 
     def _done(self, r):
@@ -235,7 +240,9 @@ class Browser:
             if mine and req.is_navigation_request() and self._top(req):
                 self.t.nonget_nav.append((req.method, req.url))
             await route.abort()
-        elif self.origin and req.is_navigation_request() and self._top(req) and origin_of(req.url) != self.origin:
+        elif self.origin and req.is_navigation_request() and origin_of(req.url) != self.origin and \
+                (self._top(req) or origin_of(req.frame.url) == self.origin):
+            # 최상위 이동, 또는 같은 출처 iframe이 다른 출처로 이동(iframe 클릭) → 막음. 처음부터 제3자인 iframe(광고 등)은 그대로
             self.t.offsite_nav.append(req.url)
             await route.abort()
         elif self.block_media and req.resource_type in MEDIA:
@@ -297,6 +304,10 @@ class Browser:
         self.t.inflight.clear()
         self.page_loads += 1
         before = len(self.t.nonget)
+        try:
+            await self.page.mouse.move(0, 0)      # 지난 클릭/호버 자리에 커서가 남아 새 페이지 메뉴를 열지 않게
+        except Exception:  # noqa: BLE001
+            pass
         resp = await self.page.goto(url, wait_until="domcontentloaded", timeout=30000)
         await self.settle(quiet_ms, max_ms)
         # 클릭 없이 로드만으로 나간 non-GET = 배경 요청. 이후 클릭 때 같은 (method, path)는 클릭 탓으로 안 봄 (차단은 그대로)

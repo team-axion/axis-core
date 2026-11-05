@@ -33,10 +33,18 @@ GUARD_JS = r"""(() => {
       }
     }
   };
-  new MutationObserver((ms) => { for (const m of ms) for (const x of m.addedNodes) fix(x); })
-    .observe(document, { childList: true, subtree: true });
+  // 빈 <script>를 넣고 나중에 type/글자를 바꾸는 경우도: script의 type 속성 변경, script 안 글자 추가를 봄
+  new MutationObserver((ms) => { for (const m of ms) {
+    if (m.type === 'attributes') fix(m.target);
+    else { for (const x of m.addedNodes) fix(x); if (m.target.localName === 'script') fix(m.target); } } })
+    .observe(document, { childList: true, subtree: true, attributes: true, attributeFilter: ['type', 'rel'] });
+  const ts = Object.getOwnPropertyDescriptor(HTMLScriptElement.prototype, 'type');
+  if (ts && ts.set) Object.defineProperty(HTMLScriptElement.prototype, 'type', { get: ts.get, configurable: true,
+    set(v) { return ts.set.call(this, String(v).trim().toLowerCase() === 'speculationrules' ? 'text/x-axis-blocked-speculationrules' : v); } });
   const wrap = [[Node, ['appendChild', 'insertBefore', 'replaceChild']],
-                [Element, ['append', 'prepend', 'before', 'after', 'replaceWith', 'insertAdjacentElement']]];
+                [Element, ['append', 'prepend', 'before', 'after', 'replaceWith', 'insertAdjacentElement', 'replaceChildren']],
+                [Document, ['append', 'prepend', 'replaceChildren']], [DocumentFragment, ['append', 'prepend', 'replaceChildren']],
+                [CharacterData, ['before', 'after', 'replaceWith']]];
   for (const [I, names] of wrap) {
     for (const m of names) {
       const o = I.prototype[m];
@@ -53,7 +61,7 @@ GUARD_JS = r"""(() => {
 
 # 문서 하나에 한 번: timeOrigin(문서 정체성), deliveryType, 막은 규칙 수. 문자열로만 (페이지가 Map을 바꿔도 되게)
 NAV_JS = """() => { const n = performance.getEntriesByType('navigation')[0] || {};
-  return JSON.stringify([String(performance.timeOrigin), String(n.deliveryType || ''),
+  return JSON.stringify([String(performance.timeOrigin), (n.activationStart > 0 ? 'prerender' : String(n.deliveryType || '')),
                          (window.__axisNoPrefetch && window.__axisNoPrefetch.blocked) || 0]); }"""
 
 

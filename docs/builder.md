@@ -1,4 +1,6 @@
-# 빌더 v0 (클릭 BFS → axis-graph/1 지도)
+# 빌더 v0 → v0.1 (클릭 BFS → axis-graph/1 지도)
+
+**v0.1 (2026-11-06)**: 보정 backlog(settle, prefetch, 호버 메뉴, POST 이동, 무한 스크롤, iframe, shadow)와 스키마 rev3. 바뀐 것과 측정은 `docs/builder-v01.md`, 숫자 표는 아래 §11. 이 문서의 §1-§10은 v0 설명이고, v0.1에서 달라진 곳에는 *(v0.1)* 표시를 했다.
 
 작성 2026-10-29. 코드: `axis/build/`, 테스트: `tests/test_builder.py`, 픽스처: `tests/fixtures/mini_admin.py`.
 스키마는 손대지 않았다(`schema/models.py` 모델·ID 공식·writer·validator·compare_versions를 그대로 import). 스키마와 안 맞는 부분은 아래 "스키마 구멍"에 모았다.
@@ -33,11 +35,15 @@ $PY -m tests.test_builder                                          # 로컬 픽�
 | `--url` / `--site` / `--out` | 필수 | 시작 URL(entry 상태) / 사이트 id / maps 루트 |
 | `--depth` | 2 | BFS 깊이. 이 깊이의 상태는 관측·기록만 하고 안 누른다(새 요소는 `not_executed_budget`) |
 | `--max-states` / `--max-clicks` / `--max-wall-s` | 150 / 400 / 1800 | 상한. 하나라도 걸리면 `build_status=partial` |
-| `--max-page-loads` | 1000 | goto 로드 + 클릭(이동으로 셈)이 이 값을 넘을 수 있으면 클릭을 멈춤(클릭 하나의 최악 비용만큼 미리 멈춤) |
+| `--max-page-loads` | 1000 | 문서 요청이 이 값을 넘을 수 있으면 클릭을 멈춤(클릭 하나의 최악 비용만큼 미리 멈춤). *(v0.1)* 센 값 = 실제로 나간 문서 GET(goto + 클릭 이동 + iframe + 새 탭 + 리다이렉트 hop). v0는 goto + 클릭 수 |
 | `--loads` | 3 | URL로 열 수 있는 상태를 새로 로드하는 횟수(안정성 측정) |
 | `--stability-threshold` | 0.8 | `seen/loads`가 이 값 이상이면 구체 행동 |
 | `--delay-ms` | 300 | 이동/클릭 전 대기(예의) |
-| `--quiet-ms` / `--max-wait-ms` | 500 / 8000 | wait-for-stability: DOM 변이 없음 + 진행 중 요청 없음이 quiet-ms 동안, 상한 max-wait-ms |
+| `--quiet-ms` / `--max-wait-ms` | 500 / 8000 | wait-for-stability: DOM 변이 없음 + 진행 중 요청 없음이 quiet-ms 동안, 상한 max-wait-ms. *(v0.1)* 도는 영역(캐러셀/시계)과 롱폴링/폴링은 빼고 잼(`axis/build/settle.py`) |
+| `--page-budget-s` *(v0.1)* | 120 | 상태 하나를 펼치는 시간 상한. 넘으면 남은 후보는 `not_executed_budget`, cap `page_budget` |
+| `--no-hover` / `--max-hovers` *(v0.1)* | 켬 / 8 | 호버 메뉴 탐색과 상태당 호버 시도 수 |
+| `--scroll` *(v0.1)* | 3 | 무한 스크롤: URL로 열리는 새 상태에서 끝까지 스크롤하는 최대 횟수(0 = 끔) |
+| `--no-frames` *(v0.1)* | 켬 | 같은 출처 iframe 안 링크/버튼 클릭 끄기 |
 | `--headless` / `--headed` | headless | |
 | `--block-regex` | (없음) | 위험 이름 regex 추가(여러 번 가능) |
 | `--seed` | 0 | manifest에 기록. 탐색 자체는 DOM 순서라 결정적(난수 안 씀). replay 표본 seed는 따로 |
@@ -97,6 +103,8 @@ replay(`python -m axis.build.replay`): dst가 알려지고 위험 yes가 아닌 
 
 ## 7. 스키마 구멍 (스키마는 안 고치고 우회함, 이율원 확인 필요)
 
+*(v0.1)* 스키마 rev3(`schema/CHANGELOG.md`)로 1(사유: `click_failed`, `new_tab`, `robots`), 2(`Action.note`), 3(`inferred_inplace`), 4(checkbox/radio 표현 명시 + `ParamSlot.group`), 5(슬롯 css = 묶음 css 명시), 9(`Locator.shadow_path`, iframe 클릭), 10(내용 서명 variant + 컬렉션 규칙)이 해결됐다. 6, 7, 8, 11은 그대로다.
+
 1. **`dst_unknown_reason`에 `click_failed`/`robots`/`new_tab`이 없다**: 클릭 예외는 `timeout`/`error`, 요소를 다시 못 찾음은 `nondeterministic`, robots 금지는 `not_executed_budget`, 같은 출처 `target=_blank`도 요청대로 `off_site`.
 2. **Action에 메모 칸이 없다**: "아무 변화 없음(self-loop)", "새 탭 열림" 같은 관측 메모는 `risk.evidence`(source=`observed`/`network`)의 detail에 넣었다.
 3. **in-place 결과의 공통 메뉴 복제 규칙**: 스키마는 "다른 상태에서 본 공통 메뉴 링크는 같은 dst로 복제"인데, 메뉴/모달/탭 토글은 dst가 상태마다 달라서(상태 A+메뉴 ≠ 상태 B+메뉴) 복제하면 틀린 엣지가 된다. v0는 `dst=null, not_executed_budget`로 둔다. 전용 사유(예 `inferred_inplace`)나 전역 행동 테이블(L)이 필요.
@@ -110,6 +118,8 @@ replay(`python -m axis.build.replay`): dst가 알려지고 위험 yes가 아닌 
 11. **페이지네이션**: 쿼리 키 집합이 템플릿이라 `/search?q=*`와 `/search?page=*&q=*`가 다른 상태다.
 
 ## 8. 알려진 한계
+
+*(v0.1)* 아래 중 "무한 스크롤/지연 로드", "캐러셀은 늘 8 s 상한", "iframe 안 요소는 안 누름", "롱폴링 XHR은 상한까지", "호버 메뉴"는 v0.1에서 다뤘다(`docs/builder-v01.md` §2, 남은 한계는 그 문서 §5).
 
 코드 리뷰(독립 리뷰어 1회)에서 나온 안전/정확성 지적은 반영했다: service worker, 웹소켓, 누르기 직전 재검사, 다른 출처 묶음, href 쿼리, 분석 beacon 귀속, 템플릿이 탐색 중 바뀌는 문제(키를 지금 템플릿으로 비교), 시작 리다이렉트, 후보별 예외 처리, 추론된 in-place 검색 제출, href 없는 버튼 복사, robots 401/403 = 전부 금지. 해시 라우트 SPA는 이동 판정만 `page_key`로 고쳤고 템플릿은 여전히 fragment를 무시한다.
 
@@ -144,3 +154,33 @@ $PY -m axis.build --url https://<target>/ --site <id> --out maps --depth 1 --max
 3. 위험 패턴 목록: 지금은 넓음(확인/confirm/send/reset/remove 포함). 대상 사이트 버튼 이름을 보고 줄이거나 늘릴 것. non-GET 전면 차단은 유지 권장.
 4. in-place 토글 복제 규칙(구멍 3), 같은 출처 새 탭의 사유(구멍 1), checkbox 표현(구멍 4), 슬롯 css 의미(구멍 5)를 스키마에 넣을지.
 5. 대상 사이트: 팀 테스트 대상(sauce-demo)으로 갈지, docker로 띄운 WebArena류 사이트로 갈지. 로그인 상태 지도(account_role별 버전)가 필요한지.
+
+## 11. v0.1 before/after (2026-11-06) [측정]
+
+상세는 `docs/builder-v01.md` §3-4. before = main(edf03df), after = feat/builder-v01. 로컬 픽스처 각 2회 빌드(`tools/measure_builder.py`), page_loads는 before = goto 수, after = 실제 문서 요청 수.
+
+| 픽스처 | 상태 | 행동 | unk | unk(off) | 도달 | wall s | page_loads | 서버 문서 GET | 클릭 | state J | action J |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| mini-admin | 13 → 13 | 194 → 194 | 0.247 → 0.247 | 0.131 → 0.193 | 13 → 13 | 49.8 → 56.8 | 48 → 68 | 68 → 68 | 31 → 31 | 1.0 → 1.0 | 1.0 → 1.0 |
+| shop | 8 → 9 | 128 → 143 | 0.172 → 0.168 | 0.117 → 0.112 | 8 → 9 | 39.0 → 45.7 | 41 → 64 | - | 25 → 25 | 1.0 → 1.0 | 1.0 → 1.0 |
+| ui-pages | 2 → 2 | 38 → 40 | 0.605 → 0.575 | 0.605 → 0.575 | 2 → 2 | 18.5 → 22.4 | 15 → 43 | 39 → 43 | 16 → 18 | 1.0 → 1.0 | 1.0 → 1.0 |
+| dyn-carousel | 2 → 2 | 4 → 4 | 0 → 0 | 0 → 0 | 2 → 2 | **81.0 → 8.7** | 7 → 10 | 10 → 10 | 3 → 3 | 1.0 → 1.0 | 1.0 → 1.0 |
+| dyn-poll | 2 → 2 | 4 → 4 | 0 → 0 | 0 → 0 | 2 → 2 | **81.1 → 9.4** | 7 → 10 | 10 → 10 | 3 → 3 | 1.0 → 1.0 | 1.0 → 1.0 |
+| dyn-media | 2 → 2 | 4 → 4 | 0 → 0 | 0 → 0 | 2 → 2 | **40.3 → 7.5** | 7 → 10 | 10 → 10 | 3 → 3 | 1.0 → 1.0 | 1.0 → 1.0 |
+| dyn-spec | 2 → 2 | 4 → 4 | 0 → 0 | 0 → 0 | 2 → 2 | 6.1 → 7.4 | 7 → 10 | **67 → 10** | 3 → 3 | 1.0 → 1.0 | 1.0 → 1.0 |
+| dyn-hover | 3 → 5 | 12 → 28 | 0 → 0.071 | 0 → 0.071 | 3 → 5 | 7.8 → 25.3 | 9 → 29 | 12 → 29 | 4 → 10 | 1.0 → 1.0 | 1.0 → 1.0 |
+| dyn-post | 2 → 2 | 7 → 7 | 0.571 → 0.571 | 0.571 → 0.571 | 2 → 2 | 7.9 → 9.2 | 7 → 9 | 9 → 9 | 4 → 4 | 1.0 → 1.0 | 1.0 → 1.0 |
+| dyn-feed | 2 → 2 | 3 → 2 | 0 → 0 | 0 → 0 | 2 → 2 | 6.2 → 8.7 | 7 → 10 | 10 → 10 | 3 → 3 | 1.0 → 1.0 | 1.0 → 1.0 |
+| dyn-frame | 1 → 2 | 0 → 3 | 0 → 0 | 0 → 0 | 1 → 2 | 2.0 → 7.3 | 3 → 15 | 6 → 15 | 0 → 3 | 1.0 → 1.0 | 1.0 → 1.0 |
+| dyn-shadow | 2 → 2 | 5 → 5 | 0 → 0 | 0 → 0 | 2 → 2 | 7.9 → 9.0 | 8 → 11 | 11 → 11 | 5 → 5 | 1.0 → 1.0 | 1.0 → 1.0 |
+
+실사이트(빌드당 문서 요청 상한 20, depth 1, delay 1 s, robots 켬, `tools/public_remeasure.py`):
+
+| 사이트 | 빌드 | 상태 | 행동 | unk(off_site 제외) | 도달 | wall s | 문서 요청 | 클릭 | 재빌드 Jaccard (state/action) |
+|---|---|---|---|---|---|---|---|---|---|
+| gov.uk | before | 5 | 171 | 0.881 | 5 | 32.0 | 16 (빌더는 13으로 셈) | 5 | - |
+| gov.uk | after ×2 | 6 / 6 | 207 / 207 | 0.876 | 6 | 41.1 / 38.1 | 19 (빌더 19) | 6 | 1.0 / 1.0 |
+| konkuk | before | 2 | 131 | 0.822 | 2 | 157.3 | 17 (빌더는 8로 셈) | 7 | - |
+| konkuk | after ×2 | 6 / 6 | 376 / 376 | 0.883 | 6 | 171.4 / 172.7 | 17 (빌더 17) | 0 | 1.0 / 1.0 |
+
+konkuk after는 대기 18번 전부 8 s 상한, 호버 상태 5개가 상태 시간 예산을 써서 클릭 0이었다(리뷰·media 수정 전 코드). 원인과 고친 것은 builder-v01.md §4, 라이브 재확인은 안 함.

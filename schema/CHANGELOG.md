@@ -8,6 +8,8 @@
 
 > **ID 주의**: state_id 공식은 안 바뀌었다. 하지만 **rev2 빌드가 합쳐 버리던 화면(같은 url_template+ui_key인데 폼 칸이 다른 화면)은 rev3 빌드에서 자기 state_id를 갖는다**(variant = 내용 서명). 충돌하는 템플릿에서만이고 나머지 state_id는 rev2와 같다. 옛 지도는 변환으로 다시 가르지 않으니(관측이 저장돼 있지 않음) 옛 지도의 ID는 그대로다. 같은 사이트를 rev2 빌더와 rev3 빌더로 각각 만든 두 버전을 `compare_versions`로 비교하면 그 템플릿의 State가 "삭제 1, 추가 N"으로 보인다.
 
+> **ID 주의 2 (element_key, 리뷰 반영)**: `element_key_of`는 iframe/open shadow 안 요소(`frame_path` 또는 `shadow_path`가 비지 않음)에 한해 키 앞에 `frame:<경로>|` / `shadow:<경로>|`를 붙인다. 안 붙이면 최상위의 같은 이름 요소와 element_key·action_id가 같아져 writer가 행동 하나를 조용히 버렸다(독립 리뷰 H1, `models.element_key_of` 실행으로 확인). 최상위 요소는 공식이 그대로라 기존 지도(demo-shop, mini-admin, govuk-demo의 옛/rev3 버전)의 ID와 검증 결과는 그대로다(빌더 v0는 iframe 안을 안 눌렀다). 다만 **빌더 v0가 shadow root 안 요소를 눌러 만든 지도가 있다면** 그 행동의 키는 rev3 빌드와 다르다(옛 지도에는 shadow_path가 없어서 옛 공식으로 맞게 검증됨).
+
 ### 모델 (`models.py`)
 - `SCHEMA_REV = 3`, `GraphVersionManifest.schema_rev: int?`(None = rev ≤ 2), `BuilderInfo.method`에 `migrate`.
 - `DstUnknownReason`에 `inferred_inplace`, `click_failed`, `new_tab`, `post_navigation`, `robots` 추가(정의는 schema.md §2.2 사유 표).

@@ -5,8 +5,9 @@ v0(observer/stability.py QUIET_JS + 진행 중 요청 0)는 캐러셀/시계/롱
 
 DOM 쪽 (SETTLE_JS, 페이지 안):
   - aria-live/marquee/timer/log/status, aria-roledescription=carousel 안 변이는 처음부터 무시.
-  - 같은 요소(또는 그 부모)의 속성/글자만 바뀌는 변이가 3번 쌓이면 그 요소를 "도는 영역"(noisy)으로 보고 그 안 변이를
-    무시한다(슬라이드 class 토글, transform, 시계 글자). 자식 요소가 붙는 변이(목록 렌더)는 이 판정에 안 쓴다.
+  - 같은 요소(또는 그 부모)의 속성/글자만 바뀌는 변이가 3번 쌓이고 첫 번째와 300 ms 이상 떨어져 있으면 그 요소를
+    "도는 영역"(noisy)으로 보고 그 안 변이를 무시한다(슬라이드 class 토글, transform, 시계 글자). 마운트 때 한꺼번에
+    속성을 여러 번 바꾸는 경우(프레임워크 렌더)는 300 ms 조건으로 거른다. 자식 요소가 붙는 변이(목록 렌더)는 이 판정에 안 쓴다.
     후손 300개 넘는 요소, body/html은 noisy로 안 본다(앱 전체를 무시하지 않게).
   - 찾은 noisy 영역의 css는 돌려주고, 빌더가 같은 경로(path)를 다시 열 때 처음부터 무시한다(known).
 네트워크 쪽 (Tracker, Python):
@@ -40,9 +41,10 @@ SETTLE_JS = """([quietMs, maxMs, known, maxDesc]) => new Promise((resolve) => {
       if (m.type !== 'childList' || textOnly(m)) {
         for (const k of [t, t.parentElement]) {
           if (!k || noisy.has(k)) continue;
-          const c = (per.get(k) || 0) + 1;
-          per.set(k, c);
-          if (c >= 3 && !big(k)) noisy.add(k);
+          const now = performance.now(), p = per.get(k) || [0, now];
+          p[0]++;
+          per.set(k, p);
+          if (p[0] >= 3 && now - p[1] >= 300 && !big(k)) noisy.add(k);
         }
         if (under(t)) { ign++; continue; }
       }

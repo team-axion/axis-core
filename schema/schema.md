@@ -5,7 +5,7 @@
 
 **rev2 (2026-10-29, 이율원 결정 반영)**: volatile 영역(피드/추천), `ui.selected` 정의, 빌더 담당 변경, 관측기 spike에서 나온 빌더 지침(§9-13). 아직 이 스키마를 쓰는 코드가 없어서 `schema_version`은 `axis-graph/1` 그대로 두고, 바뀐 것은 `CHANGELOG.md`에 모았다.
 
-**rev3 (2026-11-06, 빌더 v0 실측에서 나온 구멍 메움, `docs/builder.md` §7)**: `schema_version`은 그대로 `axis-graph/1`, manifest에 `schema_rev = 3`. dst 모름 사유 5개(`inferred_inplace / click_failed / new_tab / post_navigation / robots`), kind `hover`, `Action.note`, `Locator.shadow_path`, `ParamSlot.group`, checkbox/radio/select 표현 규칙(§2.4), 슬롯 locator css 의미(§2.3), **variant 규칙을 내용 서명(폼 칸)으로**(§3), 검증 경고 4개 + 지표 2개(§4), 변환 스크립트(§5-8). 새 필드는 전부 기본값이 있어서 옛 지도(rev2)는 그대로 로드·검증되고 결과도 같다(content_hash도 그대로, §2.7). **주의: state_id 공식은 안 바뀌었지만, rev2 빌드가 합쳐 버리던 화면은 rev3 빌드에서 자기 state_id를 갖는다(variant 비어 있지 않음, §3).**
+**rev3 (2026-11-06, 빌더 v0 실측에서 나온 구멍 메움, `docs/builder.md` §7)**: `schema_version`은 그대로 `axis-graph/1`, manifest에 `schema_rev = 3`. dst 모름 사유 5개(`inferred_inplace / click_failed / new_tab / post_navigation / robots`), kind `hover`, `Action.note`, `Locator.shadow_path`, `ParamSlot.group`, checkbox/radio/select 표현 규칙(§2.4), 슬롯 locator css 의미(§2.3), **variant 규칙을 내용 서명(폼 칸)으로**(§3), 검증 경고 4개 + 지표 2개(§4), 변환 스크립트(§5-8). 새 필드는 전부 기본값이 있어서 옛 지도(rev2)는 그대로 로드·검증되고 결과도 같다(content_hash도 그대로, §2.7). **주의: state_id 공식은 안 바뀌었지만, rev2 빌드가 합쳐 버리던 화면은 rev3 빌드에서 자기 state_id를 갖는다(variant 비어 있지 않음, §3). element_key 공식은 iframe/shadow 안 요소에 한해 바뀌었다(경로 접두어, §3). 최상위 요소의 키와 기존 지도 ID는 그대로.**
 
 ---
 
@@ -145,7 +145,7 @@ GuideSession 1 ── * StepEvent   (SQLite. version_id, state_id, action_id를 
 | css | str? | M(있으면) | 폴백 1 |
 | xpath | str? | M(있으면) | 폴백 2, 가장 약함 |
 | frame_path | list[str] | L | iframe 안 요소 |
-| shadow_path | list[str] | M (rev3, 있으면) | open shadow root 호스트들의 css, (frame) 문서 쪽부터 바깥 → 안 순서(관측기 `element.shadow_path` 그대로). 비어 있지 않으면 `css`는 가장 안쪽 shadow root 기준이고 `xpath`는 null. **element_key에는 안 들어감**(공식 불변) |
+| shadow_path | list[str] | M (rev3, 있으면) | open shadow root 호스트들의 css, (frame) 문서 쪽부터 바깥 → 안 순서(관측기 `element.shadow_path` 그대로). 비어 있지 않으면 `css`는 가장 안쪽 shadow root 기준이고 `xpath`는 null. element_key 앞에 `shadow:<shadow_path>|`로 들어감(§3, 비어 있으면 공식 그대로) |
 
 **슬롯 locator의 css (rev3 명시)**: `name_match=slot`이면 `css`는 폴백이 아니라 **묶음 css**다. 묶음 멤버들의 css에서 서로 다른 `:nth-of-type(k)`만 지운 공통 css(예 `main > ul > li > a`). 바인딩: 같은 role + within + frame_path(+ shadow_path)이고 AX에 포함된 후보 중 `css`에 맞는 것들에서, 빌더/replay는 k번째를, 위젯은 사용자가 고른 이름의 요소를 고른다. `ParamSlot.row_pattern`은 안 쓴다. rev3 지도에서 css 없는 슬롯 locator는 `W_SLOT_NO_CSS`.
 
@@ -254,7 +254,7 @@ Action 단위 런타임 통계(mismatch 횟수, suspect)는 저장하지 않고 
 |---|---|---|---|
 | state_id | `"s_" + sha1(f"{url_template}\n{ui_key}\n{variant}")[:10]` | URL 템플릿, UI 상태, (충돌 때만) variant | skeleton_hash, 제목, 인스턴스 URL |
 | ui_key | `o=<overlays>;e=<expanded>;s=<selected>`, 각 목록은 mask_text 후 정렬해 콤마로 | 열린 오버레이, 펼친 것, 선택된 탭/옵션 | **ui.current**, 폼 값(체크박스/radio 체크, native select 선택값) |
-| element_key | `sha1(f"{ctx}\|{role}\|{masked name 또는 <slot:이름>}\|{nth}")[:12]`, ctx = `page>banner>navigation:Main` | page.py `elements()`와 같은 공식 | |
+| element_key | `sha1(f"{pre}{ctx}\|{role}\|{masked name 또는 <slot:이름>}\|{nth}")[:12]`, ctx = `page>banner>navigation:Main`. rev3: `pre` = `frame:<frame_path를 >로 이음>\|`(iframe 안이면) + `shadow:<shadow_path를 >로 이음>\|`(shadow 안이면), 둘 다 없으면 "" | page.py `elements()`와 같은 공식(최상위 요소는 rev2와 같음) | |
 | action_id | `"a_" + sha1(f"{src_state}\n{kind}\n{element_key 또는 url:<template>}")[:10]` | 출발 상태, 종류, 요소 | dst (dst가 바뀌어도 같은 행동 → 버전 diff에서 "도착 변경"으로 보임) |
 | label_id | `"l_" + sha1(label_set, state_id, action_id, lang, 공백정규화 text)[:10]` | | |
 | version_id | 사람이 정하는 이름. 무결성은 content_hash가 담당 | | |

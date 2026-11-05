@@ -122,9 +122,13 @@ def region_key_of(within: list[tuple[str, Optional[str]]]) -> str:
 
 
 def element_key_of(loc: Locator, slot_name: Optional[str] = None) -> str:
-    """page.py elements()의 key와 같은 공식: short_hash(f'{ctx}|{role}|{masked name}|{nth}')"""
+    """page.py elements()의 key와 같은 공식: short_hash(f'{ctx}|{role}|{masked name}|{nth}')
+    rev3: iframe/open shadow 안 요소는 앞에 'frame:<frame_path>|' / 'shadow:<shadow_path>|'를 붙인다. 안 붙이면 최상위의
+    같은 이름 요소와 키가 같아져 한 상태에서 action_id가 겹친다(리뷰에서 확인). 둘 다 비면 공식은 rev2와 같다(옛 ID 불변)."""
     nm = f"<slot:{slot_name}>" if loc.name_match == "slot" else mask_text(loc.name)
-    return short_hash(f"{loc.ctx()}|{loc.role or 'clickable'}|{nm}|{loc.nth}")
+    pre = (f"frame:{'>'.join(loc.frame_path)}|" if loc.frame_path else "") + \
+          (f"shadow:{'>'.join(loc.shadow_path)}|" if loc.shadow_path else "")
+    return short_hash(f"{pre}{loc.ctx()}|{loc.role or 'clickable'}|{nm}|{loc.nth}")
 
 # ───────────────────────── Risk / Evidence ─────────────────────────
 

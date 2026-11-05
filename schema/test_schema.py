@@ -354,8 +354,9 @@ def test_rev3_new_fields_roundtrip():
     print(f"  {len(back)} actions round-tripped: {[(a.kind, a.dst_unknown_reason) for a in back]}")
     assert back == acts
     assert back[-2].locator.shadow_path == ["my-app", "nav-bar"] and back[-1].param_slot.group == "shipping"
-    # shadow_path는 element_key에 안 들어간다
-    assert back[-2].element_key == element_key_of(back[-2].locator.model_copy(update={"shadow_path": []}))
+    # shadow_path가 있으면 element_key에 들어간다(최상위 같은 이름 요소와 안 겹치게, 리뷰 반영)
+    assert back[-2].element_key == element_key_of(back[-2].locator)
+    assert back[-2].element_key != element_key_of(back[-2].locator.model_copy(update={"shadow_path": []}))
     try:
         _act(home, dst=home, note="x" * 301)
         raise AssertionError("note > 300 accepted")
@@ -412,6 +413,17 @@ def test_rev3_validator_warnings():
     assert mt["unknown_dst_rate_transition"] == round(2 / 3, 4)       # hover도 전이 종류
     only_off = GraphVersion(gv.dir, gv.manifest, [gv.states[home]], [_act(home, reason="off_site", name="Ext")], {}, [], [], [])
     assert validate(only_off).metrics["unknown_dst_rate_excl_offsite"] == 0.0
+
+
+def test_rev3_element_key_frame_shadow():
+    """iframe/shadow 안 요소는 최상위 같은 이름 요소와 element_key가 다르고, 경로가 비면 rev2 공식 그대로."""
+    import models as M
+    base = M.Locator(role="link", name="Home")
+    fr = M.Locator(role="link", name="Home", frame_path=["iframe#content"])
+    sh = M.Locator(role="link", name="Home", shadow_path=["x-app"])
+    keys = {M.element_key_of(base), M.element_key_of(fr), M.element_key_of(sh)}
+    assert len(keys) == 3, keys
+    assert M.element_key_of(base) == M.short_hash("page|link|Home|0")
 
 
 def test_rev3_content_signature():

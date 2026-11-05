@@ -25,10 +25,6 @@ class Snap:
         return M.UIState(overlays=u["overlays"], expanded=u["expanded"], selected=u["selected"], current=u["current"])
 
     @property
-    def key(self) -> tuple[str, str]:
-        return (self.template, self.ui.key())
-
-    @property
     def signature(self) -> "M.Signature":
         s = self.obs["signature"]
         return M.Signature(skeleton_hash=s["skeleton_hash"], features=s["features"], parts=s.get("parts") or {},
