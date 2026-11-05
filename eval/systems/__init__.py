@@ -28,6 +28,7 @@ class Turn:
     ms_adjust: float = 0.0               # S1: 캐시 적중이면 처음 잰 LLM 시간 - 이번 실제 시간(지연 통계 보정)
     fresh: bool = True                   # False = 시스템 화면이 안 바뀌어서 기다리다 끝남(지연 통계에서 뺌, S0만)
     llm_calls: int = 0
+    llm_errors: int = 0                  # S0 rerank: LLM 실패/파싱 오류로 어휘 검색 결과로 물러난 수
     prompt_tokens: int = 0
     completion_tokens: int = 0
     raw: Any = None

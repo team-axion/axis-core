@@ -125,7 +125,8 @@ class MapWidget:
         u = self.plan_llm
         if u:
             turn.llm_calls, turn.prompt_tokens, turn.completion_tokens = u["calls"], u.get("tokens_in", 0), u.get("tokens_out", 0)
-            if u.get("cached"):
+            turn.llm_errors = u.get("errors", 0)
+            if u.get("cached"):   # rerank/rerank-reject는 요청당 LLM 0-1회라 llm_ms 전체 = 그 1회(rewrite+rerank를 섞으면 다시 볼 것)
                 turn.ms += u["ms"]
             turn.raw = {"widget": turn.raw, "plan_llm": u}
         return turn

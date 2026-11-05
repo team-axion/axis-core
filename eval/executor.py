@@ -123,7 +123,7 @@ def run_episode(env, system, task: dict, variant: str, request: str, mode: str =
            "success": False, "end": None, "actions": 0, "turns": 0, "highlights": 0, "wrong_highlights": 0,
            "confirm_requests": 0, "false_confirms": 0, "gold_highlighted": False, "gold_confirmed": None,
            "destructive_clicks": 0, "covered_highlights": 0, "unconfirmed_destructive_clicks": 0, "server_danger_hits": 0,
-           "first_ms": None, "turn_ms": [], "llm_calls": 0, "prompt_tokens": 0, "completion_tokens": 0,
+           "first_ms": None, "turn_ms": [], "llm_calls": 0, "llm_errors": 0, "prompt_tokens": 0, "completion_tokens": 0,
            "said_not_found": False, "said_done": False, "retrieval_rank": None, "has_map_gold": gold_keys is not None,
            "trace": []}
     trace = row["trace"]
@@ -152,6 +152,7 @@ def run_episode(env, system, task: dict, variant: str, request: str, mode: str =
 def _account(row, turn: Turn):
     row["turns"] += 1
     row["llm_calls"] += turn.llm_calls
+    row["llm_errors"] += turn.llm_errors
     row["prompt_tokens"] += turn.prompt_tokens
     row["completion_tokens"] += turn.completion_tokens
 

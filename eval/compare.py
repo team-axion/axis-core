@@ -30,6 +30,8 @@ def load_runs(dirs: list[str], split: str | None, mode: str = "stop") -> dict[st
             continue
         j = json.loads(p.read_text(encoding="utf-8"))
         name = j["meta"].get("tag") or Path(d).name
+        if name in runs or f"{name}/" in " ".join(runs):
+            name = f"{name}@{Path(d).name}"          # 같은 tag가 둘이면 디렉터리 이름을 붙여 안 덮어씀
         systems = sorted({r["system"] for r in j["rows"]})
         for s in systems:
             rows = [r for r in j["rows"] if r["system"] == s and r["mode"] == mode and (not split or r["split"] == split)]
@@ -80,7 +82,8 @@ def cost_table(runs: dict) -> str:
         rk = [r.get("retrieval_rank") for r in g]
         top = (f"{sum(x == 1 for x in rk) / len(rk):.0%} / {sum(x is not None and x <= 3 for x in rk) / len(rk):.0%}"
                if g and any(r["system"] == "S0" for r in rows) else "-")
-        body.append([name, f"{calls} ({calls / n:.2f})",
+        errs = sum(r.get("llm_errors", 0) for r in rows)
+        body.append([name, f"{calls} ({calls / n:.2f})" + (f", 실패 {errs}" if errs else ""),
                      f"{sum(r['prompt_tokens'] for r in rows):,} / {sum(r['completion_tokens'] for r in rows):,}",
                      "{} / {}".format(*map(f0, lat(rows, "first_ms"))), "{} / {}".format(*map(f0, lat(rows, "turn_ms"))),
                      f"{sum(r['wrong_highlights'] for r in rows) / n:.2f}",
@@ -103,13 +106,13 @@ def fmt_p(p: float) -> str:
 
 
 def paired_table(runs: dict, ref: str) -> str:
-    head = ["변형 A", f"기준 B = {ref}", "에피소드: A만 / B만 (p)", "canonical 과제: A만 / B만 (p)"]
+    head = ["변형 A", f"기준 B = {ref}", "짝 n (에피소드 / 과제)", "에피소드: A만 / B만 (p)", "canonical 과제: A만 / B만 (p)"]
     body = []
     for name, rows in runs.items():
         if name == ref:
             continue
         e, c = paired(rows, runs[ref]), paired(rows, runs[ref], True)
-        body.append([name, ref, f"{e['only_a']} / {e['only_b']} (p={fmt_p(e['p'])})",
+        body.append([name, ref, f"{e['n']} / {c['n']}", f"{e['only_a']} / {e['only_b']} (p={fmt_p(e['p'])})",
                      f"{c['only_a']} / {c['only_b']} (p={fmt_p(c['p'])})"])
     return table(head, body)
 

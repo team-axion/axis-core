@@ -72,6 +72,7 @@ python -m tests.test_eval_smoke                                                 
 | S0 지도 안내 | 지금 서버(axis/serve: BM25 + `models.plan`, where/replan) + **실제 위젯 JS** | 0회 | `eval/systems/map_widget.py` |
 | S1 지도 없는 안내 | 매 화면 관측기 스냅샷 -> LLM이 요소 번호/done/not_found | 화면당 1회(+재질문 1회) | `eval/systems/runtime_llm.py` |
 | S2 지도 + LLM 라벨 | 자리만(라벨러는 다른 브랜치) | - | `eval/systems/map_llm.py`(끼우는 법 docstring) |
+| S0+L / S0+R / S0+L+R (§11) | S0와 같은 위젯·서버에 LLM 라벨 세트를 더한 지도(+L) / 목표 검색 LLM rerank-reject(+R). S2 자리는 이것으로 대신함 | +L 0회, +R 요청당 0-1회 | `eval/run.py --map/--search`, `eval/variants.py` |
 
 - S0: 위젯 파일을 Playwright init script로 넣고(최상위 프레임만), 서버 호출만 `transport`로 Python을 거친다(gov.uk CSP/CORS 때문에 로컬과 같은 방법으로).
   진행 판정, 재경로, 확인 창, 항목 고르기는 위젯 코드가 한다. 실행기는 `data-phase/pos/hl-rect`를 읽고 위젯 버튼(도움/시작/확인/항목)만 누른다.
@@ -197,4 +198,4 @@ S1 실패 45개: reachable/needs-confirmation에서 not_found 27(사이트 검�
 
 - S2 구현 없음(자리만). ui_pages 과제 없음(이유 §2). gov.uk는 5과제 1회(결과 버린 실행 1회 별도).
 - 사용자 실수 시나리오(엉뚱한 클릭 후 재경로) 과제는 없다. 데모 e2e(`tests/test_demo_e2e`)가 재경로를 따로 확인한다.
-- 위젯 막대 가림, risk unknown 폼 제출의 확인 창 없음, BM25 거절 단계 없음, 빌더 robots 와일드카드는 찾기만 하고 안 고쳤다(다른 브랜치 담당 코드).
+- 위젯 막대 가림, risk unknown 폼 제출의 확인 창 없음, 빌더 robots 와일드카드는 찾기만 하고 안 고쳤다(다른 브랜치 담당 코드). BM25 거절 단계는 §11의 LLM rerank-reject로 평가만 했다(서버 기본은 여전히 LLM 0회).

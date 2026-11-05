@@ -13,7 +13,8 @@ config = 원본 config + {"noise": {kind, rate, seed, ...}} (원본 block_regex�
   label_drop  수동 라벨 세트(ls-manual-ko-v0) 라벨을 rate만큼 지움(휴리스틱 라벨, 제목/행동 이름 문서는 남음)
   state_merge entry가 아닌 상태를 rate만큼 골라 BFS 부모 상태에 합침(빌더가 두 화면을 한 상태로 본 경우 흉내).
               합쳐진 상태의 행동은 부모로 옮기고(ID 다시 계산, 겹치면 앞의 것), 부모→자식 행동은 self-loop라 지움.
-              라벨은 부모 상태로 옮긴다(목표 검색은 맞아도 지도는 부모 화면을 목표로 안다)
+              상태 라벨은 부모 상태로 옮기고, 지워진 부모→자식 행동에 달린 라벨은 버린다(목표 검색은 맞아도 지도는 부모 화면을
+              목표로 안다). ID가 겹치면 행동 목록 순서상 앞의 것을 남긴다(자식 쪽 사본이 남을 수 있음)
 """
 from __future__ import annotations
 

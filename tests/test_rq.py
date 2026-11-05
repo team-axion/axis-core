@@ -109,6 +109,8 @@ def stale_affected_rules():
     assert affected(ts["ma16"], "rename")                 # Delete -> Delete order
     assert not affected(ts["ma03"], "rename")             # Settings는 그대로
     assert not affected(ts["ma18"], "shift")              # Archive는 shift에서 안 바뀜
+    for tid in ("ma09", "ma11", "ma18"):                  # 시작 화면이 /orders, /orders/* -> drop_orders에서 404 (리뷰 지적)
+        assert ts[tid]["start"].startswith("/orders") and affected(ts[tid], "drop_orders"), tid
     assert not any(affected(t, m) for t in ts.values() if t["expected"] == "unreachable" for m in ("rename", "shift", "drop_orders"))
 
 

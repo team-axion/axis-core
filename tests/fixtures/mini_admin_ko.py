@@ -1,6 +1,7 @@
 """mini_admin의 한국어 UI 판(평가 extra split: "UI가 영어라 LLM에 유리하다"는 위협 확인용). mini_admin.py는 그대로 두고
-응답 HTML의 보이는 글자(글자 노드 전체가 사전/규칙에 맞을 때만)와 aria-label/placeholder/title만 바꾼다.
-URL, id, 스크립트 동작, 위험 요청(POST /api/*, /logout)은 원본과 같다.
+응답 HTML의 보이는 글자(글자 노드 전체가 사전/규칙에 맞을 때만, <title> 포함)와 aria-label/placeholder만 바꾼다.
+URL, id, 스크립트 동작, 위험 요청(POST /api/*, /logout)은 원본과 같다. 스크립트가 쓰는 글자('done', confirm() 문구)와 select 옵션
+(UTC 등)은 영어로 남는다.
 
     python -m tests.fixtures.mini_admin_ko --port 8002
 """

@@ -44,9 +44,12 @@ LABEL_METHODS = {   # 이름 -> (지도 변형, 라벨 세트)
 }
 MUTATIONS = ("rename", "shift", "drop_orders")
 # 바뀐 판에서 사라지거나 이름이 바뀐 요소(옛 이름)와 사라진 화면 (tests/fixtures/mini_admin_variants.EDITS)
+# urls = 사라진 화면의 경로 정규식. 과제의 시작 경로(start)가 여기 맞아도 영향받음(시작 화면이 404)
 CHANGED = {"rename": {"names": ["Orders", "Archive", "Delete", "Print"], "urls": []},
            "shift": {"names": ["Orders"], "urls": []},
-           "drop_orders": {"names": ["Orders"], "urls": ["/orders", "/orders/1001"]}}
+           "drop_orders": {"names": ["Orders"], "urls": [r"^/orders(/|$)"]}}
+# 정답 경로/목표의 url 정규식이 사라진 화면을 가리키는지 볼 때 쓰는 표본 경로
+SAMPLE_PATHS = ["/orders", "/orders/1001"]
 
 
 def _run(out: Path, tag: str, extra: list[str]) -> None:
@@ -81,12 +84,16 @@ def sweep() -> None:
 
 # ───────────── 낡은 지도 ─────────────
 def affected(t: dict, mutation: str) -> bool:
+    """바뀐 요소(옛 이름)를 정답 경로/목표에 쓰거나, 사라진 화면에서 시작하거나 그 화면이 정답 경로/목표인 과제."""
     ch = CHANGED[mutation]
+    gone = [p for p in SAMPLE_PATHS if any(re.search(u, p) for u in ch["urls"])]
+    if any(re.search(u, t.get("start") or "/") for u in ch["urls"]):
+        return True
     steps = [s for r in t.get("routes") or [] for s in r] + ([t["goal"]] if t.get("goal") else [])
     for s in steps:
         if s.get("name") and any(re.search(s["name"], n) for n in ch["names"]):
             return True
-        if s.get("url") and any(re.search(s["url"], u) for u in ch["urls"]):
+        if s.get("url") and any(re.search(s["url"], p) for p in gone):
             return True
     return False
 
@@ -138,12 +145,56 @@ def _top1(rows) -> str:
     return f"{sum(r.get('retrieval_rank') == 1 for r in g) / len(g):.0%}" if g else "-"
 
 
+_SM: dict = {}
+
+
+def noisy_gold(t: dict, variant: str, merged: dict) -> set:
+    """노이즈 지도에서 정답 목표 키: 원본 지도에서 정답(map_goal 항목마다)을 풀고, 합친 상태는 부모로, 행동은 옮겨진 ID로 바꾼 뒤
+    노이즈 지도에 남은 것만. (실행 때 run.gold_keys_by_task는 노이즈 지도에서 직접 풀어서 합친 지도의 정답을 놓쳤다 — 리뷰 지적)"""
+    from axis.build._paths import models as M
+    from axis.serve.store import _goal_of, load_site
+    site = t["site"]
+    if site not in _SM:
+        _SM[site] = load_site(VAR.MAP_DIRS[site])
+    if (variant, site) not in _SM:
+        _SM[(variant, site)] = M.load_version(M.resolve_active(VAR.site_dir(variant, site)))
+    orig, ngv, keys = _SM[site], _SM[(variant, site)], set()
+    for mg in t.get("map_goal") or []:
+        try:
+            ks = T.map_goal_keys({"map_goal": [mg]}, orig)
+        except (KeyError, ValueError):
+            continue
+        for gs, ga in ks:
+            if gs:
+                if merged.get(gs, gs) in ngv.states:
+                    keys.add((merged.get(gs, gs), None))
+                continue
+            a = orig.gv.actions[ga]
+            nid = M.action_id_of(merged.get(a.src_state, a.src_state), a.kind, a.target_key()) if merged else ga
+            if nid in ngv.actions:
+                keys.add(_goal_of(ngv, nid))
+    return keys
+
+
+def _top1_noisy(rows: list[dict], variant: str, info: dict) -> str:
+    """노이즈 실행의 top1을 행에 남은 후보 5개로 다시 채점(정답 = noisy_gold)."""
+    tasks = {t["id"]: t for t in T.load_tasks([T.TASK_DIR / "mini_admin.jsonl", T.TASK_DIR / "shop_site.jsonl"])}
+    g = [r for r in rows if r.get("has_map_gold")]
+    hit = 0
+    for r in g:
+        merged = info.get(variant, {}).get(r["site"], {}).get("merged") or {}
+        gold = noisy_gold(tasks[r["task"]], variant, merged)
+        c = r.get("candidates") or []
+        hit += bool(c) and tuple(c[0]) in gold
+    return f"{hit / len(g):.0%}" if g else "-"
+
+
 def report() -> str:
     runs = load_runs(sorted(str(p.parent) for p in OUT.glob("*/results.json")), None)
     info = json.loads((OUT / "noise_maps.json").read_text(encoding="utf-8")) if (OUT / "noise_maps.json").exists() else {}
     clean = runs.get("clean", [])
     parts = ["# RQ2: 지도 품질 vs 안내 성공 (S0, LLM 0회, 픽스처 45과제 × 요청 5가지 = 225 에피소드/실행)\n"]
-    head = ["노이즈", "비율", "seed 수", "성공 평균 ± sd(seed 간)", "seed별", "Wilson(합친 에피소드)", "검색 top1",
+    head = ["노이즈", "비율", "seed 수", "성공 평균 ± sd(seed 간)", "seed별", "Wilson(합친 에피소드)", "검색 top1 (seed별)",
             "done(오도착 포함)", "not_found", "lost/기타", "지도 크기(mini+shop 상태/행동/라벨)"]
     body = [["없음(clean)", 0, 1, f"{_rate(clean):.1%}", "-", _wil(clean), _top1(clean), *_ends(clean), "원본"]]
     series = {"clean": [(0.0, _rate(clean), 0.0)]}
@@ -158,10 +209,11 @@ def report() -> str:
             m, sd = _mean_sd(rs)
             pts.append((rate, m, sd))
             allrows = [r for x in reps for r in x]
+            top = [_top1_noisy(runs[n], n, info) for n in names if n in runs]
             size = info.get(names[0], {})
             sz = " / ".join(str(sum(size.get(s, {}).get(k, 0) for s in VAR.SITES)) for k in ("states", "actions", "labels"))
             body.append([kind, rate, len(reps), f"{m:.1%} ± {sd * 100:.1f}%p", " / ".join(f"{x:.0%}" for x in rs),
-                         _wil(allrows), _top1(allrows), *_ends(allrows, len(reps)), sz])
+                         _wil(allrows), " / ".join(top), *_ends(allrows, len(reps)), sz])
         series[kind] = pts
     parts += ["## 노이즈 종류 × 비율\n", table(head, body)]
     head2 = ["라벨 방법", "성공", "reachable", "unreachable", "검색 top1", "done", "not_found", "lost/기타"]
@@ -169,8 +221,9 @@ def report() -> str:
     for name in LABEL_METHODS:
         rows = clean if name == "labels:heur+manual" else runs.get(name, [])
         if rows:
-            body2.append([name, f"{_rate(rows):.1%} {_wil(rows)}", _wil([r for r in rows if r['expected'] == 'reachable']),
-                          _wil([r for r in rows if r['expected'] == 'unreachable']), _top1(rows), *_ends(rows)])
+            rr, ur = [r for r in rows if r["expected"] == "reachable"], [r for r in rows if r["expected"] == "unreachable"]
+            body2.append([name, f"{_rate(rows):.1%} {_wil(rows)}", f"{_rate(rr):.0%} {_wil(rr)}", f"{_rate(ur):.0%} {_wil(ur)}",
+                          _top1(rows), *_ends(rows)])
     parts += ["\n## 라벨 만드는 방법 (같은 지도 구조)\n", table(head2, body2)]
     parts.append("\n" + stale_report())
     md = "\n".join(parts) + "\n"

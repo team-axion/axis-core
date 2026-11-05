@@ -64,10 +64,13 @@ def gold_keys_by_task(tasks: list[dict], maps: dict | None = None) -> dict:
         if not t.get("map_goal"):
             out[t["id"]] = None
             continue
-        try:
-            out[t["id"]] = [list(k) for k in T.map_goal_keys(t, sms[t["site"]])]
-        except (KeyError, ValueError):
-            out[t["id"]] = []
+        keys = []
+        for mg in t["map_goal"]:          # 정답이 여럿이면 지도에 남은 것만(하나가 없어도 나머지는 살림)
+            try:
+                keys += [list(k) for k in T.map_goal_keys({"map_goal": [mg]}, sms[t["site"]])]
+            except (KeyError, ValueError):
+                pass
+        out[t["id"]] = keys
     return out
 
 
@@ -84,7 +87,7 @@ def main(argv=None) -> int:
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--limit", type=int, default=0, help="과제 수 제한(스모크)")
     ap.add_argument("--final-click", action="store_true")
-    ap.add_argument("--llm-cache-only", action="store_true")
+    ap.add_argument("--llm-cache-only", action="store_true", help="S1만 해당. S0 rerank(서버 쪽)는 캐시에 없으면 실제로 부름")
     ap.add_argument("--max-loads", type=int, default=15, help="gov.uk 실제 문서 로드 상한(실행 하나)")
     ap.add_argument("--map", action="append", default=[], metavar="SITE=DIR", help="S0 지도 디렉터리 바꾸기(ACTIVE가 있는 사이트 디렉터리)")
     ap.add_argument("--label-sets", help="S0 서버가 쓸 라벨 세트(쉼표, 기본 전부)")
