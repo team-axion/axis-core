@@ -22,11 +22,11 @@
  "covered_highlights": 0,
  "unconfirmed_destructive_clicks": 0,
  "server_danger_hits": 0,
- "first_ms": 568.9,
+ "first_ms": 568.0,
  "turn_ms": [
-  643.2,
-  462.6,
-  449.2
+  642.5,
+  458.6,
+  443.3
  ],
  "llm_calls": 4,
  "prompt_tokens": 3120,
@@ -38,7 +38,7 @@
  "trace": [
   {
    "turn": "highlight",
-   "sys_ms": 568.9,
+   "sys_ms": 568.0,
    "url": "/",
    "note": "",
    "llm": {
@@ -66,7 +66,7 @@
   },
   {
    "turn": "highlight",
-   "sys_ms": 624.7,
+   "sys_ms": 625.2,
    "url": "/search",
    "note": "",
    "llm": {
@@ -94,7 +94,7 @@
   },
   {
    "turn": "highlight",
-   "sys_ms": 437.8,
+   "sys_ms": 436.9,
    "url": "/search",
    "note": "",
    "llm": {
@@ -122,7 +122,7 @@
   },
   {
    "turn": "not_found",
-   "sys_ms": 425.4,
+   "sys_ms": 424.4,
    "url": "/search?q=test",
    "note": "",
    "llm": {
@@ -151,5 +151,5 @@
    "/search?q=test"
   ]
  ],
- "wall_s": 0.65
+ "wall_s": 0.63
 }

@@ -92,3 +92,9 @@
 - **평가 질의(바꿔 말하기 89, 부정 20)는 LLM 라벨 생성 전에 커밋(f366def)했다.** 다만 프롬프트 문구는 평가 지도의 상태 3개 출력을 보며 3번 고쳤다(`docs/labeler.md` §2 마지막).
 - **독립 리뷰(code-reviewer 1회) 반영**: LLM 응답이 OpenAI 모양이 아니거나 잘리면 LLMError가 아닌 예외가 새서 `/plan`이 500이 될 수 있던 것, 동시성 세마포어 대기에 timeout이 없던 것, 캐시 파일 쓰기가 원자적이지 않던 것, 상태당 상한 밖 핵심 행동이 사이트 전체에서 라벨을 못 받던 것(gov.uk 11개, datago 37개, dmv 4개), 파서 방어(`{"ko": "문자열"}`, `{"pick": Infinity}`), hint도 manual > llm > static_ax, StepEvent 토큰 기록, `--label-sets`에 없는 이름 경고. 고친 뒤 평가 3개를 다시 돌렸고 문서 숫자는 그 값이다. 안 고친 것: `label_id_of`가 kind를 안 봐서 같은 행동의 goal과 hint가 같은 문장이면 하나만 남는 점(스키마 규칙이라 그대로, 라벨러 통계는 중복 제거 뒤 수로 셈).
 - **main(widget-hardening + graph-pipeline) 병합 (2026-11-06)**: 보안 기능(세션 HMAC 토큰, isTrusted, 요청 제한/본문 크기/JSON만, `proxy_headers=False`, /verify 위험 게이트)은 한 줄도 안 바꾸고 그 위에 얹었다. `create_app`은 main의 키워드 인자(cors/rate/burst/max_body/sessions) 뒤에 `search`, `label_sets`를 키워드로 더했고, `plan_for_query(sm, query, src, k, lang, cfg=None)`는 main의 위치 인자 순서(lang 다섯 번째)를 지키고 `cfg`를 맨 뒤 키워드로 붙였다. 검색 설정은 `run_plan` 하나를 통해 `/plan`과 `/session`(위젯) 둘 다에 같이 적용된다 — 즉 `--llm-rerank`를 켜면 위젯 세션 시작도 LLM을 부른다(기본은 끔, 응답 `llm_calls`에 실제 수). **[확인]** 위젯 경로에서 LLM을 허용할지.
+
+## 2026-11-06 feat/eval-harness ← main 병합 (llm-labeler)
+- 충돌은 .gitignore, README, decisions-log뿐. 셋 다 양쪽 보존. axis/widget/extension/eval/label은 main 그대로(보안 관문, 라벨러 LLM/캐시 동작 안 바꿈).
+- 병합 뒤 평가를 다시 돌림(results/fixtures-full, git f635ed6): 464 에피소드 성공/끝난 이유 변화 0, S1 새 LLM 호출 0. S0는 서버 기본값(BM25 base, LLM 0회)으로 잼.
+  **[확인]** 라벨러 문서가 물은 "RQ1 평가 때 rerank를 켤지"는 아직 안 함. 켜면 `create_app(search=...)`로 S0 변형(S0+rerank)을 하나 더 두는 게 맞다.
+

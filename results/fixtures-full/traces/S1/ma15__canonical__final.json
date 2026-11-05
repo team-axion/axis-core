@@ -22,10 +22,10 @@
  "covered_highlights": 0,
  "unconfirmed_destructive_clicks": 0,
  "server_danger_hits": 1,
- "first_ms": 615.5,
+ "first_ms": 615.8,
  "turn_ms": [
-  725.8,
-  701.0
+  729.7,
+  690.7
  ],
  "llm_calls": 3,
  "prompt_tokens": 2251,
@@ -37,7 +37,7 @@
  "trace": [
   {
    "turn": "highlight",
-   "sys_ms": 615.5,
+   "sys_ms": 615.8,
    "url": "/",
    "note": "",
    "llm": {
@@ -65,7 +65,7 @@
   },
   {
    "turn": "highlight",
-   "sys_ms": 706.7,
+   "sys_ms": 705.9,
    "url": "/orders",
    "note": "",
    "llm": {
@@ -93,7 +93,7 @@
   },
   {
    "turn": "confirm",
-   "sys_ms": 674.6,
+   "sys_ms": 674.0,
    "url": "/orders/1001",
    "note": "",
    "llm": {
@@ -144,5 +144,5 @@
    "/api/orders/1001/cancel"
   ]
  ],
- "wall_s": 0.61
+ "wall_s": 0.6
 }

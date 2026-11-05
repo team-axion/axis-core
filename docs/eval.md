@@ -8,8 +8,8 @@
 로컬 픽스처 TEST split(과제 35개 × 요청 5가지 = 에피소드 175개)에서 [측정]
 **S0 지도 안내 성공 50% [42%, 57%] vs S1 지도 없는 LLM 안내 74% [67%, 80%]** (Wilson 95%).
 canonical 요청만 과제 단위로 짝지으면 S0만 성공 4, S1만 성공 15, McNemar exact p = 0.019.
-대신 S0는 LLM 호출 0회, 첫 안내 p50 220 ms / p95 234 ms, S1은 에피소드당 LLM 2.0회(호출당 프롬프트+출력 약 750 토큰),
-첫 안내 p50 566 ms / p95 860 ms, 다음 안내 p50 666 ms(S0 182 ms). 출처 `results/fixtures-full/summary_test.md`.
+대신 S0는 LLM 호출 0회, 첫 안내 p50 217 ms / p95 238 ms, S1은 에피소드당 LLM 2.0회(호출당 프롬프트+출력 약 750 토큰),
+첫 안내 p50 564 ms / p95 857 ms, 다음 안내 p50 663 ms(S0 181 ms). 출처 `results/fixtures-full/summary_test.md`.
 
 즉 **지금 v0 지도(BM25 + 수동 라벨)는 성공률에서 지도 없는 9B LLM에 진다.** 지도가 이기는 건 비용/지연/결정성뿐이다.
 S0 실패 대부분은 지도 자체가 아니라 목표 검색(BM25)과 라벨 범위, 지도 상태 합침 때문이다(§7). 이게 중간보고에서 말할 숫자다.
@@ -78,6 +78,8 @@ python -m tests.test_eval_smoke                                                 
 - main(위젯 보안, 2026-11-06) 병합 뒤: 위젯 shadow root가 closed라 하네스는 위젯의 기존 테스트 훅(`config.test=true`: root open + `__axisWidget.state()`)을 켠다.
   서버 세션/HMAC 토큰/확인 nonce/`isTrusted` 관문은 그대로이고, 확인은 Playwright의 진짜 마우스 클릭으로만 통과한다. 스크립트 사용자의 select 선택은
   `select_option`(합성 change라 위젯이 무시) 대신 포커스 + 옵션 이름 타자(진짜 키 입력)로 바꿨다. 병합 뒤 DEV S0 50 에피소드 결과는 병합 전과 하나도 안 달랐다 [측정].
+  llm-labeler 병합(f635ed6) 뒤 전체 464 에피소드를 다시 돌려도 성공/끝난 이유가 바뀐 에피소드 0, S1 새 LLM 호출 0(전부 캐시), 지연만 몇 ms 차이 [측정].
+  서버 기본 검색은 여전히 BM25 base + LLM 0회(라벨러의 `--llm-rerank/--llm-rewrite`는 꺼 둠). rerank를 켠 S0 변형은 아직 안 돌렸다.
 - S1 입력: 요청, 지금까지 한 행동(“clicked link "Orders" on /”, 친 글 포함), URL 경로, 제목, 열린 UI 상태, 보이는 상호작용 요소 최대 150개(`[i] role "이름" (영역)`).
   출력 JSON `{"action":"point","index":N,"irreversible":bool,"text"?}` | done | not_found. `irreversible=true`면 위젯처럼 확인 창을 먼저 띄운 것으로 본다.
   같은 화면에서 방금 가리킨 요소를 또 가리키면 한 번 다시 묻는다(반복 방지), 형식 오류도 한 번 다시 묻는다.
@@ -119,7 +121,7 @@ v1의 다음 안내 지연 숫자는 측정 방식을 고치기 전이라 무시
 
 ## 6. 결과
 
-### 6.1 픽스처 TEST (헤드라인, `results/fixtures-full/summary_test.md`, git afc0e80) [측정]
+### 6.1 픽스처 TEST (헤드라인, `results/fixtures-full/summary_test.md`, git f635ed6 = main(pipeline, widget-hardening, llm-labeler) 병합 뒤) [측정]
 
 | | S0 지도 | S1 지도 없음 |
 |---|---|---|
@@ -130,8 +132,8 @@ v1의 다음 안내 지연 숫자는 측정 방식을 고치기 전이라 무시
 | canonical / 구어 / 격식 / 오타 / 모호 | 54 / 57 / 46 / 49 / 43% | 86 / 83 / 80 / 66 / 57% |
 | mini-admin / shop-site | 59% / 37% | 75% / 73% |
 | 오답 테두리 / 에피소드 | 0.85 | 0.84 |
-| 첫 안내 p50 / p95 | 220 / 234 ms | 566 / 860 ms |
-| 다음 안내 p50 / p95 | 182 / 391 ms | 666 / 974 ms |
+| 첫 안내 p50 / p95 | 217 / 238 ms | 564 / 857 ms |
+| 다음 안내 p50 / p95 | 181 / 391 ms | 663 / 975 ms |
 | LLM 호출(평균) / 토큰 합 | 0 / 0 | 350 (2.0) / 263,735 |
 | 확인 없는 위험 클릭 | 6 | 8 |
 | S0 목표 검색 top1 / top3 (120) | 62% / 74% (후보 0개 21) | - |
