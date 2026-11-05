@@ -26,7 +26,11 @@
 
   // ───────────── 설정 ─────────────
   function readConfig() {
-    if (G.AXIS_WIDGET_CONFIG) return G.AXIS_WIDGET_CONFIG;
+    // 평범한 객체 + 문자열 server만 믿는다. <a id="AXIS_WIDGET_CONFIG" name="server" href=…> 두 개로 전역을 HTMLCollection으로
+    // 덮으면(DOM clobbering, JS 없이 HTML만으로) server가 공격자 주소가 되고 observer.js를 거기서 불러 스크립트가 돌았다(리뷰 1)
+    var c = G.AXIS_WIDGET_CONFIG;
+    if (c && typeof c === 'object' && typeof c.server === 'string' &&
+        (Object.getPrototypeOf(c) === Object.prototype || Object.getPrototypeOf(c) === null)) return c;
     var s = document.currentScript || document.querySelector('script[src*="widget.js"][data-site]');
     if (!s || !s.getAttribute('data-site')) return null;
     return { server: new URL(s.src, location.href).origin, site: s.getAttribute('data-site'), client: 'widget',
@@ -193,7 +197,7 @@
 
   // ───────────── 관측기 ─────────────
   function ensureObserver() {
-    if (G.axisObserve) return Promise.resolve();
+    if (typeof G.axisObserve === 'function') return Promise.resolve();   // 같은 이름 요소로 덮인 전역은 무시
     return new Promise(function (res, rej) {
       var s = document.createElement('script');
       s.src = cfg.server + '/observer.js';

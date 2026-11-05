@@ -392,6 +392,51 @@ def test_closed_root_hostile_page(browser):
         srv.handler.inject = E.tag(CTX["server_url"])
 
 
+def test_dom_clobber(browser):
+    """(g) JS 없는 HTML 주입(<a id=AXIS_WIDGET_CONFIG name=server href=공격자>, axisObserve 이름 요소)으로
+    위젯 설정/관측기 전역을 덮어도 위젯이 공격자 서버에서 스크립트를 불러오지 않고 진짜 서버로 동작 (리뷰 1)"""
+    srv = CTX["srv"]
+    hits = []
+
+    class Evil(http.server.BaseHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+
+        def do_GET(self):
+            hits.append(self.path)
+            body = b"window.__pwned = true;"
+            self.send_response(200)
+            self.send_header("content-type", "text/javascript")
+            self.send_header("content-length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+    hs = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Evil)
+    threading.Thread(target=hs.serve_forever, daemon=True).start()
+    evil = f"http://127.0.0.1:{hs.server_address[1]}"
+    srv.handler.inject = (f'<div><a id="AXIS_WIDGET_CONFIG"></a><a id="AXIS_WIDGET_CONFIG" name="server" href="{evil}">x</a>'
+                          f'<img name="axisObserve" src="data:,"></div>'
+                          f'<script src="{CTX["server_url"]}/widget.js" data-site="mini-admin" async></script>')
+    try:
+        page = browser.new_page(viewport={"width": 1280, "height": 900})
+        page.goto(CTX["origin"] + "/")
+        wait_attr(page, "data-ready", "1")
+        page.mouse.click(1280 - 24 - 45, 900 - 24 - 30)            # FAB 자리를 사람처럼 누름
+        wait_attr(page, "data-phase", "panel")
+        page.keyboard.type(CANCEL_Q)
+        page.keyboard.press("Enter")
+        wait_attr(page, "data-phase", "preview")                   # 진짜 서버와 말해서 미리보기까지 감
+        out = {"clobbered": page.evaluate("Object.prototype.toString.call(window.AXIS_WIDGET_CONFIG)"),
+               "pwned": page.evaluate("window.__pwned === true"), "attacker_hits": list(hits)}
+        RESULTS["g_dom_clobber"] = out
+        assert out["clobbered"] == "[object HTMLCollection]", out      # 공격 조건이 실제로 성립했는지(대조)
+        assert not out["pwned"] and not hits, out
+        page.close()
+    finally:
+        hs.shutdown()
+        srv.handler.inject = E.tag(CTX["server_url"])
+
+
 def test_csp_sri(browser):
     """(f) 운영자 페이지가 엄격한 CSP/SRI를 걸어도 위젯이 되나 (docs/security.md 넣는 법)"""
     srv_url = CTX["server_url"]
@@ -536,6 +581,7 @@ def main():
         ok &= run("(d) synthetic UI events ignored; keyboard works; no focus trap", test_synthetic_ui_and_focus, ctx.new_page())
         ok &= run("(e) closed shadow root vs pre-patched prototypes", test_closed_root_hostile_page, browser)
         ok &= run("(f) strict CSP (no unsafe-inline) + SRI", test_csp_sri, browser)
+        ok &= run("(g) DOM clobbering of config/observer globals", test_dom_clobber, browser)
         browser.close()
         if not a.no_extension:
             ok &= run("extension: token hidden, forged storage/clicks ignored", test_extension, p)
