@@ -11,6 +11,7 @@
 - `tests/` 기존 AXIS 픽스처(합성 쇼핑몰, UI 페이지), 빌더용 `fixtures/mini_admin.py`, `test_ui_states.py`, `test_builder.py`
 - `axis/serve` 데모 서버 v0(FastAPI: BM25 목표 검색, plan/where/replan, StepEvent SQLite), `axis/label` 휴리스틱/수동 라벨러, `widget/axis-widget.js` 안내 위젯, `extension/` MV3 주입기, `maps/` 데모 지도(mini-admin, govuk-demo), `demo/` 시작 페이지. 설명 `docs/demo.md`
 - `docs/team-brief.md` 중간보고(11/21)까지 방향/역할/일정
+- `axis/pipeline` 지도 파이프라인(build → validate → label → diff → 게이트 → publish, rollback, drift-report, cron-line) + 서버 `/telemetry/drift`·`/verify`(런타임 폴백). 설명 `docs/pipeline.md`, 결정 `docs/decisions-log.md`
 - `tools/viz_map.py` 지도 시각화(슬라이드 그림 SVG/PNG, 탐색 순서, 경로 미리보기, `docs/figures/viewer.html` 뷰어). 설명 `docs/viz.md`
 
 ## 준비
@@ -30,6 +31,9 @@ python -m axis.build.replay <버전 디렉터리> --site-url <URL> --sample 30  
 python -m axis.serve                                                         # 데모 서버 :8765 (docs/demo.md)
 python -m tests.fixtures.mini_admin --port 8000 --widget http://127.0.0.1:8765/widget.js   # 위젯 태그가 들어간 데모 사이트
 python -m tests.test_demo_e2e [--govuk]                                      # 데모 e2e 12개 (운영자 모드 + 확장 + 선택 gov.uk)
+python -m axis.pipeline run --url <시작 URL> --site <id> [--depth 1 ...]   # 빌드 → 게이트 → ACTIVE 또는 candidate (docs/pipeline.md)
+python -m axis.pipeline status | list --site <id> | rollback --site <id> | drift-report --site <id>
+python -m tests.test_pipeline                                                # 파이프라인/drift/verify 9개 (약 3-4분)
 python tools/viz_map.py all && python -m tests.test_viz                     # 지도 그림 27장 → docs/figures, 검증 12개 (docs/viz.md)
 ```
 `observer/test_volatile.py`는 난수 피드를 쓰는 불안정 테스트다(5번 로드 + 임계값 0.8이면 우연히 안정 판정되는 요소가 생김). 임계값/로드 횟수는 빌더에서 실사이트로 정한다.

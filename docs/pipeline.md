@@ -1,0 +1,185 @@
+# 지도 파이프라인 (build → validate → label → publish), 버전, 재생성, drift
+
+작성 2026-11-06. 코드: `axis/pipeline/`(CLI), `axis/serve/drift.py`·`axis/serve/verify.py`(서버), `widget/axis-widget.js`의 `drift()` 함수 하나.
+테스트: `tests/test_pipeline.py`(픽스처 `tests/fixtures/mini_admin_variants.py`). 최종 보고서의 "지도 운영" 절이 이 문서를 기준으로 한다.
+
+## 1. 한눈에
+
+```
+python -m axis.pipeline run --url URL --site SITE [--label heuristic,manual|llm|none] [--out maps] [빌더 옵션...]
+
+ build ──► validate ──► diff(ACTIVE) ──► (같으면 no-op, 끝)
+ (하위 프로세스               │
+  python -m axis.build)       ▼
+                         label (heuristic / 수동 스펙 / llm)
+                              ▼
+                         gate: validator · build_status · labels · 사라진 상태/행동 비율 · dst 변경 비율
+                               · 위험 행동 수 · replay(상위 N 경로)
+                         ┌────┴────┐
+                     통과 ▼         ▼ 실패
+                 ACTIVE 갱신     candidate로 남김 + 이유
+                 activations.jsonl      (publish --force로만 올림)
+                         ▼
+                 보고서 maps/<site>/pipeline/reports/<run_id>.md|.json, runs.jsonl
+```
+
+종료 코드: 0 게시/no-op, 3 candidate(게이트 실패), 2 실패(빌드/검증 오류, 설정 오류), 1 사용법.
+
+## 2. 버전 상태
+
+버전 디렉터리(`manifest/states/actions`)는 불변이라 상태 칸을 둘 수 없다. 상태는 `ACTIVE`와 `activations.jsonl` 이력에서 계산한다.
+
+```
+                 run: 게이트 통과
+   (build) ──► candidate ─────────────────────────► active ──── 다른 버전 publish / rollback ───► retired
+                  │   ▲                               ▲                                            │
+                  │   └── 게이트 실패 / 수동 빌드      │                                            │
+                  └── publish VERSION (게이트 재확인, ─┘◄──────── rollback (--to 또는 스택에서 직전) ──┘
+                      실패면 --force 필요)
+```
+
+- **candidate**: 한 번도 active가 된 적 없는 버전 (게이트에서 막혔거나 아직 안 올림)
+- **active**: 지금 `ACTIVE`에 적힌 버전 (서버가 시작할 때 읽음)
+- **retired**: 예전에 active였다가 내려온 버전. `rollback`으로 다시 올릴 수 있다
+- 같은 지도(no-op)는 버전을 만들지 않는다. 빌드 결과(staging)는 지우고 보고서만 남긴다
+- 검증기 오류(content_hash 불일치 = 불변 파일이 바뀜 포함)가 있는 버전은 `--force`로도 못 올린다
+
+## 3. 파일
+
+```
+maps/<site>/
+  ACTIVE                       활성 version_id 한 줄 (임시 파일 + os.replace로 원자적으로 바꿈)
+  activations.jsonl            추가만. {ts, action: bootstrap|publish|rollback, version_id, prev, by, reason, forced[, to_explicit]}
+  pipeline.json                설정 (사람이 고침, 아래 §5)
+  pipeline/runs.jsonl          run 한 번 = 한 줄 {run_id, version_id, outcome, why, active_before/after, failed_checks, report}
+  pipeline/reports/<run_id>.md|.json   사람용 보고서 (게이트 표 + ACTIVE 대비 diff)
+  <version_id>/                불변 버전 + labels/(추가만) + validation/<run_id>-path.json(kind=path_replay, 추가만)
+maps/.staging/<run_id>/        run 도중에만 생김. 빌드 → 검증 → (no-op이면 지움 / 아니면 maps/<site>/로 os.replace)
+axis.db                        서버 SQLite. sessions/step_events(기존) + drift_events(새 표)
+```
+
+- `activations.jsonl`은 `schema/schema.md` §5-3의 L 항목(`{ts, version_id, by, reason}`)에 `action, prev, forced`를 더했다.
+- 이력 파일 없이 `ACTIVE`만 있던 사이트(지금 체크인된 mini-admin, govuk-demo)는 첫 publish 때 지금 ACTIVE를 `bootstrap` 줄로 먼저 남긴다(rollback이 돌아갈 곳).
+- `rollback`은 이력을 스택으로 다시 돌린다: publish = push, rollback = pop. 그래서 rollback을 두 번 하면 두 단계 전으로 간다. `--to V`는 예전에 active였던 버전만 받는다(candidate는 publish로).
+
+## 4. 명령
+
+| 명령 | 바꾸나 | 하는 일 |
+|---|---|---|
+| `run --url U --site S [--label ...] [--label-spec P] [--no-replay] [빌더 옵션]` | 예 | §1 전체. 모르는 옵션은 빌더로 넘김(`--depth 1 --loads 2` 등). `--activate`는 거부 |
+| `status [--site S]` | 아니오 | 사이트별 ACTIVE, 버전/후보 수, 이력 길이, rollback 갈 곳, 마지막 run |
+| `list --site S` | 아니오 | 버전 표: 상태(candidate/active/retired), 크기, build_status, 마지막 게이트 결과 |
+| `diff A B --site S [--json]` | 아니오 | 사람용 diff(markdown) 또는 JSON |
+| `publish V --site S [--force] [--reason R]` | 예 | 게이트 정적 검사를 지금 ACTIVE 기준으로 다시 하고, replay는 V의 `validation/`에 남은 마지막 path_replay 결과를 씀. 실패면 `--force` 필요(이력에 forced=true) |
+| `rollback --site S [--to V]` | 예 | 직전 활성 버전으로(스택 pop) 또는 V로 |
+| `drift-report --site S [--db axis.db] [--json]` | 아니오 | drift 핫스팟 + 재빌드 권고(§7) |
+| `cron-line --site S [--launchd]` | 아니오 | 정기 재생성 crontab 한 줄 / launchd plist (§8) |
+| `init-config --site S [--url U]` | 예(설정 파일만) | 기본값으로 `pipeline.json` 만들기, 있으면 그대로 |
+
+라벨: `--label`(쉼표 목록)이 없으면 `pipeline.json labels`(기본 `heuristic`)에, 수동 스펙(`--label-spec` > `pipeline.json label_spec` > `axis/label/specs/<site>.json`)이 있으면 `manual`을 더한다. `--label manual`인데 스펙이 없으면, `--label llm`인데 `axis.label.llm` 모듈이 없으면 빌드 전에 오류(exit 2). llm 라벨러 계약: `axis.label.llm.main([version_dir]) -> 0`이고 `labels/`에 새 세트를 추가.
+
+## 5. 게이트 정책 (`maps/<site>/pipeline.json` "gate")
+
+| 검사 | 설정 | 기본 | 이유 |
+|---|---|---|---|
+| validator | `allow_validator_warnings` | 오류 0 필수, 경고 허용 | 오류 = 로더/경로가 깨짐. 경고(W_UNREACHABLE 등)는 실사이트에서 흔해서 기본 허용 |
+| build_status | `require_build_ok` | true | partial = 상한에 걸려 덜 본 지도. 실사이트는 상한이 흔하니 사이트별로 false로 둘 수 있음 |
+| labels | `require_labels_ok` | true | 수동 스펙의 상태/행동이 새 지도에 없으면 목표가 사라진 것 |
+| removed_states | `max_removed_states_frac` | 0.10 | ACTIVE 상태 중 사라진 비율. 페이지 삭제/빌드 실패를 잡음 |
+| removed_actions | `max_removed_actions_frac` | 0.20 | 이름 변경은 행동 삭제+추가로 보여서 상태보다 느슨하게 |
+| dst_changed | `max_dst_changed_frac` | 0.10 | 공통 행동 중 도착이 바뀐 비율 |
+| risky | `block_risky_decrease` | true | 위험(yes) 행동 수가 줄면 막음. 위험 표시가 조용히 사라지면 위젯이 확인 창을 안 띄움 |
+| replay | `replay.enabled/top_n/min_pass_rate/delay_ms` | true / 5 / 1.0 / 300 | 상위 N 경로를 실제 사이트에서 다시 밟음. 하나라도 실패면 막음 |
+
+"상위 N 경로": 라벨이 가리키는 목표 상태(행동 목표면 dst를 아는 비위험 행동은 dst, 아니면 출발 상태)를 (수동 라벨 수, 라벨 수, 경로 길이) 큰 순으로 N개, entry에서 `models.plan()` 경로의 마지막 행동을 `axis.build.replay.Replayer.replay()`로 실행한다(entry부터 경로 전체를 다시 밟고 단계마다 도착 상태 확인). 위험(yes) 행동은 목표여도 누르지 않는다.
+
+임계값은 mini_admin(상태 11-13개) 한 사이트로만 정한 값이다 [판단]. 실사이트에서 재빌드 2번의 diff를 보고 정해야 한다(§10).
+
+ACTIVE가 없는 첫 run은 diff 검사를 건너뛰고 validator/build_status/labels/replay만 본다.
+
+## 6. diff ("같은 지도" 판정)
+
+비교 단위는 ID다. state_id = url_template + ui_key + variant, action_id = 출발 상태 + 종류 + 요소 키(마스킹한 이름 포함).
+- 이름이 바뀐 버튼은 "삭제 1 + 추가 1"로 보인다.
+- 같은 ID에서 비교하는 칸: 상태는 `signature.skeleton_hash`, `entry`, `volatile_regions`. 행동은 dst, dst_unknown_reason, risk.irreversible, locator(role/name/name_match/nth/within), requires, param_slot, target_url_template.
+- 비교 안 하는 칸: title, sample_urls, observed_n, stability, dst_consistency, risk.evidence 문구.
+  **실측**: mini_admin을 같은 설정(depth 1, loads 2)으로 두 번 빌드하면 state/action Jaccard 1.0, dst_agreement 1.0인데 content_hash는 다르다. 차이는 `/orders/*` 상태의 title/sample_urls 하나(대시보드 무작위 피드의 주문 번호). 그래서 no-op 판정을 content_hash로 하면 매번 새 버전이 생긴다 → 구조 비교로 판정.
+- 보고서 순서: 요약(개수, 비율, compare_versions) → 사라진 상태 → 새 상태 → 바뀐 상태 → 사라진 위험 행동 → 사라진/새/바뀐 행동.
+
+## 7. drift 텔레메트리 (R3 감지 + 재빌드 권고)
+
+`POST /telemetry/drift` (위젯이 보냄)
+
+```json
+{"site": "mini-admin", "version_id": "...", "kind": "locator_miss | unexpected_state | replan_loop",
+ "state_id": "s_..", "action_id": "a_..", "session_id": "...", "verdict": "...", "score": 0.4,
+ "ground_via": "...", "recovered": true, "replans": 3}
+```
+- 칸은 ID·열거값·숫자뿐이다. 모르는 칸(예: `text`)은 422, ID 모양이 아니면 422, 모르는 사이트는 404. 사용자 질의/화면 글/URL은 안 받는다.
+- 종류: `locator_miss` = 단계 요소를 못 찾음(`recovered` = /verify가 대체 요소를 찾았나), `unexpected_state` = /where가 지도 밖(none)이나 크게 다름(different)이라 위젯이 lost로 감, `replan_loop` = 한 안내에서 재경로 3번째.
+- 저장: `axis.db`의 `drift_events` 표(`axis/serve/drift.py DRIFT_DDL`). `GET /telemetry/drift?site=`는 집계.
+- 집계 단위: 버전 → 지점(state_id, action_id, kind)별 이벤트 수와 서로 다른 세션 수.
+
+`drift-report` 권고 기준 (`pipeline.json` "drift"):
+| 설정 | 기본 | 뜻 |
+|---|---|---|
+| `window_days` | 14 | 이 기간 이벤트만 |
+| `suspect_min_sessions` | 2 | 같은 지점이 서로 다른 세션 2개 이상에서 나면 의심 지점 (제품 리뷰 §4-7 "서로 다른 세션 2회") |
+| `rebuild_min_suspects` | 3 | ACTIVE 버전 의심 지점이 3개 이상이면 재빌드 권고 |
+| `rebuild_max_event_rate`, `min_sessions_for_rate` | 0.2, 5 | 안내 세션 5개 이상일 때 drift 난 세션 비율이 0.2 넘으면 재빌드 권고 |
+
+권고는 출력뿐이다. 재빌드는 사람이(또는 cron이) `run`을 돌린다. 부분 재탐색(repair)은 없다.
+
+## 8. 정기 재생성 (설정만, 데몬 없음)
+
+```json
+"schedule": {"cadence": "weekly", "cron": "0 4 * * 1", "command": null}
+```
+`cron-line`이 crontab 한 줄을 출력한다(설치는 사람이). `cadence`가 hourly/daily/weekly면 `cron`의 분/시/요일만 가져다 주기를 맞추고, `cron`이면 그대로. `command`가 없으면 `run --site S --url <pipeline.json url> --out <maps 절대경로>`. `--launchd`는 macOS plist(숫자/`*` 칸만, `1-5`나 `*/2`는 거부).
+```
+$ python -m axis.pipeline cron-line --site mini-admin
+0 4 * * 1 cd /…/axis-core && /…/python -m axis.pipeline run --site mini-admin --url http://127.0.0.1:8000/ --out /…/maps >> /…/maps/mini-admin/pipeline/cron.log 2>&1
+```
+실사이트에 걸 때는 builder_args에 `--depth 1 --delay-ms 1000 --max-page-loads N`을 넣고 robots를 켠 채로 둔다. drift-report가 권고할 때만 돌리는 방식(`drift-report --json | jq .rebuild_recommended`)이 cron보다 싸다 [판단].
+
+## 9. 런타임 검증 폴백 `/verify` (R3 최소판)
+
+위젯이 단계 요소를 못 찾으면(`resolve` + css + xpath 전부 실패) 관측기 스냅샷의 요소 목록(i, role, name, within, region, href, vis, frame_path)과 행동 ID를 `POST /verify`로 보낸다. 서버는 LLM 없이 비슷한 요소를 고른다.
+
+- 점수 = 이름 0.5 + role 0.25 + 위치 0.15 + href 0.10
+  - 이름: 마스킹(숫자→#)·소문자 뒤 max(difflib 비율, 옛 낱말이 새 이름에 들어 있는 비율 × 0.9). `Orders`→`All orders` 0.9, `Print`→`Delete order` < 0.5
+  - role: 같으면 1, link/button/menuitem/tab끼리 0.5, 그 밖 0 / 위치: 같은 영역 키 1, 랜드마크 role 경로만 같으면 0.5 / href: 지도의 dst url_template에 맞으면 1
+- 판정: 최고 ≥ 0.6, 이름 ≥ 0.5, role > 0, 2등과 차이 ≥ 0.05면 `alternative`(요소 i를 돌려줌), 아니면 `lost`.
+- **비가역(risk yes) 행동과 슬롯(collection_item) 행동은 대체 요소를 절대 안 낸다**(lost, 후보는 참고로만). 이름이 비슷한 다른 위험 버튼을 초록/노랑으로 칠하는 것이 이 제품의 최악 실패라서.
+- 위젯: `alternative`면 그 요소에 테두리 + 노랑 신호("지도와 이름이 조금 달라요… 맞는지 확인하고 누르세요"), `lost`면 기존 빨강 그대로. 어느 쪽이든 drift 이벤트(`locator_miss`, `recovered`)를 남긴다.
+
+한계 (테스트 안 한 것 포함):
+- 이름이 완전히 바뀐 요소(번역, 아이콘만 남은 버튼), 같은 이름이 여러 개인 표(2등과 차이가 작아 lost), 다른 화면/다른 영역으로 옮겨 간 요소는 못 찾는다.
+- 요소가 남아 있는데 role만 바뀐 경우(link→button)는 0.5점이라 이름이 같으면 찾지만, 다른 role(button→checkbox)은 못 찾는다.
+- iframe 안 요소는 frame_path가 같아야 후보가 된다(빌더도 iframe 안은 안 누름).
+- 대체 요소로 눌렀을 때 도착 화면이 맞는지는 기존 /where 흐름이 다시 본다(맞지 않으면 재경로/빨강).
+- 임계값 0.6/0.5/0.05는 mini_admin 바뀐 판 4가지 경우로만 정했다 [판단]. drift 주입 실험(제품 리뷰 §3)에서 precision/recall로 다시 정해야 한다.
+
+## 10. 위젯 쪽 (최소 변경)
+
+`widget/axis-widget.js`에 `drift(kind, sn, step, w)` 함수 하나와 호출 세 줄(빨강 lost 분기, 재경로 분기, 요소 못 찾음 분기)만 더했다. 다른 브랜치(feat/widget-hardening)와 병합하기 쉽게 기존 흐름은 안 바꿨다. `extension/axis-widget.js`는 `tools/sync_extension.py`로 맞췄다.
+- 보내는 것: site, version_id(`/plan` 응답의 것), kind, session_id, state_id(그 단계 출발 상태), action_id, verdict/score/recovered/replans. 질의와 화면 글, URL은 안 보냄.
+- 확장 모드는 백그라운드 fetch(`cfg.transport`)를 그대로 탄다.
+
+## 11. 빌더/스키마에 기대는 것 (feat/builder-v01, schema rev3와의 경계)
+
+- 빌더 CLI: `python -m axis.build --url --site --out [옵션]`이 `<out>/<site>/<version_id>/manifest.json`을 쓴다. 빌더 내부 import 없음(하위 프로세스).
+- replay 게이트만 라이브러리: `axis.build.replay.Replayer(br, gv, site_url, quiet_ms, max_ms, delay_ms)`, `.G`, `.replay(action, entry_state) -> (ok, why)`, `axis.build.browser.Browser(pw, headless).start()/.close()/.origin/.t.nonget`, `axis.build.templates.origin_of`. `gate.areplay_routes` 한 함수에만 있다.
+- 라벨러: `axis.label.heuristic.main([vdir])`, `axis.label.manual.main([vdir, spec])`, (있으면) `axis.label.llm.main([vdir])`.
+- `schema/models.py`: `load_version, validate, Report, compare_versions, plan, to_networkx, content_hash, GraphVersionManifest, ValidationRun(kind=path_replay), write_json, url_matches, mask_text, utcnow, STEP_EVENTS_DDL(sessions 표를 읽음)`.
+
+## 12. 스키마 구멍 / 이율원 확인 필요
+
+1. **버전 상태(candidate/active/retired) 칸이 없다**: 리뷰안의 manifest.status는 불변 규칙과 충돌해서 스키마가 뺐다(§9-5). 여기서는 `activations.jsonl` 이력에서 계산한다. 이력 형식을 스키마 §5-3에 올릴지.
+2. **activations.jsonl 칸**: 스키마 L 항목 `{ts, version_id, by, reason}`에 `action, prev, forced, to_explicit`를 더했다.
+3. **drift_events 표가 STEP_EVENTS_DDL 밖이다**: step_events는 세션 PK와 정해진 칸뿐이라 drift(세션 없이 올 수 있음, 지점 집계)를 따로 뒀다. 스키마 §2.9에 넣을지.
+4. **ValidationRun에 상세 칸이 없다**(builder.md 구멍 6과 같음): path_replay 경로별 결과는 `<run_id>.details.jsonl`.
+5. **"같은 지도" 정의**: content_hash는 title/sample_urls까지 넣어서 재빌드마다 달라진다. 구조 비교 칸 목록(§6)을 스키마 §7 재빌드 안정성 옆에 적을지.
+6. **게이트 임계값**(§5)과 drift 권고 기준(§7), /verify 임계값(§9)은 mini_admin 한 곳에서만 정했다.
+7. **[측정] 위젯 css 폴백이 엉뚱한 요소를 초록으로 칠한다 (기존 `ground()`, 이 브랜치에서 안 고침)**: `tests/fixtures/mini_admin_variants.py --mutation shift`(메뉴 맨 앞에 링크 하나 추가 + 'Orders' → 'All orders')에서 "주문 목록 보기" 안내를 시작하면 role+이름 해석은 실패하고, 위치 css `header > nav > a:nth-of-type(2)`가 'Dashboard' 링크 하나에 맞아서 **초록(green) 테두리가 'Dashboard'에** 그려졌다(/verify까지 안 감). 같은 이름 변경이라도 위치가 안 맞으면(`rename` 판) /verify → 노랑 'All orders'로 맞게 간다. 제안: css/xpath 폴백 결과는 tier를 yellow로 내리고, 이름 유사도가 낮으면(/verify 점수 기준) 버리기. feat/widget-hardening 담당과 정할 일.
+8. **서버는 ACTIVE를 시작할 때 한 번 읽는다**: publish/rollback 뒤 서버를 다시 띄워야 새 버전을 쓴다(핫 리로드 없음).
