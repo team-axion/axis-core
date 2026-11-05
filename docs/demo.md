@@ -99,7 +99,7 @@ python -m tests.test_demo_e2e                                                  #
 - 목록 항목(collection_item)은 이름으로 고른다. 지도 dst 제목이 힌트가 되는 경우(gov.uk 'Benefits')만 자동 선택, 숫자가 든 이름(Order 2021)은 힌트로 안 씀.
 - 검색은 수동 라벨 품질에 달렸다. 라벨에 없는 표현("반품")은 못 찾거나 엉뚱한 후보가 1위일 수 있다. 최저 점수 2.0, 불용어 목록은 데모 지도 두 개로만 정했다.
 - 경로 비용이 같으면 networkx 순서로 고른다("주문 검색" → 검색 폼 대신 대시보드의 'Find widgets' 링크).
-- 위젯 UI는 화면 아래/오른쪽 고정이라 그 자리의 페이지 요소를 가릴 수 있다(테두리 대상은 가운데로 스크롤). 모바일 폭, 다크 모드, 스크린리더 실사용 확인은 안 했다(aria 속성과 키보드 열기/닫기만 테스트).
+- 위젯 UI는 화면 아래/오른쪽 고정이라 그 자리의 페이지 요소를 가릴 수 있다(테두리 대상은 가운데로 스크롤). 넓은 화면(1100px 이상)에서는 미리보기 패널이 800px로 넓어져서 페이지를 더 많이 가린다. 어두운 페이지는 `demo/index.html`(어두운 랜딩)에서 눈으로만 봤고, 모바일 폭과 스크린리더 실사용 확인은 안 했다(aria 속성과 키보드 열기/닫기만 테스트).
 - 운영자 모드에서 위젯 자체(버튼, 리스너)는 페이지 realm의 DOM 함수를 쓴다. 관측기만 오염 방어가 있다.
 - iframe 안 요소, SPA 해시 라우트, 무한 스크롤은 안 다룬다(빌더 한계와 같음).
 - 확장의 `matches`가 `http://127.0.0.1/*`(모든 포트) + gov.uk 고정. 사이트 추가는 `extension/config.js`와 manifest를 같이 고쳐야 한다. 옵션 페이지 없음.
@@ -129,3 +129,14 @@ python -m tests.test_demo_e2e                                                  #
 | 검색/목표 선택 (엄정석) | `axis/serve/search.py` BM25, `store.search_goals` | `search_goals(sm, query, k) -> [{goal{state_id, action_id}, score, text, label_id, label_set, ...}]`. 임베딩/LLM 1회 선택을 넣으면 `llm_calls`, `latency_ms.llm_ms`를 채울 것 |
 | 서버/평가 (김민수) | `axis/serve/app.py`(FastAPI), `events.py`(SQLite) | 위 §5 JSON 계약, `axis.db` = `models.STEP_EVENTS_DDL`. 평가 하네스는 `step_events`를 읽으면 된다(`note`의 `plan_step/event/decision`). `error_class`, `goal_rank` 정답 대조는 하네스 몫 |
 | 위젯 다듬기 (이율원 또는 최환) | `widget/axis-widget.js`(한 파일, 그리기 함수 `renderPanel/renderBar/renderPick/renderDialog`) | 설정 `globalThis.AXIS_WIDGET_CONFIG = {server, site, client, transport?}`, 서버 계약 §5, 테스트용 host 속성 `data-phase/pos/n/tier/src0/hl/hl-rect/integrity/listeners/latency/ready`(테스트가 이걸 봄). 고친 뒤 `python tools/sync_extension.py` |
+
+## 9. 겉모습 (2026-11-05, `feat/demo-style`)
+
+중간보고 화면이 너무 날것이라 픽스처와 위젯 모양만 다듬었다. 동작, 지도, 라벨, 테스트는 그대로다. 스크린샷과 설명은 [`docs/demo-assets/README.md`](demo-assets/README.md).
+
+- **mini_admin**: `tests/fixtures/mini_admin.css`를 `<head>`에 `<style id="mini-admin-theme">` 하나로 넣는다. 어두운 상단 바 + 계정 드롭다운, 카드, 표처럼 보이는 목록(줄무늬, hover), 탭, 필터 대화상자(그림자로 배경을 어둡게 해서 클릭은 안 막음), 주/보조/위험 버튼(Delete는 빨간 외곽선, Confirm cancel은 빨간 버튼, 같은 요소), 설정 폼, 페이지 번호, 포커스 테두리, 900px 대응. 글자를 만드는 `::before/::after`는 없다(접근성 이름이 바뀌니까). 아이콘은 `content:""` + data: SVG(네트워크 요청 없음).
+- **DOM이 안 바뀐 증명**: `python tools/style_identity_check.py` → `feat/demo-v0` 픽스처와 비교해서 스타일 블록만 빼면 14개 경로 HTML 바이트가 같고, 관측기(1280x900) skeleton_hash / key_src 목록 / ui / 보이기 플래그(ax_included, visible, covered)가 15개 화면(대시보드 메뉴/탭/대화상자 포함)에서 같다. 덤으로 스타일 입힌 픽스처로 지도를 다시 빌드하면 상태 13, 행동 194개 ID가 `maps/mini-admin/mini-admin-20261029-d00a70`와 전부 같았다(경고 0, 위험 hit 0).
+- **위젯**: 글자 16px 이상, 누르는 곳 44px 이상(`tools/demo_screens.py`가 화면마다 재서 찍음). FAB에 아이콘 + 흰 테두리 그림자(어두운 페이지에서도 보임), 파란 머리 패널, 넓은 화면에서 후보 | 가는 길 두 칸, 단계 번호(마지막 되돌릴 수 없음 단계는 빨간 번호 + 배지), 테두리는 요소 바깥 6px에 파랑/흰 띠/남색 3겹 + 펄스(`prefers-reduced-motion`이면 끔), 말풍선 꼬리, 단계 막대에 신호등 색 띠 + 진행 막대, 확인 창은 그림자 배경 + 큰 체크 라벨. 선택자/class/id/ARIA/`data-*`는 그대로라 e2e가 그대로 통과한다. JS 변경은 모양용뿐이다: 테두리 여백 4→6px, 말풍선 위치 계산 + 꼬리 방향(`data-side`, `--ax`), 진행 막대(`aria-hidden` div 하나 + 폭).
+- **대비**: `python tools/contrast_report.py` — 픽스처/위젯/랜딩 89쌍, AA 미달 0(일반 글자 4.5, 큰 글자/UI 경계/포커스 3.0, 손으로 옮겨 적은 쌍).
+- **시작 페이지**: `demo/index.html`을 어두운 랜딩으로(태그 예시, 따라 하기 4단계, §4 숫자). 일부러 어둡게 해서 위젯이 어두운 사이트 위에서 어떤지 같이 본다.
+- 스크린샷 다시 찍기: `python tools/demo_screens.py`(포트 8765/8000을 직접 띄우니 비어 있어야 함).
