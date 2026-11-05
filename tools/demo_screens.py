@@ -39,7 +39,7 @@ def start():
         if server.started:
             break
         time.sleep(0.05)
-    srv, _ = mini_admin.serve(8000, f'<script src="{SERVER}/widget.js" data-site="mini-admin" async></script>')
+    srv, _ = mini_admin.serve(8000, f'<script src="{SERVER}/widget.js" data-site="mini-admin" data-axis-test async></script>')
     return server, srv
 
 

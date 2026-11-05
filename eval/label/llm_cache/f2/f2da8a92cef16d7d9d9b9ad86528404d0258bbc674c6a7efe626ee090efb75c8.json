@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 검색 보조야. 사용자가 친 요청을 사이트 기능 검색에 쓸 짧은 표현으로 바꿔.\n- 오타와 띄어쓰기를 고치고, 같은 뜻의 한국어 목표 표현 2개(예: \"주문 취소하기\")와 영어 키워드 표현 1-2개(예: \"cancel order\")를 써.\n- 요청에 없는 일을 덧붙이지 마. 사이트에 그 기능이 있는지는 판단하지 마.\n- JSON 하나만 출력: {\"ko\": [...], \"en\": [...]}\n"
+  },
+  {
+   "role": "user",
+   "content": "사이트: govuk (https://www.gov.uk)\n요청: 연굼 얼마 받는지"
+  }
+ ],
+ "max_tokens": 120,
+ "text": "{\"ko\": [\"연금 수령액 조회\", \"연금 금액 확인\"], \"en\": [\"pension amount\", \"check pension payment\"]}",
+ "latency_ms": 591.5,
+ "tokens_in": 148,
+ "tokens_out": 28
+}

@@ -20,6 +20,14 @@ VALUE_KO = {"search_query": "검색어", "free_text": "내용", "number": "숫�
 
 WARN_IRREVERSIBLE = "이 단계는 되돌릴 수 없어요. 누르면 바로 처리되고 취소할 방법이 없을 수 있어요."
 WARN_UNKNOWN = "이 버튼을 누르면 어떤 일이 일어나는지 지도에 기록이 없어요. 화면 안내를 잘 읽고 누르세요."
+# 위젯 data-lang="en"용. 수동 라벨(hint, 후보 문구)은 지도에 한국어로만 있어서 그대로 둔다
+ROLE_EN = {"link": "link", "button": "button", "tab": "tab", "menuitem": "menu item", "checkbox": "checkbox",
+           "radio": "option", "combobox": "drop-down", "textbox": "text box", "searchbox": "search box",
+           "option": "item", "switch": "switch"}
+VALUE_EN = {"search_query": "a search term", "free_text": "the text", "number": "a number", "email": "an email address",
+            "date": "a date", "password": "a password", "enum": "a value", "item": "an item"}
+WARN_EN = {WARN_IRREVERSIBLE: "This step cannot be undone. It takes effect as soon as you press it, and there may be no way to cancel.",
+           WARN_UNKNOWN: "The map has no record of what this button does. Read the page carefully before pressing it."}
 
 
 def _josa(word: str, a: str, b: str) -> str:
@@ -28,7 +36,28 @@ def _josa(word: str, a: str, b: str) -> str:
     return a if "가" <= ch <= "힣" and (ord(ch) - 0xAC00) % 28 else b
 
 
-def step_text(a, slot_hint: Optional[str]) -> str:
+def step_text_en(a, slot_hint: Optional[str]) -> str:
+    loc, ps = a.locator, a.param_slot
+    role = ROLE_EN.get(loc.role, "item") if loc else "item"
+    name = loc.name if loc and loc.name else None
+    if a.kind == "navigate":
+        return f"Go to {a.target_url_template}"
+    if ps and ps.source == "collection_item":
+        return f"Pick '{slot_hint}' in the list" if slot_hint else "Pick the item you want in the list"
+    if a.kind == "type":
+        return f"Type {VALUE_EN.get(ps.value_kind, 'the text') if ps else 'the text'} in '{name}'"
+    if a.kind == "select":
+        return f"Choose a value in '{name}'"
+    if a.kind == "hover":
+        return f"Move the mouse over the '{name}' menu to open it" if name else "Move the mouse over the highlighted menu"
+    if a.kind == "submit":
+        return f"Press the '{name}' button"
+    return f"Press the '{name}' {role}" if name else f"Press the highlighted {role}"
+
+
+def step_text(a, slot_hint: Optional[str], lang: str = "ko") -> str:
+    if lang == "en":
+        return step_text_en(a, slot_hint)
     loc, ps = a.locator, a.param_slot
     role = ROLE_KO.get(loc.role, "항목") if loc else "항목"
     name = loc.name if loc and loc.name else None
@@ -48,7 +77,7 @@ def step_text(a, slot_hint: Optional[str]) -> str:
     return f"'{name}' {role}{_josa(role, '을', '를')} 누르세요" if name else f"표시된 {role}{_josa(role, '을', '를')} 누르세요"
 
 
-def step_payload(sm: "SiteMap", s, i: int) -> dict:
+def step_payload(sm: "SiteMap", s, i: int, lang: str = "ko") -> dict:
     a = sm.gv.actions[s.action_id]
     ps = a.param_slot
     slot_hint = None
@@ -60,6 +89,8 @@ def step_payload(sm: "SiteMap", s, i: int) -> dict:
     warn = WARN_IRREVERSIBLE if s.irreversible == "yes" else WARN_UNKNOWN if (s.irreversible == "unknown" and a.dst_state is None) else None
     # 확인 창: 비가역이거나, 위험 이름/POST라서 빌더가 일부러 안 누른 행동(risk unknown이어도, rev3 post_navigation 포함).
     # 예산 때문에 안 누른 링크는 아님
+    if lang == "en" and warn:
+        warn = WARN_EN[warn]
     confirm = s.irreversible == "yes" or (s.irreversible == "unknown"
                                           and a.dst_unknown_reason in ("not_executed_risky", "post_navigation"))
     return {
@@ -68,7 +99,7 @@ def step_payload(sm: "SiteMap", s, i: int) -> dict:
         "locator": a.locator.model_dump(mode="json") if a.locator else None,
         "slot": ps.model_dump(mode="json", exclude_none=True) if ps else None,
         "slot_hint": slot_hint,
-        "text": step_text(a, slot_hint),
+        "text": step_text(a, slot_hint, lang),
         "hint": sm.hints.get(a.action_id),
         "warning": warn,
         "risk_reason": a.risk.reason or None,

@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 베네핏 페이지\n후보:\n1. 복지 혜택 알아보기 (화면: Benefits; 맞은 말: 복지 혜택 알아보기)\n2. 전자 비자(eVisa) 확인하기 (화면: eVisas: access and use your online immigration status: What an eVisa is; 맞은 말: 영국 체류 자격 확인하기)\n3. GOV.UK 첫 화면 가기 (화면: Welcome to GOV.UK; 맞은 말: 영국 정부 서비스 찾기)\n4. 국세청(HMRC) 온라인 서비스 로그인 방법 보기 (화면: HMRC online services: sign in or set up an account: Sign in or set up an account; 맞은 말: 국세청(HMRC) 온라인 서비스 로그인 방법 보기)\n5. 쿠키 설정 보기 (화면: Cookies on GOV.UK; 맞은 말: View cookies)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 1}",
+ "latency_ms": 340.7,
+ "tokens_in": 280,
+ "tokens_out": 7
+}

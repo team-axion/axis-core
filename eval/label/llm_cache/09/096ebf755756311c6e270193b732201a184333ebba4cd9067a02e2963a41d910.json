@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 지도의 한 화면을 보고, 사람이 이루려는 일을 '요청 문장'으로 쓰는 라벨러야.\n규칙:\n1. 주어진 사실(화면 제목, URL, 열린 UI, 요소 이름, 도착 화면)에만 근거해. 없는 기능을 지어내지 마.\n2. ko: 이 화면을 여는 것 자체로 이루는 목표(무엇을 보거나 확인하러 오는 화면인지)를 한국어 요청 문장 3-5개. 사람이 도움창에 칠 법한 짧은 구어체(예: \"배송 상태 확인하기\", \"내 예약 목록 보고 싶어\"). 문장은 \"~하기\" 또는 \"~하고 싶어\"로 끝내고(설명문 금지), 영어 이름은 뜻을 한국어로 옮기고, 제목 속 번호/검색어 같은 특정 값은 빼고, 문장끼리 표현을 다르게. 화면 안의 버튼/입력으로 하는 일은 ko가 아니라 actions에 써.\n3. en: 같은 목표를 짧은 영어 문장 1-2개.\n4. actions: 핵심 행동(A1, A2 ...)마다 {\"id\": \"A1\", \"goals\": [...], \"hint\": \"...\"}.\n   goals = 그 요소를 눌러/입력해서 이루는 목표 한국어 1-2개. [안 가 본 링크]도 이름이 사람의 목표면 goals를 써(예: \"Renew a library card\" → \"도서관 카드 갱신하기\"). 쿠키, 피드백, 언어 바꾸기, 인쇄 같은 부수 기능은 빈 목록. [목록 항목]은 도착 화면 이름으로만.\n   hint = [안내] 표시가 있는 행동만, 그 요소를 누르거나 입력하면 무엇이 되는지 사실만 한 줄. [되돌릴 수 없음] 표시가 없으면 되돌릴 수 없다고 쓰지 마.\n5. 문장은 80자 이하. JSON 하나만 출력: {\"ko\": [...], \"en\": [...], \"actions\": [...]}\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Find a job\nURL 패턴: /find-a-job\n열린 UI: 없음\n핵심 행동:\nA1 [안 가 본 링크] link:Benefits and financial support if you're looking for work\nA2 [안 가 본 링크] link:jobs in Northern Ireland\nA3 [안 가 본 링크] button:Show 2 more related content links\nA4 [안 가 본 링크] link:Advertise a job\nA5 [안 가 본 링크] link:National Careers Service: careers advice and guidance\nA6 [안 가 본 링크] button:Start now\nA7 [안 가 본 링크] link:Safer Jobs: advice on avoiding job scams\nA8 [안 가 본 링크] link:in Welsh (Cymraeg)\nA9 [안 가 본 링크] link:Finding a job\nA10 [안 가 본 링크] link:Working, jobs and pensions"
+  }
+ ],
+ "max_tokens": 1000,
+ "text": "{\n  \"ko\": [\n    \"일 찾기 관련 정보 확인하기\",\n    \"고용 지원 혜택 알아보기\",\n    \"북아일랜드 일자리 정보 확인하기\"\n  ],\n  \"en\": [\n    \"Find information on getting a job\",\n    \"Check benefits and financial support for job seekers\"\n  ],\n  \"actions\": [\n    {\n      \"id\": \"A1\",\n      \"goals\": [\n        \"고용 지원 혜택 알아보기\"\n      ],\n      \"hint\": \"일시적 고용 지원과 재정 지원 정보를 확인합니다.\"\n    },\n    {\n      \"id\": \"A2\",\n      \"goals\": [\n        \"북아일랜드 일자리 정보 확인하기\"\n      ],\n      \"hint\": \"북아일랜드 지역의 일자리 관련 정보를 확인합니다.\"\n    },\n    {\n      \"id\": \"A3\",\n      \"goals\": [],\n      \"hint\": \"\"\n    },\n    {\n      \"id\": \"A4\",\n      \"goals\": [\n        \"직접 채용 광고하기\"\n      ],\n      \"hint\": \"\"\n    },\n    {\n      \"id\": \"A5\",\n      \"goals\": [\n        \"국가 경력 서비스 상담 받기\"\n      ],\n      \"hint\": \"국가 경력 서비스의 진로 조언과 지도 정보를 확인합니다.\"\n    },\n    {\n      \"id\": \"A6\",\n      \"goals\": [\n        \"직접 구직 활동 시작하기\"\n      ],\n      \"hint\": \"\"\n    },\n    {\n      \"id\": \"A7\",\n      \"goals\": [\n        \"직장 사기 예방법 알아보기\"\n      ],\n      \"hint\": \"안전한 일자리 찾기 및 사기 예방에 대한 조언을 확인합니다.\"\n    },\n    {\n      \"id\": \"A8\",\n      \"goals\": [],\n      \"hint\": \"\"\n    },\n    {\n      \"id\": \"A9\",\n      \"goals\": [\n        \"구직 방법 자세히 알아보기\"\n      ],\n      \"hint\": \"\"\n    },\n    {\n      \"id\": \"A10\",\n      \"goals\": [\n        \"일자리와 연금 정보 확인하기\"\n      ],\n      \"hint\": \"\"\n    }\n  ]\n}",
+ "latency_ms": 8435.6,
+ "tokens_in": 626,
+ "tokens_out": 510
+}
