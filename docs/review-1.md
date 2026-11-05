@@ -11,7 +11,7 @@
 | H1 | High | 빌더 robots.txt가 `*`/`$`를 무시(gov.uk `Disallow: /search/all*` 통과) | 고침 |
 | H2 | High | 위젯 설정 전역을 HTML만으로 덮으면(DOM clobbering) 공격자 `observer.js`가 운영자 출처에서 실행 | 고침 |
 | H3 | High(평가) | S1 프롬프트 v3에 TEST 정답 버튼/화면 이름이 예시로 들어감(DEV에는 없는 이름). 빼면 S1 확인 준수 15/30 → 4/30, 확인 없는 위험 클릭 8 → 23 | 문서 + 민감도 재실행(§3.1a) |
-| M1 | Med | 위젯 css/xpath 위치 폴백이 다른 요소를 초록으로 칠함(비가역 "대체 금지"도 우회 가능) | 고침 |
+| M1 | Med | 위젯 css/xpath 위치 폴백이 다른 요소를 초록으로 칠함(비가역 "대체 금지"도 우회 가능). 평가에서도 sh07이 이걸로 Sign In을 확인 없이 누르게 함 | 고침(S0 확인 없는 위험 클릭 6 → 4, §7) |
 | M2 | Med | 라벨/검색 평가가 rev3 병합 뒤 커밋된 캐시로 재현 안 됨(LLM을 다시 부르고 숫자도 바뀜) | 고침 |
 | M3 | Med | 관측 URL 정규화가 빌더와 다름(utm, `//`, `/?`) → 캠페인 링크로 오면 '모르는 화면'(빨강) | 고침 |
 | M4 | Med | 위험 패턴 빈틈(`Log off`, `Sign-out`, `Cancel my order`, `로그 아웃`, `삭​제` …), /verify 대체도 이 regex에 기댐 | 일부 고침 |
@@ -210,7 +210,12 @@ canonical 과제 단위 S0만 4 / S1만 13, **McNemar p = 0.049**(문서 0.019).
 | L12 | `manifest.base_url`이 시작 리다이렉트 전 주소, 정규화 안 됨 | `axis/build/build.py` | 안 고침 |
 
 ## 7. 고친 뒤 다시 돌린 것 [측정]
-(아래 §7은 최종 테스트 뒤 채움)
+
+- S0 전체(232 에피소드, git c31e6d6, LLM 0회): `AXIS_LLM_URL=http://127.0.0.1:9/v1 python -m eval.run --systems S0 --split all --final-click --out /tmp/axis-review/s0-after`.
+  성공은 하나도 안 바뀜(TEST 87/175, DEV 31/50). 끝난 이유가 바뀐 것 2개: sh07 colloquial/formal `done` → `lost`. 예전에는 지도가 `/account/*`(login/register)를 합쳐 둔 탓에
+  회원가입 단계 locator가 role+이름으로 안 맞자 **css 폴백이 로그인 폼의 Email/Password/'Sign In'을 칠했고** 사용자가 확인 없이 Sign In을 눌렀다. 지금은 빨강(lost)에서 멈춘다.
+  그래서 **S0 TEST 확인 없는 위험 클릭 6 → 4**(남은 4 = sh11 Post comment, risk unknown). 결과 파일은 /tmp에만 두고 results/는 안 바꿈(헤드라인 숫자 유지).
+- 테스트 전체: §9 참고.
 
 ## 8. 이율원이 확인할 것
 1. H3: 논문 주 결과를 v3로 둘지 v3n으로 둘지(§3.1a 숫자를 보고). 두 판 다 보고하는 쪽을 권장.
@@ -218,3 +223,9 @@ canonical 과제 단위 S0만 4 / S1만 13, **McNemar p = 0.049**(문서 0.019).
 3. M10: S1 LLM 캐시를 커밋할지(크기 확인 후).
 4. M4 남은 패턴(`Unfollow`, `Clear all` 등)을 강한/약한 패턴에 넣을지 — 실사이트 오탐 보정이 필요.
 5. 라벨 평가를 rev3 지도로 다시 잴지(LLM 약 150회).
+
+## 9. 마지막 테스트 (리뷰 수정 전부 뒤, git c31e6d6 + 문서만) [측정]
+`python -m tests.test_builder` 10/10 (357 s), test_demo_e2e ALL PASS(확장 포함), test_viz 12/12, test_ui_states 10/10, test_page_globals ok, test_security ALL PASS(10개, (g)(h) 새로),
+test_widget_polish ALL PASS, test_label_llm 14/14(0 skip), test_eval_smoke 5/5, test_review_fixes 9/9(새), test_pipeline 9/9, test_builder_v01 9/9, `cd schema && python test_schema.py` 24 PASS.
+리뷰 전 기준선: 같은 테스트를 3번(pipeline 2번, builder_v01 1번) 돌려 전부 통과 → 흔들림 없음.
+새 테스트는 전부 고치기 전 코드에서 FAIL, 고친 뒤 PASS를 확인했다(robots 빌더, DOM clobbering, css 폴백, URL 정규화, 422, ACTIVE 경쟁, 슬롯 diff, 위험 패턴, LLM 안내, 라벨 캐시).
