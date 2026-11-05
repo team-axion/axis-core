@@ -11,10 +11,11 @@ import socket
 import tempfile
 import threading
 import time
-import re
 import urllib.request
 from urllib.parse import urlparse
 from pathlib import Path
+
+from axis.crawl import robots as RB
 
 os.environ.setdefault("NO_PROXY", "127.0.0.1,localhost")
 
@@ -43,34 +44,24 @@ def free_port() -> int:
     return p
 
 
-def robots_rules(text: str, agent: str = "*") -> list[re.Pattern]:
-    """robots.txt에서 해당 user-agent 묶음의 Disallow를 정규식으로. '*'(아무 글자), 끝의 '$'를 지원한다.
+def robots_rules(text: str, agent: str = "*") -> list:
+    """robots.txt에서 해당 user-agent 묶음의 규칙. '*', 끝의 '$', Allow(가장 긴 규칙)를 지원한다(axis.crawl.robots).
     (urllib.robotparser는 '*'를 몰라서 gov.uk의 'Disallow: /search/all*'을 못 막았다 - 2026-11-06 실측)"""
-    rules, active, in_rules = [], False, False
-    for line in text.splitlines():
-        line = line.split("#", 1)[0].strip()
-        if ":" not in line:
-            continue
-        k, v = (x.strip() for x in line.split(":", 1))
-        k = k.lower()
-        if k == "user-agent":
-            if in_rules:
-                active, in_rules = False, False
-            active = active or v == agent
-        elif k == "disallow" and active:
-            in_rules = True
-            if v:
-                pat = re.escape(v).replace(r"\*", ".*")
-                rules.append(re.compile("^" + (pat[:-2] + "$" if pat.endswith(r"\$") else pat)))
-        elif active:
-            in_rules = True
-    return rules
+    return RB.rules_for(RB.parse(text), agent)
 
 
-def robots_allowed(rules: list[re.Pattern], url: str) -> bool:
-    u = urlparse(url)
-    path = (u.path or "/") + ("?" + u.query if u.query else "")
-    return not any(r.match(path) for r in rules)
+def robots_allowed(rules: list, url: str) -> bool:
+    return RB.allowed(rules, url)
+
+
+def govuk_host(url: str) -> bool:
+    """호스트가 gov.uk 또는 *.gov.uk인가. 예전에는 URL 어디든 'gov.uk/'가 있으면 통과라서
+    https://evil.example/x?ref=https://www.gov.uk/ 나 https://notgov.uk/ 도 받아 왔다(리뷰 1)."""
+    try:
+        h = (urlparse(url).hostname or "").lower()
+    except ValueError:
+        return False
+    return h == "gov.uk" or h.endswith(".gov.uk")
 
 
 class GovukGuard:
@@ -96,7 +87,7 @@ class GovukGuard:
         url = req.url
         if req.resource_type in ("image", "font", "media") or req.method != "GET":
             return route.abort()
-        if not any(h in url for h in ("gov.uk/", "gov.uk?")) or self.blocked:
+        if not govuk_host(url) or self.blocked:
             return route.abort()
         if url in self.cache:
             st, hd, body = self.cache[url]

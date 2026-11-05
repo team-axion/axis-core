@@ -22,7 +22,10 @@ def _action_key(a: M.Action) -> dict:
     loc = a.locator
     return {"dst_state": a.dst_state, "dst_unknown_reason": a.dst_unknown_reason, "risk": a.risk.irreversible,
             "locator": loc and {"role": loc.role, "name": loc.name, "name_match": loc.name_match, "nth": loc.nth,
-                                "within": [w.model_dump(mode="json") for w in loc.within]},
+                                "within": [w.model_dump(mode="json") for w in loc.within],
+                                # 슬롯 행동은 위젯이 묶음 css로 항목을 고른다(폴백이 아니라 주 경로). css만 바뀐 재빌드를
+                                # '같은 지도'로 보고 버리면 ACTIVE에 낡은 css가 남는다(리뷰 1)
+                                **({"css": loc.css} if loc.name_match == "slot" else {})},
             "requires": list(a.requires), "slot": a.param_slot and a.param_slot.model_dump(mode="json", exclude_none=True),
             "target_url_template": a.target_url_template}
 

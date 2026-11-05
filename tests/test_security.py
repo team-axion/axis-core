@@ -392,6 +392,81 @@ def test_closed_root_hostile_page(browser):
         srv.handler.inject = E.tag(CTX["server_url"])
 
 
+def test_dom_clobber(browser):
+    """(g) JS 없는 HTML 주입(<a id=AXIS_WIDGET_CONFIG name=server href=공격자>, axisObserve 이름 요소)으로
+    위젯 설정/관측기 전역을 덮어도 위젯이 공격자 서버에서 스크립트를 불러오지 않고 진짜 서버로 동작 (리뷰 1)"""
+    srv = CTX["srv"]
+    hits = []
+
+    class Evil(http.server.BaseHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+
+        def do_GET(self):
+            hits.append(self.path)
+            body = b"window.__pwned = true;"
+            self.send_response(200)
+            self.send_header("content-type", "text/javascript")
+            self.send_header("content-length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+    hs = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Evil)
+    threading.Thread(target=hs.serve_forever, daemon=True).start()
+    evil = f"http://127.0.0.1:{hs.server_address[1]}"
+    srv.handler.inject = (f'<div><a id="AXIS_WIDGET_CONFIG"></a><a id="AXIS_WIDGET_CONFIG" name="server" href="{evil}">x</a>'
+                          f'<img name="axisObserve" src="data:,"></div>'
+                          f'<script src="{CTX["server_url"]}/widget.js" data-site="mini-admin" async></script>')
+    try:
+        page = browser.new_page(viewport={"width": 1280, "height": 900})
+        page.goto(CTX["origin"] + "/")
+        wait_attr(page, "data-ready", "1")
+        page.mouse.click(1280 - 24 - 45, 900 - 24 - 30)            # FAB 자리를 사람처럼 누름
+        wait_attr(page, "data-phase", "panel")
+        page.keyboard.type(CANCEL_Q)
+        page.keyboard.press("Enter")
+        wait_attr(page, "data-phase", "preview")                   # 진짜 서버와 말해서 미리보기까지 감
+        out = {"clobbered": page.evaluate("Object.prototype.toString.call(window.AXIS_WIDGET_CONFIG)"),
+               "pwned": page.evaluate("window.__pwned === true"), "attacker_hits": list(hits)}
+        RESULTS["g_dom_clobber"] = out
+        assert out["clobbered"] == "[object HTMLCollection]", out      # 공격 조건이 실제로 성립했는지(대조)
+        assert not out["pwned"] and not hits, out
+        page.close()
+    finally:
+        hs.shutdown()
+        srv.handler.inject = E.tag(CTX["server_url"])
+
+
+def test_css_fallback_wrong_element(browser):
+    """(h) 지도 locator의 role+이름이 안 맞을 때 위치 css 폴백이 다른 요소(이름/role이 다른)를 초록으로 칠하면 안 된다.
+    mini_admin_variants 'shift'(메뉴 맨 앞에 링크 추가 + Orders → All orders)에서 css가 'Dashboard'를 가리키던 문제(리뷰 1,
+    docs/pipeline.md §7-7). 고친 뒤: css 결과는 버리고 /verify(노랑) 또는 빨강으로 간다."""
+    from tests.fixtures import mini_admin_variants as V
+    vsrv, vorigin = V.serve("shift", inject=f'<script src="{CTX["server_url"]}/widget.js" data-site="mini-admin" data-axis-test async></script>')
+    try:
+        page = browser.new_page(viewport={"width": 1280, "height": 900})
+        page.goto(vorigin + "/")
+        wait_attr(page, "data-ready", "1")
+        page.locator("axis-help .fab").click()
+        page.locator("axis-help #axis-q").fill("주문 목록 보기")
+        page.locator("axis-help #axis-q").press("Enter")
+        wait_attr(page, "data-phase", "preview")
+        page.locator("axis-help .start").click()
+        page.wait_for_function(f"() => ['yellow', 'red', 'green'].includes({W}.getAttribute('data-tier'))", timeout=8000)
+        page.wait_for_timeout(1500)                                # /verify 응답까지
+        tier = attr(page, "data-tier")
+        name = None
+        if attr(page, "data-hl") == "1":
+            name = page.evaluate("() => document.elementFromPoint(...(r => [r[0] + r[2] / 2, r[1] + r[3] / 2])("
+                                 f"{W}.getAttribute('data-hl-rect').split(',').map(Number))).textContent.trim()")
+        RESULTS["h_css_fallback"] = {"tier": tier, "highlighted": name}
+        assert name in (None, "All orders"), (tier, name)
+        assert not (tier == "green" and name != "Orders"), (tier, name)
+        page.close()
+    finally:
+        vsrv.shutdown()
+
+
 def test_csp_sri(browser):
     """(f) 운영자 페이지가 엄격한 CSP/SRI를 걸어도 위젯이 되나 (docs/security.md 넣는 법)"""
     srv_url = CTX["server_url"]
@@ -466,9 +541,10 @@ def test_extension(p):
             udd, channel="chromium", headless=True, viewport={"width": 1280, "height": 900},
             args=[f"--disable-extensions-except={ext}", f"--load-extension={ext}"])
     except Exception as e:  # noqa: BLE001
-        RESULTS["extension"] = {"status": "launch failed (skipped)", "error": str(e)[:300]}
+        RESULTS["extension"] = {"status": "launch failed", "error": str(e)[:300]}
         srv.handler.inject = E.tag(CTX["server_url"])
-        return
+        # 예전에는 여기서 return해서 확장 검사를 못 해도 PASS로 찍혔다(리뷰 1). 건너뛰려면 --no-extension
+        raise RuntimeError("extension launch failed (use --no-extension to skip on purpose)") from e
     try:
         page = bctx.new_page()
         srv.hits.clear()
@@ -536,6 +612,8 @@ def main():
         ok &= run("(d) synthetic UI events ignored; keyboard works; no focus trap", test_synthetic_ui_and_focus, ctx.new_page())
         ok &= run("(e) closed shadow root vs pre-patched prototypes", test_closed_root_hostile_page, browser)
         ok &= run("(f) strict CSP (no unsafe-inline) + SRI", test_csp_sri, browser)
+        ok &= run("(g) DOM clobbering of config/observer globals", test_dom_clobber, browser)
+        ok &= run("(h) css fallback must not paint a different element green", test_css_fallback_wrong_element, browser)
         browser.close()
         if not a.no_extension:
             ok &= run("extension: token hidden, forged storage/clicks ignored", test_extension, p)

@@ -15,3 +15,7 @@ eval/cache/
 eval/scratch/
 results/rq2/*/traces/
 results/rq2-stale/*/traces/
+
+# pipeline 잠금/ACTIVE 임시 파일
+.pipeline.lock
+.ACTIVE.*.tmp

@@ -307,6 +307,16 @@ def test_label_set_filter():
     assert len(sm_h.docs) < len(sm_all.docs)
 
 
+def test_eval_cache_reproducible():
+    """docs/labeler.md 숫자를 잰 지도 + 커밋된 캐시로 v0 라벨이 서버 없이 전부 나와야 한다(리뷰 1: ACTIVE가 rev3로 바뀌어
+    캐시가 안 맞던 문제). 죽은 주소로 부르므로 캐시가 하나라도 빠지면 실패한다."""
+    from eval.label import common as C
+    llm = LLM(url="http://127.0.0.1:9/v1", cache_dir=ROOT / "eval" / "label" / "llm_cache", retries=0, timeout=2)
+    for site in C.SITES:
+        _, _, st = L.run(C.load_gv(site), "ls-llm-v0", llm, L.VARIANTS["v0"])
+        assert st["ok"] == st["states"] == st["cache_hits"] and not st["failed"], (site, st["failed"][:2])
+
+
 # ───────────── 진짜 학교 서버 (꺼져 있으면 SKIP) ─────────────
 def test_real_server_one_state():
     if not available():

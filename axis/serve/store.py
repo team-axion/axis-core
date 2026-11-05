@@ -7,6 +7,7 @@ models._projection을 그래프 객체 기준 메모로 감싼다(plan 코드는
 from __future__ import annotations
 
 import logging
+import re
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -14,6 +15,7 @@ from typing import Any, Optional
 from urllib.parse import parse_qsl, urlencode, urljoin, urlparse
 
 from axis.build._paths import models as M
+from axis.crawl.urls import TRACKING_PARAMS
 from axis.label.heuristic import short_title
 from axis.serve.search import (BASE, BM25, LexConfig, LLMStats, SearchConfig, parse_rerank, parse_rewrite,
                                rerank_messages, rewrite_messages)
@@ -125,11 +127,23 @@ def load_all(maps_root: Path, label_sets: Optional[list[str]] = None, lex: LexCo
 
 # ───────────── where_am_i ─────────────
 def norm_path(url: str) -> str:
-    """관측 URL -> url_template과 비교할 path(+정렬한 쿼리). 빌더 템플릿은 쿼리 키를 정렬해서 쓴다."""
+    """관측 URL -> url_template과 비교할 path(+정렬한 쿼리). 빌더(axis.crawl.urls._norm)와 같은 규칙으로
+    추적 파라미터(utm_* 등)를 빼고 '//'를 접고 끝 '/'를 뗀다(예전에는 캠페인 링크로 온 사용자가 '모르는 화면', 리뷰 1)."""
     u = urlparse(url)
-    path = u.path or "/"
-    q = sorted(parse_qsl(u.query, keep_blank_values=True))
+    path = re.sub(r"/{2,}", "/", u.path or "/")
+    if len(path) > 1 and path.endswith("/"):
+        path = path[:-1]
+    q = sorted((k, v) for k, v in parse_qsl(u.query, keep_blank_values=True) if not TRACKING_PARAMS.match(k))
     return path + ("?" + urlencode(q) if q else "")
+
+
+def check_snapshot(url: str, signature: dict) -> None:
+    """요청 모델 검사용: URL을 풀 수 있고 signature가 스키마 Signature 모양인가. 아니면 ValueError(-> 422, 예전엔 500)."""
+    urlparse(url).port                                     # 깨진 IPv6/포트면 ValueError
+    try:
+        M.Signature(**{k: v for k, v in signature.items() if k in ("skeleton_hash", "features", "parts", "part_features")})
+    except Exception as e:  # noqa: BLE001
+        raise ValueError(f"bad signature: {str(e)[:200]}") from None
 
 
 TIER = {"same": "green", "uncertain": "yellow", "different": "yellow", "none": "red"}

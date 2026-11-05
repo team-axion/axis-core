@@ -17,16 +17,21 @@ import time
 from typing import Any, Callable, Optional
 
 from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from axis.serve.session import Guide, Sessions, decide, public_plan, view
-from axis.serve.store import entry_url, locate, make_plan, plan_src
+from axis.serve.store import check_snapshot, entry_url, locate, make_plan, plan_src
 
 
 class Snap(BaseModel):
     url: str = Field(max_length=4096)
     ui: dict[str, list[str]] = {}
     signature: dict[str, Any] = {}
+
+    @model_validator(mode="after")
+    def _valid(self):
+        check_snapshot(self.url, self.signature)
+        return self
 
 
 class NewReq(BaseModel):
@@ -70,8 +75,13 @@ class EventReq(TokReq):
     note: Optional[dict[str, Any]] = None
 
 
+class EndEvent(BaseModel):
+    step: dict[str, Any] = {}
+    note: Optional[dict[str, Any]] = None
+
+
 class EndReq(TokReq):
-    event: Optional[dict[str, Any]] = None
+    event: Optional[EndEvent] = None
 
 
 def ms(t0: float) -> float:
@@ -218,8 +228,8 @@ def router(sites: dict, events, sessions: Sessions, run_plan: Callable, log_even
     @r.post("/end")
     def end(req: EndReq):
         g = auth(req.token)
-        ev = req.event or {}
-        idx = log_event(g.sid, ev.get("step") or {}, ev.get("note")) if ev.get("step") else None
+        ev = req.event
+        idx = log_event(g.sid, ev.step, ev.note) if ev and ev.step else None
         sessions.drop(g.sid)
         return {"ok": True, "step_idx": idx}
 

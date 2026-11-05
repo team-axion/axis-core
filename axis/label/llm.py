@@ -39,6 +39,9 @@ MAX_ELEMS = 25
 MAX_KEY = 12
 _hangul = re.compile(r"[가-힣]")
 _irrev = re.compile(r"되돌릴 수 없|되돌릴수없|복구할 수 없|취소할 수 없")
+# 위험 행동에 '안전/되돌릴 수 있음'류 안내는 버린다: 확인 창 문구에 그대로 들어가서 경고를 흐린다(페이지 글이 프롬프트에 들어가므로
+# 유도될 수 있음, 리뷰 1)
+_reassure = re.compile(r"되돌릴 ?수 ?있|복구할 ?수 ?있|취소할 ?수 ?있|안전|걱정\s*(?:없|마)|바로 누르|undo|safe", re.I)
 
 
 @dataclass(frozen=True)
@@ -255,6 +258,9 @@ def check(text: str, keys: list[M.Action], max_ko: int) -> Parsed:
             hint = h[0] if h else None
             if hint and _irrev.search(hint) and a.risk.irreversible != "yes":
                 out.dropped.append(f"{a.action_id} 위험 표시 없는데 '되돌릴 수 없음' 안내: {hint}")
+                hint = None
+            if hint and key_kind(a) == "risky" and _reassure.search(hint):
+                out.dropped.append(f"{a.action_id} 위험 행동에 안심시키는 안내: {hint}")
                 hint = None
         out.actions[i] = {"goals": goals, "hint": hint}
     return out

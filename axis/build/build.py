@@ -9,7 +9,6 @@ import subprocess
 import time
 import urllib.error
 import urllib.request
-import urllib.robotparser
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from importlib.metadata import version as pkg_version
@@ -17,6 +16,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from . import forms as F
+from ..crawl import robots as RB
 from ._paths import ROOT, models
 from .browser import Browser
 from .explore import Config, Explorer
@@ -29,7 +29,8 @@ UA_NAME = "AXIS-builder"
 
 
 class Robots:
-    """robots.txt (Python urllib로 한 번 읽음). 꺼져 있거나 못 읽으면(404 등) 전부 허용."""
+    """robots.txt (한 번 읽음, axis.crawl.robots로 '*'/'$'/Allow 해석). 꺼져 있거나 못 읽으면(404 등) 전부 허용.
+    AXIS-builder 묶음(없으면 '*')과 '*' 묶음 둘 다 허용해야 연다."""
 
     def __init__(self, start_url: str, enabled: bool, log=print):
         self.enabled, self.rp, self.status = enabled, None, "off"
@@ -40,13 +41,12 @@ class Robots:
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA_NAME}), timeout=10) as r:
                 text = r.read().decode("utf-8", "replace")
-            self.rp = urllib.robotparser.RobotFileParser()
-            self.rp.parse(text.splitlines())
+            g = RB.parse(text)
+            self.rp = [RB.rules_for(g, UA_NAME), RB.rules_for(g, "*")]
             self.status = f"loaded {url}"
         except urllib.error.HTTPError as e:
             if e.code in (401, 403):          # urllib.robotparser.read()와 같은 해석: 접근 거부면 전부 금지
-                self.rp = urllib.robotparser.RobotFileParser()
-                self.rp.disallow_all = True
+                self.rp = [[(False, 1, RB._compile("/"))]]
                 self.status = f"HTTP {e.code} -> disallow all"
             else:
                 self.status = f"HTTP {e.code} -> allow all"
@@ -55,7 +55,7 @@ class Robots:
         log(f"[robots] {self.status}")
 
     def allowed(self, url: str) -> bool:
-        return self.rp is None or self.rp.can_fetch(UA_NAME, url) and self.rp.can_fetch("*", url)
+        return self.rp is None or all(RB.allowed(rules, url) for rules in self.rp)
 
 
 def git_info() -> tuple[str | None, bool | None]:

@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 import time
@@ -95,8 +96,11 @@ def main(argv=None) -> int:
     ap.add_argument("--llm-cache", help="LLM 캐시 디렉터리(기본 eval/cache/llm). 반복 실행마다 새 디렉터리 = 캐시 없이 다시 부름")
     ap.add_argument("--mutation", help="mini_admin 대신 바뀐 판(tests.fixtures.mini_admin_variants: rename|drop_orders|shift|faq)")
     ap.add_argument("--tag", default="", help="결과 meta에 남길 변형 이름(예: S0+L+R)")
+    ap.add_argument("--s1-prompt", default="s1-v3", choices=["s1-v3", "s1-v3n"],
+                    help="S1 프롬프트(기본 s1-v3 고정판, s1-v3n = TEST 정답 이름 예시를 뺀 민감도 확인판, docs/review-1.md)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
+    os.environ["AXIS_S1_PROMPT"] = a.s1_prompt            # runtime_llm을 읽기 전에(작업자 프로세스도 물려받음)
 
     files = [Path(p) for p in a.tasks] if a.tasks else [T.TASK_DIR / "mini_admin.jsonl", T.TASK_DIR / "shop_site.jsonl"]
     tasks = T.load_tasks(files)
