@@ -1,7 +1,9 @@
 """탐색 결과 → 스키마 모델 → 불변 버전 디렉터리.
 
 1. 템플릿 다시 계산: 탐색 중 템플릿은 그때까지 본 URL 기준이라, 끝에서 전체 URL로 다시 계산하고 같은
-   (url_template, ui_key)가 된 상태를 합친다(먼저 본 상태가 대표).
+   (url_template, ui_key, variant)가 된 상태를 합친다(먼저 본 상태가 대표).
+   variant(rev3 §3): 같은 (url_template, ui_key)에 내용 서명(폼 칸)이 2개 이상이면 군집마다 variant = 서명, 아니면 "".
+   컬렉션 항목 템플릿(묶음/슬롯 클릭으로 온 URL의 템플릿)은 서명과 상관없이 하나(variant "").
 2. ID는 전부 models.py 공식(state_id_of / element_key_of / action_id_of)으로. 같은 action_id가 두 번 나오면
    실제로 실행한 쪽(observed_n 큰 쪽)을 남긴다.
 3. in-place 쌍(A→B, B→A, 같은 url_template)은 reverse_action_id로 잇는다.
@@ -17,16 +19,24 @@ M = models
 
 
 def to_models(ex: Explorer) -> tuple[list, list, dict]:
+    nodes = sorted(ex.nodes.values(), key=lambda n: n.order)
+    coll = {ex.tm.template(u) for u in ex.coll_urls}
+    sigs: dict = {}
+    for n in nodes:
+        t = ex.tm.template(n.url)
+        sigs.setdefault((t, n.key[1]), set()).add("" if t in coll else n.csig)
     final: dict = {}
-    for n in sorted(ex.nodes.values(), key=lambda n: n.order):
-        final[n.key] = (ex.tm.template(n.url), n.key[1])
+    for n in nodes:
+        t = ex.tm.template(n.url)
+        final[n.key] = (t, n.key[1], n.csig if t not in coll and len(sigs[(t, n.key[1])]) > 1 else "")
     groups: dict = {}
-    for n in sorted(ex.nodes.values(), key=lambda n: n.order):
+    for n in nodes:
         groups.setdefault(final[n.key], []).append(n)
+    coll_merged = sum(len({n.csig for n in ns}) - 1 for (t, _, _), ns in groups.items() if t in coll)
     sid, states = {}, []
-    for (tmpl, uik), ns in groups.items():
+    for (tmpl, uik, variant), ns in groups.items():
         rep = ns[0]
-        state_id = M.state_id_of(tmpl, uik, "")
+        state_id = M.state_id_of(tmpl, uik, variant)
         for n in ns:
             sid[n.key] = state_id
         samples = []
@@ -34,7 +44,7 @@ def to_models(ex: Explorer) -> tuple[list, list, dict]:
             samples += [u for u in n.sample_urls if u not in samples]
         parts = rep.snap.signature.parts
         states.append(M.State(
-            state_id=state_id, url_template=tmpl, ui=rep.snap.ui, variant="",
+            state_id=state_id, url_template=tmpl, ui=rep.snap.ui, variant=variant,
             title=M.norm_ws(rep.snap.obs.get("title")) or tmpl, sample_urls=samples[:5],
             entry=any(n.entry for n in ns), signature=rep.snap.signature,
             observed_n=sum(n.observed_n for n in ns),
@@ -51,7 +61,8 @@ def to_models(ex: Explorer) -> tuple[list, list, dict]:
         ids.append(aid)
         a = M.Action(action_id=aid, src_state=src, dst_state=dst, dst_unknown_reason=e.reason if dst is None else None,
                      kind=e.kind, locator=e.locator, element_key=ek, param_slot=e.slot, risk=e.risk,
-                     observed_n=e.observed_n, region=e.region, stability=e.stability, dst_consistency=e.dst_consistency)
+                     observed_n=e.observed_n, region=e.region, stability=e.stability, dst_consistency=e.dst_consistency,
+                     note=e.note)
         if aid not in by_id or a.observed_n > by_id[aid][0].observed_n:
             by_id[aid] = (a, e)
     actions = []
@@ -72,7 +83,9 @@ def to_models(ex: Explorer) -> tuple[list, list, dict]:
         if obs_pairs.get(pair) == a.action_id and pair[::-1] in obs_pairs:
             a = a.model_copy(update={"reverse_action_id": obs_pairs[pair[::-1]]})
         out.append(a)
-    info = {"merged_states_on_final_templating": merged, "duplicate_action_ids_merged": len(ids) - len(by_id)}
+    info = {"merged_states_on_final_templating": merged, "duplicate_action_ids_merged": len(ids) - len(by_id),
+            "variant_split_templates": sorted({t for (t, _, v) in groups if v}),
+            "collection_templates": sorted(coll), "collection_signature_merges": coll_merged}
     return states, out, info
 
 

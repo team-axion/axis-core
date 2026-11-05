@@ -36,6 +36,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--block-media", action="store_true", help="abort image/media/font requests")
     ap.add_argument("--account-role", default="anon")
     ap.add_argument("--activate", action="store_true", help="write maps/<site>/ACTIVE if validation has 0 errors")
+    ap.add_argument("--page-budget-s", type=float, default=120, help="time budget for expanding one state")
+    ap.add_argument("--no-hover", dest="hover", action="store_false", help="do not probe hover menus")
+    ap.add_argument("--max-hovers", type=int, default=8, help="hover probes per state")
+    ap.add_argument("--scroll", type=int, default=3, help="infinite scroll: max scrolls per new state (0 = off)")
+    ap.add_argument("--no-frames", dest="frames", action="store_false", help="do not click inside same-origin iframes")
     ap.add_argument("--quiet", action="store_true", help="less progress output")
     a = ap.parse_args(argv)
     res = build_graph(a.url, a.site, a.out, depth=a.depth, max_states=a.max_states, max_clicks=a.max_clicks,
@@ -43,7 +48,8 @@ def main(argv: list[str] | None = None) -> int:
                       headless=a.headless, block_regex=a.block_regex, seed=a.seed, respect_robots=a.robots,
                       explore_search=a.explore_search, activate=a.activate, block_media=a.block_media,
                       max_wall_s=a.max_wall_s, max_page_loads=a.max_page_loads, quiet_ms=a.quiet_ms, max_wait_ms=a.max_wait_ms,
-                      account_role=a.account_role, log=(lambda *_: None) if a.quiet else print)
+                      account_role=a.account_role, page_budget_s=a.page_budget_s, hover=a.hover,
+                      max_hovers=a.max_hovers, scroll=a.scroll, frames=a.frames, log=(lambda *_: None) if a.quiet else print)
     print(summary(res))
     for e in res.metrics["validator_errors"]:
         print("ERROR", e)

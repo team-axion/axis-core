@@ -24,7 +24,7 @@ from .risk import RiskRules
 from .writer import to_models, write_version
 
 M = models
-TOOL_VERSION = "axis-builder/0.1"
+TOOL_VERSION = "axis-builder/0.1.1"   # v0.1 = builder-v01.md (settle, prefetch, hover, scroll, iframe, rev3)
 UA_NAME = "AXIS-builder"
 
 
@@ -83,7 +83,9 @@ async def abuild_graph(url: str, site: str, out: str | Path, *, depth: int = 2, 
                        headless: bool = True, block_regex: list[str] | None = None, seed: int = 0,
                        respect_robots: bool | None = None, explore_search: bool = False, activate: bool = False,
                        block_media: bool = False, max_wall_s: float = 1800, max_page_loads: int = 1000, quiet_ms: int = 500,
-                       max_wait_ms: int = 8000, account_role: str = "anon", log=print) -> BuildResult:
+                       max_wait_ms: int = 8000, account_role: str = "anon", page_budget_s: float = 120,
+                       hover: bool = True, max_hovers: int = 8, scroll: int = 3, frames: bool = True,
+                       log=print) -> BuildResult:
     from playwright.async_api import async_playwright
 
     t0 = time.monotonic()
@@ -91,7 +93,8 @@ async def abuild_graph(url: str, site: str, out: str | Path, *, depth: int = 2, 
     cfg = Config(depth=depth, max_states=max_states, max_clicks=max_clicks, loads=loads,
                  stability_threshold=stability_threshold, delay_ms=delay_ms, quiet_ms=quiet_ms,
                  max_wait_ms=max_wait_ms, max_wall_s=max_wall_s, max_page_loads=max_page_loads,
-                 explore_search=explore_search)
+                 explore_search=explore_search, page_budget_s=page_budget_s, hover=hover, max_hovers=max_hovers,
+                 scroll=scroll, frames=frames)
     rules = RiskRules(block_regex or [])
     robots = Robots(url, respect_robots, log)
     if not robots.allowed(url):
@@ -108,6 +111,11 @@ async def abuild_graph(url: str, site: str, out: str | Path, *, depth: int = 2, 
         finally:
             fp = dict(br.fingerprint)
             page_loads = br.page_loads
+            ex.c["doc_requests"] = br.doc_requests
+            ex.c["goto_loads"] = br.page_loads
+            ex.c["prefetch_requests_blocked"] = br.prefetch_blocked
+            for k, v in br.settle_stats.items():
+                ex.c[f"settle_{k}"] = v
             open_pages = len(br.ctx.pages)      # 1이어야 함 (팝업은 클릭마다 닫음)
             await br.close()
     if ex.cap_hits and status == "ok":
@@ -133,11 +141,12 @@ async def abuild_graph(url: str, site: str, out: str | Path, *, depth: int = 2, 
                                              f"python/{platform.python_version()}; ua={fp['user_agent']}"),
                                 browser=fp["browser"], viewport=fp["viewport"], locale=fp["locale"]),
                   account_role=account_role,
-                  build_cost=M.BuildCost(wall_s=wall, clicks=ex.c["clicks"], page_loads=page_loads, llm_calls=0),
+                  build_cost=M.BuildCost(wall_s=wall, clicks=ex.c["clicks"], page_loads=ex.c["doc_requests"], llm_calls=0),
                   build_status=status,
-                  notes=f"click-BFS v0 depth={depth}; warnings={len(ex.warnings)}; caps={sorted(ex.cap_hits)}")
+                  notes=f"click-BFS v0.1 depth={depth}; warnings={len(ex.warnings)}; caps={sorted(ex.cap_hits)}",
+                  schema_rev=M.SCHEMA_REV)
     metrics = {"version_id": vid, "build_status": status, "wall_s": wall, "clicks": ex.c["clicks"],
-               "page_loads": page_loads, "open_pages_at_end": open_pages, "cap_hits": sorted(ex.cap_hits), "counters": dict(ex.c),
+               "page_loads": ex.c["doc_requests"], "goto_loads": page_loads, "open_pages_at_end": open_pages, "cap_hits": sorted(ex.cap_hits), "counters": dict(ex.c),
                "volatile_regions": {s.state_id: s.volatile_regions for s in states if s.volatile_regions},
                **merge_info, "warnings": ex.warnings}
     vdir = write_version(Path(out), site, vid, man_kw, states, actions)

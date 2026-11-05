@@ -8,10 +8,13 @@ from __future__ import annotations
 import asyncio
 import json
 import time
+from collections import Counter
 from dataclasses import dataclass, field
 from urllib.parse import urlparse
 
-from ._paths import OBSERVER_JS, obs_stability
+from . import prefetch as PF
+from . import settle as ST
+from ._paths import OBSERVER_JS
 from .templates import origin_of
 
 VIEWPORT = {"width": 1280, "height": 900}   # axis.crawl.capture.new_context와 같음
@@ -38,11 +41,32 @@ def _json_call(js: str) -> str:
 EXTRAS_JS = """() => {
   const nodes = globalThis.__axisObsNodes || [];
   const forms = Array.from(document.forms);
+  // 호버로만 열리는 메뉴 후보: nav/header 안 링크·버튼인데 aria-expanded가 없고, aria-haspopup이 있거나
+  // 같은 li 안에 숨은(display none/visibility hidden/hidden) 링크 묶음이 있음 (CSS :hover, mouseenter 메뉴)
+  const hoverHint = (el) => {
+    if (!el.matches || !el.matches('a,button,[role=menuitem],[role=link],[role=button]') || el.hasAttribute('aria-expanded')) return false;
+    if (!el.closest('nav,header,[role=navigation],[role=menubar],[role=banner]')) return false;
+    const hp = el.getAttribute('aria-haspopup');
+    if (hp && hp !== 'false') return true;
+    const box = el.closest('li') || el.parentElement;
+    if (!box || box === document.body) return false;
+    for (const s of box.querySelectorAll('ul,ol,div,section,nav')) {
+      if (s.contains(el) || !s.querySelector('a[href],button')) continue;
+      const cs = getComputedStyle(s);
+      if (s.hidden || cs.display === 'none' || cs.visibility === 'hidden') return true;
+    }
+    return false;
+  };
   const info = nodes.map((el) => {
     const f = el.form || (el.closest ? el.closest('form') : null);
     const t = el.localName || '', ty = ((el.getAttribute && el.getAttribute('type')) || '').toLowerCase();
     const submit = !!f && ((t === 'button' && (ty === '' || ty === 'submit')) || (t === 'input' && (ty === 'submit' || ty === 'image')));
-    return { form: f ? forms.indexOf(f) : -1, submit };
+    // rev3: radio 묶음 키 (input name 속성 / radiogroup 이름. DOM 식별자, 사용자 값 아님)
+    let group = null;
+    if (ty === 'radio' && t === 'input') group = el.getAttribute('name') || null;
+    else if (el.getAttribute && el.getAttribute('role') === 'radio') {
+      const g = el.closest('[role=radiogroup]'); group = g ? (g.getAttribute('aria-label') || g.id || 'radiogroup') : null; }
+    return { form: f ? forms.indexOf(f) : -1, submit, group, hover: hoverHint(el) };
   });
   const fs = forms.map((f) => ({ method: (f.getAttribute('method') || 'get').toLowerCase(), action: Object.getOwnPropertyDescriptor(HTMLFormElement.prototype, 'action').get.call(f),
                                  search: f.getAttribute('role') === 'search' || !!f.querySelector('input[type=search]') }));
@@ -67,9 +91,12 @@ SLOT_JS = """([loc, k]) => { const f = (""" + OBSERVER_JS + """); const o = f({d
 @dataclass
 class Tracker:
     """요청/팝업/다이얼로그/응답 기록. 클릭 하나마다 reset()."""
-    inflight: set = field(default_factory=set)
+    inflight: dict = field(default_factory=dict)    # id(request) -> (시작 시각, path, xhr/fetch인가)
     last_net: float = field(default_factory=time.monotonic)
+    long_paths: set = field(default_factory=set)    # 롱폴링/폴링으로 본 path - 대기 계산에서 뺌 (settle.py)
+    starts: Counter = field(default_factory=Counter)  # 이번 대기 안에서 path별 요청 시작 수 (폴링 판정)
     nonget: list = field(default_factory=list)      # (method, url) - 전부 abort, 클릭 탓으로 볼 것만(같은 출처, beacon 아님)
+    nonget_nav: list = field(default_factory=list)  # 그중 최상위 문서 이동(POST 폼 제출 등) - post_navigation 판정
     nonget_other: list = field(default_factory=list)  # abort했지만 클릭 탓으로 안 봄 (분석 beacon, 다른 출처)
     offsite_nav: list = field(default_factory=list)  # 다른 출처로 가는 문서 이동 - abort
     websockets: list = field(default_factory=list)  # 웹소켓 - 서버에 연결 안 함
@@ -78,7 +105,7 @@ class Tracker:
     main_status: int | None = None
 
     def reset(self):
-        self.nonget, self.nonget_other, self.offsite_nav, self.websockets = [], [], [], []
+        self.nonget, self.nonget_nav, self.nonget_other, self.offsite_nav, self.websockets = [], [], [], [], []
         self.popups, self.dialogs, self.main_status = [], [], None
 
 
@@ -86,7 +113,11 @@ class Browser:
     def __init__(self, pw, headless: bool = True, block_media: bool = False):
         self.pw, self.headless, self.block_media = pw, headless, block_media
         self.t = Tracker()
-        self.page_loads = 0
+        self.page_loads = 0                # goto 횟수
+        self.doc_requests = 0              # 실제로 나간 문서 GET (최상위 + iframe + 새 탭 + 리다이렉트 hop). 서버 문서 hit와 같아야 함
+        self.prefetch_blocked = 0          # route에서 막은 prefetch/prerender 요청
+        self.known_noisy: dict[str, list[str]] = {}   # path -> 도는 영역 css (settle.py)
+        self.settle_stats = Counter()      # calls / timeouts / waited_ms / noisy_ignored
         self.origin: str | None = None     # 정하면 다른 출처 문서 이동을 막고, non-GET을 이 출처 기준으로 클릭 탓으로 봄
         self.background: set = set()       # 페이지를 열기만 해도 나가는 non-GET (method, path) - 분석 beacon 등
         self.json_mode = False             # Playwright 직렬화가 깨진 페이지를 만나면 True (call 참고)
@@ -96,7 +127,9 @@ class Browser:
         # service worker를 막아야 페이지 요청이 전부 route를 거친다 (SW가 처리한 요청은 route에 안 걸림)
         self.ctx = await self.browser.new_context(viewport=VIEWPORT, locale=LOCALE, accept_downloads=False,
                                                   service_workers="block")
+        await self.ctx.add_init_script(PF.GUARD_JS)       # speculation rules / link prefetch 끄기 (prefetch.py)
         await self.ctx.route("**/*", self._route)
+        self.ctx.on("request", self._ctx_request)
         await self.ctx.route_web_socket("**", self._ws)    # 서버에 연결 안 함 (웹소켓으로 상태를 바꾸는 앱 대비)
         self.ctx.on("page", self._on_page)
         self.page = await self.ctx.new_page()
@@ -129,15 +162,35 @@ class Browser:
     def _ws(self, ws):
         self.t.websockets.append(ws.url)
 
+    def _ctx_request(self, r):
+        """리다이렉트 hop은 route를 안 거친다(실측) → 여기서 센다."""
+        if r.redirected_from is not None and r.resource_type == "document" and r.method == "GET":
+            self.doc_requests += 1
+
     def _start(self, r):
         if r.resource_type in ("eventsource", "websocket"):   # 오래 열려 있는 연결은 대기 계산에서 뺌
             return
-        self.t.inflight.add(id(r))
+        path = urlparse(r.url).path
+        if path in self.t.long_paths:
+            return
+        self.t.starts[path] += 1
+        if r.resource_type in ("xhr", "fetch") and self.t.starts[path] > ST.POLL_N:
+            self.t.long_paths.add(path)                     # 한 번 대기 안에서 같은 path를 계속 부름 = 폴링
+            return
+        self.t.inflight[id(r)] = (time.monotonic(), path, r.resource_type in ("xhr", "fetch"))
         self.t.last_net = time.monotonic()
 
     def _done(self, r):
-        self.t.inflight.discard(id(r))
-        self.t.last_net = time.monotonic()
+        if self.t.inflight.pop(id(r), None) is not None:
+            self.t.last_net = time.monotonic()
+
+    def net_quiet(self, quiet_ms: int) -> bool:
+        now = time.monotonic()
+        for k, (t0, path, xf) in list(self.t.inflight.items()):
+            if xf and now - t0 > ST.LONG_MS / 1000:          # 롱폴링: 그 path는 앞으로도 뺌
+                self.t.long_paths.add(path)
+                del self.t.inflight[k]
+        return not self.t.inflight and now - self.t.last_net >= quiet_ms / 1000
 
     def _on_response(self, resp):
         if resp.request.is_navigation_request() and resp.frame == self.page.main_frame:
@@ -170,10 +223,15 @@ class Browser:
 
     async def _route(self, route):
         req = route.request
-        if req.method not in ("GET", "HEAD", "OPTIONS"):
+        if PF.is_prefetch(req.headers):
+            self.prefetch_blocked += 1
+            await route.abort()
+        elif req.method not in ("GET", "HEAD", "OPTIONS"):
             mine = self.origin is None or (origin_of(req.url) == self.origin and req.resource_type != "ping"
                                            and (req.method, urlparse(req.url).path) not in self.background)
             (self.t.nonget if mine else self.t.nonget_other).append((req.method, req.url))
+            if mine and req.is_navigation_request() and self._top(req):
+                self.t.nonget_nav.append((req.method, req.url))
             await route.abort()
         elif self.origin and req.is_navigation_request() and self._top(req) and origin_of(req.url) != self.origin:
             self.t.offsite_nav.append(req.url)
@@ -181,6 +239,8 @@ class Browser:
         elif self.block_media and req.resource_type in MEDIA:
             await route.abort()
         else:
+            if req.resource_type == "document" and req.method == "GET":
+                self.doc_requests += 1
             await route.continue_()
 
     async def call(self, js: str, arg=None):
@@ -201,25 +261,33 @@ class Browser:
 
     # ── 대기 / 이동 ──
     async def settle(self, quiet_ms: int = 500, max_ms: int = 8000) -> dict:
-        """wait-for-stability: 요청이 quiet_ms 동안 없고 DOM 변이가 quiet_ms 동안 없을 때까지, 최대 max_ms.
-        DOM 쪽(MutationObserver, observer/stability.py QUIET_JS)과 네트워크 쪽(진행 중 요청 수)을 동시에 기다린다."""
+        """wait-for-stability v0.1 (settle.py): DOM 변이(도는 영역 무시)와 네트워크(롱폴링/폴링 무시)가 quiet_ms 동안
+        조용할 때까지, 최대 max_ms. 둘을 동시에 기다린다. 찾은 도는 영역은 path별로 기억해서 다음 대기에 처음부터 뺀다."""
         t0 = time.monotonic()
         left = lambda: max(0.0, max_ms / 1000 - (time.monotonic() - t0))  # noqa: E731
-        net_quiet = lambda: not self.t.inflight and time.monotonic() - self.t.last_net >= quiet_ms / 1000  # noqa: E731
+        self.t.starts.clear()
         while left() > 0:
             try:
                 await self.page.wait_for_load_state("domcontentloaded", timeout=max(1, left() * 1000))
-                js = asyncio.ensure_future(self.call(obs_stability.QUIET_JS, [quiet_ms, max(quiet_ms, int(left() * 1000))]))
-                while left() > 0 and not net_quiet():
+                path = urlparse(self.page.url).path
+                js = asyncio.ensure_future(self.call(ST.SETTLE_JS, [quiet_ms, max(quiet_ms, int(left() * 1000)),
+                                                                    self.known_noisy.get(path, []), ST.MAX_NOISY_DESC]))
+                while left() > 0 and not self.net_quiet(quiet_ms):
                     await asyncio.sleep(0.05)
                 r = await js
-                if not net_quiet() and left() > 0:
+                if not self.net_quiet(quiet_ms) and left() > 0:
                     continue
+                if r.get("noisy"):
+                    known = self.known_noisy.setdefault(path, [])
+                    known += [c for c in r["noisy"] if c not in known][:max(0, ST.KNOWN_PER_PATH - len(known))]
                 r["waited_ms"] = int((time.monotonic() - t0) * 1000)
                 r["timed_out"] = r["timed_out"] or left() <= 0
+                self.settle_stats.update(calls=1, timeouts=int(r["timed_out"]), waited_ms=r["waited_ms"],
+                                         ignored_mutations=int(r.get("ignored") or 0))
                 return r
             except Exception:  # noqa: BLE001 - 대기 중 페이지 이동(컨텍스트 파괴) → 다시 기다림
                 await asyncio.sleep(0.05)
+        self.settle_stats.update(calls=1, timeouts=1, waited_ms=max_ms)
         return {"waited_ms": max_ms, "mutations": None, "timed_out": True}
 
     async def goto(self, url: str, quiet_ms: int, max_ms: int) -> int | None:
@@ -251,5 +319,17 @@ class Browser:
             r = await self.call(RESOLVE_JS, loc)
         if r.get("index") is None:
             return None, r
-        h = await self.page.evaluate_handle(NODE_JS, r["index"])
+        fp = loc.get("frame_path") or []
+        if not fp:
+            h = await self.page.evaluate_handle(NODE_JS, r["index"])
+            return h.as_element(), r
+        # iframe 안 요소: 핸들을 그 프레임 컨텍스트에서 만들어야 Playwright가 좌표를 맞게 잡는다(최상위에서 만든 핸들은
+        # 클릭이 TimeoutError, 로컬 실측). 관측기 노드 목록은 최상위 창에 있으니 window.top에서 꺼낸다(같은 출처만).
+        fr = self.page.main_frame
+        for css in fp:
+            fe = await fr.query_selector(css)
+            fr = await fe.content_frame() if fe else None
+            if fr is None:
+                return None, {**r, "index": None, "via": "frame_miss"}
+        h = await fr.evaluate_handle("(i) => window.top.__axisObsNodes[i] || null", r["index"])
         return h.as_element(), r

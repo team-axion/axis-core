@@ -30,9 +30,10 @@ class FormPlan:
         return next((f for f in self.fields if f.get("value_kind") == "search_query" or f.get("role") == "searchbox"), None)
 
 
-def usable(el: dict) -> bool:
+def usable(el: dict, frames: bool = False) -> bool:
+    """frames=True: 같은 출처 iframe 안 요소도 (클릭 후보만. 폼 입력/제출은 iframe 밖에서만 = iframe은 읽기 전용)."""
     v = el["vis"]
-    return (v.get("ax_included") and v.get("visible") and not v.get("covered") and not el.get("frame_path")
+    return (v.get("ax_included") and v.get("visible") and not v.get("covered") and (frames or not el.get("frame_path"))
             and not (el.get("states") or {}).get("disabled"))
 
 
@@ -75,8 +76,9 @@ def field_action(el: dict, taken: set[str]) -> tuple[str, "M.ParamSlot"]:
     req = bool(st.get("required")) or vk == "search_query"
     if role in ("checkbox", "switch"):
         return "select", M.ParamSlot(name=name, source="option", value_kind="enum", required=req, options=["checked", "unchecked"])
-    if role == "radio":
-        return "select", M.ParamSlot(name=name, source="option", value_kind="enum", required=req, options=[M.norm_ws(el.get("name")) or "on"])
+    if role == "radio":    # rev3 §2.4: 버튼마다 행동 하나, options=[자기 이름], group = 묶음 키
+        return "select", M.ParamSlot(name=name, source="option", value_kind="enum", required=req,
+                                     options=[M.norm_ws(el.get("name")) or "on"], group=el.get("group") or None)
     if role in ("combobox", "listbox", "slider") and el.get("options"):
         return "select", M.ParamSlot(name=name, source="option", value_kind="enum", required=req, options=el["options"])
     if vk == "enum":

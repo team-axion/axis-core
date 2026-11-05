@@ -6,7 +6,15 @@
   단 in-place 결과(모달/메뉴/탭)는 상태마다 다르므로 복사하지 않고 dst=null(not_executed_budget)로 둔다.
 - 같은 구조 형제 3개 이상(같은 role+마스킹 이름, 또는 같은 href 템플릿의 링크) → 최대 2개만 눌러 보고 collection_item 행동 하나.
 - 불안정 요소(N회 로드 기준)는 영역 슬롯 하나로 접거나 버린다(stability.py).
-- 상태 도달: URL로 바로 열 수 있으면 goto, 아니면 부모에서 클릭 재생(관측기 resolve). 도착은 키로 확인.
+- 상태 도달: URL로 바로 열 수 있으면 goto, 아니면 부모에서 클릭/호버 재생(관측기 resolve). 도착은 키로 확인.
+
+v0.1 (2026-11-06, docs/builder-v01.md):
+- 상태 키 = (url_template, ui_key, 내용 서명). 내용 서명 = 보이는 폼 칸(rev3 §3 variant 규칙). 같은 URL 템플릿의 다른
+  화면(/account/login vs register)을 따로 탐색한다. 묶음/슬롯으로 들어간 템플릿(컬렉션 항목)은 서명을 ""로 둔다.
+- 호버 메뉴: nav/header 안 호버 후보에 마우스를 올려 새로 보이는 요소가 있으면 in-place 상태(ui.expanded에 'hover:…').
+- 무한 스크롤: URL로 열리는 새 상태에서 끝까지 스크롤(최대 cfg.scroll번), 붙은 요소는 묶음/슬롯으로만 접는다.
+- 같은 출처 iframe 안 링크/버튼도 누른다(입력·제출은 안 함). iframe 안 이동은 self-loop + note.
+- 상태당 시간 예산(page_budget_s), dst 모름 사유 rev3(inferred_inplace/click_failed/new_tab/post_navigation/robots), Action.note.
 """
 from __future__ import annotations
 
@@ -21,13 +29,15 @@ from ..crawl.urls import normalize, page_key
 from . import forms as F
 from . import risk as R
 from ._paths import models, obs_stability
-from .snapshot import Snap, flags, loc_json, locator_of, slot_locator
+from . import prefetch as PF
+from .snapshot import Snap, content_sig, flags, loc_json, locator_of, slot_locator
 from .stability import StabInfo, ekey, inherit, measure
 from .templates import Templater, origin_of, path_query
 
 M = models
 CLICK_ROLES = {"link", "button", "tab", "menuitem", "menuitemcheckbox", "menuitemradio", "treeitem", None}
-Key = tuple  # (url_template, ui_key)
+Key = tuple  # (url_template, ui_key, 내용 서명)
+HOVER_ROLES = {"link", "button", "menuitem", None}
 
 
 @dataclass
@@ -43,6 +53,11 @@ class Config:
     max_wall_s: float = 1800
     max_page_loads: int = 1000
     explore_search: bool = False
+    page_budget_s: float = 120       # 상태 하나를 펼치는 데 쓰는 시간 상한 (넘으면 남은 후보는 not_executed_budget)
+    hover: bool = True               # 호버 메뉴 탐색
+    max_hovers: int = 8              # 상태당 호버 시도 상한
+    scroll: int = 3                  # 무한 스크롤: 새 상태당 끝까지 스크롤 횟수 상한 (0 = 끔)
+    frames: bool = True              # 같은 출처 iframe 안 요소 클릭
 
 
 @dataclass
@@ -58,6 +73,13 @@ class Node:
     via: tuple | None = None          # (부모 키, locator dict, pick) - URL로 못 열 때 재생
     sample_urls: list = field(default_factory=list)
     observed_n: int = 1
+    csig: str = ""                    # 내용 서명 (첫 관측)
+    scroll_snap: Snap | None = None   # 스크롤 뒤 관측 (붙은 요소 포함) - 후보는 이것으로
+    appended: set = field(default_factory=set)   # 스크롤로 붙은 요소의 ekey
+
+    @property
+    def cands_snap(self) -> Snap:
+        return self.scroll_snap or self.snap
 
 
 @dataclass
@@ -74,11 +96,12 @@ class Edge:
     stability: "M.Stability | None"
     requires: list = field(default_factory=list)     # Edge 인덱스
     dst_consistency: float | None = None
+    note: str | None = None
 
 
 @dataclass
 class Outcome:
-    kind: str                # nav | inplace | noop | null
+    kind: str                # nav | inplace | noop | frame | null
     dst: Key | None
     reason: str | None
     risk: "M.Risk"
@@ -127,7 +150,9 @@ class Explorer:
         self.nodes: dict[Key, Node] = {}
         self.edges: list[Edge] = []
         self.outcomes: dict[str, Outcome] = {}
-        self.risky_names: set[str] = set()
+        self.risky_names: dict[str, str] = {}   # role|마스킹 이름 -> 사유 (not_executed_risky | post_navigation)
+        self.coll_urls: set[str] = set()        # 묶음/슬롯 클릭으로 도착한 URL (컬렉션 항목 템플릿 판정)
+        self._doc_origin = None                 # 마지막으로 본 문서의 timeOrigin (prefetch 확인)
         self.c = Counter()               # 지표 카운터
         self.cap_hits: set[str] = set()
         self.warnings: list[str] = []
@@ -144,8 +169,9 @@ class Explorer:
             return "max_clicks"
         if time.monotonic() - self.t0 > self.cfg.max_wall_s:
             return "max_wall_s"
-        # 클릭 하나의 최악 비용 = 클릭 이동 1 + 새 상태 로드 max(1, loads-1) + 복귀 1. 클릭도 페이지 로드로 센다(보수적)
-        if self.br.page_loads + self.c["clicks"] + max(1, self.cfg.loads - 1) + 2 > self.cfg.max_page_loads:
+        # 실제 문서 요청 수(browser.doc_requests: goto + 클릭 이동 + iframe + 리다이렉트 hop + 새 탭)에
+        # 클릭 하나의 최악 비용(클릭 이동 1 + 새 상태 로드 max(1, loads-1) + 복귀 1)을 더해 상한을 넘으면 멈춤
+        if self.br.doc_requests + max(1, self.cfg.loads - 1) + 2 > self.cfg.max_page_loads:
             return "max_page_loads"
         return None
 
@@ -160,11 +186,35 @@ class Explorer:
     async def snapshot(self) -> Snap:
         obs, extras = await self.br.observe()
         url = self.br.page.url
+        await self.check_prefetch()
         return Snap(url=url, obs=obs, extras=extras, template=self.tm.template(url))
+
+    async def check_prefetch(self):
+        """문서마다 한 번: prefetch로 받은 문서인가(빌더가 못 센 요청) + 막은 규칙 수 (prefetch.py)."""
+        try:
+            t_origin, dtype, blocked = __import__("json").loads(await self.br.page.evaluate(PF.NAV_JS))
+        except Exception:  # noqa: BLE001
+            return
+        if t_origin == self._doc_origin:
+            return
+        self._doc_origin = t_origin
+        self.c["prefetch_rules_neutralized"] += int(blocked or 0)
+        if dtype in ("navigational-prefetch", "prefetch", "prerender"):
+            self.c["prefetch_navs"] += 1          # route 밖에서 받은 문서: 한 번 더 센다
+            self.br.doc_requests += 1
+            self.warn(f"W_PREFETCH_NAV {path_query(self.br.page.url)} was served by {dtype} (not neutralized)")
+
+    def is_coll(self, tmpl: str) -> bool:
+        return any(self.tm.template(u, add=False) == tmpl for u in self.coll_urls)
+
+    def key_of(self, snap: Snap) -> Key:
+        """상태 키. 컬렉션 항목 템플릿이면 내용 서명을 안 쓴다(항목마다 옵션이 달라도 같은 화면, rev3 §3)."""
+        return (snap.template, snap.ui.key(), "" if self.is_coll(snap.template) else content_sig(snap.obs))
 
     def curkey(self, node: Node) -> Key:
         """노드의 지금 템플릿 기준 키 (형제 URL을 더 보면 템플릿이 일반화될 수 있음: /products/a → /products/*)."""
-        return (self.tm.template(node.url), node.key[1])
+        t = self.tm.template(node.url)
+        return (t, node.key[1], "" if self.is_coll(t) else node.csig)
 
     def find(self, key: Key) -> Node | None:
         return self.nodes.get(key) or next((n for n in self.nodes.values() if self.curkey(n) == key), None)
@@ -184,14 +234,20 @@ class Explorer:
         return M.Stability(loads=node.stab.loads, seen=min(node.stab.loads, node.stab.seen.get(ekey(el), node.stab.loads)))
 
     def add_edge(self, node: Node, kind: str, loc, slot, dst, reason, risk, observed_n, el, stab, **kw) -> int:
+        if kw.get("note"):
+            kw["note"] = kw["note"][:300]
         self.edges.append(Edge(node.key, kind, loc, slot, dst, None if dst is not None else reason, risk, observed_n,
                                el.get("region"), stab, **kw))
         return len(self.edges) - 1
 
     # ───────── 상태 등록 / 도달 ─────────
-    async def arrive(self, snap: Snap, parent: Node | None, via: tuple | None, entry: bool = False) -> Key | None:
-        """지금 페이지(snap)를 상태로. 새 상태면 N회 로드로 안정성 측정 + URL 도달 가능 여부 확인."""
-        key = snap.key
+    async def arrive(self, snap: Snap, parent: Node | None, via: tuple | None, entry: bool = False,
+                     coll: bool = False) -> Key | None:
+        """지금 페이지(snap)를 상태로. 새 상태면 N회 로드로 안정성 측정 + URL 도달 가능 여부 확인 + 무한 스크롤 확인.
+        coll=True: 묶음/슬롯 클릭으로 온 페이지(컬렉션 항목) → 그 템플릿은 내용 서명으로 안 가름."""
+        if coll and via is None:
+            self.coll_urls.add(snap.url)
+        key = self.key_of(snap)
         n = self.find(key)
         if n is not None:
             n.observed_n += 1
@@ -210,27 +266,68 @@ class Explorer:
             self.cap_hits.add("max_states")
             return None
         snaps = [snap.obs]
-        reachable = entry
+        reachable, reloaded = entry, False
         need = max(1, self.cfg.loads - 1)
         for i in range(need):
             await self.goto(snap.url)
             s2 = await self.snapshot()
-            if s2.key != key:
+            if self.key_of(s2) != key:
                 break
-            reachable = True
+            reachable = reloaded = True
             if len(snaps) < self.cfg.loads:
                 snaps.append(s2.obs)
         thr = self.cfg.stability_threshold
         stab = measure(snaps, thr) if reachable or parent is None else inherit(snap.obs, parent.stab, thr)
         node = Node(key, snap.url, snap, stab, 0 if parent is None else parent.depth + 1, len(self.nodes), entry,
-                    reachable, via, [path_query(snap.url)])
+                    reachable, via, [path_query(snap.url)], csig=content_sig(snap.obs))
         self.nodes[key] = node
         self.at = key if reachable else None
+        if reloaded and self.cfg.scroll > 0:     # 지금 페이지 = 방금 새로 로드한 이 상태
+            await self.scroll_probe(node)
         if stab.volatile:
             self.c["volatile_regions"] += len(stab.volatile)
         self.log(f"  + state #{node.order} d{node.depth} {key[0]} [{key[1]}] reachable={reachable} "
                  f"loads={len(snaps)} volatile={stab.volatile}")
         return key
+
+    async def scroll_probe(self, node: Node) -> None:
+        """무한 스크롤: 끝까지 스크롤 → 대기, 문서 높이가 안 늘면 멈춤(최대 cfg.scroll번). 새로 붙은 요소가 있으면
+        그 관측을 후보용으로 쓴다(붙은 요소는 묶음/슬롯으로만 접힘, candidates). 문서 요청은 안 늘어남(fetch만)."""
+        h0 = await self.br.page.evaluate("() => document.documentElement.scrollHeight")
+        n = 0
+        for _ in range(self.cfg.scroll):
+            await self.br.page.evaluate("() => window.scrollTo(0, document.documentElement.scrollHeight)")
+            await self.br.settle(self.cfg.quiet_ms, self.cfg.max_wait_ms)
+            h1 = await self.br.page.evaluate("() => document.documentElement.scrollHeight")
+            if h1 <= h0:
+                break
+            h0, n = h1, n + 1
+        if n == 0:
+            return
+        s3 = await self.snapshot()
+        await self.br.page.evaluate("() => window.scrollTo(0, 0)")
+        if self.key_of(s3) != node.key:
+            self.warn(f"W_SCROLL_CHANGED_STATE {node.key[0]}: scrolling changed the state key; ignored")
+            self.at = None
+            return
+        before = {ekey(e) for e in node.snap.elements if e["vis"]["ax_included"]}
+        node.appended = {ekey(e) for e in s3.elements if e["vis"]["ax_included"] and ekey(e) not in before}
+        if node.appended:
+            node.scroll_snap = s3
+            self.c["scroll_states"] += 1
+            self.c["scroll_appended"] += len(node.appended)
+            self.log(f"  ~ infinite scroll {node.key[0]}: {n} scrolls, +{len(node.appended)} elements")
+
+    @staticmethod
+    def hover_label(el: dict) -> str:
+        return f"{M.HOVER_PREFIX}{el.get('role') or 'clickable'}:{M.norm_ws(el.get('name'))}"
+
+    async def hover_snapshot(self, label: str | None) -> Snap:
+        """호버 뒤 관측. label이 있으면(관측기 ui가 안 바뀌는 메뉴, aria-expanded 없음) ui.expanded에 'hover:…'를 더한다."""
+        s = await self.snapshot()
+        if label and label not in s.obs["ui"]["expanded"]:
+            s.obs["ui"]["expanded"] = list(s.obs["ui"]["expanded"]) + [label]
+        return s
 
     async def reach(self, node: Node, guard: int = 0) -> bool:
         if self.at == node.key:
@@ -240,10 +337,10 @@ class Explorer:
         if node.url_reachable:
             await self.goto(node.url)
             s = await self.snapshot()
-            if s.key == self.curkey(node):
+            if self.key_of(s) == self.curkey(node):
                 self.at = node.key
                 return True
-            self.warn(f"W_REACH_MISMATCH goto {path_query(node.url)} gave {s.key}, expected {self.curkey(node)}")
+            self.warn(f"W_REACH_MISMATCH goto {path_query(node.url)} gave {self.key_of(s)}, expected {self.curkey(node)}")
             return False
         if not node.via or not await self.reach(self.nodes[node.via[0]], guard + 1):
             return False
@@ -251,17 +348,18 @@ class Explorer:
         if h is None or self.refuse(r.get("el")):
             self.warn(f"W_REPLAY_MISS {node.key}: locator not resolved or resolved to a refused element")
             return False
+        hover = len(node.via) > 3 and node.via[3] == "hover"
         await self.pause()
         try:
-            await h.click(timeout=5000)
+            await (h.hover(timeout=5000) if hover else h.click(timeout=5000))
         except Exception as e:  # noqa: BLE001
             self.warn(f"W_REPLAY_CLICK {node.key}: {type(e).__name__}")
             return False
         await self.br.settle(self.cfg.quiet_ms, self.cfg.max_wait_ms)
-        s = await self.snapshot()
+        s = await (self.hover_snapshot(node.via[4]) if hover else self.snapshot())
         self.at = None
-        if s.key != self.curkey(node):
-            self.warn(f"W_REPLAY_MISMATCH replay gave {s.key}, expected {self.curkey(node)}")
+        if self.key_of(s) != self.curkey(node):
+            self.warn(f"W_REPLAY_MISMATCH replay gave {self.key_of(s)}, expected {self.curkey(node)}")
             return False
         self.at = node.key
         return True
@@ -277,7 +375,7 @@ class Explorer:
         if h.startswith(("http://", "https://")) and origin_of(h) != self.origin:
             return "off_site", f"resolved element links off-site ({origin_of(h)})"
         if h and not self.robots.allowed(h):
-            return "not_executed_budget", "robots.txt disallow"
+            return "robots", "robots.txt disallow"
         return None
 
     # ───────── 실행 ─────────
@@ -293,6 +391,8 @@ class Explorer:
         if not snap.integrity_ok:
             raise RuntimeError("observer integrity check failed on start page")
         k = await self.arrive(snap, None, None, entry=True)
+        if k is None:
+            raise RuntimeError("start page not registered")
         q = deque([k])
         while q:
             node = self.nodes[q.popleft()]
@@ -303,9 +403,10 @@ class Explorer:
                      f"clicks={self.c['clicks']} loads={self.br.page_loads}")
 
     def candidates(self, node: Node) -> list[Cand]:
-        snap, st = node.snap, node.stab
-        els = [e for e in snap.elements if F.usable(e) and e.get("role") in CLICK_ROLES and not snap.extra(e)["submit"]]
-        concrete, slots = [], {}
+        snap, st = node.cands_snap, node.stab
+        els = [e for e in snap.elements if F.usable(e, self.cfg.frames) and e.get("role") in CLICK_ROLES
+               and not snap.extra(e)["submit"]]
+        concrete, slots, scrolled = [], {}, []
         for e in els:     # 템플릿 계산에 쓰는 URL 집합에는 안정(구체) 요소의 href만 (피드 무작위 링크가 템플릿을 흔들지 않게)
             if e.get("href") and st.decision.get(ekey(e), "concrete") == "concrete":
                 self.tm.add(e["href"])
@@ -315,6 +416,10 @@ class Explorer:
         slot_tmpls = {(st.slot_region(e.get("region")), e.get("role"), self.href_info(e, snap.url)[1]) for e in els
                       if st.decision.get(ekey(e)) == "collapse" and e.get("href")}
         for e in els:
+            if ekey(e) in node.appended:        # 스크롤로 붙은 요소: 구체 행동 안 만듦, 묶음에만 (아래)
+                if id(e) not in offsite:
+                    scrolled.append(e)
+                continue
             d = st.decision.get(ekey(e), "concrete")
             sr = st.slot_region(e.get("region"))
             if d == "concrete" and sr in st.volatile and e.get("href") and \
@@ -343,7 +448,8 @@ class Explorer:
             out.append(Cand("slot", members, f"slot|{reg}|{members[0].get('role')}|{nm}", nm, st.slot_seen.get(reg)))
         # 같은 구조 형제 3개 이상 묶기
         by_name, by_href = {}, {}
-        for e in concrete:
+        pool = concrete + scrolled      # 붙은 요소는 처음 요소와 같은 묶음이 될 수 있음 (무한 스크롤 목록)
+        for e in pool:
             if id(e) not in offsite:
                 by_name.setdefault((e["ctx"], e.get("role"), e["name_masked"]), []).append(e)
         grouped = set()
@@ -355,8 +461,11 @@ class Explorer:
                 out.append(Cand("group", members, f"group|{ctx}|{role}|{nm}", slot,
                                 max(st.seen.get(ekey(m), st.loads) for m in members)))
                 grouped |= {id(m) for m in members}
-        for e in concrete:
+        for e in pool:
             kind, tmpl = self.href_info(e, snap.url)
+            if ekey(e) in node.appended and kind == "same":
+                self.tm.add(e["href"])
+                kind, tmpl = self.href_info(e, snap.url)
             if id(e) not in grouped and kind == "same" and "*" in tmpl:
                 by_href.setdefault((e["ctx"], e.get("role"), tmpl), []).append(e)
         for (ctx, role, tmpl), members in by_href.items():
@@ -366,6 +475,17 @@ class Explorer:
                 out.append(Cand("group", members, f"group|{ctx}|{role}|href:{tmpl}", slot,
                                 max(st.seen.get(ekey(m), st.loads) for m in members)))
                 grouped |= {id(m) for m in members}
+        # 묶음이 안 된 붙은 요소: 같은 영역+role 2개 이상이면 슬롯 하나, 아니면 버림 (새로 로드하면 없는 요소라 못 누름)
+        rest: dict = {}
+        for e in scrolled:
+            if id(e) not in grouped:
+                rest.setdefault((e.get("region") or "page", e.get("role")), []).append(e)
+        for (reg, role), members in rest.items():
+            if len(members) >= 2:
+                nm = name_for(_slug(reg.split(">")[-1].split(":", 1)[-1]) + "_scroll_item")
+                out.append(Cand("slot", members, f"scroll|{reg}|{role}|{nm}", nm, 1))
+            else:
+                self.c["scroll_dropped"] += len(members)
         for e in concrete:
             if id(e) not in grouped:
                 kind, tmpl = self.href_info(e, snap.url)
@@ -378,13 +498,31 @@ class Explorer:
             return locator_of(c.els[0])
         loc = slot_locator(c.els[0])
         loc.css = _group_css([e.get("css") or "" for e in c.els])
+        sps = [e.get("shadow_path") or [] for e in c.els]
+        if any(sps) and len({len(x) for x in sps}) == 1:      # 단계마다 묶음 css (호스트 nth만 지움)
+            loc.shadow_path = [_group_css(list(col)) or col[0] for col in zip(*sps)]
         return loc
 
     async def expand(self, node: Node, click_ok: bool) -> None:
-        """후보 하나가 Playwright 예외를 내도 빌드 전체를 멈추지 않는다(그 후보의 행동만 빠지고 경고)."""
-        for c in self.candidates(node):
+        """후보 하나가 Playwright 예외를 내도 빌드 전체를 멈추지 않는다(그 후보의 행동만 빠지고 경고).
+        상태당 시간 예산(page_budget_s)을 넘으면 남은 후보는 실행하지 않는다(not_executed_budget, cap page_budget)."""
+        t0 = time.monotonic()
+        over = lambda: time.monotonic() - t0 > self.cfg.page_budget_s  # noqa: E731
+        if click_ok and self.cfg.hover:
             try:
-                await self.handle(node, c, click_ok)
+                await self.do_hovers(node, over)
+            except Exception as e:  # noqa: BLE001
+                self.c["candidate_errors"] += 1
+                self.at = None
+                self.warn(f"W_HOVER_ERROR {node.key[0]}: {type(e).__name__}: {str(e)[:100]}")
+        for c in self.candidates(node):
+            ok = click_ok
+            if click_ok and over():
+                self.cap_hits.add("page_budget")
+                self.c["page_budget_skipped"] += 1
+                ok = False
+            try:
+                await self.handle(node, c, ok)
             except Exception as e:  # noqa: BLE001
                 self.c["candidate_errors"] += 1
                 self.at = None
@@ -410,7 +548,8 @@ class Explorer:
             self.c["skipped_risky"] += 1
             r = R.risky(hit) if hit else R.M.Risk(irreversible="yes", reason="같은 role+이름 요소가 non-GET 요청을 보냈음",
                                                     evidence=[R.ev("network", f"same role+name as an element that fired non-GET ({role_name})")])
-            add(None, "not_executed_risky", r, 0)
+            add(None, "not_executed_risky" if hit else self.risky_names[role_name], r, 0,
+                note=None if hit else "not clicked: same role+name fired non-GET elsewhere")
             return
         hkind, _ = self.href_info(el, node.snap.url)
         if hkind == "off" and c.kind == "el":
@@ -422,17 +561,17 @@ class Explorer:
             oc = self.outcomes[c.ident]
             self.c["inferred"] += 1
             if oc.kind == "nav" and hkind == "same":
-                add(oc.dst, None, oc.risk, 0)
+                add(oc.dst, None, oc.risk, 0, note="inferred: same element (href) clicked in another state")
             elif oc.kind == "nav":      # href 없는 이동 버튼(JS "다음" 등): 상태마다 갈 곳이 다를 수 있어 복사 안 함
                 self.c["nav_nohref_not_repeated"] += 1
-                add(None, "not_executed_budget", oc.risk, 0)
-            elif oc.kind == "noop":
-                add(node.key, None, oc.risk, 0)
+                add(None, "not_executed_budget", oc.risk, 0, note="navigating button without href: not repeated per state")
+            elif oc.kind in ("noop", "frame"):
+                add(node.key, None, oc.risk, 0, note="inferred: no observable change in another state (self-loop)")
             elif oc.kind == "inplace":
                 self.c["inplace_not_repeated"] += 1
-                add(None, "not_executed_budget", oc.risk, 0)
+                add(None, "inferred_inplace", oc.risk, 0, note="in-place result (menu/modal/tab) not copied")
             else:
-                add(None, oc.reason, oc.risk, 0)
+                add(None, oc.reason, oc.risk, 0, note="inferred: same failure as in another state")
             return
         unk = R.unknown("실행 안 함 (예산/깊이)", R.ev("label_regex", R.NO_MATCH))
         if not click_ok:
@@ -446,16 +585,17 @@ class Explorer:
             return
         if hkind == "same" and not self.robots.allowed(el["href"]):
             self.c["robots_skipped"] += 1
-            add(None, "not_executed_budget", R.unknown("robots.txt가 막음", R.ev("observed", "robots.txt disallow")), 0)
+            add(None, "robots", R.unknown("robots.txt가 막음", R.ev("observed", "robots.txt disallow")), 0)
             return
         results = []
         for k in range(1 if c.kind == "el" else min(2, len(c.els))):
             if not await self.reach(node):
                 self.warn(f"W_CANNOT_RESTORE {node.key}; skipping {c.ident[:80]}")
                 break
-            results.append(await self.click(node, loc_json(loc), k, hkind != "anchor" and hkind != ""))
+            results.append(await self.click(node, loc_json(loc), k, hkind != "anchor" and hkind != "", coll=c.kind != "el"))
             if results[-1].nonget or results[-1].dialogs or results[-1].refused:
-                self.risky_names.add(role_name)
+                self.risky_names.setdefault(role_name, "post_navigation" if results[-1].reason == "post_navigation"
+                                            else "not_executed_risky")
                 break
         if not results:
             add(None, "error", unk, 0)
@@ -469,19 +609,27 @@ class Explorer:
         elif first.dialogs:
             rk = M.Risk(irreversible="yes", reason="누르면 확인 창이 뜸 (빌더가 취소함)",
                         evidence=[R.ev("confirm_dialog", f"{d[0]}: {d[1]}") for d in first.dialogs[:2]] + [R.ev("label_regex", R.NO_MATCH)])
-        elif first.reason in ("error", "timeout", "nondeterministic"):
+        elif first.reason in ("error", "timeout", "nondeterministic", "click_failed"):
             rk = R.unknown(f"클릭 실패 ({first.reason}) {first.note}".strip(), R.ev("label_regex", R.NO_MATCH))
         else:
-            rk = R.safe_observed(first.note or "no non-GET request", R.NO_MATCH)
+            rk = R.safe_observed("GET only" if not first.dialogs else f"dialog dismissed: {first.dialogs[0][0]}", R.NO_MATCH)
         same = sum((r.dst, r.reason) == (first.dst, first.reason) for r in results)
-        add(first.dst, first.reason, rk, len(results), dst_consistency=round(same / len(results), 4) if len(results) > 1 else None)
+        note = first.note
+        if c.kind != "el" and any(ekey(e) in node.appended for e in c.els):
+            note = ((note + "; ") if note else "") + (f"infinite scroll: {sum(ekey(e) in node.appended for e in c.els)} "
+                                                       f"of {len(c.els)} items appended by scrolling")
+        add(first.dst, first.reason, rk, len(results), dst_consistency=round(same / len(results), 4) if len(results) > 1 else None,
+            note=note or None)
         self.outcomes[c.ident] = Outcome(first.kind, first.dst, first.reason, rk)
 
-    async def click(self, node: Node, loc: dict, pick: int, real_href: bool, prefill: list | None = None) -> ClickResult:
-        """현재 페이지(node 상태)에서 loc 요소를 누르고 결과를 분류한다. prefill = [(locator dict, 텍스트)] 먼저 입력."""
+    async def click(self, node: Node, loc: dict, pick: int, real_href: bool, prefill: list | None = None,
+                    coll: bool = False) -> ClickResult:
+        """현재 페이지(node 상태)에서 loc 요소를 누르고 결과를 분류한다. prefill = [(locator dict, 텍스트)] 먼저 입력.
+        coll = 묶음/슬롯 클릭(컬렉션 항목) → 도착 템플릿은 내용 서명으로 안 가름."""
         t = self.br.t
         t.reset()
         url_before = self.br.page.url
+        frames_before = [f.url for f in self.br.page.frames[1:]]
         for floc, text in prefill or []:
             fh, _ = await self.br.handle(floc)
             if fh is None:
@@ -501,7 +649,7 @@ class Explorer:
         try:
             await h.click(timeout=5000)
         except Exception as e:  # noqa: BLE001
-            return ClickResult("null", reason="timeout" if "Timeout" in type(e).__name__ else "error", note=type(e).__name__)
+            return ClickResult("null", reason="click_failed", note=type(e).__name__)
         await self.br.settle(self.cfg.quiet_ms, self.cfg.max_wait_ms)
         await self.br.close_strays()
         if t.dialogs:
@@ -512,8 +660,13 @@ class Explorer:
                                    note=f"{t.dialogs[0][0]} dialog dismissed")
         if t.nonget:
             self.c["nonget_blocked"] += len(t.nonget)
-            return ClickResult("null", reason="not_executed_risky", nonget=list(t.nonget),
-                               note=f"{t.nonget[0][0]} {urlparse(t.nonget[0][1]).path}")
+            # 클릭 탓 non-GET이 전부 최상위 문서 이동(JS POST 폼 등)이면 post_navigation (읽기 전용 목록/검색일 수 있음).
+            # 차단은 그대로(서버에 안 닿음), 위험 판정도 그대로(network 근거 yes). fetch/xhr POST는 not_executed_risky
+            nav = len(t.nonget_nav) == len(t.nonget)
+            if nav:
+                self.c["post_navigation_blocked"] += 1
+            return ClickResult("null", reason="post_navigation" if nav else "not_executed_risky", nonget=list(t.nonget),
+                               note=f"{'document navigation ' if nav else ''}{t.nonget[0][0]} {urlparse(t.nonget[0][1]).path} blocked")
         if t.offsite_nav:
             self.c["offsite_nav_blocked"] += 1
             return ClickResult("null", reason="off_site", note=f"navigation to {origin_of(t.offsite_nav[0])} blocked")
@@ -521,7 +674,9 @@ class Explorer:
             self.c["websockets_blocked"] += len(t.websockets)
         if t.popups:
             self.c["popups_closed"] += len(t.popups)
-            return ClickResult("null", reason="off_site", note=f"opened new tab {path_query(t.popups[0]) if origin_of(t.popups[0]) == self.origin else origin_of(t.popups[0])} (closed)")
+            same = origin_of(t.popups[0]) == self.origin
+            return ClickResult("null", reason="new_tab" if same else "off_site",
+                               note=f"opened new tab {path_query(t.popups[0]) if same else origin_of(t.popups[0])} (closed)")
         url = self.br.page.url
         if origin_of(url) != self.origin:
             return ClickResult("null", reason="off_site", note=f"navigated off-site to {origin_of(url)}")
@@ -531,19 +686,90 @@ class Explorer:
         if not snap.integrity_ok:
             return ClickResult("null", reason="error", note="observer integrity not ok")
         moved = page_key(url) != page_key(url_before)
-        note = "GET only" if not t.dialogs else f"dialog dismissed: {t.dialogs[0][0]}"
-        if snap.key == self.curkey(node):
+        note = "" if not t.dialogs else f"dialog dismissed: {t.dialogs[0][0]}"
+        frames_after = [f.url for f in self.br.page.frames[1:]]
+        key = self.key_of(snap)
+        if key == self.curkey(node):
             self.at = node.key if not moved else None      # 같은 상태의 다른 인스턴스로 이동했으면 복귀 필요
+            if not moved and frames_after != frames_before:
+                # 같은 출처 iframe 안에서만 이동: 최상위 화면은 그대로 → self-loop + note (iframe 내용이 바뀌어서 복귀 필요)
+                self.at = None
+                self.c["frame_navigations"] += 1
+                changed = [u for u in frames_after if u not in frames_before][:1]
+                return ClickResult("frame", node.key, note=f"navigated inside iframe to {path_query(changed[0]) if changed else '?'}")
             if not moved and not real_href:
                 self.c["self_loops"] += 1
-                return ClickResult("noop", node.key, note=note + "; no observable change (self-loop)")
+                return ClickResult("noop", node.key, note=(note + "; " if note else "") + "no observable change (self-loop)")
             return ClickResult("nav", node.key, note=note)
-        kind = "inplace" if (not moved and snap.key[0] == self.curkey(node)[0]) else "nav"
+        kind = "inplace" if (not moved and key[0] == self.curkey(node)[0]) else "nav"
         via = (node.key, loc, pick) if kind == "inplace" else None
-        dst = await self.arrive(snap, node, via)
+        dst = await self.arrive(snap, node, via, coll=coll)
         if dst is None:
             return ClickResult("null", reason="not_executed_budget", note="max_states reached")
         return ClickResult(kind, dst, note=note)
+
+    # ───────── 호버 메뉴 ─────────
+    async def do_hovers(self, node: Node, over) -> None:
+        """nav/header 안 호버 후보(EXTRAS_JS hover: aria-expanded 없음 + aria-haspopup 또는 같은 li의 숨은 링크 묶음)에
+        마우스를 올려 본다. 새로 보이는 링크/버튼이 생기면 in-place 상태(ui.expanded에 'hover:<role>:<name>')와
+        kind=hover 행동. 다른 상태에서 이미 연 요소는 복사 안 함(inferred_inplace, 클릭 in-place와 같은 규칙)."""
+        snap = node.snap
+        cands = [e for e in snap.elements if F.usable(e) and e.get("role") in HOVER_ROLES and snap.extra(e).get("hover")
+                 and node.stab.decision.get(ekey(e), "concrete") == "concrete"][:self.cfg.max_hovers]
+        for el in cands:
+            loc = locator_of(el)
+            stab = self.stab_of(node, el)
+            ident = f"hover|{ekey(el)}"
+            if self.rules.match(el.get("name"), el.get("href")):
+                continue                     # 위험 이름: 마우스도 안 올림 (클릭 후보 쪽에서 risky로 기록됨)
+            if ident in self.outcomes:
+                oc = self.outcomes[ident]
+                if oc.kind == "inplace":
+                    self.add_edge(node, "hover", loc, None, None, "inferred_inplace", oc.risk, 0, el, stab,
+                                  note="hover menu opened in another state; not copied")
+                continue
+            if over() or self.out_of_budget() or not await self.reach(node):
+                continue
+            h, r = await self.br.handle(loc_json(loc))
+            if h is None or self.refuse(r.get("el")):
+                continue
+            before = {ekey(e) for e in node.snap.elements if e["vis"].get("visible") and e["vis"]["ax_included"]}
+            self.c["hovers"] += 1
+            self.br.t.reset()
+            await self.pause()
+            try:
+                await h.hover(timeout=3000)
+            except Exception as e:  # noqa: BLE001
+                self.warn(f"W_HOVER_FAILED {el.get('name')!r}: {type(e).__name__}")
+                self.at = None
+                continue
+            await self.br.settle(self.cfg.quiet_ms, min(self.cfg.max_wait_ms, 3000))
+            label = self.hover_label(el)
+            s = await self.snapshot()
+            plain = self.key_of(s) == node.key
+            new = [e for e in s.elements if e["vis"].get("visible") and e["vis"]["ax_included"] and ekey(e) not in before
+                   and e.get("role") in CLICK_ROLES]
+            if self.br.t.nonget or self.br.t.dialogs or self.br.page.url != node.url and page_key(self.br.page.url) != page_key(node.url):
+                self.warn(f"W_HOVER_SIDE_EFFECT {el.get('name')!r}: hover caused navigation/request; not recorded")
+                self.at = None
+                continue
+            if plain and not new:
+                self.c["hover_noop"] += 1
+                await self.br.page.mouse.move(0, 0)
+                continue
+            if plain:          # 관측기 ui는 그대로(aria-expanded 없음) → 'hover:' 표시를 붙여 다른 상태로
+                s = await self.hover_snapshot(label)
+            rk = M.Risk(irreversible="no", reason="마우스만 올림 (요청 없음)", evidence=[R.ev("observed", "hover only, no request")])
+            dst = await self.arrive(s, node, (node.key, loc_json(loc), 0, "hover", label if plain else None))
+            self.outcomes[ident] = Outcome("inplace", dst, None, rk)
+            if dst is None:
+                self.add_edge(node, "hover", loc, None, None, "not_executed_budget", rk, 1, el, stab, note="max_states reached")
+                continue
+            self.c["hover_states"] += dst != node.key
+            self.add_edge(node, "hover", loc, None, dst, None, rk, 1, el, stab,
+                          note=f"hover reveals {len(new)} element(s): {', '.join(M.norm_ws(e.get('name'))[:20] for e in new[:4])}")
+            if self.at is not None:
+                await self.br.page.mouse.move(0, 0)
 
     # ───────── 폼 ─────────
     async def do_forms(self, node: Node, click_ok: bool) -> None:
@@ -552,7 +778,7 @@ class Explorer:
         for p in F.plans(node.snap, keep):
             field_idx = []
             for f in p.fields:
-                kind, slot = F.field_action(f, taken)
+                kind, slot = F.field_action({**f, "group": node.snap.extra(f).get("group")}, taken)
                 rk = M.Risk(irreversible="no", reason="입력/선택만 함 (값은 저장 안 함)",
                             evidence=[R.ev("label_regex", f"kind={kind}: field input only")])
                 field_idx.append(self.add_edge(node, kind, locator_of(f), slot, node.key, None, rk, 0, f, self.stab_of(node, f)))
@@ -562,8 +788,8 @@ class Explorer:
             sub = p.submit
             loc = locator_of(sub)
             path = urlparse(p.action).path if p.action else ""
-            add = lambda dst, reason, risk, n: self.add_edge(node, "submit", loc, None, dst, reason, risk, n, sub,  # noqa: E731
-                                                             self.stab_of(node, sub), requires=field_idx)
+            add = lambda dst, reason, risk, n, note=None: self.add_edge(  # noqa: E731
+                node, "submit", loc, None, dst, reason, risk, n, sub, self.stab_of(node, sub), requires=field_idx, note=note)
             hit = self.rules.match(sub.get("name"))
             qf = p.query_field
             if self.cfg.explore_search and p.method == "get" and p.search and qf is not None and not hit:
@@ -590,7 +816,7 @@ class Explorer:
                 else:
                     rk = M.Risk(irreversible="no", reason="GET 검색 폼 (검색어 'test'로 실행해 봄)",
                                 evidence=[R.ev("observed", f"form method=GET action={path}"), R.ev("network", res.note or "GET only")])
-                add(res.dst, res.reason, rk, 1)
+                add(res.dst, res.reason, rk, 1, note=res.note or None)
                 self.outcomes[ident] = Outcome(res.kind, res.dst, res.reason, rk)
                 self.c["search_submits"] += 1
                 continue
@@ -599,8 +825,14 @@ class Explorer:
                 evs = [R.ev("observed", f"form method={p.method.upper()} action={path} (not submitted)")]
                 if hit:
                     evs.append(R.ev("label_regex", hit))
-                add(None, "not_executed_risky", M.Risk(irreversible="yes" if hit else "unknown",
-                                                       reason="non-GET 폼 제출은 빌더가 실행하지 않음" if not hit else "파괴/비가역 패턴", evidence=evs), 0)
+                # POST 검색 폼(role=search / 검색칸)은 읽기 전용 조회일 가능성이 높다 → post_navigation(커버리지 손실로 셈).
+                # 실행 안 하는 건 같다(안전 규칙 그대로). 그 밖의 non-GET 폼은 not_executed_risky
+                postsearch = not hit and p.search and p.query_field is not None
+                if postsearch:
+                    self.c["post_search_forms"] += 1
+                add(None, "post_navigation" if postsearch else "not_executed_risky",
+                    M.Risk(irreversible="yes" if hit else "unknown",
+                           reason="non-GET 폼 제출은 빌더가 실행하지 않음" if not hit else "파괴/비가역 패턴", evidence=evs), 0)
             else:
                 self.c["get_forms_not_filled"] += 1
                 add(None, "not_executed_budget", R.unknown("GET 폼이지만 v0는 검색 폼만 채움",
