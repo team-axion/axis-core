@@ -52,6 +52,16 @@ def robots_allowed(rules: list, url: str) -> bool:
     return RB.allowed(rules, url)
 
 
+def govuk_host(url: str) -> bool:
+    """호스트가 gov.uk 또는 *.gov.uk인가. 예전에는 URL 어디든 'gov.uk/'가 있으면 통과라서
+    https://evil.example/x?ref=https://www.gov.uk/ 나 https://notgov.uk/ 도 받아 왔다(리뷰 1)."""
+    try:
+        h = (urlparse(url).hostname or "").lower()
+    except ValueError:
+        return False
+    return h == "gov.uk" or h.endswith(".gov.uk")
+
+
 class GovukGuard:
     """gov.uk 요청 안전장치(컨텍스트마다 route로 붙임, 실행 하나에서 공유).
     - 같은 URL은 한 번만 실제로 받고 다음부터는 메모리 사본(문서 로드 수를 줄임)
@@ -75,7 +85,7 @@ class GovukGuard:
         url = req.url
         if req.resource_type in ("image", "font", "media") or req.method != "GET":
             return route.abort()
-        if not any(h in url for h in ("gov.uk/", "gov.uk?")) or self.blocked:
+        if not govuk_host(url) or self.blocked:
             return route.abort()
         if url in self.cache:
             st, hd, body = self.cache[url]

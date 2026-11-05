@@ -67,6 +67,14 @@ def test_builder_robots_uses_wildcards():
         srv.shutdown()
 
 
+def test_govuk_guard_host():
+    from eval.env import govuk_host
+    assert govuk_host("https://www.gov.uk/") and govuk_host("https://assets.publishing.service.gov.uk/a.css")
+    bad = ["https://evil.example/collect?ref=https://www.gov.uk/", "https://notgov.uk/x", "https://tracker.example/p?u=gov.uk?x",
+           "https://www.gov.uk.evil.example/", "https://evil.example/www.gov.uk/x", "http://[::1"]
+    assert not [u for u in bad if govuk_host(u)], [u for u in bad if govuk_host(u)]
+
+
 def main() -> int:
     tests = [(k, v) for k, v in globals().items() if k.startswith("test_") and callable(v)]
     failed = 0
