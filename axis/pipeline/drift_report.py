@@ -1,5 +1,5 @@
 """drift-report: axis.db의 drift_events를 버전/지점별로 모아 핫스팟을 보이고, ACTIVE 버전이 기준을 넘으면 재빌드를 권한다.
-읽기만 한다(DB를 열 때 drift_events 표가 없으면 빈 표를 만들 뿐).
+읽기만 한다(drift_events 표가 없으면 이벤트 0으로 본다. 표를 만들지 않음).
 
 권고 기준 (pipeline.json "drift"):
   의심 지점(suspect) = 같은 (상태, 행동, 종류)가 서로 다른 세션 suspect_min_sessions개 이상에서 남
@@ -20,7 +20,8 @@ def report(site: str, active: Optional[str], dcfg: dict, db: Optional[Path] = No
            gv: Optional[M.GraphVersion] = None) -> dict:
     db = Path(db or dcfg.get("db") or ROOT / "axis.db")
     if not db.exists():
-        return {"site": site, "db": str(db), "active": active, "versions": {}, "rebuild_recommended": False,
+        return {"site": site, "db": str(db), "active": active, "window_days": dcfg.get("window_days"), "versions": {},
+                "rebuild_recommended": False,
                 "reasons": [f"DB 없음: {db}"]}
     conn = sqlite3.connect(db)
     try:

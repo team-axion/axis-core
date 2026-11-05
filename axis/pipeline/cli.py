@@ -72,7 +72,8 @@ def cmd_list(a) -> int:
     for vdir in R.versions(sdir):
         m = R.manifest(vdir)
         g = gates.get(vdir.name)
-        gs = "-" if not g else ("pass" if not g.get("failed_checks") else "FAIL " + ",".join(g["failed_checks"]))
+        gs = "-" if not g else (g["outcome"] if g.get("failed_checks") is None
+                                else "pass" if not g["failed_checks"] else "FAIL " + ",".join(g["failed_checks"]))
         print(f"{vdir.name:40} {st[vdir.name]:9} {m.created_at:%Y-%m-%d %H:%M:%S} {m.counts.states:>6} "
               f"{m.counts.actions:>7} {m.build_status:7} {gs}")
     return 0
@@ -96,7 +97,10 @@ def cmd_publish(a) -> int:
         print(f"{a.version}는 이미 ACTIVE")
         return 0
     d = diff_versions(M.load_version(sdir / act), gv) if act else None
-    checks = GATE.static_checks(gv, M.validate(gv), d, cfg["gate"])
+    last = R.last_gate(sdir).get(a.version) or {}
+    label_errors = (["run에서 라벨 단계 실패 (보고서 " + str(last.get("report")) + ")"]
+                    if "labels" in (last.get("failed_checks") or []) else [])
+    checks = GATE.static_checks(gv, M.validate(gv), d, cfg["gate"], label_errors)
     checks.append(GATE.replay_check(GATE.stored_replay(gv), cfg["gate"]["replay"]))
     failed = [c for c in checks if not c["ok"]]
     for c in checks:
@@ -188,6 +192,6 @@ def main(argv: list[str] | None = None) -> int:
         return {"status": cmd_status, "list": cmd_list, "diff": cmd_diff, "publish": cmd_publish,
                 "rollback": cmd_rollback, "drift-report": cmd_drift, "cron-line": cmd_cron,
                 "init-config": cmd_init}[args.cmd](args)
-    except (ValueError, FileNotFoundError, FileExistsError, ModuleNotFoundError, KeyError) as e:
+    except Exception as e:  # noqa: BLE001 - 사용법 오류(1)와 구별해 실패는 2
         print(f"오류: {type(e).__name__}: {e}", file=sys.stderr)
         return 2

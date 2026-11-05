@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import shlex
 import sys
+from xml.sax.saxutils import escape
 from pathlib import Path
 
 from axis.build._paths import ROOT
@@ -42,7 +43,8 @@ def command(cfg: dict, maps_root: Path) -> str:
 
 def cron_line(cfg: dict, maps_root: Path) -> str:
     log = Path(maps_root).resolve() / cfg["site"] / "pipeline" / "cron.log"
-    return f"{cron_expr(cfg['schedule'])} cd {shlex.quote(str(ROOT))} && {command(cfg, maps_root)} >> {shlex.quote(str(log))} 2>&1"
+    line = f"cd {shlex.quote(str(ROOT))} && {command(cfg, maps_root)} >> {shlex.quote(str(log))} 2>&1"
+    return f"{cron_expr(cfg['schedule'])} " + line.replace("%", "\\%")     # crontab에서 %는 줄바꿈이라 이스케이프
 
 
 def launchd_plist(cfg: dict, maps_root: Path) -> str:
@@ -58,8 +60,8 @@ def launchd_plist(cfg: dict, maps_root: Path) -> str:
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-<key>Label</key><string>{label}</string>
-<key>ProgramArguments</key><array><string>/bin/sh</string><string>-c</string><string>cd {shlex.quote(str(ROOT))} &amp;&amp; {command(cfg, maps_root).replace('&', '&amp;')}</string></array>
+<key>Label</key><string>{escape(label)}</string>
+<key>ProgramArguments</key><array><string>/bin/sh</string><string>-c</string><string>{escape("cd " + shlex.quote(str(ROOT)) + " && " + command(cfg, maps_root))}</string></array>
 <key>StartCalendarInterval</key><dict>{cal}</dict>
 <key>StandardOutPath</key><string>{log}</string><key>StandardErrorPath</key><string>{log}</string>
 </dict></plist>

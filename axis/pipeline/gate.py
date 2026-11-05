@@ -5,13 +5,15 @@
   build_status   build_status=ok (require_build_ok). partial = 상한에 걸려 덜 본 지도
   labels         라벨 단계 성공 (require_labels_ok). 수동 스펙의 상태/행동이 새 지도에 없으면 실패
   removed_states / removed_actions / dst_changed   ACTIVE 대비 비율 상한 (ACTIVE가 없으면 건너뜀)
-  risky          위험(yes) 행동 수가 줄지 않음 (block_risky_decrease). 줄었으면 사라진 위험 행동 목록을 보고
+  risky          ACTIVE의 위험(yes) 행동이 하나도 사라지거나 yes가 아닌 것으로 바뀌지 않음 (block_risky_decrease).
+                 개수가 아니라 action_id로 본다(다른 곳에 새 위험 행동이 생겨 개수가 같아도 막음)
   replay         상위 N개 경로를 실제 사이트에서 다시 따라가 봄 (min_pass_rate 이상)
 
 replay "상위 N개 경로" 고르는 법: 라벨이 가리키는 목표 상태(행동 목표면 dst를 아는 행동은 dst, 아니면 출발 상태)를
 (수동 라벨 수, 라벨 수, 경로 길이) 큰 순으로 N개. 라벨이 없으면 entry에서 갈 수 있는 상태를 경로 길이 큰 순으로.
 각 경로 = entry에서 models.plan()한 경로의 마지막 행동을 axis.build.replay.Replayer.replay()로 실행(entry부터 경로 전체를
-다시 밟고 도착 상태를 확인). 위험(yes) 행동은 목표여도 누르지 않고 그 출발 상태까지만 간다.
+다시 밟고 도착 상태를 확인). 위험(yes) 행동은 목표여도 누르지 않고 그 출발 상태까지만 가며, 중간에 위험(yes) 행동을 거치는
+경로는 뺀다. 지도에 entry 말고 상태가 있는데 고른 경로가 0개면 replay 검사는 실패(보장 없음).
 결과는 버전의 validation/<run_id>-path.json(kind=path_replay)과 .details.jsonl로 추가한다(스키마 §5: 추가만).
 """
 from __future__ import annotations
@@ -50,8 +52,9 @@ def static_checks(gv: M.GraphVersion, rep: M.Report, d: Optional[dict], gcfg: di
         out.append(check(key, fr[key] <= gcfg[lim], f"{fr[key]} (상한 {gcfg[lim]})"))
     r = d["risky"]
     gone = ", ".join(f"{x['src']} {x['role']}:{x['name']}" for x in r["removed"][:5])
-    out.append(check("risky", r["b"] >= r["a"] or not gcfg["block_risky_decrease"],
-                     f"위험 행동 {r['a']} → {r['b']}" + (f"; 사라짐: {gone}" if r["removed"] else "")))
+    out.append(check("risky", not r["removed"] or not gcfg["block_risky_decrease"],
+                     f"위험 행동 {r['a']} → {r['b']}, 사라지거나 yes가 아니게 된 것 {len(r['removed'])}"
+                     + (f": {gone}" if r["removed"] else "")))
     return out
 
 
@@ -76,7 +79,7 @@ def route_targets(gv: M.GraphVersion, n: int) -> list[tuple[str, list[str]]]:
         if g == entry:
             continue
         plans = M.plan(gv, G, entry, goal_state=g)
-        if plans and plans[0].action_ids:
+        if plans and plans[0].action_ids and all(s.irreversible != "yes" for s in plans[0].steps):
             out.append((g, plans[0].action_ids))
     out.sort(key=lambda t: (-manual[t[0]], -total[t[0]], -len(t[1]), t[0]))
     return out[:n]
@@ -109,32 +112,38 @@ async def areplay_routes(vdir: Path, site_url: str, top_n: int, delay_ms: int = 
                                 "last_action": aids[-1], "ok": ok, "why": why})
                 log(f"  route {'PASS' if ok else 'FAIL'} -> {gv.states[goal].url_template} [{gv.states[goal].ui.key()}] "
                     f"({len(aids)} steps) {why}")
+                details[-1]["nonget_blocked"] = len(br.t.nonget)     # Replayer가 경로마다 t를 비움
         finally:
-            nonget = len(br.t.nonget)
             await br.close()
     now = datetime.now(timezone.utc)
     run_id = f"pipeline-{now:%Y%m%dT%H%M%S%fZ}-path"
     passed = sum(x["ok"] for x in details)
     vr = M.ValidationRun(run_id=run_id, run_at=now, kind="path_replay", sample_n=len(details), passed=passed,
-                         pass_rate=round(passed / len(details), 4) if details else 1.0,
+                         pass_rate=round(passed / len(details), 4) if details else 0.0,
                          failed_ids=[x["last_action"] for x in details if not x["ok"]])
     vd = Path(vdir) / "validation"
     M.write_json(vd / f"{run_id}.json", vr)
     (vd / f"{run_id}.details.jsonl").write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in details),
                                                 encoding="utf-8")
     return {"run_id": run_id, "routes": len(details), "passed": passed, "pass_rate": vr.pass_rate,
-            "failed": [x for x in details if not x["ok"]], "nonget_blocked": nonget}
+            "failed": [x for x in details if not x["ok"]], "nonget_blocked": sum(x["nonget_blocked"] for x in details),
+            "needs_routes": len(gv.states) > 1}
 
 
 def replay_routes(vdir: Path, site_url: str, top_n: int, **kw) -> dict:
     return asyncio.run(areplay_routes(vdir, site_url, top_n, **kw))
 
 
-def replay_check(res: Optional[dict], rcfg: dict) -> dict:
+def replay_check(res: Optional[dict], rcfg: dict, skipped: bool = False) -> dict:
+    """skipped = 이번 run에서 --no-replay로 건너뜀 → 실패(후보로 남김). 설정으로 끈 것(enabled=false)만 통과."""
+    if skipped:
+        return check("replay", False, "--no-replay로 건너뜀 → 후보로 남김 (replay 뒤 publish, 또는 --force)")
     if not rcfg["enabled"]:
         return check("replay", True, "꺼짐 (gate.replay.enabled=false)")
     if res is None:
         return check("replay", False, "replay 결과 없음")
+    if res["routes"] == 0 and res.get("needs_routes", True):
+        return check("replay", False, "다시 밟을 경로 0개 (라벨 목표가 entry뿐이거나 경로 없음)")
     fails = "; ".join(f"{f['url_template']}: {f['why'][:80]}" for f in res["failed"][:3])
     return check("replay", res["pass_rate"] >= rcfg["min_pass_rate"],
                  f"경로 {res['passed']}/{res['routes']} 통과 = {res['pass_rate']} (하한 {rcfg['min_pass_rate']})"
@@ -148,4 +157,5 @@ def stored_replay(gv: M.GraphVersion) -> Optional[dict]:
         return None
     v = runs[-1]
     return {"run_id": v.run_id, "routes": v.sample_n, "passed": v.passed, "pass_rate": v.pass_rate,
+            "needs_routes": len(gv.states) > 1,
             "failed": [{"url_template": a, "why": "failed (details.jsonl 참고)"} for a in v.failed_ids]}

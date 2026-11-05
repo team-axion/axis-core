@@ -1,13 +1,14 @@
-"""run: build -> validate -> label -> diff(ACTIVE) -> gate -> publish 또는 candidate.
+"""run: build -> validate -> diff(ACTIVE) -> label -> gate -> publish 또는 candidate.
 
 1. build: `python -m axis.build --url U --site S --out <maps>/.staging/<run_id> [builder_args...]`(하위 프로세스).
    빌더 내부를 import하지 않아서 빌더가 바뀌어도(feat/builder-v01) CLI 인자와 출력 모양만 같으면 된다.
-   `--activate`는 넘기지 않는다(ACTIVE는 파이프라인만 바꿈).
+   `--activate`, `--out/--site/--url`(줄임말 포함)은 거부하고, 고정 인자는 넘김 인자 뒤에 둔다(argparse는 뒤가 이김).
 2. validate: models.validate. 오류가 있으면 실패(버전은 staging에 남겨 두고 경로를 보고, ACTIVE 안 건드림).
 3. diff: ACTIVE와 구조 비교. 같으면(no-op) staging을 지우고 끝(같은 지도를 또 쌓지 않음).
 4. 버전 디렉터리를 maps/<site>/<version_id>로 옮김(os.replace, 파일 내용 그대로 → content_hash 유지).
 5. label: 수동 스펙 / 휴리스틱 / llm(axis.label.llm이 있을 때만). labels/는 추가만.
 6. gate: gate.py. 통과 → ACTIVE 갱신 + activations.jsonl. 실패 → candidate로 남기고 이유를 보고.
+   게시 직전에 ACTIVE를 다시 읽어 run 시작 때와 다르면(그사이 rollback/publish) 게시하지 않고 candidate로 남긴다.
 7. 보고서: maps/<site>/pipeline/reports/<run_id>.md + .json, runs.jsonl 한 줄.
 """
 from __future__ import annotations
@@ -33,10 +34,20 @@ def run_id_now() -> str:
     return f"run-{time.strftime('%Y%m%dT%H%M%S', time.gmtime())}-{int(time.time() * 1000) % 1000:03d}"
 
 
+RESERVED = ("--activate", "--out", "--site", "--url")
+
+
+def check_builder_args(args: list[str]) -> None:
+    """빌더 argparse는 줄임말을 받으므로(--activ = --activate, --ou = --out) 접두어까지 막는다."""
+    for a in args:
+        opt = a.split("=", 1)[0]
+        if opt.startswith("--") and len(opt) > 2 and any(r.startswith(opt) for r in RESERVED):
+            raise ValueError(f"빌더 인자 {a!r}는 파이프라인에서 못 씀 ({'/'.join(RESERVED)}는 파이프라인이 정함)")
+
+
 def build(url: str, site: str, staging: Path, builder_args: list[str], log=print) -> Path:
-    if "--activate" in builder_args:
-        raise ValueError("--activate는 파이프라인에서 못 씀 (ACTIVE는 publish 게이트가 바꿈)")
-    cmd = [sys.executable, "-m", "axis.build", "--url", url, "--site", site, "--out", str(staging), *builder_args]
+    check_builder_args(builder_args)
+    cmd = [sys.executable, "-m", "axis.build", *builder_args, "--url", url, "--site", site, "--out", str(staging)]
     log("[build] " + " ".join(cmd[1:]))
     p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
     tail = "\n".join((p.stdout + p.stderr).strip().splitlines()[-8:])
@@ -118,6 +129,7 @@ def write_report(sdir: Path, run_id: str, rep: dict, d: Optional[dict]) -> Path:
 def run(url: str, site: str, maps_root: Path, cfg: dict, builder_args: list[str], labels: list[str],
         label_spec: Optional[str] = None, replay: Optional[bool] = None, headless: bool = True, log=print) -> dict:
     check_label_modes(labels)
+    check_builder_args(builder_args)
     spec = label_spec_for(site, cfg, label_spec) if "manual" in labels else None
     if "manual" in labels and spec is None:
         raise FileNotFoundError(f"--label manual: 스펙 없음 (--label-spec, pipeline.json label_spec, axis/label/specs/{site}.json)")
@@ -167,14 +179,17 @@ def run(url: str, site: str, maps_root: Path, cfg: dict, builder_args: list[str]
         if replay is not None:
             rcfg["enabled"] = replay
         res = None
-        if rcfg["enabled"]:
+        if rcfg["enabled"] and replay is not False:
             log(f"[gate] replay 상위 {rcfg['top_n']}개 경로 ({url})")
             res = GATE.replay_routes(vdir, url, rcfg["top_n"], delay_ms=rcfg["delay_ms"], headless=headless, log=log)
-        checks.append(GATE.replay_check(res, rcfg))
+        checks.append(GATE.replay_check(res, rcfg, skipped=replay is False))
         rep["checks"], rep["replay"] = checks, res
         failed = [c for c in checks if not c["ok"]]
         if failed:
             rep.update(outcome="candidate", why="게이트 실패: " + ", ".join(c["name"] for c in failed))
+        elif R.read_active(sdir) != active:
+            rep.update(outcome="candidate", why=f"run 중에 ACTIVE가 {active} → {R.read_active(sdir)}로 바뀜 "
+                                                f"(diff/게이트 기준이 낡음). 확인 후 publish")
         else:
             R.publish(sdir, vid, reason=f"pipeline {run_id}: gate passed")
             rep.update(outcome="published", why="게이트 통과")
@@ -197,5 +212,5 @@ def _finish(sdir: Path, rep: dict, d: Optional[dict], t0: float) -> dict:
     rep["report"] = str(write_report(sdir, rep["run_id"], rep, d))
     R.record_run(sdir, {k: rep.get(k) for k in ("run_id", "site", "version_id", "outcome", "why", "active_before",
                                                 "active_after", "wall_s", "finished_at", "report")}
-                 | {"failed_checks": [c["name"] for c in rep.get("checks", []) if not c["ok"]]})
+                 | {"failed_checks": [c["name"] for c in rep["checks"] if not c["ok"]] if rep.get("checks") else None})
     return rep

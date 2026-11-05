@@ -75,8 +75,9 @@ def stack(sdir: Path) -> list[str]:
                 st.append(h["version_id"])
             elif st:
                 st.pop()
-    if not st and read_active(sdir):
-        st = [read_active(sdir)]
+    act = read_active(sdir)
+    if act and (not st or st[-1] != act):     # 이력 밖에서 ACTIVE가 바뀜(손으로, 빌더 --activate, 쓰기 중 중단)
+        st.append(act)
     return st
 
 
@@ -100,6 +101,8 @@ def check_publishable(vdir: Path) -> M.Report:
 
 
 def activate(sdir: Path, vid: str, action: str, reason: str, forced: bool = False, to_explicit: bool = False) -> dict:
+    if not vid or vid != Path(vid).name or vid.startswith("."):
+        raise ValueError(f"버전 이름은 사이트 폴더 바로 아래 이름이어야 함: {vid!r}")
     vdir = sdir / vid
     if not (vdir / "manifest.json").exists():
         raise FileNotFoundError(f"버전 없음: {vdir}")
