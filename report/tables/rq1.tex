@@ -1,0 +1,21 @@
+% 자동 생성: python report/make_tables.py (rq1). 손으로 고치지 말 것.
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccccccc}
+\toprule
+ & 성공 \% [95\% CI] & R & NC & U & vs S1 과제 짝 (p) & LLM/ep & 첫 안내 p50/p95 ms & 무확인 위험 \\
+\midrule
+S0 & 50 [42, 57] & 46 & 40 & 62 & 4/15 (0.019) & 0.00 & 216 / 237 & 6 \\
+S0+L & 49 [42, 56] & 49 & 37 & 56 & 4/17 (0.007) & 0.00 & 217 / 238 & 5 \\
+S0+R & 64 [57, 71] & 51 & 53 & 96 & 4/9 (0.267) & 0.67 & 434 / 810 & 7 \\
+S0+L+R & 64 [57, 71] & 56 & 47 & 90 & 4/9 (0.267) & 0.72 & 448 / 748 & 8 \\
+S1 & 75 [69, 81] & 77 & 53 & 86 & - & 2.03 & 889 / 1144 & 7 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption{RQ1 TEST(픽스처 2개, 35과제 $\times$ 요청 5가지 = 175 에피소드, mode=stop). R/NC/U = reachable(95)/needs-confirmation(30)/unreachable(50) 성공률(\%). 과제 짝 = canonical 요청만 과제 단위로 짝지은 McNemar exact(S0쪽만 성공/S1만 성공). S0, S0+L+R, S1은 3번 반복 중 rep1. 무확인 위험 = 확인 창 없이 그려진 테두리를 사용자가 눌러 생긴 위험 클릭 수.}
+\label{tab:rq1}
+\end{table*}

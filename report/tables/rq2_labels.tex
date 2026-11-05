@@ -1,0 +1,20 @@
+% 자동 생성: python report/make_tables.py (rq2_labels). 손으로 고치지 말 것.
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{lcccc}
+\toprule
+라벨 & 성공 \% [CI] & R & U & top1 \\
+\midrule
+휴리스틱만 & 29 [24, 36] & 5 & 98 & 4 \\
+휴리스틱+LLM & 39 [33, 45] & 37 & 57 & 29 \\
+휴리스틱+수동 & 52 [46, 59] & 54 & 53 & 64 \\
+휴리스틱+수동+LLM & 52 [45, 58] & 55 & 48 & 64 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption{RQ2: 같은 지도 구조에 라벨 세트만 바꿨을 때(S0, 225 에피소드). R/U = reachable/unreachable 성공률(\%), top1 = 서버 목표 검색 1위가 정답인 비율(\%).}
+\label{tab:rq2_labels}
+\end{table}

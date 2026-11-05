@@ -1,0 +1,19 @@
+% 자동 생성: python report/make_tables.py (determinism). 손으로 고치지 말 것.
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccccc}
+\toprule
+ & 성공 \% (rep1/2/3) & 성공 뒤집힘 & 요약 바뀜 & LLM/ep & 토큰/ep & 첫 안내 p50 ms (rep1/2/3) \\
+\midrule
+S0 & 49.7 / 49.7 / 49.7 & 0/175 & 0/175 & 0.00 & 0 & 216 / 217 / 216 \\
+S0+L+R & 64.0 / 64.0 / 64.0 & 0/175 & 3/175 & 0.72 & 136 & 448 / 560 / 445 \\
+S1 & 75.4 / 74.3 / 74.9 & 7/175 & 13/175 & 2.03 & 1,533 & 889 / 1450 / 920 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption{같은 설정 3번 반복(TEST 175 에피소드, 반복마다 새 LLM 캐시, temperature 0). 요약 바뀜 = 끝난 이유/행동 수/테두리 수/오답 테두리/확인 요청 수 중 하나라도 반복마다 다른 에피소드. 토큰/ep는 rep1의 입력+출력. LLM 지연은 여러 작업이 같이 쓰는 학교 서버 값이라 반복마다 흔들린다.}
+\label{tab:determinism}
+\end{table*}
