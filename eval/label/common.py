@@ -15,13 +15,15 @@ from axis.build._paths import ROOT, models as M
 from axis.serve import store
 
 HERE = Path(__file__).resolve().parent
-SITES = {"mini-admin": ("maps/mini-admin", "axis/label/specs/mini-admin.json"),
-         "govuk-demo": ("maps/govuk-demo", "axis/label/specs/govuk-demo.json")}
+# 라벨/검색 숫자(docs/labeler.md)를 잰 지도 버전으로 고정한다. ACTIVE를 따라가면 builder-v01 병합 뒤 rev3 지도로
+# 바뀌어 LLM 입력(사실)이 달라지고, 커밋된 캐시가 안 맞아 서버를 다시 부르고 숫자도 달라진다(docs/review-1.md).
+SITES = {"mini-admin": ("maps/mini-admin", "axis/label/specs/mini-admin.json", "mini-admin-20261029-d00a70"),
+         "govuk-demo": ("maps/govuk-demo", "axis/label/specs/govuk-demo.json", "govuk-20261029-fab69f")}
 D_UI = "o=;e=;s="
 
 
 def load_gv(site: str) -> M.GraphVersion:
-    return M.load_version(M.resolve_active(ROOT / SITES[site][0]))
+    return M.load_version(ROOT / SITES[site][0] / SITES[site][2])
 
 
 def with_labels(gv: M.GraphVersion, metas: list[M.LabelSetMeta], labels: list[M.Label]) -> M.GraphVersion:
