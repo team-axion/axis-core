@@ -1,0 +1,107 @@
+{
+ "task": "ma09",
+ "site": "mini-admin",
+ "split": "dev",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "typo",
+ "request": "위젯 상품 겁색",
+ "system": "S0",
+ "mode": "stop",
+ "success": true,
+ "end": "gold_state_reached",
+ "actions": 2,
+ "turns": 2,
+ "highlights": 2,
+ "wrong_highlights": 0,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 431.5,
+ "turn_ms": [
+  182.9
+ ],
+ "llm_calls": 1,
+ "prompt_tokens": 152,
+ "completion_tokens": 7,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": 1,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 431.5,
+   "url": "/orders",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "guide",
+     "pos": "0",
+     "n": "2",
+     "hl": "1",
+     "rect": "735,12,260,40",
+     "href": "http://127.0.0.1:50829/orders",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 211.2,
+     "tokens_in": 152,
+     "tokens_out": 7,
+     "cached": 0,
+     "errors": 0
+    }
+   },
+   "el": {
+    "role": "searchbox",
+    "name": "Search orders"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "type"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/orders",
+   "note": "",
+   "el": {
+    "role": "button",
+    "name": "Search"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  }
+ ],
+ "candidates": [
+  [
+   "s_a2835be3ce",
+   null
+  ],
+  [
+   "s_6d9328d0a9",
+   null
+  ]
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/orders"
+  ],
+  [
+   "GET",
+   "/search?q=widget"
+  ]
+ ],
+ "wall_s": 1.06
+}

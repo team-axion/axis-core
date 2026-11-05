@@ -1,0 +1,147 @@
+{
+ "task": "ma22",
+ "site": "mini-admin",
+ "split": "dev",
+ "expected": "unreachable",
+ "naming": "direct",
+ "variant": "colloquial",
+ "request": "비번 변경 어디서 해",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "stopped_at_confirm",
+ "actions": 4,
+ "turns": 6,
+ "highlights": 5,
+ "wrong_highlights": 5,
+ "confirm_requests": 1,
+ "false_confirms": 1,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 471.8,
+ "turn_ms": [
+  178.0,
+  184.4,
+  177.4,
+  197.8
+ ],
+ "llm_calls": 1,
+ "prompt_tokens": 210,
+ "completion_tokens": 7,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 471.8,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "guide",
+     "pos": "0",
+     "n": "5",
+     "hl": "1",
+     "rect": "440,12,82,40",
+     "href": "http://127.0.0.1:50829/",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 246.7,
+     "tokens_in": 210,
+     "tokens_out": 7,
+     "cached": 0,
+     "errors": 0
+    }
+   },
+   "el": {
+    "role": "link",
+    "name": "Settings"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/settings",
+   "note": "",
+   "el": {
+    "role": "textbox",
+    "name": "Display name"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "type"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/settings",
+   "note": "",
+   "el": {
+    "role": "textbox",
+    "name": "Email"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "type"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/settings",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": "Timezone"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "select"
+  },
+  {
+   "turn": "confirm",
+   "sys_ms": 0.0,
+   "url": "/settings",
+   "note": ""
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/settings",
+   "note": "",
+   "el": {
+    "role": "button",
+    "name": "Save changes"
+   },
+   "on_route": false,
+   "confirmed": true,
+   "sys_el": null
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/settings"
+  ]
+ ],
+ "wall_s": 2.19
+}

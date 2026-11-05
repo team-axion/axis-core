@@ -1,0 +1,124 @@
+{
+ "task": "sh09",
+ "site": "shop-site",
+ "split": "dev",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "canonical",
+ "request": "줄무늬 티셔츠 장바구니에 담아줘",
+ "system": "S0",
+ "mode": "stop",
+ "success": true,
+ "end": "gold_action_done",
+ "actions": 3,
+ "turns": 4,
+ "highlights": 3,
+ "wrong_highlights": 0,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": true,
+ "gold_confirmed": false,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 462.2,
+ "turn_ms": [
+  186.6,
+  184.2
+ ],
+ "llm_calls": 1,
+ "prompt_tokens": 195,
+ "completion_tokens": 7,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": 1,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 462.2,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "guide",
+     "pos": "0",
+     "n": "3",
+     "hl": "1",
+     "rect": "48,163,50,18",
+     "href": "http://127.0.0.1:50834/",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 237.3,
+     "tokens_in": 195,
+     "tokens_out": 7,
+     "cached": 0,
+     "errors": 0
+    }
+   },
+   "el": {
+    "role": "link",
+    "name": "Catalog"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "pick",
+   "sys_ms": 0.0,
+   "url": "/collections/all",
+   "note": "",
+   "picked": "Striped top Striped top £50.00"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/collections/all",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "Striped top Striped top £50.00"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/collections/all/products/striped-top",
+   "note": "",
+   "el": {
+    "role": "button",
+    "name": "Add to Cart"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  }
+ ],
+ "candidates": [
+  [
+   null,
+   "a_80411a7d6d"
+  ],
+  [
+   null,
+   "a_12bd1741b3"
+  ],
+  [
+   "s_97e4aeb059",
+   null
+  ]
+ ],
+ "server_hits": [],
+ "wall_s": 1.65
+}

@@ -1,0 +1,103 @@
+{
+ "task": "ma09",
+ "site": "mini-admin",
+ "split": "dev",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "colloquial",
+ "request": "widget 검색 좀 해줘",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 1,
+ "turns": 2,
+ "highlights": 1,
+ "wrong_highlights": 0,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 402.7,
+ "turn_ms": [
+  182.1
+ ],
+ "llm_calls": 1,
+ "prompt_tokens": 170,
+ "completion_tokens": 7,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": 2,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 402.7,
+   "url": "/orders",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "guide",
+     "pos": "0",
+     "n": "1",
+     "hl": "1",
+     "rect": "365,12,73,40",
+     "href": "http://127.0.0.1:49722/orders",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 176.8,
+     "tokens_in": 170,
+     "tokens_out": 7,
+     "cached": 0,
+     "errors": 0
+    }
+   },
+   "el": {
+    "role": "link",
+    "name": "Search"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 0.0,
+   "url": "/search",
+   "note": ""
+  }
+ ],
+ "candidates": [
+  [
+   "s_b0de6b083e",
+   null
+  ],
+  [
+   "s_a2835be3ce",
+   null
+  ],
+  [
+   "s_6d9328d0a9",
+   null
+  ]
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/orders"
+  ],
+  [
+   "GET",
+   "/search"
+  ]
+ ],
+ "wall_s": 0.89
+}

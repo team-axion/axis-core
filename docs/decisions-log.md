@@ -137,3 +137,5 @@
 2. **"+L"은 수동 라벨을 빼지 않고 LLM 라벨을 더한 지도(heur+manual+llm-v0)**. LLM 라벨만 있는 지도(heur+llm-v0, 새 사이트 상황)는 RQ2의 "라벨 만드는 방법" 축으로 따로 잰다.
    - 이유: RQ1은 "지금 쓸 수 있는 가장 좋은 지도 vs 지도 없음"이다. 손 라벨을 버릴 이유가 없다. labeler.md §3.2에서 수동+LLM이 검색 top1을 −0.045 깎았으니 S0+L이 S0보다 못할 수도 있다(그대로 보고).
 3. **rerank 평가용 디스크 캐시는 `SearchConfig.cache_dir`(기본 None)로만 켠다**: 서버 기본(`python -m axis.serve`)은 그대로 LLM 0회, 캐시 없음(사용자 요청문을 디스크에 안 남김). 평가 하네스만 `--search rerank --llm-cache DIR`로 켠다.
+4. **DEV 결과로 rerank 방식 = `rerank-reject`** (규칙 1 그대로): DEV 50 에피소드에서 S0+L+R(rerank) 30/50 = 60%, S0+L+RR(rerank-reject) 35/50 = 70%. 라벨 없는 쪽도 같은 방향(S0+R 32/50, S0+RR 38/50). 위험 클릭은 전부 0이라 둘째 기준은 안 씀. 그래서 TEST의 "S0+L+R"과 절제 "S0+R"은 rerank-reject로 돌린다(`RR_MODE=rerank-reject bash eval/rq_runs.sh test`). 결과 `results/rq1-dev/compare.md`.
+   - 참고(선택에 안 씀): DEV에서 S0+L은 S0와 거의 같다(30 vs 31/50). LLM 라벨을 더해도 안내 성공은 안 오른다는 labeler.md 예측과 같은 방향.
