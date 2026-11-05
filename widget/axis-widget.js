@@ -378,7 +378,7 @@
         setTier('red', w.verdict === 'none' ? '지도에 없는 화면이에요. 여기서 다시 찾거나 시작 화면으로 가세요.'
           : '예상한 화면과 많이 달라요. 여기서 다시 찾거나 시작 화면으로 가세요.');
         post(ev, lat, t0, note, 'fallback');
-        save(); render();
+        save(); render(); drift('unexpected_state', sn, step, w);
         return;
       }
       if (d.kind === 'replan') {
@@ -396,7 +396,7 @@
           S.phase = 'guide';
           setTier(w.tier, '다른 화면으로 오셨네요. 여기서 가는 길을 다시 찾았어요.');
           ev.action_id = r.plan.steps[0] && r.plan.steps[0].action_id;
-          post(ev, lat, t0, note, 'replan');
+          post(ev, lat, t0, note, 'replan'); drift('replan_loop', sn, step, w);
           return showStep(sn, ev, lat, t0, note, true);
         });
       }
@@ -439,7 +439,7 @@
     if (!g.el) {
       clearHl();
       setTier('red', '이 화면에서 안내할 요소를 찾지 못했어요. 화면을 확인하고 "다시 확인"을 눌러 주세요.');
-      ev.tier = 'red';
+      ev.tier = 'red'; drift('locator_miss', sn, step);
     } else highlight(g.el, step);
     save(); render();
     if (!alreadyLogged) post(ev, lat, t0, note, 'ok');
@@ -452,6 +452,29 @@
     ev.latency = {};
     Object.keys(lat).forEach(function (k) { ev.latency[k] = Math.round(lat[k] * 100) / 100; });
     api('/event', { session_id: S.sid, step: ev, note: note }).catch(function () { /* 기록 실패는 안내를 막지 않음 */ });
+  }
+
+  // drift 텔레메트리 + 런타임 검증 폴백(R3, docs/pipeline.md). ID/판정만 보내고 사용자 글은 안 보낸다.
+  // locator_miss면 /verify에 관측기 요소를 주고, 서버가 비슷한 요소를 고르면 노란 테두리로 보여 준다(비가역/슬롯은 서버가 lost).
+  function drift(kind, sn, step, w) {
+    var vid = S.result && S.result.version_id, my = epoch, pos = S.pos;
+    if (!vid) return;
+    var ev = { site: cfg.site, version_id: vid, kind: kind, session_id: S.sid || null,
+      state_id: step ? step.src : S.plan.goal_state, action_id: step ? step.action_id : null };
+    function report(x) { api('/telemetry/drift', Object.assign(ev, x)).catch(function () { /* 기록 실패는 안내를 막지 않음 */ }); }
+    if (kind === 'replan_loop') { S.nReplan = (S.nReplan || 0) + 1; if (S.nReplan === 3) report({ replans: 3 }); return; }
+    if (kind !== 'locator_miss') return report({ verdict: w.verdict, score: w.score });
+    var els = sn.obs.elements.filter(Boolean).map(function (e) {
+      return { i: e.i, role: e.role, name: e.name, within: e.within, region: e.region, href: e.href || null, vis: e.vis,
+        frame_path: e.frame_path };
+    });
+    api('/verify', { site: cfg.site, version_id: vid, action_id: step.action_id, elements: els }).then(function (v) {
+      report({ verdict: v.verdict, recovered: v.verdict === 'alternative' });
+      if (my !== epoch || S.pos !== pos || v.verdict !== 'alternative' || !sn.nodes[v.element.i]) return;
+      highlight(sn.nodes[v.element.i], step);
+      setTier('yellow', '지도와 이름이 조금 달라요. 비슷한 요소를 표시했어요. 맞는지 확인하고 누르세요.');
+      save(); render();
+    }, function () { report({ verdict: 'lost', recovered: false }); });
   }
 
   function finish(how) {
