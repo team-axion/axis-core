@@ -155,6 +155,7 @@ def test_d_bad_candidate_blocked():
     assert d["risky"]["removed"], d["risky"]
     rc2, out2 = run_cli("publish", CTX["v3"])
     assert rc2 == 3 and R.read_active(SDIR) == CTX["v2"], out2
+    assert "FAIL labels" in out2 and "FAIL risky" in out2, out2      # publish도 run의 라벨 실패를 이어받음
     rc3, out3 = run_cli("list")
     assert rc3 == 0 and "candidate" in out3 and "FAIL" in out3, out3
     CTX["srv"].handler.mutation = None
@@ -192,6 +193,12 @@ def test_e_rollback_history_readonly():
     assert acts == [("publish", v1), ("publish", v2), ("rollback", v1), ("rollback", v2), ("publish", v3),
                     ("rollback", v2)], acts
     assert R.statuses(SDIR) == {v1: "retired", v2: "active", v3: "retired"}
+    (SDIR / "ACTIVE").write_text(v1 + "\n", encoding="utf-8")     # 이력 밖에서 ACTIVE가 바뀐 경우(손으로 고침)
+    assert R.stack(SDIR)[-1] == v1
+    rc, out = run_cli("rollback")
+    assert rc == 0 and R.read_active(SDIR) == v2, out           # 손으로 올린 v1 바로 전(v2)으로
+    rc, out = run_cli("publish", "../x")
+    assert rc == 2 and R.read_active(SDIR) == v2, out
     RESULTS["e"] = {"history": [a for a, _ in acts], "final_active": "v2"}
 
 
@@ -257,6 +264,17 @@ def test_f_verify_fallback():
         assert r["verdict"] == want, (name, r)
     assert got["Orders"][1] == "All orders" and got["Archive"][1] == "Archive order", got
     assert got["Delete"][2].startswith("irreversible"), got
+    orders = action_on(gv, "/orders/*", "Orders")
+    look = [{"i": 0, "role": "link", "name": "Delete orders", "within": [{"role": "banner"}, {"role": "navigation", "name": "Main"}],
+             "region": orders.region, "href": "/orders/delete", "vis": {"visible": True, "ax_included": True}, "frame_path": []}]
+    code, r = post("/verify", {"site": SITE, "action_id": orders.action_id, "elements": look})
+    assert code == 200 and r["verdict"] == "lost" and "risk pattern" in r["reason"], r     # 위험한 닮은꼴은 안 냄
+    got["Orders->Delete orders"] = (r["verdict"], None, r["reason"])
+    code, r = post("/verify", {"site": SITE, "action_id": orders.action_id, "elements": [None, "x"]})
+    assert code == 422, (code, r)                                  # 요소가 객체가 아니면 검증 오류
+    junk = [{"name": 5, "within": ["a"], "href": 3}, {"i": 1, "role": "link", "name": "All orders", "within": "x"}]
+    code, r = post("/verify", {"site": SITE, "action_id": orders.action_id, "elements": junk})
+    assert code == 200, (code, r)                                  # 칸 모양이 이상해도 500 안 남
     RESULTS["f"] = {k: f"{v[0]} {v[1] or ''} ({v[2]})" for k, v in got.items()}
 
 
@@ -298,7 +316,7 @@ def test_g_widget_drift_and_fallback():
     con = sqlite3.connect(DB)
     rows = con.execute("SELECT kind, verdict, recovered, version_id FROM drift_events").fetchall()
     con.close()
-    assert ("locator_miss", "alternative", 1, CTX["v2"]) in rows, rows
+    assert rows == [("locator_miss", "alternative", 1, CTX["v2"])], rows      # 같은 단계는 한 번만 보고
     assert [m for m, p in srv.hits if m != "GET"] == [], srv.hits
     RESULTS["g"] = {"highlighted": hl_name, "drift_rows": rows}
 
@@ -371,6 +389,18 @@ def test_u_units():
             ("Print", "Delete order"): name_sim("Print", "Delete order"), ("Order 12", "Order 99"): name_sim("Order 12", "Order 99")}
     assert sims[("Orders", "All orders")] >= 0.9 and sims[("Print", "Delete order")] < 0.5 and sims[("Order 12", "Order 99")] == 1.0
     RESULTS["u"] = {f"{a}->{b}": v for (a, b), v in sims.items()}
+    from axis.pipeline import gate as GATE
+    from axis.pipeline.run import check_builder_args
+    rcfg = {"enabled": True, "min_pass_rate": 1.0}
+    assert not GATE.replay_check({"routes": 3, "passed": 3, "pass_rate": 1.0, "failed": []}, rcfg, skipped=True)["ok"]
+    assert not GATE.replay_check({"routes": 0, "passed": 0, "pass_rate": 0.0, "failed": [], "needs_routes": True}, rcfg)["ok"]
+    for bad in (["--activate"], ["--activ"], ["--ou", "x"], ["--out=x"], ["--site", "y"]):
+        try:
+            check_builder_args(bad)
+            raise AssertionError(f"accepted {bad}")
+        except ValueError:
+            pass
+    check_builder_args(["--depth", "1", "--seed", "3", "--quiet"])
 
 
 def main() -> int:

@@ -16,9 +16,9 @@ python -m axis.pipeline run --url URL --site SITE [--label heuristic,manual|llm|
                          gate: validator · build_status · labels · 사라진 상태/행동 비율 · dst 변경 비율
                                · 위험 행동 수 · replay(상위 N 경로)
                          ┌────┴────┐
-                     통과 ▼         ▼ 실패
+                     통과 ▼         ▼ 실패 (또는 run 중에 ACTIVE가 바뀜, --no-replay)
                  ACTIVE 갱신     candidate로 남김 + 이유
-                 activations.jsonl      (publish --force로만 올림)
+                 activations.jsonl      (publish가 게이트를 다시 봄. 실패면 --force)
                          ▼
                  보고서 maps/<site>/pipeline/reports/<run_id>.md|.json, runs.jsonl
 ```
@@ -54,7 +54,8 @@ maps/<site>/
   pipeline/runs.jsonl          run 한 번 = 한 줄 {run_id, version_id, outcome, why, active_before/after, failed_checks, report}
   pipeline/reports/<run_id>.md|.json   사람용 보고서 (게이트 표 + ACTIVE 대비 diff)
   <version_id>/                불변 버전 + labels/(추가만) + validation/<run_id>-path.json(kind=path_replay, 추가만)
-maps/.staging/<run_id>/        run 도중에만 생김. 빌드 → 검증 → (no-op이면 지움 / 아니면 maps/<site>/로 os.replace)
+maps/.staging/<run_id>/        run 도중에 생김. 빌드 → 검증 → (no-op이면 지움 / 아니면 maps/<site>/로 os.replace).
+                               검증 오류·빌드 실패면 디버깅용으로 남는다(자동 정리 없음, 손으로 지움)
 axis.db                        서버 SQLite. sessions/step_events(기존) + drift_events(새 표)
 ```
 
@@ -66,11 +67,11 @@ axis.db                        서버 SQLite. sessions/step_events(기존) + dri
 
 | 명령 | 바꾸나 | 하는 일 |
 |---|---|---|
-| `run --url U --site S [--label ...] [--label-spec P] [--no-replay] [빌더 옵션]` | 예 | §1 전체. 모르는 옵션은 빌더로 넘김(`--depth 1 --loads 2` 등). `--activate`는 거부 |
+| `run --url U --site S [--label ...] [--label-spec P] [--no-replay] [빌더 옵션]` | 예 | §1 전체. 모르는 옵션은 빌더로 넘김(`--depth 1 --loads 2` 등). `--activate/--out/--site/--url`과 그 줄임말은 거부(빌더 argparse가 줄임말을 받아서). `--no-replay`면 replay 검사 실패로 쳐서 candidate로 남김 |
 | `status [--site S]` | 아니오 | 사이트별 ACTIVE, 버전/후보 수, 이력 길이, rollback 갈 곳, 마지막 run |
 | `list --site S` | 아니오 | 버전 표: 상태(candidate/active/retired), 크기, build_status, 마지막 게이트 결과 |
 | `diff A B --site S [--json]` | 아니오 | 사람용 diff(markdown) 또는 JSON |
-| `publish V --site S [--force] [--reason R]` | 예 | 게이트 정적 검사를 지금 ACTIVE 기준으로 다시 하고, replay는 V의 `validation/`에 남은 마지막 path_replay 결과를 씀. 실패면 `--force` 필요(이력에 forced=true) |
+| `publish V --site S [--force] [--reason R]` | 예 | 게이트 정적 검사를 지금 ACTIVE 기준으로 다시 하고, replay는 V의 `validation/`에 남은 마지막 path_replay 결과를, 라벨은 V의 마지막 run 결과를 씀. 실패면 `--force` 필요(이력에 forced=true) |
 | `rollback --site S [--to V]` | 예 | 직전 활성 버전으로(스택 pop) 또는 V로 |
 | `drift-report --site S [--db axis.db] [--json]` | 아니오 | drift 핫스팟 + 재빌드 권고(§7) |
 | `cron-line --site S [--launchd]` | 아니오 | 정기 재생성 crontab 한 줄 / launchd plist (§8) |
@@ -88,10 +89,12 @@ axis.db                        서버 SQLite. sessions/step_events(기존) + dri
 | removed_states | `max_removed_states_frac` | 0.10 | ACTIVE 상태 중 사라진 비율. 페이지 삭제/빌드 실패를 잡음 |
 | removed_actions | `max_removed_actions_frac` | 0.20 | 이름 변경은 행동 삭제+추가로 보여서 상태보다 느슨하게 |
 | dst_changed | `max_dst_changed_frac` | 0.10 | 공통 행동 중 도착이 바뀐 비율 |
-| risky | `block_risky_decrease` | true | 위험(yes) 행동 수가 줄면 막음. 위험 표시가 조용히 사라지면 위젯이 확인 창을 안 띄움 |
-| replay | `replay.enabled/top_n/min_pass_rate/delay_ms` | true / 5 / 1.0 / 300 | 상위 N 경로를 실제 사이트에서 다시 밟음. 하나라도 실패면 막음 |
+| risky | `block_risky_decrease` | true | ACTIVE의 위험(yes) 행동이 하나라도 사라지거나 yes가 아니게 되면 막음(개수가 아니라 action_id로. 다른 곳에 새 위험 행동이 생겨 개수가 같아도 막음). 위험 표시가 조용히 사라지면 위젯이 확인 창을 안 띄움 |
+| replay | `replay.enabled/top_n/min_pass_rate/delay_ms` | true / 5 / 1.0 / 300 | 상위 N 경로를 실제 사이트에서 다시 밟음. 하나라도 실패면 막음. entry 말고 상태가 있는데 고른 경로가 0개여도 막음. `enabled=false`(설정)는 통과, `--no-replay`(그 run만)는 실패 |
 
-"상위 N 경로": 라벨이 가리키는 목표 상태(행동 목표면 dst를 아는 비위험 행동은 dst, 아니면 출발 상태)를 (수동 라벨 수, 라벨 수, 경로 길이) 큰 순으로 N개, entry에서 `models.plan()` 경로의 마지막 행동을 `axis.build.replay.Replayer.replay()`로 실행한다(entry부터 경로 전체를 다시 밟고 단계마다 도착 상태 확인). 위험(yes) 행동은 목표여도 누르지 않는다.
+"상위 N 경로": 라벨이 가리키는 목표 상태(행동 목표면 dst를 아는 비위험 행동은 dst, 아니면 출발 상태)를 (수동 라벨 수, 라벨 수, 경로 길이) 큰 순으로 N개, entry에서 `models.plan()` 경로의 마지막 행동을 `axis.build.replay.Replayer.replay()`로 실행한다(entry부터 경로 전체를 다시 밟고 단계마다 도착 상태 확인). 위험(yes) 행동은 목표여도 누르지 않고, 중간에 위험(yes) 행동을 거치는 경로는 고르지 않는다(unknown 위험 단계는 지나갈 수 있음 — 빌더 Browser가 non-GET을 전부 막고 Replayer가 위험 패턴 이름을 거부하는 것이 안전망).
+
+게시 직전에 ACTIVE를 다시 읽어서 run 시작 때와 다르면(그사이 누가 rollback/publish) 게시하지 않고 candidate로 남긴다(낡은 기준으로 만든 diff/게이트라서). 프로세스 사이 잠금은 없다(cron과 손 명령을 동시에 돌리지 말 것).
 
 임계값은 mini_admin(상태 11-13개) 한 사이트로만 정한 값이다 [판단]. 실사이트에서 재빌드 2번의 diff를 보고 정해야 한다(§10).
 
@@ -150,7 +153,8 @@ $ python -m axis.pipeline cron-line --site mini-admin
   - 이름: 마스킹(숫자→#)·소문자 뒤 max(difflib 비율, 옛 낱말이 새 이름에 들어 있는 비율 × 0.9). `Orders`→`All orders` 0.9, `Print`→`Delete order` < 0.5
   - role: 같으면 1, link/button/menuitem/tab끼리 0.5, 그 밖 0 / 위치: 같은 영역 키 1, 랜드마크 role 경로만 같으면 0.5 / href: 지도의 dst url_template에 맞으면 1
 - 판정: 최고 ≥ 0.6, 이름 ≥ 0.5, role > 0, 2등과 차이 ≥ 0.05면 `alternative`(요소 i를 돌려줌), 아니면 `lost`.
-- **비가역(risk yes) 행동과 슬롯(collection_item) 행동은 대체 요소를 절대 안 낸다**(lost, 후보는 참고로만). 이름이 비슷한 다른 위험 버튼을 초록/노랑으로 칠하는 것이 이 제품의 최악 실패라서.
+- **대체 요소를 절대 안 내는 경우**(lost, 후보는 참고로만): 비가역(risk yes) 행동, 빌더가 위험해서 안 누른 행동(not_executed_risky), 슬롯(collection_item) 행동, 그리고 **고른 후보 자체가 빌더 위험 패턴(`axis.build.risk.RiskRules`, 이름/href)에 걸릴 때**(예: 'Orders' → 'Delete orders', 'Cancel' → 'Cancel order'는 이름 유사도 0.9라도 거부). 이름이 비슷한 위험 버튼을 칠하는 것이 이 제품의 최악 실패라서.
+- 입력 상한: 요소 3000개(요청은 5000개까지 받음), 이름 200자. 모양이 이상한 요소(문자열, 숫자 이름)는 건너뜀.
 - 위젯: `alternative`면 그 요소에 테두리 + 노랑 신호("지도와 이름이 조금 달라요… 맞는지 확인하고 누르세요"), `lost`면 기존 빨강 그대로. 어느 쪽이든 drift 이벤트(`locator_miss`, `recovered`)를 남긴다.
 
 한계 (테스트 안 한 것 포함):
@@ -163,13 +167,17 @@ $ python -m axis.pipeline cron-line --site mini-admin
 ## 10. 위젯 쪽 (최소 변경)
 
 `widget/axis-widget.js`에 `drift(kind, sn, step, w)` 함수 하나와 호출 세 줄(빨강 lost 분기, 재경로 분기, 요소 못 찾음 분기)만 더했다. 다른 브랜치(feat/widget-hardening)와 병합하기 쉽게 기존 흐름은 안 바꿨다. `extension/axis-widget.js`는 `tools/sync_extension.py`로 맞췄다.
-- 보내는 것: site, version_id(`/plan` 응답의 것), kind, session_id, state_id(그 단계 출발 상태), action_id, verdict/score/recovered/replans. 질의와 화면 글, URL은 안 보냄.
+- `/telemetry/drift`로 보내는 것: site, version_id(`/plan` 응답의 것), kind, session_id, state_id(그 단계 출발 상태), action_id, verdict/score/recovered/replans. 질의·화면 글·URL은 안 보냄. 서버에 저장되는 건 이것뿐.
+- `/verify`로 보내는 것(저장 안 함, 점수 계산에만 씀): 화면 요소의 role, **숫자를 #로 바꾼 접근성 이름**(200자까지), within/영역, href의 **경로만**(쿼리·조각 뺌), 보임 플래그. 즉 화면에 보이는 버튼/링크 이름은 서버로 간다(주문 번호·전화번호 같은 숫자는 가려짐, 고객 이름 같은 글자는 안 가려짐). 서버는 로컬(127.0.0.1)이라는 전제.
+- 같은 안내·같은 단계의 locator_miss는 한 번만 /verify를 묻고 이벤트도 한 번만 보낸다(결과 재사용, 검사마다 요청이 쌓이지 않게). navigate 단계(요소 없음)는 보고하지 않는다.
+- 늦게 온 /verify 응답은 안내가 바뀌었거나(새 계획/재경로), 단계가 넘어갔거나, guide가 아니거나(lost 등), 그사이 진짜 요소를 찾았거나, 그 노드가 페이지에서 사라졌거나, 서버 지도 버전이 세션 버전과 다르면(`version_match`) 버린다.
 - 확장 모드는 백그라운드 fetch(`cfg.transport`)를 그대로 탄다.
 
 ## 11. 빌더/스키마에 기대는 것 (feat/builder-v01, schema rev3와의 경계)
 
 - 빌더 CLI: `python -m axis.build --url --site --out [옵션]`이 `<out>/<site>/<version_id>/manifest.json`을 쓴다. 빌더 내부 import 없음(하위 프로세스).
 - replay 게이트만 라이브러리: `axis.build.replay.Replayer(br, gv, site_url, quiet_ms, max_ms, delay_ms)`, `.G`, `.replay(action, entry_state) -> (ok, why)`, `axis.build.browser.Browser(pw, headless).start()/.close()/.origin/.t.nonget`, `axis.build.templates.origin_of`. `gate.areplay_routes` 한 함수에만 있다.
+- /verify: `axis.build.risk.RiskRules([]).match(name, href)` (빌더 위험 패턴을 그대로 써서 위험한 닮은꼴 후보 거부).
 - 라벨러: `axis.label.heuristic.main([vdir])`, `axis.label.manual.main([vdir, spec])`, (있으면) `axis.label.llm.main([vdir])`.
 - `schema/models.py`: `load_version, validate, Report, compare_versions, plan, to_networkx, content_hash, GraphVersionManifest, ValidationRun(kind=path_replay), write_json, url_matches, mask_text, utcnow, STEP_EVENTS_DDL(sessions 표를 읽음)`.
 

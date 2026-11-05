@@ -17,3 +17,6 @@
 11. **정기 재생성은 출력만**: cron/launchd 줄을 출력하고 설치는 사람이. 데몬 없음.
 12. **라벨 기본**: `--label`이 없으면 pipeline.json labels(기본 heuristic) + 수동 스펙이 있으면 manual(데모 지도와 같은 구성). 수동 스펙이 새 지도와 안 맞으면(상태/행동이 사라짐) 라벨 실패 → 게이트 `labels`가 막는다. 확인: 지금 `axis/label/specs/mini-admin.json`은 depth 2 지도 기준이라 depth 1 빌드에서는 `/search?page=*&q=*` 상태가 없어 막힌다.
 13. **새 의존성 없음**: requirements.txt 그대로. 테스트는 httpx(TestClient)가 없어서 uvicorn 스레드 + urllib로 서버를 부른다.
+14. **독립 리뷰(code-reviewer 1회) 반영**: /verify가 위험한 닮은꼴 후보('Cancel'→'Cancel order')를 내던 것 → 후보에도 빌더 위험 패턴 검사, not_executed_risky 행동도 거부. 위젯 늦은 /verify 응답 → 계획 객체/단계/phase/기존 테두리/노드 연결/버전 확인 뒤에만 칠함, 같은 단계는 한 번만 묻기. publish가 run의 라벨 실패를 무시하던 것 → 이어받음. 위험 게이트를 개수 → action_id 기준으로. 빌더 인자 줄임말(--activ, --ou) 거부 + 고정 인자를 뒤에. run 중 ACTIVE가 바뀌면 게시 안 함. rollback 스택이 이력 밖 ACTIVE를 반영. `--no-replay` run은 candidate. replay 경로 0개면 실패. /verify 입력 상한. 안 한 것: 프로세스 사이 잠금, staging 자동 정리.
+15. **/verify 요청에 화면 요소 이름이 들어간다**: 대체 요소를 고르려면 이름이 필요하다. 숫자 마스킹 + href 경로만으로 줄였고 서버는 저장하지 않는다. 확인: 실사이트(관리자 화면에 고객 이름)에서 써도 되는지, 서버가 로컬이 아니게 되면 다시 볼 것.
+16. **[측정] 기존 위젯 css 폴백 위험은 이 브랜치에서 안 고침**: `shift` 판에서 'Orders' 단계에 'Dashboard' 링크가 초록으로 칠해짐(docs/pipeline.md §12-7). `ground()`는 feat/widget-hardening 담당 영역이라 고치지 않고 보고만.
