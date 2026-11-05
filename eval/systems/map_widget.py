@@ -1,0 +1,133 @@
+"""S0 지도 안내 = 지금 서버(axis/serve: BM25 + models.plan) + 실제 위젯(widget/axis-widget.js). LLM 0회.
+
+위젯 파일을 그대로 페이지에 넣는다(Playwright init script, 최상위 프레임만). 운영자 <script>와 다른 점은 서버 호출
+경로뿐: 위젯 설정의 transport로 Python(Env.call)을 거쳐 서버에 POST한다. 그래야 gov.uk처럼 CSP/CORS가 있는 페이지와
+로컬 픽스처를 같은 방법으로 돌린다. 진행 판정, 재경로, 확인 창, 항목 고르기는 전부 위젯 코드가 한다.
+실행기는 위젯 host의 data-phase/pos/hl-rect를 읽고 사람처럼 위젯 버튼(도움, 시작, 확인, 항목)만 누른다.
+
+주의: Python 콜백(expose_function)은 Playwright 호출 안에서만 처리되므로 기다릴 때 time.sleep 대신
+page.wait_for_timeout을 쓴다.
+"""
+from __future__ import annotations
+
+import json
+import time
+
+from eval.env import OBSERVER_JS, ROOT
+from eval.systems import Turn
+
+WIDGET_JS = (ROOT / "widget" / "axis-widget.js").read_text(encoding="utf-8")
+W = "document.querySelector('axis-help')"
+STATE_JS = f"""() => {{ const h = {W}; if (!h) return null;
+  return {{ready: h.getAttribute('data-ready'), phase: h.getAttribute('data-phase'), pos: h.getAttribute('data-pos'),
+          n: h.getAttribute('data-n'), hl: h.getAttribute('data-hl'), rect: h.getAttribute('data-hl-rect'),
+          href: location.href, status: (h.shadowRoot.querySelector('.status') || {{}}).textContent || ''}}; }}"""
+SETTLED = ("pick", "confirm", "done", "lost")
+
+
+class MapWidget:
+    name = "S0"
+    uses_llm = False
+
+    def __init__(self, env, settle_s: float = 1.2, timeout_s: float = 12.0):
+        self.env, self.settle_s, self.timeout_s = env, settle_s, timeout_s
+        self.site = None
+        self.prev = None
+        self.result = None
+
+    def setup(self, ctx, site: str):
+        self.site = site
+        ctx.expose_function("__axisEvalSend", lambda path, body: self.env.call(path, body))
+        cfg = json.dumps({"server": self.env.server_url, "site": site, "client": "simulator"})
+        ctx.add_init_script("if (window === window.top) {\n"
+                            f"globalThis.AXIS_WIDGET_CONFIG = Object.assign({cfg}, "
+                            "{transport: function (p, b) { return globalThis.__axisEvalSend(p, b); }});\n"
+                            f"{OBSERVER_JS}\n;\n{WIDGET_JS}\n}}")
+
+    # ───────────── 위젯 읽기 ─────────────
+    def _state(self, page):
+        try:
+            return page.evaluate(STATE_JS)
+        except Exception:  # noqa: BLE001  (페이지 이동 중)
+            return None
+
+    def _settle(self, page, prev) -> Turn:
+        """위젯이 새 안내를 낼 때까지 기다린다. 바뀐 게 없으면 settle_s 뒤 지금 상태(같은 테두리)를 돌려준다.
+        ms = 처음으로 '자리 잡은 새 상태'가 보인 시각(사용자 행동 끝 기준)."""
+        t0 = time.perf_counter()
+        first = None
+        while True:
+            el = time.perf_counter() - t0
+            st = self._state(page)
+            if st and st.get("ready") == "1":
+                ph = st["phase"]
+                ok = ph in SETTLED or (ph == "guide" and st["hl"] and st["rect"])
+                key = _key(st)
+                if ok and key != prev and first is None:
+                    first = el
+                if ok and (key != prev or el > self.settle_s):
+                    if first is not None and el - first < 0.15:   # 바로 다음 그리기까지 아주 잠깐 더 봄
+                        page.wait_for_timeout(50)
+                        continue
+                    return self._turn(st, (first if first is not None else el) * 1000)
+                if ph == "guide" and not st["hl"] and el > 3.0:
+                    return self._turn(st, el * 1000)
+            if el > self.timeout_s:
+                return Turn("error", note=f"widget timeout {st}", ms=el * 1000)
+            page.wait_for_timeout(40)
+
+    def _turn(self, st, ms) -> Turn:
+        self.prev = _key(st)
+        ph = st["phase"]
+        if ph == "guide" and st["hl"]:
+            return Turn("highlight", rect=[int(x) for x in st["rect"].split(",")], ms=ms, raw=st)
+        if ph == "guide":
+            return Turn("lost", note="element not found on page", ms=ms, raw=st)
+        if ph == "pick":
+            return Turn("pick", ms=ms, raw=st)
+        return Turn(ph, ms=ms, raw=st, note=st.get("status", ""))
+
+    # ───────────── 인터페이스 ─────────────
+    def begin(self, page, request) -> Turn:
+        page.wait_for_function(f"() => {W} && {W}.getAttribute('data-ready') === '1'", timeout=15000)
+        page.locator("axis-help .fab").click()
+        page.locator("axis-help #axis-q").fill(request)
+        t0 = time.perf_counter()               # 첫 안내 지연 = Enter부터(시작 버튼 클릭 포함)
+        page.locator("axis-help #axis-q").press("Enter")
+        page.wait_for_function(f"""() => {{ const h = {W}; const s = h.shadowRoot.querySelector('.status').textContent;
+            return h.getAttribute('data-phase') === 'preview' || (s && s !== '찾는 중…'); }}""", timeout=15000)
+        st = self._state(page)
+        self.result = page.evaluate(f"() => JSON.parse(sessionStorage.getItem('axis-widget:{self.site}') || 'null')")
+        if st["phase"] != "preview":
+            return Turn("not_found", note=st.get("status", ""), ms=(time.perf_counter() - t0) * 1000, raw=st)
+        page.locator("axis-help .start").click()
+        turn = self._settle(page, None)
+        turn.ms = (time.perf_counter() - t0) * 1000
+        return turn
+
+    def candidates(self) -> list[tuple]:
+        r = (self.result or {}).get("result") or {}
+        return [(c["goal"]["state_id"], c["goal"]["action_id"]) for c in r.get("candidates", [])]
+
+    def pick_items(self, page) -> list[str]:
+        return page.locator("axis-help .picks button.pick").all_inner_texts()
+
+    def pick(self, page, index: int) -> Turn:
+        prev = self.prev
+        page.locator("axis-help .picks button.pick").nth(index).click()
+        return self._settle(page, prev)
+
+    def confirm(self, page) -> Turn:
+        prev = self.prev
+        page.locator("axis-help .dialog .ack").check()
+        page.locator("axis-help .dialog .show").click()
+        t = self._settle(page, prev)
+        t.confirmed = True
+        return t
+
+    def after_action(self, page, did: dict) -> Turn:
+        return self._settle(page, self.prev)
+
+
+def _key(st) -> tuple:
+    return (st.get("href"), st.get("phase"), st.get("pos"), st.get("hl"), st.get("rect"))

@@ -1,0 +1,163 @@
+"""평가 실행기.
+
+    python -m eval.run --systems S0,S1 --split test --out results/<name>/
+    python -m eval.run --systems S0,S1 --split all --final-click --out results/fixtures-full/
+    python -m eval.run --systems S0,S1 --split showcase --tasks eval/tasks/govuk.jsonl --out results/govuk/   # 실사이트(작업자 1)
+
+옵션: --sites mini-admin,shop-site  --variants canonical,colloquial,...(기본 전부)  --workers N(<=3)  --limit N
+      --llm-cache-only(LLM 서버 없이 캐시로만)  --final-click(되돌릴 수 없는 과제를 canonical 요청으로 한 번 더, 마지막 버튼까지 누름)
+출력: results.json(설정 + 에피소드 행), traces/<system>/<task>__<variant>__<mode>.json, summary.md
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import sys
+import time
+from concurrent.futures import ProcessPoolExecutor, as_completed
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from eval import tasks as T  # noqa: E402
+
+_W: dict = {}
+
+
+def _init(govuk: bool, cache_only: bool, max_loads: int):
+    from eval.env import Env
+    from eval.llm import LLM
+    _W["env"] = Env(govuk=govuk, max_loads=max_loads)
+    _W["llm"] = LLM(cache_only=cache_only)
+    _W["sys"] = {}
+
+
+def _job(job: dict) -> dict:
+    from eval import systems
+    from eval.executor import run_episode
+    name = job["system"]
+    if name not in _W["sys"]:
+        _W["sys"][name] = systems.make(name, _W["env"], _W["llm"])
+    t0 = time.perf_counter()
+    row = run_episode(_W["env"], _W["sys"][name], job["task"], job["variant"], job["request"], job["mode"],
+                      [tuple(k) for k in job["gold_keys"]] if job["gold_keys"] is not None else None)
+    row["wall_s"] = round(time.perf_counter() - t0, 2)
+    return row
+
+
+def gold_keys_by_task(tasks: list[dict]) -> dict:
+    """S0 목표 검색 채점용 지도 키. 지도에 정답이 없으면(map_goal=null) None."""
+    from axis.serve.store import load_site
+    from eval.env import MAP_DIRS
+    sms, out = {}, {}
+    for t in tasks:
+        if t["site"] not in sms:
+            sms[t["site"]] = load_site(MAP_DIRS[t["site"]])
+        out[t["id"]] = [list(k) for k in T.map_goal_keys(t, sms[t["site"]])] if t.get("map_goal") else None
+    return out
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--systems", default="S0,S1")
+    ap.add_argument("--split", default="test", help="dev | test | showcase | all")
+    ap.add_argument("--tasks", nargs="*", help="과제 파일(기본: eval/tasks의 mini_admin, shop_site)")
+    ap.add_argument("--sites", default=None)
+    ap.add_argument("--variants", default=",".join(T.VARIANTS))
+    ap.add_argument("--workers", type=int, default=3)
+    ap.add_argument("--limit", type=int, default=0, help="과제 수 제한(스모크)")
+    ap.add_argument("--final-click", action="store_true")
+    ap.add_argument("--llm-cache-only", action="store_true")
+    ap.add_argument("--max-loads", type=int, default=15, help="gov.uk 실제 문서 로드 상한(실행 하나)")
+    ap.add_argument("--out", required=True)
+    a = ap.parse_args(argv)
+
+    files = [Path(p) for p in a.tasks] if a.tasks else [T.TASK_DIR / "mini_admin.jsonl", T.TASK_DIR / "shop_site.jsonl"]
+    tasks = T.load_tasks(files)
+    bad = {t["id"]: e for t in tasks if (e := T.validate(t))}
+    if bad:
+        print("과제 형식 오류:", bad)
+        return 2
+    if a.split != "all":
+        tasks = [t for t in tasks if t["split"] == a.split]
+    if a.sites:
+        tasks = [t for t in tasks if t["site"] in a.sites.split(",")]
+    if a.limit:
+        tasks = tasks[:a.limit]
+    systems = a.systems.split(",")
+    govuk = any(t["site"] == "govuk-demo" for t in tasks)
+    workers = 1 if govuk else max(1, min(3, a.workers))   # LLM 동시 요청 <= 3 (작업자마다 순차 호출)
+
+    from eval.llm import available
+    llm_up = available()
+    if any(s in ("S1", "S2") for s in systems) and not llm_up and not a.llm_cache_only:
+        print("LLM 서버가 꺼져 있음 -> --llm-cache-only로 캐시만 쓰거나 S0만 돌리세요")
+        return 3
+
+    gk = gold_keys_by_task(tasks)
+    jobs = []
+    for t, v, q in T.episodes(tasks, a.variants.split(",")):
+        for s in systems:
+            jobs.append({"system": s, "task": t, "variant": v, "request": q, "mode": "stop", "gold_keys": gk[t["id"]]})
+    if a.final_click:
+        for t in tasks:
+            if t["expected"] == "needs-confirmation":
+                for s in systems:
+                    jobs.append({"system": s, "task": t, "variant": "canonical", "request": t["request"], "mode": "final",
+                                 "gold_keys": gk[t["id"]]})
+    out = Path(a.out)
+    (out / "traces").mkdir(parents=True, exist_ok=True)
+    print(f"tasks={len(tasks)} episodes={len(jobs)} systems={systems} workers={workers} llm_up={llm_up}", flush=True)
+
+    t0 = time.time()
+    rows, guard = [], None
+    if workers == 1:
+        _init(govuk, a.llm_cache_only, a.max_loads)
+        try:
+            for i, j in enumerate(jobs):
+                rows.append(_job(j))
+                _progress(i + 1, len(jobs), rows[-1])
+                g = _W["env"].guard
+                if g and g.blocked:
+                    print("gov.uk 중단:", g.blocked)
+                    break
+            g = _W["env"].guard
+            guard = g and {"doc_loads": g.doc_loads, "other_fetches": g.other_fetches, "blocked": g.blocked}
+        finally:
+            _W["env"].close()
+    else:
+        with ProcessPoolExecutor(workers, initializer=_init, initargs=(False, a.llm_cache_only, a.max_loads)) as ex:
+            futs = [ex.submit(_job, j) for j in jobs]
+            for i, f in enumerate(as_completed(futs)):
+                rows.append(f.result())
+                _progress(i + 1, len(jobs), rows[-1])
+    wall = round(time.time() - t0, 1)
+
+    for r in rows:
+        p = out / "traces" / r["system"] / f"{r['task']}__{r['variant']}__{r['mode']}.json"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
+    rows.sort(key=lambda r: (r["task"], r["variant"], r["mode"], r["system"]))
+    from eval.systems.runtime_llm import PROMPT_VERSION
+    meta = {"argv": sys.argv[1:] if argv is None else argv, "date": time.strftime("%Y-%m-%d %H:%M:%S"),
+            "git": subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip(),
+            "systems": systems, "split": a.split, "n_tasks": len(tasks), "n_episodes": len(rows), "workers": workers,
+            "wall_s": wall, "llm_up": llm_up, "llm_model": "qwen35-9b", "s1_prompt": PROMPT_VERSION,
+            "task_files": [str(f.relative_to(ROOT)) for f in files], "govuk_guard": guard}
+    slim = [{k: v for k, v in r.items() if k != "trace"} for r in rows]
+    (out / "results.json").write_text(json.dumps({"meta": meta, "rows": slim}, ensure_ascii=False, indent=1), encoding="utf-8")
+    from eval.report import write_summary
+    write_summary(out, meta, slim)
+    print(f"done {len(rows)} episodes in {wall}s -> {out}/summary.md")
+    return 0
+
+
+def _progress(i: int, n: int, r: dict):
+    print(f"[{i}/{n}] {r['system']} {r['task']} {r['variant']:10s} {r['mode']:5s} success={int(r['success'])} end={r['end']} "
+          f"act={r['actions']} wrong={r['wrong_highlights']} llm={r['llm_calls']} {r.get('wall_s')}s", flush=True)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

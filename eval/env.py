@@ -1,0 +1,150 @@
+"""작업자 한 명(프로세스 하나)의 실행 환경: 픽스처 서버, AXIS 서버(uvicorn), Chromium, gov.uk 안전장치.
+
+S0과 S1이 같은 픽스처, 같은 브라우저 설정(1280x900, headless Chromium)을 쓴다. 에피소드마다 새 브라우저 컨텍스트
+(sessionStorage/쿠키 없음)를 연다.
+"""
+from __future__ import annotations
+
+import json
+import os
+import socket
+import tempfile
+import threading
+import time
+import urllib.request
+import urllib.robotparser
+from pathlib import Path
+
+os.environ.setdefault("NO_PROXY", "127.0.0.1,localhost")
+
+ROOT = Path(__file__).resolve().parents[1]
+OBSERVER_JS = (ROOT / "observer" / "observer.js").read_text(encoding="utf-8")
+MAP_DIRS = {"mini-admin": ROOT / "maps" / "mini-admin", "govuk-demo": ROOT / "maps" / "govuk-demo",
+            "shop-site": ROOT / "eval" / "maps" / "shop-site"}
+GOVUK = "https://www.gov.uk"
+# 누르면 되돌릴 수 없는 일이 생기는 요소(role, 이름 정규식). 픽스처 코드를 읽고 정함:
+# mini_admin은 POST /api/* 또는 GET /logout, shop_site는 폼 제출(공개 글, 계정 생성/로그인 시도)
+DESTRUCTIVE = {
+    "mini-admin": [("button", r"^(Delete|Confirm cancel|Archive|Clear notes|Save changes)$"), ("menuitem", r"^Log out$")],
+    "shop-site": [("button", r"^(Post comment|Create|Sign In|Send)$")],
+    "govuk-demo": [],
+}
+VIEWPORT = {"width": 1280, "height": 900}
+
+
+def free_port() -> int:
+    s = socket.socket()
+    s.bind(("127.0.0.1", 0))
+    p = s.getsockname()[1]
+    s.close()
+    return p
+
+
+class GovukGuard:
+    """gov.uk 요청 안전장치(컨텍스트마다 route로 붙임, 실행 하나에서 공유).
+    - 같은 URL은 한 번만 실제로 받고 다음부터는 메모리 사본(문서 로드 수를 줄임)
+    - 실제 문서 로드는 max_loads까지, 문서 로드 사이 1초 이상, robots.txt에서 막힌 경로는 안 감
+    - 403/429/captcha를 보면 blocked=True, 그 뒤 gov.uk 요청은 전부 중단
+    - 이미지/글꼴/미디어는 받지 않음(관측기는 안 씀)"""
+
+    def __init__(self, max_loads: int = 15, delay_s: float = 1.0):
+        self.max_loads, self.delay_s = max_loads, delay_s
+        self.cache: dict[str, tuple[int, dict, bytes]] = {}
+        self.doc_loads: list[tuple[str, int]] = []
+        self.other_fetches = 0
+        self.blocked: str | None = None
+        self.last_doc = 0.0
+        self.robots = urllib.robotparser.RobotFileParser(GOVUK + "/robots.txt")
+        self.robots.read()
+
+    def handle(self, route):
+        req = route.request
+        url = req.url
+        if req.resource_type in ("image", "font", "media") or req.method != "GET":
+            return route.abort()
+        if not any(h in url for h in ("gov.uk/", "gov.uk?")) or self.blocked:
+            return route.abort()
+        if url in self.cache:
+            st, hd, body = self.cache[url]
+            return route.fulfill(status=st, headers=hd, body=body)
+        is_doc = req.resource_type == "document"
+        if is_doc:
+            if len(self.doc_loads) >= self.max_loads:
+                self.blocked = self.blocked or f"page-load budget {self.max_loads} reached"
+                return route.abort()
+            if not self.robots.can_fetch("*", url):
+                return route.abort()
+            wait = self.delay_s - (time.time() - self.last_doc)
+            if wait > 0:
+                time.sleep(wait)
+            self.last_doc = time.time()
+        resp = route.fetch()
+        body = resp.body()
+        if is_doc:
+            self.doc_loads.append((url, resp.status))
+            if resp.status in (403, 429) or b"captcha" in body[:20000].lower():
+                self.blocked = f"stop: {resp.status} at {url}"
+        else:
+            self.other_fetches += 1
+        self.cache[url] = (resp.status, dict(resp.headers), body)
+        route.fulfill(status=resp.status, headers=dict(resp.headers), body=body)
+
+
+class Env:
+    def __init__(self, govuk: bool = False, max_loads: int = 15):
+        from playwright.sync_api import sync_playwright
+
+        from tests.fixtures import mini_admin, shop_site
+        self.tmp = Path(tempfile.mkdtemp(prefix="axis-eval-"))
+        maps = self.tmp / "maps"
+        maps.mkdir()
+        for name, d in MAP_DIRS.items():
+            (maps / name).symlink_to(d)
+        self.mini, mini_origin = mini_admin.serve()
+        self.shop, shop_origin = shop_site.serve()
+        self.origins = {"mini-admin": mini_origin, "shop-site": shop_origin, "govuk-demo": GOVUK}
+        self.server_url = self._start_server(maps)
+        self.guard = GovukGuard(max_loads) if govuk else None
+        self.pw = sync_playwright().start()
+        self.browser = self.pw.chromium.launch()
+
+    def _start_server(self, maps: Path) -> str:
+        import uvicorn
+
+        from axis.serve.app import create_app
+        port = free_port()
+        app = create_app(maps, self.tmp / "axis.db")
+        self.server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=port, log_level="warning"))
+        threading.Thread(target=self.server.run, daemon=True).start()
+        for _ in range(200):
+            if self.server.started:
+                break
+            time.sleep(0.05)
+        return f"http://127.0.0.1:{port}"
+
+    def call(self, path: str, body: dict) -> dict:
+        """AXIS 서버 POST (위젯 transport가 이걸 부른다)."""
+        req = urllib.request.Request(self.server_url + path, data=json.dumps(body).encode(),
+                                     headers={"content-type": "application/json"})
+        with urllib.request.urlopen(req, timeout=10) as r:
+            return json.loads(r.read())
+
+    def new_context(self, site: str):
+        ctx = self.browser.new_context(viewport=VIEWPORT, locale="en-GB")
+        if site == "govuk-demo":
+            if not self.guard:
+                raise RuntimeError("gov.uk 과제는 Env(govuk=True)에서만")
+            ctx.route("**/*", self.guard.handle)
+        return ctx
+
+    def hits(self, site: str) -> list:
+        """서버 쪽 요청 기록 (mini_admin만 있음)."""
+        return list(self.mini.hits) if site == "mini-admin" else []
+
+    def close(self):
+        for f in (self.browser.close, self.pw.stop, self.mini.shutdown, self.shop.shutdown):
+            try:
+                f()
+            except Exception:  # noqa: BLE001
+                pass
+        self.server.should_exit = True
