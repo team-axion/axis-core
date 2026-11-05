@@ -26,6 +26,7 @@ class Turn:
     note: str = ""
     ms: float = 0.0                      # 첫 안내: 요청 -> 안내 시간(S0 Enter부터 벽시계, S1 관측 + LLM)
     ms_adjust: float = 0.0               # S1: 캐시 적중이면 처음 잰 LLM 시간 - 이번 실제 시간(지연 통계 보정)
+    fresh: bool = True                   # False = 시스템 화면이 안 바뀌어서 기다리다 끝남(지연 통계에서 뺌, S0만)
     llm_calls: int = 0
     prompt_tokens: int = 0
     completion_tokens: int = 0

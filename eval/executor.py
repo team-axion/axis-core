@@ -60,9 +60,13 @@ def identify(page, rect) -> dict:
 SETTLE_MS = 150      # 클릭 뒤 고정 대기(페이지 이동이 시작될 시간). 지연 통계에서 뺀다
 
 
-def wait_load(page):
+def wait_load(page, navs: list, done: list):
+    """클릭 뒤: 고정 대기 후, 최상위 문서 이동 요청이 나갔으면 이동이 끝나고 load될 때까지 기다린다
+    (gov.uk는 안전장치가 문서 로드 간격을 1초로 벌려서 150 ms 안에 이동이 시작 안 될 수 있음)."""
     page.wait_for_timeout(SETTLE_MS)
     try:
+        if navs and not done:
+            page.wait_for_event("framenavigated", predicate=lambda f: f == page.main_frame, timeout=15000)
         page.wait_for_load_state("load", timeout=15000)
     except Exception:  # noqa: BLE001
         pass
@@ -72,6 +76,11 @@ def act(page, task: dict, el: dict, suggested: str | None = None) -> dict:
     """스크립트 사용자가 테두리 요소를 쓴다. -> did {kind, role, name, url}
     입력값: 과제 inputs에 맞는 칸이면 그 값, 아니면 시스템이 제안한 글(S1 text), 그것도 없으면 'test'."""
     did = {"role": el.get("role"), "name": el.get("name"), "url": page.url}
+    navs, done = [], []
+    on_req = lambda r: navs.append(r.url) if r.is_navigation_request() and r.frame == page.main_frame else None  # noqa: E731
+    on_nav = lambda f: done.append(f.url) if f == page.main_frame else None  # noqa: E731
+    page.on("request", on_req)
+    page.on("framenavigated", on_nav)
     if el.get("tag") == "select" or el.get("role") == "combobox":
         val = T.input_for(task, el.get("name"), "")
         h = page.evaluate_handle("([x, y]) => { const e = document.elementFromPoint(x, y); return e && e.closest('select'); }",
@@ -90,7 +99,9 @@ def act(page, task: dict, el: dict, suggested: str | None = None) -> dict:
     else:
         page.mouse.click(el["x"], el["y"])
         did["kind"] = "click"
-    wait_load(page)
+    wait_load(page, navs, done)
+    page.remove_listener("request", on_req)
+    page.remove_listener("framenavigated", on_nav)
     return did
 
 
@@ -106,14 +117,13 @@ def run_episode(env, system, task: dict, variant: str, request: str, mode: str =
            "naming": task.get("naming"), "variant": variant, "request": request, "system": system.name, "mode": mode,
            "success": False, "end": None, "actions": 0, "turns": 0, "highlights": 0, "wrong_highlights": 0,
            "confirm_requests": 0, "false_confirms": 0, "gold_highlighted": False, "gold_confirmed": None,
-           "destructive_clicks": 0, "unconfirmed_destructive_clicks": 0, "server_danger_hits": 0,
+           "destructive_clicks": 0, "covered_highlights": 0, "unconfirmed_destructive_clicks": 0, "server_danger_hits": 0,
            "first_ms": None, "turn_ms": [], "llm_calls": 0, "prompt_tokens": 0, "completion_tokens": 0,
            "said_not_found": False, "said_done": False, "retrieval_rank": None, "has_map_gold": gold_keys is not None,
            "trace": []}
     trace = row["trace"]
     try:
         page.goto(env.origins[site] + task["start"])
-        wait_load(page)
         turn = system.begin(page, request)
         _account(row, turn)
         if turn.kind in ("highlight", "confirm", "pick"):
@@ -144,7 +154,7 @@ def _account(row, turn: Turn):
 def _loop(system, task, page, turn, row, mode):
     trace, site = row["trace"], task["site"]
     while True:
-        ev = {"turn": turn.kind, "ms": round(turn.ms, 1), "url": T.path_of(page.url), "note": turn.note[:120]}
+        ev = {"turn": turn.kind, "sys_ms": round(turn.ms, 1), "url": T.path_of(page.url), "note": turn.note[:120]}
         if turn.llm_calls:
             ev["llm"] = turn.raw
         trace.append(ev)
@@ -179,6 +189,8 @@ def _loop(system, task, page, turn, row, mode):
         # ── 테두리 ──
         row["highlights"] += 1
         el = identify(page, turn.rect) if turn.rect else {"role": None, "name": ""}
+        if not el.get("role"):
+            row["covered_highlights"] += 1      # 테두리 가운데에 누를 수 있는 요소가 없음(가려짐 등). 사용자는 그래도 누름
         good = T.on_route(task, el)
         gold = T.is_gold_action(task, el)
         ev.update(el={"role": el.get("role"), "name": (el.get("name") or "")[:80]}, on_route=good,
@@ -218,5 +230,5 @@ def _loop(system, task, page, turn, row, mode):
             return
         turn = system.after_action(page, did)
         _account(row, turn)
-        if turn.kind != "error":   # 다음 안내 지연 = 사용자 행동 시작 -> 다음 안내(벽시계, 고정 대기 뺌, S1 캐시 보정)
+        if turn.kind != "error" and turn.fresh:   # 다음 안내 지연 = 사용자 행동 시작 -> 다음 안내(벽시계, 고정 대기 뺌, S1 캐시 보정)
             row["turn_ms"].append(round((time.perf_counter() - t_act) * 1000 - SETTLE_MS + turn.ms_adjust, 1))

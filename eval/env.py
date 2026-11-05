@@ -11,8 +11,9 @@ import socket
 import tempfile
 import threading
 import time
+import re
 import urllib.request
-import urllib.robotparser
+from urllib.parse import urlparse
 from pathlib import Path
 
 os.environ.setdefault("NO_PROXY", "127.0.0.1,localhost")
@@ -40,6 +41,36 @@ def free_port() -> int:
     return p
 
 
+def robots_rules(text: str, agent: str = "*") -> list[re.Pattern]:
+    """robots.txt에서 해당 user-agent 묶음의 Disallow를 정규식으로. '*'(아무 글자), 끝의 '$'를 지원한다.
+    (urllib.robotparser는 '*'를 몰라서 gov.uk의 'Disallow: /search/all*'을 못 막았다 - 2026-11-06 실측)"""
+    rules, active, in_rules = [], False, False
+    for line in text.splitlines():
+        line = line.split("#", 1)[0].strip()
+        if ":" not in line:
+            continue
+        k, v = (x.strip() for x in line.split(":", 1))
+        k = k.lower()
+        if k == "user-agent":
+            if in_rules:
+                active, in_rules = False, False
+            active = active or v == agent
+        elif k == "disallow" and active:
+            in_rules = True
+            if v:
+                pat = re.escape(v).replace(r"\*", ".*")
+                rules.append(re.compile("^" + (pat[:-2] + "$" if pat.endswith(r"\$") else pat)))
+        elif active:
+            in_rules = True
+    return rules
+
+
+def robots_allowed(rules: list[re.Pattern], url: str) -> bool:
+    u = urlparse(url)
+    path = (u.path or "/") + ("?" + u.query if u.query else "")
+    return not any(r.match(path) for r in rules)
+
+
 class GovukGuard:
     """gov.uk 요청 안전장치(컨텍스트마다 route로 붙임, 실행 하나에서 공유).
     - 같은 URL은 한 번만 실제로 받고 다음부터는 메모리 사본(문서 로드 수를 줄임)
@@ -54,8 +85,9 @@ class GovukGuard:
         self.other_fetches = 0
         self.blocked: str | None = None
         self.last_doc = 0.0
-        self.robots = urllib.robotparser.RobotFileParser(GOVUK + "/robots.txt")
-        self.robots.read()
+        with urllib.request.urlopen(GOVUK + "/robots.txt", timeout=10) as r:
+            self.robots = robots_rules(r.read().decode("utf-8", "replace"))
+        self.robots_blocked: list[str] = []
 
     def handle(self, route):
         req = route.request
@@ -72,7 +104,8 @@ class GovukGuard:
             if len(self.doc_loads) >= self.max_loads:
                 self.blocked = self.blocked or f"page-load budget {self.max_loads} reached"
                 return route.abort()
-            if not self.robots.can_fetch("*", url):
+            if not robots_allowed(self.robots, url):
+                self.robots_blocked.append(url)
                 return route.abort()
             wait = self.delay_s - (time.time() - self.last_doc)
             if wait > 0:
@@ -86,8 +119,10 @@ class GovukGuard:
                 self.blocked = f"stop: {resp.status} at {url}"
         else:
             self.other_fetches += 1
-        self.cache[url] = (resp.status, dict(resp.headers), body)
-        route.fulfill(status=resp.status, headers=dict(resp.headers), body=body)
+        # body()는 이미 풀린 본문이라 압축/길이 헤더는 뺀다
+        hd = {k: v for k, v in resp.headers.items() if k.lower() not in ("content-encoding", "content-length", "transfer-encoding")}
+        self.cache[url] = (resp.status, hd, body)
+        route.fulfill(status=resp.status, headers=hd, body=body)
 
 
 class Env:

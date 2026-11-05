@@ -69,7 +69,9 @@ class MapWidget:
                     if first is not None and el - first < 0.15:   # 바로 다음 그리기까지 아주 잠깐 더 봄
                         page.wait_for_timeout(50)
                         continue
-                    return self._turn(st, (first if first is not None else el) * 1000)
+                    t = self._turn(st, (first if first is not None else el) * 1000)
+                    t.fresh = first is not None
+                    return t
                 if ph == "guide" and not st["hl"] and el > 3.0:
                     return self._turn(st, el * 1000)
             if el > self.timeout_s:

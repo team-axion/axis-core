@@ -124,7 +124,7 @@ def main(argv=None) -> int:
                     print("gov.uk 중단:", g.blocked)
                     break
             g = _W["env"].guard
-            guard = g and {"doc_loads": g.doc_loads, "other_fetches": g.other_fetches, "blocked": g.blocked}
+            guard = g and {"doc_loads": g.doc_loads, "other_fetches": g.other_fetches, "blocked": g.blocked, "robots_blocked": g.robots_blocked}
         finally:
             _W["env"].close()
     else:
@@ -145,7 +145,7 @@ def main(argv=None) -> int:
             "git": subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip(),
             "systems": systems, "split": a.split, "n_tasks": len(tasks), "n_episodes": len(rows), "workers": workers,
             "wall_s": wall, "llm_up": llm_up, "llm_model": "qwen35-9b", "s1_prompt": PROMPT_VERSION,
-            "task_files": [str(f.relative_to(ROOT)) for f in files], "govuk_guard": guard}
+            "task_files": [str(f.resolve().relative_to(ROOT)) for f in files], "govuk_guard": guard}
     slim = [{k: v for k, v in r.items() if k != "trace"} for r in rows]
     (out / "results.json").write_text(json.dumps({"meta": meta, "rows": slim}, ensure_ascii=False, indent=1), encoding="utf-8")
     from eval.report import write_summary

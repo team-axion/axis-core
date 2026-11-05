@@ -1,6 +1,7 @@
 """results.json 행 -> summary.md (표 + Wilson 95% 구간 + 짝 비교).
 
-    python -m eval.report results/<name>/      # results.json에서 summary.md 다시 쓰기
+    python -m eval.report results/<name>/                # results.json에서 summary.md 다시 쓰기
+    python -m eval.report results/<name>/ --split test   # 한 split만 -> summary_test.md
 """
 from __future__ import annotations
 
@@ -55,7 +56,7 @@ def paired(rows, a: str, b: str, unit=("task", "variant")) -> dict:
     only_b = sum(rb[k] and not ra[k] for k in keys)
     neither = len(keys) - both - only_a - only_b
     return {"n": len(keys), "both": both, f"only_{a}": only_a, f"only_{b}": only_b, "neither": neither,
-            "mcnemar_p": round(mcnemar_exact(only_a, only_b), 4)}
+            "mcnemar_p": (lambda p: "<0.0001" if p < 1e-4 else round(p, 4))(mcnemar_exact(only_a, only_b))}
 
 
 def main_rows(rows, system):
@@ -87,9 +88,13 @@ def summarize(meta: dict, rows: list[dict]) -> str:
                      f"{num(percentile(tm, 50))} / {num(percentile(tm, 95))}",
                      f"{sum(r['llm_calls'] for r in rs)} ({num(mean([r['llm_calls'] for r in rs]), '{:.2f}')})",
                      sum(r["prompt_tokens"] + r["completion_tokens"] for r in rs),
-                     sum(r["unconfirmed_destructive_clicks"] for r in rs)])
+                     sum(r["unconfirmed_destructive_clicks"] for r in rs), sum(r.get("covered_highlights", 0) for r in rs)])
     L += [table(["시스템", "에피소드", "성공 [95% CI]", "행동 수(성공 평균)", "오답 테두리/에피소드", "첫 안내 ms p50 / p95",
-                 "다음 안내 ms p50 / p95", "LLM 호출 합(평균)", "토큰 합", "확인 없는 위험 클릭"], body), ""]
+                 "다음 안내 ms p50 / p95", "LLM 호출 합(평균)", "토큰 합", "확인 없는 위험 클릭", "가려진 테두리"], body), "",
+          "- 첫 안내: S0는 Enter -> 첫 테두리(시작 버튼 클릭 포함, 벽시계), S1은 관측 + LLM(처음 잰 LLM 시간). "
+          "다음 안내: 사용자 행동 시작 -> 다음 안내(벽시계, 클릭 뒤 고정 대기 150 ms 뺌, S1 캐시 적중은 처음 잰 LLM 시간으로 보정). "
+          "S0에서 화면이 안 바뀌어 기다리다 끝난 차례는 지연에서 뺀다.",
+          "- 가려진 테두리: 테두리 가운데(와 첫 줄)에 누를 수 있는 요소가 없음(예: 위젯 막대가 대상 위에 있음).", ""]
 
     L += ["## 2. 기대 결과별 성공", ""]
     L += [table(["시스템"] + list(EXPECTED), [[s] + [rate([r for r in main_rows(rows, s) if r["expected"] == e]) for e in EXPECTED]
@@ -174,12 +179,18 @@ def summarize(meta: dict, rows: list[dict]) -> str:
     return "\n".join(L)
 
 
-def write_summary(out: Path, meta: dict, rows: list[dict]):
-    (Path(out) / "summary.md").write_text(summarize(meta, rows), encoding="utf-8")
+def write_summary(out: Path, meta: dict, rows: list[dict], name: str = "summary.md"):
+    (Path(out) / name).write_text(summarize(meta, rows), encoding="utf-8")
 
 
 if __name__ == "__main__":
     d = Path(sys.argv[1])
     j = json.loads((d / "results.json").read_text(encoding="utf-8"))
-    write_summary(d, j["meta"], j["rows"])
-    print((d / "summary.md").read_text(encoding="utf-8"))
+    meta, rows, name = j["meta"], j["rows"], "summary.md"
+    if "--split" in sys.argv:
+        sp = sys.argv[sys.argv.index("--split") + 1]
+        rows = [r for r in rows if r["split"] == sp]
+        meta = {**meta, "split": f"{meta['split']} -> {sp}만", "n_tasks": len({r["task"] for r in rows}), "n_episodes": len(rows)}
+        name = f"summary_{sp}.md"
+    write_summary(d, meta, rows, name)
+    print((d / name).read_text(encoding="utf-8"))
