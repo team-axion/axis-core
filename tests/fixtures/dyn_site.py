@@ -5,6 +5,7 @@
 
   /carousel/  자동 회전 캐러셀(150 ms마다 class/transform) + 100 ms마다 바뀌는 시계 글자 (konkuk F6: 대기 8 s 상한)
   /poll/      롱폴링 fetch(서버가 20 s 붙잡음, 끝나면 다시 보냄) (F6, "오래 열린 연결")
+  /media/     자동재생 <video>: 206 range 응답을 조금씩 흘림 (konkuk 자동재생 mp4, HAR 기록)
   /spec/      Speculation Rules(immediate, 문서 안 + JS로 넣은 것) + <link rel=prefetch> (dmv/sauce F3)
   /hover/     CSS :hover 하위 메뉴 + JS mouseenter 메가메뉴, 둘 다 aria-expanded 없음 (nl F9)
   /post/      링크를 누르면 JS가 POST 폼을 만들어 제출하는 목록 + POST 검색 폼 (law.go.kr F1)
@@ -69,6 +70,13 @@ def poll(sub: str) -> str:
     t = sub.title() or "Home"
     return page(f"Poll {t}", nav("/poll/", ["A", "B", "C"]) + f"<main><h1>{t}</h1>{POLL}"
                 f'<a href="/poll/">Poll home</a></main>')
+
+
+# ───────── /media/ ─────────
+def media(sub: str) -> str:
+    t = sub.title() or "Home"
+    return page(f"Media {t}", nav("/media/", ["A", "B", "C"]) + f"<main><h1>{t}</h1>"
+                '<video autoplay muted loop src="/media/api/clip.mp4"></video><a href="/media/">Media home</a></main>')
 
 
 # ───────── /spec/ ─────────
@@ -167,7 +175,7 @@ def shadow(sub: str) -> str:
     return page("Shadow home", f"<main><h1>Shadow</h1><x-card></x-card><x-card></x-card></main>{SHADOW}")
 
 
-ROUTES = {"carousel": carousel, "poll": poll, "spec": spec, "hover": hover, "post": post_page, "feed": feed,
+ROUTES = {"carousel": carousel, "poll": poll, "media": media, "spec": spec, "hover": hover, "post": post_page, "feed": feed,
           "frame": frame, "shadow": shadow}
 
 
@@ -190,6 +198,21 @@ class H(http.server.BaseHTTPRequestHandler):
         if scen == "poll" and sub == "api/wait":
             time.sleep(POLL_HOLD_S)
             return self._send(200, "tick", "text/plain")
+        if scen == "media" and sub.startswith("api/"):     # mp4 머리(ftyp)만 맞추고 0을 0.1 s마다 1 KB씩 (20 s)
+            self.send_response(206)
+            self.send_header("Content-Type", "video/mp4")
+            self.send_header("Content-Range", "bytes 0-9999999/10000000")
+            self.send_header("Content-Length", "10000000")
+            self.end_headers()
+            try:
+                self.wfile.write(bytes.fromhex("0000001c6674797069736f6d0000020069736f6d69736f326d703431"))
+                for _ in range(200):
+                    self.wfile.write(b"\0" * 1000)
+                    self.wfile.flush()
+                    time.sleep(0.1)
+            except OSError:
+                pass
+            return
         if scen == "feed" and sub == "api":
             n = int((parse_qs(u.query).get("page") or ["1"])[0])
             return self._send(200, json.dumps([2 + (n - 1) * 10 + i for i in range(1, 11)]), "application/json")

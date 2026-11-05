@@ -100,7 +100,7 @@ FIXTURES = [  # (이름, 픽스처 모듈, 시작 경로, 빌드 옵션)
     ("shop", "shop_site", "/", dict(depth=2, explore_search=True)),
     ("ui-pages", "ui_pages", "/inbox_a.html", dict(depth=1, explore_search=True)),
     *[(f"dyn-{s}", "dyn_site", f"/{s}/", dict(depth=2, explore_search=True))
-      for s in ("carousel", "poll", "spec", "hover", "post", "feed", "frame", "shadow")],
+      for s in ("carousel", "poll", "media", "spec", "hover", "post", "feed", "frame", "shadow")],
 ]
 
 

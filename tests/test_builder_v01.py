@@ -3,7 +3,7 @@
 
     python -m tests.test_builder_v01            (레포 루트에서, 약 2-3분)
 
-(1) settle: 캐러셀/롱폴링 페이지에서 대기 상한(8 s)에 한 번도 안 걸림, 빌드 시간 상한
+(1) settle: 캐러셀/롱폴링/자동재생 동영상 페이지에서 대기 상한(8 s)에 한 번도 안 걸림, 빌드 시간 상한
 (2) prefetch: Speculation Rules/link prefetch 무력화 → 서버 prefetch hit 0, 빌더가 센 문서 요청 = 서버 문서 GET
 (3) hover: CSS/JS 호버 메뉴 → in-place 상태(ui.expanded 'hover:…') + kind=hover 행동 + 하위 메뉴 링크의 도착 상태
 (4) POST 이동: post_navigation 사유 + coverage_loss 지표, 서버 POST 0
@@ -56,7 +56,7 @@ def doc_gets(hits) -> list:
 
 
 def test_1_settle():
-    for scen in ("carousel", "poll"):
+    for scen in ("carousel", "poll", "media"):
         res, gv, _ = build(scen)
         c = res.metrics["counters"]
         print(f"    {scen}: wall={res.metrics['wall_s']}s settle calls={c['settle_calls']} timeouts={c.get('settle_timeouts', 0)} "

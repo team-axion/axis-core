@@ -10,7 +10,8 @@ DOM 쪽 (SETTLE_JS, 페이지 안):
     후손 300개 넘는 요소, body/html은 noisy로 안 본다(앱 전체를 무시하지 않게).
   - 찾은 noisy 영역의 css는 돌려주고, 빌더가 같은 경로(path)를 다시 열 때 처음부터 무시한다(known).
 네트워크 쪽 (Tracker, Python):
-  - xhr/fetch가 LONG_MS 넘게 안 끝나면 롱폴링으로 보고 그 path를 무시한다(그 뒤 같은 path 요청도).
+  - xhr/fetch/other가 LONG_MS 넘게 안 끝나면 롱폴링(또는 스트림)으로 보고 그 path를 무시한다(그 뒤 같은 path 요청도).
+    이미지/스크립트/스타일/폰트/문서는 화면에 영향이 있어서 끝까지 기다린다(상한까지). media는 처음부터 뺀다.
   - 한 번의 대기 안에서 같은 path 요청이 POLL_N번 넘게 시작되면 폴링으로 보고 무시한다.
   - eventsource/websocket은 v0처럼 처음부터 뺀다.
 """
@@ -18,6 +19,7 @@ from __future__ import annotations
 
 LONG_MS = 2500      # 이보다 오래 열린 xhr/fetch = 롱폴링 (보통 API 응답은 이보다 짧다는 가정, 실측 아님)
 POLL_N = 4          # 한 번 대기 안에서 같은 path가 이만큼 넘게 시작되면 폴링
+LONG_TYPES = ("xhr", "fetch", "other")
 MAX_NOISY_DESC = 300
 KNOWN_PER_PATH = 10
 

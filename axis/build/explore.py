@@ -508,9 +508,9 @@ class Explorer:
         상태당 시간 예산(page_budget_s)을 넘으면 남은 후보는 실행하지 않는다(not_executed_budget, cap page_budget)."""
         t0 = time.monotonic()
         over = lambda: time.monotonic() - t0 > self.cfg.page_budget_s  # noqa: E731
-        if click_ok and self.cfg.hover:
+        if click_ok and self.cfg.hover:     # 호버는 상태 예산의 1/3까지만 (호버 상태 열기가 클릭을 굶기지 않게, konkuk 실측)
             try:
-                await self.do_hovers(node, over)
+                await self.do_hovers(node, lambda: time.monotonic() - t0 > self.cfg.page_budget_s / 3)
             except Exception as e:  # noqa: BLE001
                 self.c["candidate_errors"] += 1
                 self.at = None

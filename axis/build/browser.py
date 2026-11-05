@@ -168,16 +168,18 @@ class Browser:
             self.doc_requests += 1
 
     def _start(self, r):
-        if r.resource_type in ("eventsource", "websocket"):   # 오래 열려 있는 연결은 대기 계산에서 뺌
+        # 오래 열려 있는 연결은 대기 계산에서 뺌. media(video/audio range 스트림)도: 끝까지 버퍼링하느라 안 끝나고
+        # DOM 구조와 무관 (konkuk 자동재생 mp4 2개가 206 range 요청으로 열려 있었음, HAR 기록)
+        if r.resource_type in ("eventsource", "websocket", "media"):
             return
         path = urlparse(r.url).path
         if path in self.t.long_paths:
             return
         self.t.starts[path] += 1
-        if r.resource_type in ("xhr", "fetch") and self.t.starts[path] > ST.POLL_N:
+        if r.resource_type in ST.LONG_TYPES and self.t.starts[path] > ST.POLL_N:
             self.t.long_paths.add(path)                     # 한 번 대기 안에서 같은 path를 계속 부름 = 폴링
             return
-        self.t.inflight[id(r)] = (time.monotonic(), path, r.resource_type in ("xhr", "fetch"))
+        self.t.inflight[id(r)] = (time.monotonic(), path, r.resource_type in ST.LONG_TYPES)
         self.t.last_net = time.monotonic()
 
     def _done(self, r):
