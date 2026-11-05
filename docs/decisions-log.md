@@ -98,7 +98,7 @@
 - 병합 뒤 평가를 다시 돌림(results/fixtures-full, git f635ed6): 464 에피소드 성공/끝난 이유 변화 0, S1 새 LLM 호출 0. S0는 서버 기본값(BM25 base, LLM 0회)으로 잼.
   **[확인]** 라벨러 문서가 물은 "RQ1 평가 때 rerank를 켤지"는 아직 안 함. 켜면 `create_app(search=...)`로 S0 변형(S0+rerank)을 하나 더 두는 게 맞다.
 
-=======
+
 ## 2026-11-06 feat/builder-v01 (빌더 v0.1 / 스키마 rev3)
 
 1. **호버 메뉴는 새 행동 종류 `hover`로 적는다** (click으로 위장하지 않음). 펼친 상태는 in-place 상태이고, 관측기가 aria-expanded를 못 보는 메뉴는 빌더가 `ui.expanded`에 `hover:<role>:<name>`을 넣어 state_id를 가른다.
@@ -129,4 +129,3 @@
 13. **독립 리뷰(1회, opus code-reviewer) 반영**: H1 iframe/shadow 요소의 element_key 충돌 → 키에 경로 접두어(스키마 공식 변경, 최상위 요소는 그대로, CHANGELOG "ID 주의 2"). settle 롱폴링/폴링 판정을 (출처, path) + xhr/fetch/other로 좁히고 문서·스크립트·이미지는 같은 path여도 늘 기다림. "도는 영역"은 3회 + 첫 변이와 300 ms 이상 떨어짐(마운트 때 한꺼번에 바뀌는 렌더 제외). 호버 재생은 처음 호버 때 새로 보인 요소가 다시 보일 때만 그 상태로 인정. 스크롤 "붙은 요소"는 같은 로드의 스크롤 전 관측과 비교하고, 위로 돌아온 뒤 관측(가려짐 판정 유지), 붙은 링크 href는 템플릿 계산에 안 넣음. 같은 출처 iframe이 다른 출처로 가는 이동은 막고, 다른 출처로 가는 리다이렉트 hop은 못 막으니 경고(`W_OFFSITE_REDIRECT`). iframe 안 이동 판정은 같은 출처 iframe만 비교. 호버 상태 안에서는 호버 안 함, 호버 상한은 거른 뒤 적용, 호버 뒤 위치 확인 없이 다시 감. off_site/robots 거절은 같은 role+이름 오염에 안 씀. goto 전에 커서를 (0,0)으로. prefetch 가드에 replaceChildren 등 삽입 메서드와 script type setter/속성 변경 감시 추가, prerender는 activationStart로 감지.
    - 안 고친 리뷰 지적: 상태당 시간 예산(120 s)은 사이트 지연에 따라 탐색 집합을 바꿔 결정성을 깰 수 있다(M7). 걸리면 cap `page_budget` → build_status partial로 표시된다. 개수 기반 상한으로 바꿀지는 소유자 결정(지금은 안전 정지 용도). 평평한 템플릿(`/*`)에서 묶음 클릭 하나가 `/*` 전체를 컬렉션으로 만들어 variant 분리를 되돌릴 수 있다(L6). HTTP `Speculation-Rules` 헤더는 여전히 못 막음(감지만). 공개 사이트 재확인(§4 builder-v01.md)은 리뷰 반영 전 코드로 돌린 것이다.
 14. **main(4e8ab3b, labeler·widget-hardening·graph-pipeline) 병합**: 충돌 2개(`axis/serve/steps.py`, 이 파일). steps는 main의 en 경고 문구 + rev3 `post_navigation` 확인 창을 둘 다 살림. 보안 기능을 약하게 하지 않으려고 main의 새 검사도 rev3 사유를 알게 함: `axis/serve/verify.py`는 `post_navigation` 행동도 대체 요소 없이 lost, `axis/label/llm.py`는 `post_navigation`을 위험 핵심 행동으로 봄, 영어 단계 문구에 hover 추가.
->>>>>>> feat/builder-v01
