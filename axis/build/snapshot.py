@@ -25,10 +25,6 @@ class Snap:
         return M.UIState(overlays=u["overlays"], expanded=u["expanded"], selected=u["selected"], current=u["current"])
 
     @property
-    def key(self) -> tuple[str, str]:
-        return (self.template, self.ui.key())
-
-    @property
     def signature(self) -> "M.Signature":
         s = self.obs["signature"]
         return M.Signature(skeleton_hash=s["skeleton_hash"], features=s["features"], parts=s.get("parts") or {},
@@ -52,19 +48,28 @@ class Snap:
 def locator_of(el: dict) -> "M.Locator":
     return M.Locator(role=el.get("role"), name=el.get("name") or "", name_match="masked",
                      within=[M.LandmarkStep(role=w["role"], name=w.get("name") or None) for w in el["within"]],
-                     nth=el["nth"], css=el.get("css"), xpath=el.get("xpath"), frame_path=el.get("frame_path") or [])
+                     nth=el["nth"], css=el.get("css"), xpath=el.get("xpath"), frame_path=el.get("frame_path") or [],
+                     shadow_path=el.get("shadow_path") or [])
 
 
 def slot_locator(el: dict) -> "M.Locator":
     """collection_item 슬롯: 같은 within + role, 이름은 런타임에 param_slot으로 묶는다."""
     return M.Locator(role=el.get("role"), name=None, name_match="slot",
                      within=[M.LandmarkStep(role=w["role"], name=w.get("name") or None) for w in el["within"]],
-                     nth=0, css=el.get("css"), frame_path=el.get("frame_path") or [])
+                     nth=0, css=el.get("css"), frame_path=el.get("frame_path") or [], shadow_path=el.get("shadow_path") or [])
 
 
 def loc_json(loc: "M.Locator") -> dict:
     """관측기 resolve()에 넘기는 형태."""
     return loc.model_dump(mode="json", exclude_none=True)
+
+
+def content_sig(obs: dict) -> str:
+    """rev3 variant 규칙의 내용 서명(schema.md §3): 보이는 폼 칸(role|이름), iframe 밖, chrome 영역(banner/nav/footer/aside) 밖."""
+    return M.content_signature((e.get("role"), e.get("name") or "") for e in obs["elements"]
+                               if e["vis"].get("ax_included") and e["vis"].get("visible") and not e.get("frame_path")
+                               and e.get("role") in M.CONTENT_SIG_ROLES
+                               and (e.get("region") or "page").split(">")[0].split(":")[0].split("#")[0] not in M.CHROME_REGIONS)
 
 
 def flags(el: dict) -> str:

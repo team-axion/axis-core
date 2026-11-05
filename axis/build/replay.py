@@ -58,7 +58,7 @@ class Replayer:
         ui = M.UIState(overlays=obs["ui"]["overlays"], expanded=obs["ui"]["expanded"], selected=obs["ui"]["selected"])
         if not M.url_matches(pq, s.url_template):
             return False, f"url {pq} !~ {s.url_template}"
-        if ui.key() != s.ui.key():
+        if ui.key() not in (s.ui.key(), s.ui.key_without_hover()):     # rev3: 관측기는 'hover:' 항목을 안 냄
             return False, f"ui {ui.key()} != {s.ui.key()}"
         sig = obs["signature"]
         cmp = M.compare_signatures(s.signature, M.Signature(skeleton_hash=sig["skeleton_hash"], features=sig["features"],
@@ -88,6 +88,8 @@ class Replayer:
                     await h.check(timeout=5000)
                 elif opts:
                     await h.select_option(label=opts[0], timeout=5000)
+            elif a.kind == "hover":
+                await h.hover(timeout=5000)
             else:
                 await h.click(timeout=5000)
         except Exception as e:  # noqa: BLE001

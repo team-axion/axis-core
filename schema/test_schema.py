@@ -19,10 +19,10 @@ import numpy as np
 from pydantic import ValidationError
 
 from models import (STEP_EVENTS_DDL, VOLATILE_REGION_RATIO, Action, GraphVersion, GuideSession, LandmarkStep, Latency,
-                    Locator, ParamSlot, Signature, Stability, StepEvent, UIState, action_id_of, compare_signatures,
-                    compare_versions, derive_edge_delete, element_key_of, entry_point_coverage, insert_session,
-                    insert_step_event, is_stable, load_embeddings, load_version, plan, resolve_active, short_hash,
-                    to_dot, to_networkx, validate, where_am_i)
+                    Locator, ParamSlot, Signature, Stability, State, StepEvent, UIState, action_id_of, compare_signatures,
+                    compare_versions, content_signature, derive_edge_delete, element_key_of, entry_point_coverage,
+                    insert_session, insert_step_event, is_stable, load_embeddings, load_version, plan, resolve_active,
+                    short_hash, state_id_of, to_dot, to_networkx, validate, where_am_i, write_jsonl)
 
 HERE = Path(__file__).parent
 SITE = HERE / "maps" / "demo-shop"
@@ -309,6 +309,166 @@ def test_compare_versions_rebuild_stability():
     print(f"  v0 vs collapsed build#1: action_jaccard={v0c['action_jaccard']} dst_agreement={v0c['dst_agreement']}")
     assert n["action_jaccard"] < 0.85 and c["action_jaccard"] == 1.0 and v0c["action_jaccard"] == 1.0
     assert n["state_jaccard"] == c["state_jaccard"] == 1.0 and c["dst_agreement"] == 1.0
+
+
+
+# ───────────────────────── rev3: 새 사유/종류/필드, hover where_am_i, 검증 경고, content_signature, 변환 ─────────────────────────
+NAV = [LandmarkStep(role="navigation", name="Main")]
+
+
+def _act(src, kind="click", dst=None, reason=None, role="link", name="Products", slot=None, css=None, **kw):
+    loc = Locator(role=role, name=None if slot and kind == "click" else name,
+                  name_match="slot" if slot and kind == "click" else "masked", within=NAV, css=css, **kw.pop("loc", {}))
+    ek = element_key_of(loc, slot.name if slot else None)
+    return Action(action_id=action_id_of(src, kind, ek), src_state=src, dst_state=dst, dst_unknown_reason=reason,
+                  kind=kind, locator=loc, element_key=ek, param_slot=slot, **kw)
+
+
+def _with(gv, actions=(), states=(), **man):
+    m = gv.manifest.model_copy(update=man) if man else gv.manifest
+    return GraphVersion(gv.dir, m, gv.state_list + list(states), gv.action_list + list(actions), {}, [], [], [])
+
+
+def test_rev3_old_map_backward_compatible():
+    gv, _ = _load()
+    rep = validate(gv)
+    print(f"  schema_rev={gv.manifest.schema_rev} excl_offsite={rep.metrics['unknown_dst_rate_excl_offsite']} "
+          f"coverage_loss={rep.metrics['coverage_loss']}")
+    assert gv.manifest.schema_rev is None and rep.ok and not rep.warnings
+    assert rep.metrics["coverage_loss"] == {"post_navigation": 0, "robots": 0}
+    assert rep.metrics["unknown_dst_rate_excl_offsite"] == round(1 / 12, 4)    # (2 unknown - 1 off_site) / (13 - 1)
+
+
+def test_rev3_new_fields_roundtrip():
+    home = S["home"]
+    acts = [_act(home, dst=None, reason=r, name=f"Go {r}", note=f"memo {r}")
+            for r in ("inferred_inplace", "click_failed", "new_tab", "post_navigation", "robots")]
+    acts.append(_act(home, kind="hover", dst=home, name="Products", note="hover reveal"))
+    acts.append(_act(home, dst=home, name="Shadow btn", role="button", css="button.x", loc={"shadow_path": ["my-app", "nav-bar"]}))
+    acts.append(_act(home, kind="select", dst=home, role="radio", name="Express",
+                     slot=ParamSlot(name="ship", source="option", value_kind="enum", options=["Express"], group="shipping")))
+    base = Path(os.environ.get("TMPDIR", tempfile.gettempdir()))
+    with tempfile.TemporaryDirectory(dir=base) as td:
+        write_jsonl(Path(td) / "a.jsonl", acts)
+        back = [Action.model_validate(json.loads(x)) for x in (Path(td) / "a.jsonl").read_text().splitlines()]
+    print(f"  {len(back)} actions round-tripped: {[(a.kind, a.dst_unknown_reason) for a in back]}")
+    assert back == acts
+    assert back[-2].locator.shadow_path == ["my-app", "nav-bar"] and back[-1].param_slot.group == "shipping"
+    # shadow_path가 있으면 element_key에 들어간다(최상위 같은 이름 요소와 안 겹치게, 리뷰 반영)
+    assert back[-2].element_key == element_key_of(back[-2].locator)
+    assert back[-2].element_key != element_key_of(back[-2].locator.model_copy(update={"shadow_path": []}))
+    try:
+        _act(home, dst=home, note="x" * 301)
+        raise AssertionError("note > 300 accepted")
+    except ValidationError as ex:
+        print(f"  rejected long note: {ex.errors()[0]['type']}")
+
+
+def test_rev3_where_am_i_hover_state():
+    gv, _ = _load()
+    home = gv.states[S["home"]]
+    hover_ui = UIState(expanded=["hover:link:Products"])
+    menu_feats = [short_hash(f"menu/{i}", 8) for i in range(6)]
+    hsig = Signature(skeleton_hash=short_hash("hover-sig", 16), features=sorted(home.signature.features + menu_feats))
+    hs = State(state_id=state_id_of(home.url_template, hover_ui.key()), url_template=home.url_template, ui=hover_ui,
+               title="Home + Products menu", signature=hsig)
+    g = _with(gv, states=[hs])
+    assert hover_ui.key() != UIState().key() and hover_ui.key_without_hover() == UIState().key()
+    obs_hover = where_am_i(g, "/", UIState(), hsig)                 # 런타임은 hover 항목을 안 냄
+    obs_base = where_am_i(g, "/", UIState(), home.signature)
+    print(f"  menu open -> {[(sid, c.verdict, c.score) for sid, c in obs_hover]}")
+    print(f"  menu closed -> {[(sid, c.verdict, c.score) for sid, c in obs_base]}")
+    assert {sid for sid, _ in obs_hover} == {hs.state_id, home.state_id}
+    assert obs_hover[0][0] == hs.state_id and obs_base[0][0] == home.state_id
+
+
+def test_rev3_validator_warnings():
+    gv, _ = _load()
+    home, prod = S["home"], S["product"]
+    opt = lambda o, **k: ParamSlot(name="f", source="option", value_kind="enum", options=o, **k)  # noqa: E731
+    item = ParamSlot(name="row", source="collection_item", value_kind="item")
+    cases = {
+        "W_CHECKBOX_SHAPE": ([_act(home, kind="select", dst=home, role="checkbox", name="Agree", slot=opt(["on", "off"]))],
+                             [_act(home, kind="select", dst=home, role="switch", name="Agree", slot=opt(["checked", "unchecked"]))]),
+        "W_RADIO_SHAPE": ([_act(home, kind="select", dst=home, role="radio", name="Express", slot=opt(["Express", "Standard"]))],
+                          [_act(home, kind="select", dst=home, role="radio", name="Express", slot=opt(["Express"], group="ship"))]),
+        "W_SLOT_NO_CSS": ([_act(home, slot=item, dst=prod)], [_act(home, slot=item, dst=prod, css="ul.items > li > a")]),
+        "W_HOVER_NOT_INPLACE": ([_act(home, kind="hover", dst=S["orders"])], [_act(home, kind="hover", dst=home)]),
+    }
+    for code, (bad, good) in cases.items():
+        wb = [w for w in validate(_with(gv, bad, schema_rev=3)).warnings if w.startswith(code)]
+        wg = [w for w in validate(_with(gv, good, schema_rev=3)).warnings if w.startswith(code)]
+        print(f"  {code}: bad -> {wb}  good -> {wg}")
+        assert len(wb) == 1 and not wg
+    # W_SLOT_NO_CSS는 rev3 지도에서만
+    assert not [w for w in validate(_with(gv, cases["W_SLOT_NO_CSS"][0])).warnings if w.startswith("W_SLOT_NO_CSS")]
+    # 지표: 상태 하나, 행동 3개(off_site / post_navigation / 알려진 hover) -> excl_offsite = 1/2
+    tiny = GraphVersion(gv.dir, gv.manifest, [gv.states[home]],
+                        [_act(home, reason="off_site", name="Ext"), _act(home, reason="post_navigation", name="Search"),
+                         _act(home, kind="hover", dst=home)], {}, [], [], [])
+    mt = validate(tiny).metrics
+    print(f"  tiny: unknown_dst_rate={mt['unknown_dst_rate']} excl_offsite={mt['unknown_dst_rate_excl_offsite']} "
+          f"transition={mt['unknown_dst_rate_transition']} coverage_loss={mt['coverage_loss']}")
+    assert mt["unknown_dst_rate_excl_offsite"] == 0.5 and mt["coverage_loss"] == {"post_navigation": 1, "robots": 0}
+    assert mt["unknown_dst_rate_transition"] == round(2 / 3, 4)       # hover도 전이 종류
+    only_off = GraphVersion(gv.dir, gv.manifest, [gv.states[home]], [_act(home, reason="off_site", name="Ext")], {}, [], [], [])
+    assert validate(only_off).metrics["unknown_dst_rate_excl_offsite"] == 0.0
+
+
+def test_rev3_element_key_frame_shadow():
+    """iframe/shadow 안 요소는 최상위 같은 이름 요소와 element_key가 다르고, 경로가 비면 rev2 공식 그대로."""
+    import models as M
+    base = M.Locator(role="link", name="Home")
+    fr = M.Locator(role="link", name="Home", frame_path=["iframe#content"])
+    sh = M.Locator(role="link", name="Home", shadow_path=["x-app"])
+    keys = {M.element_key_of(base), M.element_key_of(fr), M.element_key_of(sh)}
+    assert len(keys) == 3, keys
+    assert M.element_key_of(base) == M.short_hash("page|link|Home|0")
+
+
+def test_rev3_content_signature():
+    login = [("textbox", "Email"), ("textbox", "Password")]
+    register = [("textbox", "First Name"), ("textbox", "Last Name"), ("textbox", "Email"), ("textbox", "Password")]
+    a = content_signature(login)
+    print(f"  login={a} register={content_signature(register)} empty={content_signature([])}")
+    assert a == content_signature(list(reversed(login)) + login) and len(a) == 6
+    assert content_signature([("textbox", "Address line 1")]) == content_signature([("textbox", "Address line 2")])
+    assert a != content_signature(register) and a != content_signature([])
+
+
+def _tree_digest(d: Path) -> str:
+    return short_hash("".join(f"{p.relative_to(d)}:{short_hash(p.read_text(encoding='utf-8'), 16)}\n"
+                              for p in sorted(d.rglob("*")) if p.is_file()), 16)
+
+
+def test_rev3_migration_mini_admin():
+    from migrate_rev3 import migrate
+    src = HERE.parent / "maps" / "mini-admin" / "mini-admin-20261029-d00a70"
+    base = Path(os.environ.get("TMPDIR", tempfile.gettempdir()))
+    with tempfile.TemporaryDirectory(dir=base) as td:
+        old_dir = Path(td) / "mini-admin" / src.name
+        shutil.copytree(src, old_dir)
+        (old_dir.parent / "ACTIVE").write_text(src.name + "\n")
+        before = _tree_digest(old_dir)
+        ndir, changes = migrate(old_dir, activate=True, log=lambda *x: None)
+        old, new = load_version(old_dir), load_version(ndir)
+        rep_old, rep_new = validate(old), validate(new)
+        print(f"  {ndir.name}: changes={dict(changes)} errors={rep_new.errors}")
+        print(f"  by_reason old={rep_old.metrics['unknown_dst_by_reason']} new={rep_new.metrics['unknown_dst_by_reason']}")
+        assert rep_new.ok and rep_new.warnings == rep_old.warnings
+        assert set(new.states) == set(old.states) and set(new.actions) == set(old.actions)
+        assert len(new.labels) == len(old.labels) and {l.label_id for l in new.labels} == {l.label_id for l in old.labels}
+        m = new.manifest
+        assert (m.parent_id, m.builder.method, m.schema_rev) == (src.name, "migrate", 3)
+        assert not (ndir / "validation").exists() and not (ndir / "build_metrics.json").exists()
+        assert _tree_digest(old_dir) == before and old.manifest.content_hash == load_version(old_dir).manifest.content_hash
+        assert (old_dir.parent / "ACTIVE").read_text().strip() == ndir.name
+        assert changes["off_site->new_tab"] > 0 and changes["not_executed_budget->inferred_inplace"] > 0
+        try:
+            migrate(old_dir, log=lambda *x: None)
+            raise AssertionError("overwrote existing -rev3 dir")
+        except FileExistsError:
+            pass
 
 
 if __name__ == "__main__":

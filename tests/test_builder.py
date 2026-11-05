@@ -155,13 +155,14 @@ def test_e_volatile():
 def test_f_offsite_and_blank():
     res, gv = CTX["A"]
     e = names(gv, entry_of(gv).state_id)
-    for nm in ("Docs", "Status page"):
+    # rev3: 같은 출처 target=_blank는 new_tab(v0는 off_site), 다른 출처 링크는 off_site 그대로
+    for nm, why in (("Docs", "off_site"), ("Status page", "new_tab")):
         a = e[nm]
-        assert a.dst_state is None and a.dst_unknown_reason == "off_site", (nm, a)
+        assert a.dst_state is None and a.dst_unknown_reason == why, (nm, a)
     assert e["Status page"].observed_n == 1     # target=_blank: 눌러 봤고 새 탭은 닫음
     c = res.metrics["counters"]
     assert c.get("popups_closed", 0) >= 1 and res.metrics["open_pages_at_end"] == 1, (c, res.metrics["open_pages_at_end"])
-    print(f"    Docs/Status page -> off_site; popups_closed={c['popups_closed']} open_pages_at_end={res.metrics['open_pages_at_end']}")
+    print(f"    Docs -> off_site, Status page -> new_tab; popups_closed={c['popups_closed']} open_pages_at_end={res.metrics['open_pages_at_end']}")
 
 
 def naive_entry_keys(n: int = 2) -> list[set]:

@@ -106,7 +106,7 @@ def verify(gv: M.GraphVersion, action_id: str, elements: list[dict]) -> dict:
     base = {"action_id": action_id, "candidates": top}
     if a.risk.irreversible == "yes":
         return {**base, "verdict": "lost", "reason": "irreversible action: no fuzzy alternative", "element": None}
-    if a.dst_unknown_reason == "not_executed_risky":
+    if a.dst_unknown_reason in ("not_executed_risky", "post_navigation"):     # rev3: POST 이동도 빌더가 막은 행동
         return {**base, "verdict": "lost", "reason": "builder skipped this action as risky: no fuzzy alternative",
                 "element": None}
     if a.param_slot and a.param_slot.source == "collection_item":

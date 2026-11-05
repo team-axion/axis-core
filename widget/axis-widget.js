@@ -240,7 +240,7 @@
     var r = G.axisObserve.resolve(loc, o);
     if (r.index != null && nodes[r.index]) return { el: nodes[r.index], result: 'exact', via: 'role_name' };
     try {   // 폴백 css가 여러 요소(행마다 같은 버튼)에 맞으면 엉뚱한 줄을 가리킬 수 있어서 딱 하나일 때만
-      var cs = loc.css ? document.querySelectorAll(loc.css) : [];
+      var cs = !loc.css ? [] : G.axisObserve.queryCss ? G.axisObserve.queryCss(loc) : document.querySelectorAll(loc.css);   // frame/shadow 경로 따라감
       if (cs.length === 1) return { el: cs[0], result: 'fuzzy', via: 'css' };
     } catch (x) { /* bad css */ }
     try {

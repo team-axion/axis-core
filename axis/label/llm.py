@@ -86,7 +86,7 @@ def _ui_line(ui: M.UIState) -> str:
 
 def _dst_text(gv: M.GraphVersion, a: M.Action) -> str:
     if a.dst_state is None:
-        return {"not_executed_risky": "(안 눌러 봄: 위험)", "not_executed_budget": "(안 가 봄)",
+        return {"not_executed_risky": "(안 눌러 봄: 위험)", "post_navigation": "(안 눌러 봄: POST 이동)", "not_executed_budget": "(안 가 봄)",
                 "off_site": "(사이트 밖)"}.get(a.dst_unknown_reason or "", "(모름)")
     if a.dst_state == a.src_state:
         return "(같은 화면)"
@@ -108,7 +108,7 @@ def key_kind(a: M.Action) -> Optional[str]:
     """핵심 행동 종류. None = 핵심 아님."""
     if a.kind == "navigate" or a.locator is None:
         return None
-    if a.dst_unknown_reason == "not_executed_risky" or a.risk.irreversible == "yes":
+    if a.dst_unknown_reason in ("not_executed_risky", "post_navigation") or a.risk.irreversible == "yes":
         return "risky"
     if a.kind in ("type", "select"):
         return "input"

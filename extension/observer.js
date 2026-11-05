@@ -1226,6 +1226,17 @@
     }
     return { index: null, candidates: 0, via: 'miss' };
   }
+  // css fallback (schema rev3 Locator.shadow_path): walk frame_path (same-origin iframes) then shadow_path (open shadow
+  // roots, outermost first); loc.css is relative to the innermost root. Returns the matching elements (may be empty).
+  function queryCss(loc) {
+    if (!loc || !loc.css) return [];
+    var r = document;
+    try {
+      (loc.frame_path || []).forEach(function (sel) { var f = r && qs(r, sel); r = f ? f.contentDocument : null; });
+      (loc.shadow_path || []).forEach(function (sel) { var h = r && qs(r, sel); r = h ? G('Element', 'shadowRoot', h) : null; });
+      return r ? Array.prototype.slice.call(qsa(r, loc.css)) : [];
+    } catch (e) { return []; }
+  }
   function resolveAll(locs) {
     var obs = observe({});
     return locs.map(function (l) { return resolve(l, obs); });
@@ -1266,6 +1277,7 @@
 
   observe.resolve = resolve;
   observe.resolveAll = resolveAll;
+  observe.queryCss = queryCss;
   observe.inspect = inspect;
   observe.mask = mask;
   observe.hash16 = hash16;
