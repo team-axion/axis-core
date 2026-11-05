@@ -32,7 +32,7 @@ python -m axis.serve                                                         # �
 python -m tests.fixtures.mini_admin --port 8000 --widget http://127.0.0.1:8765/widget.js   # 위젯 태그가 들어간 데모 사이트
 python -m tests.test_demo_e2e [--govuk]                                      # 데모 e2e 12개 (운영자 모드 + 확장 + 선택 gov.uk)
 python tools/viz_map.py all && python -m tests.test_viz                     # 지도 그림 27장 → docs/figures, 검증 12개 (docs/viz.md)
-python -m tests.test_label_llm                                               # LLM 라벨러/검색 설정 11개 (LLM 서버 꺼지면 1개 SKIP)
+python -m tests.test_label_llm                                               # LLM 라벨러/검색 설정 13개 (LLM 서버 꺼지면 1개 SKIP)
 python -m axis.label.llm <버전 디렉터리> --label-set ls-llm-v0                 # LLM 라벨(학교 서버 localhost:18001, docs/labeler.md)
 python -m eval.label.eval_labels && python -m eval.label.eval_search         # 라벨/검색 평가(캐시 있으면 LLM 0회)
 ```
@@ -42,6 +42,6 @@ python -m eval.label.eval_labels && python -m eval.label.eval_search         # �
 - 있음: 스키마, 예제 지도, 관측기(CDP 대비 요소 재현율 99.7%, 정밀도 100%, 50페이지 측정), 안정성 헬퍼
 - 있음(v0): 빌더 `axis/build` — 로컬 픽스처 3개에서 검증 오류 0, 위험/POST 엔드포인트 hit 0, 같은 픽스처 재빌드 state/action ID Jaccard 1.0, replay 30/30. 실사이트는 sauce-demo 스모크 1회(depth 1, 상태 8, 검증 오류 0, 문서 로드 37)뿐(`docs/builder.md` §7-10에 스키마 구멍, 한계, 정할 것)
 - 있음(데모 v0, 2026-10-29): 서버 + BM25 검색(LLM 0회) + 위젯(운영자 `<script>`/확장 둘 다) + 휴리스틱·수동 한국어 라벨. mini_admin에서 "주문 취소하고 싶어" → 미리보기(되돌릴 수 없음 경고) → 단계별 테두리 → 재경로, 위젯이 누른 위험 요청 0, Enter→첫 테두리 p50 27 ms / p95 33 ms(로컬). gov.uk 쇼케이스는 확장으로 통과(`docs/demo.md` §4)
-- 있음(2026-11-06): LLM 라벨러(바꿔 말하기 top1 0.46, 휴리스틱 0.11, 손 라벨 0.76), 선택 LLM rerank(+0.11, 약 0.2-0.3초). 서버 기본은 LLM 0회 그대로(`docs/labeler.md`)
+- 있음(2026-11-06): LLM 라벨러(바꿔 말하기 top1 0.45, 휴리스틱 0.11, 손 라벨 0.76), 선택 LLM rerank(+0.11, 약 0.2-0.3초). 서버 기본은 LLM 0회 그대로(`docs/labeler.md`)
 - 없음: 임베딩 검색, 지도 없는 베이스라인, 평가 하네스, 음성 입력
 - 결정 기록: 관측기는 위젯/빌더 공용 JS 하나. 상세는 `schema/schema.md` §9
