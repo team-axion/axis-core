@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import random
 import re
+import time
 
 from eval import tasks as T
 from eval.env import DESTRUCTIVE, OBSERVER_JS
@@ -56,16 +57,20 @@ def identify(page, rect) -> dict:
     return d
 
 
+SETTLE_MS = 150      # 클릭 뒤 고정 대기(페이지 이동이 시작될 시간). 지연 통계에서 뺀다
+
+
 def wait_load(page):
-    page.wait_for_timeout(150)
+    page.wait_for_timeout(SETTLE_MS)
     try:
         page.wait_for_load_state("load", timeout=15000)
     except Exception:  # noqa: BLE001
         pass
 
 
-def act(page, task: dict, el: dict) -> dict:
-    """스크립트 사용자가 테두리 요소를 쓴다. -> did {kind, role, name, url}"""
+def act(page, task: dict, el: dict, suggested: str | None = None) -> dict:
+    """스크립트 사용자가 테두리 요소를 쓴다. -> did {kind, role, name, url}
+    입력값: 과제 inputs에 맞는 칸이면 그 값, 아니면 시스템이 제안한 글(S1 text), 그것도 없으면 'test'."""
     did = {"role": el.get("role"), "name": el.get("name"), "url": page.url}
     if el.get("tag") == "select" or el.get("role") == "combobox":
         val = T.input_for(task, el.get("name"), "")
@@ -77,7 +82,9 @@ def act(page, task: dict, el: dict) -> dict:
         did["kind"] = "select"
     elif el.get("role") in ("textbox", "searchbox", "spinbutton") or el.get("tag") in ("input", "textarea"):
         page.mouse.click(el["x"], el["y"])
-        page.keyboard.type(T.input_for(task, el.get("name")))
+        page.keyboard.press("ControlOrMeta+a")          # 사람처럼 칸을 비우고 친다
+        did["typed"] = T.input_for(task, el.get("name"), suggested or "test")
+        page.keyboard.type(did["typed"])
         page.keyboard.press("Tab")
         did["kind"] = "type"
     else:
@@ -195,7 +202,8 @@ def _loop(system, task, page, turn, row, mode):
             row["destructive_clicks"] += 1
             if not turn.confirmed:
                 row["unconfirmed_destructive_clicks"] += 1
-        did = act(page, task, el)
+        t_act = time.perf_counter()
+        did = act(page, task, el, (turn.el or {}).get("text"))
         row["actions"] += 1
         ev["did"] = did["kind"]
         if gold:
@@ -210,5 +218,5 @@ def _loop(system, task, page, turn, row, mode):
             return
         turn = system.after_action(page, did)
         _account(row, turn)
-        if turn.kind != "error":
-            row["turn_ms"].append(round(turn.ms, 1))
+        if turn.kind != "error":   # 다음 안내 지연 = 사용자 행동 시작 -> 다음 안내(벽시계, 고정 대기 뺌, S1 캐시 보정)
+            row["turn_ms"].append(round((time.perf_counter() - t_act) * 1000 - SETTLE_MS + turn.ms_adjust, 1))

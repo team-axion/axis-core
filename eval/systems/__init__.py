@@ -24,7 +24,8 @@ class Turn:
     confirmed: bool = False              # 확인 창을 거친 테두리
     items: list = field(default_factory=list)
     note: str = ""
-    ms: float = 0.0                      # 이 안내를 내는 데 든 시스템 시간(사용자 행동 끝 -> 안내)
+    ms: float = 0.0                      # 첫 안내: 요청 -> 안내 시간(S0 Enter부터 벽시계, S1 관측 + LLM)
+    ms_adjust: float = 0.0               # S1: 캐시 적중이면 처음 잰 LLM 시간 - 이번 실제 시간(지연 통계 보정)
     llm_calls: int = 0
     prompt_tokens: int = 0
     completion_tokens: int = 0

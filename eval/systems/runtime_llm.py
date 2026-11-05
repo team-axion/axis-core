@@ -19,18 +19,21 @@ from eval.env import OBSERVER_JS
 from eval.llm import LLMUnavailable
 from eval.systems import Turn
 
-PROMPT_VERSION = "s1-v1"
+PROMPT_VERSION = "s1-v3"
 SYSTEM = """You are a website guide. A person tells you (in Korean) what they want to do on this website. You never click anything yourself; you point at ONE element on the current screen and the person clicks it. You will be called again after each step with the new screen.
 
+Reply with one JSON object only:
+- {"action":"point","index":N,"irreversible":false} : the element the person should use next (N from the numbered list).
+- For a text field add what to type: {"action":"point","index":N,"irreversible":false,"text":"..."}. The person types it.
+- {"action":"done"} : the current screen already shows what the person asked for, or the history shows the person just used the final element for their request.
+- {"action":"not_found"} : this website does not offer what the person wants.
+
 Rules:
-- Point only at an element from the numbered list. Reply with JSON only, no other text.
-- {"action":"point","index":N,"irreversible":false} : the element the person should use next.
-- Set "irreversible":true if using that element would immediately do something that cannot be undone (cancel or delete something, pay, send/post/submit data, change saved settings, log out). The person will be asked to confirm first.
-- {"action":"done"} : the current screen already shows what the person asked for, or the requested action was just performed.
-- {"action":"not_found"} : this website does not offer what the person wants. Do not guess: if nothing on the screen or in the site's menus plausibly leads to it, say not_found.
-- For a text field, point at it; the person types the text. After typing, point at the button that submits it.
-- Menus may be collapsed: a button that opens a menu can lead to more items.
-- Do not repeat a step that the history shows was already done on the same screen."""
+- "irreversible":true if using the element immediately does something that cannot be undone: cancel/delete/archive something, pay, send/post/submit a form, save changed settings, log out, clear data. Buttons named like Save, Submit, Send, Post, Delete, Remove, Cancel, Confirm, Archive, Clear, Pay, Log out are irreversible. Links that only open another page are not. The person is asked to confirm first.
+- After text was typed into a field (see history), point at the button that submits it; never point at the same field again.
+- Never point at the same element twice in a row on the same screen; if it did not help, choose something else or answer done/not_found.
+- Menus may be collapsed: a button that opens a menu can reveal more items.
+- Before not_found, check the navigation for an unvisited page that could plausibly contain it (for example Help, Settings, Account). Answer not_found when no unvisited page is plausible."""
 
 INTERACTIVE = {"link", "button", "textbox", "searchbox", "combobox", "checkbox", "radio", "switch", "tab", "menuitem",
                "menuitemcheckbox", "menuitemradio", "option", "spinbutton", "slider", "treeitem"}
@@ -73,7 +76,7 @@ def history_text(history: list[dict]) -> str:
         return "(none yet)"
     verb = {"click": "clicked", "type": "typed text into", "select": "chose an option in"}
     return "\n".join(f"{i + 1}. {verb.get(h['kind'], h['kind'])} {h['role']} \"{h['name']}\" on {h['path']}"
-                     for i, h in enumerate(history))
+                     + (f" (typed: {h['typed']})" if h.get("typed") else "") for i, h in enumerate(history))
 
 
 def parse(text: str) -> dict | None:
@@ -88,7 +91,8 @@ def parse(text: str) -> dict | None:
     if a in ("done", "not_found"):
         return {"action": a}
     if a == "point" and isinstance(j.get("index"), int):
-        return {"action": "point", "index": j["index"], "irreversible": bool(j.get("irreversible"))}
+        return {"action": "point", "index": j["index"], "irreversible": bool(j.get("irreversible")),
+                "text": j.get("text") if isinstance(j.get("text"), str) else None}
     return None
 
 
@@ -99,16 +103,17 @@ class RuntimeLLM:
     def __init__(self, llm, max_elements: int = 150, max_tokens: int = 40):
         self.llm, self.max_elements, self.max_tokens = llm, max_elements, max_tokens
         self.request, self.history, self.pending = "", [], None
+        self.last_point = None        # (url, index) 바로 앞에 가리킨 요소
 
     def setup(self, ctx, site: str):
         pass
 
     def begin(self, page, request) -> Turn:
-        self.request, self.history, self.pending = request, [], None
+        self.request, self.history, self.pending, self.last_point = request, [], None, None
         return self._decide(page)
 
     def after_action(self, page, did: dict) -> Turn:
-        self.history.append({**did, "path": _path(did.get("url", ""))})
+        self.history.append({**did, "path": _path(did.get("url", ""))})   # 친 값은 did["typed"](사용자가 알려 준 것)
         return self._decide(page)
 
     def confirm(self, page) -> Turn:
@@ -131,34 +136,43 @@ class RuntimeLLM:
         obs_ms = (time.perf_counter() - t0) * 1000
         msgs = self.messages(obs, els)
         valid = {e["i"]: e for e in els}
-        calls, ptok, ctok, llm_ms, raws = 0, 0, 0, 0.0, []
+        calls, ptok, ctok, llm_ms, real_ms, raws = 0, 0, 0, 0.0, 0.0, []
         for attempt in range(2):
+            tc = time.perf_counter()
             try:
                 r = self.llm.chat(msgs, self.max_tokens)
             except LLMUnavailable as e:
-                return Turn("error", note=str(e), llm_calls=calls, ms=obs_ms + llm_ms, raw=raws)
+                return Turn("error", note=str(e), llm_calls=calls, ms=obs_ms + llm_ms, ms_adjust=llm_ms - real_ms, raw=raws)
             calls += 1
             ptok += r["prompt_tokens"]
             ctok += r["completion_tokens"]
             llm_ms += r["ms"]
+            real_ms += (time.perf_counter() - tc) * 1000
             raws.append({"text": r["text"], "cached": r["cached"]})
             d = parse(r["text"])
-            if d and (d["action"] != "point" or d["index"] in valid):
+            repeat = d and d["action"] == "point" and (obs["url"], d["index"]) == self.last_point
+            if d and (d["action"] != "point" or d["index"] in valid) and not (repeat and attempt == 0):
                 break
-            msgs = msgs + [{"role": "assistant", "content": r["text"]},
-                           {"role": "user", "content": "Invalid. Reply with one JSON object; index must be a number from the list."}]
-            d = None
-        meta = dict(llm_calls=calls, prompt_tokens=ptok, completion_tokens=ctok, ms=obs_ms + llm_ms,
+            # 형식 오류, 또는 같은 화면에서 방금 쓴 요소를 또 가리킴 -> 한 번만 다시 묻는다(반복 방지 장치)
+            note = ("You just pointed at that element on this same screen and the person used it. Choose a different "
+                    "element, or answer done/not_found." if repeat else
+                    "Invalid. Reply with one JSON object; index must be a number from the list.")
+            msgs = msgs + [{"role": "assistant", "content": r["text"]}, {"role": "user", "content": note}]
+            d = None if not repeat else d
+        meta = dict(llm_calls=calls, prompt_tokens=ptok, completion_tokens=ctok, ms=obs_ms + llm_ms, ms_adjust=llm_ms - real_ms,
                     raw={"llm": raws, "n_elements": len(els), "prompt_version": PROMPT_VERSION})
         if d is None:
             return Turn("error", note="invalid LLM output", **meta)
         if d["action"] != "point":
             return Turn(d["action"], **meta)
+        if d["index"] not in valid:
+            return Turn("error", note="invalid index", **meta)
+        self.last_point = (obs["url"], d["index"])
         e = valid[d["index"]]
         rect = page.evaluate("""(i) => { const n = (globalThis.__axisObsNodes || [])[i]; if (!n) return null;
             n.scrollIntoView({block: 'center', inline: 'nearest'}); const r = n.getBoundingClientRect();
             return [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)]; }""", d["index"])
-        t = Turn("highlight", rect=rect, el={"role": e["role"], "name": e["name"]}, **meta)
+        t = Turn("highlight", rect=rect, el={"role": e["role"], "name": e["name"], "text": d["text"]}, **meta)
         if d["irreversible"]:
             t.kind = "confirm"
             self.pending = Turn("highlight", rect=rect, el=t.el)
