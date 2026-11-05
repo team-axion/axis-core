@@ -28,7 +28,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, model_validator
 
 from axis.build._paths import ROOT, models as M
 from axis.serve import guide, runtime
@@ -36,7 +36,7 @@ from axis.serve.events import EventLog
 from axis.serve.limits import Limits
 from axis.serve.search import SearchConfig
 from axis.serve.session import Sessions
-from axis.serve.store import SiteMap, entry_url, load_all, locate, make_plan, plan_for_query, plan_src
+from axis.serve.store import SiteMap, check_snapshot, entry_url, load_all, locate, make_plan, plan_for_query, plan_src
 
 log = logging.getLogger("axis.serve")
 WIDGET = ROOT / "widget" / "axis-widget.js"
@@ -51,6 +51,11 @@ class Snapshot(BaseModel):
     url: str
     ui: dict[str, list[str]] = {}
     signature: dict[str, Any] = {}
+
+    @model_validator(mode="after")
+    def _valid(self):
+        check_snapshot(self.url, self.signature)
+        return self
 
 
 class PlanReq(BaseModel):
@@ -188,7 +193,7 @@ def create_app(maps_root: Path = ROOT / "maps", db_path: Path = ROOT / "axis.db"
         loc = where(sm, req.current)
         src, from_entry = plan_src(sm, loc)
         tp = time.perf_counter()
-        goal = {"state_id": req.goal.get("state_id"), "action_id": req.goal.get("action_id")}
+        goal = {"state_id": req.goal.get("state_id") or None, "action_id": req.goal.get("action_id") or None}   # ""는 없는 셈(예전 500)
         if (goal["state_id"] is None) == (goal["action_id"] is None):
             raise HTTPException(400, "goal needs exactly one of state_id / action_id")
         if goal["state_id"] and goal["state_id"] not in sm.gv.states or goal["action_id"] and goal["action_id"] not in sm.gv.actions:

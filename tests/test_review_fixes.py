@@ -75,6 +75,71 @@ def test_govuk_guard_host():
     assert not [u for u in bad if govuk_host(u)], [u for u in bad if govuk_host(u)]
 
 
+def test_norm_path_matches_builder_rules():
+    from axis.serve import store
+    assert store.norm_path("http://x/orders?utm_source=newsletter&fbclid=1") == "/orders"
+    assert store.norm_path("http://x//orders/") == "/orders"
+    assert store.norm_path("http://x/catalogsearch/result/?q=jacket") == "/catalogsearch/result?q=jacket"
+    assert store.norm_path("http://x/p?b=1&a=2") == "/p?a=2&b=1" and store.norm_path("http://x/") == "/"
+    sm = store.load_site(ROOT / "maps" / "mini-admin")
+    sid = next(s.state_id for s in sm.gv.states.values() if s.url_template == "/orders" and not any(s.ui.overlays))
+    sig = sm.gv.states[sid].signature.model_dump()
+    for url in ("http://x/orders?utm_source=newsletter", "http://x//orders"):
+        r = store.locate(sm, {"url": url, "ui": {}, "signature": sig})
+        assert r["state_id"] == sid and r["tier"] == "green", (url, r["verdict"], r["tier"])
+
+
+def test_bad_snapshot_is_422_not_500():
+    import json
+    import urllib.error
+    import urllib.request
+
+    import uvicorn
+
+    from axis.serve.app import create_app
+    import tempfile
+    port = _free_port()
+    server = uvicorn.Server(uvicorn.Config(create_app(ROOT / "maps", Path(tempfile.mkdtemp()) / "axis.db"),
+                                           host="127.0.0.1", port=port, log_level="warning", proxy_headers=False))
+    threading.Thread(target=server.run, daemon=True).start()
+    import time
+    for _ in range(100):
+        if server.started:
+            break
+        time.sleep(0.05)
+
+    def post(path, body):
+        rq = urllib.request.Request(f"http://127.0.0.1:{port}{path}", json.dumps(body).encode(),
+                                    {"content-type": "application/json"})
+        try:
+            with urllib.request.urlopen(rq, timeout=10) as r:
+                return r.status, json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            return e.code, None
+    try:
+        bad = [{"url": "http://x/", "signature": {}}, {"url": "http://x/", "signature": {"skeleton_hash": "a", "features": "zzz"}},
+               {"url": "http://x/", "signature": {"skeleton_hash": "a", "parts": 5}}, {"url": "http://[::1/orders", "signature": {}}]
+        codes = [post("/where", {"site": "mini-admin", "snapshot": s})[0] for s in bad]
+        assert codes == [422] * len(bad), codes
+        ok = post("/where", {"site": "mini-admin", "snapshot": {"url": "http://x/orders", "signature": {"skeleton_hash": "a"}}})
+        assert ok[0] == 200, ok
+        cur = {"url": "http://x/", "signature": {"skeleton_hash": "a"}}
+        codes = [post("/replan", {"site": "mini-admin", "current": cur, "goal": g})[0] for g in ({"state_id": ""}, {"action_id": ""})]
+        assert codes == [400, 400], codes
+        code, s = post("/session", {"site": "mini-admin", "query": "주문 목록 보기", "current": cur})
+        assert code == 200, code
+        assert post("/session/end", {"token": s["token"], "event": {"step": "abc"}})[0] == 422
+    finally:
+        server.should_exit = True
+
+
+def _free_port() -> int:
+    import socket
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        return s.getsockname()[1]
+
+
 def main() -> int:
     tests = [(k, v) for k, v in globals().items() if k.startswith("test_") and callable(v)]
     failed = 0
