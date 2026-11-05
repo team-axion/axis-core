@@ -1,0 +1,171 @@
+"""서버 쪽 안내 세션: 경로, 지금 단계, 되돌릴 수 없는 단계 확인을 서버가 쥔다(위젯/페이지 저장소가 아님).
+
+- 토큰 = "v1.<session_id>.<HMAC-SHA256(key, session_id)>". 위젯은 이 불투명한 문자열 하나만 저장한다
+  (운영자 모드 sessionStorage, 확장 모드 chrome.storage.session). 키는 프로세스 시작 때 무작위로 만들고 어디에도 안 쓴다
+  (AXIS_SESSION_KEY 환경변수를 주면 그걸 씀). 서버를 다시 띄우면 세션은 전부 사라진다(메모리에만).
+- 확인 규칙: 지금 단계가 confirm(되돌릴 수 없음 등)이고 (rev, pos)가 확인되지 않았으면 view의 phase는 'confirm',
+  그 단계의 locator는 안 준다. 대신 짧게 사는 1회용 nonce를 준다. 위젯은 확인 창 버튼의 진짜 사용자 클릭(isTrusted)에서만
+  /session/confirm {token, nonce}을 보낸다. 경로가 바뀌면(rev+1) 확인도 같이 사라진다.
+- decide()는 예전 위젯 decide를 그대로 옮긴 것(순수 함수).
+"""
+from __future__ import annotations
+
+import base64
+import hashlib
+import hmac
+import os
+import secrets
+import threading
+import time
+from dataclasses import dataclass, field
+from typing import Optional
+
+IDLE_TTL_S = 30 * 60
+NONCE_TTL_S = 120
+MAX_SESSIONS = 2000
+
+
+@dataclass
+class Guide:
+    sid: str
+    site: str
+    query: str
+    lang: str
+    result: dict                       # 후보 목록, chosen, entry_url, version_id (공개해도 되는 것만)
+    plan: Optional[dict]               # 서버만 가진 전체 경로(locator 포함)
+    rev: int = 0                       # 경로 판. 확인은 (rev, pos)에 묶인다
+    phase: str = "preview"             # preview | guide | lost | done  (confirm은 view에서 계산)
+    pos: int = 0
+    filled: set = field(default_factory=set)
+    picked: dict = field(default_factory=dict)   # 단계 idx -> 사용자가 고른 항목 이름
+    confirmed: set = field(default_factory=set)  # {(rev, pos)}
+    nonce: Optional[tuple] = None                # (값, rev, pos, 만료 시각)
+    seen: float = field(default_factory=time.monotonic)
+
+    def step(self) -> Optional[dict]:
+        steps = self.plan["steps"] if self.plan else []
+        return steps[self.pos] if 0 <= self.pos < len(steps) else None
+
+    def needs_confirm(self) -> bool:
+        st = self.step()
+        return bool(st and st.get("confirm") and (self.rev, self.pos) not in self.confirmed)
+
+    def set_plan(self, plan: Optional[dict]) -> None:
+        self.plan, self.rev, self.pos = plan, self.rev + 1, 0
+        self.filled, self.picked, self.nonce = set(), {}, None
+
+
+class Sessions:
+    def __init__(self, key: Optional[bytes] = None, idle_ttl: float = IDLE_TTL_S, nonce_ttl: float = NONCE_TTL_S,
+                 max_sessions: int = MAX_SESSIONS, clock=time.monotonic):
+        env = os.environ.get("AXIS_SESSION_KEY")
+        self.key = key or (env.encode() if env else secrets.token_bytes(32))
+        self.idle_ttl, self.nonce_ttl, self.max, self.clock = idle_ttl, nonce_ttl, max_sessions, clock
+        self.items: dict[str, Guide] = {}
+        self.lock = threading.RLock()   # 엔드포인트는 스레드풀에서 돌아서 세션 하나를 동시에 고칠 수 있음
+
+    def _mac(self, sid: str) -> str:
+        d = hmac.new(self.key, sid.encode(), hashlib.sha256).digest()
+        return base64.urlsafe_b64encode(d).decode().rstrip("=")
+
+    def token(self, sid: str) -> str:
+        return f"v1.{sid}.{self._mac(sid)}"
+
+    def sid_of(self, token: str) -> Optional[str]:
+        parts = (token or "").split(".")
+        if len(parts) != 3 or parts[0] != "v1":
+            return None
+        return parts[1] if hmac.compare_digest(parts[2], self._mac(parts[1])) else None
+
+    def create(self, **kw) -> tuple[Guide, str]:
+        with self.lock:
+            self._gc()
+            g = Guide(sid=secrets.token_hex(8), **kw)
+            self.items[g.sid] = g
+            return g, self.token(g.sid)
+
+    def get(self, token: str) -> Optional[Guide]:
+        sid = self.sid_of(token)
+        with self.lock:
+            g = self.items.get(sid) if sid else None
+            if g and self.clock() - g.seen > self.idle_ttl:
+                del self.items[sid]
+                return None
+            if g:
+                g.seen = self.clock()
+            return g
+
+    def drop(self, sid: str) -> None:
+        with self.lock:
+            self.items.pop(sid, None)
+
+    def _gc(self) -> None:
+        now = self.clock()
+        for sid in [s for s, g in self.items.items() if now - g.seen > self.idle_ttl]:
+            del self.items[sid]
+        while len(self.items) >= self.max:   # 꽉 차면 가장 오래 안 쓴 것부터
+            del self.items[min(self.items, key=lambda s: self.items[s].seen)]
+
+    # ───────────── 확인 nonce ─────────────
+    def nonce_for(self, g: Guide) -> tuple[str, float]:
+        """지금 (rev, pos)에 맞는 살아 있는 nonce를 그대로 주거나 새로 만든다. (값, 남은 초)"""
+        now = self.clock()
+        n = g.nonce
+        if not n or n[1:3] != (g.rev, g.pos) or n[3] <= now:
+            n = g.nonce = (secrets.token_urlsafe(18), g.rev, g.pos, now + self.nonce_ttl)
+        return n[0], round(n[3] - now, 1)
+
+    def confirm(self, g: Guide, nonce: str) -> bool:
+        n = g.nonce
+        ok = bool(g.phase == "guide" and g.needs_confirm() and n and n[1:3] == (g.rev, g.pos)
+                  and n[3] > self.clock() and hmac.compare_digest(n[0], nonce or ""))
+        if ok:
+            g.confirmed.add((g.rev, g.pos))
+            g.nonce = None   # 1회용
+        return ok
+
+
+def decide(plan: dict, pos: int, w: dict, filled: set) -> dict:
+    """w = locate 결과. 다음 위치: lost | goal | stay | advance | back | replan."""
+    steps, sid = plan["steps"], w.get("state_id")
+    n = len(steps)
+    if not sid or w.get("verdict") in ("none", "different"):
+        return {"kind": "lost"}
+    if plan["goal"].get("state_id") and sid == plan["goal_state"]:
+        return {"kind": "goal"}
+    if pos < n and sid == steps[pos]["src"]:
+        if steps[pos]["in_place"] and pos in filled:
+            return {"kind": "advance", "pos": pos + 1} if pos + 1 < n else {"kind": "goal"}
+        return {"kind": "stay", "pos": pos}
+    for j in range(pos + 1, n):
+        if steps[j]["src"] == sid:
+            return {"kind": "advance", "pos": j}
+    for j in range(pos):   # 그 화면의 첫 단계부터(입력칸 먼저)
+        if steps[j]["src"] == sid:
+            return {"kind": "back", "pos": j}
+    return {"kind": "replan"}
+
+
+# ───────────── 위젯에 주는 모양 (locator는 지금 단계, 확인된 경우만) ─────────────
+def public_step(st: Optional[dict], with_locator: bool) -> Optional[dict]:
+    if st is None:
+        return None
+    out = {k: v for k, v in st.items() if k != "locator"}
+    out["locator"] = st.get("locator") if with_locator else None
+    return out
+
+
+def public_plan(plan: Optional[dict]) -> Optional[dict]:
+    if plan is None:
+        return None
+    return {**{k: v for k, v in plan.items() if k != "steps"}, "steps": [public_step(s, False) for s in plan["steps"]]}
+
+
+def view(sessions: Sessions, g: Guide) -> dict:
+    phase = "confirm" if g.phase == "guide" and g.needs_confirm() else g.phase
+    out = {"session_id": g.sid, "phase": phase, "pos": g.pos, "rev": g.rev, "n": len(g.plan["steps"]) if g.plan else 0,
+           "plan": public_plan(g.plan), "step": public_step(g.step(), phase == "guide"), "picked": g.picked,
+           "entry_url": g.result.get("entry_url"), "nonce": None, "nonce_ttl_s": None}
+    if phase == "confirm":
+        out["nonce"], out["nonce_ttl_s"] = sessions.nonce_for(g)
+    return out
