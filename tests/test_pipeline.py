@@ -8,9 +8,10 @@
  c 대시보드에 FAQ 링크 추가 → diff가 새 상태/행동을 잡음 → 게이트 통과 → 게시, 이전 버전은 retired
  d Orders 페이지 삭제 → 게이트가 막음(removed_states, risky, labels) → candidate, publish(강제 없이) 거부
  e rollback/--to/--force 이력, 읽기 전용 명령이 파일을 안 바꿈, cron-line/launchd
- f /verify: 이름 바뀐 링크 → 대체 요소, 비가역 → lost, 없어진 버튼 → lost (실제 관측기 스냅샷)
- g 위젯: 이름 바뀐 메뉴에서 locator 못 찾음 → /verify → 노란 테두리 → 사용자가 눌러 목표 도착, drift 이벤트 기록
- h drift 텔레메트리: 사용자 글/모르는 사이트 거부, 의심 지점 수에 따라 drift-report 재빌드 권고
+ f /verify: 이름 바뀐 링크 → 대체 요소, 비가역 → lost, 없어진 버튼 → lost, 위험한 닮은꼴 → lost (실제 관측기 스냅샷),
+   세션 보호: 토큰 없음 422 / 위조 401 / 지금 단계 아님·확인 전 409 / 지금 단계 200
+ g 위젯: 이름 바뀐 메뉴에서 locator 못 찾음 → /verify → 노란 테두리 → 사용자가 눌러 목표 도착, drift 이벤트 1개
+ h drift 텔레메트리: 토큰 필요, 사용자 글/지도에 없는 ID 거부, 세션당 상한, 의심 지점 수에 따라 drift-report 재빌드 권고
  u 단위: 설정 기본값/오타, llm 라벨러 없음 오류, 이름 유사도
 """
 from __future__ import annotations
@@ -63,7 +64,7 @@ def setup_config() -> None:
     SDIR.mkdir(parents=True)
     cfg = {"site": SITE, "url": CTX["origin"] + "/", "labels": ["heuristic", "manual"], "label_spec": str(TMP / "spec.json"),
            "builder_args": ["--depth", "1", "--explore-search", "--delay-ms", "0", "--loads", "2", "--quiet"],
-           "gate": {"replay": {"top_n": 5, "delay_ms": 0}}, "drift": {"db": str(DB)},
+           "gate": {"replay": {"top_n": 5, "delay_ms": 0}}, "drift": {"db": str(DB), "min_sessions_for_rate": 1000},   # 의심 지점 규칙만 (비율 규칙은 h에서 따로)
            "schedule": {"cadence": "weekly", "cron": "30 3 * * 0"}}
     (SDIR / "pipeline.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=1), encoding="utf-8")
 
@@ -233,6 +234,12 @@ def post(path: str, body: dict) -> tuple[int, dict]:
         return e.code, json.loads(e.read() or b"{}")
 
 
+def new_session(query: str = "주문 목록 보기", current: dict | None = None) -> dict:
+    code, r = post("/session", {"site": SITE, "query": query, **({"current": current} if current else {})})
+    assert code == 200 and r.get("token"), (code, r)
+    return r
+
+
 def action_on(gv, url_template: str, name: str):
     return next(a for a in gv.action_list if gv.states[a.src_state].url_template == url_template
                 and a.locator and a.locator.name == name)
@@ -240,26 +247,33 @@ def action_on(gv, url_template: str, name: str):
 
 ELEMENTS_JS = """() => axisObserve({}).elements.filter(Boolean).map(e => ({i: e.i, role: e.role, name: e.name,
   within: e.within, region: e.region, href: e.href || null, vis: e.vis, frame_path: e.frame_path}))"""
+SNAP_JS = "() => { const o = axisObserve({}); return {url: o.url, ui: o.ui, signature: o.signature}; }"
+
+
+def observe(path: str, mutation) -> tuple[list, dict]:
+    from playwright.sync_api import sync_playwright
+    CTX["srv"].handler.mutation = mutation
+    try:
+        with sync_playwright() as pw:
+            br = pw.chromium.launch()
+            page = br.new_page()
+            page.goto(CTX["origin"] + path)
+            page.add_script_tag(content=OBSERVER_JS)
+            els, snap = page.evaluate(ELEMENTS_JS), page.evaluate(SNAP_JS)
+            br.close()
+    finally:
+        CTX["srv"].handler.mutation = None
+    return els, snap
 
 
 def test_f_verify_fallback():
-    from playwright.sync_api import sync_playwright
+    from axis.serve.verify import verify as verify_action
     gv = M.load_version(SDIR / CTX["v2"])
-    CTX["srv"].handler.mutation = "rename"
-    with sync_playwright() as pw:
-        br = pw.chromium.launch()
-        page = br.new_page()
-        page.goto(CTX["origin"] + "/orders/1001")
-        page.add_script_tag(content=OBSERVER_JS)
-        els = page.evaluate(ELEMENTS_JS)
-        br.close()
-    CTX["srv"].handler.mutation = None
+    els, _ = observe("/orders/1001", "rename")
     cases = {"Orders": "alternative", "Archive": "alternative", "Delete": "lost", "Print": "lost"}
     got = {}
-    for name, want in cases.items():
-        a = action_on(gv, "/orders/*", name)
-        code, r = post("/verify", {"site": SITE, "version_id": CTX["v2"], "action_id": a.action_id, "elements": els})
-        assert code == 200 and r["llm_calls"] == 0, r
+    for name, want in cases.items():                         # 판정 규칙 (순수 함수)
+        r = verify_action(gv, action_on(gv, "/orders/*", name).action_id, els)
         got[name] = (r["verdict"], (r["element"] or {}).get("name"), r["reason"])
         assert r["verdict"] == want, (name, r)
     assert got["Orders"][1] == "All orders" and got["Archive"][1] == "Archive order", got
@@ -267,14 +281,43 @@ def test_f_verify_fallback():
     orders = action_on(gv, "/orders/*", "Orders")
     look = [{"i": 0, "role": "link", "name": "Delete orders", "within": [{"role": "banner"}, {"role": "navigation", "name": "Main"}],
              "region": orders.region, "href": "/orders/delete", "vis": {"visible": True, "ax_included": True}, "frame_path": []}]
-    code, r = post("/verify", {"site": SITE, "action_id": orders.action_id, "elements": look})
-    assert code == 200 and r["verdict"] == "lost" and "risk pattern" in r["reason"], r     # 위험한 닮은꼴은 안 냄
+    r = verify_action(gv, orders.action_id, look)
+    assert r["verdict"] == "lost" and "risk pattern" in r["reason"], r     # 위험한 닮은꼴은 안 냄
     got["Orders->Delete orders"] = (r["verdict"], None, r["reason"])
-    code, r = post("/verify", {"site": SITE, "action_id": orders.action_id, "elements": [None, "x"]})
-    assert code == 422, (code, r)                                  # 요소가 객체가 아니면 검증 오류
     junk = [{"name": 5, "within": ["a"], "href": 3}, {"i": 1, "role": "link", "name": "All orders", "within": "x"}]
-    code, r = post("/verify", {"site": SITE, "action_id": orders.action_id, "elements": junk})
-    assert code == 200, (code, r)                                  # 칸 모양이 이상해도 500 안 남
+    assert verify_action(gv, orders.action_id, junk)["verdict"] in ("lost", "alternative")   # 이상한 칸에도 예외 없음
+
+    # 세션 보호 (/verify는 세션의 지금 단계, 확인 끝난 guide 단계만)
+    dash_els, dash_snap = observe("/", "rename")
+    archive = action_on(gv, "/orders/*", "Archive").action_id
+    code, r = post("/verify", {"action_id": archive, "elements": dash_els})
+    assert code == 422, (code, r)                            # 토큰 없음
+    code, r = post("/verify", {"token": "v1.abc.def", "action_id": archive, "elements": dash_els})
+    assert code == 401, (code, r)                            # 위조 토큰
+    sess = new_session("주문 목록 보기", dash_snap)
+    nav = sess["plan"]["steps"][0]["action_id"]              # 대시보드 상단 'Orders' 링크
+    assert gv.actions[nav].locator.name == "Orders", gv.actions[nav]
+    code, r = post("/verify", {"token": sess["token"], "action_id": nav, "elements": dash_els})
+    assert code == 409, (code, r)                            # 아직 preview (안내 시작 전)
+    code, v = post("/session/check", {"token": sess["token"], "snapshot": dash_snap, "reason": "start"})
+    assert code == 200 and v["phase"] == "guide" and v["step"]["action_id"] == nav, v
+    code, r = post("/verify", {"token": sess["token"], "action_id": archive, "elements": dash_els})
+    assert code == 409, (code, r)                            # 지금 단계가 아닌 행동
+    code, r = post("/verify", {"token": sess["token"], "action_id": nav, "elements": dash_els})
+    assert code == 200 and r["verdict"] == "alternative" and r["element"]["name"] == "All orders" and r["version_match"], r
+    code, r = post("/verify", {"token": sess["token"], "action_id": nav, "elements": [None, "x"]})
+    assert code == 422, (code, r)
+    # 확인 단계: 확인 전에는 대체 요소도 안 줌
+    cs = new_session("주문 취소하기", dash_snap)
+    cancel = cs["plan"]["steps"][-1]
+    assert cancel["confirm"], cancel
+    code, v = post("/session/check", {"token": cs["token"], "snapshot": dash_snap, "reason": "start"})
+    order_els, order_snap = observe("/orders/1001", None)    # 주문 상세로 와서 지금 단계 = 되돌릴 수 없는 취소
+    code, v = post("/session/check", {"token": cs["token"], "snapshot": order_snap, "reason": "url"})
+    assert code == 200 and v["phase"] == "confirm" and v["step"]["action_id"] == cancel["action_id"], v
+    code, r = post("/verify", {"token": cs["token"], "action_id": cancel["action_id"], "elements": order_els})
+    assert code == 409, (code, r)
+    got["session"] = ("422/401/409/409/200/409(confirm)", None, "")
     RESULTS["f"] = {k: f"{v[0]} {v[1] or ''} ({v[2]})" for k, v in got.items()}
 
 
@@ -288,7 +331,7 @@ def wait_attr(page, name, value, timeout=10000):
 
 def test_g_widget_drift_and_fallback():
     from playwright.sync_api import sync_playwright
-    srv, origin = V.serve("rename", inject=f'<script src="{CTX["api"]}/widget.js" data-site="{SITE}" async></script>')
+    srv, origin = V.serve("rename", inject=f'<script src="{CTX["api"]}/widget.js" data-site="{SITE}" data-axis-test async></script>')
     try:
         with sync_playwright() as pw:
             br = pw.chromium.launch()
@@ -323,45 +366,71 @@ def test_g_widget_drift_and_fallback():
 
 def test_h_drift_report():
     gv = M.load_version(SDIR / CTX["v2"])
-    con = sqlite3.connect(DB)
-    seen = {r[0] for r in con.execute("SELECT action_id FROM drift_events")}   # 위젯 테스트(g)가 남긴 것과 안 겹치게
-    con.close()
-    acts = [a for a in gv.action_list if a.locator and a.dst_state and a.action_id not in seen][:3]
-    base = {"site": SITE, "version_id": CTX["v2"], "kind": "locator_miss"}
-    code, r = post("/telemetry/drift", {**base, "action_id": acts[0].action_id, "text": "주문 취소하고 싶어"})
+    # 세션마다 자기 경로 첫 단계에서만 보고할 수 있다. 지점 A/C = '주문 목록 보기' 첫 단계, B = '설정 바꾸기' 첫 단계
+    sess = {s: new_session("설정 바꾸기" if s in ("s3", "s4") else "주문 목록 보기") for s in ("s1", "s2", "s3", "s4", "s5", "s6")}
+    first = {s: v["plan"]["steps"][0] for s, v in sess.items()}
+    assert first["s1"]["action_id"] != first["s3"]["action_id"], first
+    tok = {s: v["token"] for s, v in sess.items()}
+    base = {"kind": "locator_miss"}
+    a0 = first["s1"]
+    code, r = post("/telemetry/drift", {**base, "action_id": a0["action_id"]})
+    assert code == 422, (code, r)                                  # 토큰 없음
+    code, r = post("/telemetry/drift", {**base, "token": "v1.x.y", "action_id": a0["action_id"]})
+    assert code == 401, (code, r)                                  # 위조 토큰
+    code, r = post("/telemetry/drift", {**base, "token": tok["s1"], "action_id": a0["action_id"], "text": "주문 취소하고 싶어"})
     assert code == 422, (code, r)                                  # 사용자 글 칸은 거부
-    code, r = post("/telemetry/drift", {**base, "site": "nope"})
-    assert code == 404, (code, r)
-    code, r = post("/telemetry/drift", {**base, "state_id": "not-an-id"})
+    code, r = post("/telemetry/drift", {**base, "token": tok["s1"], "site": "other", "version_id": "x"})
+    assert code == 422, (code, r)                                  # site/버전은 위젯이 못 정함(서버가 세션에서)
+    code, r = post("/telemetry/drift", {**base, "token": tok["s1"], "state_id": "not-an-id"})
     assert code == 422, (code, r)
+    code, r = post("/telemetry/drift", {**base, "token": tok["s1"], "action_id": first["s3"]["action_id"]})
+    assert code == 422, (code, r)                                  # 지도에는 있지만 이 세션 경로가 아닌 행동
+    code, r = post("/telemetry/drift", {"kind": "replan_loop", "token": tok["s1"]})
+    assert code == 409, (code, r)                                  # 재경로 반복은 서버 rev로만 판단
 
-    def send(a, sessions):
+    def send(kind, sessions):
         for s in sessions:
-            code, r = post("/telemetry/drift", {**base, "state_id": a.src_state, "action_id": a.action_id, "session_id": s})
-            assert code == 200 and r["ok"], r
+            st = first[s]
+            code, r = post("/telemetry/drift", {"kind": kind, "token": tok[s], "state_id": st["src"], "action_id": st["action_id"]})
+            assert code == 200 and r["ok"] and not r.get("duplicate"), r
 
     def report():
         rc, out = run_cli("drift-report", "--json")
         assert rc == 0, out
         return json.loads(out)
-    send(acts[0], ["s1", "s2"])
-    send(acts[1], ["s1", "s3"])
-    send(acts[2], ["s4"])
+    send("locator_miss", ["s1", "s2"])        # A
+    send("locator_miss", ["s3", "s4"])        # B
+    send("unexpected_state", ["s5"])          # C
     r1 = report()
     v = r1["versions"][CTX["v2"]]
     assert not r1["rebuild_recommended"] and v["suspects"] == 2, (r1["reasons"], v["suspects"])
-    send(acts[2], ["s5"])
+    send("unexpected_state", ["s6"])
     r2 = report()
     v = r2["versions"][CTX["v2"]]
     assert r2["rebuild_recommended"] and v["suspects"] == 3, r2
     top = v["spots"][0]
-    assert top["sessions"] == 2 and top["url_template"] and top["element"], top
+    assert top["sessions"] >= 2 and top["url_template"] and top["element"], top
     rc, md = run_cli("drift-report")
     assert "재빌드 권고: 예" in md, md
+    from axis.pipeline import drift_report as D                    # 비율 규칙: drift 난 세션 / 안내 세션
+    dcfg = {**C.load_config(MAPS, SITE)["drift"], "min_sessions_for_rate": 5, "rebuild_min_suspects": 99}
+    rr = D.report(SITE, CTX["v2"], dcfg, DB)
+    vv = rr["versions"][CTX["v2"]]
+    assert rr["rebuild_recommended"] and any("비율" in x for x in rr["reasons"]), rr["reasons"]
+    assert vv["guide_sessions"] >= 5 and vv["drift_session_rate"] > 0.2, vv
     with urllib.request.urlopen(CTX["api"] + f"/telemetry/drift?site={SITE}") as resp:
         assert json.loads(resp.read())["versions"][CTX["v2"]]["events"] == v["events"]
+    dup = post("/telemetry/drift", {**base, "token": tok["s1"], "state_id": a0["src"], "action_id": a0["action_id"]})
+    assert dup[0] == 200 and dup[1].get("duplicate"), dup           # 같은 세션·같은 지점은 한 번만
+    try:
+        urllib.request.urlopen(CTX["api"] + f"/telemetry/drift?site={SITE}&window_days=1e10")
+        raise AssertionError("window_days 상한 없음")
+    except urllib.error.HTTPError as e:
+        assert e.code == 422, e.code
     RESULTS["h"] = {"before": {"suspects": 2, "recommend": False}, "after": {"suspects": 3, "recommend": True},
-                    "reasons": r2["reasons"], "events": v["events"]}
+                    "reasons": r2["reasons"], "events": v["events"], "duplicate_spot": "ok + duplicate (안 씀)",
+                    "rate_rule": {"rate": vv["drift_session_rate"], "guide_sessions": vv["guide_sessions"],
+                                  "reasons": rr["reasons"]}}
 
 
 # ───────────────────────── 단위 ─────────────────────────

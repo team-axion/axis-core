@@ -10,7 +10,7 @@ import time
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Optional
-from urllib.parse import parse_qsl, urlencode, urlparse
+from urllib.parse import parse_qsl, urlencode, urljoin, urlparse
 
 from axis.build._paths import models as M
 from axis.label.heuristic import short_title
@@ -170,23 +170,24 @@ def search_goals(sm: SiteMap, query: str, k: int = 5) -> list[dict]:
     return out
 
 
-def make_plan(sm: SiteMap, src: str, goal: dict) -> Optional[dict]:
+def make_plan(sm: SiteMap, src: str, goal: dict, lang: str = "ko") -> Optional[dict]:
     plans = M.plan(sm.gv, sm.G, src, goal_state=goal.get("state_id"), goal_action=goal.get("action_id"), k=1)
     if not plans:
         return None
     p = plans[0]
-    steps = [step_payload(sm, s, i) for i, s in enumerate(p.steps)]
+    steps = [step_payload(sm, s, i, lang) for i, s in enumerate(p.steps)]
     return {"src": src, "goal": goal, "cost": p.cost, "ends_irreversible": p.ends_irreversible,
             "goal_state": goal.get("state_id") or (p.steps[-1].dst if p.steps else src), "steps": steps}
 
 
-def plan_for_query(sm: SiteMap, query: str, src: str, k: int = 5) -> tuple[list[dict], Optional[int], Optional[dict], dict]:
+def plan_for_query(sm: SiteMap, query: str, src: str, k: int = 5,
+                   lang: str = "ko") -> tuple[list[dict], Optional[int], Optional[dict], dict]:
     t0 = time.perf_counter()
     cands = search_goals(sm, query, k)
     t1 = time.perf_counter()
     chosen, plan = None, None
     for i, c in enumerate(cands):
-        p = make_plan(sm, src, c["goal"])
+        p = make_plan(sm, src, c["goal"], lang)
         c["reachable"] = p is not None
         c["n_steps"] = len(p["steps"]) if p else None
         c["ends_irreversible"] = bool(p and p["ends_irreversible"])
@@ -194,3 +195,15 @@ def plan_for_query(sm: SiteMap, query: str, src: str, k: int = 5) -> tuple[list[
             chosen, plan = i, p
     t2 = time.perf_counter()
     return cands, chosen, plan, {"search_ms": round((t1 - t0) * 1000, 2), "plan_ms": round((t2 - t1) * 1000, 2)}
+
+
+def plan_src(sm: SiteMap, loc: Optional[dict]) -> tuple[str, bool]:
+    """현재 상태를 알면 거기서, 모르면(지도 밖/관측 없음) entry에서. 두 번째 값 = entry로 바꿨나."""
+    if loc and loc["state_id"] and loc["verdict"] != "different":
+        return loc["state_id"], False
+    return sm.entry, True
+
+
+def entry_url(sm: SiteMap) -> str:
+    s = sm.gv.states[sm.entry]
+    return urljoin(sm.gv.manifest.base_url + "/", (s.sample_urls or [s.url_template])[0])

@@ -35,6 +35,7 @@ python -m axis.pipeline run --url <시작 URL> --site <id> [--depth 1 ...]   # �
 python -m axis.pipeline status | list --site <id> | rollback --site <id> | drift-report --site <id>
 python -m tests.test_pipeline                                                # 파이프라인/drift/verify 9개 (약 3-4분)
 python tools/viz_map.py all && python -m tests.test_viz                     # 지도 그림 27장 → docs/figures, 검증 12개 (docs/viz.md)
+python -m tests.test_security && python -m tests.test_widget_polish        # 보안 8개 + 위젯 다듬기 3개 (docs/security.md)
 ```
 `observer/test_volatile.py`는 난수 피드를 쓰는 불안정 테스트다(5번 로드 + 임계값 0.8이면 우연히 안정 판정되는 요소가 생김). 임계값/로드 횟수는 빌더에서 실사이트로 정한다.
 
@@ -43,4 +44,5 @@ python tools/viz_map.py all && python -m tests.test_viz                     # �
 - 있음(v0): 빌더 `axis/build` — 로컬 픽스처 3개에서 검증 오류 0, 위험/POST 엔드포인트 hit 0, 같은 픽스처 재빌드 state/action ID Jaccard 1.0, replay 30/30. 실사이트는 sauce-demo 스모크 1회(depth 1, 상태 8, 검증 오류 0, 문서 로드 37)뿐(`docs/builder.md` §7-10에 스키마 구멍, 한계, 정할 것)
 - 있음(데모 v0, 2026-10-29): 서버 + BM25 검색(LLM 0회) + 위젯(운영자 `<script>`/확장 둘 다) + 휴리스틱·수동 한국어 라벨. mini_admin에서 "주문 취소하고 싶어" → 미리보기(되돌릴 수 없음 경고) → 단계별 테두리 → 재경로, 위젯이 누른 위험 요청 0, Enter→첫 테두리 p50 27 ms / p95 33 ms(로컬). gov.uk 쇼케이스는 확장으로 통과(`docs/demo.md` §4)
 - 없음: LLM 라벨러/목표 선택, 임베딩 검색, 지도 없는 베이스라인, 평가 하네스, 음성 입력
+- 있음(2026-11-06): 서버 쪽 안내 세션(되돌릴 수 없는 단계 확인을 서버가 쥠, 확인 전 locator 안 줌), isTrusted, closed shadow root, 요청 제한, ko/en, 엄격한 CSP 대응. 위협 모델/남은 위험 `docs/security.md`
 - 결정 기록: 관측기는 위젯/빌더 공용 JS 하나. 상세는 `schema/schema.md` §9

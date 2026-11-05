@@ -92,7 +92,8 @@ def start_server(maps_root: Path, port: int):
 
 
 def tag(server_url: str) -> str:
-    return f'<script src="{server_url}/widget.js" data-site="mini-admin" async></script>'
+    # data-axis-test: 위젯 shadow root를 open으로(테스트 훅). 없으면 closed라 Playwright 선택자가 못 들어감
+    return f'<script src="{server_url}/widget.js" data-site="mini-admin" data-axis-test async></script>'
 
 
 def cancel_hits(srv) -> list:
@@ -206,7 +207,8 @@ def test_fab_and_candidates(page):
     assert fab.is_visible() and fab.inner_text().strip() == "도움", fab.inner_text()
     open_and_ask(page, CANCEL_Q)
     cands = candidates(page)
-    r = page.evaluate(f"() => JSON.parse(sessionStorage.getItem('axis-widget:mini-admin'))")["result"]
+    # 진행 상태는 서버 세션에 있고 sessionStorage에는 토큰뿐이라, 테스트 훅(data-axis-test)의 state()로 읽는다
+    r = page.evaluate("() => window.__axisWidget.state().result")
     goals = [c["goal"]["action_id"] for c in r["candidates"]]
     assert CTX["cancel_action"] in goals[:3], (goals, CTX["cancel_action"])
     steps = preview_steps(page)
@@ -341,7 +343,8 @@ def test_detour_and_unknown(page):
 def test_stop(page):
     """(vii) 그만하기 -> 테두리/리스너 제거, 그 뒤 클릭해도 /where 요청 없음"""
     wheres = []
-    page.on("request", lambda r: wheres.append(r.url) if r.url.endswith("/where") else None)
+    # 위젯은 이제 /session/check로 위치를 묻는다(/where는 도구용으로 남음). 둘 다 센다
+    page.on("request", lambda r: wheres.append(r.url) if r.url.endswith(("/where", "/session/check")) else None)
     page.goto(CTX["origin"] + "/")
     open_and_ask(page, CANCEL_Q)
     page.locator("axis-help .start").click()
@@ -438,7 +441,8 @@ def ext_copy(server_port: int, site_port: int) -> Path:
     d = TMP / "ext"
     shutil.copytree(ROOT / "extension", d)
     (d / "config.js").write_text((d / "config.js").read_text().replace("8765", str(server_port))
-                                 .replace("127.0.0.1:8000", f"127.0.0.1:{site_port}"))
+                                 .replace("127.0.0.1:8000", f"127.0.0.1:{site_port}")
+                                 .replace("  lang: 'ko',", "  lang: 'ko',\n  test: true,"))   # shadow root open (테스트 훅)
     (d / "background.js").write_text((d / "background.js").read_text().replace("8765", str(server_port)))
     man = json.loads((d / "manifest.json").read_text())
     man["host_permissions"] = [f"http://127.0.0.1:{server_port}/*"]

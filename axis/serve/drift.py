@@ -5,7 +5,8 @@
   unexpected_state  /where가 지도 밖(none) 또는 기대와 많이 다름(different) → 위젯이 lost로 감
   replan_loop       한 안내에서 재경로가 N번(위젯 기준 3번) 쌓임
 
-사용자 글은 안 받는다: 칸은 ID(state/action/version/session)와 열거값/숫자뿐이고, 모르는 칸이 오면 422.
+위젯은 DriftReq(세션 토큰 + 종류 + ID/판정)만 보낸다. site/version_id/session_id는 서버가 세션에서 채운다(axis/serve/runtime.py).
+사용자 글은 안 받는다: 칸은 ID와 열거값/숫자뿐이고, 모르는 칸이 오면 422.
 step_events(models.STEP_EVENTS_DDL)와 따로 두는 이유: step_events는 세션 PK + 스키마가 정한 칸만 있고, drift는
 세션 없이도(확장의 다른 탭 등) 올 수 있으며 집계 질의가 다르다. 스키마 gap으로 docs/pipeline.md에 적음.
 """
@@ -29,19 +30,29 @@ CREATE INDEX IF NOT EXISTS drift_events_site ON drift_events(site, version_id, t
 ID = r"^[A-Za-z0-9._:-]{1,80}$"
 
 
-class DriftEvent(BaseModel):
+class DriftFields(BaseModel):
+    """위젯이 정하는 칸 (요청과 저장 행 공통)."""
     model_config = ConfigDict(extra="forbid")
-    site: str = Field(pattern=ID)
-    version_id: str = Field(pattern=ID)
     kind: Literal["locator_miss", "unexpected_state", "replan_loop"]
     state_id: Optional[str] = Field(None, pattern=r"^s_[0-9a-f]{10}$")      # 기대한 상태(그 단계의 출발 상태)
     action_id: Optional[str] = Field(None, pattern=r"^a_[0-9a-f]{10}$")
-    session_id: Optional[str] = Field(None, pattern=ID)
     verdict: Optional[Literal["same", "uncertain", "different", "none", "alternative", "lost"]] = None
     score: Optional[float] = None
     ground_via: Optional[Literal["role_name", "css", "xpath", "slot", "llm"]] = None
     recovered: Optional[bool] = None
     replans: Optional[int] = Field(None, ge=0, le=1000)
+
+
+class DriftReq(DriftFields):
+    """POST /telemetry/drift 본문. 세션 토큰이 있어야 한다."""
+    token: str = Field(max_length=200)
+
+
+class DriftEvent(DriftFields):
+    """drift_events 한 행. site/version_id/session_id는 서버가 세션에서 채운다."""
+    site: str = Field(pattern=ID)
+    version_id: str = Field(pattern=ID)
+    session_id: Optional[str] = Field(None, pattern=ID)
 
 
 def ensure(conn: sqlite3.Connection) -> None:

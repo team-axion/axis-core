@@ -24,7 +24,11 @@ from axis.build.risk import RiskRules
 
 ACCEPT, MARGIN, MIN_NAME = 0.6, 0.05, 0.5
 MAX_ELEMENTS, MAX_NAME = 3000, 200
-RISK = RiskRules([])
+
+
+def risk_rules(gv: M.GraphVersion) -> RiskRules:
+    """빌더/replay와 같은 규칙: 기본 패턴 + 그 지도를 만들 때 준 --block-regex."""
+    return RiskRules(gv.manifest.builder.config.get("block_regex") or [])
 NAV_ROLES = {"link", "button", "menuitem", "tab"}
 _word = re.compile(r"[\w#]+", re.UNICODE)
 
@@ -45,7 +49,8 @@ def name_sim(old: Optional[str], new: Optional[str]) -> float:
     return round(max(ratio, contain * 0.9), 4)
 
 
-def role_sim(old: Optional[str], new: Optional[str]) -> float:
+def role_sim(old: Optional[str], new) -> float:
+    new = new if isinstance(new, str) else None
     if (old or None) == (new or None):
         return 1.0
     return 0.5 if old in NAV_ROLES and new in NAV_ROLES else 0.0
@@ -88,11 +93,12 @@ def verify(gv: M.GraphVersion, action_id: str, elements: list[dict]) -> dict:
     for el in elements[:MAX_ELEMENTS]:
         if not isinstance(el, dict):
             continue
-        vis = el.get("vis") or {}
+        vis = el.get("vis") if isinstance(el.get("vis"), dict) else {}
         if vis.get("ax_included") is False or vis.get("visible") is False or (el.get("frame_path") or []) != fp:
             continue
         name = el.get("name") if isinstance(el.get("name"), str) else None
-        cands.append({"i": el.get("i"), "role": el.get("role"), "name": name and name[:MAX_NAME],
+        cands.append({"i": el.get("i") if isinstance(el.get("i"), int) else None,
+                      "role": el.get("role") if isinstance(el.get("role"), str) else None, "name": name and name[:MAX_NAME],
                       "href": el.get("href") if isinstance(el.get("href"), str) else None, "score": score(gv, a, el)})
     cands.sort(key=lambda c: -c["score"]["total"])
     top = cands[:3]
@@ -112,7 +118,7 @@ def verify(gv: M.GraphVersion, action_id: str, elements: list[dict]) -> dict:
         return {**base, "verdict": "lost", "reason": f"too different (best {b['total']})", "element": None}
     if b["total"] - second < MARGIN:
         return {**base, "verdict": "lost", "reason": f"ambiguous (best {b['total']}, 2nd {second})", "element": None}
-    hit = RISK.match(best["name"], best["href"])
+    hit = risk_rules(gv).match(best["name"], best["href"])
     if hit:
         return {**base, "verdict": "lost", "reason": f"best candidate matches risk pattern ({hit[:60]})", "element": None}
     return {**base, "verdict": "alternative", "reason": f"similarity {b['total']}", "element": best}

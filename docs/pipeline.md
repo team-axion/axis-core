@@ -111,16 +111,19 @@ ACTIVE가 없는 첫 run은 diff 검사를 건너뛰고 validator/build_status/l
 
 ## 7. drift 텔레메트리 (R3 감지 + 재빌드 권고)
 
-`POST /telemetry/drift` (위젯이 보냄)
+`POST /telemetry/drift` (위젯이 보냄, **위젯 세션 토큰 필요** — main의 `/session/*`과 같은 규칙, `axis/serve/runtime.py`)
 
 ```json
-{"site": "mini-admin", "version_id": "...", "kind": "locator_miss | unexpected_state | replan_loop",
- "state_id": "s_..", "action_id": "a_..", "session_id": "...", "verdict": "...", "score": 0.4,
- "ground_via": "...", "recovered": true, "replans": 3}
+{"token": "v1.<session>.<hmac>", "kind": "locator_miss | unexpected_state | replan_loop",
+ "state_id": "s_..", "action_id": "a_..", "verdict": "...", "score": 0.4, "ground_via": "...", "recovered": true, "replans": 3}
 ```
-- 칸은 ID·열거값·숫자뿐이다. 모르는 칸(예: `text`)은 422, ID 모양이 아니면 422, 모르는 사이트는 404. 사용자 질의/화면 글/URL은 안 받는다.
-- 종류: `locator_miss` = 단계 요소를 못 찾음(`recovered` = /verify가 대체 요소를 찾았나), `unexpected_state` = /where가 지도 밖(none)이나 크게 다름(different)이라 위젯이 lost로 감, `replan_loop` = 한 안내에서 재경로 3번째.
-- 저장: `axis.db`의 `drift_events` 표(`axis/serve/drift.py DRIFT_DDL`). `GET /telemetry/drift?site=`는 집계.
+- site, version_id, session_id는 **서버가 세션에서 채운다**(위젯이 보내면 422). 토큰이 없으면 422, 위조/만료면 401.
+- 칸은 ID·열거값·숫자뿐이다. 모르는 칸(예: `text`)은 422, ID 모양이 아니면 422. 사용자 질의/화면 글/URL은 안 받는다.
+- state_id/action_id는 **그 세션 경로의 지금 단계까지(0..pos)**에 있어야 한다(아니면 422). 아무 지도 ID나 보내서 다른 지점을 의심 지점으로 만들 수 없게.
+- `replan_loop`은 위젯 값을 안 믿는다: 서버 경로 판(`rev`)이 3 이상일 때만 받고(아니면 409) ID 없이 `replans=rev`로 쓴다.
+- 같은 (세션, 종류, 상태, 행동)은 한 번만 쓴다(두 번째부터 `{"ok": true, "duplicate": true}`). 세션당 50행까지(429). 요청 속도/본문 크기는 main의 Limits 미들웨어가 그대로 막는다. 남는 한계: 세션 만들기가 무료라 세션을 여러 개 만들면 보고서를 부풀릴 수는 있다(권고는 출력뿐, 재빌드는 사람이 판단) [판단].
+- 종류: `locator_miss` = 단계 요소를 못 찾음(`recovered` = /verify가 대체 요소를 찾았나), `unexpected_state` = 서버 판정이 lost(지도 밖/크게 다름), `replan_loop` = 위 규칙.
+- 저장: `axis.db`의 `drift_events` 표(`axis/serve/drift.py DRIFT_DDL`). `GET /telemetry/drift?site=&window_days=`는 집계(ID와 숫자만, 토큰 없음). 기간은 기본 14일, 0 초과 365 이하(아니면 422), 이벤트 기록 잠금을 잡지 않고 따로 연 읽기 전용 연결로 계산.
 - 집계 단위: 버전 → 지점(state_id, action_id, kind)별 이벤트 수와 서로 다른 세션 수.
 
 `drift-report` 권고 기준 (`pipeline.json` "drift"):
@@ -147,7 +150,8 @@ $ python -m axis.pipeline cron-line --site mini-admin
 
 ## 9. 런타임 검증 폴백 `/verify` (R3 최소판)
 
-위젯이 단계 요소를 못 찾으면(`resolve` + css + xpath 전부 실패) 관측기 스냅샷의 요소 목록(i, role, name, within, region, href, vis, frame_path)과 행동 ID를 `POST /verify`로 보낸다. 서버는 LLM 없이 비슷한 요소를 고른다.
+위젯이 단계 요소를 못 찾으면(`resolve` + css + xpath 전부 실패) 관측기 스냅샷의 요소 목록(i, role, name, within, region, href, vis, frame_path)과 행동 ID를 세션 토큰과 함께 `POST /verify`로 보낸다. 서버는 LLM 없이 비슷한 요소를 고른다.
+- **세션 보호**: 토큰 없음 422, 위조/만료 401. 그 세션의 **지금 단계**이고, phase가 guide이고, **확인(confirm)이 끝난** 단계일 때만 답한다(아니면 409). 확인 전에는 locator를 안 주는 main의 규칙과 같은 이유로, 확인 전 단계의 대체 요소도 안 준다.
 
 - 점수 = 이름 0.5 + role 0.25 + 위치 0.15 + href 0.10
   - 이름: 마스킹(숫자→#)·소문자 뒤 max(difflib 비율, 옛 낱말이 새 이름에 들어 있는 비율 × 0.9). `Orders`→`All orders` 0.9, `Print`→`Delete order` < 0.5
@@ -166,11 +170,15 @@ $ python -m axis.pipeline cron-line --site mini-admin
 
 ## 10. 위젯 쪽 (최소 변경)
 
-`widget/axis-widget.js`에 `drift(kind, sn, step, w)` 함수 하나와 호출 세 줄(빨강 lost 분기, 재경로 분기, 요소 못 찾음 분기)만 더했다. 다른 브랜치(feat/widget-hardening)와 병합하기 쉽게 기존 흐름은 안 바꿨다. `extension/axis-widget.js`는 `tools/sync_extension.py`로 맞췄다.
+`widget/axis-widget.js`에 `drift(kind, sn, step, w)` 함수 하나와 호출 세 줄(빨강 lost 분기, 재경로 분기(`d === 'replan'`만, '길을 모르겠어요' restart는 뺌), 요소 못 찾음 분기), 문구 한 줄(ko/en)만 더했다. main(feat/widget-hardening)의 세션/isTrusted/closed root 구조는 그대로다. 위젯은 페이지 요소를 누르지 않는다(e2e 정적 검사 통과). 다른 브랜치(feat/widget-hardening)와 병합하기 쉽게 기존 흐름은 안 바꿨다. `extension/axis-widget.js`는 `tools/sync_extension.py`로 맞췄다.
 - `/telemetry/drift`로 보내는 것: site, version_id(`/plan` 응답의 것), kind, session_id, state_id(그 단계 출발 상태), action_id, verdict/score/recovered/replans. 질의·화면 글·URL은 안 보냄. 서버에 저장되는 건 이것뿐.
 - `/verify`로 보내는 것(저장 안 함, 점수 계산에만 씀): 화면 요소의 role, **숫자를 #로 바꾼 접근성 이름**(200자까지), within/영역, href의 **경로만**(쿼리·조각 뺌), 보임 플래그. 즉 화면에 보이는 버튼/링크 이름은 서버로 간다(주문 번호·전화번호 같은 숫자는 가려짐, 고객 이름 같은 글자는 안 가려짐). 서버는 로컬(127.0.0.1)이라는 전제.
-- 같은 안내·같은 단계의 locator_miss는 한 번만 /verify를 묻고 이벤트도 한 번만 보낸다(결과 재사용, 검사마다 요청이 쌓이지 않게). navigate 단계(요소 없음)는 보고하지 않는다.
-- 늦게 온 /verify 응답은 안내가 바뀌었거나(새 계획/재경로), 단계가 넘어갔거나, guide가 아니거나(lost 등), 그사이 진짜 요소를 찾았거나, 그 노드가 페이지에서 사라졌거나, 서버 지도 버전이 세션 버전과 다르면(`version_match`) 버린다.
+- 보내는 요소는 서버가 후보로 보는 것만: 보이고, AX에 포함되고, 이름이 있고, 단계와 같은 frame인 요소, 최대 800개, vis는 두 칸만. 이름은 숫자 마스킹, 랜드마크(within)는 role만(이름 안 보냄), href는 경로+쿼리(숫자 마스킹, 25자 넘는 쿼리 값은 `*`) — 쿼리를 남긴 이유는 서버 위험 검사가 `?op=delete` 같은 href를 봐야 해서.
+- 서버 위험 검사는 빌더와 같은 규칙: 기본 패턴 + 그 지도 manifest의 `--block-regex`.
+- 칠하기 직전에 위젯이 지금 화면을 다시 관측해서 그 노드의 이름/role이 서버가 본 것과 같은지 확인한다(같은 노드에 다른 글자가 들어온 SPA 재렌더 대비). 다르면 버리고 다음 검사에서 다시 묻는다. [측정] mini_admin `/` 21개 4.6 KB, `/orders/1001` 16개 3.4 KB, `/search?q=widget` 35개 7.2 KB(요소당 약 200 B). 800개면 약 160 KB로 main의 본문 한도 256 KiB 안 [추론, 큰 실사이트는 안 잼].
+- 같은 경로 판(rev)·같은 단계의 locator_miss는 한 번만 /verify를 묻고 이벤트도 한 번만 보낸다(결과 재사용, 검사마다 요청이 쌓이지 않게). navigate 단계(요소 없음)는 보고하지 않는다.
+- 늦게 온 /verify 응답은 경로 판(rev)이 바뀌었거나, 단계가 넘어갔거나, 지금 단계 action_id가 다르거나, guide가 아니거나(lost/confirm 등), 그사이 진짜 요소를 찾았거나, 그 노드가 페이지에서 사라졌거나, 서버 지도 버전이 세션 버전과 다르면(`version_match`) 버린다.
+- 위젯 문구는 main의 ko/en 표(`STR.similar`)에 넣었다.
 - 확장 모드는 백그라운드 fetch(`cfg.transport`)를 그대로 탄다.
 
 ## 11. 빌더/스키마에 기대는 것 (feat/builder-v01, schema rev3와의 경계)
