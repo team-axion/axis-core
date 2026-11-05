@@ -3,7 +3,7 @@
     python -m axis.label.heuristic <버전 디렉터리> [--label-set ls-heuristic-v0]
 
 - 상태마다: 제목 기반 ko capability 2개 + en 1개, 열린 오버레이/펼친 메뉴/선택된 탭이 있으면 ko 1개 더.
-- 행동마다(그 상태에서 출발, 이름 있는 것): 위험해서 안 누른 행동(not_executed_risky)은 "'<이름>' 하기" ko 문장에
+- 행동마다(그 상태에서 출발, 이름 있는 것): 위험해서 안 누른 행동(not_executed_risky, rev3 post_navigation)은 "'<이름>' 하기" ko 문장에
   action_id를 단다(목표 = 행동, 예 'Confirm cancel'). 검색(submit + requires)은 "<칸 이름> 검색하기".
   예산 때문에 안 누른 링크(not_executed_budget)는 넣지 않는다(gov.uk에서 상태당 30개 넘게 생겨 검색을 흐림).
 - 영어 이름을 한국어로 옮기지는 못한다(번역 없음). 한국어 요청이 맞으려면 수동 라벨(axis.label.manual)이 필요하다.
@@ -59,7 +59,7 @@ def labels_for(gv: M.GraphVersion, label_set: str) -> list[M.Label]:
             if first and first.param_slot and first.param_slot.value_kind == "search_query":
                 fname = first.locator.name if first.locator and first.locator.name else name
                 out.append(make_label(label_set, s.state_id, _clip(f"{fname} 검색하기"), action_id=a.action_id))
-            elif a.dst_state is None and a.dst_unknown_reason == "not_executed_risky":
+            elif a.dst_state is None and a.dst_unknown_reason in ("not_executed_risky", "post_navigation"):
                 out.append(make_label(label_set, s.state_id, _clip(f"'{name}' 하기"), action_id=a.action_id))
     return out
 

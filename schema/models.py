@@ -14,6 +14,8 @@ AXIS 상태-행동 그래프 스키마 v1 (axis-graph/1)
   - SQLite: STEP_EVENTS_DDL, insert_session, insert_step_event
   - (rev2) volatile 영역: State.volatile_regions, Action.region / Action.stability, is_stable,
     compare_signatures(ignore=volatile) / where_am_i, 재빌드 안정성 compare_versions(a, b)
+  - (rev3) dst_unknown_reason 5개 추가, kind=hover(+ ui.expanded의 'hover:' 항목), Action.note, Locator.shadow_path,
+    ParamSlot.group, manifest.schema_rev, variant용 content_signature, 검증 경고 4개 + 지표 2개. 변환: migrate_rev3.py
 
 의존성: pydantic>=2.6, networkx>=3, numpy (임베딩 읽을 때만)
 """
@@ -30,12 +32,13 @@ from collections import Counter
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Literal, Optional
+from typing import Any, ClassVar, Iterable, Literal, Optional
 
 import networkx as nx
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 SCHEMA_VERSION = "axis-graph/1"
+SCHEMA_REV = 3      # 같은 axis-graph/1 안의 개정 번호. manifest.schema_rev (없으면 rev ≤ 2 지도)
 
 # ───────────────────────── 공통 유틸 (AXIS/axis/normalize/page.py와 같은 규칙) ─────────────────────────
 _ws = re.compile(r"\s+")
@@ -77,7 +80,9 @@ class LandmarkStep(_Base):
 class Locator(_Base):
     """요소를 다시 찾는 방법. 빌더(Playwright page.evaluate)와 위젯(페이지 안 JS)이 같은 해석 규칙을 쓴다.
     해석 순서: (1) within 랜드마크 경로 안에서 role + name(name_match 규칙) -> 여러 개면 nth
-               (2) css  (3) xpath. 2-3으로 찾았으면 grounding 결과는 'fuzzy'로 기록한다."""
+               (2) css  (3) xpath. 2-3으로 찾았으면 grounding 결과는 'fuzzy'로 기록한다.
+    slot(rev3 명시): css = 묶음 css(멤버 css에서 달라지는 :nth-of-type만 지운 공통 css, 폴백 아님).
+               같은 role + within + frame_path(+shadow_path)의 AX 포함 후보 중 css에 맞는 것에서 k번째/사용자가 고른 것."""
     role: Optional[str] = None                            # ARIA role. None = role 없는 clickable(div[tabindex])
     name: Optional[str] = None                            # 접근성 이름 원문 (slot이면 None)
     name_match: Literal["masked", "exact", "slot"] = "masked"
@@ -86,6 +91,9 @@ class Locator(_Base):
     css: Optional[str] = None                             # 폴백 1
     xpath: Optional[str] = None                           # 폴백 2 (가장 약함)
     frame_path: list[str] = Field(default_factory=list)   # LATER: iframe 안 요소
+    # rev3: open shadow root 호스트들의 css (문서(frame) 쪽부터 바깥→안). 비어 있지 않으면 css는 가장 안쪽 shadow root
+    # 기준이고 xpath는 null. 관측기 element.shadow_path 그대로. element_key에는 안 넣는다(공식 불변)
+    shadow_path: list[str] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def _slot_has_no_name(self):
@@ -143,7 +151,8 @@ class ParamSlot(_Base):
     required: bool = True
     placeholder: Optional[str] = None            # 입력창 placeholder (UI 문구, 사용자 값 아님)
     options: Optional[list[str]] = None          # select의 옵션 라벨 (UI 문구). user_text에는 금지
-    row_pattern: Optional[str] = None            # collection_item: 행 텍스트 패턴(마스킹), 예 'Order # #'
+    row_pattern: Optional[str] = None            # collection_item: 행 텍스트 패턴(마스킹), 예 'Order # #'. 아직 안 씀
+    group: Optional[str] = None                  # rev3: radio 묶음 키 (input name 속성 / radiogroup 이름. DOM 식별자, 사용자 값 아님)
 
     @model_validator(mode="after")
     def _privacy(self):
@@ -156,18 +165,30 @@ class ParamSlot(_Base):
 # ───────────────────────── State ─────────────────────────
 
 
+HOVER_PREFIX = "hover:"
+
+
 class UIState(_Base):
     """selected 정의(rev2): role=tab + aria-selected=true, listbox/combobox의 option + aria-selected=true 만.
     체크된 checkbox/radio, native <select>의 선택 option은 넣지 않는다(폼 값이 바뀌어도 State는 그대로).
-    current = aria-current(page/step/location/...)가 붙은 요소. 저장은 하되 ui_key에는 안 넣는다."""
+    current = aria-current(page/step/location/...)가 붙은 요소. 저장은 하되 ui_key에는 안 넣는다.
+    rev3: hover로 펼친 메뉴(aria-expanded 없음)는 빌더가 expanded에 'hover:<role>:<name>'으로 넣는다. key()에 들어가서
+    자기 state_id를 갖지만, 런타임 관측기는 hover 항목을 안 내므로 where_am_i는 key_without_hover()로도 맞춰 본다."""
+    HOVER_PREFIX: ClassVar[str] = HOVER_PREFIX
     overlays: list[str] = Field(default_factory=list)   # 'alertdialog:Cancel this order?'
     expanded: list[str] = Field(default_factory=list)   # 'button:Categories'
     selected: list[str] = Field(default_factory=list)   # 'tab:Reviews'
     current: list[str] = Field(default_factory=list)    # 'link:Inbox' (aria-current). ui_key 밖, where_am_i 보조 신호
 
     def key(self) -> str:
+        return self._key(self.expanded)
+
+    def key_without_hover(self) -> str:
+        return self._key([x for x in self.expanded if not x.startswith(HOVER_PREFIX)])
+
+    def _key(self, expanded: list[str]) -> str:
         f = lambda xs: ",".join(sorted(mask_text(x) for x in xs))
-        return f"o={f(self.overlays)};e={f(self.expanded)};s={f(self.selected)}"
+        return f"o={f(self.overlays)};e={f(expanded)};s={f(self.selected)}"
 
 
 class Signature(_Base):
@@ -191,11 +212,23 @@ def state_id_of(url_template: str, ui_key: str, variant: str = "") -> str:
     return "s_" + short_hash(f"{url_template}\n{ui_key}\n{variant}", 10)
 
 
+# rev3 variant 규칙(schema.md §3)의 "내용 서명". 빌더가 관측의 폼 칸에서 고르는 기준:
+#   보이고 AX에 포함된 요소, role이 CONTENT_SIG_ROLES 중 하나, iframe 밖, 영역 키 첫 단계가 CHROME_REGIONS가 아님
+#   (랜드마크 밖 'page'는 포함). 같은 (url_template, ui_key)에 서명이 2개 이상이면 군집 전부 variant = 서명.
+CONTENT_SIG_ROLES = {"textbox", "searchbox", "combobox", "listbox", "checkbox", "radio", "spinbutton", "slider", "switch"}
+CHROME_REGIONS = ("banner", "navigation", "contentinfo", "complementary")
+
+
+def content_signature(fields: Iterable[tuple[str, str]]) -> str:
+    """(role, 접근성 이름) 목록 -> 6hex. 순서·중복·숫자(mask_text)에 무관. 칸이 없으면 빈 목록의 해시."""
+    return short_hash("\n".join(sorted({f"{role}|{mask_text(name)}" for role, name in fields})), 6)
+
+
 class State(_Base):
     state_id: str
     url_template: str                        # '/sales/order/view/order_id/*'
     ui: UIState = Field(default_factory=UIState)
-    variant: str = ""                        # 같은 url_template+ui에 골격이 다른 화면이 둘 이상일 때만 채움
+    variant: str = ""                        # 같은 url_template+ui에 내용 서명이 다른 화면이 둘 이상일 때만 채움 (rev3 §3)
     title: str
     sample_urls: list[str] = Field(default_factory=list, max_length=5)
     entry: bool = False                      # 세션 시작점(빌더 시드). 검증기의 도달성 기준
@@ -215,9 +248,17 @@ class State(_Base):
 
 # ───────────────────────── Action ─────────────────────────
 
-ActionKind = Literal["click", "type", "select", "submit", "navigate"]
+# hover(rev3): CSS :hover / mouseenter로만 펼치는 메뉴(aria-expanded 없음)를 여는 제자리 행동. dst = 펼친 상태
+ActionKind = Literal["click", "type", "select", "submit", "navigate", "hover"]
+# rev3 추가 사유 (schema.md §2.2에 한 줄 정의):
+#   inferred_inplace  같은 요소를 다른 상태에서 실행해 보니 제자리 상태(메뉴/모달/탭)를 열었음. dst가 상태마다 달라 복사 안 함
+#   click_failed      Playwright 클릭 자체가 예외(못 누름/가려짐/시간 초과)
+#   new_tab           같은 출처 링크/버튼이 새 탭을 엶(빌더가 닫음). 다른 출처 새 탭은 off_site
+#   post_navigation   최상위 non-GET 문서 이동(JS POST 폼 이동, POST 검색 폼)이라 실행 안 함. 커버리지 손실
+#   robots            robots.txt가 대상 금지
 DstUnknownReason = Literal["not_executed_risky", "not_executed_budget", "off_site", "timeout",
-                           "nondeterministic", "error"]
+                           "nondeterministic", "error",
+                           "inferred_inplace", "click_failed", "new_tab", "post_navigation", "robots"]
 
 
 def action_id_of(src_state: str, kind: str, target_key: str) -> str:
@@ -273,6 +314,8 @@ class Action(_Base):
     # LATER
     dst_consistency: Optional[float] = None  # 같은 dst로 간 비율
     reverse_action_id: Optional[str] = None
+    # rev3: 빌더 관측 메모(self-loop, 새 탭 URL, iframe 이동, hover로 펼침, POST 대상 경로). ID 밖, 위험 근거 아님
+    note: Optional[str] = Field(default=None, max_length=300)
 
     @model_validator(mode="after")
     def _shape(self):
@@ -353,7 +396,7 @@ class EmbeddingMeta(_Base):
 
 
 class BuilderInfo(_Base):
-    method: Literal["click-bfs", "llm-explore", "trajectory", "manual", "noise-injected", "repair"]
+    method: Literal["click-bfs", "llm-explore", "trajectory", "manual", "noise-injected", "repair", "migrate"]
     config: dict[str, Any] = Field(default_factory=dict)   # 깊이, block list, 노이즈 transform/rate 등
     seed: Optional[int] = None
     git_sha: Optional[str] = None
@@ -398,6 +441,7 @@ class GraphVersionManifest(_Base):
     content_hash: str                    # states+actions 정규화 JSON의 sha256 앞 16자
     counts: Counts
     notes: str = ""
+    schema_rev: Optional[int] = None     # rev3부터 SCHEMA_REV. None = rev ≤ 2 지도
 
 
 class ValidationRun(_Base):
@@ -497,11 +541,23 @@ def insert_step_event(conn: sqlite3.Connection, e: StepEvent) -> None:
 # ───────────────────────── 버전 디렉터리 입출력 ─────────────────────────
 
 
+def _hash_action(a: Action) -> dict:
+    """rev3 필드(note, locator.shadow_path, param_slot.group)는 기본값이면 빼고 해시한다 → rev2 지도의 content_hash 그대로."""
+    d = a.model_dump(mode="json")
+    if d["note"] is None:
+        del d["note"]
+    if d["locator"] is not None and not d["locator"]["shadow_path"]:
+        del d["locator"]["shadow_path"]
+    if d["param_slot"] is not None and d["param_slot"]["group"] is None:
+        del d["param_slot"]["group"]
+    return d
+
+
 def content_hash(states: list[State], actions: list[Action]) -> str:
     """파일 포맷(줄 순서, 공백)과 무관한 내용 해시."""
     payload = {
         "states": sorted((s.model_dump(mode="json") for s in states), key=lambda d: d["state_id"]),
-        "actions": sorted((a.model_dump(mode="json") for a in actions), key=lambda d: d["action_id"]),
+        "actions": sorted((_hash_action(a) for a in actions), key=lambda d: d["action_id"]),
     }
     return hashlib.sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
 
@@ -788,6 +844,17 @@ def validate(gv: GraphVersion, check_ids: bool = True) -> Report:
             W(f"W_SUBMIT_NO_WITHOUT_EVIDENCE {a.action_id}")
         if a.risk.irreversible == "yes" and a.dst_state is not None and a.observed_n > 0:
             W(f"W_IRREVERSIBLE_EXECUTED {a.action_id} (빌드 중 비가역 행동을 실제로 실행함, 리셋 확인)")
+        # rev3: checkbox/radio 표현(§2.4), 슬롯 css(§2.3), hover는 제자리
+        ps, loc = a.param_slot, a.locator
+        if a.kind == "select" and loc and loc.role in ("checkbox", "switch") and (ps.options or []) != ["checked", "unchecked"]:
+            W(f"W_CHECKBOX_SHAPE {a.action_id} options={ps.options} (checkbox/switch는 ['checked','unchecked'])")
+        if a.kind == "select" and loc and loc.role == "radio" and len(ps.options or []) != 1:
+            W(f"W_RADIO_SHAPE {a.action_id} options={ps.options} (radio는 버튼마다 행동 하나, options=[자기 이름])")
+        if (m.schema_rev or 0) >= 3 and loc and loc.name_match == "slot" and not loc.css:
+            W(f"W_SLOT_NO_CSS {a.action_id} (slot locator는 묶음 css로 후보를 고름)")
+        if (a.kind == "hover" and a.dst_state in S and a.src_state in S
+                and S[a.dst_state].url_template != S[a.src_state].url_template):
+            W(f"W_HOVER_NOT_INPLACE {a.action_id} {S[a.src_state].url_template} -> {S[a.dst_state].url_template}")
         src = S.get(a.src_state)
         if (src is not None and region_in(a.region, src.volatile_regions)
                 and not (a.param_slot and a.param_slot.source == "collection_item")
@@ -829,7 +896,7 @@ def validate(gv: GraphVersion, check_ids: bool = True) -> Report:
         W(f"W_UNREACHABLE {len(unreachable)} states: {unreachable[:10]}")
     n = len(gv.action_list)
     unk = [a for a in gv.action_list if a.dst_state is None]
-    transition_kinds = [a for a in gv.action_list if a.kind in ("click", "submit", "navigate")]
+    transition_kinds = [a for a in gv.action_list if a.kind in ("click", "submit", "navigate", "hover")]
     unk_tr = [a for a in transition_kinds if a.dst_state is None]
     by_reason: dict[str, int] = {}
     for a in unk:
@@ -837,6 +904,7 @@ def validate(gv: GraphVersion, check_ids: bool = True) -> Report:
     by_kind: dict[str, int] = {}
     for a in gv.action_list:
         by_kind[a.kind] = by_kind.get(a.kind, 0) + 1
+    n_off = by_reason.get("off_site", 0)
     H = _projection(G)
     nontrivial_scc = [c for c in nx.strongly_connected_components(H) if len(c) > 1]
     cap = {sid: 0 for sid in S}
@@ -853,6 +921,9 @@ def validate(gv: GraphVersion, check_ids: bool = True) -> Report:
         "unknown_dst": len(unk), "unknown_dst_rate": round(len(unk) / n, 4) if n else 0.0,
         "unknown_dst_rate_transition": round(len(unk_tr) / len(transition_kinds), 4) if transition_kinds else 0.0,
         "unknown_dst_by_reason": by_reason,
+        # rev3: 사이트 밖 링크를 뺀 dst 모름 비율, 그리고 사이트 안인데 안전/규칙 때문에 못 연 것(커버리지 손실)
+        "unknown_dst_rate_excl_offsite": round((len(unk) - n_off) / (n - n_off), 4) if n > n_off else 0.0,
+        "coverage_loss": {k: by_reason.get(k, 0) for k in ("post_navigation", "robots")},
         "in_place_actions": sum(a.in_place for a in gv.action_list),
         "inferred_actions(observed_n=0)": sum(a.observed_n == 0 for a in gv.action_list),
         "risk": {t: sum(a.risk.irreversible == t for a in gv.action_list) for t in ("yes", "no", "unknown")},
@@ -927,10 +998,13 @@ def compare_signatures(a: Signature, b: Signature, ignore=()) -> SigCompare:
 def where_am_i(gv: GraphVersion, path: str, ui: UIState, sig: Signature,
                use_volatile: bool = True) -> list[tuple[str, SigCompare]]:
     """관측(URL path, ui, signature) → 후보 상태 목록(점수 내림차순).
-    url_template 일치 → ui_key 일치 → 각 후보 상태의 volatile_regions를 빼고 signature 비교."""
+    url_template 일치 → ui_key 일치 → 각 후보 상태의 volatile_regions를 빼고 signature 비교.
+    rev3: 런타임 관측기는 hover 항목을 안 내므로, 상태의 hover 항목을 뺀 키가 같아도 후보(hover 상태와 기본 상태가
+    둘 다 후보가 되고 signature로 순위를 정한다)."""
     out = []
+    uk = ui.key()
     for s in gv.state_list:
-        if not url_matches(path, s.url_template) or s.ui.key() != ui.key():
+        if not url_matches(path, s.url_template) or uk not in (s.ui.key(), s.ui.key_without_hover()):
             continue
         out.append((s.state_id, compare_signatures(s.signature, sig, s.volatile_regions if use_volatile else ())))
     rank = {"same": 0, "uncertain": 1, "different": 2}

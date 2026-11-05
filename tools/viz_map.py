@@ -45,11 +45,14 @@ MIN_FONT = 14
 C = dict(blue="#1D5FD6", blue_soft="#EAF1FD", blue_mid="#8FB0EA", red="#D1302A", red_soft="#FCECEB",
          grey="#8A94A6", grey_line="#AEB6C2", grey_soft="#F1F3F6", ink="#1F2937", muted="#5B6474",
          bg="#FFFFFF", border="#CBD2DC", panel="#F6F7F9")
-REASONS = ["off_site", "not_executed_risky", "not_executed_budget", "timeout", "nondeterministic", "error"]
+REASONS = ["off_site", "not_executed_risky", "not_executed_budget", "timeout", "nondeterministic", "error",
+           "inferred_inplace", "click_failed", "new_tab", "post_navigation", "robots"]
 REASON_KO = {"off_site": "외부 사이트로 나감", "not_executed_risky": "위험해서 안 누름",
              "not_executed_budget": "예산·깊이 제한으로 안 누름", "timeout": "시간 초과",
-             "nondeterministic": "누를 때마다 결과 다름", "error": "오류"}
-KIND_ORDER = ["click", "type", "select", "submit", "navigate"]
+             "nondeterministic": "누를 때마다 결과 다름", "error": "오류",
+             "inferred_inplace": "다른 화면에서 연 메뉴/창(복사 안 함)", "click_failed": "누르기 실패",
+             "new_tab": "새 탭으로 열림", "post_navigation": "POST 이동이라 막음", "robots": "robots.txt 금지"}
+KIND_ORDER = ["click", "type", "select", "submit", "navigate", "hover"]
 CALIB = Path("/Users/neuron.bot/gradproject/midterm/research/calibration")
 
 # ───────────────────────── Chromium: 글자 폭, 렌더, 겹침 검사 ─────────────────────────

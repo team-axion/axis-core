@@ -2,6 +2,44 @@
 
 `axis-graph/1`을 쓰는 코드가 아직 없어서 `schema_version`은 올리지 않는다. 코드가 이 스키마를 쓰기 시작한 뒤의 변경부터 버전을 올린다(schema.md §5-7).
 
+## 2026-11-06 rev3
+
+빌더 v0 실측(`docs/builder.md` §7 "스키마 구멍")에서 나온 것. `schema_version`은 `axis-graph/1` 그대로, manifest에 `schema_rev: 3`. 새 필드는 전부 기본값이 있고 옛 enum 값은 그대로 유효해서 rev2 지도는 그대로 로드·검증된다(`schema/maps/demo-shop/v0`, `maps/mini-admin/*`, `maps/govuk-demo/*` 모두 오류/경고 그대로 확인).
+
+> **ID 주의**: state_id 공식은 안 바뀌었다. 하지만 **rev2 빌드가 합쳐 버리던 화면(같은 url_template+ui_key인데 폼 칸이 다른 화면)은 rev3 빌드에서 자기 state_id를 갖는다**(variant = 내용 서명). 충돌하는 템플릿에서만이고 나머지 state_id는 rev2와 같다. 옛 지도는 변환으로 다시 가르지 않으니(관측이 저장돼 있지 않음) 옛 지도의 ID는 그대로다. 같은 사이트를 rev2 빌더와 rev3 빌더로 각각 만든 두 버전을 `compare_versions`로 비교하면 그 템플릿의 State가 "삭제 1, 추가 N"으로 보인다.
+
+### 모델 (`models.py`)
+- `SCHEMA_REV = 3`, `GraphVersionManifest.schema_rev: int?`(None = rev ≤ 2), `BuilderInfo.method`에 `migrate`.
+- `DstUnknownReason`에 `inferred_inplace`, `click_failed`, `new_tab`, `post_navigation`, `robots` 추가(정의는 schema.md §2.2 사유 표).
+- `ActionKind`에 `hover`(aria-expanded 없는 hover 메뉴를 펼치는 제자리 행동, locator + element_key 필수).
+- `Action.note: str?`(≤300자). 빌더 관측 메모. ID 밖, 위험 근거 아님.
+- `Locator.shadow_path: list[str]`(open shadow root 호스트 css, 바깥 → 안). element_key 공식에는 안 넣음.
+- `ParamSlot.group: str?`(radio 묶음 키).
+- `HOVER_PREFIX = "hover:"`(모듈 상수, `UIState.HOVER_PREFIX`로도), `UIState.key_without_hover()`. `key()`는 그대로(hover 상태는 자기 state_id).
+- `where_am_i`: 상태의 `key()` 또는 `key_without_hover()`가 관측 키와 같으면 후보(런타임 관측기는 hover 항목을 안 냄). 순위는 그대로 signature.
+- variant용 `CONTENT_SIG_ROLES`, `CHROME_REGIONS`, `content_signature(fields)`(6hex, 순서·중복·숫자 무관).
+- `content_hash`: rev3 필드(`note`, `locator.shadow_path`, `param_slot.group`)가 기본값이면 해시에서 뺀다. 안 빼면 모델에 필드가 생긴 것만으로 옛 지도가 전부 `E_CONTENT_HASH`가 된다.
+- 검증기: 경고 `W_CHECKBOX_SHAPE`, `W_RADIO_SHAPE`, `W_SLOT_NO_CSS`(schema_rev ≥ 3만), `W_HOVER_NOT_INPLACE`. 지표 `unknown_dst_rate_excl_offsite`, `coverage_loss {post_navigation, robots}`. `unknown_dst_rate_transition`에 hover 포함. 기존 지표 키는 그대로.
+
+### 문서 (`schema.md`)
+- 머리 rev3 줄, §0 요약, §2.1 `ui.expanded`의 `hover:` 항목과 variant 줄, §2.2 kind hover / 사유 표(전체, 한 줄 정의) / `note`, §2.3 `shadow_path`와 **슬롯 locator css = 묶음 css**(폴백 아님) + 해석 순서 ③, §2.4 `group`과 checkbox/radio/select 표현, §2.7 `schema_rev` / `migrate` / content_hash 규칙.
+- §3 variant 규칙을 골격 군집 → **내용 서명(폼 칸)**으로 바꿈. 근거, 컬렉션 규칙, ID 주의.
+- §4 새 경고·지표, §5-8 rev3 변환 규칙, §6 where_am_i의 hover, §12 열린 문제(variant는 빌더가 구현, hover 런타임 일치).
+
+### 변환 (`migrate_rev3.py`, 새 파일)
+- `python schema/migrate_rev3.py <version_dir> [--activate] [--dry-run]` → `<old_id>-rev3/`. 빌드 데이터에서 확실한 것만 바꿈: 같은 출처 새 탭 근거 → `new_tab`, 클릭 예외 → `click_failed`, robots 근거 → `robots`, 다른 상태에서 실행해 보니 제자리였던 요소 → `inferred_inplace`, self-loop 근거 → note. ID 불변, labels/emb 복사, validation/·build_metrics.json은 복사 안 함.
+- 실행 결과(ACTIVE도 바꿈):
+  - `maps/mini-admin/mini-admin-20261029-d00a70` → `-rev3`: `off_site→new_tab` 13, `not_executed_budget→inferred_inplace` 16, self-loop note 5. 오류 0, 경고는 옛 버전과 같음(W_LABEL_COUNT 1개).
+  - `maps/govuk-demo/govuk-20261029-fab69f` → `-rev3`: `not_executed_budget→inferred_inplace` 18. 오류 0, 경고 같음.
+
+### 소비자 (작은 수정)
+- `axis/serve/steps.py`: `post_navigation`도 확인 창(`not_executed_risky`와 같게), hover 단계 문구 `'{name}' 메뉴에 마우스를 올려 펼치세요`.
+- `axis/label/heuristic.py`: `post_navigation`도 "'<이름>' 하기" 행동 라벨.
+- `tools/viz_map.py`: 새 사유 5개(REASONS, REASON_KO)와 `hover`(KIND_ORDER).
+
+### 테스트 (`test_schema.py`)
+- 기존 17개 그대로. 새 6개: 옛 예시 지도 하위 호환(schema_rev None, 오류/경고 0, 새 지표), 새 사유/hover/note/shadow_path/group 왕복, hover 상태 where_am_i, 새 경고 4개(나쁜/좋은 예) + 지표 값, content_signature, mini-admin 변환(오류 0, ID 집합 같음, 라벨 복사, 옛 디렉터리 그대로, 이미 있으면 FileExistsError).
+
 ## 2026-10-29 rev2
 
 이율원 결정(2026-10-29) 반영. 근거: `spike/observer/report.md` §10-11, rev2 절.
