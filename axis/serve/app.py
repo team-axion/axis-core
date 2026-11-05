@@ -25,7 +25,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from axis.build._paths import ROOT, models as M
 from axis.serve import drift as DRIFT
@@ -73,7 +73,7 @@ class VerifyReq(BaseModel):
     site: str
     action_id: str
     version_id: Optional[str] = None
-    elements: list[dict[str, Any]] = []
+    elements: list[dict[str, Any]] = Field(default_factory=list, max_length=5000)   # 관측기 요소 (verify.py가 3000개까지 봄)
 
 
 class EventReq(BaseModel):

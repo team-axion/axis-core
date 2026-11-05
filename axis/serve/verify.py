@@ -7,7 +7,9 @@ role: 같으면 1, link/button/menuitem/tab끼리는 0.5, 다르면 0. 위치: �
 href: 지도에 dst가 있고 후보 href 경로가 dst url_template에 맞으면 1.
 
 판정: 최고 점수 ≥ ACCEPT(0.6)이고 이름 유사도 ≥ 0.5, role 점수 > 0, 2등과 차이 ≥ MARGIN(0.05)이면 alternative, 아니면 lost.
-비가역(risk yes) 행동, 슬롯(collection_item) 행동은 대체 요소를 절대 내지 않는다(lost + 후보만 참고로).
+안 내는 경우(lost + 후보만 참고로): 비가역(risk yes) 행동, 빌더가 위험해서 안 누른 행동(not_executed_risky), 슬롯
+(collection_item) 행동, 그리고 고른 후보 자체가 빌더 위험 패턴(axis.build.risk.RiskRules: 이름/href)에 걸리는 경우
+('Cancel' → 'Cancel order' 같은 위험한 닮은꼴). 입력 크기 상한: 요소 MAX_ELEMENTS개, 이름 MAX_NAME자.
 한계: 이름이 완전히 바뀐 요소(번역, 아이콘 버튼), 같은 이름이 여러 개인 표, 다른 화면으로 옮겨 간 요소는 못 찾는다.
 """
 from __future__ import annotations
@@ -18,14 +20,17 @@ from typing import Optional
 from urllib.parse import urlparse
 
 from axis.build._paths import models as M
+from axis.build.risk import RiskRules
 
 ACCEPT, MARGIN, MIN_NAME = 0.6, 0.05, 0.5
+MAX_ELEMENTS, MAX_NAME = 3000, 200
+RISK = RiskRules([])
 NAV_ROLES = {"link", "button", "menuitem", "tab"}
 _word = re.compile(r"[\w#]+", re.UNICODE)
 
 
-def _norm(s: Optional[str]) -> str:
-    return M.mask_text(s or "").lower()
+def _norm(s) -> str:
+    return M.mask_text(s if isinstance(s, str) else "")[:MAX_NAME].lower()
 
 
 def name_sim(old: Optional[str], new: Optional[str]) -> float:
@@ -50,12 +55,13 @@ def within_sim(loc: M.Locator, region: Optional[str], el: dict) -> float:
     if region and el.get("region") == region:
         return 1.0
     a = [w.role for w in loc.within]
-    b = [w.get("role") for w in el.get("within") or []]
+    within = el.get("within")
+    b = [w.get("role") for w in within if isinstance(w, dict)] if isinstance(within, list) else []
     return 0.5 if a == b else 0.0
 
 
 def href_sim(gv: M.GraphVersion, a: M.Action, el: dict) -> float:
-    if not a.dst_state or not el.get("href") or a.dst_state not in gv.states:
+    if not a.dst_state or not isinstance(el.get("href"), str) or a.dst_state not in gv.states:
         return 0.0
     u = urlparse(el["href"])
     path = (u.path or "/") + ("?" + u.query if u.query else "")
@@ -79,19 +85,24 @@ def verify(gv: M.GraphVersion, action_id: str, elements: list[dict]) -> dict:
         return {"verdict": "lost", "reason": "navigate action has no element", "element": None, "candidates": []}
     fp = a.locator.frame_path or []
     cands = []
-    for el in elements:
-        if not el:
+    for el in elements[:MAX_ELEMENTS]:
+        if not isinstance(el, dict):
             continue
         vis = el.get("vis") or {}
         if vis.get("ax_included") is False or vis.get("visible") is False or (el.get("frame_path") or []) != fp:
             continue
-        cands.append({"i": el.get("i"), "role": el.get("role"), "name": el.get("name"), "score": score(gv, a, el)})
+        name = el.get("name") if isinstance(el.get("name"), str) else None
+        cands.append({"i": el.get("i"), "role": el.get("role"), "name": name and name[:MAX_NAME],
+                      "href": el.get("href") if isinstance(el.get("href"), str) else None, "score": score(gv, a, el)})
     cands.sort(key=lambda c: -c["score"]["total"])
     top = cands[:3]
     best = top[0] if top else None
     base = {"action_id": action_id, "candidates": top}
     if a.risk.irreversible == "yes":
         return {**base, "verdict": "lost", "reason": "irreversible action: no fuzzy alternative", "element": None}
+    if a.dst_unknown_reason == "not_executed_risky":
+        return {**base, "verdict": "lost", "reason": "builder skipped this action as risky: no fuzzy alternative",
+                "element": None}
     if a.param_slot and a.param_slot.source == "collection_item":
         return {**base, "verdict": "lost", "reason": "slot action: user picks the item", "element": None}
     if best is None:
@@ -101,4 +112,7 @@ def verify(gv: M.GraphVersion, action_id: str, elements: list[dict]) -> dict:
         return {**base, "verdict": "lost", "reason": f"too different (best {b['total']})", "element": None}
     if b["total"] - second < MARGIN:
         return {**base, "verdict": "lost", "reason": f"ambiguous (best {b['total']}, 2nd {second})", "element": None}
+    hit = RISK.match(best["name"], best["href"])
+    if hit:
+        return {**base, "verdict": "lost", "reason": f"best candidate matches risk pattern ({hit[:60]})", "element": None}
     return {**base, "verdict": "alternative", "reason": f"similarity {b['total']}", "element": best}
