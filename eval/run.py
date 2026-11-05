@@ -26,11 +26,15 @@ from eval import tasks as T  # noqa: E402
 _W: dict = {}
 
 
-def _init(govuk: bool, cache_only: bool, max_loads: int):
+def _init(govuk: bool, cache_only: bool, max_loads: int, env_kw: dict | None = None, llm_cache: str | None = None):
     from eval.env import Env
-    from eval.llm import LLM
-    _W["env"] = Env(govuk=govuk, max_loads=max_loads)
-    _W["llm"] = LLM(cache_only=cache_only)
+    from eval.llm import CACHE, LLM
+    env_kw = dict(env_kw or {})
+    if env_kw.get("search"):
+        from axis.serve.search import SearchConfig
+        env_kw["search"] = SearchConfig(**env_kw["search"])
+    _W["env"] = Env(govuk=govuk, max_loads=max_loads, **env_kw)
+    _W["llm"] = LLM(cache_dir=Path(llm_cache) / "s1" if llm_cache else CACHE, cache_only=cache_only)
     _W["sys"] = {}
 
 
@@ -47,16 +51,27 @@ def _job(job: dict) -> dict:
     return row
 
 
-def gold_keys_by_task(tasks: list[dict]) -> dict:
-    """S0 목표 검색 채점용 지도 키. 지도에 정답이 없으면(map_goal=null) None."""
+def gold_keys_by_task(tasks: list[dict], maps: dict | None = None) -> dict:
+    """S0 목표 검색 채점용 지도 키. 지도에 정답이 없으면(map_goal=null) None. maps = 사이트별 지도 디렉터리 바꾸기.
+    노이즈 지도에서 정답 상태/행동이 사라졌으면 빈 목록(검색 채점에서 '후보에 없음'으로 셈)."""
     from axis.serve.store import load_site
     from eval.env import MAP_DIRS
+    dirs = {**MAP_DIRS, **{k: Path(v) for k, v in (maps or {}).items()}}
     sms, out = {}, {}
     for t in tasks:
         if t["site"] not in sms:
-            sms[t["site"]] = load_site(MAP_DIRS[t["site"]])
-        out[t["id"]] = [list(k) for k in T.map_goal_keys(t, sms[t["site"]])] if t.get("map_goal") else None
+            sms[t["site"]] = load_site(dirs[t["site"]])
+        if not t.get("map_goal"):
+            out[t["id"]] = None
+            continue
+        try:
+            out[t["id"]] = [list(k) for k in T.map_goal_keys(t, sms[t["site"]])]
+        except (KeyError, ValueError):
+            out[t["id"]] = []
     return out
+
+
+SEARCH = {"base": None, "rerank": {"rerank": True}, "rerank-reject": {"rerank": True, "rerank_reject": True}}
 
 
 def main(argv=None) -> int:
@@ -71,6 +86,12 @@ def main(argv=None) -> int:
     ap.add_argument("--final-click", action="store_true")
     ap.add_argument("--llm-cache-only", action="store_true")
     ap.add_argument("--max-loads", type=int, default=15, help="gov.uk 실제 문서 로드 상한(실행 하나)")
+    ap.add_argument("--map", action="append", default=[], metavar="SITE=DIR", help="S0 지도 디렉터리 바꾸기(ACTIVE가 있는 사이트 디렉터리)")
+    ap.add_argument("--label-sets", help="S0 서버가 쓸 라벨 세트(쉼표, 기본 전부)")
+    ap.add_argument("--search", default="base", choices=sorted(SEARCH), help="S0 서버 목표 검색(rerank는 LLM 0-1회/요청)")
+    ap.add_argument("--llm-cache", help="LLM 캐시 디렉터리(기본 eval/cache/llm). 반복 실행마다 새 디렉터리 = 캐시 없이 다시 부름")
+    ap.add_argument("--mutation", help="mini_admin 대신 바뀐 판(tests.fixtures.mini_admin_variants: rename|drop_orders|shift|faq)")
+    ap.add_argument("--tag", default="", help="결과 meta에 남길 변형 이름(예: S0+L+R)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
 
@@ -90,13 +111,21 @@ def main(argv=None) -> int:
     govuk = any(t["site"] == "govuk-demo" for t in tasks)
     workers = 1 if govuk else max(1, min(3, a.workers))   # LLM 동시 요청 <= 3 (작업자마다 순차 호출)
 
-    from eval.llm import available
+    from eval.llm import CACHE, available
     llm_up = available()
-    if any(s in ("S1", "S2") for s in systems) and not llm_up and not a.llm_cache_only:
+    maps = dict(m.split("=", 1) for m in a.map)
+    llm_cache = Path(a.llm_cache).resolve() if a.llm_cache else None
+    search = dict(SEARCH[a.search] or {})
+    if search:
+        search["cache_dir"] = str((llm_cache or CACHE.parent) / "rerank")
+    env_kw = {"maps": maps or None, "search": search or None, "mutation": a.mutation,
+              "label_sets": [x for x in a.label_sets.split(",") if x] if a.label_sets else None}
+    needs_llm = any(s in ("S1", "S2") for s in systems) or bool(search)
+    if needs_llm and not llm_up and not a.llm_cache_only:
         print("LLM 서버가 꺼져 있음 -> --llm-cache-only로 캐시만 쓰거나 S0만 돌리세요")
         return 3
 
-    gk = gold_keys_by_task(tasks)
+    gk = gold_keys_by_task(tasks, maps)
     jobs = []
     for t, v, q in T.episodes(tasks, a.variants.split(",")):
         for s in systems:
@@ -114,7 +143,7 @@ def main(argv=None) -> int:
     t0 = time.time()
     rows, guard = [], None
     if workers == 1:
-        _init(govuk, a.llm_cache_only, a.max_loads)
+        _init(govuk, a.llm_cache_only, a.max_loads, env_kw, llm_cache and str(llm_cache))
         try:
             for i, j in enumerate(jobs):
                 rows.append(_job(j))
@@ -128,7 +157,8 @@ def main(argv=None) -> int:
         finally:
             _W["env"].close()
     else:
-        with ProcessPoolExecutor(workers, initializer=_init, initargs=(False, a.llm_cache_only, a.max_loads)) as ex:
+        with ProcessPoolExecutor(workers, initializer=_init, initargs=(False, a.llm_cache_only, a.max_loads, env_kw,
+                                                                          llm_cache and str(llm_cache))) as ex:
             futs = [ex.submit(_job, j) for j in jobs]
             for i, f in enumerate(as_completed(futs)):
                 rows.append(f.result())
@@ -145,7 +175,9 @@ def main(argv=None) -> int:
             "git": subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip(),
             "systems": systems, "split": a.split, "n_tasks": len(tasks), "n_episodes": len(rows), "workers": workers,
             "wall_s": wall, "llm_up": llm_up, "llm_model": "qwen35-9b", "s1_prompt": PROMPT_VERSION,
-            "task_files": [str(f.resolve().relative_to(ROOT)) for f in files], "govuk_guard": guard}
+            "task_files": [str(f.resolve().relative_to(ROOT)) for f in files], "govuk_guard": guard,
+            "tag": a.tag, "maps": maps, "label_sets": env_kw["label_sets"], "search": a.search, "mutation": a.mutation,
+            "llm_cache": str(llm_cache) if llm_cache else None}
     slim = [{k: v for k, v in r.items() if k != "trace"} for r in rows]
     (out / "results.json").write_text(json.dumps({"meta": meta, "rows": slim}, ensure_ascii=False, indent=1), encoding="utf-8")
     from eval.report import write_summary

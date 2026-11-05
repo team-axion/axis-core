@@ -134,6 +134,7 @@ class SearchConfig:
     llm_url: Optional[str] = None      # None이면 axis.llmclient 기본값
     llm_model: Optional[str] = None
     llm_timeout: float = 8.0
+    cache_dir: Optional[str] = None    # 평가 전용: LLM 응답 디스크 캐시(재현용). 서버 기본은 None(사용자 요청문을 남기지 않음)
 
     @property
     def uses_llm(self) -> bool:
@@ -151,6 +152,7 @@ class LLMStats:
     errors: list[str] = field(default_factory=list)
     tokens_in: int = 0
     tokens_out: int = 0
+    cached: int = 0                    # 캐시 hit 수(ms에는 처음 잰 값이 들어 있음)
 
 
 def _prompt(name: str) -> str:

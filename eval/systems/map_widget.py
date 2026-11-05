@@ -1,4 +1,5 @@
-"""S0 지도 안내 = 지금 서버(axis/serve: BM25 + models.plan) + 실제 위젯(widget/axis-widget.js). LLM 0회.
+"""S0 지도 안내 = 지금 서버(axis/serve: BM25 + models.plan) + 실제 위젯(widget/axis-widget.js). 기본 LLM 0회.
+서버를 --search rerank로 띄운 변형(S0+R)은 목표 검색에서 LLM 0-1회: 서버 /session 응답의 llm_calls/llm을 Turn에 옮긴다.
 
 위젯 파일을 그대로 페이지에 넣는다(Playwright init script, 최상위 프레임만). 운영자 <script>와 다른 점은 서버 호출
 경로뿐: 위젯 설정의 transport로 Python(Env.call)을 거쳐 서버에 POST한다. 그래야 gov.uk처럼 CSP/CORS가 있는 페이지와
@@ -34,10 +35,19 @@ class MapWidget:
         self.site = None
         self.prev = None
         self.result = None
+        self.plan_llm = None
+
+    def _send(self, path: str, body: dict) -> dict:
+        res = self.env.call(path, body)
+        if path == "/session" and res.get("llm_calls"):   # 목표 검색에 LLM을 쓴 변형만
+            lat = res.get("latency_ms") or {}
+            self.plan_llm = {"calls": res["llm_calls"], "ms": lat.get("llm_ms", 0.0), **(res.get("llm") or {})}
+        return res
 
     def setup(self, ctx, site: str):
         self.site = site
-        ctx.expose_function("__axisEvalSend", lambda path, body: self.env.call(path, body))
+        self.plan_llm = None
+        ctx.expose_function("__axisEvalSend", self._send)
         # test=true: 위젯의 기존 테스트 훅(shadow root open + __axisWidget.state()). 실행기가 위젯 버튼을 찾고 후보를 읽는 데만 쓴다.
         # 서버 세션/HMAC/확인 nonce/isTrusted 관문은 그대로(확인은 Playwright의 진짜 클릭으로만 통과)
         cfg = json.dumps({"server": self.env.server_url, "site": site, "client": "simulator", "test": True})
@@ -103,10 +113,21 @@ class MapWidget:
         st = self._state(page)
         self.result = page.evaluate("() => globalThis.__axisWidget && __axisWidget.state ? __axisWidget.state() : null")
         if st["phase"] != "preview":
-            return Turn("not_found", note=st.get("status", ""), ms=(time.perf_counter() - t0) * 1000, raw=st)
-        page.locator("axis-help .start").click()
-        turn = self._settle(page, None)
-        turn.ms = (time.perf_counter() - t0) * 1000
+            turn = Turn("not_found", note=st.get("status", ""), ms=(time.perf_counter() - t0) * 1000, raw=st)
+        else:
+            page.locator("axis-help .start").click()
+            turn = self._settle(page, None)
+            turn.ms = (time.perf_counter() - t0) * 1000
+        return self._with_llm(turn)
+
+    def _with_llm(self, turn: Turn) -> Turn:
+        """rerank 변형: LLM 호출/토큰을 Turn에 적고, 캐시 hit이면 처음 잰 LLM 시간을 첫 안내 지연에 더한다(S1과 같은 보정)."""
+        u = self.plan_llm
+        if u:
+            turn.llm_calls, turn.prompt_tokens, turn.completion_tokens = u["calls"], u.get("tokens_in", 0), u.get("tokens_out", 0)
+            if u.get("cached"):
+                turn.ms += u["ms"]
+            turn.raw = {"widget": turn.raw, "plan_llm": u}
         return turn
 
     def candidates(self) -> list[tuple]:

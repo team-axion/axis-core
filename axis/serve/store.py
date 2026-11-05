@@ -170,11 +170,12 @@ _LLMS: dict = {}
 
 
 def _llm_for(cfg: SearchConfig):
-    """서버용 LLM 클라이언트(디스크 캐시 없음: 사용자 요청문을 파일에 남기지 않음, 재시도 0, 짧은 timeout)."""
+    """서버용 LLM 클라이언트(디스크 캐시 없음: 사용자 요청문을 파일에 남기지 않음, 재시도 0, 짧은 timeout).
+    cfg.cache_dir는 평가 하네스(eval/)만 켠다(같은 질의 재현)."""
     from axis.llmclient import DEFAULT_MODEL, DEFAULT_URL, LLM
-    key = (cfg.llm_url or DEFAULT_URL, cfg.llm_model or DEFAULT_MODEL, cfg.llm_timeout)
+    key = (cfg.llm_url or DEFAULT_URL, cfg.llm_model or DEFAULT_MODEL, cfg.llm_timeout, cfg.cache_dir)
     if key not in _LLMS:
-        _LLMS[key] = LLM(key[0], key[1], cache_dir=None, timeout=cfg.llm_timeout, retries=0)
+        _LLMS[key] = LLM(key[0], key[1], cache_dir=cfg.cache_dir, timeout=cfg.llm_timeout, retries=0)
     return _LLMS[key]
 
 
@@ -191,6 +192,7 @@ def _ask(llm, msgs: list[dict], parse, st: LLMStats, max_tokens: int):
     st.ms += rep.latency_ms
     st.tokens_in += rep.tokens_in
     st.tokens_out += rep.tokens_out
+    st.cached += rep.cached
     try:
         return parse(rep.text)
     except Exception as e:  # noqa: BLE001  (모델 출력이 이상해도 /plan은 어휘 결과로 물러남)
@@ -260,7 +262,7 @@ def make_plan(sm: SiteMap, src: str, goal: dict, lang: str = "ko") -> Optional[d
 
 def plan_for_query(sm: SiteMap, query: str, src: str, k: int = 5, lang: str = "ko",
                    cfg: Optional[SearchConfig] = None) -> tuple[list[dict], Optional[int], Optional[dict], dict]:
-    """반환 마지막 dict = 지연 {search_ms(LLM 포함), plan_ms, llm_ms, llm_calls, llm_errors, llm_tokens}.
+    """반환 마지막 dict = 지연 {search_ms(LLM 포함), plan_ms, llm_ms, llm_calls, llm_errors, llm_tokens, llm_cached}.
     cfg=None이면 LLM 0회 BM25 base(기본)."""
     t0 = time.perf_counter()
     st = LLMStats()
@@ -277,7 +279,7 @@ def plan_for_query(sm: SiteMap, query: str, src: str, k: int = 5, lang: str = "k
     t2 = time.perf_counter()
     return cands, chosen, plan, {"search_ms": round((t1 - t0) * 1000, 2), "plan_ms": round((t2 - t1) * 1000, 2),
                                  "llm_ms": round(st.ms, 1), "llm_calls": st.calls, "llm_errors": st.errors,
-                                 "llm_tokens": (st.tokens_in, st.tokens_out)}
+                                 "llm_tokens": (st.tokens_in, st.tokens_out), "llm_cached": st.cached}
 
 
 def plan_src(sm: SiteMap, loc: Optional[dict]) -> tuple[str, bool]:

@@ -146,6 +146,7 @@ def create_app(maps_root: Path = ROOT / "maps", db_path: Path = ROOT / "axis.db"
         src, from_entry = plan_src(sm, loc)
         cands, chosen, p, lat = plan_for_query(sm, query, src, k, lang, cfg=search)
         llm_calls, llm_errors, (tok_in, tok_out) = lat.pop("llm_calls"), lat.pop("llm_errors"), lat.pop("llm_tokens")
+        llm_cached = lat.pop("llm_cached")
         sid = session_id or uuid.uuid4().hex[:16]
         c = cands[chosen] if chosen is not None else None
         events.session(M.GuideSession(
@@ -169,7 +170,9 @@ def create_app(maps_root: Path = ROOT / "maps", db_path: Path = ROOT / "axis.db"
                  len(p["steps"]) if p else None, latency, llm_calls, f" llm_errors={llm_errors}" if llm_errors else "")
         return {"session_id": sid, "site": site_id, "version_id": sm.gv.manifest.version_id, "current": loc,
                 "src": src, "from_entry": from_entry, "entry_url": entry_url(sm), "candidates": cands,
-                "chosen": chosen, "plan": p, "latency_ms": latency, "llm_calls": llm_calls}
+                "chosen": chosen, "plan": p, "latency_ms": latency, "llm_calls": llm_calls,
+                **({"llm": {"tokens_in": tok_in, "tokens_out": tok_out, "cached": llm_cached,
+                            "errors": len(llm_errors)}} if search.uses_llm else {})}
 
     @app.post("/plan")
     def plan(req: PlanReq):

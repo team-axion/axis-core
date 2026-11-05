@@ -126,29 +126,34 @@ class GovukGuard:
 
 
 class Env:
-    def __init__(self, govuk: bool = False, max_loads: int = 15):
+    """maps: 사이트별 지도 디렉터리 바꾸기({site: dir}, 기본 MAP_DIRS). search/label_sets: 서버 검색 설정(기본 LLM 0회 BM25).
+    mutation: mini_admin 대신 tests.fixtures.mini_admin_variants의 바뀐 판을 띄움(낡은 지도 실험)."""
+
+    def __init__(self, govuk: bool = False, max_loads: int = 15, maps: dict | None = None, search=None,
+                 label_sets: list[str] | None = None, mutation: str | None = None):
         from playwright.sync_api import sync_playwright
 
-        from tests.fixtures import mini_admin, shop_site
+        from tests.fixtures import mini_admin, mini_admin_variants, shop_site
         self.tmp = Path(tempfile.mkdtemp(prefix="axis-eval-"))
-        maps = self.tmp / "maps"
-        maps.mkdir()
-        for name, d in MAP_DIRS.items():
-            (maps / name).symlink_to(d)
-        self.mini, mini_origin = mini_admin.serve()
+        self.map_dirs = {**MAP_DIRS, **{k: Path(v) for k, v in (maps or {}).items()}}
+        root = self.tmp / "maps"
+        root.mkdir()
+        for name, d in self.map_dirs.items():
+            (root / name).symlink_to(Path(d).resolve())
+        self.mini, mini_origin = mini_admin_variants.serve(mutation) if mutation else mini_admin.serve()
         self.shop, shop_origin = shop_site.serve()
         self.origins = {"mini-admin": mini_origin, "shop-site": shop_origin, "govuk-demo": GOVUK}
-        self.server_url = self._start_server(maps)
+        self.server_url = self._start_server(root, search, label_sets)
         self.guard = GovukGuard(max_loads) if govuk else None
         self.pw = sync_playwright().start()
         self.browser = self.pw.chromium.launch()
 
-    def _start_server(self, maps: Path) -> str:
+    def _start_server(self, maps: Path, search=None, label_sets=None) -> str:
         import uvicorn
 
         from axis.serve.app import create_app
         port = free_port()
-        app = create_app(maps, self.tmp / "axis.db")
+        app = create_app(maps, self.tmp / "axis.db", search=search, label_sets=label_sets)
         self.server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=port, log_level="warning"))
         threading.Thread(target=self.server.run, daemon=True).start()
         for _ in range(200):
