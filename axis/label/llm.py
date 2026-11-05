@@ -74,7 +74,7 @@ def prompt_sha(v: Variant) -> str:
 
 
 # ───────────── 사실(facts) 만들기 ─────────────
-FACTS_VERSION = "facts-v0"   # facts 문자열 형식을 바꾸면 올린다(prompt_sha에 들어감)
+FACTS_VERSION = "facts-v1"   # facts 문자열 형식을 바꾸면 올린다(prompt_sha에 들어감). v1: 핵심 행동 없음을 명시
 
 
 def _ui_line(ui: M.UIState) -> str:
@@ -198,6 +198,8 @@ def facts(gv: M.GraphVersion, s: M.State, keys: list[M.Action], v: Variant,
             slot = f" (값: {a.param_slot.value_kind})" if a.param_slot and a.param_slot.source == "user_text" else ""
             dst = f" → {_dst_text(gv, a)}" if a.dst_state else ""
             lines.append(f"A{i + 1} {tags} {_elem_name(a)}{slot}{dst}")
+    else:   # 안 쓰면 모델이 행동을 지어내다가 max_tokens에서 잘린다(2026-11-06 측정: mini-admin 13개 중 1-2개 형식 오류)
+        lines.append('핵심 행동: 없음 (actions는 빈 목록 [])')
     return "\n".join(lines)
 
 
@@ -279,7 +281,7 @@ def label_state(llm: LLM, gv: M.GraphVersion, s: M.State, keys: list[M.Action], 
     msgs = [{"role": "system", "content": system}, *shots,
             {"role": "user", "content": facts(gv, s, keys, v, headings)}]
     res = StateResult(s.state_id, None, 0, 0, 0, 0, 0.0, 0)
-    max_tokens = 300 + 70 * len(keys)
+    max_tokens = 300 + 70 * max(len(keys), 1)
     for attempt in range(max_retries + 1):
         try:
             rep = llm.chat(msgs, max_tokens=max_tokens)
