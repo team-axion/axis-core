@@ -730,10 +730,14 @@ class Explorer:
                 continue
             if over() or self.out_of_budget() or not await self.reach(node):
                 continue
+            s0 = await self.snapshot()      # 같은 로드에서 호버 직전 (피드 같은 무작위 요소를 "새로 보임"으로 안 세게)
+            if self.key_of(s0) != node.key:
+                self.at = None
+                continue
             h, r = await self.br.handle(loc_json(loc))
             if h is None or self.refuse(r.get("el")):
                 continue
-            before = {ekey(e) for e in node.snap.elements if e["vis"].get("visible") and e["vis"]["ax_included"]}
+            before = {ekey(e) for e in s0.elements if e["vis"].get("visible") and e["vis"]["ax_included"]}
             self.c["hovers"] += 1
             self.br.t.reset()
             await self.pause()

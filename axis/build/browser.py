@@ -42,14 +42,14 @@ EXTRAS_JS = """() => {
   const nodes = globalThis.__axisObsNodes || [];
   const forms = Array.from(document.forms);
   // 호버로만 열리는 메뉴 후보: nav/header 안 링크·버튼인데 aria-expanded가 없고, aria-haspopup이 있거나
-  // 같은 li 안에 숨은(display none/visibility hidden/hidden) 링크 묶음이 있음 (CSS :hover, mouseenter 메뉴)
+  // 자기를 품은 li 안에 숨은(display none/visibility hidden/hidden) 링크 묶음이 있음 (CSS :hover, mouseenter 메뉴)
   const hoverHint = (el) => {
     if (!el.matches || !el.matches('a,button,[role=menuitem],[role=link],[role=button]') || el.hasAttribute('aria-expanded')) return false;
     if (!el.closest('nav,header,[role=navigation],[role=menubar],[role=banner]')) return false;
     const hp = el.getAttribute('aria-haspopup');
     if (hp && hp !== 'false') return true;
-    const box = el.closest('li') || el.parentElement;
-    if (!box || box === document.body) return false;
+    const box = el.closest('li');      // 메뉴 항목 칸. li가 없으면 aria-haspopup만 믿음 (header 전체를 칸으로 보면 오탐)
+    if (!box) return false;
     for (const s of box.querySelectorAll('ul,ol,div,section,nav')) {
       if (s.contains(el) || !s.querySelector('a[href],button')) continue;
       const cs = getComputedStyle(s);
