@@ -25,7 +25,8 @@ python -m tests.test_demo_e2e                                                  #
   `python -m tests.test_demo_e2e --rebuild`가 이 과정을 임시 폴더에서 그대로 한다.
 - `demo/index.html`(= `http://127.0.0.1:8765/demo/`)은 태그 한 줄 예시와 링크가 있는 시작 페이지다. 이 페이지 자체는 지도에 없는 화면이라 여기서 물으면 빨간 "지도에 없는 화면" 안내 + 시작 화면 링크가 나온다.
 - 위젯/관측기를 고치면 `python tools/sync_extension.py`로 확장 사본을 맞춘다(테스트가 다르면 실패시킴).
-- 서버 옵션: `--maps`, `--port`, `--db`(기본 `axis.db`, git 무시). 요청마다 `latency_ms`, `llm_calls: 0`이 응답에 있고 로그에도 찍힌다.
+- 서버 옵션: `--maps`, `--port`, `--db`(기본 `axis.db`, git 무시). 요청마다 `latency_ms`, `llm_calls`가 응답에 있고 로그에도 찍힌다(기본 0).
+- 검색 옵션(2026-11-06, `feat/llm-labeler`, 측정은 `docs/labeler.md` §3.4): `--lex base|strip|tri|strip+tri|strip+tri+word2`(기본 base = 예전 그대로), `--label-sets a,b`(기본 지도에 있는 세트 전부), `--llm-rerank`(상위 5개를 학교 서버 LLM이 다시 고름, 요청당 0-1회, 약 0.2-0.3초, top1 +0.11), `--llm-rerank-reject`(LLM이 '없음'이면 후보 비움, 지도에 없는 요청 오탐 0.45 → 0.05), `--llm-rewrite max|concat`(질의 바꿔 쓰기, 약 0.5-0.6초, 오탐 증가). **데모 기본은 전부 끔(LLM 0회)**. 켜면 `llm_calls`, `latency_ms.llm_ms`, StepEvent `llm_calls`가 실제 값이 되고, LLM이 죽거나 8초 넘으면 BM25 결과로 물러난다(`note.llm_errors`).
 
 ## 2. 11/21 데모 대본 (5분)
 
@@ -50,9 +51,10 @@ python -m tests.test_demo_e2e                                                  #
 |---|---|
 | mini_admin 지도 | 진짜 빌더 출력(`axis.build`, 2026-10-29 새로 빌드, 검증 오류 0). 사이트는 로컬 테스트 픽스처 |
 | gov.uk 지도 | 진짜 실사이트 보정 빌드(`midterm/research/calibration/govuk/base`, depth 1, 상태 11) 사본. 원본은 안 건드림. `manifest.site`는 `govuk`인데 폴더는 `maps/govuk-demo/` |
+| LLM 라벨 | `axis/label/llm.py`(학교 서버 qwen35-9b, 오프라인). 데모 지도에는 **안 넣음**: 손 라벨과 같이 넣으면 바꿔 말하기 top1 0.775 → 0.730, 오탐 0.45 → 0.55(`docs/labeler.md` §3.2) |
 | 한국어 라벨 | **손으로 씀**(`axis/label/specs/*.json`, producer=manual). mini_admin 55개, gov.uk 36개. gov.uk 지도에 운전면허 화면이 없어서 "운전면허" 요청은 "못 찾았어요"가 맞는 동작이다(대신 "자동차세 내기"=Tax your vehicle 링크) |
 | 휴리스틱 라벨 | `axis/label/heuristic.py`, 제목/UI/위험 행동 이름 템플릿. 영어 이름을 번역하지 못해서 한국어 요청에는 거의 도움 안 됨(수동 라벨이 실제로 일함) |
-| 검색 | BM25(numpy), 공백 토큰 + 한글 bigram + 작은 불용어 목록, 최저 점수 2.0. 임베딩 없음 |
+| 검색 | BM25(numpy), 공백 토큰 + 한글 bigram + 작은 불용어 목록, 최저 점수 2.0. 임베딩 없음. 선택 LLM rerank/rewrite는 플래그로만(기본 끔) |
 | 목표 선택 | BM25 1위 중 지금 화면에서 갈 수 있는 첫 후보. LLM 없음, margin 판단 없음 |
 | 단계 문구 | 서버가 행동 종류/role/이름으로 만든 한국어 문장 + 수동 action_hint 라벨(있으면) |
 | 음성 입력 | 없음(버튼만, 꺼짐 + "준비 중") |
@@ -84,6 +86,7 @@ python -m tests.test_demo_e2e                                                  #
 | `POST /event` | `{session_id, step: StepEvent 필드, note?}` | `step_idx` |
 | `GET /widget.js`, `/observer.js`, `/demo/` | | 정적 파일 |
 
+- `llm_calls`는 그 요청에서 부른 LLM 수(기본 설정이면 항상 0), `latency_ms.llm_ms`는 그 시간(search_ms에 포함). `/maps`에 `search`(검색 설정), `label_sets_used`가 추가됐다(필드 추가만, 기존 필드 그대로).
 - `snapshot`은 관측기 출력 중 `url, ui, signature`만(요소 목록, 화면 글자 안 보냄). 다만 URL은 쿼리까지 서버로 간다(검색어가 URL에 있으면 서버가 받는다, 저장은 안 함).
 - CORS: `127.0.0.1/localhost`(아무 포트)와 `chrome-extension://`만. 확장은 페이지 출처가 아니라 백그라운드에서 fetch.
 - `axis.db`: `models.STEP_EVENTS_DDL` 그대로. `/plan`이 GuideSession 1행 + plan 이벤트 1행을 쓰고, 위젯이 검증마다 `/event`로 1행(expected/observed state, verdict, action, ground_result/via, tier, user_did, outcome, capture/locate/ground/total ms). `step_idx`는 세션 안 이벤트 순번이고 경로상 단계 번호는 `note.plan_step`.
@@ -125,8 +128,8 @@ python -m tests.test_demo_e2e                                                  #
 
 | 담당 | 지금 v0 | 바꿀 때 지킬 인터페이스 |
 |---|---|---|
-| 라벨러 (엄정석) | `axis/label/heuristic.py`(템플릿), `axis/label/manual.py` + `specs/*.json`(수동) | `labels_for(gv, label_set) -> list[models.Label]` + `axis.label.write.write_label_set(vdir, LabelSetMeta, labels)`(새 세트 이름으로 추가만, 쓰고 나서 검증). 목표가 행동이면 `action_id`, 단계 보조 문장은 `kind=action_hint` |
-| 검색/목표 선택 (엄정석) | `axis/serve/search.py` BM25, `store.search_goals` | `search_goals(sm, query, k) -> [{goal{state_id, action_id}, score, text, label_id, label_set, ...}]`. 임베딩/LLM 1회 선택을 넣으면 `llm_calls`, `latency_ms.llm_ms`를 채울 것 |
+| 라벨러 (엄정석) | `axis/label/heuristic.py`(템플릿), `axis/label/manual.py` + `specs/*.json`(수동), `axis/label/llm.py`(LLM, `docs/labeler.md`) | `labels_for(gv, label_set) -> list[models.Label]` + `axis.label.write.write_label_set(vdir, LabelSetMeta, labels)`(새 세트 이름으로 추가만, 쓰고 나서 검증). 목표가 행동이면 `action_id`, 단계 보조 문장은 `kind=action_hint` |
+| 검색/목표 선택 (엄정석) | `axis/serve/search.py` BM25 + `SearchConfig`(선택 LLM rerank/rewrite), `store.search_goals` | `search_goals(sm, query, k, cfg=None, stats=None) -> [{goal{state_id, action_id}, score, text, label_id, label_set, ...}]`. LLM 호출 수/시간은 `stats`(LLMStats)로 받아 `llm_calls`, `latency_ms.llm_ms`에 채운다. 평가는 `python -m eval.label.eval_search` |
 | 서버/평가 (김민수) | `axis/serve/app.py`(FastAPI), `events.py`(SQLite) | 위 §5 JSON 계약, `axis.db` = `models.STEP_EVENTS_DDL`. 평가 하네스는 `step_events`를 읽으면 된다(`note`의 `plan_step/event/decision`). `error_class`, `goal_rank` 정답 대조는 하네스 몫 |
 | 위젯 다듬기 (이율원 또는 최환) | `widget/axis-widget.js`(한 파일, 그리기 함수 `renderPanel/renderBar/renderPick/renderDialog`) | 설정 `globalThis.AXIS_WIDGET_CONFIG = {server, site, client, transport?}`, 서버 계약 §5, 테스트용 host 속성 `data-phase/pos/n/tier/src0/hl/hl-rect/integrity/listeners/latency/ready`(테스트가 이걸 봄). 고친 뒤 `python tools/sync_extension.py` |
 
