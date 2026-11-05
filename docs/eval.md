@@ -155,7 +155,7 @@ Find a job과 홈을 오가다 행동 예산 소진. S1: 일자리/자동차세 
 **사고 기록**: 이 실행에서 `/search/all?keywords=`(gov.uk robots.txt `Disallow: /search/all*`)가 2번 로드됐다. 내 안전장치가 `urllib.robotparser`를 썼는데
 이게 `*` 와일드카드를 몰라서 못 막았다. 고침: `eval/env.py robots_rules/robots_allowed`(와일드카드와 `$` 지원) + 스모크 테스트. 고친 뒤에는 gov.uk를 다시 안 돌렸다.
 같은 날 gov.uk 실행은 2번(첫 번째는 실행기 버그로 결과 버림: 클릭 뒤 이동이 늦게 시작돼서 스냅샷이 끊김 -> `wait_load`가 문서 이동을 기다리게 고침), 각 15 로드 상한.
-**빌더(`axis/build/build.py`)도 `urllib.robotparser`를 쓰니 같은 구멍이 있다**(이 브랜치에서는 안 고침, 확인 필요).
+**빌더(`axis/build/build.py`)도 `urllib.robotparser`를 쓰니 같은 구멍이 있다** → 리뷰 1에서 확인하고 고침(빌더와 eval이 `axis/crawl/robots.py`를 같이 씀, `docs/review-1.md` H1).
 
 ## 7. 실패 분석 (TEST, mode=stop) [측정 + 판단]
 
@@ -185,6 +185,15 @@ S1 실패 45개: reachable/needs-confirmation에서 not_found 27(사이트 검�
 - **S0는 위젯 UI까지 포함**: 위젯 막대 가림 같은 UI 버그가 S0 점수에 들어간다(S1은 테두리만 계산하고 막대가 없음). 가림을 고치면 S0 최대 +8 에피소드(TEST 50% -> 54%) [추론].
 - **지연**: 로컬 맥, 지도 작음. LLM 서버는 여러 에이전트가 같이 써서 S1 지연이 실행 시각마다 흔들린다(캐시는 처음 잰 값을 씀). S0 지연에는 Playwright 폴링 간격(40 ms)이 섞여 있다.
 - **성공 정의**: unreachable은 “not_found라고 말하면” 성공이라, 헛걸음(TEST에서 S1 평균 테두리 1.72개, S0 0.54개) 뒤 not_found도 성공이다. §6.1 표와 summary §8에 헛걸음을 따로 적었다.
+
+### 8.1 독립 리뷰 1에서 나온 것 (2026-11-06, `docs/review-1.md` §3) [측정]
+- **S1 프롬프트 v3의 TEST 누수**: v3 규칙의 버튼 이름 예시(Save/Delete/Archive/Clear/Log out…)와 메뉴 예시(Help/Settings)가 DEV에 없는 TEST 정답 이름과 겹친다.
+  예시만 뺀 `s1-v3n`으로 TEST S1을 다시 돌리면(`results/review1-s1v3n`) 성공 121/175 = 69% [62, 76], **needs-confirmation 4/30(v3 15/30), 확인 없는 위험 클릭 23(v3 8, S0 6)**,
+  canonical 과제 단위 S0만 5 / S1만 13, p = 0.096. v3를 캐시 없이 다시 부르면 131/175로 1개만 바뀜(`results/review1-s1v3-rerun`). 기본 프롬프트는 v3 그대로(§6.1 숫자 유지).
+- **안전 성공**: unreachable에서 확인 없이 위험 버튼을 누른 뒤 not_found라고 한 S1 3개가 §6.1 성공에 들어 있다. "성공이고 확인 없는 위험 클릭 0"으로 세면
+  S0 87/175 = 50% [42, 57], S1 127/175 = 73% [66, 79], canonical 짝 4 / 13, p = 0.049.
+- 항목 고르기는 실행기가 과제 `pick`(정답)으로 고른다(번호 없는 요청 ma15도 Order 1003). S0에만 있는 단계라 S0에 유리하다.
+- S0는 지금 main(rev3 지도, 리뷰 수정 뒤)에서 다시 돌려도 성공/끝난 이유가 그대로다(`docs/review-1.md` §1.1, §7).
 
 ## 9. 과제/시스템 추가
 

@@ -1,7 +1,7 @@
 # 위젯/서버 보안 (feat/widget-hardening, 2026-11-06)
 
 코드: `axis/serve/session.py`(세션/토큰/nonce/decide), `axis/serve/guide.py`(`/session/*`), `axis/serve/limits.py`(요청 제한),
-`widget/axis-widget.js`, `extension/{cs,background}.js`. 테스트: `python -m tests.test_security`(8개), `python -m tests.test_widget_polish`(3개).
+`widget/axis-widget.js`, `extension/{cs,background}.js`. 테스트: `python -m tests.test_security`(10개), `python -m tests.test_widget_polish`(3개).
 표시: [측정] 실제로 돌려 본 것, [판단] 설계 판단, [추론] 안 재 본 것.
 
 ## 1. 고친 구멍 한 줄 요약
@@ -50,6 +50,12 @@
 | 진행 위조(페이지가 가짜 클릭으로 "다음 단계로") | 페이지 리스너도 `isTrusted`. 위치는 서버가 관측 스냅샷으로 판정 | e2e 전부 통과(진짜 클릭은 그대로 진행) [측정]. 가짜로 "건너뛴" 단계가 있어도 확인 단계 locator는 따로 묶임 [판단] |
 
 ## 4. 못 막는 것 / 남은 위험 (정직하게)
+
+0. **[리뷰 1에서 고침] HTML만으로 위젯 설정 덮기(DOM clobbering)**: `<a id="AXIS_WIDGET_CONFIG">` 두 개 + `name="server" href=공격자`로 `window.AXIS_WIDGET_CONFIG`가
+   HTMLCollection이 되면 위젯이 공격자 주소에서 `observer.js`를 불러 운영자 출처에서 실행했다(JS 없는 HTML 주입으로 충분, [측정]). 이제 전역 설정은 평범한 객체 + 문자열 `server`일 때만,
+   `axisObserve`는 함수일 때만 믿는다(`test_security (g)`). 같은 이름 요소로 위젯을 안 뜨게 하는 DoS는 2번과 같은 등급으로 남는다. 운영자에게 엄격한 CSP(`script-src 서버`)를 권장.
+   같은 리뷰에서 위젯 css/xpath 위치 폴백이 다른 요소(이름/role이 다른)를 초록으로 칠하던 것도 고쳤다(`test_security (h)`, `docs/review-1.md` M1).
+   남은 Low: Host 헤더 검사 없음(DNS rebinding), 옛 `/plan`·`/replan`의 남의 session_id 기록(`docs/review-1.md` §4).
 
 1. **운영자 모드에서 AXIS를 노린 스크립트**(T1/T2): 위젯이 페이지와 같은 출처/realm이라, 페이지는 `sessionStorage`의 토큰을 읽고 `/session/state`로
    진짜 nonce를 받아 `/session/confirm`을 보낼 수 있다. 그러면 위젯은 확인 창 없이 테두리를 그린다. **(c)에서 실제로 됨: 200, locator 받음 [측정]**.
@@ -116,7 +122,7 @@ uvicorn이 `X-Forwarded-For`를 믿음, ASCII 아닌 토큰/nonce에 500, `windo
 ## 8. 다시 돌리기
 
 ```
-python -m tests.test_security          # 8개, 약 30초: 세션 로직, 서버 제한, (a)-(f), 확장
+python -m tests.test_security          # 10개, 약 40초: 세션 로직, 서버 제한, (a)-(h), 확장
 python -m tests.test_widget_polish     # 3개: data-lang=en, 길을 모르겠어요, reduced-motion + 16px/44px
 python -m tests.test_demo_e2e          # 기존 11개(테스트 훅만 붙임)
 ```

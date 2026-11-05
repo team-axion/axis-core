@@ -24,7 +24,7 @@ pip install -r requirements.txt && playwright install chromium
 
 ## 확인 명령
 ```
-(cd schema && python test_schema.py && python models.py maps/demo-shop/v0)   # 스키마 17개 테스트, 예제 지도 검증
+(cd schema && python test_schema.py && python models.py maps/demo-shop/v0)   # 스키마 24개 테스트, 예제 지도 검증
 python -m tests.test_ui_states                                               # 10/10
 (cd observer && python run_compare.py --local-only --out results/ci && python test_inpage.py && python test_ui_selected.py && python test_rev2_edges.py)
 python -m tests.test_builder                                                 # 빌더 10/10 (로컬 픽스처, 약 5분)
@@ -37,12 +37,13 @@ python -m axis.pipeline run --url <시작 URL> --site <id> [--depth 1 ...]   # �
 python -m axis.pipeline status | list --site <id> | rollback --site <id> | drift-report --site <id>
 python -m tests.test_pipeline                                                # 파이프라인/drift/verify 9개 (약 3-4분)
 python tools/viz_map.py all && python -m tests.test_viz                     # 지도 그림 27장 → docs/figures, 검증 12개 (docs/viz.md)
-python -m tests.test_security && python -m tests.test_widget_polish        # 보안 8개 + 위젯 다듬기 3개 (docs/security.md)
-python -m tests.test_label_llm                                               # LLM 라벨러/검색 설정 13개 (LLM 서버 꺼지면 1개 SKIP)
+python -m tests.test_security && python -m tests.test_widget_polish        # 보안 10개 + 위젯 다듬기 3개 (docs/security.md)
+python -m tests.test_label_llm                                               # LLM 라벨러/검색 설정 14개 (LLM 서버 꺼지면 1개 SKIP)
 python -m axis.label.llm <버전 디렉터리> --label-set ls-llm-v0                 # LLM 라벨(학교 서버 localhost:18001, docs/labeler.md)
 python -m eval.label.eval_labels && python -m eval.label.eval_search         # 라벨/검색 평가(캐시 있으면 LLM 0회)
 python -m eval.run --systems S0,S1 --split all --final-click --out results/fixtures-full   # 평가(지도 vs 지도 없음, docs/eval.md)
 python -m tests.test_eval_smoke                                             # 평가 스모크 5개 (LLM 꺼져 있으면 S1 SKIP)
+python -m tests.test_review_fixes                                           # 독립 리뷰 1에서 고친 것 회귀 9개, 브라우저 없음 (docs/review-1.md)
 ```
 `observer/test_volatile.py`는 난수 피드를 쓰는 불안정 테스트다(5번 로드 + 임계값 0.8이면 우연히 안정 판정되는 요소가 생김). 임계값/로드 횟수는 빌더에서 실사이트로 정한다.
 

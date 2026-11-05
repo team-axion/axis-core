@@ -4,6 +4,10 @@
 
 표시: [측정] 이 문서의 명령으로 잰 값, [판단] 내 판단, [추론] 측정에서 미루어 본 것.
 
+> 리뷰 1(2026-11-06): 아래 숫자는 rev3 전 지도(`mini-admin-20261029-d00a70`, `govuk-20261029-fab69f`)로 쟀다. builder-v01 병합이 ACTIVE를 `-rev3`로 바꾼 뒤
+> 평가 스크립트가 ACTIVE를 따라가서 캐시가 안 맞고 서버를 다시 불렀다. 지금은 `eval/label/common.py SITES`에 그 버전을 고정했고, 서버 없이 §3.2/§3.4 표가 그대로 나온다
+> (`docs/review-1.md` M2, `tests.test_label_llm.test_eval_cache_reproducible`). 위험 행동에 "안전/되돌릴 수 있어요"류 LLM 안내는 이제 버린다(측정 데이터에서 버려진 것 0).
+
 ## 1. 쓰는 법
 
 ```
