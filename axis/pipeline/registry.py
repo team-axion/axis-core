@@ -16,11 +16,14 @@ maps/<site>/
 """
 from __future__ import annotations
 
+import contextlib
+import fcntl
 import getpass
 import json
 import os
+import tempfile
 from pathlib import Path
-from typing import Optional
+from typing import Any, Optional
 
 from axis.build._paths import models as M
 
@@ -37,6 +40,9 @@ def versions(sdir: Path) -> list[Path]:
 
 def manifest(vdir: Path) -> M.GraphVersionManifest:
     return M.GraphVersionManifest.model_validate_json((Path(vdir) / "manifest.json").read_text(encoding="utf-8"))
+
+
+_ANY: Any = object()   # expect_prev 안 줌
 
 
 def read_active(sdir: Path) -> Optional[str]:
@@ -58,9 +64,26 @@ def _append(p: Path, row: dict) -> None:
 
 
 def _write_active(sdir: Path, vid: str) -> None:
-    tmp = sdir / ".ACTIVE.tmp"
-    tmp.write_text(vid + "\n", encoding="utf-8")
+    # 쓰는 쪽마다 다른 임시 파일(예전 고정 이름 .ACTIVE.tmp는 동시에 쓰면 FileNotFoundError/남의 내용 교체, 리뷰 1)
+    fd, tmp = tempfile.mkstemp(dir=sdir, prefix=".ACTIVE.", suffix=".tmp")
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        f.write(vid + "\n")
     os.replace(tmp, sdir / "ACTIVE")
+
+
+class ActiveChanged(RuntimeError):
+    """게시 직전(잠금 안)에 ACTIVE가 기대한 값과 다름."""
+
+
+@contextlib.contextmanager
+def _locked(sdir: Path):
+    """사이트별 프로세스 간 잠금: ACTIVE 읽기 → 쓰기 → 이력 추가를 한 덩어리로."""
+    with open(sdir / ".pipeline.lock", "a") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(f, fcntl.LOCK_UN)
 
 
 def stack(sdir: Path) -> list[str]:
@@ -100,7 +123,9 @@ def check_publishable(vdir: Path) -> M.Report:
     return M.validate(M.load_version(vdir))
 
 
-def activate(sdir: Path, vid: str, action: str, reason: str, forced: bool = False, to_explicit: bool = False) -> dict:
+def activate(sdir: Path, vid: str, action: str, reason: str, forced: bool = False, to_explicit: bool = False,
+             expect_prev: Optional[str] = _ANY) -> dict:
+    """expect_prev를 주면 잠금 안에서 ACTIVE가 그 값일 때만 바꾼다(아니면 ActiveChanged)."""
     if not vid or vid != Path(vid).name or vid.startswith("."):
         raise ValueError(f"버전 이름은 사이트 폴더 바로 아래 이름이어야 함: {vid!r}")
     vdir = sdir / vid
@@ -109,19 +134,22 @@ def activate(sdir: Path, vid: str, action: str, reason: str, forced: bool = Fals
     rep = check_publishable(vdir)
     if not rep.ok:
         raise ValueError(f"{vid} 검증 오류라 활성화 못 함 (--force로도 안 됨): {rep.errors[:3]}")
-    _bootstrap(sdir)
-    prev = read_active(sdir)
-    row = {"ts": M.utcnow().isoformat(), "action": action, "version_id": vid, "prev": prev,
-           "by": os.environ.get("AXIS_PIPELINE_BY") or getpass.getuser(), "reason": reason, "forced": forced}
-    if to_explicit:
-        row["to_explicit"] = True
-    _write_active(sdir, vid)
-    _append(sdir / "activations.jsonl", row)
+    with _locked(sdir):
+        _bootstrap(sdir)
+        prev = read_active(sdir)
+        if expect_prev is not _ANY and prev != expect_prev:
+            raise ActiveChanged(f"ACTIVE가 {expect_prev} → {prev}로 바뀜")
+        row = {"ts": M.utcnow().isoformat(), "action": action, "version_id": vid, "prev": prev,
+               "by": os.environ.get("AXIS_PIPELINE_BY") or getpass.getuser(), "reason": reason, "forced": forced}
+        if to_explicit:
+            row["to_explicit"] = True
+        _write_active(sdir, vid)
+        _append(sdir / "activations.jsonl", row)
     return row
 
 
-def publish(sdir: Path, vid: str, reason: str, forced: bool = False) -> dict:
-    return activate(sdir, vid, "publish", reason, forced)
+def publish(sdir: Path, vid: str, reason: str, forced: bool = False, expect_prev: Optional[str] = _ANY) -> dict:
+    return activate(sdir, vid, "publish", reason, forced, expect_prev=expect_prev)
 
 
 def rollback(sdir: Path, to: Optional[str] = None, reason: str = "rollback") -> dict:

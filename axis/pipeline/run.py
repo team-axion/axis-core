@@ -191,8 +191,11 @@ def run(url: str, site: str, maps_root: Path, cfg: dict, builder_args: list[str]
             rep.update(outcome="candidate", why=f"run 중에 ACTIVE가 {active} → {R.read_active(sdir)}로 바뀜 "
                                                 f"(diff/게이트 기준이 낡음). 확인 후 publish")
         else:
-            R.publish(sdir, vid, reason=f"pipeline {run_id}: gate passed")
-            rep.update(outcome="published", why="게이트 통과")
+            try:
+                R.publish(sdir, vid, reason=f"pipeline {run_id}: gate passed", expect_prev=active)   # 확인과 게시를 한 잠금 안에서
+                rep.update(outcome="published", why="게이트 통과")
+            except R.ActiveChanged as e:
+                rep.update(outcome="candidate", why=f"run 중에 {e} (diff/게이트 기준이 낡음). 확인 후 publish")
     except Exception as e:  # noqa: BLE001
         rep.update(outcome="failed", why=f"{type(e).__name__}: {e}")
     return _finish(sdir, rep, d, t0)
