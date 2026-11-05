@@ -1,0 +1,142 @@
+{
+ "task": "sh10",
+ "site": "shop-site",
+ "split": "test",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "ambiguous",
+ "request": "첫 글",
+ "system": "S1",
+ "mode": "stop",
+ "success": false,
+ "end": "not_found",
+ "actions": 3,
+ "turns": 4,
+ "highlights": 3,
+ "wrong_highlights": 3,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 823.2,
+ "turn_ms": [
+  1052.6,
+  886.0,
+  636.6
+ ],
+ "llm_calls": 4,
+ "prompt_tokens": 2566,
+ "completion_tokens": 60,
+ "said_not_found": true,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 823.2,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":7,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 16,
+    "prompt_version": "s1-v3n"
+   },
+   "el": {
+    "role": "link",
+    "name": "Catalog"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "Catalog",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1024.4,
+   "url": "/collections/all",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":0,\"irreversible\":false,\"text\":\"첫 글\"}",
+      "cached": false
+     }
+    ],
+    "n_elements": 19,
+    "prompt_version": "s1-v3n"
+   },
+   "el": {
+    "role": "searchbox",
+    "name": "Search"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "searchbox",
+    "name": "Search",
+    "text": "첫 글"
+   },
+   "did": "type"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 842.8,
+   "url": "/collections/all",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":1,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 19,
+    "prompt_version": "s1-v3n"
+   },
+   "el": {
+    "role": "button",
+    "name": "Search"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "Search",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "not_found",
+   "sys_ms": 615.7,
+   "url": "/search?q=%EC%B2%AB+%EA%B8%80",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"not_found\"}",
+      "cached": false
+     }
+    ],
+    "n_elements": 0,
+    "prompt_version": "s1-v3n"
+   }
+  }
+ ],
+ "server_hits": [],
+ "wall_s": 3.92
+}

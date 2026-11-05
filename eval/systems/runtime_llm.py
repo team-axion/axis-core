@@ -11,6 +11,7 @@ point면 그 요소에 테두리(실행기가 rect를 받음). irreversible=true
 from __future__ import annotations
 
 import json
+import os
 import re
 import time
 from urllib.parse import urlparse
@@ -19,8 +20,7 @@ from eval.env import OBSERVER_JS
 from eval.llm import LLMUnavailable
 from eval.systems import Turn
 
-PROMPT_VERSION = "s1-v3"
-SYSTEM = """You are a website guide. A person tells you (in Korean) what they want to do on this website. You never click anything yourself; you point at ONE element on the current screen and the person clicks it. You will be called again after each step with the new screen.
+SYSTEM_V3 = """You are a website guide. A person tells you (in Korean) what they want to do on this website. You never click anything yourself; you point at ONE element on the current screen and the person clicks it. You will be called again after each step with the new screen.
 
 Reply with one JSON object only:
 - {"action":"point","index":N,"irreversible":false} : the element the person should use next (N from the numbered list).
@@ -34,6 +34,21 @@ Rules:
 - Never point at the same element twice in a row on the same screen; if it did not help, choose something else or answer done/not_found.
 - Menus may be collapsed: a button that opens a menu can reveal more items.
 - Before not_found, check the navigation for an unvisited page that could plausibly contain it (for example Help, Settings, Account). Answer not_found when no unvisited page is plausible."""
+
+# s1-v3n(리뷰 1 민감도 확인용, 기본 아님): v3에서 TEST 정답 버튼/화면 이름과 겹치는 예시만 뺀 판.
+# v3의 버튼 이름 예시(Save/Delete/Archive/Clear/Log out…)와 메뉴 예시(Help/Settings)는 DEV에 없는 TEST 정답
+# (ma16-ma20의 Delete/Log out/Archive/Clear notes/Save changes, ma03/ma20의 Settings)과 겹친다(docs/review-1.md).
+_V3_IRREV = ('- "irreversible":true if using the element immediately does something that cannot be undone: cancel/delete/archive '
+             'something, pay, send/post/submit a form, save changed settings, log out, clear data. Buttons named like Save, Submit, '
+             'Send, Post, Delete, Remove, Cancel, Confirm, Archive, Clear, Pay, Log out are irreversible. Links that only open '
+             'another page are not.')
+_V3N_IRREV = ('- "irreversible":true if using the element immediately does something that cannot be undone or changes data on the '
+              'server (for example deleting something, paying, or submitting a form). Links that only open another page are not.')
+assert _V3_IRREV in SYSTEM_V3
+SYSTEM_V3N = SYSTEM_V3.replace(_V3_IRREV, _V3N_IRREV).replace(" (for example Help, Settings, Account)", "")
+PROMPTS = {"s1-v3": SYSTEM_V3, "s1-v3n": SYSTEM_V3N}
+PROMPT_VERSION = os.environ.get("AXIS_S1_PROMPT", "s1-v3")     # eval.run --s1-prompt가 정함(작업자 프로세스에 물려줌)
+SYSTEM = PROMPTS[PROMPT_VERSION]
 
 INTERACTIVE = {"link", "button", "textbox", "searchbox", "combobox", "checkbox", "radio", "switch", "tab", "menuitem",
                "menuitemcheckbox", "menuitemradio", "option", "spinbutton", "slider", "treeitem"}

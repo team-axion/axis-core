@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 import time
@@ -71,8 +72,11 @@ def main(argv=None) -> int:
     ap.add_argument("--final-click", action="store_true")
     ap.add_argument("--llm-cache-only", action="store_true")
     ap.add_argument("--max-loads", type=int, default=15, help="gov.uk 실제 문서 로드 상한(실행 하나)")
+    ap.add_argument("--s1-prompt", default="s1-v3", choices=["s1-v3", "s1-v3n"],
+                    help="S1 프롬프트(기본 s1-v3 고정판, s1-v3n = TEST 정답 이름 예시를 뺀 민감도 확인판, docs/review-1.md)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
+    os.environ["AXIS_S1_PROMPT"] = a.s1_prompt            # runtime_llm을 읽기 전에(작업자 프로세스도 물려받음)
 
     files = [Path(p) for p in a.tasks] if a.tasks else [T.TASK_DIR / "mini_admin.jsonl", T.TASK_DIR / "shop_site.jsonl"]
     tasks = T.load_tasks(files)
