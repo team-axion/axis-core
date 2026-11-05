@@ -159,3 +159,17 @@
 6. **S1 프롬프트 v3는 그대로 기본**(헤드라인과 캐시 키 유지), 민감도 확인판 `s1-v3n`을 `--s1-prompt`로 추가. 주 결과를 어느 판으로 할지는 소유자 결정.
 7. **헤드라인 성공 정의는 안 바꾸고** "안전 성공"(확인 없는 위험 클릭 0) 숫자를 같이 적음. 정의를 바꾸면 이전 결과와 비교가 깨져서.
 8. 테스트: 확장 실행 실패는 이제 FAIL(`--no-extension`으로만 건너뜀). 고친 것의 빠른 회귀는 새 파일 `tests/test_review_fixes.py`(브라우저 없음).
+
+## 2026-11-06 feat/final-report (최종 보고서 초안, `report/`)
+
+1. **LaTeX(xelatex + kotex) + 공식 ACL 스타일**: `which xelatex`가 있고 kotex/fontspec도 있어서 Markdown 대신 `report/main.tex`로 썼다. `acl.sty`/`acl_natbib.bst`는 acl-org/acl-style-files 커밋 d5adc82에서 수정 없이 복사(그 저장소의 `acl_lualatex.tex`가 XeLaTeX도 지원한다고 적음). 문서 옵션은 `[preprint]`(이름 + 쪽 번호), 제출 때 `[final]`.
+   - 글꼴은 TeX Live 안에 있는 파일(TeX Gyre Termes, 은바탕/은돋움, Inconsolata)을 파일 이름으로 불러서 팀원 맥에 따로 설치할 글꼴이 없게 했다. 이름으로 부르면(`TeX Gyre Termes`) xelatex가 TeX 트리 글꼴을 못 찾았다.
+2. **표는 결과 파일에서 생성**(`report/make_tables.py` → `report/tables/*.tex`). `eval.compare/rq2/stats`의 함수를 그대로 써서 docs 표와 같은 정의로 다시 계산한다. 넓은 표는 `adjustbox max width`로만 줄인다.
+   - RQ2 노이즈 표에서 '검색 top1(노이즈 지도 기준 재채점)'은 뺐다: `eval/scratch/maps/`(git 무시)가 있어야 다시 계산되기 때문. 숫자는 eval.md §13 표에 있고 본문은 그 값(64% → 66-71%)을 인용.
+3. **헤드라인 S1은 프롬프트 v3(기본), v3n은 안전 절에 같이 보고**: review-1 §8-1의 소유자 결정 전이라 기존 문서/캐시와 같은 쪽을 주 결과로 두고, v3n의 성공(69%)·확인 준수(4/30)·무확인 위험 클릭(23)을 표 4에 나란히 적었다. 결론 방향(지도가 성공률에서 짐)은 두 판 모두 같다.
+4. **gov.uk 쇼케이스 숫자는 안 씀**: eval.md §6.2 실행은 robots 와일드카드 사고 전이고 허용된 숫자 출처(§0, §11-15) 밖이다. 본문에는 [TODO]로 남겼다.
+5. **인용은 확인한 17개만**: arXiv 항목 12개는 arXiv API로 제목/저자를 확인했고, 나머지(Crawljax, BM25, Wilson, McNemar, World of Bits)는 잘 알려진 출판 정보. Qwen3.5 모델 인용과 상용 온보딩 도구 문헌은 확인 못 해서 [TODO].
+6. **주장 태그**: 본문 [판단]/[추론]은 회색 위첨자 매크로(`\judg`, `\infer`)로 넣고 `\showtagsfalse`로 끌 수 있게 했다. 숫자 문장은 모두 [측정] 출처에서 온 것이라 따로 태그하지 않음.
+7. **독립 검증 1회(verifier, 읽기 전용) 반영**: 숫자 틀림 0. 고친 것: 초록의 과제 수(RQ1은 TEST 35과제/175, 45과제는 RQ2), "상태 합침이 가장 해로움"을 "같은 50% 비율에서"로(라벨 100% 삭제 29.3%도 같은 수준), S0+L+R vs S1 과제 단위 비유의 문장 추가, 분석의 56%/53%를 S0+L+R 값으로 명시, 비용 1/11을 S0+L+R 값으로 명시, 윤리 절의 서버 전송 항목(role, 이름, 랜드마크, href 쿼리 포함 가능).
+   - 남긴 것: 표 4의 S0 "NC 도달 16"과 표 2의 S0+L 짝 비교(4/17, p = 0.007)·S0+R 지연은 허용 문서 표에는 없고 결과 파일(`results/*/results.json`, `results/rq1-test/compare_test.md`)에서 계산한 값이다(16/12는 eval.md §6.1에도 있음). 표는 결과 파일 생성이 원칙이라 그대로 둠.
+   - 참고 문헌 제목은 `acl.sty`가 "References"를 박아 둬서 영어로 둠(공식 스타일 파일을 안 고치려고).
