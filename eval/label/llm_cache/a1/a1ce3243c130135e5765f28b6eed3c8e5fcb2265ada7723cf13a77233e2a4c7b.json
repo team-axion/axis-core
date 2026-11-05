@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: job 찾기\n후보:\n1. 일 구하기 가이드 확인하기 (화면: Find a job; 맞은 말: 일 구하기 방법 및 절차 보기)\n2. 일 구하기 시작하기 (화면: Find a job; 맞은 말: 일 구하기 시작하기)\n3. 일 구하기 페이지로 들어오기 (화면: Find a job; 맞은 말: Find a job 보기)\n4. 정부 부처 목록 보기 (화면: Welcome to GOV.UK; 맞은 말: 관할 부처 찾기)\n5. GOV.UK 사이트 검색하기 (화면: Welcome to GOV.UK; 맞은 말: 원하는 서비스 찾기)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 2}",
+ "latency_ms": 321.6,
+ "tokens_in": 240,
+ "tokens_out": 7
+}

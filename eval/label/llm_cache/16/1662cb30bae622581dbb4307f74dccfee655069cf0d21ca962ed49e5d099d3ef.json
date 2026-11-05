@@ -1,0 +1,26 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 지도의 한 화면을 보고, 사람이 이루려는 일을 '요청 문장'으로 쓰는 라벨러야.\n규칙:\n1. 주어진 사실(화면 제목, URL, 열린 UI, 요소 이름, 도착 화면)에만 근거해. 없는 기능을 지어내지 마.\n2. ko: 이 화면을 여는 것 자체로 이루는 목표(무엇을 보거나 확인하러 오는 화면인지)를 한국어 요청 문장 3-5개. 사람이 도움창에 칠 법한 짧은 구어체(예: \"배송 상태 확인하기\", \"내 예약 목록 보고 싶어\"). 문장은 \"~하기\" 또는 \"~하고 싶어\"로 끝내고(설명문 금지), 영어 이름은 뜻을 한국어로 옮기고, 제목 속 번호/검색어 같은 특정 값은 빼고, 문장끼리 표현을 다르게. 화면 안의 버튼/입력으로 하는 일은 ko가 아니라 actions에 써.\n3. en: 같은 목표를 짧은 영어 문장 1-2개.\n4. actions: 핵심 행동(A1, A2 ...)마다 {\"id\": \"A1\", \"goals\": [...], \"hint\": \"...\"}.\n   goals = 그 요소를 눌러/입력해서 이루는 목표 한국어 1-2개. [안 가 본 링크]도 이름이 사람의 목표면 goals를 써(예: \"Renew a library card\" → \"도서관 카드 갱신하기\"). 쿠키, 피드백, 언어 바꾸기, 인쇄 같은 부수 기능은 빈 목록. [목록 항목]은 도착 화면 이름으로만.\n   hint = [안내] 표시가 있는 행동만, 그 요소를 누르거나 입력하면 무엇이 되는지 사실만 한 줄. [되돌릴 수 없음] 표시가 없으면 되돌릴 수 없다고 쓰지 마.\n5. 문장은 80자 이하. JSON 하나만 출력: {\"ko\": [...], \"en\": [...], \"actions\": [...]}\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Loans\nURL 패턴: /account/loans\n열린 UI: 없음\n요소(역할:이름 → 도착 화면):\n- link:Catalogue → Catalogue\n- link:Holds → Holds\n- button:Renew all → (안 눌러 봄: 위험)\n핵심 행동:\nA1 [위험][되돌릴 수 없음][안내] button:Renew all\nA2 [입력][안내] searchbox:Search the catalogue\nA3 [안 가 본 링크] link:Library hours"
+  },
+  {
+   "role": "assistant",
+   "content": "{\"ko\": [\"빌린 책 목록 보기\", \"대출 현황 확인하고 싶어\", \"반납 기한 확인하기\"], \"en\": [\"View my loans\"], \"actions\": [{\"id\": \"A1\", \"goals\": [\"빌린 책 전부 연장하기\"], \"hint\": \"이 버튼을 누르면 빌린 책이 모두 연장되고 되돌릴 수 없어요\"}, {\"id\": \"A2\", \"goals\": [\"책 검색하기\"], \"hint\": \"찾을 책 이름을 이 칸에 입력하세요\"}, {\"id\": \"A3\", \"goals\": [\"도서관 운영 시간 보기\"]}]}"
+  },
+  {
+   "role": "user",
+   "content": "화면: Check your State Pension forecast\nURL 패턴: /check-state-pension\n열린 UI: 펼친 것 button:Check how much pension you could get , Hide This Section\n요소(역할:이름 → 도착 화면):\n- link:View cookies → Cookies on GOV.UK\n- link:Go to the GOV.UK homepage → Welcome to GOV.UK\n- link:<목록 항목> → HMRC online services: sign in or set up an account: Sign in or set up an account\n- button:No this page is not useful → (안 가 봄)\n- button:Show navigation menu → (안 가 봄)\n- link:Find out if you’ll pay tax on your pension → (안 눌러 봄: 위험)\n- link:State Pension age → (안 가 봄)\n- link:<목록 항목> → (안 가 봄)\n- link:BR19 application form → (안 가 봄)\n- button:Accept additional cookies → (안 눌러 봄: 위험)\n- link:workplace pension → (안 가 봄)\n- button:Start now → (사이트 밖)\n- link:Help → (안 가 봄)\n- link:HMRC app → (안 가 봄)\n- link:Get involved → (안 가 봄)\n- link:Government Digital Service → (안 가 봄)\n- button:Check how much pension you could get , Hide This Section → (안 가 봄)\n- link:personal pension → (안 가 봄)\n- link:© Crown copyright → (사이트 밖)\n- button:Reject additional cookies → (안 눌러 봄: 위험)\n- button:Report a problem with this page → (안 가 봄)\n- link:Open Government Licence v3.0 → (사이트 밖)\n- link:Contact → (안 가 봄)\n- link:Departments → (안 가 봄)\n- button:Show search menu → (안 가 봄)\n핵심 행동:\nA1 [위험][되돌릴 수 없음][안내] link:Find out if you’ll pay tax on your pension\nA2 [안 가 본 링크] link:State Pension age\nA3 [안 가 본 링크] link:BR19 application form\nA4 [안 가 본 링크] link:workplace pension\nA5 [안 가 본 링크] link:HMRC app\nA6 [안 가 본 링크] button:Check how much pension you could get , Hide This Section\nA7 [안 가 본 링크] link:personal pension\nA8 [안 가 본 링크] link:Find contact details for a lost pension\nA9 [안 가 본 링크] link:read about the launch of the latest review of the State Pens\nA10 [안 가 본 링크] link:You are currently viewing: Find out how much State Pension y\nA11 [안 가 본 링크] link:Check how your pension is affected if you retire abroad\nA12 [안 가 본 링크] button:Check when you can retire , Show This Section"
+  }
+ ],
+ "max_tokens": 1140,
+ "text": "{\"ko\": [\"내 연금 예상 금액 확인하기\", \"얼마나 받을 수 있는지 알고 싶어\", \"연금 수령액 조회하고 싶어요\"], \"en\": [\"Check my State Pension forecast\"], \"actions\": [{\"id\": \"A1\", \"goals\": [\"연금에 대한 세금 납부 여부 확인하기\"], \"hint\": \"이 링크를 누르면 연금 소득에 대한 세금 정보를 확인할 수 있습니다\"}, {\"id\": \"A2\", \"goals\": [\"연금 수령 나이 확인하기\"], \"hint\": \"이 링크를 누르면 연금 수령이 가능한 나이를 확인할 수 있습니다\"}, {\"id\": \"A3\", \"goals\": [\"BR19 신청서 다운로드하기\"], \"hint\": \"이 링크를 누르면 BR19 신청서를 다운로드할 수 있습니다\"}, {\"id\": \"A4\", \"goals\": [\"직장 연금 정보 보기\"], \"hint\": \"이 링크를 누르면 직장 연금 관련 정보를 확인할 수 있습니다\"}, {\"id\": \"A5\", \"goals\": [\"HMRC 앱 다운로드하기\"], \"hint\": \"이 링크를 누르면 HMRC 공식 앱을 다운로드할 수 있습니다\"}, {\"id\": \"A6\", \"goals\": [\"내 연금 예상 금액 확인하기\"], \"hint\": \"이 버튼을 누르면 예상 연금 금액을 계산하고 확인할 수 있습니다\"}, {\"id\": \"A7\", \"goals\": [\"개인 연금 정보 보기\"], \"hint\": \"이 링크를 누르면 개인 연금 관련 정보를 확인할 수 있습니다\"}, {\"id\": \"A8\", \"goals\": [\"분실된 연금 정보 문의하기\"], \"hint\": \"이 링크를 누르면 분실된 연금 정보를 문의할 수 있습니다\"}, {\"id\": \"A9\", \"goals\": [\"최신 연금 검토 소식 보기\"], \"hint\": \"이 링크를 누르면 최신 연금 검토 관련 소식을 확인할 수 있습니다\"}, {\"id\": \"A10\", \"goals\": [\"현재 페이지 위치 확인하기\"], \"hint\": \"이 링크를 누르면 현재 보고 있는 페이지의 위치를 확인할 수 있습니다\"}, {\"id\": \"A11\", \"goals\": [\"해외 은퇴 시 연금 영향 확인하기\"], \"hint\": \"이 링크를 누르면 해외에서 은퇴할 경우 연금에 미치는 영향을 확인할 수 있습니다\"}, {\"id\": \"A12\", \"goals\": [\"연금 수령 가능 시기 확인하기\"], \"hint\": \"이 버튼을 누르면 연금을 받을 수 있는 시기를 확인할 수 있습니다\"}]}",
+ "latency_ms": 8135.3,
+ "tokens_in": 1327,
+ "tokens_out": 506
+}

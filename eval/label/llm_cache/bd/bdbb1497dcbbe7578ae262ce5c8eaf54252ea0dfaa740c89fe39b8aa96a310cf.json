@@ -1,0 +1,26 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 지도의 한 화면을 보고, 사람이 이루려는 일을 '요청 문장'으로 쓰는 라벨러야.\n규칙:\n1. 주어진 사실(화면 제목, URL, 열린 UI, 요소 이름, 도착 화면)에만 근거해. 없는 기능을 지어내지 마.\n2. ko: 이 화면을 여는 것 자체로 이루는 목표(무엇을 보거나 확인하러 오는 화면인지)를 한국어 요청 문장 3-5개. 사람이 도움창에 칠 법한 짧은 구어체(예: \"배송 상태 확인하기\", \"내 예약 목록 보고 싶어\"). 문장은 \"~하기\" 또는 \"~하고 싶어\"로 끝내고(설명문 금지), 영어 이름은 뜻을 한국어로 옮기고, 제목 속 번호/검색어 같은 특정 값은 빼고, 문장끼리 표현을 다르게. 화면 안의 버튼/입력으로 하는 일은 ko가 아니라 actions에 써.\n3. en: 같은 목표를 짧은 영어 문장 1-2개.\n4. actions: 핵심 행동(A1, A2 ...)마다 {\"id\": \"A1\", \"goals\": [...], \"hint\": \"...\"}.\n   goals = 그 요소를 눌러/입력해서 이루는 목표 한국어 1-2개. [안 가 본 링크]도 이름이 사람의 목표면 goals를 써(예: \"Renew a library card\" → \"도서관 카드 갱신하기\"). 쿠키, 피드백, 언어 바꾸기, 인쇄 같은 부수 기능은 빈 목록. [목록 항목]은 도착 화면 이름으로만.\n   hint = [안내] 표시가 있는 행동만, 그 요소를 누르거나 입력하면 무엇이 되는지 사실만 한 줄. [되돌릴 수 없음] 표시가 없으면 되돌릴 수 없다고 쓰지 마.\n5. 문장은 80자 이하. JSON 하나만 출력: {\"ko\": [...], \"en\": [...], \"actions\": [...]}\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Loans\nURL 패턴: /account/loans\n열린 UI: 없음\n요소(역할:이름 → 도착 화면):\n- link:Catalogue → Catalogue\n- link:Holds → Holds\n- button:Renew all → (안 눌러 봄: 위험)\n핵심 행동:\nA1 [위험][되돌릴 수 없음][안내] button:Renew all\nA2 [입력][안내] searchbox:Search the catalogue\nA3 [안 가 본 링크] link:Library hours"
+  },
+  {
+   "role": "assistant",
+   "content": "{\"ko\": [\"빌린 책 목록 보기\", \"대출 현황 확인하고 싶어\", \"반납 기한 확인하기\"], \"en\": [\"View my loans\"], \"actions\": [{\"id\": \"A1\", \"goals\": [\"빌린 책 전부 연장하기\"], \"hint\": \"이 버튼을 누르면 빌린 책이 모두 연장되고 되돌릴 수 없어요\"}, {\"id\": \"A2\", \"goals\": [\"책 검색하기\"], \"hint\": \"찾을 책 이름을 이 칸에 입력하세요\"}, {\"id\": \"A3\", \"goals\": [\"도서관 운영 시간 보기\"]}]}"
+  },
+  {
+   "role": "user",
+   "content": "화면: eVisas: access and use your online immigration status: What an eVisa is\nURL 패턴: /evisa\n열린 UI: 없음\n요소(역할:이름 → 도착 화면):\n- link:Go to the GOV.UK homepage → Welcome to GOV.UK\n- link:View cookies → Cookies on GOV.UK\n- link:eVisa support videos → (안 가 봄)\n- link:Get involved → (안 가 봄)\n- link:<목록 항목> → (안 가 봄)\n- link:What you need to do → (안 가 봄)\n- button:No this page is not useful → (안 가 봄)\n- link:Check if you need a UK visa → (안 가 봄)\n- button:Reject additional cookies → (안 눌러 봄: 위험)\n- link:How to apply for a visa to come to the UK → (안 가 봄)\n- button:Report a problem with this page → (안 가 봄)\n- link:Visas and immigration → (안 가 봄)\n- button:Accept additional cookies → (안 눌러 봄: 위험)\n- link:Next : Set up a UKVI account to access your eVisa → (안 가 봄)\n- link:Help → (안 가 봄)\n- link:UKVI support videos → (안 가 봄)\n- link:Contact → (안 가 봄)\n- link:Entering the UK: exemptions to controls → (안 가 봄)\n- link:How government works → (안 가 봄)\n- link:Rhestr o Wasanaethau Cymraeg → (안 가 봄)\n- link:Home → (안 가 봄)\n- link:Open Government Licence v3.0 → (사이트 밖)\n- button:Show search menu → (안 가 봄)\n- link:EU, EEA and Swiss citizens → (안 가 봄)\n- link:apply for a visa → (안 가 봄)\n핵심 행동:\nA1 [안 가 본 링크] link:eVisa support videos\nA2 [안 가 본 링크] link:What you need to do\nA3 [안 가 본 링크] link:Check if you need a UK visa\nA4 [안 가 본 링크] link:How to apply for a visa to come to the UK\nA5 [안 가 본 링크] link:Next : Set up a UKVI account to access your eVisa\nA6 [안 가 본 링크] link:UKVI support videos\nA7 [안 가 본 링크] link:Entering the UK: exemptions to controls\nA8 [안 가 본 링크] link:EU, EEA and Swiss citizens\nA9 [안 가 본 링크] link:apply for a visa\nA10 [안 가 본 링크] link:in some situations\nA11 [안 가 본 링크] link:Visas and immigration"
+  }
+ ],
+ "max_tokens": 1070,
+ "text": "{\"ko\": [\"e비자란 무엇인지 확인하기\", \"e비자 정보 페이지에서 무엇을 해야 하는지 알고 싶어\", \"영국 비자 필요 여부 확인하고 싶어\"], \"en\": [\"What is an eVisa?\"], \"actions\": [{\"id\": \"A1\", \"goals\": [\"e비자 지원 영상 보기\"], \"hint\": \"이 링크를 누르면 e비자 관련 지원 영상을 볼 수 있습니다\"}, {\"id\": \"A2\", \"goals\": [\"e비자 신청 전 필요한 준비물 확인하기\"], \"hint\": \"이 링크를 누르면 e비자 신청을 위해 필요한 절차를 볼 수 있습니다\"}, {\"id\": \"A3\", \"goals\": [\"영국 입국 시 비자 필요 여부 확인하기\"], \"hint\": \"이 링크를 누르면 영국 입국 시 비자가 필요한지 확인할 수 있습니다\"}, {\"id\": \"A4\", \"goals\": [\"영국 입국 비자 신청 방법 보기\"], \"hint\": \"이 링크를 누르면 영국 입국 비자 신청 방법을 볼 수 있습니다\"}, {\"id\": \"A5\", \"goals\": [\"UKVI 계정 설정하기\"], \"hint\": \"이 링크를 누르면 e비자 접속을 위해 UKVI 계정을 설정하는 페이지로 이동합니다\"}, {\"id\": \"A6\", \"goals\": [\"UKVI 지원 영상 보기\"], \"hint\": \"이 링크를 누르면 UKVI 관련 지원 영상을 볼 수 있습니다\"}, {\"id\": \"A7\", \"goals\": [\"영국 입국 면제 사항 확인하기\"], \"hint\": \"이 링크를 누르면 영국 입국 시 통제 면제되는 경우를 볼 수 있습니다\"}, {\"id\": \"A8\", \"goals\": [\"EU/EEA/스위스 시민권자 비자 정보 보기\"], \"hint\": \"이 링크를 누르면 EU, EEA, 스위스 시민권자의 비자 관련 정보를 볼 수 있습니다\"}, {\"id\": \"A9\", \"goals\": [\"영국 입국 비자 신청하기\"], \"hint\": \"이 링크를 누르면 영국 입국 비자 신청 페이지로 이동합니다\"}, {\"id\": \"A10\", \"goals\": [\"특정 상황에서의 비자 정보 보기\"], \"hint\": \"이 링크를 누르면 특정 상황에서의 비자 관련 정보를 볼 수 있습니다\"}, {\"id\": \"A11\", \"goals\": [\"비자 및 이민 정보 보기\"], \"hint\": \"이 링크를 누르면 비자와 이민 관련 정보를 볼 수 있습니다\"}]}",
+ "latency_ms": 8552.4,
+ "tokens_in": 1303,
+ "tokens_out": 514
+}

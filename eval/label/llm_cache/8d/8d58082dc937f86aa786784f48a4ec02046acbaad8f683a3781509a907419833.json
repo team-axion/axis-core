@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 쿠키 정챡\n후보:\n1. 쿠키 설정 보기 (화면: Cookies on GOV.UK; 맞은 말: 쿠키 설정 보기)\n2. read our detailed cookie information (화면: Cookies on GOV.UK; 맞은 말: read our detailed cookie information)\n3. 'Accept additional cookies' 하기 (화면: HMRC online services: sign in or set up an account: Sign in or set up an account; 맞은 말: 'Accept additional cookies' 하기)\n4. 'Reject additional cookies' 하기 (화면: HMRC online services: sign in or set up an account: Sign in or set up an account; 맞은 말: 'Reject additional cookies' 하기)\n5. 'Reject additional cookies' 하기 (화면: Find a job; 맞은 말: 'Reject additional cookies' 하기)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 1}",
+ "latency_ms": 343.6,
+ "tokens_in": 279,
+ "tokens_out": 7
+}

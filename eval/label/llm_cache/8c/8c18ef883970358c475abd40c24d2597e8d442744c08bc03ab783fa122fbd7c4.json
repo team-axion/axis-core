@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 지도의 한 화면을 보고, 사람이 이루려는 일을 '요청 문장'으로 쓰는 라벨러야.\n규칙:\n1. 주어진 사실(화면 제목, URL, 열린 UI, 요소 이름, 도착 화면)에만 근거해. 없는 기능을 지어내지 마.\n2. ko: 이 화면을 여는 것 자체로 이루는 목표(무엇을 보거나 확인하러 오는 화면인지)를 한국어 요청 문장 3-5개. 사람이 도움창에 칠 법한 짧은 구어체(예: \"배송 상태 확인하기\", \"내 예약 목록 보고 싶어\"). 문장은 \"~하기\" 또는 \"~하고 싶어\"로 끝내고(설명문 금지), 영어 이름은 뜻을 한국어로 옮기고, 제목 속 번호/검색어 같은 특정 값은 빼고, 문장끼리 표현을 다르게. 화면 안의 버튼/입력으로 하는 일은 ko가 아니라 actions에 써.\n3. en: 같은 목표를 짧은 영어 문장 1-2개.\n4. actions: 핵심 행동(A1, A2 ...)마다 {\"id\": \"A1\", \"goals\": [...], \"hint\": \"...\"}.\n   goals = 그 요소를 눌러/입력해서 이루는 목표 한국어 1-2개. [안 가 본 링크]도 이름이 사람의 목표면 goals를 써(예: \"Renew a library card\" → \"도서관 카드 갱신하기\"). 쿠키, 피드백, 언어 바꾸기, 인쇄 같은 부수 기능은 빈 목록. [목록 항목]은 도착 화면 이름으로만.\n   hint = [안내] 표시가 있는 행동만, 그 요소를 누르거나 입력하면 무엇이 되는지 사실만 한 줄. [되돌릴 수 없음] 표시가 없으면 되돌릴 수 없다고 쓰지 마.\n5. 문장은 80자 이하. JSON 하나만 출력: {\"ko\": [...], \"en\": [...], \"actions\": [...]}\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Grey jacket\nURL 패턴: /collections/frontpage/products/*\n열린 UI: 없음\n요소(역할:이름 → 도착 화면):\n- link:My Cart (0) → (같은 화면)\n- combobox: → (같은 화면)\n- link:About Us → About Us\n- textbox:Search → (같은 화면)\n- link:Sign up → Create Account\n- link:Search → Search\n- link:Sauce Demo → Sauce Demo\n- link:Blog → News\n- link:Catalog → Products\n- link:Log In → Account\n- link:Refer a friend → (같은 화면)\n- link:Wish list → (같은 화면)\n- link:Home → Sauce Demo\n- link:Check Out → (안 눌러 봄: 위험)\n- link:Frontpage → (안 가 봄)\n- link:Grey jacket → (안 가 봄)\n- link:Home → (안 가 봄)\n- link:9 ways to write compelling product descriptions → (사이트 밖)\n- link:Sauce → (사이트 밖)\n- link:Shopping Cart by Shopify → (사이트 밖)\n- link:Striped top Striped top £50.00 → (안 가 봄)\n- link:Noir jacket Noir jacket £60.00 → (안 가 봄)\n- button:SUBMIT → (안 눌러 봄: 위험)\n- button:Add to Cart → (안 눌러 봄: 위험)\n핵심 행동:\nA1 [위험][안내] button:Add to Cart\nA2 [입력][안내] combobox: → (같은 화면)\nA3 [안 가 본 링크] link:Frontpage\nA4 [안 가 본 링크] link:Grey jacket\nA5 [안 가 본 링크] link:9 ways to write compelling product descriptions\nA6 [안 가 본 링크] link:Striped top Striped top £50.00\nA7 [안 가 본 링크] link:Noir jacket Noir jacket £60.00"
+  }
+ ],
+ "max_tokens": 790,
+ "text": "{\n  \"ko\": [\n    \"그레이 재킷 구매하기\",\n    \"장바구니에 담고 싶어\",\n    \"상품 검색하고 싶어\"\n  ],\n  \"en\": [\n    \"Add grey jacket to cart\",\n    \"Search for products\"\n  ],\n  \"actions\": [\n    {\n      \"id\": \"A1\",\n      \"goals\": [\n        \"그레이 재킷 장바구니 담기\",\n        \"구매하기\"\n      ],\n      \"hint\": \"선택한 재킷을 장바구니에 추가합니다.\"\n    },\n    {\n      \"id\": \"A2\",\n      \"goals\": [\n        \"상품 검색하기\",\n        \"원하는 제품 찾기\"\n      ],\n      \"hint\": \"검색어를 입력하여 관련 상품을 찾습니다.\"\n    },\n    {\n      \"id\": \"A3\",\n      \"goals\": [\n        \"홈페이지로 이동하기\",\n        \"메인 화면 보기\"\n      ],\n      \"hint\": \"사이트의 메인 페이지로 이동합니다.\"\n    },\n    {\n      \"id\": \"A4\",\n      \"goals\": [\n        \"그레이 재킷 상세 페이지 보기\",\n        \"재킷 정보 확인하기\"\n      ],\n      \"hint\": \"선택한 재킷의 상세 정보를 확인합니다.\"\n    },\n    {\n      \"id\": \"A5\",\n      \"goals\": [\n        \"상품 설명 작성 팁 보기\",\n        \"블로그 글 읽기\"\n      ],\n      \"hint\": \"상품 설명 작성에 관한 블로그 글을 엽니다.\"\n    },\n    {\n      \"id\": \"A6\",\n      \"goals\": [\n        \"스트라이프 탑 상세 페이지 보기\",\n        \"스트라이프 탑 정보 확인하기\"\n      ],\n      \"hint\": \"스트라이프 탑의 상세 정보를 확인합니다.\"\n    },\n    {\n      \"id\": \"A7\",\n      \"goals\": [\n        \"노아 재킷 상세 페이지 보기\",\n        \"노아 재킷 정보 확인하기\"\n      ],\n      \"hint\": \"노아 재킷의 상세 정보를 확인합니다.\"\n    }\n  ]\n}",
+ "latency_ms": 9433.3,
+ "tokens_in": 868,
+ "tokens_out": 490
+}

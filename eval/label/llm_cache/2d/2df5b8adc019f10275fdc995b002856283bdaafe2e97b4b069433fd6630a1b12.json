@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 정부 부처 리스트\n후보:\n1. 정부 부처 목록 보기 (화면: Welcome to GOV.UK; 맞은 말: 정부 부처 목록 보기)\n2. GOV.UK 앱 다운로드하기 (화면: Download the GOV.UK app; 맞은 말: 정부 앱 설치 방법 보기)\n3. 복지 혜택 알아보기 (화면: Benefits; 맞은 말: 정부 지원금 찾기)\n4. GOV.UK 첫 화면 가기 (화면: Welcome to GOV.UK; 맞은 말: 영국 정부 서비스 찾기)\n5. 2026 예산안 보기 (화면: Budget 2026; 맞은 말: 정부 예산 발표 확인하기)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 1}",
+ "latency_ms": 314.8,
+ "tokens_in": 245,
+ "tokens_out": 7
+}

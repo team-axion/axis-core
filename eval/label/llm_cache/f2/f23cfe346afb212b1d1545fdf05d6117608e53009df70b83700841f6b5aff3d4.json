@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 차 세금 내려고\n후보:\n1. 자동차세 내기 (화면: Welcome to GOV.UK; 맞은 말: 자동차세 내기)\n2. Tax your vehicle (화면: Welcome to GOV.UK; 맞은 말: Tax your vehicle)\n3. Tax your vehicle (화면: Welcome to GOV.UK; 맞은 말: Tax your vehicle)\n4. 자동차 정기검사(MOT) 이력 조회하기 (화면: Welcome to GOV.UK; 맞은 말: 자동차 정기검사(MOT) 이력 조회하기)\n5. 국세청(HMRC) 온라인 서비스 로그인 방법 보기 (화면: HMRC online services: sign in or set up an account: Sign in or set up an account; 맞은 말: 세금 계정 만들기)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 1}",
+ "latency_ms": 343.6,
+ "tokens_in": 265,
+ "tokens_out": 7
+}

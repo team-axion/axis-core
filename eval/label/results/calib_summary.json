@@ -1,0 +1,90 @@
+{
+ "govuk": {
+  "version": "govuk-20261029-fab69f",
+  "states": 11,
+  "ok": 11,
+  "actions": 373,
+  "key_actions": 79,
+  "labels": 171,
+  "by_kind": {
+   "capability/ko/state": 35,
+   "capability/en/state": 22,
+   "capability/ko/action": 104,
+   "action_hint/ko/action": 10
+  },
+  "replies": 11,
+  "retries": 0,
+  "tokens_in": 10443,
+  "tokens_out": 5433,
+  "latency_ms_per_state_p50": 10415.7,
+  "dropped": [],
+  "failed": [],
+  "label_errors": []
+ },
+ "sauce": {
+  "version": "sauce-20261029-5ff4d4",
+  "states": 8,
+  "ok": 8,
+  "actions": 249,
+  "key_actions": 35,
+  "labels": 107,
+  "by_kind": {
+   "capability/ko/state": 23,
+   "capability/en/state": 16,
+   "capability/ko/action": 57,
+   "action_hint/ko/action": 11
+  },
+  "replies": 8,
+  "retries": 0,
+  "tokens_in": 6015,
+  "tokens_out": 2328,
+  "latency_ms_per_state_p50": 5629.55,
+  "dropped": [],
+  "failed": [],
+  "label_errors": []
+ },
+ "dmv": {
+  "version": "dmv-20261029-0d0858",
+  "states": 12,
+  "ok": 12,
+  "actions": 345,
+  "key_actions": 76,
+  "labels": 157,
+  "by_kind": {
+   "capability/ko/state": 36,
+   "capability/en/state": 24,
+   "capability/ko/action": 85,
+   "action_hint/ko/action": 12
+  },
+  "replies": 12,
+  "retries": 0,
+  "tokens_in": 11172,
+  "tokens_out": 4465,
+  "latency_ms_per_state_p50": 6443.85,
+  "dropped": [],
+  "failed": [],
+  "label_errors": []
+ },
+ "datago": {
+  "version": "datago-20261029-79bd30",
+  "states": 12,
+  "ok": 12,
+  "actions": 701,
+  "key_actions": 85,
+  "labels": 159,
+  "by_kind": {
+   "capability/ko/state": 36,
+   "capability/en/state": 24,
+   "capability/ko/action": 89,
+   "action_hint/ko/action": 10
+  },
+  "replies": 13,
+  "retries": 1,
+  "tokens_in": 13379,
+  "tokens_out": 5002,
+  "latency_ms_per_state_p50": 7473.9,
+  "dropped": [],
+  "failed": [],
+  "label_errors": []
+ }
+}

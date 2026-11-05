@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 검색 보조야. 사용자가 친 요청을 사이트 기능 검색에 쓸 짧은 표현으로 바꿔.\n- 오타와 띄어쓰기를 고치고, 같은 뜻의 한국어 목표 표현 2개(예: \"주문 취소하기\")와 영어 키워드 표현 1-2개(예: \"cancel order\")를 써.\n- 요청에 없는 일을 덧붙이지 마. 사이트에 그 기능이 있는지는 판단하지 마.\n- JSON 하나만 출력: {\"ko\": [...], \"en\": [...]}\n"
+  },
+  {
+   "role": "user",
+   "content": "사이트: mini-admin (http://127.0.0.1:8000)\n요청: 사이트 소개 보기"
+  }
+ ],
+ "max_tokens": 120,
+ "text": "```json\n{\n  \"ko\": [\"사이트 소개\", \"소개 보기\"],\n  \"en\": [\"site introduction\", \"about page\"]\n}\n```",
+ "latency_ms": 721.6,
+ "tokens_in": 156,
+ "tokens_out": 35
+}
