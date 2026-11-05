@@ -2,28 +2,142 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AXIS 데모 v0 — 시작</title>
 <style>
-  body { font-family: system-ui, "Apple SD Gothic Neo", sans-serif; max-width: 720px; margin: 40px auto; line-height: 1.6; color: #111827; }
-  code { background: #f3f4f6; padding: 1px 4px; border-radius: 4px; }
-  .box { border: 1px solid #d1d5db; border-radius: 10px; padding: 12px 16px; margin: 12px 0; }
+  /* 외부 폰트/이미지 없음. 일부러 어두운 페이지: 위젯이 어두운 사이트 위에서도 읽히는지 같이 본다. */
+  :root {
+    --bg: #0b1220; --bg2: #111a2e; --card: #131d33; --line: #26324a; --text: #eef2f8; --muted: #a9b4c6;
+    --accent: #7aa7ff; --accent-strong: #2563eb; --ok: #4ade80;
+    --font: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: var(--font); font-size: 17px; line-height: 1.65; color: var(--text); word-break: keep-all;
+    background: radial-gradient(1200px 520px at 85% -10%, rgba(47, 107, 255, .22), transparent 60%), var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 32px; }
+  header.top { display: flex; align-items: center; justify-content: space-between; padding: 24px 0; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 20px; letter-spacing: .02em; }
+  .mark {
+    width: 34px; height: 34px; border-radius: 10px; flex: none;
+    background: conic-gradient(from 200deg, #2f6bff, #7aa7ff, #2dd4bf, #2f6bff);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25);
+  }
+  .pill {
+    font-size: 14px; font-weight: 600; color: var(--muted); padding: 6px 12px;
+    border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, .03);
+  }
+  .hero { padding: 48px 0 40px; }
+  .hero h1 { margin: 0 0 16px; font-size: 44px; line-height: 1.2; letter-spacing: -.02em; font-weight: 800; text-wrap: balance; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .lead { margin: 0 0 28px; font-size: 19px; color: var(--muted); max-width: 40em; }
+  .lead b { color: var(--text); }
+  pre.tag {
+    margin: 0 0 28px; padding: 18px 20px; overflow-x: auto; font-family: var(--mono); font-size: 15px; line-height: 1.6;
+    color: #dbe6ff; background: #070d18; border: 1px solid var(--line); border-radius: 14px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04);
+  }
+  pre.tag code { padding: 0; background: none; font-size: inherit; }
+  pre.tag .t { color: #7aa7ff; } pre.tag .a { color: #fbbf24; } pre.tag .v { color: #86efac; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 12px;
+    font-weight: 700; font-size: 17px; text-decoration: none; color: var(--text); border: 1px solid #3a4866; background: rgba(255, 255, 255, .04);
+  }
+  .btn:hover { background: rgba(255, 255, 255, .08); }
+  .btn.primary { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
+  .btn.primary:hover { background: #1d4ed8; }
+  section.block { padding: 32px 0; border-top: 1px solid var(--line); }
+  h2 { margin: 0 0 20px; font-size: 24px; letter-spacing: -.01em; }
+  ol.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; counter-reset: s; }
+  ol.steps li {
+    counter-increment: s; position: relative; padding: 56px 18px 20px; background: var(--card);
+    border: 1px solid var(--line); border-radius: 16px; font-size: 16px; color: var(--muted);
+  }
+  ol.steps li::before {
+    content: counter(s); position: absolute; left: 18px; top: 16px; width: 30px; height: 30px; border-radius: 50%;
+    display: grid; place-items: center; font-weight: 800; font-size: 15px; color: #fff; background: var(--accent-strong);
+  }
+  ol.steps li:nth-child(3)::before { background: #dc2626; }
+  ol.steps b { color: var(--text); }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .fact { padding: 20px; background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; }
+  .fact .n { display: block; font-size: 30px; font-weight: 800; letter-spacing: -.01em; color: var(--text); }
+  .fact .l { color: var(--muted); font-size: 15px; }
+  .src { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+  .notice {
+    display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; border-radius: 14px; font-size: 16px; color: #fde68a;
+    background: rgba(245, 158, 11, .08); border: 1px solid rgba(245, 158, 11, .35);
+  }
+  .notice::before { content: ""; flex: none; width: 10px; height: 10px; margin-top: 9px; border-radius: 50%; background: #f59e0b; }
+  code { font-family: var(--mono); font-size: .9em; padding: 1px 6px; border-radius: 6px; background: rgba(255, 255, 255, .08); color: #dbe6ff; }
+  footer { padding: 28px 0 120px; color: var(--muted); font-size: 15px; border-top: 1px solid var(--line); }
+  footer a { margin-right: 18px; }
+  @media (max-width: 980px) {
+    .hero h1 { font-size: 36px; }
+    ol.steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 20px; } ol.steps, .facts { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
-<h1>AXIS 데모 v0</h1>
-<p>운영자가 아래 <b>스크립트 태그 한 줄</b>만 넣으면 오른쪽 아래에 <b>도움</b> 버튼이 생깁니다. 이 페이지에도 같은 태그가 들어 있습니다.</p>
-<pre class="box"><code>&lt;script src="http://127.0.0.1:8765/widget.js" data-site="mini-admin" async&gt;&lt;/script&gt;</code></pre>
-<div class="box">
-  <p><b>직접 해 보기</b> (서버와 mini_admin이 떠 있어야 함, <code>docs/demo.md</code> 참고)</p>
-  <ol>
-    <li><a href="http://127.0.0.1:8000/">mini_admin 열기 (127.0.0.1:8000)</a> — 태그가 들어간 테스트 관리자 사이트</li>
-    <li>오른쪽 아래 <b>도움</b> → "주문 취소하고 싶어" 입력 → Enter</li>
-    <li>가는 길 미리보기(마지막 단계에 빨간 "되돌릴 수 없음") 확인 → <b>안내 시작</b></li>
-    <li>테두리가 표시된 곳을 직접 누르며 따라가기. 엉뚱한 곳을 누르면 경로를 다시 찾습니다.</li>
-  </ol>
-  <p>이 페이지 자체는 지도에 없는 화면이라, 여기서 요청하면 "지도에 없는 화면" 안내와 시작 화면 링크가 나옵니다.</p>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span class="mark" aria-hidden="true"></span>AXIS</div>
+    <span class="pill">데모 v0 · 중간보고 2026-11-21</span>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="h">
+      <h1 id="h">스크립트 한 줄로, 사이트 위에 <em>길 안내</em>를</h1>
+      <p class="lead">운영자가 아래 <b>스크립트 태그 한 줄</b>만 넣으면 오른쪽 아래에 <b>도움</b> 버튼이 생깁니다.
+        미리 만든 사이트 지도에서 목표를 찾아 한 단계씩 테두리로 안내하고, <b>누르는 건 언제나 사람</b>이 합니다. 이 페이지에도 같은 태그가 들어 있습니다.</p>
+      <pre class="tag"><code><span class="t">&lt;script</span> <span class="a">src</span>=<span class="v">"http://127.0.0.1:8765/widget.js"</span> <span class="a">data-site</span>=<span class="v">"mini-admin"</span> <span class="a">async</span><span class="t">&gt;&lt;/script&gt;</span></code></pre>
+      <div class="cta">
+        <a class="btn primary" href="http://127.0.0.1:8000/">mini_admin 열기 (127.0.0.1:8000)</a>
+        <a class="btn" href="http://127.0.0.1:8765/health">서버 상태 /health</a>
+        <a class="btn" href="http://127.0.0.1:8765/maps">지도 목록 /maps</a>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="try">
+      <h2 id="try">직접 해 보기</h2>
+      <ol class="steps">
+        <li><b>mini_admin 열기</b><br>태그가 들어간 테스트 관리자 사이트 (서버와 mini_admin이 떠 있어야 함, <code>docs/demo.md</code>)</li>
+        <li>오른쪽 아래 <b>도움</b> → "주문 취소하고 싶어" 입력 → Enter</li>
+        <li>가는 길 미리보기에서 마지막 단계의 빨간 <b>되돌릴 수 없음</b> 확인 → <b>안내 시작</b></li>
+        <li>테두리가 표시된 곳을 <b>직접</b> 누르며 따라가기. 엉뚱한 곳을 누르면 경로를 다시 찾습니다.</li>
+      </ol>
+    </section>
+
+    <section class="block" aria-labelledby="num">
+      <h2 id="num">숫자로 보면</h2>
+      <div class="facts">
+        <div class="fact"><span class="n">0회</span><span class="l">LLM 호출 (BM25 검색 + 미리 만든 지도)</span></div>
+        <div class="fact"><span class="n">27 ms</span><span class="l">Enter → 첫 테두리 p50 (로컬, p95 33 ms)</span></div>
+        <div class="fact"><span class="n">0건</span><span class="l">위젯이 대신 누른 위험 요청</span></div>
+      </div>
+      <p class="src">출처: <code>docs/demo.md</code> §4 측정 (2026-10-29, <code>python -m tests.test_demo_e2e --runs 20</code>)</p>
+    </section>
+
+    <section class="block" aria-label="참고">
+      <p class="notice">이 페이지 자체는 지도에 없는 화면이라, 여기서 요청하면 "지도에 없는 화면" 안내와 시작 화면 링크가 나옵니다.</p>
+    </section>
+  </main>
+
+  <footer>
+    <a href="http://127.0.0.1:8765/health">/health</a><a href="http://127.0.0.1:8765/maps">/maps</a>
+    <span>AXIS 데모 v0 · LLM 호출 0회 · 위젯은 대신 누르지 않음</span>
+  </footer>
 </div>
-<p>서버 상태: <a href="http://127.0.0.1:8765/health">/health</a>, 지도: <a href="http://127.0.0.1:8765/maps">/maps</a></p>
 <script src="http://127.0.0.1:8765/widget.js" data-site="mini-admin" async></script>
 </body>
 </html>
