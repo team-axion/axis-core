@@ -38,7 +38,9 @@ class MapWidget:
     def setup(self, ctx, site: str):
         self.site = site
         ctx.expose_function("__axisEvalSend", lambda path, body: self.env.call(path, body))
-        cfg = json.dumps({"server": self.env.server_url, "site": site, "client": "simulator"})
+        # test=true: 위젯의 기존 테스트 훅(shadow root open + __axisWidget.state()). 실행기가 위젯 버튼을 찾고 후보를 읽는 데만 쓴다.
+        # 서버 세션/HMAC/확인 nonce/isTrusted 관문은 그대로(확인은 Playwright의 진짜 클릭으로만 통과)
+        cfg = json.dumps({"server": self.env.server_url, "site": site, "client": "simulator", "test": True})
         ctx.add_init_script("if (window === window.top) {\n"
                             f"globalThis.AXIS_WIDGET_CONFIG = Object.assign({cfg}, "
                             "{transport: function (p, b) { return globalThis.__axisEvalSend(p, b); }});\n"
@@ -99,7 +101,7 @@ class MapWidget:
         page.wait_for_function(f"""() => {{ const h = {W}; const s = h.shadowRoot.querySelector('.status').textContent;
             return h.getAttribute('data-phase') === 'preview' || (s && s !== '찾는 중…'); }}""", timeout=15000)
         st = self._state(page)
-        self.result = page.evaluate(f"() => JSON.parse(sessionStorage.getItem('axis-widget:{self.site}') || 'null')")
+        self.result = page.evaluate("() => globalThis.__axisWidget && __axisWidget.state ? __axisWidget.state() : null")
         if st["phase"] != "preview":
             return Turn("not_found", note=st.get("status", ""), ms=(time.perf_counter() - t0) * 1000, raw=st)
         page.locator("axis-help .start").click()

@@ -29,6 +29,12 @@ class EventLog:
             if not self.conn.execute("SELECT 1 FROM sessions WHERE session_id=?", (s.session_id,)).fetchone():
                 M.insert_session(self.conn, s)
 
+    def update_goal(self, sid: str, label_id, state_id, action_id, rank: int) -> None:
+        """후보를 바꿔 고르면(/session/choose) 세션 행의 목표/순위도 바꾼다(예전엔 처음 자동 선택값이 남았음)."""
+        with self.lock, self.conn:
+            self.conn.execute("UPDATE sessions SET goal_label_id=?, goal_state_id=?, goal_action_id=?, goal_rank=? "
+                              "WHERE session_id=?", (label_id, state_id, action_id, rank, sid))
+
     def step(self, sid: str, fields: dict, note: Optional[dict] = None) -> int:
         with self.lock, self.conn:
             idx = self.conn.execute("SELECT COALESCE(MAX(step_idx)+1, 0) FROM step_events WHERE session_id=?",

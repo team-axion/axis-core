@@ -86,8 +86,13 @@ def act(page, task: dict, el: dict, suggested: str | None = None) -> dict:
         h = page.evaluate_handle("([x, y]) => { const e = document.elementFromPoint(x, y); return e && e.closest('select'); }",
                                  [el["x"], el["y"]]).as_element()
         if h:
+            # 진짜 입력(isTrusted)으로 고른다: select_option은 합성 change라 위젯이 무시함(main의 isTrusted 관문).
+            # 헤드리스 맥 Chromium은 열린 select 팝업이 화살표/Enter를 안 받아서, 포커스 + 옵션 이름 타자(type-ahead) + Tab
             opts = h.evaluate("s => Array.from(s.options).map(o => o.label)")
-            h.select_option(label=val if val in opts else opts[min(1, len(opts) - 1)])
+            want = val if val in opts else opts[min(1, len(opts) - 1)]
+            h.focus()
+            page.keyboard.type(want)
+            page.keyboard.press("Tab")
         did["kind"] = "select"
     elif el.get("role") in ("textbox", "searchbox", "spinbutton") or el.get("tag") in ("input", "textarea"):
         page.mouse.click(el["x"], el["y"])

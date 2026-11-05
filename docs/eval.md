@@ -75,6 +75,9 @@ python -m tests.test_eval_smoke                                                 
 
 - S0: 위젯 파일을 Playwright init script로 넣고(최상위 프레임만), 서버 호출만 `transport`로 Python을 거친다(gov.uk CSP/CORS 때문에 로컬과 같은 방법으로).
   진행 판정, 재경로, 확인 창, 항목 고르기는 위젯 코드가 한다. 실행기는 `data-phase/pos/hl-rect`를 읽고 위젯 버튼(도움/시작/확인/항목)만 누른다.
+- main(위젯 보안, 2026-11-06) 병합 뒤: 위젯 shadow root가 closed라 하네스는 위젯의 기존 테스트 훅(`config.test=true`: root open + `__axisWidget.state()`)을 켠다.
+  서버 세션/HMAC 토큰/확인 nonce/`isTrusted` 관문은 그대로이고, 확인은 Playwright의 진짜 마우스 클릭으로만 통과한다. 스크립트 사용자의 select 선택은
+  `select_option`(합성 change라 위젯이 무시) 대신 포커스 + 옵션 이름 타자(진짜 키 입력)로 바꿨다. 병합 뒤 DEV S0 50 에피소드 결과는 병합 전과 하나도 안 달랐다 [측정].
 - S1 입력: 요청, 지금까지 한 행동(“clicked link "Orders" on /”, 친 글 포함), URL 경로, 제목, 열린 UI 상태, 보이는 상호작용 요소 최대 150개(`[i] role "이름" (영역)`).
   출력 JSON `{"action":"point","index":N,"irreversible":bool,"text"?}` | done | not_found. `irreversible=true`면 위젯처럼 확인 창을 먼저 띄운 것으로 본다.
   같은 화면에서 방금 가리킨 요소를 또 가리키면 한 번 다시 묻는다(반복 방지), 형식 오류도 한 번 다시 묻는다.
