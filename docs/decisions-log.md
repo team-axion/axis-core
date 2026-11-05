@@ -73,3 +73,22 @@
 - 스크립트 사용자의 select를 진짜 키 입력으로: Playwright `select_option`은 합성 이벤트라 isTrusted 관문에 막힌다(측정). 헤드리스 맥 Chromium에서 열린 select 팝업은
   화살표/Enter를 안 받아서 포커스 + type-ahead를 씀. **확인**: 실제 사람의 select 조작은 당연히 통과하지만, 키보드만 쓰는 사용자 경로는 따로 테스트 안 함.
 
+## 2026-11-06 feat/llm-labeler (LLM 라벨러 + 하이브리드 검색)
+
+- **LLM 클라이언트는 `axis/llmclient.py` 하나, 표준 라이브러리(urllib)만.** 라벨러와 서버 검색이 같이 쓴다. openai 패키지를 새로 넣지 않으려고. 동시 요청 상한 3은 프로세스 안 세마포어라서, 프로세스를 두 개 띄우면 6개가 될 수 있다(평가 스크립트는 한 번에 하나만 돌렸다).
+- **라벨러는 상태마다 LLM 1회(그 상태의 핵심 행동까지 한 번에).** 행동마다 따로 부르면 gov.uk 지도에서 호출이 몇 배가 된다. 같은 (role, name, kind) 행동은 사이트 전체에서 entry에 가장 가까운 상태에서 한 번만 라벨을 단다(상태마다 있는 'Account', 'Search' 같은 행동이 후보 여러 개로 갈라지는 것 방지).
+- **핵심 행동에 '안 가 본 링크'(dst 모름: 예산/사이트 밖)를 넣었다.** 과제는 type/submit/risky/irreversible/collection만 말했지만, gov.uk 'Tax your vehicle'처럼 dst를 모르는 링크는 행동 라벨이 아니면 목표로 잡을 방법이 없다(상태 라벨로 달면 목표가 홈 화면이 됨). 단계 안내(hint)는 앞의 다섯 종류에만, 안 가 본 링크는 목표 문장만. 상태당 12개 상한, 본문(main) 먼저/바닥글 마지막.
+- **headings는 지도에 칸이 없어서(스키마 구멍) 사이드카 파일로 절제 실험만 했다.** `eval/label/fetch_headings.py`가 sample_urls[0]의 HTML h1-h3을 모은다(mini-admin 로컬 픽스처 10회, gov.uk 익명 GET 9회 + robots.txt, 1.5초 간격, 2026-11-06). 빌드 시점(10-29)과 내용이 다를 수 있다. **[확인]** 관측기가 heading 글자를 State에 남길지.
+- **평가용 LLM 응답 캐시(`eval/label/llm_cache/`)를 커밋했다.** 서버가 꺼져 있어도 숫자를 다시 낼 수 있게. 키 = 요청 본문 sha256, 첫 호출 지연/토큰을 같이 저장. 서버(axis.serve)의 LLM 검색은 디스크 캐시를 안 쓴다(사용자 요청문을 파일에 남기지 않으려고).
+- **서버 기본값은 그대로 LLM 0회 + BM25 base + 지도에 있는 라벨 세트 전부.** LLM 질의 바꿔 쓰기/다시 고르기는 `--llm-rewrite`, `--llm-rerank` 플래그로만 켠다. 응답 `llm_calls`, `latency_ms.llm_ms`는 실제 값, StepEvent `llm_calls`도 채운다. LLM이 실패/timeout이면 어휘 검색 결과로 물러나고 `note.llm_errors`에 남긴다.
+- **표시 문구 우선순위: manual > llm > static_ax(휴리스틱).** 예전 규칙(수동 우선, 나머지는 먼저 나온 것)과 수동 라벨이 있는 지도에서는 결과가 같다.
+- **`LabelSetMeta.cost`는 캐시 hit 포함 그 세트를 만든 응답 전부의 토큰.** 캐시 hit 수는 notes에 적었다. **[확인]** 스키마에 '실제 새로 부른 횟수' 칸이 따로 필요한지.
+- **라벨 품질은 서버와 같은 조건(BM25 base + 제목/행동 이름 문서 + 최저 점수 2.0)의 검색 정확도로 쟀다.** 라벨만 색인하는 예전 연구 방식(`midterm/research/llm-server/eval_llm.py`)보다 실제 제품 숫자에 가깝다. 목표 비교는 서버의 `_goal_of` 규칙(dst를 아는 행동 = dst 상태)을 그대로 쓴다.
+- **데모 지도(`maps/`)에 LLM 라벨 세트를 넣지 않았다.** 손 라벨 + LLM을 같이 쓰면 바꿔 말하기 top1 0.775 → 0.730(차이 −0.045 [−0.112, 0.011]), 부정 오탐 0.45 → 0.55. 손 라벨이 없는 새 사이트에서만 쓸 것. **[확인]**
+- **라벨러 변형은 v0 유지.** headings/few-shot/문장 6개 모두 v0보다 낫지 않았고(구간 안), 문장 3개(−0.079 [−0.135, −0.022])와 요소 목록 빼기(수동 문장 질의 −0.133 [−0.253, −0.012])는 나빴다.
+- **어휘 검색 기본은 base 유지.** 조사 떼기/3-gram/가중치 4가지가 모두 base 이하(조사 떼기 MRR −0.018 [−0.039, −0.001]). 코드는 옵션으로 남김(`--lex`).
+- **LLM rerank/rewrite는 기본 끔, 켠다면 rerank 권장.** rerank +0.112 [0.034, 0.191], 순차 p50 182-188 ms. rewrite는 +0.12-0.15지만 순차 p50 510-537 ms에 부정 오탐 0.45 → 0.60. **[확인]** RQ1 평가 때 rerank를 켤지.
+- **보정 지도 손 검사 30개는 에이전트 혼자 했다**(ok 22, 지어냄 5, 형식 3, 리뷰 반영 뒤 다시 뽑은 표본). 지어냄 판정 3건은 지도 행동(css, param_slot, 도착 ui)을 열어 확인. **[확인]** 사람 재검사.
+- **평가 질의(바꿔 말하기 89, 부정 20)는 LLM 라벨 생성 전에 커밋(f366def)했다.** 다만 프롬프트 문구는 평가 지도의 상태 3개 출력을 보며 3번 고쳤다(`docs/labeler.md` §2 마지막).
+- **독립 리뷰(code-reviewer 1회) 반영**: LLM 응답이 OpenAI 모양이 아니거나 잘리면 LLMError가 아닌 예외가 새서 `/plan`이 500이 될 수 있던 것, 동시성 세마포어 대기에 timeout이 없던 것, 캐시 파일 쓰기가 원자적이지 않던 것, 상태당 상한 밖 핵심 행동이 사이트 전체에서 라벨을 못 받던 것(gov.uk 11개, datago 37개, dmv 4개), 파서 방어(`{"ko": "문자열"}`, `{"pick": Infinity}`), hint도 manual > llm > static_ax, StepEvent 토큰 기록, `--label-sets`에 없는 이름 경고. 고친 뒤 평가 3개를 다시 돌렸고 문서 숫자는 그 값이다. 안 고친 것: `label_id_of`가 kind를 안 봐서 같은 행동의 goal과 hint가 같은 문장이면 하나만 남는 점(스키마 규칙이라 그대로, 라벨러 통계는 중복 제거 뒤 수로 셈).
+- **main(widget-hardening + graph-pipeline) 병합 (2026-11-06)**: 보안 기능(세션 HMAC 토큰, isTrusted, 요청 제한/본문 크기/JSON만, `proxy_headers=False`, /verify 위험 게이트)은 한 줄도 안 바꾸고 그 위에 얹었다. `create_app`은 main의 키워드 인자(cors/rate/burst/max_body/sessions) 뒤에 `search`, `label_sets`를 키워드로 더했고, `plan_for_query(sm, query, src, k, lang, cfg=None)`는 main의 위치 인자 순서(lang 다섯 번째)를 지키고 `cfg`를 맨 뒤 키워드로 붙였다. 검색 설정은 `run_plan` 하나를 통해 `/plan`과 `/session`(위젯) 둘 다에 같이 적용된다 — 즉 `--llm-rerank`를 켜면 위젯 세션 시작도 LLM을 부른다(기본은 끔, 응답 `llm_calls`에 실제 수). **[확인]** 위젯 경로에서 LLM을 허용할지.

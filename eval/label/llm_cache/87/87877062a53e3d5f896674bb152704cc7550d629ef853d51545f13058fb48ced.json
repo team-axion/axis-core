@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 전자 비자(eVisa) 확인하기\n후보:\n1. 영국 입국 비자 신청 방법 보기 (화면: eVisas: access and use your online immigration status: What an eVisa is; 맞은 말: 영국 비자 신청 절차 확인하기)\n2. 영국 비자 지원 영상 보기 (화면: eVisas: access and use your online immigration status: What an eVisa is; 맞은 말: eVisa 관련 영상 확인하기)\n3. UKVI 지원 영상 보기 (화면: eVisas: access and use your online immigration status: What an eVisa is; 맞은 말: 영국 비자 관련 지원 영상 확인하기)\n4. 영국 입국 시 비자 필요 여부 확인하기 (화면: eVisas: access and use your online immigration status: What an eVisa is; 맞은 말: 영국 입국 시 비자 필요 여부 확인하기)\n5. 특정 상황에서의 비자 예외 확인하기 (화면: eVisas: access and use your online immigration status: What an eVisa is; 맞은 말: 특정 상황에서의 비자 예외 확인하기)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 4}",
+ "latency_ms": 383.7,
+ "tokens_in": 340,
+ "tokens_out": 7
+}

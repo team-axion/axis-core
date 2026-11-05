@@ -6,6 +6,7 @@ models._projection을 그래프 객체 기준 메모로 감싼다(plan 코드는
 """
 from __future__ import annotations
 
+import logging
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -14,8 +15,11 @@ from urllib.parse import parse_qsl, urlencode, urljoin, urlparse
 
 from axis.build._paths import models as M
 from axis.label.heuristic import short_title
-from axis.serve.search import BM25
+from axis.serve.search import (BASE, BM25, LexConfig, LLMStats, SearchConfig, parse_rerank, parse_rewrite,
+                               rerank_messages, rewrite_messages)
 from axis.serve.steps import step_payload
+
+log = logging.getLogger("axis.serve")
 
 # ───────────── models.plan()이 쓰는 projection을 그래프마다 한 번만 만든다 ─────────────
 # 결과를 그 그래프의 G.graph에 둔다(그래프가 사라지면 같이 사라짐). 지도는 불변이라 무효화할 일이 없다.
@@ -64,20 +68,30 @@ def _goal_of(gv: M.GraphVersion, action_id: str) -> tuple[Optional[str], Optiona
     return None, action_id
 
 
-def build_docs(gv: M.GraphVersion) -> tuple[list[Doc], dict, dict]:
-    docs, hints, ko = [], {}, {}
+_TEXT_PRI = {"manual": 2, "llm": 1, "static_ax": 0}
+
+
+def build_docs(gv: M.GraphVersion, label_sets: Optional[list[str]] = None) -> tuple[list[Doc], dict, dict]:
+    """label_sets=None이면 버전에 있는 라벨 세트 전부(예전 동작). 이름 목록을 주면 그 세트만."""
+    docs, hints, ko, hint_pri = [], {}, {}, {}
+    if label_sets is not None and set(label_sets) - set(gv.label_sets):
+        log.warning("%s: 지도에 없는 라벨 세트 %s (있는 것: %s)", gv.manifest.version_id,
+                    sorted(set(label_sets) - set(gv.label_sets)), sorted(gv.label_sets))
     for lb in gv.labels:
-        if lb.kind == "action_hint":
-            if lb.lang == "ko" and lb.action_id:
-                hints[lb.action_id] = lb.text
+        if label_sets is not None and lb.label_set not in label_sets:
+            continue
+        if lb.kind == "action_hint":   # 단계 문구도 manual > llm > static_ax
+            pri = _TEXT_PRI.get(gv.label_sets[lb.label_set].producer, 0)
+            if lb.lang == "ko" and lb.action_id and pri >= hint_pri.get(lb.action_id, -1):
+                hints[lb.action_id], hint_pri[lb.action_id] = lb.text, pri
             continue
         gs, ga = _goal_of(gv, lb.action_id) if lb.action_id else (lb.state_id, None)
         docs.append(Doc(lb.text, gs, ga, "label", lb))
-        if lb.lang == "ko":
+        if lb.lang == "ko":     # 표시 문구: manual > llm > static_ax(휴리스틱), 같은 순위면 먼저 나온 것
             key = (gs, ga)
-            manual = gv.label_sets[lb.label_set].producer == "manual"
-            if key not in ko or manual and not ko[key][1]:
-                ko[key] = (lb.text, manual)
+            pri = _TEXT_PRI.get(gv.label_sets[lb.label_set].producer, 0)
+            if key not in ko or pri > ko[key][1]:
+                ko[key] = (lb.text, pri)
     for s in gv.state_list:
         docs.append(Doc(short_title(s.title), s.state_id, None, "title"))
     for a in gv.action_list:
@@ -89,19 +103,23 @@ def build_docs(gv: M.GraphVersion) -> tuple[list[Doc], dict, dict]:
     return docs, hints, {k: v[0] for k, v in ko.items()}
 
 
-def load_site(site_dir: Path) -> SiteMap:
-    gv = M.load_version(M.resolve_active(site_dir))
+def site_from_gv(name: str, gv: M.GraphVersion, label_sets: Optional[list[str]] = None,
+                 lex: LexConfig = BASE) -> SiteMap:
     G = M.to_networkx(gv)
     _cached_projection(G)
-    docs, hints, ko = build_docs(gv)
-    return SiteMap(site_dir.name, gv, G, docs, BM25([d.text for d in docs]), hints, ko)
+    docs, hints, ko = build_docs(gv, label_sets)
+    return SiteMap(name, gv, G, docs, BM25([d.text for d in docs], lex=lex), hints, ko)
 
 
-def load_all(maps_root: Path) -> dict[str, SiteMap]:
+def load_site(site_dir: Path, label_sets: Optional[list[str]] = None, lex: LexConfig = BASE) -> SiteMap:
+    return site_from_gv(site_dir.name, M.load_version(M.resolve_active(site_dir)), label_sets, lex)
+
+
+def load_all(maps_root: Path, label_sets: Optional[list[str]] = None, lex: LexConfig = BASE) -> dict[str, SiteMap]:
     out = {}
     for d in sorted(Path(maps_root).iterdir()):
         if (d / "ACTIVE").exists():
-            out[d.name] = load_site(d)
+            out[d.name] = load_site(d, label_sets, lex)
     return out
 
 
@@ -148,26 +166,86 @@ def goal_key(g: dict) -> tuple:
 MIN_SCORE = 2.0   # 이보다 낮으면 후보로 안 냄(요청 낱말 하나 정도만 겹친 것). 데모 지도 두 개로만 정한 값
 
 
-def search_goals(sm: SiteMap, query: str, k: int = 5) -> list[dict]:
-    """BM25 문서 점수 -> 목표(상태/행동)별 최고 점수로 모은다. 표시 문구는 한국어 수동 라벨 우선."""
+_LLMS: dict = {}
+
+
+def _llm_for(cfg: SearchConfig):
+    """서버용 LLM 클라이언트(디스크 캐시 없음: 사용자 요청문을 파일에 남기지 않음, 재시도 0, 짧은 timeout)."""
+    from axis.llmclient import DEFAULT_MODEL, DEFAULT_URL, LLM
+    key = (cfg.llm_url or DEFAULT_URL, cfg.llm_model or DEFAULT_MODEL, cfg.llm_timeout)
+    if key not in _LLMS:
+        _LLMS[key] = LLM(key[0], key[1], cache_dir=None, timeout=cfg.llm_timeout, retries=0)
+    return _LLMS[key]
+
+
+def _ask(llm, msgs: list[dict], parse, st: LLMStats, max_tokens: int):
+    """LLM 1회 + 파싱. 실패하면 None(부르는 쪽이 어휘 검색 결과로 물러남). 통계는 st에 더한다."""
+    from axis.llmclient import LLMError
+    try:
+        rep = llm.chat(msgs, max_tokens=max_tokens)
+    except LLMError as e:
+        st.calls += 1
+        st.errors.append(str(e)[:120])
+        return None
+    st.calls += 1
+    st.ms += rep.latency_ms
+    st.tokens_in += rep.tokens_in
+    st.tokens_out += rep.tokens_out
+    try:
+        return parse(rep.text)
+    except Exception as e:  # noqa: BLE001  (모델 출력이 이상해도 /plan은 어휘 결과로 물러남)
+        st.errors.append(f"parse: {e}"[:120])
+        return None
+
+
+def _site_hint(sm: SiteMap) -> str:
+    return f"{sm.gv.manifest.site} ({sm.gv.manifest.base_url})"
+
+
+def search_goals(sm: SiteMap, query: str, k: int = 5, cfg: Optional[SearchConfig] = None,
+                 stats: Optional[LLMStats] = None, llm=None) -> list[dict]:
+    """BM25 문서 점수 -> 목표(상태/행동)별 최고 점수로 모은다. 표시 문구는 한국어 수동 라벨 우선.
+    cfg(기본 None = LLM 0회): rewrite면 LLM이 바꾼 질의들도 검색해서 목표별 최고 점수(max) 또는 한 질의로 이어 붙여(concat)
+    검색, rerank면 상위 rerank_k 후보 중 LLM이 고른 것을 1위로 올린다. LLM이 실패하면 어휘 검색 결과 그대로.
+    stats에 LLM 호출 수/시간을 더한다. llm을 주면 그 클라이언트(평가용 캐시)를 쓴다."""
+    cfg = cfg or SearchConfig()
+    st = stats if stats is not None else LLMStats()
+    if cfg.uses_llm and llm is None:
+        llm = _llm_for(cfg)
+    queries = [query]
+    if cfg.rewrite:
+        rw = _ask(llm, rewrite_messages(query, _site_hint(sm)), parse_rewrite, st, 120)
+        if rw:
+            queries = [query] + rw if cfg.rewrite == "max" else [" ".join([query] + rw)]
     best: dict[tuple, tuple[float, Doc]] = {}
-    for h in sm.bm25.top(query, k=200):
-        if h.score < MIN_SCORE:
-            break
-        d = sm.docs[h.doc]
-        key = (d.goal_state, d.goal_action)
-        if key not in best or h.score > best[key][0]:
-            best[key] = (h.score, d)
-    ranked = sorted(best.items(), key=lambda kv: -kv[1][0])[:k]
-    out = []
-    for (gs, ga), (score, d) in ranked:
-        sid = gs or sm.gv.actions[ga].src_state
-        out.append({"goal": {"state_id": gs, "action_id": ga}, "score": round(score, 4),
-                    "text": sm.ko_text.get((gs, ga), d.text), "matched": d.text, "source": d.source,
-                    "label_id": d.label.label_id if d.label else None,
-                    "label_set": d.label.label_set if d.label else None,
-                    "state_title": short_title(sm.gv.states[sid].title)})
-    return out
+    for q in queries:
+        for h in sm.bm25.top(q, k=200):
+            if h.score < MIN_SCORE:
+                break
+            d = sm.docs[h.doc]
+            key = (d.goal_state, d.goal_action)
+            if key not in best or h.score > best[key][0]:
+                best[key] = (h.score, d)
+    ranked = sorted(best.items(), key=lambda kv: -kv[1][0])[:max(k, cfg.rerank_k if cfg.rerank else 0)]
+    out = [_cand(sm, gs, ga, score, d) for (gs, ga), (score, d) in ranked]
+    if cfg.rerank and (len(out) >= 2 or cfg.rerank_reject and out):
+        top = out[:cfg.rerank_k]
+        pick = _ask(llm, rerank_messages(query, top), lambda t: parse_rerank(t, len(top)), st, 20)
+        if pick:
+            out.insert(0, out.pop(pick - 1))
+            out[0]["reranked"] = True
+        elif pick == 0 and cfg.rerank_reject:
+            out = []
+    return out[:k]
+
+
+def _cand(sm: SiteMap, gs: Optional[str], ga: Optional[str], score: float, d: Doc) -> dict:
+    sid = gs or sm.gv.actions[ga].src_state
+    return {"goal": {"state_id": gs, "action_id": ga}, "score": round(score, 4),
+            "text": sm.ko_text.get((gs, ga), d.text), "matched": d.text, "source": d.source,
+            "label_id": d.label.label_id if d.label else None,
+            "label_set": d.label.label_set if d.label else None,
+            "state_title": short_title(sm.gv.states[sid].title)}
 
 
 def make_plan(sm: SiteMap, src: str, goal: dict, lang: str = "ko") -> Optional[dict]:
@@ -180,10 +258,13 @@ def make_plan(sm: SiteMap, src: str, goal: dict, lang: str = "ko") -> Optional[d
             "goal_state": goal.get("state_id") or (p.steps[-1].dst if p.steps else src), "steps": steps}
 
 
-def plan_for_query(sm: SiteMap, query: str, src: str, k: int = 5,
-                   lang: str = "ko") -> tuple[list[dict], Optional[int], Optional[dict], dict]:
+def plan_for_query(sm: SiteMap, query: str, src: str, k: int = 5, lang: str = "ko",
+                   cfg: Optional[SearchConfig] = None) -> tuple[list[dict], Optional[int], Optional[dict], dict]:
+    """반환 마지막 dict = 지연 {search_ms(LLM 포함), plan_ms, llm_ms, llm_calls, llm_errors, llm_tokens}.
+    cfg=None이면 LLM 0회 BM25 base(기본)."""
     t0 = time.perf_counter()
-    cands = search_goals(sm, query, k)
+    st = LLMStats()
+    cands = search_goals(sm, query, k, cfg, st)
     t1 = time.perf_counter()
     chosen, plan = None, None
     for i, c in enumerate(cands):
@@ -194,7 +275,9 @@ def plan_for_query(sm: SiteMap, query: str, src: str, k: int = 5,
         if p is not None and plan is None:
             chosen, plan = i, p
     t2 = time.perf_counter()
-    return cands, chosen, plan, {"search_ms": round((t1 - t0) * 1000, 2), "plan_ms": round((t2 - t1) * 1000, 2)}
+    return cands, chosen, plan, {"search_ms": round((t1 - t0) * 1000, 2), "plan_ms": round((t2 - t1) * 1000, 2),
+                                 "llm_ms": round(st.ms, 1), "llm_calls": st.calls, "llm_errors": st.errors,
+                                 "llm_tokens": (st.tokens_in, st.tokens_out)}
 
 
 def plan_src(sm: SiteMap, loc: Optional[dict]) -> tuple[str, bool]:

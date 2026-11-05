@@ -2,13 +2,22 @@
 
 "주문 취소하고 싶어" -> 공백 토큰 [주문, 취소하고] + bigram [주문, 취소, 소하] (불용어 bigram "하고", "싶어" 등은 뺌).
 조사/어미가 붙어도 bigram이 겹쳐서 "주문 취소하기" 라벨과 맞는다.
+
+선택(LexConfig, 기본은 위 그대로 = "base"):
+- strip: 낱말 끝 조사/어미("을", "으로", "하고", "해줘" ...)를 떼고 나서 낱말/n-gram을 만든다("취소하고" -> "취소").
+- tri: 글자 3-gram 가중치(0이면 끔). bi/word: bigram/낱말 가중치.
+LLM 쪽(선택, 기본 끔): rewrite_prompt/parse_rewrite(질의 바꿔 쓰기), rerank_prompt/parse_rerank(상위 5개 다시 고르기).
+호출과 점수 합치기는 axis.serve.store.search_goals가 한다(SearchConfig).
 """
 from __future__ import annotations
 
+import json
 import re
 import unicodedata
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Optional
 
 import numpy as np
 
@@ -19,18 +28,49 @@ STOP = {"싶어", "싶다", "싶은", "싶습", "하고", "고싶", "해줘", "�
         "방법", "알려", "려줘", "하는", "는데", "있어", "있나", "나요", "할래", "래요", "좀", "알아", "아보", "보고",
         "보기", "보려", "려고", "는지", "싶네", "할게", "해야", "되나", "되요", "돼요", "궁금", "금해", "the", "a", "an", "to",
         "of", "and", "or", "for", "your", "my", "i", "want", "how", "do", "is", "in", "on", "with", "page"}
+# strip=True일 때 낱말 끝에서 떼는 조사/어미(긴 것부터). 떼고 남은 게 2글자 이상일 때만 뗀다("나이" -> 그대로)
+ENDINGS = sorted(["하고싶어요", "하고싶어", "하고싶은", "하려면", "하려고", "하는법", "해주세요", "해줘요", "해줘", "할래요",
+                  "할래", "하기", "하고", "해요", "하는", "했어", "하면", "해야", "합니다", "할게", "해", "줘", "에서는", "에서",
+                  "으로", "로는", "부터", "까지", "한테", "에게", "이랑", "랑", "을", "를", "은", "는", "이", "가", "에", "의",
+                  "도", "만", "과", "와", "로"], key=len, reverse=True)
 
 
-def tokenize(text: str) -> list[str]:
+@dataclass(frozen=True)
+class LexConfig:
+    name: str = "base"
+    strip: bool = False
+    tri: float = 0.0
+    bi: float = 1.0
+    word: float = 1.0
+
+
+LEX = {c.name: c for c in [LexConfig(), LexConfig("strip", strip=True), LexConfig("tri", tri=0.5),
+                           LexConfig("strip+tri", strip=True, tri=0.5),
+                           LexConfig("strip+tri+word2", strip=True, tri=0.5, word=2.0)]}
+BASE = LEX["base"]
+
+
+def strip_ending(w: str) -> str:
+    for e in ENDINGS:
+        if w.endswith(e) and len(w) - len(e) >= 2:
+            return w[: -len(e)]
+    return w
+
+
+def tokenize(text: str, cfg: LexConfig = BASE) -> list[str]:
     s = unicodedata.normalize("NFKC", text or "").lower()
     out = []
     for w in _tok.findall(s):
         if _hangul.match(w):
+            if cfg.strip and w not in STOP:
+                w = strip_ending(w)
             if w not in STOP and len(w) >= 2:
                 out.append("w:" + w)
             if len(w) == 1:
                 out.append("w:" + w)
             out += ["b:" + w[i:i + 2] for i in range(len(w) - 1) if w[i:i + 2] not in STOP]
+            if cfg.tri:
+                out += ["t:" + w[i:i + 3] for i in range(len(w) - 2)]
         elif w not in STOP:
             out.append("w:" + w)
     return out
@@ -43,9 +83,9 @@ class Hit:
 
 
 class BM25:
-    def __init__(self, docs: list[str], k1: float = 1.2, b: float = 0.75):
-        self.k1, self.b = k1, b
-        toks = [tokenize(d) for d in docs]
+    def __init__(self, docs: list[str], k1: float = 1.2, b: float = 0.75, lex: LexConfig = BASE):
+        self.k1, self.b, self.lex = k1, b, lex
+        toks = [tokenize(d, lex) for d in docs]
         self.vocab: dict[str, int] = {}
         for t in toks:
             for w in t:
@@ -59,14 +99,18 @@ class BM25:
         self.norm = k1 * (1 - b + b * dl / max(dl.mean(), 1e-9)) if n else dl
         df = (self.tf > 0).sum(axis=0)
         self.idf = np.log(1 + (n - df + 0.5) / (df + 0.5)).astype(np.float32)
+        wt = {"w": lex.word, "b": lex.bi, "t": lex.tri}
+        self.weight = np.ones(v, dtype=np.float32)
+        for w, i in self.vocab.items():
+            self.weight[i] = wt[w[0]]
 
     def scores(self, query: str) -> np.ndarray:
-        q = [self.vocab[w] for w in tokenize(query) if w in self.vocab]
+        q = [self.vocab[w] for w in tokenize(query, self.lex) if w in self.vocab]
         if not q or not len(self.tf):
             return np.zeros(len(self.tf), dtype=np.float32)
         cols = np.array(sorted(set(q)))
         tf = self.tf[:, cols]
-        part = self.idf[cols] * tf * (self.k1 + 1) / (tf + self.norm[:, None])
+        part = self.weight[cols] * self.idf[cols] * tf * (self.k1 + 1) / (tf + self.norm[:, None])
         return part.sum(axis=1)
 
     def top(self, query: str, k: int = 20) -> list[Hit]:
@@ -75,13 +119,91 @@ class BM25:
         return [Hit(int(i), float(s[i])) for i in idx if s[i] > 0]
 
 
+# ───────────── 선택: LLM 질의 바꿔 쓰기 / 상위 후보 다시 고르기 (기본 끔) ─────────────
+PROMPTS = Path(__file__).resolve().parents[1] / "label" / "prompts"
+
+
+@dataclass(frozen=True)
+class SearchConfig:
+    """검색 설정. 기본값 = LLM 0회, 예전과 같은 BM25(base)."""
+    lex: LexConfig = BASE
+    rewrite: Optional[str] = None      # None | "max" (질의별 점수의 최댓값) | "concat" (원문+바꾼 말 한 질의로)
+    rerank: bool = False               # 상위 rerank_k 후보를 LLM이 다시 고름(고른 것을 1위로)
+    rerank_reject: bool = False        # LLM이 '없음'(0)이라고 하면 후보를 비움
+    rerank_k: int = 5
+    llm_url: Optional[str] = None      # None이면 axis.llmclient 기본값
+    llm_model: Optional[str] = None
+    llm_timeout: float = 8.0
+
+    @property
+    def uses_llm(self) -> bool:
+        return bool(self.rewrite or self.rerank)
+
+    def describe(self) -> dict:
+        return {"lex": self.lex.name, "rewrite": self.rewrite, "rerank": self.rerank,
+                "rerank_reject": self.rerank_reject, "llm": self.uses_llm}
+
+
+@dataclass
+class LLMStats:
+    calls: int = 0
+    ms: float = 0.0
+    errors: list[str] = field(default_factory=list)
+    tokens_in: int = 0
+    tokens_out: int = 0
+
+
+def _prompt(name: str) -> str:
+    return (PROMPTS / f"{name}.txt").read_text(encoding="utf-8")
+
+
+def rewrite_messages(query: str, site_hint: str) -> list[dict]:
+    return [{"role": "system", "content": _prompt("rewrite-v0")},
+            {"role": "user", "content": f"사이트: {site_hint}\n요청: {query}"}]
+
+
+def parse_rewrite(text: str) -> list[str]:
+    from axis.llmclient import parse_json
+    d = parse_json(text)
+    out = []
+    for k in ("ko", "en"):
+        xs = d.get(k) if isinstance(d, dict) else None
+        for x in xs if isinstance(xs, list) else []:
+            if isinstance(x, str) and 1 <= len(x.strip()) <= 80 and x.strip() not in out:
+                out.append(x.strip())
+    if not out:
+        raise ValueError("바꾼 질의 없음")
+    return out[:4]
+
+
+def rerank_messages(query: str, cands: list[dict]) -> list[dict]:
+    lines = [f"{i + 1}. {c['text']} (화면: {c['state_title']}; 맞은 말: {c['matched']})" for i, c in enumerate(cands)]
+    return [{"role": "system", "content": _prompt("rerank-v0")},
+            {"role": "user", "content": f"요청: {query}\n후보:\n" + "\n".join(lines)}]
+
+
+def parse_rerank(text: str, n: int) -> int:
+    """0 = 맞는 후보 없음, 1..n = 고른 후보. 범위 밖이면 ValueError."""
+    from axis.llmclient import parse_json
+    d = parse_json(text)
+    try:
+        v = int(d["pick"] if isinstance(d, dict) else d)
+    except (OverflowError, TypeError) as e:
+        raise ValueError(f"pick 숫자 아님: {e}") from e
+    if not 0 <= v <= n:
+        raise ValueError(f"pick 범위 밖: {v}")
+    return v
+
+
 def _demo():
     docs = ["주문 취소하기", "주문 목록 보기", "상품 검색하기", "Confirm cancel"]
-    bm = BM25(docs)
-    for q in ["주문 취소하고 싶어", "검색", "cancel"]:
-        print(q, [(docs[h.doc], round(h.score, 3)) for h in bm.top(q)])
-    print(tokenize("주문 취소하고 싶어"))
+    for lex in (BASE, LEX["strip+tri"]):
+        bm = BM25(docs, lex=lex)
+        for q in ["주문 취소하고 싶어", "검색", "cancel"]:
+            print(lex.name, q, [(docs[h.doc], round(h.score, 3)) for h in bm.top(q)])
+        print(tokenize("주문 취소하고 싶어", lex))
 
 
 if __name__ == "__main__":
     _demo()
+    print(json.dumps(SearchConfig().describe()))

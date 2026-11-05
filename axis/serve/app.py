@@ -10,7 +10,8 @@ POST /event   {session_id, step: {StepEvent 필드}, note?}
 POST /session, /session/{state,choose,check,confirm,pick,event,end}   위젯 세션 API (axis/serve/guide.py)
 POST /verify, /telemetry/drift {token, ...}   런타임 폴백·drift 기록, 세션 토큰 필요 (axis/serve/runtime.py, docs/pipeline.md)
 GET  /telemetry/drift?site=   버전/지점별 drift 집계 (ID와 숫자만)
-응답마다 latency_ms(서버 안 시간)와 llm_calls=0.
+응답마다 latency_ms(서버 안 시간)와 llm_calls. 기본 설정은 LLM 0회(검색 옵션은 axis.serve.search.SearchConfig,
+LLM 질의 바꿔 쓰기/다시 고르기는 --llm-rewrite/--llm-rerank로 켤 때만 목표 검색(/plan, /session)에서 부름).
 /plan /where /replan은 상태 없는 도구용 API로 남긴다(locator 포함). 위젯은 /session/*만 쓴다(docs/security.md).
 모든 요청은 IP별 토큰 버킷 + 본문 크기 제한 + POST는 JSON만(axis/serve/limits.py).
 """
@@ -33,6 +34,7 @@ from axis.build._paths import ROOT, models as M
 from axis.serve import guide, runtime
 from axis.serve.events import EventLog
 from axis.serve.limits import Limits
+from axis.serve.search import SearchConfig
 from axis.serve.session import Sessions
 from axis.serve.store import SiteMap, entry_url, load_all, locate, make_plan, plan_for_query, plan_src
 
@@ -85,9 +87,13 @@ def ms(t0: float) -> float:
 
 def create_app(maps_root: Path = ROOT / "maps", db_path: Path = ROOT / "axis.db", *, cors: str = ORIGINS,
                rate: float = 50.0, burst: int = 200, max_body: int = 256 * 1024,
-               sessions: Optional[Sessions] = None) -> FastAPI:
+               sessions: Optional[Sessions] = None, search: Optional[SearchConfig] = None,
+               label_sets: Optional[list[str]] = None) -> FastAPI:
+    """search: 검색 설정(기본 = LLM 0회 BM25 base). label_sets: 쓸 라벨 세트 이름(None = 지도에 있는 것 전부)."""
+    search = search or SearchConfig()
     t0 = time.perf_counter()
-    sites = load_all(maps_root)
+    sites = load_all(maps_root, label_sets, search.lex)
+    log.info("search config: %s, label_sets=%s", search.describe(), label_sets or "all")
     events = EventLog(db_path)
     sessions = sessions or Sessions()
     log.info("loaded %d maps in %.1f ms: %s", len(sites), ms(t0), {k: v.gv.manifest.version_id for k, v in sites.items()})
@@ -126,7 +132,9 @@ def create_app(maps_root: Path = ROOT / "maps", db_path: Path = ROOT / "axis.db"
         return {k: {"version_id": v.gv.manifest.version_id, "base_url": v.gv.manifest.base_url,
                     "states": len(v.gv.state_list), "actions": len(v.gv.action_list), "labels": len(v.gv.labels),
                     "label_sets": {n: m.producer for n, m in v.gv.label_sets.items()}, "entry": v.entry,
-                    "docs": len(v.docs)} for k, v in sites.items()}
+                    "docs": len(v.docs), "search": search.describe(),
+                    "label_sets_used": sorted(set(label_sets) & set(v.gv.label_sets)) if label_sets is not None
+                    else sorted(v.gv.label_sets)} for k, v in sites.items()}
 
     def run_plan(site_id: str, query: str, current: Optional[Snapshot], client: str, k: int,
                  session_id: Optional[str], lang: str = "ko") -> dict:
@@ -136,7 +144,8 @@ def create_app(maps_root: Path = ROOT / "maps", db_path: Path = ROOT / "axis.db"
         loc = where(sm, current)
         locate_ms = ms(tl)
         src, from_entry = plan_src(sm, loc)
-        cands, chosen, p, lat = plan_for_query(sm, query, src, k, lang)
+        cands, chosen, p, lat = plan_for_query(sm, query, src, k, lang, cfg=search)
+        llm_calls, llm_errors, (tok_in, tok_out) = lat.pop("llm_calls"), lat.pop("llm_errors"), lat.pop("llm_tokens")
         sid = session_id or uuid.uuid4().hex[:16]
         c = cands[chosen] if chosen is not None else None
         events.session(M.GuideSession(
@@ -145,20 +154,22 @@ def create_app(maps_root: Path = ROOT / "maps", db_path: Path = ROOT / "axis.db"
             client=client if client in ("widget", "extension", "simulator") else "widget", query=query,
             goal_label_id=(c or {}).get("label_id"), goal_state_id=c["goal"]["state_id"] if c else None,
             goal_action_id=c["goal"]["action_id"] if c else None, goal_rank=chosen + 1 if c else None))
-        latency = {"locate_ms": locate_ms, **lat, "llm_ms": 0.0, "total_ms": ms(t)}
+        latency = {"locate_ms": locate_ms, **lat, "total_ms": ms(t)}
         events.step(sid, {"expected_state": None, "observed_state": loc and loc["state_id"],
                           "observed_skeleton": current.signature.get("skeleton_hash") if current else None,
                           "locate_verdict": loc["verdict"] if loc else "none", "locate_score": loc and loc["score"],
                           "action_id": p["steps"][0]["action_id"] if p and p["steps"] else None,
-                          "outcome": "ok" if p else "fallback",
+                          "outcome": "ok" if p else "fallback", "llm_calls": llm_calls,
+                          "tokens_in": tok_in, "tokens_out": tok_out,
                           "latency": {k: v for k, v in latency.items() if k in M.Latency.model_fields}},
                     {"event": "plan", "query": query, "n_candidates": len(cands), "chosen": chosen,
-                     "n_steps": len(p["steps"]) if p else None, "from_entry": from_entry})
-        log.info("plan site=%s q=%r chosen=%s steps=%s latency=%s", site_id, query, chosen,
-                 len(p["steps"]) if p else None, latency)
+                     "n_steps": len(p["steps"]) if p else None, "from_entry": from_entry,
+                     **({"search": search.describe(), "llm_errors": llm_errors} if search.uses_llm else {})})
+        log.info("plan site=%s q=%r chosen=%s steps=%s latency=%s llm_calls=%d%s", site_id, query, chosen,
+                 len(p["steps"]) if p else None, latency, llm_calls, f" llm_errors={llm_errors}" if llm_errors else "")
         return {"session_id": sid, "site": site_id, "version_id": sm.gv.manifest.version_id, "current": loc,
                 "src": src, "from_entry": from_entry, "entry_url": entry_url(sm), "candidates": cands,
-                "chosen": chosen, "plan": p, "latency_ms": latency, "llm_calls": 0}
+                "chosen": chosen, "plan": p, "latency_ms": latency, "llm_calls": llm_calls}
 
     @app.post("/plan")
     def plan(req: PlanReq):

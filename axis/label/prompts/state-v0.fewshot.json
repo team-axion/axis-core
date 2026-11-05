@@ -1,0 +1,4 @@
+[
+ {"role": "user", "content": "화면: Loans\nURL 패턴: /account/loans\n열린 UI: 없음\n요소(역할:이름 → 도착 화면):\n- link:Catalogue → Catalogue\n- link:Holds → Holds\n- button:Renew all → (안 눌러 봄: 위험)\n핵심 행동:\nA1 [위험][되돌릴 수 없음][안내] button:Renew all\nA2 [입력][안내] searchbox:Search the catalogue\nA3 [안 가 본 링크] link:Library hours"},
+ {"role": "assistant", "content": "{\"ko\": [\"빌린 책 목록 보기\", \"대출 현황 확인하고 싶어\", \"반납 기한 확인하기\"], \"en\": [\"View my loans\"], \"actions\": [{\"id\": \"A1\", \"goals\": [\"빌린 책 전부 연장하기\"], \"hint\": \"이 버튼을 누르면 빌린 책이 모두 연장되고 되돌릴 수 없어요\"}, {\"id\": \"A2\", \"goals\": [\"책 검색하기\"], \"hint\": \"찾을 책 이름을 이 칸에 입력하세요\"}, {\"id\": \"A3\", \"goals\": [\"도서관 운영 시간 보기\"]}]}"}
+]

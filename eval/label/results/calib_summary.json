@@ -1,0 +1,95 @@
+{
+ "govuk": {
+  "version": "govuk-20261029-fab69f",
+  "states": 11,
+  "ok": 11,
+  "actions": 373,
+  "key_actions": 90,
+  "labels": 166,
+  "by_kind": {
+   "capability/ko/state": 36,
+   "capability/en/state": 22,
+   "capability/ko/action": 98,
+   "action_hint/ko/action": 10
+  },
+  "replies": 11,
+  "retries": 0,
+  "tokens_in": 10610,
+  "tokens_out": 5741,
+  "latency_ms_per_state_p50": 10415.7,
+  "dropped": [],
+  "failed": [],
+  "label_errors": []
+ },
+ "sauce": {
+  "version": "sauce-20261029-5ff4d4",
+  "states": 8,
+  "ok": 8,
+  "actions": 249,
+  "key_actions": 35,
+  "labels": 107,
+  "by_kind": {
+   "capability/ko/state": 23,
+   "capability/en/state": 16,
+   "capability/ko/action": 57,
+   "action_hint/ko/action": 11
+  },
+  "replies": 8,
+  "retries": 0,
+  "tokens_in": 6015,
+  "tokens_out": 2328,
+  "latency_ms_per_state_p50": 5629.55,
+  "dropped": [],
+  "failed": [],
+  "label_errors": []
+ },
+ "dmv": {
+  "version": "dmv-20261029-0d0858",
+  "states": 12,
+  "ok": 12,
+  "actions": 345,
+  "key_actions": 80,
+  "labels": 160,
+  "by_kind": {
+   "capability/ko/state": 36,
+   "capability/en/state": 24,
+   "capability/ko/action": 88,
+   "action_hint/ko/action": 12
+  },
+  "replies": 12,
+  "retries": 0,
+  "tokens_in": 11232,
+  "tokens_out": 4638,
+  "latency_ms_per_state_p50": 6443.85,
+  "dropped": [],
+  "failed": [],
+  "label_errors": []
+ },
+ "datago": {
+  "version": "datago-20261029-79bd30",
+  "states": 12,
+  "ok": 11,
+  "actions": 701,
+  "key_actions": 122,
+  "labels": 165,
+  "by_kind": {
+   "capability/ko/state": 33,
+   "capability/en/state": 22,
+   "capability/ko/action": 100,
+   "action_hint/ko/action": 10
+  },
+  "replies": 14,
+  "retries": 3,
+  "tokens_in": 16524,
+  "tokens_out": 6681,
+  "latency_ms_per_state_p50": 8112.2,
+  "dropped": [],
+  "failed": [
+   [
+    "s_2e7d72f685",
+    "형식 오류: Expecting ',' delimiter: line 1 column 1221 (char 1220)"
+   ]
+  ],
+  "label_errors": []
+ }
+}
