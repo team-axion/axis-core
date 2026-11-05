@@ -39,6 +39,8 @@ def line_chart(series: dict[str, list[tuple[float, float, float]]], path: Path, 
     out.append(f'<text x="{l + pw / 2}" y="{h - 12}" {FONT} font-size="12" fill="{MUTED}" text-anchor="middle">{escape(xlabel)}</text>')
     out.append(f'<text transform="translate(16 {t + ph / 2}) rotate(-90)" {FONT} font-size="12" fill="{MUTED}" '
                f'text-anchor="middle">{escape(ylabel)}</text>')
+    marks = [(X(x), Y(y)) for pts in series.values() for x, y, _ in pts]
+    placed: list[tuple[float, float]] = []
     for i, (name, pts) in enumerate(series.items()):
         c = SERIES[i % len(SERIES)]
         pts = sorted(pts)
@@ -50,8 +52,13 @@ def line_chart(series: dict[str, list[tuple[float, float, float]]], path: Path, 
                            f'stroke="{c}" stroke-width="1.5"/>')
             out.append(f'<circle cx="{X(x):.1f}" cy="{Y(y):.1f}" r="4.5" fill="{c}" stroke="{SURFACE}" stroke-width="2">'
                        f'<title>{escape(name)} rate={x:g}: {y:.1%}' + (f' ± {sd:.1%}' if sd else '') + '</title></circle>')
-        lx, ly = pts[-1][0], pts[-1][1]
-        out.append(f'<text x="{X(lx) + 10:.1f}" y="{Y(ly) + 4:.1f}" {FONT} font-size="12" fill="{INK}">{escape(name)}</text>')
+        tx, ty = X(pts[-1][0]) + 10, Y(pts[-1][1]) + 4
+        # 직접 라벨이 다른 라벨/점과 겹치면 아래로 비킴
+        while any(abs(ty - py) < 14 and abs(tx - px) < 80 for px, py in placed) or \
+                any(abs(ty - 4 - my) < 9 and tx - 12 < mx < tx + 80 for mx, my in marks):
+            ty += 14
+        placed.append((tx, ty))
+        out.append(f'<text x="{tx:.1f}" y="{ty:.1f}" {FONT} font-size="12" fill="{INK}">{escape(name)}</text>')
     # 범례(직접 라벨과 같이: 색만으로 구분하지 않게)
     for i, name in enumerate(series):
         y = t + 8 + i * 20

@@ -1,0 +1,49 @@
+[
+ {
+  "mutation": "none",
+  "routes": 5,
+  "passed": 5,
+  "pass_rate": 1.0,
+  "gate_blocks": false,
+  "failed": []
+ },
+ {
+  "mutation": "rename",
+  "routes": 5,
+  "passed": 4,
+  "pass_rate": 0.8,
+  "gate_blocks": true,
+  "failed": [
+   {
+    "url_template": "/orders/*",
+    "why": "path step a_6ceeca0ee9: locator miss (miss, 0 candidates)"
+   }
+  ]
+ },
+ {
+  "mutation": "shift",
+  "routes": 5,
+  "passed": 4,
+  "pass_rate": 0.8,
+  "gate_blocks": true,
+  "failed": [
+   {
+    "url_template": "/orders/*",
+    "why": "path step a_6ceeca0ee9: locator miss (miss, 0 candidates)"
+   }
+  ]
+ },
+ {
+  "mutation": "drop_orders",
+  "routes": 5,
+  "passed": 4,
+  "pass_rate": 0.8,
+  "gate_blocks": true,
+  "failed": [
+   {
+    "url_template": "/orders/*",
+    "why": "path step a_6ceeca0ee9: locator miss (miss, 0 candidates)"
+   }
+  ]
+ }
+]
