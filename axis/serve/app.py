@@ -7,7 +7,8 @@ POST /plan    {site, query, current?: {url, ui, signature}, session_id?, client?
 POST /where   {site, snapshot: {url, ui, signature}, expected_state?}
 POST /replan  {site, current, goal: {state_id | action_id}, session_id?}
 POST /event   {session_id, step: {StepEvent 필드}, note?}
-응답마다 latency_ms(서버 안 시간)와 llm_calls=0.
+응답마다 latency_ms(서버 안 시간)와 llm_calls. 기본 설정은 LLM 0회(검색 옵션은 axis.serve.search.SearchConfig,
+LLM 질의 바꿔 쓰기/다시 고르기는 --llm-rewrite/--llm-rerank로 켤 때만 /plan에서 부름).
 """
 from __future__ import annotations
 
@@ -26,6 +27,7 @@ from pydantic import BaseModel
 
 from axis.build._paths import ROOT, models as M
 from axis.serve.events import EventLog
+from axis.serve.search import SearchConfig
 from axis.serve.store import SiteMap, load_all, locate, make_plan, plan_for_query
 
 log = logging.getLogger("axis.serve")
@@ -74,9 +76,13 @@ def ms(t0: float) -> float:
     return round((time.perf_counter() - t0) * 1000, 2)
 
 
-def create_app(maps_root: Path = ROOT / "maps", db_path: Path = ROOT / "axis.db") -> FastAPI:
+def create_app(maps_root: Path = ROOT / "maps", db_path: Path = ROOT / "axis.db",
+               search: Optional[SearchConfig] = None, label_sets: Optional[list[str]] = None) -> FastAPI:
+    """search: 검색 설정(기본 = LLM 0회 BM25 base). label_sets: 쓸 라벨 세트 이름(None = 지도에 있는 것 전부)."""
+    search = search or SearchConfig()
     t0 = time.perf_counter()
-    sites = load_all(maps_root)
+    sites = load_all(maps_root, label_sets, search.lex)
+    log.info("search config: %s, label_sets=%s", search.describe(), label_sets or "all")
     events = EventLog(db_path)
     log.info("loaded %d maps in %.1f ms: %s", len(sites), ms(t0), {k: v.gv.manifest.version_id for k, v in sites.items()})
     app = FastAPI(title="AXIS demo server v0")
@@ -121,7 +127,8 @@ def create_app(maps_root: Path = ROOT / "maps", db_path: Path = ROOT / "axis.db"
         return {k: {"version_id": v.gv.manifest.version_id, "base_url": v.gv.manifest.base_url,
                     "states": len(v.gv.state_list), "actions": len(v.gv.action_list), "labels": len(v.gv.labels),
                     "label_sets": {n: m.producer for n, m in v.gv.label_sets.items()}, "entry": v.entry,
-                    "docs": len(v.docs)} for k, v in sites.items()}
+                    "docs": len(v.docs), "search": search.describe(),
+                    "label_sets_used": label_sets or sorted(v.gv.label_sets)} for k, v in sites.items()}
 
     @app.post("/plan")
     def plan(req: PlanReq):
@@ -131,7 +138,8 @@ def create_app(maps_root: Path = ROOT / "maps", db_path: Path = ROOT / "axis.db"
         loc = where(sm, req.current)
         locate_ms = ms(tl)
         src, from_entry = plan_src(sm, loc)
-        cands, chosen, p, lat = plan_for_query(sm, req.query, src, req.k)
+        cands, chosen, p, lat = plan_for_query(sm, req.query, src, req.k, search)
+        llm_calls, llm_errors = lat.pop("llm_calls"), lat.pop("llm_errors")
         sid = req.session_id or uuid.uuid4().hex[:16]
         c = cands[chosen] if chosen is not None else None
         events.session(M.GuideSession(
@@ -140,20 +148,21 @@ def create_app(maps_root: Path = ROOT / "maps", db_path: Path = ROOT / "axis.db"
             client=req.client if req.client in ("widget", "extension", "simulator") else "widget", query=req.query,
             goal_label_id=(c or {}).get("label_id"), goal_state_id=c["goal"]["state_id"] if c else None,
             goal_action_id=c["goal"]["action_id"] if c else None, goal_rank=chosen + 1 if c else None))
-        latency = {"locate_ms": locate_ms, **lat, "llm_ms": 0.0, "total_ms": ms(t)}
+        latency = {"locate_ms": locate_ms, **lat, "total_ms": ms(t)}
         events.step(sid, {"expected_state": None, "observed_state": loc and loc["state_id"],
                           "observed_skeleton": req.current.signature.get("skeleton_hash") if req.current else None,
                           "locate_verdict": loc["verdict"] if loc else "none", "locate_score": loc and loc["score"],
                           "action_id": p["steps"][0]["action_id"] if p and p["steps"] else None,
-                          "outcome": "ok" if p else "fallback",
+                          "outcome": "ok" if p else "fallback", "llm_calls": llm_calls,
                           "latency": {k: v for k, v in latency.items() if k in M.Latency.model_fields}},
                     {"event": "plan", "query": req.query, "n_candidates": len(cands), "chosen": chosen,
-                     "n_steps": len(p["steps"]) if p else None, "from_entry": from_entry})
-        log.info("plan site=%s q=%r chosen=%s steps=%s latency=%s", req.site, req.query, chosen,
-                 len(p["steps"]) if p else None, latency)
+                     "n_steps": len(p["steps"]) if p else None, "from_entry": from_entry,
+                     **({"search": search.describe(), "llm_errors": llm_errors} if search.uses_llm else {})})
+        log.info("plan site=%s q=%r chosen=%s steps=%s latency=%s llm_calls=%d%s", req.site, req.query, chosen,
+                 len(p["steps"]) if p else None, latency, llm_calls, f" llm_errors={llm_errors}" if llm_errors else "")
         return {"session_id": sid, "site": req.site, "version_id": sm.gv.manifest.version_id, "current": loc,
                 "src": src, "from_entry": from_entry, "entry_url": entry_url(sm), "candidates": cands,
-                "chosen": chosen, "plan": p, "latency_ms": latency, "llm_calls": 0}
+                "chosen": chosen, "plan": p, "latency_ms": latency, "llm_calls": llm_calls}
 
     @app.post("/where")
     def where_ep(req: WhereReq):
