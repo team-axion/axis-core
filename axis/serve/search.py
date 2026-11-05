@@ -167,7 +167,8 @@ def parse_rewrite(text: str) -> list[str]:
     d = parse_json(text)
     out = []
     for k in ("ko", "en"):
-        for x in (d.get(k) or []) if isinstance(d, dict) else []:
+        xs = d.get(k) if isinstance(d, dict) else None
+        for x in xs if isinstance(xs, list) else []:
             if isinstance(x, str) and 1 <= len(x.strip()) <= 80 and x.strip() not in out:
                 out.append(x.strip())
     if not out:
@@ -185,7 +186,10 @@ def parse_rerank(text: str, n: int) -> int:
     """0 = 맞는 후보 없음, 1..n = 고른 후보. 범위 밖이면 ValueError."""
     from axis.llmclient import parse_json
     d = parse_json(text)
-    v = int(d["pick"] if isinstance(d, dict) else d)
+    try:
+        v = int(d["pick"] if isinstance(d, dict) else d)
+    except (OverflowError, TypeError) as e:
+        raise ValueError(f"pick 숫자 아님: {e}") from e
     if not 0 <= v <= n:
         raise ValueError(f"pick 범위 밖: {v}")
     return v

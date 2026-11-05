@@ -161,12 +161,14 @@ def assign_key_actions(gv: M.GraphVersion) -> dict[str, list[M.Action]]:
         acts = sorted([(k, a) for k, a in acts if k], key=lambda ka: (_KEY_ORDER[ka[0]], _region_rank(ka[1].region)))
         mine = []
         for k, a in acts:
+            if len(mine) >= MAX_KEY:       # 상한 밖 행동은 taken에 안 넣어서 다음 상태가 라벨을 달 수 있게
+                break
             sig = (a.locator.role, a.locator.name, a.kind, a.param_slot.source if a.param_slot else None)
             if sig in taken:
                 continue
             taken.add(sig)
             mine.append(a)
-        out[s.state_id] = mine[:MAX_KEY]
+        out[s.state_id] = mine
     return out
 
 
@@ -236,7 +238,8 @@ def check(text: str, keys: list[M.Action], max_ko: int) -> Parsed:
     if not ko:
         raise ValueError("ko 문장이 없음(한글 2-80자 문장 목록이어야 함)")
     out = Parsed(ko[:max_ko], _clean(d.get("en"), False)[:2], {})
-    for it in d.get("actions") or []:
+    acts = d.get("actions") or []
+    for it in acts if isinstance(acts, list) else []:
         if not isinstance(it, dict):
             continue
         m = re.fullmatch(r"A?(\d+)", str(it.get("id", "")).strip())
@@ -296,7 +299,7 @@ def label_state(llm: LLM, gv: M.GraphVersion, s: M.State, keys: list[M.Action], 
         try:
             res.parsed = check(rep.text, keys, _max_ko(v))
             return res
-        except (ValueError, json.JSONDecodeError) as e:
+        except (ValueError, TypeError, AttributeError) as e:
             res.retries += 1
             res.error = f"형식 오류: {e}"
             msgs = msgs + [{"role": "assistant", "content": rep.text[:1500]},
@@ -330,7 +333,7 @@ def run(gv: M.GraphVersion, label_set: str, llm: LLM, v: Variant = Variant(),
     with cf.ThreadPoolExecutor(max_workers=min(workers, 3)) as ex:
         results = list(ex.map(lambda s: label_state(llm, gv, s, keys[s.state_id], v, (headings or {}).get(s.state_id)),
                               states))
-    labels = labels_from(gv, label_set, keys, results)
+    labels = list({lb.label_id: lb for lb in labels_from(gv, label_set, keys, results)}.values())  # 같은 문장 두 번(write와 같은 규칙)
     stats = {"states": len(states), "ok": sum(r.parsed is not None for r in results),
              "failed": [(r.state_id, r.error) for r in results if r.parsed is None],
              "replies": sum(r.replies for r in results), "retries": sum(r.retries for r in results),

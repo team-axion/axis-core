@@ -128,7 +128,8 @@ def create_app(maps_root: Path = ROOT / "maps", db_path: Path = ROOT / "axis.db"
                     "states": len(v.gv.state_list), "actions": len(v.gv.action_list), "labels": len(v.gv.labels),
                     "label_sets": {n: m.producer for n, m in v.gv.label_sets.items()}, "entry": v.entry,
                     "docs": len(v.docs), "search": search.describe(),
-                    "label_sets_used": label_sets or sorted(v.gv.label_sets)} for k, v in sites.items()}
+                    "label_sets_used": sorted(set(label_sets) & set(v.gv.label_sets)) if label_sets is not None
+                    else sorted(v.gv.label_sets)} for k, v in sites.items()}
 
     @app.post("/plan")
     def plan(req: PlanReq):
@@ -139,7 +140,7 @@ def create_app(maps_root: Path = ROOT / "maps", db_path: Path = ROOT / "axis.db"
         locate_ms = ms(tl)
         src, from_entry = plan_src(sm, loc)
         cands, chosen, p, lat = plan_for_query(sm, req.query, src, req.k, search)
-        llm_calls, llm_errors = lat.pop("llm_calls"), lat.pop("llm_errors")
+        llm_calls, llm_errors, (tok_in, tok_out) = lat.pop("llm_calls"), lat.pop("llm_errors"), lat.pop("llm_tokens")
         sid = req.session_id or uuid.uuid4().hex[:16]
         c = cands[chosen] if chosen is not None else None
         events.session(M.GuideSession(
@@ -154,6 +155,7 @@ def create_app(maps_root: Path = ROOT / "maps", db_path: Path = ROOT / "axis.db"
                           "locate_verdict": loc["verdict"] if loc else "none", "locate_score": loc and loc["score"],
                           "action_id": p["steps"][0]["action_id"] if p and p["steps"] else None,
                           "outcome": "ok" if p else "fallback", "llm_calls": llm_calls,
+                          "tokens_in": tok_in, "tokens_out": tok_out,
                           "latency": {k: v for k, v in latency.items() if k in M.Latency.model_fields}},
                     {"event": "plan", "query": req.query, "n_candidates": len(cands), "chosen": chosen,
                      "n_steps": len(p["steps"]) if p else None, "from_entry": from_entry,

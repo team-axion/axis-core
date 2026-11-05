@@ -70,43 +70,52 @@ class LLM:
         body = self.body(messages, max_tokens)
         cp = self._cache_path(body) if use_cache else None
         if cp and cp.exists():
-            d = json.loads(cp.read_text(encoding="utf-8"))
-            with self._lock:
-                self.hits += 1
-            return Reply(d["text"], d["latency_ms"], d["tokens_in"], d["tokens_out"], True)
+            try:
+                d = json.loads(cp.read_text(encoding="utf-8"))
+                with self._lock:
+                    self.hits += 1
+                return Reply(d["text"], d["latency_ms"], d["tokens_in"], d["tokens_out"], True)
+            except (ValueError, KeyError):
+                pass                                  # 깨진 캐시 파일은 없는 셈 치고 다시 부른다
         data = json.dumps(body).encode()
         err: Exception | None = None
         for attempt in range(self.retries + 1):
             req = urllib.request.Request(self.url + "/chat/completions", data, {"Content-Type": "application/json"})
+            if not _sem.acquire(timeout=self.timeout):     # 동시 3개가 다 차 있으면 timeout까지만 기다림
+                raise LLMError(f"동시 요청 {MAX_CONCURRENT}개가 {self.timeout}초 동안 안 비었음")
             try:
-                with _sem:
-                    t0 = time.perf_counter()
-                    with urllib.request.urlopen(req, timeout=self.timeout) as r:
-                        d = json.load(r)
-                    ms = (time.perf_counter() - t0) * 1000
+                t0 = time.perf_counter()
+                with urllib.request.urlopen(req, timeout=self.timeout) as r:
+                    d = json.load(r)
+                ms = (time.perf_counter() - t0) * 1000
+                text = d["choices"][0]["message"]["content"] or ""
+                u = d.get("usage") or {}
+                tin, tout = int(u.get("prompt_tokens") or 0), int(u.get("completion_tokens") or 0)
                 break
             except urllib.error.HTTPError as e:
                 err = e
                 if e.code < 500 and e.code != 429:
                     raise LLMError(f"HTTP {e.code}: {e.read()[:200]!r}") from e
-            except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
+            except Exception as e:  # noqa: BLE001  (연결/timeout/잘린 응답/JSON 아님/모양이 다른 본문 전부 LLMError로)
                 err = e
+            finally:
+                _sem.release()
             if attempt < self.retries:
                 time.sleep(1.0 * (attempt + 1))
         else:
             raise LLMError(f"LLM 호출 실패({self.retries + 1}회): {err}")
-        text = d["choices"][0]["message"]["content"] or ""
-        u = d.get("usage") or {}
-        rep = Reply(text, round(ms, 1), int(u.get("prompt_tokens", 0)), int(u.get("completion_tokens", 0)), False)
+        rep = Reply(str(text), round(ms, 1), tin, tout, False)
         with self._lock:
             self.calls += 1
             self.tokens_in += rep.tokens_in
             self.tokens_out += rep.tokens_out
         if cp:
             cp.parent.mkdir(parents=True, exist_ok=True)
-            cp.write_text(json.dumps({"model": self.model, "messages": messages, "max_tokens": max_tokens,
+            tmp = cp.with_name(f"{cp.name}.{os.getpid()}.{threading.get_ident()}.tmp")   # 쓰다 죽어도 반쪽 파일이 안 남게
+            tmp.write_text(json.dumps({"model": self.model, "messages": messages, "max_tokens": max_tokens,
                                       "text": text, "latency_ms": rep.latency_ms, "tokens_in": rep.tokens_in,
                                       "tokens_out": rep.tokens_out}, ensure_ascii=False, indent=1), encoding="utf-8")
+            os.replace(tmp, cp)
         return rep
 
 

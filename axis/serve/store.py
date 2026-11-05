@@ -6,6 +6,7 @@ models._projection을 그래프 객체 기준 메모로 감싼다(plan 코드는
 """
 from __future__ import annotations
 
+import logging
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -17,6 +18,8 @@ from axis.label.heuristic import short_title
 from axis.serve.search import (BASE, BM25, LexConfig, LLMStats, SearchConfig, parse_rerank, parse_rewrite,
                                rerank_messages, rewrite_messages)
 from axis.serve.steps import step_payload
+
+log = logging.getLogger("axis.serve")
 
 # ───────────── models.plan()이 쓰는 projection을 그래프마다 한 번만 만든다 ─────────────
 # 결과를 그 그래프의 G.graph에 둔다(그래프가 사라지면 같이 사라짐). 지도는 불변이라 무효화할 일이 없다.
@@ -70,13 +73,17 @@ _TEXT_PRI = {"manual": 2, "llm": 1, "static_ax": 0}
 
 def build_docs(gv: M.GraphVersion, label_sets: Optional[list[str]] = None) -> tuple[list[Doc], dict, dict]:
     """label_sets=None이면 버전에 있는 라벨 세트 전부(예전 동작). 이름 목록을 주면 그 세트만."""
-    docs, hints, ko = [], {}, {}
+    docs, hints, ko, hint_pri = [], {}, {}, {}
+    if label_sets is not None and set(label_sets) - set(gv.label_sets):
+        log.warning("%s: 지도에 없는 라벨 세트 %s (있는 것: %s)", gv.manifest.version_id,
+                    sorted(set(label_sets) - set(gv.label_sets)), sorted(gv.label_sets))
     for lb in gv.labels:
         if label_sets is not None and lb.label_set not in label_sets:
             continue
-        if lb.kind == "action_hint":
-            if lb.lang == "ko" and lb.action_id:
-                hints[lb.action_id] = lb.text
+        if lb.kind == "action_hint":   # 단계 문구도 manual > llm > static_ax
+            pri = _TEXT_PRI.get(gv.label_sets[lb.label_set].producer, 0)
+            if lb.lang == "ko" and lb.action_id and pri >= hint_pri.get(lb.action_id, -1):
+                hints[lb.action_id], hint_pri[lb.action_id] = lb.text, pri
             continue
         gs, ga = _goal_of(gv, lb.action_id) if lb.action_id else (lb.state_id, None)
         docs.append(Doc(lb.text, gs, ga, "label", lb))
@@ -186,7 +193,7 @@ def _ask(llm, msgs: list[dict], parse, st: LLMStats, max_tokens: int):
     st.tokens_out += rep.tokens_out
     try:
         return parse(rep.text)
-    except (ValueError, KeyError, TypeError) as e:
+    except Exception as e:  # noqa: BLE001  (모델 출력이 이상해도 /plan은 어휘 결과로 물러남)
         st.errors.append(f"parse: {e}"[:120])
         return None
 
@@ -268,4 +275,5 @@ def plan_for_query(sm: SiteMap, query: str, src: str, k: int = 5, cfg: Optional[
             chosen, plan = i, p
     t2 = time.perf_counter()
     return cands, chosen, plan, {"search_ms": round((t1 - t0) * 1000, 2), "plan_ms": round((t2 - t1) * 1000, 2),
-                                 "llm_ms": round(st.ms, 1), "llm_calls": st.calls, "llm_errors": st.errors}
+                                 "llm_ms": round(st.ms, 1), "llm_calls": st.calls, "llm_errors": st.errors,
+                                 "llm_tokens": (st.tokens_in, st.tokens_out)}

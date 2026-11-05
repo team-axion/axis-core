@@ -200,6 +200,48 @@ def test_client_cache_and_body():
         shutil.rmtree(cache, ignore_errors=True)
 
 
+class _BadOpenAI(_FakeOpenAI):
+    """200인데 본문이 OpenAI 모양이 아님(프록시 오류 페이지 흉내)."""
+    def do_POST(self):
+        self.rfile.read(int(self.headers["Content-Length"]))
+        data = b"<html>gateway error</html>"
+        self.send_response(200)
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+
+def test_client_bad_body_is_llmerror():
+    """리뷰 지적: JSON 아닌 200 응답이 LLMError가 아닌 예외로 새면 /plan이 500이 됨."""
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _BadOpenAI)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        llm = LLM(f"http://127.0.0.1:{srv.server_address[1]}/v1", "m", retries=0)
+        try:
+            llm.chat([{"role": "user", "content": "x"}], 5)
+            raise AssertionError("LLMError 기대")
+        except LLMError:
+            pass
+        sm = store.load_site(ROOT / "maps" / "mini-admin")
+        st = LLMStats()
+        out = store.search_goals(sm, "주문 취소하고 싶어", 5, SearchConfig(rerank=True), st, llm)
+        assert out and out[0]["text"] == "주문 취소하기" and st.errors, (out[:1], st)
+    finally:
+        srv.shutdown()
+
+
+def test_key_action_cap_does_not_hide():
+    """리뷰 지적: 상태당 상한(MAX_KEY) 밖으로 밀린 행동은 다음 상태에서 라벨을 받을 수 있어야 함."""
+    gv = M.load_version(M.resolve_active(ROOT / "maps" / "govuk-demo"))
+    keys = L.assign_key_actions(gv)
+    assert all(len(k) <= L.MAX_KEY for k in keys.values())
+    labeled = {(a.locator.role, a.locator.name, a.kind) for ks in keys.values() for a in ks}
+    for s in gv.state_list:          # 상한에 안 걸린 상태의 핵심 행동은 어딘가에서 전부 라벨 대상
+        cand = [a for a in gv.action_list if a.src_state == s.state_id and L.key_kind(a)]
+        if len(keys[s.state_id]) < L.MAX_KEY:
+            assert all((a.locator.role, a.locator.name, a.kind) in labeled for a in cand), s.state_id
+
+
 # ───────────── 검색 설정 ─────────────
 def test_search_default_unchanged_and_lex():
     docs = ["주문 취소하기", "주문 목록 보기", "상품 검색하기", "Confirm cancel"]
@@ -239,7 +281,12 @@ def test_search_llm_paths():
     # 파서
     assert parse_rewrite('{"ko": ["a b", "a b"], "en": ["x"]}') == ["a b", "x"]
     assert parse_rerank('{"pick": 3}', 5) == 3
-    for bad in ('{"pick": 9}', '{"x": 1}'):
+    try:
+        parse_rewrite('{"ko": "주문 취소하기"}')                # 문자열이면 글자 하나씩 질의가 되면 안 됨
+        raise AssertionError("ValueError 기대")
+    except ValueError:
+        pass
+    for bad in ('{"pick": 9}', '{"x": 1}', '{"pick": Infinity}', '{"pick": null}'):
         try:
             parse_rerank(bad, 5)
             raise AssertionError(bad)

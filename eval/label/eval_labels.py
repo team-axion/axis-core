@@ -97,7 +97,7 @@ def main(argv=None) -> int:
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text("".join(json.dumps({"state": gv.states[l.state_id].url_template + " " + gv.states[l.state_id].ui.key(),
                                              "title": gv.states[l.state_id].title[:60],
-                                             "action": (gv.actions[l.action_id].locator.role + ":" + str(gv.actions[l.action_id].locator.name))
+                                             "action": f"{gv.actions[l.action_id].locator.role}:{gv.actions[l.action_id].locator.name}"
                                              if l.action_id else None, "kind": l.kind, "lang": l.lang, "text": l.text},
                                             ensure_ascii=False) + "\n" for l in labels), encoding="utf-8")
         for name, (g, has_manual) in configs_for(site, gv, lo).items():
