@@ -21,7 +21,7 @@ from urllib.parse import urlparse
 TASK_DIR = Path(__file__).resolve().parent / "tasks"
 VARIANTS = ("canonical", "colloquial", "formal", "typo", "ambiguous")
 EXPECTED = ("reachable", "unreachable", "needs-confirmation")
-SPLITS = ("dev", "test", "showcase")
+SPLITS = ("dev", "test", "showcase", "extra")   # extra = 한국어 UI 판(eval/ko_tasks.py), 헤드라인과 따로
 
 
 def load_tasks(paths: Optional[Iterable[Path]] = None) -> list[dict]:

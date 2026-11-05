@@ -139,3 +139,11 @@
 3. **rerank 평가용 디스크 캐시는 `SearchConfig.cache_dir`(기본 None)로만 켠다**: 서버 기본(`python -m axis.serve`)은 그대로 LLM 0회, 캐시 없음(사용자 요청문을 디스크에 안 남김). 평가 하네스만 `--search rerank --llm-cache DIR`로 켠다.
 4. **DEV 결과로 rerank 방식 = `rerank-reject`** (규칙 1 그대로): DEV 50 에피소드에서 S0+L+R(rerank) 30/50 = 60%, S0+L+RR(rerank-reject) 35/50 = 70%. 라벨 없는 쪽도 같은 방향(S0+R 32/50, S0+RR 38/50). 위험 클릭은 전부 0이라 둘째 기준은 안 씀. 그래서 TEST의 "S0+L+R"과 절제 "S0+R"은 rerank-reject로 돌린다(`RR_MODE=rerank-reject bash eval/rq_runs.sh test`). 결과 `results/rq1-dev/compare.md`.
    - 참고(선택에 안 씀): DEV에서 S0+L은 S0와 거의 같다(30 vs 31/50). LLM 라벨을 더해도 안내 성공은 안 오른다는 labeler.md 예측과 같은 방향.
+5. **RQ2 노이즈 설계**: 같은 픽스처 지도(mini-admin rev3, shop-site)에 seed 고정 노이즈를 넣은 사본(`eval/variants.py`, `eval/scratch/maps/`, git 무시 — 같은 명령이면 같은 지도)으로 S0(LLM 0회)만 돌린다. 종류: 전이 행동 지우기(10/25/50%), 수동 라벨 지우기(25/50/75/100%), 상태 합치기(10/25/50%, BFS 부모에), 라벨 만드는 방법(heuristic / heur+llm / heur+manual / heur+manual+llm). 비율마다 seed 3개. 조정이 없는 실험이라 DEV+TEST 45과제 전부를 쓴다.
+   - 상태 합치기는 실제 빌더 실패(shop `/pages/*`처럼 다른 화면을 한 상태로 봄)를 흉내 낸 합성 노이즈다. 합쳐진 화면은 부모의 url_template를 갖게 돼서 where_am_i가 그 화면을 '지도 밖'으로 볼 수 있다(실제 합침보다 가혹할 수 있음) [판단].
+   - `models.derive_edge_delete`는 지운 행동을 가리키는 `reverse_action_id`를 안 지워서 검증 오류(E_DANGLING_REVERSE)가 남는다(mini-admin 25%에서 2개, 실측). 스키마 파일은 안 고치고 `eval/variants.edge_drop`에서 같은 뽑기 + reverse 정리로 썼다. **스키마 담당 확인 필요**.
+   - 노이즈 사본의 manifest.builder.config는 원본 config에 `noise`를 더한다(derive_edge_delete처럼 config를 갈아 쓰면 block_regex가 사라져 /verify 위험 규칙이 바뀜).
+6. **낡은 지도(stale) 실험은 기존 바뀐 판(`tests/fixtures/mini_admin_variants`: rename/shift/drop_orders)을 그대로 쓴다**. '영향받는 과제'는 결과를 보기 전에 바뀐 판 정의(EDITS)에서 옛 이름/사라진 URL로 정했다(`eval/rq2.CHANGED`). 게이트는 `axis.pipeline.gate.replay_routes`를 원래 지도 사본에 부른다(validation/에 쓰기 때문에 원본 지도는 안 건드림).
+7. **한국어 UI 스트레스 픽스처를 extra split으로 추가** (`tests/fixtures/mini_admin_ko.py`, `eval/tasks/mini_admin_ko.jsonl`, `eval/maps/mini-admin-ko/`). 응답 HTML의 보이는 글자/aria-label만 사전으로 바꾸고 URL/동작/위험 요청은 같다. 과제는 mini_admin 과제를 기계 변환(요청문 그대로, 정답 이름 정규식/pick/ui/map_goal만 같은 사전으로), 수동 라벨도 같은 스펙을 이름만 번역(라벨 문장 그대로). 빌더 설정은 mini-admin 지도와 같게(depth 2, loads 3, explore_search, delay 0).
+   - 이유: 지금 픽스처는 UI가 영어라 한국어 요청과 짝짓기가 S1(LLM 번역)에 유리하고 S0 BM25(행동 이름 문서가 영어)에 불리할 수 있다. 헤드라인 TEST와 섞지 않고 따로 보고한다.
+   - 한계: 같은 사이트 구조의 번역판일 뿐이다(실제 한국 사이트의 복잡도/요소 수는 아님). 사전은 내가 썼다.

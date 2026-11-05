@@ -1,0 +1,104 @@
+{
+ "version_id": "mini-admin-ko-20261105-18ba9c",
+ "build_status": "ok",
+ "wall_s": 56.29,
+ "clicks": 31,
+ "page_loads": 68,
+ "goto_loads": 48,
+ "open_pages_at_end": 1,
+ "cap_hits": [],
+ "counters": {
+  "prefetch_rules_neutralized": 0,
+  "volatile_regions": 4,
+  "clicks": 31,
+  "self_loops": 3,
+  "off_site_links": 13,
+  "popups_closed": 1,
+  "form_type": 15,
+  "search_submits": 1,
+  "inferred": 133,
+  "inplace_not_repeated": 16,
+  "form_select": 2,
+  "skipped_risky": 4,
+  "dialogs_dismissed": 1,
+  "nonget_blocked": 1,
+  "doc_requests": 68,
+  "goto_loads": 48,
+  "prefetch_requests_blocked": 0,
+  "settle_calls": 94,
+  "settle_timeouts": 0,
+  "settle_waited_ms": 50925,
+  "settle_ignored_mutations": 0
+ },
+ "volatile_regions": {
+  "s_fdbd726482": [
+   "main>region:추천"
+  ],
+  "s_04485875e0": [
+   "main>region:추천"
+  ],
+  "s_0305df6318": [
+   "main>region:추천"
+  ],
+  "s_2a3e7f1da2": [
+   "main>region:추천"
+  ]
+ },
+ "merged_states_on_final_templating": 0,
+ "duplicate_action_ids_merged": 0,
+ "variant_split_templates": [],
+ "collection_templates": [
+  "/orders/*",
+  "/search?page=*&q=*"
+ ],
+ "collection_signature_merges": 0,
+ "warnings": [],
+ "validator_errors": [],
+ "validator_warnings": [],
+ "validator_metrics": {
+  "states": 13,
+  "actions": 194,
+  "actions_by_kind": {
+   "click": 163,
+   "type": 15,
+   "submit": 14,
+   "select": 2
+  },
+  "entry_states": [
+   "s_fdbd726482"
+  ],
+  "reachable_states": 13,
+  "unreachable_states": 0,
+  "unknown_dst": 48,
+  "unknown_dst_rate": 0.2474,
+  "unknown_dst_rate_transition": 0.2712,
+  "unknown_dst_by_reason": {
+   "off_site": 13,
+   "new_tab": 13,
+   "inferred_inplace": 16,
+   "not_executed_risky": 6
+  },
+  "unknown_dst_rate_excl_offsite": 0.1934,
+  "coverage_loss": {
+   "post_navigation": 0,
+   "robots": 0
+  },
+  "in_place_actions": 31,
+  "inferred_actions(observed_n=0)": 166,
+  "risk": {
+   "yes": 5,
+   "no": 188,
+   "unknown": 1
+  },
+  "param_slot_actions": 26,
+  "collection_item_actions": 9,
+  "states_with_volatile_regions": 4,
+  "actions_with_stability": 194,
+  "is_dag(excl. self-loops)": false,
+  "nontrivial_scc": 1,
+  "labels": 0,
+  "label_sets": [],
+  "validation_runs": 0
+ },
+ "skipped_risky_actions": 6
+}

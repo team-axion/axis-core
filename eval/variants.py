@@ -103,11 +103,13 @@ def _write(gv: M.GraphVersion, site_out: Path, states, actions, labels, noise: d
 
 
 def edge_drop(gv: M.GraphVersion, rate: float, seed: int):
-    """models.derive_edge_delete와 같은 뽑기/정리."""
+    """models.derive_edge_delete와 같은 뽑기/정리 + reverse_action_id도 정리(derive_edge_delete는 안 해서
+    E_DANGLING_REVERSE 검증 오류가 남음, 2026-11-06 실측)."""
     rng = random.Random(seed)
     cands = sorted(a.action_id for a in gv.action_list if not a.in_place)
     drop = set(rng.sample(cands, round(len(cands) * rate)))
-    actions = [a.model_copy(update={"requires": [q for q in a.requires if q not in drop]})
+    actions = [a.model_copy(update={"requires": [q for q in a.requires if q not in drop],
+                                    "reverse_action_id": None if a.reverse_action_id in drop else a.reverse_action_id})
                for a in gv.action_list if a.action_id not in drop]
     labels = [lb for lb in gv.labels if lb.action_id not in drop]
     return list(gv.state_list), actions, labels, {"dropped_actions": len(drop), "of": len(cands)}
@@ -163,7 +165,9 @@ def state_merge(gv: M.GraphVersion, rate: float, seed: int):
         seen.add(aid)
         new_id[a.action_id] = aid
         actions.append(a.model_copy(update={"action_id": aid, "src_state": src, "dst_state": dst}))
-    actions = [a.model_copy(update={"requires": [new_id[q] for q in a.requires if new_id.get(q)]}) for a in actions]
+    actions = [a.model_copy(update={"requires": [new_id[q] for q in a.requires if new_id.get(q)],
+                                    "reverse_action_id": new_id.get(a.reverse_action_id) if a.reverse_action_id else None})
+               for a in actions]
     labels, lseen = [], set()
     for lb in gv.labels:
         aid = new_id.get(lb.action_id) if lb.action_id else None
