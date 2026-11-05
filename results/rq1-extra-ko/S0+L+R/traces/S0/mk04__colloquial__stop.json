@@ -1,0 +1,103 @@
+{
+ "task": "mk04",
+ "site": "mini-admin-ko",
+ "split": "extra",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "colloquial",
+ "request": "관리자한테 물어보고 싶은데 어디로 가?",
+ "system": "S0",
+ "mode": "stop",
+ "success": true,
+ "end": "gold_state_reached",
+ "actions": 1,
+ "turns": 1,
+ "highlights": 1,
+ "wrong_highlights": 0,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 432.0,
+ "turn_ms": [],
+ "llm_calls": 1,
+ "prompt_tokens": 222,
+ "completion_tokens": 7,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": 1,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 432.0,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "guide",
+     "pos": "0",
+     "n": "1",
+     "hl": "1",
+     "rect": "410,12,63,40",
+     "href": "http://127.0.0.1:55265/",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 192.2,
+     "tokens_in": 222,
+     "tokens_out": 7,
+     "cached": 0,
+     "errors": 0
+    }
+   },
+   "el": {
+    "role": "link",
+    "name": "도움말"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  }
+ ],
+ "candidates": [
+  [
+   "s_cdc8b9d7fb",
+   null
+  ],
+  [
+   "s_fdbd726482",
+   null
+  ],
+  [
+   "s_3f661ede35",
+   null
+  ],
+  [
+   null,
+   "a_af00d9fe09"
+  ],
+  [
+   "s_fa85aea0ad",
+   null
+  ]
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/help"
+  ]
+ ],
+ "wall_s": 0.74
+}

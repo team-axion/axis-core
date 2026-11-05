@@ -1,0 +1,91 @@
+{
+ "task": "mk03",
+ "site": "mini-admin-ko",
+ "split": "extra",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "typo",
+ "request": "이메일 주소 바꾸는 화멘",
+ "system": "S0",
+ "mode": "stop",
+ "success": true,
+ "end": "gold_state_reached",
+ "actions": 1,
+ "turns": 1,
+ "highlights": 1,
+ "wrong_highlights": 0,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 427.3,
+ "turn_ms": [],
+ "llm_calls": 1,
+ "prompt_tokens": 146,
+ "completion_tokens": 7,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": 2,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 427.3,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "guide",
+     "pos": "0",
+     "n": "2",
+     "hl": "1",
+     "rect": "358,12,50,40",
+     "href": "http://127.0.0.1:55265/",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 195.0,
+     "tokens_in": 146,
+     "tokens_out": 7,
+     "cached": 0,
+     "errors": 0
+    }
+   },
+   "el": {
+    "role": "link",
+    "name": "설정"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  }
+ ],
+ "candidates": [
+  [
+   null,
+   "a_635a5b0b30"
+  ],
+  [
+   "s_71e895822d",
+   null
+  ]
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/settings"
+  ]
+ ],
+ "wall_s": 0.73
+}

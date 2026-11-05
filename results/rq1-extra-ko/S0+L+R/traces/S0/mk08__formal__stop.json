@@ -1,0 +1,99 @@
+{
+ "task": "mk08",
+ "site": "mini-admin-ko",
+ "split": "extra",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "formal",
+ "request": "미처리 주문만 필터링해서 보고 싶습니다",
+ "system": "S0",
+ "mode": "stop",
+ "success": true,
+ "end": "gold_state_reached",
+ "actions": 1,
+ "turns": 1,
+ "highlights": 1,
+ "wrong_highlights": 0,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 434.7,
+ "turn_ms": [],
+ "llm_calls": 1,
+ "prompt_tokens": 227,
+ "completion_tokens": 7,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": 1,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 434.7,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "guide",
+     "pos": "0",
+     "n": "1",
+     "hl": "1",
+     "rect": "690,157,114,40",
+     "href": "http://127.0.0.1:55266/",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 201.4,
+     "tokens_in": 227,
+     "tokens_out": 7,
+     "cached": 0,
+     "errors": 0
+    }
+   },
+   "el": {
+    "role": "button",
+    "name": "필터 열기"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  }
+ ],
+ "candidates": [
+  [
+   "s_2a3e7f1da2",
+   null
+  ],
+  [
+   null,
+   "a_91df1b3922"
+  ],
+  [
+   null,
+   "a_49f57b023e"
+  ],
+  [
+   null,
+   "a_a7d9e66599"
+  ],
+  [
+   null,
+   "a_1c6127661e"
+  ]
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ]
+ ],
+ "wall_s": 0.75
+}
