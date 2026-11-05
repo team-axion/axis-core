@@ -7,16 +7,19 @@ POST /plan    {site, query, current?: {url, ui, signature}, session_id?, client?
 POST /where   {site, snapshot: {url, ui, signature}, expected_state?}
 POST /replan  {site, current, goal: {state_id | action_id}, session_id?}
 POST /event   {session_id, step: {StepEvent 필드}, note?}
+POST /session, /session/{state,choose,check,confirm,pick,event,end}   위젯 세션 API (axis/serve/guide.py)
 응답마다 latency_ms(서버 안 시간)와 llm_calls=0.
+/plan /where /replan은 상태 없는 도구용 API로 남긴다(locator 포함). 위젯은 /session/*만 쓴다(docs/security.md).
+모든 요청은 IP별 토큰 버킷 + 본문 크기 제한 + POST는 JSON만(axis/serve/limits.py).
 """
 from __future__ import annotations
 
+import json
 import logging
 import time
 import uuid
 from pathlib import Path
 from typing import Any, Optional
-from urllib.parse import urljoin
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -25,14 +28,18 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from axis.build._paths import ROOT, models as M
+from axis.serve import guide
 from axis.serve.events import EventLog
-from axis.serve.store import SiteMap, load_all, locate, make_plan, plan_for_query
+from axis.serve.limits import Limits
+from axis.serve.session import Sessions
+from axis.serve.store import SiteMap, entry_url, load_all, locate, make_plan, plan_for_query, plan_src
 
 log = logging.getLogger("axis.serve")
 WIDGET = ROOT / "widget" / "axis-widget.js"
 OBSERVER = ROOT / "observer" / "observer.js"
 DEMO = ROOT / "demo"
-# 로컬 페이지(운영자 모드)와 확장(백그라운드 fetch)만 허용
+# 기본 CORS: 로컬 페이지(운영자 모드)와 확장(백그라운드 fetch)만. --cors로 바꾼다
+MAX_NOTE = 4096   # StepEvent.note JSON 최대 글자 수
 ORIGINS = r"^(https?://(127\.0\.0\.1|localhost)(:\d+)?|chrome-extension://[a-p]{32})$"
 
 
@@ -74,13 +81,19 @@ def ms(t0: float) -> float:
     return round((time.perf_counter() - t0) * 1000, 2)
 
 
-def create_app(maps_root: Path = ROOT / "maps", db_path: Path = ROOT / "axis.db") -> FastAPI:
+def create_app(maps_root: Path = ROOT / "maps", db_path: Path = ROOT / "axis.db", *, cors: str = ORIGINS,
+               rate: float = 50.0, burst: int = 200, max_body: int = 256 * 1024,
+               sessions: Optional[Sessions] = None) -> FastAPI:
     t0 = time.perf_counter()
     sites = load_all(maps_root)
     events = EventLog(db_path)
+    sessions = sessions or Sessions()
     log.info("loaded %d maps in %.1f ms: %s", len(sites), ms(t0), {k: v.gv.manifest.version_id for k, v in sites.items()})
     app = FastAPI(title="AXIS demo server v0")
-    app.add_middleware(CORSMiddleware, allow_origin_regex=ORIGINS, allow_methods=["*"], allow_headers=["*"])
+    # 나중에 넣은 미들웨어가 바깥. Limits가 CORS 안쪽이라 429/413/415에도 CORS 헤더가 붙는다
+    app.add_middleware(Limits, max_body=max_body, rate=rate, burst=burst)
+    app.add_middleware(CORSMiddleware, allow_origin_regex=cors, allow_methods=["GET", "POST"],
+                       allow_headers=["content-type"])
 
     @app.middleware("http")
     async def timing(request: Request, call_next):
@@ -92,7 +105,7 @@ def create_app(maps_root: Path = ROOT / "maps", db_path: Path = ROOT / "axis.db"
             log.info("%s %s %.1f ms", request.method, request.url.path, ms(t))
         return resp
 
-    app.state.sites, app.state.events = sites, events
+    app.state.sites, app.state.events, app.state.sessions = sites, events, sessions
 
     def site(sid: str) -> SiteMap:
         if sid not in sites:
@@ -101,16 +114,6 @@ def create_app(maps_root: Path = ROOT / "maps", db_path: Path = ROOT / "axis.db"
 
     def where(sm: SiteMap, snap: Optional[Snapshot], expected: Optional[str] = None) -> Optional[dict]:
         return locate(sm, snap.model_dump(), expected) if snap else None
-
-    def plan_src(sm: SiteMap, loc: Optional[dict]) -> tuple[str, bool]:
-        """현재 상태를 알면 거기서, 모르면(지도 밖/관측 없음) entry에서. 두 번째 값 = entry로 바꿨나."""
-        if loc and loc["state_id"] and loc["verdict"] != "different":
-            return loc["state_id"], False
-        return sm.entry, True
-
-    def entry_url(sm: SiteMap) -> str:
-        s = sm.gv.states[sm.entry]
-        return urljoin(sm.gv.manifest.base_url + "/", (s.sample_urls or [s.url_template])[0])
 
     @app.get("/health")
     def health():
@@ -123,37 +126,41 @@ def create_app(maps_root: Path = ROOT / "maps", db_path: Path = ROOT / "axis.db"
                     "label_sets": {n: m.producer for n, m in v.gv.label_sets.items()}, "entry": v.entry,
                     "docs": len(v.docs)} for k, v in sites.items()}
 
-    @app.post("/plan")
-    def plan(req: PlanReq):
+    def run_plan(site_id: str, query: str, current: Optional[Snapshot], client: str, k: int,
+                 session_id: Optional[str], lang: str = "ko") -> dict:
         t = time.perf_counter()
-        sm = site(req.site)
+        sm = site(site_id)
         tl = time.perf_counter()
-        loc = where(sm, req.current)
+        loc = where(sm, current)
         locate_ms = ms(tl)
         src, from_entry = plan_src(sm, loc)
-        cands, chosen, p, lat = plan_for_query(sm, req.query, src, req.k)
-        sid = req.session_id or uuid.uuid4().hex[:16]
+        cands, chosen, p, lat = plan_for_query(sm, query, src, k, lang)
+        sid = session_id or uuid.uuid4().hex[:16]
         c = cands[chosen] if chosen is not None else None
         events.session(M.GuideSession(
-            session_id=sid, started_at=M.utcnow(), site=req.site, version_id=sm.gv.manifest.version_id,
+            session_id=sid, started_at=M.utcnow(), site=site_id, version_id=sm.gv.manifest.version_id,
             label_set=(c or {}).get("label_set") or "+".join(sorted(sm.gv.label_sets)), mode="map",
-            client=req.client if req.client in ("widget", "extension", "simulator") else "widget", query=req.query,
+            client=client if client in ("widget", "extension", "simulator") else "widget", query=query,
             goal_label_id=(c or {}).get("label_id"), goal_state_id=c["goal"]["state_id"] if c else None,
             goal_action_id=c["goal"]["action_id"] if c else None, goal_rank=chosen + 1 if c else None))
         latency = {"locate_ms": locate_ms, **lat, "llm_ms": 0.0, "total_ms": ms(t)}
         events.step(sid, {"expected_state": None, "observed_state": loc and loc["state_id"],
-                          "observed_skeleton": req.current.signature.get("skeleton_hash") if req.current else None,
+                          "observed_skeleton": current.signature.get("skeleton_hash") if current else None,
                           "locate_verdict": loc["verdict"] if loc else "none", "locate_score": loc and loc["score"],
                           "action_id": p["steps"][0]["action_id"] if p and p["steps"] else None,
                           "outcome": "ok" if p else "fallback",
                           "latency": {k: v for k, v in latency.items() if k in M.Latency.model_fields}},
-                    {"event": "plan", "query": req.query, "n_candidates": len(cands), "chosen": chosen,
+                    {"event": "plan", "query": query, "n_candidates": len(cands), "chosen": chosen,
                      "n_steps": len(p["steps"]) if p else None, "from_entry": from_entry})
-        log.info("plan site=%s q=%r chosen=%s steps=%s latency=%s", req.site, req.query, chosen,
+        log.info("plan site=%s q=%r chosen=%s steps=%s latency=%s", site_id, query, chosen,
                  len(p["steps"]) if p else None, latency)
-        return {"session_id": sid, "site": req.site, "version_id": sm.gv.manifest.version_id, "current": loc,
+        return {"session_id": sid, "site": site_id, "version_id": sm.gv.manifest.version_id, "current": loc,
                 "src": src, "from_entry": from_entry, "entry_url": entry_url(sm), "candidates": cands,
                 "chosen": chosen, "plan": p, "latency_ms": latency, "llm_calls": 0}
+
+    @app.post("/plan")
+    def plan(req: PlanReq):
+        return run_plan(req.site, req.query, req.current, req.client, req.k, req.session_id)
 
     @app.post("/where")
     def where_ep(req: WhereReq):
@@ -186,17 +193,23 @@ def create_app(maps_root: Path = ROOT / "maps", db_path: Path = ROOT / "axis.db"
         return {"current": loc, "src": src, "from_entry": from_entry, "entry_url": entry_url(sm), "plan": p,
                 "latency_ms": latency, "llm_calls": 0}
 
+    def log_event(sid: str, step: dict, note: Optional[dict]) -> int:
+        if note and len(json.dumps(note, ensure_ascii=False)) > MAX_NOTE:   # DB가 끝없이 커지지 않게
+            raise HTTPException(413, f"note over {MAX_NOTE} chars")
+        fields = {k: v for k, v in step.items() if k in M.StepEvent.model_fields
+                  and k not in ("session_id", "step_idx", "ts", "note")}
+        try:
+            return events.step(sid, fields, note)
+        except Exception as e:  # noqa: BLE001  (잘못된 enum 값 등)
+            raise HTTPException(422, str(e)[:300])
+
     @app.post("/event")
     def event(req: EventReq):
         if not events.has_session(req.session_id):
             raise HTTPException(404, "unknown session")
-        fields = {k: v for k, v in req.step.items() if k in M.StepEvent.model_fields
-                  and k not in ("session_id", "step_idx", "ts", "note")}
-        try:
-            idx = events.step(req.session_id, fields, req.note)
-        except Exception as e:  # noqa: BLE001  (잘못된 enum 값 등)
-            raise HTTPException(422, str(e)[:300])
-        return {"ok": True, "step_idx": idx}
+        return {"ok": True, "step_idx": log_event(req.session_id, req.step, req.note)}
+
+    app.include_router(guide.router(sites, events, sessions, run_plan, log_event))
 
     def js(p: Path) -> FileResponse:
         return FileResponse(p, media_type="text/javascript; charset=utf-8", headers={"Cache-Control": "no-store"})

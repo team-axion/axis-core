@@ -1,0 +1,128 @@
+# 위젯/서버 보안 (feat/widget-hardening, 2026-11-06)
+
+코드: `axis/serve/session.py`(세션/토큰/nonce/decide), `axis/serve/guide.py`(`/session/*`), `axis/serve/limits.py`(요청 제한),
+`widget/axis-widget.js`, `extension/{cs,background}.js`. 테스트: `python -m tests.test_security`(8개), `python -m tests.test_widget_polish`(3개).
+표시: [측정] 실제로 돌려 본 것, [판단] 설계 판단, [추론] 안 재 본 것.
+
+## 1. 고친 구멍 한 줄 요약
+
+예전에는 안내 진행 상태(경로, 단계 번호, `confirm`, 확인했는지)가 페이지 `sessionStorage`에 있었다. 페이지가 그 값을 고쳐 `confirm=false`인
+경로를 넣으면 위젯이 확인 창 없이 되돌릴 수 없는 버튼에 테두리를 그렸다(`docs/demo.md` §6 알려진 한계 1).
+지금은:
+
+- **상태는 서버 세션**(메모리)에 있다. 위젯 저장소에는 불투명한 토큰 하나(`v1.<session_id>.<HMAC-SHA256>`)만 둔다. 운영자 모드는 `sessionStorage`,
+  확장 모드는 백그라운드의 `chrome.storage.session`(탭별, 페이지에서 안 보임).
+- 다음 단계는 **서버가 정한다**(`/session/check` = where + 진행 판정 + 재경로). 위젯의 `decide`는 서버로 옮겼다.
+- **확인 전에는 locator를 안 준다.** 지금 단계가 `confirm`이고 (경로 판 rev, 단계 pos)가 확인되지 않았으면 응답 `phase=confirm`, `step.locator=null`,
+  미리보기 `plan.steps[*].locator`도 전부 null. 대신 짧게 사는(120초) 1회용 nonce를 준다.
+- 확인은 확인 창 **"버튼 위치 보기"의 진짜 사용자 클릭(`isTrusted`)**에서만 `/session/confirm {token, nonce}`으로 보낸다. 서버는 nonce가 지금 (rev, pos)의
+  것이고 안 썼고 안 지났을 때만 확인을 기록하고, 그다음부터 locator를 준다. 경로가 바뀌면(rev+1) 확인도 사라진다.
+
+## 2. 위협 모델
+
+지키려는 것: (A1) 되돌릴 수 없는 단계 앞의 확인(사람이 알고 누르게), (A2) 사용자 요청문/고른 행 이름이 페이지에 새지 않음,
+(A3) 위젯이 페이지 요소를 대신 누르지 않음(예전부터, e2e 정적 검사), (A4) 서버 가용성.
+
+| 공격자 | 할 수 있는 것 | 운영자 모드(메인 월드) | 확장 모드(격리 월드) |
+|---|---|---|---|
+| T1 적대적 호스트 페이지 | DOM 전부, 페이지 JS realm, 같은 출처 저장소, 서버로 fetch(CORS 허용 출처면) | **일부만** 막음(§4) | 막음(§3), 단 DoS/가짜 화면은 못 막음 |
+| T2 호스트의 XSS/서드파티 스크립트 | T1과 같음(같은 realm) | T1과 같음 | T1과 같음 |
+| T3 위조 이벤트 | `el.click()`, `dispatchEvent`, `requestSubmit()`, 체크박스 `click()` | 막음 | 막음 |
+| T4 악성 확장 / 다른 content script | 자기 격리 월드에서 DOM 접근, 가짜 이벤트. `chrome.debugger` 권한이면 진짜 입력 | 범위 밖(디버거) | 범위 밖(디버거) |
+| T5 서버 남용 | 요청 폭주, 큰 본문, 다른 사이트 페이지에서 몰래 요청, 세션 추측 | 막음(§5), 단 IP 기준 한계 | 같음 |
+
+## 3. 무엇을 막았나 (테스트 근거)
+
+| 항목 | 방법 | 근거 |
+|---|---|---|
+| 위조 저장소(예전 형식 `confirm=false` 경로) | 저장소엔 토큰만. 서버가 모르는 값이면 401 → 위젯이 버리고 닫힌 상태 | (a) 운영자: phase `closed`, 테두리 없음, 저장값 지워짐. 확장: 페이지 `sessionStorage`는 아예 안 읽음 [측정] |
+| 가짜 토큰 | HMAC-SHA256(키, session_id), `compare_digest`. 키는 프로세스 시작 때 `secrets.token_bytes(32)`(파일에 안 씀) | 세션 로직: MAC 1글자 변조/다른 키/추측한 id/JSON 쓰레기 전부 거부, API로 변조 토큰 401 [측정] |
+| 가짜 클릭으로 확인 | 위젯 리스너는 전부 `listen()` = `isTrusted`만. 확인은 "버튼 위치 보기"의 진짜 클릭 + 서버 nonce | (b) 열린 root(테스트 훅, 공격자에게 최악)에서 `click()`/`MouseEvent`/`PointerEvent`/키보드 Enter/체크 강제 → phase `confirm` 그대로, 테두리 없음, `/session/confirm` 요청 0. 그다음 진짜 클릭은 통과(양성 대조), 취소 hit 0 [측정] |
+| 토큰을 훔쳐 API로 확인 | nonce 없거나 틀리면 409, locator 안 줌 | (c) `/session/state` 응답 `step.locator=null`, `plan` locator 0개, 가짜 nonce 409, 변조 토큰 401 [측정] |
+| nonce 재사용/만료/다른 단계 | 1회용, 120초, (rev, pos)에 묶임 | 세션 로직(가짜 시계) [측정] |
+| 페이지 이동/새로고침으로 확인 건너뛰기 | 관문이 서버에 있음 | (b) 확인 창에서 새로고침 → 다시 `confirm`, 테두리 없음 [측정] |
+| 위젯 버튼/폼/Esc 가짜 이벤트 | `isTrusted`. 폼 제출은 **submit 이벤트를 안 믿음**: `form.requestSubmit()`이 만든 submit은 `isTrusted=true`라서(측정) 바로 앞(1초 안)에 진짜 Enter(입력칸)나 진짜 찾기 클릭이 있을 때만 묻는다 | (d) 가짜 FAB 클릭으로 안 열림, `requestSubmit`/submit 이벤트/버튼 `click()`/Esc → `/session` 요청 0 [측정] |
+| 체크박스 | `checkbox.click()`은 click은 가짜지만 브라우저가 내는 `change`는 `isTrusted=true`(측정). 그래서 체크는 UI일 뿐, 관문은 버튼 클릭 + nonce | (b) 결과 `forced_dom` [측정] |
+| 위젯 DOM 읽기/고치기 | shadow root **closed**(테스트 훅 `data-axis-test`/`config.test`일 때만 open), `__axisWidget.state()`도 테스트 때만 | (e) `axis-help.shadowRoot === null`, `__axisWidget.state` 없음 [측정] |
+| 페이지가 내장 함수를 먼저 바꿔 둠(운영자) | 위젯이 `addEventListener`/`removeEventListener`/`attachShadow`/`isTrusted` getter를 숨긴 about:blank iframe realm에서 꺼냄(관측기와 같은 방법, 확장에서도 항상). 가짜 이벤트 객체(`{isTrusted:true}`)는 깨끗한 getter가 TypeError → 거부 | (e) `attachShadow`/`addEventListener`를 바꿔 두고 `window.chrome={runtime:{id}}`로 확장인 척까지 한 페이지가 위젯 root/버튼을 하나도 못 얻음(`seen.shadow=[]`, `widgetListen=0`), 위젯은 closed 상태로 정상 동작(FAB 클릭 → 입력 → 미리보기) [측정] |
+| 확인 창이 다른 확인 단계로 바뀜 | 열린 창의 (rev, pos)를 기억하고 달라지면 창을 새로 그림(체크 풀림, 제목/설명 새 단계) | 코드 리뷰에서 나와 고침. 확인 단계 2개짜리 경로가 데모 지도에 없어 자동 테스트는 없음 |
+| 확장: 페이지가 토큰/상태를 봄 | 토큰은 `chrome.storage.session`(백그라운드, 탭 id 키, 탭 닫으면 지움). 위젯 전역은 격리 월드 | 확장: 메인 월드 `__axisWidget` undefined, `sessionStorage`에 위젯 키 없음(공격자가 넣은 값 그대로), 가짜 클릭 무시 + 진짜 클릭 통과 [측정] |
+| 진행 위조(페이지가 가짜 클릭으로 "다음 단계로") | 페이지 리스너도 `isTrusted`. 위치는 서버가 관측 스냅샷으로 판정 | e2e 전부 통과(진짜 클릭은 그대로 진행) [측정]. 가짜로 "건너뛴" 단계가 있어도 확인 단계 locator는 따로 묶임 [판단] |
+
+## 4. 못 막는 것 / 남은 위험 (정직하게)
+
+1. **운영자 모드에서 AXIS를 노린 스크립트**(T1/T2): 위젯이 페이지와 같은 출처/realm이라, 페이지는 `sessionStorage`의 토큰을 읽고 `/session/state`로
+   진짜 nonce를 받아 `/session/confirm`을 보낼 수 있다. 그러면 위젯은 확인 창 없이 테두리를 그린다. **(c)에서 실제로 됨: 200, locator 받음 [측정]**.
+   막은 것은 "저장값 고치기/가짜 이벤트/재사용" 같은 일반적인 조작이고, 위젯을 노린 능동 공격은 운영자 모드에서는 막을 수 없다[판단].
+   이유: 운영자 모드는 사이트 주인이 넣은 스크립트라서 사이트 = 신뢰 경계 안이다. 적대적인 사이트는 AXIS 없이도 가짜 테두리를 그리거나 사용자를 속일 수 있다.
+   더 막으려면 (a) 확인 창을 AXIS 서버 출처의 cross-origin iframe으로 띄우고 + 파티션 쿠키(CHIPS)로 iframe만 확인하게, (b) 확장 모드를 쓴다. (a)는 안 만들었다.
+2. **확장 모드 DoS/가짜 화면**: 페이지는 `<axis-help>`를 지우거나 먼저 만들어 위젯이 안 뜨게 할 수 있고, 위젯 위에 자기 요소를 덮거나 가짜 테두리를 그릴 수 있다.
+   **클릭재킹**: 페이지가 `pointer-events:none` 장식으로 위젯의 "버튼 위치 보기"를 다른 것처럼 보이게 하면 사용자의 진짜 클릭이 확인으로 기록될 수 있다
+   (체크박스 체크도 사람 손이 필요하긴 함). IntersectionObserver v2(가려짐 감지)나 최소 대기 시간은 안 넣었다.
+3. **T4**: `chrome.debugger`/`scripting` 권한을 가진 다른 확장은 진짜 입력을 만들 수 있다. 범위 밖.
+4. **상태 없는 옛 API**(`/plan`, `/where`, `/replan`, `/event`)는 도구/평가용으로 남겼다. `/plan`은 locator를 포함한 전체 경로를 준다(지도 내용일 뿐, 세션 확인과 무관).
+   `/event`는 session_id만 알면 기록을 넣을 수 있다(위젯은 이제 `/session/event` = 토큰 필요). 정리 여부는 이율원 확인.
+5. **서버 남용**: 세션 생성(`POST /session`)은 인증이 없다. 세션은 최대 2000개, 30분 유휴 만료, 꽉 차면 가장 오래 안 쓴 것부터 버림 → 폭주로 남의 세션을 밀어낼 수 있다
+   (토큰 버킷이 IP당 속도를 줄여 줄 뿐). 토큰 버킷은 `scope.client` IP 기준이고 `python -m axis.serve`는 uvicorn `proxy_headers=False`로 띄운다
+   (uvicorn 기본은 True라 127.0.0.1에서 온 요청의 `X-Forwarded-For`로 IP를 바꿔 버킷을 매번 새로 받을 수 있었다, 리뷰 지적 → 고침, (a) XFF 바꿔 10번 → 429×5 [측정]).
+   그래서 리버스 프록시 뒤에서는 모두 프록시 IP 하나가 된다. 프록시를 쓰면 `forwarded_allow_ips`를 프록시 주소로 정확히 줘야 한다.
+   DB: `POST /session`마다 `axis.db`에 2행, 이벤트 note는 4096자까지(넘으면 413, [측정]). 세션당 이벤트 수 한도는 없어서 DB는 속도 제한만큼 자랄 수 있다.
+6. **서버 재시작/여러 워커**: 세션은 프로세스 메모리에만 있다. 재시작하면 진행 중 안내는 "세션이 끝났어요"로 접힌다. 워커를 여러 개 띄우려면
+   `AXIS_SESSION_KEY`를 같게 + 세션 저장소 공유(또는 sticky)가 필요하다. 지금은 단일 프로세스 데모 기준.
+7. **페이지 리스너의 `change`**: 페이지 스크립트가 강조된 select/checkbox에 `click()`을 하면 브라우저가 낸 `change`는 진짜로 보여서 "입력 마침"으로 셀 수 있다.
+   영향은 제자리 입력 단계 하나 넘어가는 정도이고 확인 단계와는 무관[판단].
+8. 요청문은 여전히 서버 `axis.db` `sessions.query`에 저장된다(평가용, 예전과 같음). 고른 행 이름(`/session/pick`)은 메모리 세션에만 있고 DB에는 안 쓴다.
+9. 잠금은 세션별(`Guide.lock`)이라 한 세션의 무거운 재경로가 다른 세션을 막지 않는다(리뷰 지적 → 고침). 같은 세션 요청끼리는 차례로 돈다.
+10. 운영자 모드에서 깨끗한 realm은 "최선"이다. 페이지가 `document.createElement`나 `HTMLIFrameElement.prototype.contentWindow`까지 바꾸면 우회된다(관측기 report.md와 같은 한계).
+   `composedPath`, `performance.now`, `fetch`, `JSON` 등은 페이지 realm 것을 그대로 쓴다.
+
+## 5. 서버 제한 (`axis/serve/limits.py`, ASGI 미들웨어)
+
+- IP별 토큰 버킷: 기본 초당 50, 버킷 200(`--rate`, `--burst`). 넘으면 429 + `Retry-After: 1`. (a)는 rate 5/burst 5로 10번 → 200×5, 429×5 [측정].
+- 본문 크기: 기본 256 KiB(`--max-body`). `Content-Length`가 크면 바로 413, 청크 전송은 읽으면서 세다가 413 [측정 둘 다].
+  위젯 요청은 이보다 훨씬 작다: mini_admin 취소 흐름에서 가장 큰 요청이 `/session/check` 1,207 B, `/session` 1,159 B, `/session/event` 500 B [측정, 1회]. gov.uk 같은 큰 페이지는 안 쟀다. 요청 모델에도 길이 제한(query 500자, token 200자, url 4096자, k ≤ 10).
+- POST는 `application/json`만(415). JSON은 CORS preflight를 거치므로 허용 안 된 출처의 페이지는 요청을 아예 못 보낸다(text/plain·form '단순 요청' CSRF 차단) [측정: text/plain 415, evil 출처 preflight에 ACAO 없음].
+- 미들웨어 순서: Limits가 CORS 안쪽 → 429/413/415 응답에도 CORS 헤더가 붙어서 위젯이 오류를 읽는다 [측정: 429에 ACAO 있음].
+- 비밀 저장 없음: HMAC 키는 메모리 무작위(또는 `AXIS_SESSION_KEY` 환경변수), 토큰/nonce/고른 행 이름은 DB/로그에 안 씀. 서버 로그에는 요청문이 찍힌다(예전과 같음, `plan site=... q=...`).
+
+## 6. 넣는 법: CSP / SRI / CORS
+
+[측정] = `test_security` (f): 엄격한 CSP 페이지(`default-src 'self'; script-src <AXIS 서버>; connect-src <AXIS 서버>; style-src 'self'; img-src 'self' data:`)에서
+위젯이 모양 그대로(FAB `position:fixed`, 파랑) 뜨고 미리보기까지 됨, 스타일 CSP 위반 0.
+
+- **script-src**: AXIS 서버 출처를 허용 목록에 넣는다(`script-src 'self' https://axis.example`). 위젯이 `observer.js`를 같은 서버에서 `<script>`로 불러오므로 같은 출처면 된다. `'unsafe-inline'`/`'unsafe-eval'` 필요 없음.
+- **connect-src**: AXIS 서버 출처 필수. 빠지면 위젯은 뜨지만 "서버와 연결이 안 돼요"에서 멈춘다 [측정: (f) `no_connect_src` → preview 안 됨].
+- **style-src**: `'unsafe-inline'` 필요 없음. 위젯 CSS는 만든 스타일시트(`adoptedStyleSheets`), 호스트 스타일은 CSSOM(`style.setProperty`)으로 넣는다.
+  이번에 바꿨다: 예전 방식(shadow root 안 `<style>` + `setAttribute('style')`)은 `style-src 'self'`에서 막혀 위젯이 모양 없이 떴다 [측정, 고치기 전 프로브].
+  `adoptedStyleSheets`가 없는 브라우저는 `<style>`로 돌아가며 그때는 `'unsafe-inline'`이 필요하다[추론].
+- **img-src**: 아이콘이 CSS `data:` SVG라 `img-src data:`가 필요하다[추론: 막혀도 아이콘만 빠짐, 안 잼].
+- **SRI(선택)**: `<script src="https://axis.example/widget.js" data-site="..." integrity="sha384-..." crossorigin="anonymous" async></script>`.
+  해시: `openssl dgst -sha384 -binary widget/axis-widget.js | openssl base64 -A`. `crossorigin`이라 AXIS 서버 CORS에 운영자 출처가 있어야 한다.
+  [측정] 맞는 해시 → 정상, 틀린 해시 → 위젯이 안 뜸. 위젯이 동적으로 넣는 `observer.js`에는 SRI가 없다(위젯 파일에 해시를 박는 빌드 단계가 없어서). 버전마다 해시를 다시 내야 한다.
+- **CORS**: `python -m axis.serve --cors '^https://shop\.example$'`(정규식, 여러 출처는 `^(https://a\.example|https://b\.example)$`). 기본은 `127.0.0.1/localhost` 아무 포트 + `chrome-extension://`(데모용).
+  운영에서는 운영자 출처만 정확히 적는다. 쿠키/자격 증명은 안 쓴다(`allow_credentials` 끔). 허용 메서드 GET/POST, 헤더 `content-type`만.
+  데모 기본값은 같은 맥의 다른 로컬 페이지(아무 포트)도 허용하므로 그 페이지가 세션을 만들 수는 있다(토큰 없이는 남의 세션 조작 불가).
+- **확장**: `host_permissions`는 AXIS 서버 주소만, 권한은 `storage` 하나 추가. `externally_connectable` 없음 → 페이지가 백그라운드에 메시지를 못 보낸다.
+  `config.js`의 `test: true`는 자동 테스트용이다(shadow root open). 배포 확장에는 넣지 말 것.
+- iframe: 운영자 태그는 그 문서에서만 돈다. 확장은 `all_frames: false`.
+
+## 7. 독립 리뷰 (2026-11-06, security-reviewer 1회)
+
+"확인 관문 우회는 못 찾음". 지적 7개 중 고친 것: 확인 창이 다른 확인 단계로 바뀌어도 안 다시 그림(중간), 이벤트 note 크기 무제한(DB 증가), 전역 잠금,
+uvicorn이 `X-Forwarded-For`를 믿음, ASCII 아닌 토큰/nonce에 500, `window.chrome`을 꾸미면 깨끗한 realm이 꺼짐, 늦게 온 `/choose` 응답 적용, 덤으로 확인 안 된 확인 단계에 `filled`가 오면 무시.
+그대로 둔 것: 같은 경로 판 안에서 뒤로 갔다 오면 한 번 확인한 단계는 다시 안 물음(예전과 같은 동작).
+
+## 8. 다시 돌리기
+
+```
+python -m tests.test_security          # 8개, 약 30초: 세션 로직, 서버 제한, (a)-(f), 확장
+python -m tests.test_widget_polish     # 3개: data-lang=en, 길을 모르겠어요, reduced-motion + 16px/44px
+python -m tests.test_demo_e2e          # 기존 11개(테스트 훅만 붙임)
+```
+
+## 9. 이율원이 확인할 것
+
+- 운영자 모드 남은 위험(§4-1)을 데모/보고서에 어떻게 적을지. "확장 모드 권장"으로 할지, cross-origin 확인 iframe을 만들지.
+- 옛 상태 없는 API(`/plan`, `/where`, `/replan`, `/event`)를 남길지(다른 브랜치/평가 하네스가 쓰는지).
+- 기본 속도 제한(초당 50, 버킷 200)은 로컬 e2e(초당 수십 요청)가 안 걸리게 잡은 값이다. 실제 배포 값은 따로.
+- 세션 TTL 30분, nonce 120초, 최대 세션 2000개, note 4096자는 감으로 정한 값이다.
