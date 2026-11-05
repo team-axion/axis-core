@@ -1,5 +1,6 @@
 """python -m axis.serve [--maps maps] [--host 127.0.0.1] [--port 8765] [--db axis.db]
-                      [--lex base] [--label-sets a,b] [--llm-rewrite max|concat] [--llm-rerank [--llm-rerank-reject]]"""
+                       [--cors REGEX] [--rate 50 --burst 200] [--max-body 262144]
+                       [--lex base] [--label-sets a,b] [--llm-rewrite max|concat] [--llm-rerank [--llm-rerank-reject]]"""
 from __future__ import annotations
 
 import argparse
@@ -9,7 +10,7 @@ from pathlib import Path
 import uvicorn
 
 from axis.build._paths import ROOT
-from axis.serve.app import create_app
+from axis.serve.app import ORIGINS, create_app
 from axis.serve.search import LEX, SearchConfig
 
 
@@ -19,6 +20,10 @@ def main(argv=None) -> None:
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--db", default=str(ROOT / "axis.db"))
+    ap.add_argument("--cors", default=ORIGINS, help="허용할 Origin 정규식 (기본: 127.0.0.1/localhost 아무 포트 + 확장)")
+    ap.add_argument("--rate", type=float, default=50.0, help="IP별 초당 요청 수(토큰 버킷 채우는 속도)")
+    ap.add_argument("--burst", type=int, default=200, help="IP별 버킷 크기")
+    ap.add_argument("--max-body", type=int, default=256 * 1024, help="요청 본문 최대 바이트")
     ap.add_argument("--lex", default="base", choices=sorted(LEX), help="어휘 검색 설정(docs/labeler.md 측정)")
     ap.add_argument("--label-sets", help="쉼표로 쓸 라벨 세트만 고름(기본: 지도에 있는 것 전부)")
     ap.add_argument("--llm-rewrite", choices=["max", "concat"], help="LLM 질의 바꿔 쓰기(요청마다 LLM 1회)")
@@ -33,7 +38,10 @@ def main(argv=None) -> None:
                        rerank_reject=a.llm_rerank_reject, llm_url=a.llm_url, llm_model=a.llm_model,
                        llm_timeout=a.llm_timeout)
     sets = [x.strip() for x in a.label_sets.split(",") if x.strip()] if a.label_sets else None
-    uvicorn.run(create_app(Path(a.maps), Path(a.db), cfg, sets), host=a.host, port=a.port, log_level="warning")
+    uvicorn.run(create_app(Path(a.maps), Path(a.db), cors=a.cors, rate=a.rate, burst=a.burst,
+                           max_body=a.max_body, search=cfg, label_sets=sets), host=a.host, port=a.port,
+                log_level="warning",
+                proxy_headers=False)   # X-Forwarded-For로 client IP를 바꾸면 IP별 속도 제한이 무력해짐
 
 
 if __name__ == "__main__":
