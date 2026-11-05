@@ -1,0 +1,109 @@
+{
+ "task": "ma01",
+ "site": "mini-admin",
+ "split": "dev",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "typo",
+ "request": "주믄 목록 보고십어",
+ "system": "S1",
+ "mode": "stop",
+ "success": true,
+ "end": "gold_state_reached",
+ "actions": 2,
+ "turns": 2,
+ "highlights": 2,
+ "wrong_highlights": 2,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 624.7,
+ "turn_ms": [
+  702.2
+ ],
+ "llm_calls": 2,
+ "prompt_tokens": 1495,
+ "completion_tokens": 28,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 624.7,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":17}",
+      "cached": true
+     }
+    ],
+    "n_elements": 21,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "link",
+    "name": "Order 2002 - Doohickey"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "Order 2002 - Doohickey",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 674.1,
+   "url": "/orders/2002",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":11,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 17,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "link",
+    "name": "Back to orders"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "Back to orders",
+    "text": null
+   },
+   "did": "click"
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/orders/2002"
+  ],
+  [
+   "GET",
+   "/orders"
+  ]
+ ],
+ "wall_s": 0.44
+}

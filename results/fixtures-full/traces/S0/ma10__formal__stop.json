@@ -1,0 +1,217 @@
+{
+ "task": "ma10",
+ "site": "mini-admin",
+ "split": "test",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "formal",
+ "request": "검색 결과의 2페이지를 보고 싶습니다",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "action_budget",
+ "actions": 10,
+ "turns": 12,
+ "highlights": 11,
+ "wrong_highlights": 11,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 11,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 212.7,
+ "turn_ms": [],
+ "llm_calls": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": 1,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "pick",
+   "sys_ms": 212.7,
+   "url": "/search?q=widget",
+   "note": "",
+   "picked": "1"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/search?q=widget",
+   "note": "",
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1217.4,
+   "url": "/search?q=widget",
+   "note": "",
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1203.0,
+   "url": "/search?q=widget",
+   "note": "",
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1237.3,
+   "url": "/search?q=widget",
+   "note": "",
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1215.8,
+   "url": "/search?q=widget",
+   "note": "",
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1227.0,
+   "url": "/search?q=widget",
+   "note": "",
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1217.5,
+   "url": "/search?q=widget",
+   "note": "",
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1212.9,
+   "url": "/search?q=widget",
+   "note": "",
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1220.5,
+   "url": "/search?q=widget",
+   "note": "",
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1213.7,
+   "url": "/search?q=widget",
+   "note": "",
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1200.0,
+   "url": "/search?q=widget",
+   "note": "",
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null
+  }
+ ],
+ "candidates": [
+  [
+   "s_6d9328d0a9",
+   null
+  ],
+  [
+   "s_a2835be3ce",
+   null
+  ],
+  [
+   "s_b0de6b083e",
+   null
+  ]
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/search?q=widget"
+  ]
+ ],
+ "wall_s": 14.51
+}

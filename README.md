@@ -11,6 +11,7 @@
 - `tests/` 기존 AXIS 픽스처(합성 쇼핑몰, UI 페이지), 빌더용 `fixtures/mini_admin.py`, `test_ui_states.py`, `test_builder.py`
 - `axis/serve` 데모 서버 v0(FastAPI: BM25 목표 검색, plan/where/replan, StepEvent SQLite), `axis/label` 휴리스틱/수동 라벨러, `widget/axis-widget.js` 안내 위젯, `extension/` MV3 주입기, `maps/` 데모 지도(mini-admin, govuk-demo), `demo/` 시작 페이지. 설명 `docs/demo.md`
 - `docs/team-brief.md` 중간보고(11/21)까지 방향/역할/일정
+- `eval/` 평가 하네스(RQ1): 과제 50개(`eval/tasks`), S0 지도 안내 vs S1 지도 없는 LLM 안내, 스크립트 사용자, Wilson/McNemar 요약 -> `results/`. 설명 `docs/eval.md`
 - `tools/viz_map.py` 지도 시각화(슬라이드 그림 SVG/PNG, 탐색 순서, 경로 미리보기, `docs/figures/viewer.html` 뷰어). 설명 `docs/viz.md`
 
 ## 준비
@@ -31,6 +32,8 @@ python -m axis.serve                                                         # �
 python -m tests.fixtures.mini_admin --port 8000 --widget http://127.0.0.1:8765/widget.js   # 위젯 태그가 들어간 데모 사이트
 python -m tests.test_demo_e2e [--govuk]                                      # 데모 e2e 12개 (운영자 모드 + 확장 + 선택 gov.uk)
 python tools/viz_map.py all && python -m tests.test_viz                     # 지도 그림 27장 → docs/figures, 검증 12개 (docs/viz.md)
+python -m eval.run --systems S0,S1 --split all --final-click --out results/fixtures-full   # 평가(지도 vs 지도 없음, docs/eval.md)
+python -m tests.test_eval_smoke                                             # 평가 스모크 5개 (LLM 꺼져 있으면 S1 SKIP)
 ```
 `observer/test_volatile.py`는 난수 피드를 쓰는 불안정 테스트다(5번 로드 + 임계값 0.8이면 우연히 안정 판정되는 요소가 생김). 임계값/로드 횟수는 빌더에서 실사이트로 정한다.
 
@@ -38,5 +41,6 @@ python tools/viz_map.py all && python -m tests.test_viz                     # �
 - 있음: 스키마, 예제 지도, 관측기(CDP 대비 요소 재현율 99.7%, 정밀도 100%, 50페이지 측정), 안정성 헬퍼
 - 있음(v0): 빌더 `axis/build` — 로컬 픽스처 3개에서 검증 오류 0, 위험/POST 엔드포인트 hit 0, 같은 픽스처 재빌드 state/action ID Jaccard 1.0, replay 30/30. 실사이트는 sauce-demo 스모크 1회(depth 1, 상태 8, 검증 오류 0, 문서 로드 37)뿐(`docs/builder.md` §7-10에 스키마 구멍, 한계, 정할 것)
 - 있음(데모 v0, 2026-10-29): 서버 + BM25 검색(LLM 0회) + 위젯(운영자 `<script>`/확장 둘 다) + 휴리스틱·수동 한국어 라벨. mini_admin에서 "주문 취소하고 싶어" → 미리보기(되돌릴 수 없음 경고) → 단계별 테두리 → 재경로, 위젯이 누른 위험 요청 0, Enter→첫 테두리 p50 27 ms / p95 33 ms(로컬). gov.uk 쇼케이스는 확장으로 통과(`docs/demo.md` §4)
-- 없음: LLM 라벨러/목표 선택, 임베딩 검색, 지도 없는 베이스라인, 평가 하네스, 음성 입력
+- 있음(평가, 2026-11-06): 지도 없는 베이스라인(S1) + 평가 하네스. 픽스처 TEST 175 에피소드에서 S0 50% [42, 57] vs S1 74% [67, 80], S0는 LLM 0회·첫 안내 p50 220 ms, S1은 566 ms (`docs/eval.md`)
+- 없음: LLM 라벨러/목표 선택, 임베딩 검색, 음성 입력
 - 결정 기록: 관측기는 위젯/빌더 공용 JS 하나. 상세는 `schema/schema.md` §9

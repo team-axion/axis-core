@@ -1,0 +1,112 @@
+{
+ "task": "sh14",
+ "site": "shop-site",
+ "split": "dev",
+ "expected": "unreachable",
+ "naming": "direct",
+ "variant": "canonical",
+ "request": "세일 상품만 모아 보고 싶어",
+ "system": "S1",
+ "mode": "stop",
+ "success": true,
+ "end": "not_found",
+ "actions": 2,
+ "turns": 3,
+ "highlights": 2,
+ "wrong_highlights": 2,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 697.9,
+ "turn_ms": [
+  809.6,
+  612.1
+ ],
+ "llm_calls": 3,
+ "prompt_tokens": 1797,
+ "completion_tokens": 44,
+ "said_not_found": true,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "ms": 697.9,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":0,\"irreversible\":false,\"text\":\"세일\"}",
+      "cached": false
+     }
+    ],
+    "n_elements": 16,
+    "prompt_version": "s1-v2"
+   },
+   "el": {
+    "role": "searchbox",
+    "name": "Search"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "searchbox",
+    "name": "Search",
+    "text": "세일"
+   },
+   "did": "type"
+  },
+  {
+   "turn": "highlight",
+   "ms": 763.9,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":1,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 16,
+    "prompt_version": "s1-v2"
+   },
+   "el": {
+    "role": "button",
+    "name": "Search"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "Search",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "not_found",
+   "ms": 596.9,
+   "url": "/search?q=%EC%84%B8%EC%9D%BC",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"not_found\"}",
+      "cached": false
+     }
+    ],
+    "n_elements": 0,
+    "prompt_version": "s1-v2"
+   }
+  }
+ ],
+ "server_hits": [],
+ "wall_s": 2.64
+}

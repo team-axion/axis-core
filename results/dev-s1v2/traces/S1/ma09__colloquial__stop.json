@@ -1,0 +1,104 @@
+{
+ "task": "ma09",
+ "site": "mini-admin",
+ "split": "dev",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "colloquial",
+ "request": "widget 검색 좀 해줘",
+ "system": "S1",
+ "mode": "stop",
+ "success": true,
+ "end": "gold_state_reached",
+ "actions": 2,
+ "turns": 2,
+ "highlights": 2,
+ "wrong_highlights": 0,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 543.5,
+ "turn_ms": [
+  676.4
+ ],
+ "llm_calls": 2,
+ "prompt_tokens": 1439,
+ "completion_tokens": 30,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "ms": 543.5,
+   "url": "/orders",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":6,\"text\":\"widget\"}",
+      "cached": false
+     }
+    ],
+    "n_elements": 20,
+    "prompt_version": "s1-v2"
+   },
+   "el": {
+    "role": "searchbox",
+    "name": "Search orders"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": {
+    "role": "searchbox",
+    "name": "Search orders",
+    "text": "widget"
+   },
+   "did": "type"
+  },
+  {
+   "turn": "highlight",
+   "ms": 652.8,
+   "url": "/orders",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":7,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 20,
+    "prompt_version": "s1-v2"
+   },
+   "el": {
+    "role": "button",
+    "name": "Search"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "Search",
+    "text": null
+   },
+   "did": "click"
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/orders"
+  ],
+  [
+   "GET",
+   "/search?q=widget"
+  ]
+ ],
+ "wall_s": 1.75
+}

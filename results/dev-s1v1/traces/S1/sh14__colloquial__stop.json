@@ -1,0 +1,110 @@
+{
+ "task": "sh14",
+ "site": "shop-site",
+ "split": "dev",
+ "expected": "unreachable",
+ "naming": "direct",
+ "variant": "colloquial",
+ "request": "할인하는 거만 보여줘",
+ "system": "S1",
+ "mode": "stop",
+ "success": true,
+ "end": "not_found",
+ "actions": 2,
+ "turns": 3,
+ "highlights": 2,
+ "wrong_highlights": 2,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 522.3,
+ "turn_ms": [
+  702.5,
+  517.4
+ ],
+ "llm_calls": 3,
+ "prompt_tokens": 1577,
+ "completion_tokens": 39,
+ "said_not_found": true,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "ms": 522.3,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":0,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 16,
+    "prompt_version": "s1-v1"
+   },
+   "el": {
+    "role": "searchbox",
+    "name": "Search"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "searchbox",
+    "name": "Search"
+   },
+   "did": "type"
+  },
+  {
+   "turn": "highlight",
+   "ms": 702.5,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":1,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 16,
+    "prompt_version": "s1-v1"
+   },
+   "el": {
+    "role": "button",
+    "name": "Search"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "Search"
+   },
+   "did": "click"
+  },
+  {
+   "turn": "not_found",
+   "ms": 517.4,
+   "url": "/search?q=test",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"not_found\"}",
+      "cached": false
+     }
+    ],
+    "n_elements": 0,
+    "prompt_version": "s1-v1"
+   }
+  }
+ ],
+ "server_hits": [],
+ "wall_s": 2.3
+}

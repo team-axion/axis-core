@@ -1,0 +1,171 @@
+{
+ "task": "gv05",
+ "site": "govuk-demo",
+ "split": "showcase",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "canonical",
+ "request": "영국 2026 예산안 보고 싶어",
+ "system": "S1",
+ "mode": "stop",
+ "success": false,
+ "end": "not_found",
+ "actions": 4,
+ "turns": 5,
+ "highlights": 4,
+ "wrong_highlights": 4,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 847.6,
+ "turn_ms": [
+  907.6,
+  1135.6,
+  764.4,
+  2659.8
+ ],
+ "llm_calls": 5,
+ "prompt_tokens": 8342,
+ "completion_tokens": 81,
+ "said_not_found": true,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 847.6,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":36,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 87,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "combobox",
+    "name": "Search"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "combobox",
+    "name": "Search",
+    "text": null
+   },
+   "did": "select"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 854.7,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":37,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 87,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "button",
+    "name": "Search GOV.UK"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "Search GOV.UK",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1089.4,
+   "url": "/search/all?keywords=",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":37,\"text\":\"영국 2026 예산안\"}",
+      "cached": false
+     }
+    ],
+    "n_elements": 60,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "combobox",
+    "name": "Search all content on GOV.UK"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "combobox",
+    "name": "Search all content on GOV.UK",
+    "text": "영국 2026 예산안"
+   },
+   "did": "select"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 707.8,
+   "url": "/search/all?keywords=",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":38,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 60,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "button",
+    "name": "Search"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "Search",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "not_found",
+   "sys_ms": 864.4,
+   "url": "/search/all",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"not_found\"}",
+      "cached": false
+     }
+    ],
+    "n_elements": 60,
+    "prompt_version": "s1-v3"
+   }
+  }
+ ],
+ "server_hits": [],
+ "wall_s": 5.39
+}

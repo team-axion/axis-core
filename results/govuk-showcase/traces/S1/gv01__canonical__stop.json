@@ -1,0 +1,204 @@
+{
+ "task": "gv01",
+ "site": "govuk-demo",
+ "split": "showcase",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "canonical",
+ "request": "연금 얼마 받는지 알고 싶어",
+ "system": "S1",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 5,
+ "turns": 6,
+ "highlights": 5,
+ "wrong_highlights": 5,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 904.5,
+ "turn_ms": [
+  1920.1,
+  2181.4,
+  2174.3,
+  2006.2,
+  1034.8
+ ],
+ "llm_calls": 7,
+ "prompt_tokens": 11165,
+ "completion_tokens": 108,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 904.5,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":59,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 87,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "link",
+    "name": "Working, jobs and pensions"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "Working, jobs and pensions",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1149.6,
+   "url": "/browse/working",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":45,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 56,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "link",
+    "name": "Workplace and personal pensions"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "Workplace and personal pensions",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 676.6,
+   "url": "/browse/working/workplace-personal-pensions",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":46,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 59,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "link",
+    "name": "Personal pensions"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "Personal pensions",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 700.7,
+   "url": "/personal-pensions-your-rights",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":44,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 64,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "link",
+    "name": "defined contribution"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "defined contribution",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 737.9,
+   "url": "/pension-types",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":54,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 68,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "button",
+    "name": "Check how much pension you could get , Hide This Section"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "Check how much pension you could get , Hide This Section",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 975.3,
+   "url": "/pension-types",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":54,\"irreversible\":false}",
+      "cached": false
+     },
+     {
+      "text": "{\"action\":\"done\"}",
+      "cached": false
+     }
+    ],
+    "n_elements": 62,
+    "prompt_version": "s1-v3"
+   }
+  }
+ ],
+ "server_hits": [],
+ "wall_s": 10.26
+}
