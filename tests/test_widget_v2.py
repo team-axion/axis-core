@@ -153,6 +153,25 @@ def test_escape_only():
         ctx.close()
 
 
+def test_late_dialog():
+    """테두리를 그린 뒤에 뜬 창(타이머 설문)도 잡아서 '먼저 창을 닫으세요'로 바꾼다."""
+    ctx, page, _, turn = session("/", "회사 소개 보고 싶어", init="sessionStorage.setItem('hb-cookie', '1')")
+    try:
+        wait_ring(page, "footer a:nth-of-type(1)")
+        page.evaluate("""() => { const d = document.createElement('div'); d.id = 'late'; d.setAttribute('role', 'dialog');
+          d.style.cssText = 'position:fixed;left:0;right:0;bottom:0;height:300px;background:#fff;z-index:70';
+          d.innerHTML = '<p>설문에 참여해 주세요</p><button type="button" aria-label="설문 닫기">×</button>'; document.body.appendChild(d);
+          d.querySelector('button').onclick = () => d.remove(); }""")
+        wait_attr(page, "data-detour", "close")
+        out = {"ring_on_close": ring_on(page, "#late button")}
+        page.locator("#late button").click()
+        out["back"] = wait_ring(page, "footer a:nth-of-type(1)")
+        assert out["ring_on_close"] and out["back"], out
+        RESULTS["late_dialog"] = out
+    finally:
+        ctx.close()
+
+
 def test_fixed_menu_cover():
     """닫을 것 없는 고정 메뉴(퀵메뉴)가 대상을 가림: Esc 안내/우회 없이 테두리 + '일부 가려져 있어요'."""
     quick = ("sessionStorage.setItem('hb-cookie', '1'); document.addEventListener('DOMContentLoaded', () => {"
@@ -398,7 +417,7 @@ def main() -> int:
     from eval.env import Env
     CTX["env"] = Env()
     CTX["origin"] = CTX["env"].origins["hanbit-living"]
-    tests = [test_server_parts, test_cookie_close, test_consent_choose, test_consent_later_not_pointed, test_survey_dialog_return, test_escape_only, test_fixed_menu_cover,
+    tests = [test_server_parts, test_cookie_close, test_consent_choose, test_consent_later_not_pointed, test_survey_dialog_return, test_escape_only, test_late_dialog, test_fixed_menu_cover,
              test_unnamed_target, test_hover_composite, test_hover_keyboard, test_hover_direct, test_repeat_stop,
              test_gate_inline, test_gate_missing_field, test_preview_gate_badge]
     ok = 0

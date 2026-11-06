@@ -826,6 +826,7 @@
     if (occ && (isDialog(occ.layer) || isConsent(occ.layer) || findClose(occ.layer, isConsent(occ.layer)))) return startDetour(target, step, occ);
     endDetour();
     drawRing(target, step, tipFor(target, step), step.kind === 'hover' ? 'hover' : step.irreversible === 'yes' ? 'danger' : '');
+    hl.target = target;   // 단계 대상 테두리(우회/다시 열기 테두리 아님): 나중에 창이 떠서 가리면 다시 잰다(recheckCover)
     if (occ) { setTier('yellow', t('fixedCover')); host.setAttribute('data-covered', '1'); } else host.removeAttribute('data-covered');
     if (step.kind === 'hover') hoverWatch('parent', step, target);
     else if (canReopen(step) && parentFor() !== target) { drawRing2(parentFor(), 'hover'); hoverWatch('child', step, target); }
@@ -839,7 +840,7 @@
     return un ? tip + t('placeTip', un) : tip;
   }
   function drawRing(el, step, tip, cls) {
-    hl.el = el; hl.step = step;
+    hl.el = el; hl.step = step; hl.target = null;
     $('.ring').className = 'ring' + (cls ? ' ' + cls : '');
     $('.tip').textContent = tip;
     $('.ring').hidden = false; $('.tip').hidden = false;
@@ -893,7 +894,16 @@
   }
   function loop() {
     cancelAnimationFrame(timers.raf);
-    (function tick() { place(); placeRing2(); if (hl.el) timers.raf = requestAnimationFrame(tick); })();
+    (function tick() { place(); placeRing2(); recheckCover(); if (hl.el) timers.raf = requestAnimationFrame(tick); })();
+  }
+  // 테두리를 그린 뒤에 뜬 창(타이머로 뜨는 설문, data.go.kr 실측)도 잡는다: 0.3초마다 대상 가운데를 다시 hit-test
+  var lastCover = 0;
+  function recheckCover() {
+    if (!hl.el || hl.target !== hl.el || dt || S.phase !== 'guide' || host.getAttribute('data-covered') === '1') return;
+    var now = Date.now();
+    if (now - lastCover < 300) return;
+    lastCover = now;
+    if (occluder(hl.el)) { highlight(hl.el, hl.step); render(); }
   }
 
   // ───────────── v2: 가림 인식 → '먼저 창을 닫으세요' 우회 (docs/widget-v2.md §1) ─────────────
