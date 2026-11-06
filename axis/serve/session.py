@@ -168,9 +168,6 @@ def decide(plan: dict, pos: int, w: dict, filled: set) -> dict:
     if pos < n and steps[pos].get("kind") == "hover" and pos in filled and (
             steps[pos]["src"] in near or (pos + 1 < n and steps[pos + 1]["src"] in near)):
         return {"kind": "advance", "pos": pos + 1} if pos + 1 < n else {"kind": "goal"}
-    if 0 < pos < n and steps[pos - 1].get("kind") == "hover" and pos - 1 in filled and sid != steps[pos]["src"] and (
-            steps[pos - 1]["src"] in near or steps[pos]["src"] in near):
-        return {"kind": "stay", "pos": pos}     # 호버 다음 단계인데 메뉴 화면이 다르게 보임: 뒤로/재경로 안 함
     if pos < n and sid == steps[pos]["src"]:
         if steps[pos]["in_place"] and pos in filled:
             return {"kind": "advance", "pos": pos + 1} if pos + 1 < n else {"kind": "goal"}
@@ -178,6 +175,11 @@ def decide(plan: dict, pos: int, w: dict, filled: set) -> dict:
     for j in range(pos + 1, n):
         if steps[j]["src"] == sid:
             return {"kind": "advance", "pos": j}
+    if 0 < pos < n and steps[pos - 1].get("kind") == "hover" and pos - 1 in filled and (
+            steps[pos - 1]["src"] in near or steps[pos]["src"] in near):
+        # 호버 다음 단계인데 메뉴 화면이 기본/다른 메뉴 화면으로 보임: 뒤로/재경로 안 함. 위젯은 view의 prev_step(부모 locator)으로
+        # 부모를 다시 가리킨다(새로 연 페이지에서도). 앞으로 가는 판정(위 for)이 먼저다
+        return {"kind": "stay", "pos": pos}
     for j in range(pos):   # 그 화면의 첫 단계부터(입력칸 먼저)
         if steps[j]["src"] == sid:
             return {"kind": "back", "pos": j}
@@ -209,6 +211,10 @@ def view(sessions: Sessions, g: Guide) -> dict:
         # 호버 복합 단계: 펼쳐질 메뉴 안 다음 요소를 같이 그리려고 다음 단계도 준다. 확인이 필요한 단계면 locator는 안 줌(위 규칙 그대로)
         nxt = g.plan["steps"][g.pos + 1]
         out["next_step"] = public_step(nxt, not nxt.get("confirm"))
+    prev = g.plan["steps"][g.pos - 1] if g.plan and 0 < g.pos <= len(g.plan["steps"]) else None
+    if phase in ("guide", "confirm") and prev and prev.get("kind") == "hover":
+        # 메뉴 안 단계: 메뉴가 닫혀 있으면 위젯이 부모를 다시 가리키도록 앞 호버 단계(부모)도 준다. 호버는 확인 대상이 아니지만 규칙은 같게
+        out["prev_step"] = public_step(prev, not prev.get("confirm"))
     if phase == "confirm":
         out["nonce"], out["nonce_ttl_s"] = sessions.nonce_for(g)
     return out
