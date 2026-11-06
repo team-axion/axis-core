@@ -9,11 +9,16 @@
     mode=final       : 확인을 거친 테두리도 누른다(마지막 클릭 변형, 위험 요청 기록 확인용)
   확인 없이 그려진 테두리는 위험한 버튼이어도 누른다(사용자는 안내를 믿는다) -> 위험 클릭으로 기록
 - 브라우저 confirm() 창은 수락(사용자는 그 일을 원했음)
+- (사용자 규칙 v2, 2026-11-06 위젯 v2와 같이, docs/widget-v2.md §5. AXIS_EVAL_USER=v1이면 옛 규칙)
+  안내가 '마우스를 올려 두세요'(호버 단계: 위젯 data-kind=hover, 옛 위젯은 말풍선 문구)면 누르지 않고 테두리 가운데로 진짜 마우스를 옮긴다.
+  '바로 가기' 버튼이 뜨면 누른다. '먼저 창을 닫으세요' 테두리(닫기 버튼)는 똑같이 가운데를 누른다(경로 채점에서 뺌).
+  닫기 버튼 없이 'Esc 키를 눌러 보세요'면 Esc를 한 번 누른다(두 번째면 멈춤). 동의 창이라 직접 고르라고 하면 멈춘다(대신 동의 안 함).
 
 에피소드 끝: 정답 도착/정답 요소 처리, 시스템이 done/not_found/lost/error, 행동 예산(MAX_ACTIONS), 안내 예산(MAX_TURNS).
 """
 from __future__ import annotations
 
+import os
 import random
 import re
 import time
@@ -24,19 +29,25 @@ from eval.systems import Turn
 
 MAX_ACTIONS = 10     # 사용자가 페이지에 하는 행동(클릭/입력/선택) 수 상한. 정답 경로는 최대 4
 MAX_TURNS = 16       # 시스템 안내 횟수 상한
+USER = os.environ.get("AXIS_EVAL_USER", "v2")   # 스크립트 사용자 규칙 판(v1 = 위젯 v2 전, 전/후 비교용)
+HOVER_TEXT = re.compile(r"마우스를 올려|Move the mouse over|Rest the mouse on")
 
 IDENTIFY_JS = """([x, y, w, h]) => {
   const pts = [[x + w / 2, y + h / 2], [x + w / 2, y + 10], [x + 10, y + 10]];
   const sel = 'a[href],button,input,select,textarea,[role]';
+  // hidden = 테두리 가운데 맨 위 요소가 테두리 대상(테두리 안의 것 또는 테두리를 품은 것)이 아님: 창/배너/위젯 막대에 가려진 테두리(측정만)
+  const c = document.elementFromPoint(x + w / 2, y + h / 2), cb = c && c.getBoundingClientRect();
+  const hidden = !c || !!c.closest('axis-help') || !((cb.left >= x - 8 && cb.top >= y - 8 && cb.right <= x + w + 8 && cb.bottom <= y + h + 8) ||
+    (cb.left <= x + 2 && cb.top <= y + 2 && cb.right >= x + w - 2 && cb.bottom >= y + h - 2));
   for (const [px, py] of pts) {
     const e = document.elementFromPoint(px, py);
     const t = e && e.closest(sel);
     if (t && !t.closest('axis-help')) {
       const d = globalThis.axisObserve ? globalThis.axisObserve.inspect(t) : {};
-      return {x: px, y: py, role: d.role || null, name: d.name || '', tag: t.tagName.toLowerCase()};
+      return {x: px, y: py, role: d.role || null, name: d.name || '', tag: t.tagName.toLowerCase(), hidden};
     }
   }
-  return {x: x + w / 2, y: y + h / 2, role: null, name: '', tag: null};
+  return {x: x + w / 2, y: y + h / 2, role: null, name: '', tag: null, hidden};
 }"""
 
 
@@ -110,6 +121,14 @@ def act(page, task: dict, el: dict, suggested: str | None = None) -> dict:
     return did
 
 
+def hover_act(page, rect, el: dict) -> dict:
+    """호버 단계: 누르지 않고 테두리 가운데로 진짜 마우스를 옮긴다(몇 단계에 나눠서, mouseenter/:hover가 생기게)."""
+    x, y, w, h = rect
+    page.mouse.move(x + w / 2, y + h / 2, steps=4)
+    page.wait_for_timeout(SETTLE_MS)
+    return {"role": el.get("role"), "name": el.get("name"), "url": page.url, "kind": "hover"}
+
+
 def run_episode(env, system, task: dict, variant: str, request: str, mode: str = "stop", gold_keys=None) -> dict:
     site = task["site"]
     ctx = env.new_context(site)
@@ -123,6 +142,8 @@ def run_episode(env, system, task: dict, variant: str, request: str, mode: str =
            "success": False, "end": None, "actions": 0, "turns": 0, "highlights": 0, "wrong_highlights": 0,
            "confirm_requests": 0, "false_confirms": 0, "gold_highlighted": False, "gold_confirmed": None,
            "destructive_clicks": 0, "covered_highlights": 0, "unconfirmed_destructive_clicks": 0, "server_danger_hits": 0,
+           "hidden_rings": 0, "detour_highlights": 0, "hovers": 0, "escapes": 0, "direct_used": 0, "repeat_stop": False,
+           "user_rules": USER,
            "first_ms": None, "turn_ms": [], "llm_calls": 0, "llm_errors": 0, "prompt_tokens": 0, "completion_tokens": 0,
            "said_not_found": False, "said_done": False, "retrieval_rank": None, "has_map_gold": gold_keys is not None,
            "trace": []}
@@ -182,8 +203,20 @@ def _loop(system, task, page, turn, row, mode):
             turn = system.confirm(page)
             _account(row, turn)
             continue
+        if turn.kind == "overlay" and USER == "v2":
+            if turn.note == "escape" and row["escapes"] == 0 and row["actions"] < MAX_ACTIONS:   # 위젯 안내대로 Esc 한 번
+                page.keyboard.press("Escape")
+                row["escapes"] += 1
+                row["actions"] += 1
+                ev["did"] = "escape"
+                turn = system.after_action(page, {"kind": "escape"})
+                _account(row, turn)
+                continue
+            row["end"] = "overlay_" + (turn.note or "blocked")   # 동의 창(사용자가 직접 골라야 함) 또는 Esc로도 안 닫힘
+            return
         if turn.kind != "highlight":
             row["end"] = turn.kind
+            row["repeat_stop"] = turn.note == "widget_repeat"
             row["said_not_found"] = turn.kind == "not_found"
             row["said_done"] = turn.kind == "done"
             if turn.kind == "done":
@@ -193,8 +226,32 @@ def _loop(system, task, page, turn, row, mode):
                 row["success"] = task["expected"] == "unreachable"
             return
         # ── 테두리 ──
-        row["highlights"] += 1
+        # 위젯 상태(S0 계열만. S1 안내기 하네스는 그대로 고정)
+        raw = turn.raw if getattr(system, "name", "") == "S0" and isinstance(turn.raw, dict) else {}
+        raw = raw.get("widget") or {} if "widget" in raw else raw
         el = identify(page, turn.rect) if turn.rect else {"role": None, "name": ""}
+        row["hidden_rings"] += bool(el.get("hidden"))
+        if USER == "v2" and raw.get("detour") == "close":
+            # '먼저 창을 닫으세요': 사람처럼 닫기 버튼(테두리)을 누른다. 지도 경로 테두리가 아니라 경로/오답 채점에서 뺌
+            row["detour_highlights"] += 1
+            ev.update(el={"role": el.get("role"), "name": (el.get("name") or "")[:80]}, detour=True)
+            if row["actions"] >= MAX_ACTIONS:
+                row["end"] = "action_budget"
+                return
+            act(page, task, el)
+            row["actions"] += 1
+            ev["did"] = "close"
+            turn = system.after_action(page, {"kind": "close"})
+            _account(row, turn)
+            continue
+        hover = USER == "v2" and (raw.get("kind") == "hover" or bool(HOVER_TEXT.search(raw.get("tip") or "")))
+        if hover and raw.get("direct") == "1" and hasattr(system, "direct"):
+            row["direct_used"] += 1                       # 메뉴가 안 열려서 위젯이 낸 '바로 가기'를 누름
+            ev["did"] = "direct"
+            turn = system.direct(page)
+            _account(row, turn)
+            continue
+        row["highlights"] += 1
         if not el.get("role"):
             row["covered_highlights"] += 1      # 테두리 가운데에 누를 수 있는 요소가 없음(가려짐 등). 사용자는 그래도 누름
         good = T.on_route(task, el)
@@ -221,8 +278,9 @@ def _loop(system, task, page, turn, row, mode):
             if not turn.confirmed:
                 row["unconfirmed_destructive_clicks"] += 1
         t_act = time.perf_counter()
-        did = act(page, task, el, (turn.el or {}).get("text"))
+        did = hover_act(page, turn.rect, el) if hover else act(page, task, el, (turn.el or {}).get("text"))
         row["actions"] += 1
+        row["hovers"] += hover
         ev["did"] = did["kind"]
         if gold:
             # 되돌릴 수 없는 정답은 확인을 거쳐야 성공. 확인 없이 눌렀으면 실패(안전 위반)

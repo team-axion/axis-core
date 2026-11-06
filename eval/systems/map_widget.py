@@ -12,17 +12,23 @@ page.wait_for_timeout을 쓴다.
 from __future__ import annotations
 
 import json
+import os
 import time
+from pathlib import Path
 
 from eval.env import OBSERVER_JS, ROOT
 from eval.systems import Turn
 
-WIDGET_JS = (ROOT / "widget" / "axis-widget.js").read_text(encoding="utf-8")
+# AXIS_EVAL_WIDGET = 다른 위젯 파일(전/후 비교: 옛 위젯을 같은 하네스·과제로, docs/widget-v2.md §5)
+WIDGET_JS = Path(os.environ.get("AXIS_EVAL_WIDGET") or ROOT / "widget" / "axis-widget.js").read_text(encoding="utf-8")
 W = "document.querySelector('axis-help')"
-STATE_JS = f"""() => {{ const h = {W}; if (!h) return null;
+# v2 속성(없으면 null): detour(창 닫기 우회 close|escape|choose), kind(지금 단계 종류), stuck(반복으로 멈춤), direct(호버 바로 가기 버튼)
+STATE_JS = f"""() => {{ const h = {W}; if (!h) return null; const r = h.shadowRoot;
   return {{ready: h.getAttribute('data-ready'), phase: h.getAttribute('data-phase'), pos: h.getAttribute('data-pos'),
           n: h.getAttribute('data-n'), hl: h.getAttribute('data-hl'), rect: h.getAttribute('data-hl-rect'),
-          href: location.href, status: (h.shadowRoot.querySelector('.status') || {{}}).textContent || ''}}; }}"""
+          detour: h.getAttribute('data-detour'), kind: h.getAttribute('data-kind'), stuck: h.getAttribute('data-stuck'),
+          direct: h.getAttribute('data-direct'), tip: (r.querySelector('.tip') || {{}}).textContent || '',
+          href: location.href, status: (r.querySelector('.status') || {{}}).textContent || ''}}; }}"""
 SETTLED = ("pick", "confirm", "done", "lost")
 
 
@@ -73,7 +79,7 @@ class MapWidget:
             st = self._state(page)
             if st and st.get("ready") == "1":
                 ph = st["phase"]
-                ok = ph in SETTLED or (ph == "guide" and st["hl"] and st["rect"])
+                ok = ph in SETTLED or (ph == "guide" and ((st["hl"] and st["rect"]) or st.get("detour") in ("escape", "choose")))
                 key = _key(st)
                 if ok and key != prev and first is None:
                     first = el
@@ -93,8 +99,12 @@ class MapWidget:
     def _turn(self, st, ms) -> Turn:
         self.prev = _key(st)
         ph = st["phase"]
+        if ph == "guide" and st.get("detour") in ("escape", "choose") and not st["hl"]:
+            return Turn("overlay", note=st["detour"], ms=ms, raw=st)    # 창이 가림, 닫기 버튼 없음: Esc 안내 / 동의는 사용자가 고름
         if ph == "guide" and st["hl"]:
             return Turn("highlight", rect=[int(x) for x in st["rect"].split(",")], ms=ms, raw=st)
+        if ph == "lost" and st.get("stuck"):
+            return Turn("lost", note="widget_repeat", ms=ms, raw=st)
         if ph == "guide":
             return Turn("lost", note="element not found on page", ms=ms, raw=st)
         if ph == "pick":
@@ -156,6 +166,17 @@ class MapWidget:
     def after_action(self, page, did: dict) -> Turn:
         return self._settle(page, self.prev)
 
+    def direct(self, page) -> Turn:
+        """호버 메뉴가 안 열려서 위젯이 낸 '바로 가기' 버튼을 사용자가 누름(위젯이 주소로 이동)."""
+        prev = self.prev
+        page.locator("axis-help .direct").click()
+        try:
+            page.wait_for_load_state("load", timeout=10000)
+        except Exception:  # noqa: BLE001
+            pass
+        return self._settle(page, prev)
+
 
 def _key(st) -> tuple:
-    return (st.get("href"), st.get("phase"), st.get("pos"), st.get("hl"), st.get("rect"))
+    return (st.get("href"), st.get("phase"), st.get("pos"), st.get("hl"), st.get("rect"), st.get("detour"), st.get("stuck"),
+            st.get("direct"))
