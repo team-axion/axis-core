@@ -9,6 +9,7 @@
 #   bash eval/rq_runs.sh extra       # 한국어 UI 판(extra split) S0 / S0+L+R / S1 1번씩
 #   bash eval/rq_runs.sh fixes       # 지도 쪽 버그 고친 뒤 옛 TEST(오염됨) S0, S0+L+R + 낡은 지도 5판 (docs/eval.md §16)
 #   bash eval/rq_runs.sh fresh       # fresh held-out(과제 d5e460e 고정): LLM 라벨 사본, S0, S0+L+R, S1 x3 (docs/eval.md §17)
+#   bash eval/rq_runs.sh fresh-posthoc  # fresh를 본 뒤 고친 위젯 측정 버그로 S0, S0+L+R 다시(사후, 헤드라인 아님, §17.4)
 # LLM 동시 요청 <= 3 (작업자 3, 작업자마다 순차). 캐시는 각 결과 디렉터리의 cache/ (반복마다 새 캐시 = 다시 부름).
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -68,6 +69,14 @@ fresh)
   for i in 1 2 3; do
     run $FR/S1-rep$i --systems S1 $K --llm-cache $FR/S1-rep$i/cache
   done ;;
+fresh-posthoc)
+  FR=results/fresh-v2-posthoc
+  K="--tasks eval/tasks/fresh_saesol.jsonl eval/tasks/fresh_riverside.jsonl --split fresh --final-click"
+  mkdir -p $FR/S0+L+R
+  [ -d $FR/S0+L+R/cache ] || cp -r results/fresh-v2/S0+L+R/cache $FR/S0+L+R/cache   # 같은 rerank 답
+  run $FR/S0 --systems S0 $K
+  run $FR/S0+L+R --systems S0 $K --map saesol-gov=$V/llm/saesol-gov --map riverside-lib=$V/llm/riverside-lib \
+      --search $RR_MODE --llm-cache $FR/S0+L+R/cache ;;
 rq2)
   "$PY" -m eval.rq2 sweep ;;
 stale)
