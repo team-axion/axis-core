@@ -1,0 +1,90 @@
+{
+ "version_id": "datago-20261106-54452d",
+ "build_status": "partial",
+ "wall_s": 91.1,
+ "clicks": 16,
+ "page_loads": 26,
+ "goto_loads": 20,
+ "open_pages_at_end": 1,
+ "cap_hits": [
+  "max_page_loads"
+ ],
+ "counters": {
+  "prefetch_rules_neutralized": 0,
+  "clicks": 16,
+  "dialogs_dismissed": 1,
+  "self_loops": 3,
+  "nonget_blocked": 4,
+  "post_navigation_blocked": 4,
+  "off_site_links": 30,
+  "form_type": 2,
+  "inferred": 35,
+  "nav_nohref_not_repeated": 8,
+  "inplace_not_repeated": 14,
+  "skipped_risky": 12,
+  "doc_requests": 26,
+  "goto_loads": 20,
+  "prefetch_requests_blocked": 0,
+  "offsite_redirect_hops": 2,
+  "settle_calls": 38,
+  "settle_timeouts": 0,
+  "settle_waited_ms": 26756,
+  "settle_ignored_mutations": 0
+ },
+ "volatile_regions": {},
+ "merged_states_on_final_templating": 0,
+ "duplicate_action_ids_merged": 0,
+ "variant_split_templates": [],
+ "collection_templates": [],
+ "collection_signature_merges": 0,
+ "warnings": [
+  "W_OFFSITE_REDIRECT 2 redirect hop(s) left the origin (route cannot block redirects), e.g. https://sso.anyid.go.kr/sso/raon/oidc/auth?tx=20261106192923734_5000000537_eaa51474-1ee9-4135-a0ed-c"
+ ],
+ "validator_errors": [],
+ "validator_warnings": [],
+ "validator_metrics": {
+  "states": 7,
+  "actions": 289,
+  "actions_by_kind": {
+   "click": 287,
+   "type": 2
+  },
+  "entry_states": [
+   "s_2df4c4b6cd"
+  ],
+  "reachable_states": 7,
+  "unreachable_states": 0,
+  "unknown_dst": 272,
+  "unknown_dst_rate": 0.9412,
+  "unknown_dst_rate_transition": 0.9477,
+  "unknown_dst_by_reason": {
+   "click_failed": 5,
+   "off_site": 35,
+   "post_navigation": 16,
+   "not_executed_budget": 202,
+   "inferred_inplace": 14
+  },
+  "unknown_dst_rate_excl_offsite": 0.9331,
+  "coverage_loss": {
+   "post_navigation": 16,
+   "robots": 0
+  },
+  "in_place_actions": 10,
+  "inferred_actions(observed_n=0)": 273,
+  "risk": {
+   "yes": 16,
+   "no": 74,
+   "unknown": 199
+  },
+  "param_slot_actions": 13,
+  "collection_item_actions": 11,
+  "states_with_volatile_regions": 0,
+  "actions_with_stability": 289,
+  "is_dag(excl. self-loops)": true,
+  "nontrivial_scc": 0,
+  "labels": 0,
+  "label_sets": [],
+  "validation_runs": 0
+ },
+ "skipped_risky_actions": 0
+}

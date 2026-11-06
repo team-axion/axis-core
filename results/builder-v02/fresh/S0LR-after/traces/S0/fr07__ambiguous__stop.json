@@ -1,0 +1,116 @@
+{
+ "task": "fr07",
+ "site": "riverside-lib",
+ "split": "fresh",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "ambiguous",
+ "request": "파이썬 책",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 2,
+ "turns": 4,
+ "highlights": 2,
+ "wrong_highlights": 2,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 569.7,
+ "turn_ms": [
+  193.8,
+  180.4
+ ],
+ "llm_calls": 1,
+ "llm_errors": 0,
+ "prompt_tokens": 242,
+ "completion_tokens": 7,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "pick",
+   "sys_ms": 569.7,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "pick",
+     "pos": "0",
+     "n": "2",
+     "hl": null,
+     "rect": null,
+     "href": "http://127.0.0.1:64406/",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 297.9,
+     "tokens_in": 242,
+     "tokens_out": 7,
+     "cached": 1,
+     "errors": 0
+    }
+   },
+   "picked": "The Quiet River"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "The Quiet River"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/catalog/item/101",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "Back to search"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 0.0,
+   "url": "/catalog",
+   "note": ""
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/catalog/item/101"
+  ],
+  [
+   "GET",
+   "/catalog"
+  ]
+ ],
+ "wall_s": 1.35
+}

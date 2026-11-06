@@ -49,6 +49,7 @@ python -m tests.test_review_fixes                                           # �
 python -m tests.test_map_fixes                                              # 지도 쪽(S0) 버그 고친 것 회귀 10개, 약 1분 (docs/eval.md §16)
 bash eval/rq_runs.sh fixes|fresh && python -m eval.fresh_report             # 고친 뒤 옛 TEST 재측정 + fresh held-out (docs/eval.md §16-17)
 python -m eval.realsite build|run|status ... && python -m tests.test_realsite   # 실사이트 평가(예의 장치 + HAR 오프라인 재생, docs/realsite.md)
+python -m tests.test_builder_v02 && python -m eval.builder_v02 table results/builder-v02/fixtures.json   # 빌더 v0.2(href 먼저, robots RFC 9309, 관문/경계, 쿠키 배너) 전/후, docs/builder-v02.md
 ```
 `observer/test_volatile.py`는 난수 피드를 쓰는 불안정 테스트다(5번 로드 + 임계값 0.8이면 우연히 안정 판정되는 요소가 생김). 임계값/로드 횟수는 빌더에서 실사이트로 정한다.
 

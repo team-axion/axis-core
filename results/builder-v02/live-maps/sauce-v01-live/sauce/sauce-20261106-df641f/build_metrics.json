@@ -1,0 +1,88 @@
+{
+ "version_id": "sauce-20261106-df641f",
+ "build_status": "partial",
+ "wall_s": 50.93,
+ "clicks": 6,
+ "page_loads": 26,
+ "goto_loads": 8,
+ "open_pages_at_end": 1,
+ "cap_hits": [
+  "max_page_loads"
+ ],
+ "counters": {
+  "prefetch_rules_neutralized": 13,
+  "clicks": 6,
+  "prefetch_navs": 3,
+  "robots_skipped": 1,
+  "self_loops": 1,
+  "skipped_risky": 9,
+  "off_site_links": 25,
+  "form_type": 6,
+  "inferred": 18,
+  "doc_requests": 26,
+  "goto_loads": 8,
+  "prefetch_requests_blocked": 0,
+  "settle_calls": 18,
+  "settle_timeouts": 0,
+  "settle_waited_ms": 31106,
+  "settle_ignored_mutations": 13
+ },
+ "volatile_regions": {},
+ "merged_states_on_final_templating": 0,
+ "duplicate_action_ids_merged": 0,
+ "variant_split_templates": [],
+ "collection_templates": [],
+ "collection_signature_merges": 0,
+ "warnings": [
+  "W_PREFETCH_NAV /search was served by navigational-prefetch (not neutralized)",
+  "W_PREFETCH_NAV / was served by navigational-prefetch (not neutralized)",
+  "W_PREFETCH_NAV / was served by navigational-prefetch (not neutralized)"
+ ],
+ "validator_errors": [],
+ "validator_warnings": [],
+ "validator_metrics": {
+  "states": 4,
+  "actions": 117,
+  "actions_by_kind": {
+   "click": 106,
+   "type": 6,
+   "submit": 5
+  },
+  "entry_states": [
+   "s_df53cddef7"
+  ],
+  "reachable_states": 4,
+  "unreachable_states": 0,
+  "unknown_dst": 87,
+  "unknown_dst_rate": 0.7436,
+  "unknown_dst_rate_transition": 0.7838,
+  "unknown_dst_by_reason": {
+   "robots": 1,
+   "not_executed_risky": 9,
+   "not_executed_budget": 52,
+   "off_site": 25
+  },
+  "unknown_dst_rate_excl_offsite": 0.6739,
+  "coverage_loss": {
+   "post_navigation": 0,
+   "robots": 1
+  },
+  "in_place_actions": 15,
+  "inferred_actions(observed_n=0)": 111,
+  "risk": {
+   "yes": 8,
+   "no": 55,
+   "unknown": 54
+  },
+  "param_slot_actions": 7,
+  "collection_item_actions": 1,
+  "states_with_volatile_regions": 0,
+  "actions_with_stability": 117,
+  "is_dag(excl. self-loops)": false,
+  "nontrivial_scc": 1,
+  "labels": 0,
+  "label_sets": [],
+  "validation_runs": 0
+ },
+ "skipped_risky_actions": 9
+}

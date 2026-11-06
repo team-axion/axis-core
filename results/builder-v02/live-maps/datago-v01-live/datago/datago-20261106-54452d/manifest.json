@@ -1,0 +1,138 @@
+{
+  "schema_version": "axis-graph/1",
+  "version_id": "datago-20261106-54452d",
+  "site": "datago",
+  "base_url": "https://www.data.go.kr",
+  "created_at": "2026-11-06T10:30:30.199030Z",
+  "builder": {
+    "method": "click-bfs",
+    "config": {
+      "depth": 2,
+      "max_states": 20,
+      "max_clicks": 45,
+      "loads": 2,
+      "stability_threshold": 1.0,
+      "delay_ms": 1000,
+      "quiet_ms": 500,
+      "max_wait_ms": 8000,
+      "max_wall_s": 600.0,
+      "max_page_loads": 28,
+      "explore_search": false,
+      "page_budget_s": 120,
+      "hover": true,
+      "max_hovers": 4,
+      "scroll": 3,
+      "frames": true,
+      "url": "https://www.data.go.kr/",
+      "site": "datago",
+      "headless": true,
+      "block_regex": [
+        "(?:accept|reject|allow|agree|deny|decline|hide|dismiss)\\b.{0,30}\\bcookies?\\b|\\bcookies?\\b.{0,20}(?:accept|reject|settings|preferences)|쿠키.{0,10}(?:동의|허용|거부)"
+      ],
+      "respect_robots": true,
+      "robots": "loaded https://www.data.go.kr/robots.txt",
+      "block_media": true,
+      "activate": false,
+      "loads_per_page": 2,
+      "volatile_region_ratio": 0.5,
+      "slot_fixtures": {
+        "query": "test"
+      },
+      "risk_patterns": {
+        "strong": [
+          "삭제",
+          "제거",
+          "탈퇴",
+          "취소\\s*확정",
+          "주문\\s*취소",
+          "예약\\s*취소",
+          "주문하기",
+          "구매",
+          "로그아웃",
+          "송금",
+          "이체",
+          "해지",
+          "환불",
+          "전송",
+          "보내기",
+          "초기화",
+          "비우기",
+          "구독\\s*취소",
+          "\\bdelete\\b",
+          "\\bremove\\b",
+          "\\bcancel\\s+(?:(?:my|this|the|your)\\s+)?(?:order|subscription|booking|account|reservation)\\b",
+          "\\bconfirm\\b",
+          "\\bpurchase\\b",
+          "\\bbuy\\b",
+          "\\bplace\\s+(?:(?:my|your|the)\\s+)?order\\b",
+          "\\bcheck[\\s-]*out\\b",
+          "\\bsign[\\s-]*(?:out|off)\\b",
+          "\\blog[\\s-]*(?:out|off)\\b",
+          "\\bunsubscribe\\b",
+          "\\bdeactivate\\b",
+          "\\bdestroy\\b",
+          "\\berase\\b",
+          "\\bsend\\b",
+          "\\btransfer\\b",
+          "\\bclose\\s+(?:(?:my|your)\\s+)?account\\b",
+          "\\breset\\b",
+          "\\bempty\\s+(?:cart|trash)\\b",
+          "\\bwithdraw\\b",
+          "\\brevoke\\b",
+          "\\bterminate\\b",
+          "\\bdiscard\\b",
+          "\\bmove\\s+to\\s+trash\\b",
+          "구독\\s*(?:하기|신청)",
+          "\\bsubscribe\\b",
+          "\\bshare\\s+(?:my\\s+|your\\s+)?screen\\b",
+          "\\bscreen\\s*shar(?:e|ing)\\b",
+          "화면\\s*공유",
+          "원격\\s*(?:지원|제어)",
+          "(?:accept|reject|allow|agree|deny|decline|hide|dismiss)\\b.{0,30}\\bcookies?\\b|\\bcookies?\\b.{0,20}(?:accept|reject|settings|preferences)|쿠키.{0,10}(?:동의|허용|거부)"
+        ],
+        "weak": {
+          "max_name_len": 20,
+          "patterns": [
+            "결제(?!원)",
+            "제출",
+            "\\bpay(?:ment)?\\b",
+            "\\bsubmit\\b"
+          ]
+        },
+        "ok": {
+          "max_name_len": 8,
+          "patterns": [
+            "확인"
+          ]
+        },
+        "href": "(log-?out|sign-?out|log-?off|sign-?off|delete|remove|destroy|unsubscribe|unregister|withdraw|purge|cancel|clear|reset)"
+      }
+    },
+    "seed": 0,
+    "tool_version": "axis-builder/0.1.1"
+  },
+  "env": {
+    "fingerprint": "chromium/156.0.8078.4; playwright/1.64.1; python/3.12.14; ua=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36",
+    "browser": "chromium/156.0.8078.4",
+    "viewport": "1280x900",
+    "locale": "ko-KR"
+  },
+  "account_role": "anon",
+  "build_cost": {
+    "wall_s": 91.1,
+    "clicks": 16,
+    "page_loads": 26,
+    "llm_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0
+  },
+  "build_status": "partial",
+  "content_hash": "1eb8fde77490950d",
+  "counts": {
+    "states": 7,
+    "actions": 289
+  },
+  "notes": "click-BFS v0.1 depth=2; warnings=1; caps=['max_page_loads']",
+  "schema_rev": 3,
+  "parent_id": null
+}
