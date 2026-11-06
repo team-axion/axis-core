@@ -807,6 +807,8 @@ class Explorer:
             return None
         results = []
         for k in range(1 if c.kind == "el" else min(2, len(c.els))):
+            if k and self.out_of_budget():      # 묶음 두 번째 표본도 문서 상한 안에서만 (v0.1은 검사 한 번에 두 번 눌러 상한을 넘김)
+                break
             if not await self.reach(node):
                 self.warn(f"W_CANNOT_RESTORE {node.key}; skipping {c.ident[:80]}")
                 break
