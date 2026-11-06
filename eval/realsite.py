@@ -320,7 +320,7 @@ def cmd_run(a) -> int:
     workers = 1 if mode == "live" else max(1, min(3, a.workers))
     print(f"mode={mode} tasks={len(tasks)} episodes={len(jobs)} systems={systems} workers={workers} llm_up={llm_up}", flush=True)
     init = (mode, sites, env_kw, llm_cache and str(llm_cache), a.llm_cache_only)
-    t0, rows, guard = time.time(), [], None
+    t0, rows, guard, restarts = time.time(), [], None, 0
     if workers == 1:
         lock = Lock(sites[0]) if mode == "live" else None
         if lock:
@@ -342,11 +342,25 @@ def cmd_run(a) -> int:
                 lock.__exit__()
     else:
         from concurrent.futures import ProcessPoolExecutor, as_completed
-        with ProcessPoolExecutor(workers, initializer=_init, initargs=init) as ex:
-            futs = [ex.submit(_job, j) for j in jobs]
-            for i, f in enumerate(as_completed(futs)):
-                rows.append(f.result())
-                R._progress(i + 1, len(jobs), rows[-1])
+        from concurrent.futures.process import BrokenProcessPool
+        todo = list(jobs)
+        while todo:
+            done_ids = set()
+            try:
+                with ProcessPoolExecutor(workers, initializer=_init, initargs=init) as ex:
+                    futs = {ex.submit(_job, j): k for k, j in enumerate(todo)}
+                    for f in as_completed(futs):
+                        rows.append(f.result())
+                        done_ids.add(futs[f])
+                        R._progress(len(rows), len(jobs), rows[-1])
+                todo = []
+            except BrokenProcessPool:
+                # 작업자 프로세스가 갑자기 죽음(Chromium/드라이버, 2026-11-06 실측 몇 번): 끝난 행은 두고 남은 것만 새 풀에서
+                restarts += 1
+                todo = [j for k, j in enumerate(todo) if k not in done_ids]
+                print(f"[realsite] 작업자 풀 깨짐 → 남은 {len(todo)}개 다시 (재시작 {restarts})", flush=True)
+                if restarts > 2:
+                    raise
     wall = round(time.time() - t0, 1)
     for r in rows:
         r["lang"] = next(t.get("lang") for t in tasks if t["id"] == r["task"])
@@ -362,7 +376,7 @@ def cmd_run(a) -> int:
             "git": subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip(),
             "systems": systems, "sites": sites, "n_tasks": len(tasks), "n_episodes": len(rows), "workers": workers, "wall_s": wall,
             "llm_up": llm_up, "llm_model": "qwen35-9b", "s1_prompt": PROMPT_VERSION, "search": a.search,
-            "label_sets": env_kw["label_sets"], "maps": maps, "guard": guard,
+            "label_sets": env_kw["label_sets"], "maps": maps, "guard": guard, "pool_restarts": restarts,
             "map_versions": {s: (Path(maps.get(s, map_dir(s))) / "ACTIVE").read_text().strip() for s in sites}}
     slim = [{k: v for k, v in r.items() if k != "trace"} for r in rows]
     (out / "results.json").write_text(json.dumps({"meta": meta, "rows": slim}, ensure_ascii=False, indent=1), encoding="utf-8")

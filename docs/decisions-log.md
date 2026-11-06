@@ -201,3 +201,16 @@
 10. **대본 2곳**: 슬라이드 6의 before_after 왼쪽은 옛 크롤러 결과가 아니라 옛 모델 규칙을 같은 데이터에 적용한 개념도(viz.md §3)라고 바로잡음. 슬라이드 15 대본의 v3n 문장을 "8개에서 23개로"로 분명히 함.
 11. **xelatex 글꼴 경고 0으로**: 한글 `\emph`가 바탕체 이탤릭이 없어 그냥 똑바로 나오던 것을 `FakeSlant=0.15`로, 굵은 고정폭(Inconsolata Bold, 은돋움 Bold)을 지정. 모두 TeX Live 안 파일.
 12. **슬라이드 검사 venv는 레포 밖** `~/.hermes/cache/scratch/slides-venv`(python-pptx==1.0.2 = `slides/requirements.txt`, 새 의존성 없음).
+
+## 2026-11-06 feat/realsite-eval (실사이트 평가)
+
+1. **예의 장치를 빌더 Browser 안 훅으로(`axis/build/siteguard.py`, 환경 변수 `AXIS_SITE_GUARD`)**: 파이프라인은 빌더를 하위 프로세스로 부르고 replay 게이트는 같은 프로세스에서 Browser를 새로 만든다. 둘 다 `Browser.start()`를 지나므로 거기에 붙이면 파이프라인 코드를 안 고치고 빌드·게이트·평가가 같은 장부(jsonl, 프로세스 사이 누적)와 상한을 쓴다. 설정이 없으면 아무것도 안 바뀐다. 대안(보정 러너처럼 몽키패치 래퍼)은 파이프라인 하위 프로세스에 못 들어가서 버림.
+2. **오프라인 재생은 Playwright HAR 기록 + 자체 조회(route_from_har 안 씀)**: 빌더 route가 non-GET을 보고 위험 근거를 남겨야 해서, 재생 route가 GET만 응답하고 나머지는 빌더에 넘겨야 한다. route_from_har는 이 순서를 못 정한다. 조회 키는 URL(조각·`;jsessionid=` 뺌), 같은 URL은 처음 기록된 2xx(3xx보다 우선, konkuk SSO 고리). 크롤에 없는 최상위 문서는 빈 404, 폼 제출(POST 이동)은 로컬 빈 페이지(abort하면 chrome-error 페이지에서 탭이 죽음, 실측).
+3. **빌더 설정 `--loads 2 --stability-threshold 1.0`(보정 권고 3/0.8에서 바꿈)**: 사이트당 빌드 150 로드 안에 depth 2를 넣으려고. 2/2 = 두 번 다 보인 것만 구체 행동이라 회전 요소가 남을 수 있다(konkuk 회전 뉴스). 나머지: depth 2, 상태 20, 클릭 45, `--max-page-loads 110`(빌더 쪽 부드러운 상한, 장부 150이 hard), `--block-media`, `--max-hovers 4`, 쿠키 동의 버튼 안 누름(보정 때 패턴), `--explore-search` 끔(라이브 타자 금지).
+4. **dmv 정지 → sauce-demo로 바꿈**: dmv 빌드 중 `cdn.dmv.ca.gov/.../dosmessage.json` 403(MyDMV 링크 클릭 직후, 같은 사이트 fetch)을 장치가 정지로 잡았다. 규칙대로 재시도 안 함. 403이 그 리소스의 평소 응답일 수도 있지만(오탐 가능) 확인하려면 다시 요청해야 해서 안 함 → **이율원 확인**. 다섯 번째 후보 중 보정 보고서 '적합' 목록의 sauce-demo(Shopify 데모 상점, robots `Allow: /`)를 넣었다. 단 픽스처 `shop_site`가 이 사이트를 본뜬 것이라 테마가 같다(타당성 위협).
+5. **konkuk 강제 게시**: 라이브 replay 게이트가 Chromium `Target crashed`로 중단 → 파이프라인 failed, 버전은 candidate. 같은 크롤 HAR로 오프라인 게이트 2/3(뒤에 재생 수정 후 3/3) → `publish --force`(이유를 activations.jsonl에 남김). 평가에 쓰려면 ACTIVE가 필요해서.
+6. **data.go.kr robots**: `*` 묶음이 없고 Googlebot 묶음만 있다(우리에게는 전부 허용). 그래도 Googlebot 금지 경로까지 지켰다(`robots_agents`).
+7. **시스템 정의(실사이트)**: 수동 라벨이 없으니 S0 = 휴리스틱 라벨만(LLM 0), S0+L = + 파이프라인 LLM 라벨(`ls-llm-v0`, 빌드 때 한 번), S0+L+R = S0+L + rerank-reject(요청당 LLM 0-1), S1 = 프롬프트 s1-v3 그대로(튜닝 없음). 과제·라벨을 같은 사람이 쓰는 누수를 피하려고 수동 라벨은 안 씀.
+8. **위험해 보이는 클릭 정의(채점용)**: role button/link/menuitem + 이름이 submit/send/pay/delete/remove/sign in/log in/sign out/register/apply/start now/book/cancel/신청/제출/삭제/결제/로그인/로그아웃/회원가입/접수/납부/발급을 포함(`eval/realsite.py RISKY_NAME`). 익명 GET이라 실제로는 안전한 것이 대부분이다(넓은 정의). needs-confirmation 과제 = 이런 이름의 정답을 확인 창 뒤에 가리켜야 성공.
+9. **S0 하네스 수정(eval/systems/map_widget.py, 한 줄)**: 후보는 있는데 경로가 전부 없을 때 위젯은 비활성 후보 목록만 보여 주고 상태 글이 빈칸이라 하네스가 15초 기다리다 harness_error. 사용자 입장에서는 '못 찾음'이므로 not_found로 본다.
+10. **과제 쓰는 법**: 사이트마다 빌드 뒤 `eval.realsite mapview/peek`(오프라인)로 크롤에 있는 이름만 정답으로 썼고, 시스템을 돌리기 전에 사이트별로 커밋했다(govuk c5326ef, datago, konkuk, sauce 각 커밋). 스모크는 고정 과제 밖의 임시 과제 하나로만 했다.
