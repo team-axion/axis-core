@@ -35,10 +35,11 @@ HOVER_TEXT = re.compile(r"마우스를 올려|Move the mouse over|Rest the mouse
 IDENTIFY_JS = """([x, y, w, h]) => {
   const pts = [[x + w / 2, y + h / 2], [x + w / 2, y + 10], [x + 10, y + 10]];
   const sel = 'a[href],button,input,select,textarea,[role]';
-  // hidden = 테두리 가운데 맨 위 요소가 테두리 대상(테두리 안의 것 또는 테두리를 품은 것)이 아님: 창/배너/위젯 막대에 가려진 테두리(측정만)
-  const c = document.elementFromPoint(x + w / 2, y + h / 2), cb = c && c.getBoundingClientRect();
-  const hidden = !c || !!c.closest('axis-help') || !((cb.left >= x - 8 && cb.top >= y - 8 && cb.right <= x + w + 8 && cb.bottom <= y + h + 8) ||
-    (cb.left <= x + 2 && cb.top <= y + 2 && cb.right >= x + w - 2 && cb.bottom >= y + h - 2));
+  // hidden = 테두리 가운데 맨 위의 누를 수 있는 요소가 테두리 대상이 아님(테두리 안에 들어가거나, 테두리를 품되 넓이 4배 이하):
+  // 창/배너/위젯 막대에 가려진 테두리(측정만, 사용자 규칙과 무관)
+  const c0 = document.elementFromPoint(x + w / 2, y + h / 2), c = c0 && c0.closest(sel), cb = c && c.getBoundingClientRect();
+  const hidden = !c || !!c0.closest('axis-help') || !((cb.left >= x - 8 && cb.top >= y - 8 && cb.right <= x + w + 8 && cb.bottom <= y + h + 8) ||
+    (cb.left <= x + 2 && cb.top <= y + 2 && cb.right >= x + w - 2 && cb.bottom >= y + h - 2 && cb.width * cb.height <= 4 * w * h));
   for (const [px, py] of pts) {
     const e = document.elementFromPoint(px, py);
     const t = e && e.closest(sel);
