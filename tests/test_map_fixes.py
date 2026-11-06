@@ -9,6 +9,8 @@
      /verify가 안 가리킴, 맴돌기 판정(세션) 단위 테스트
  (4) 마지막 단계가 지도에 도착 화면이 없는 링크면(누르면 다른 페이지로 감) 다음 페이지에서도 '안내 끝'(예전: phase closed -> 하네스 timeout)
  (5) 검색 토큰: 한 글자 불용어('좀')를 색인 안 함(리뷰 1 L7)
+ (6) fresh 실행 뒤 찾은 측정 버그(§17.4): 펼침 메뉴 안 항목을 고른 뒤 메뉴가 닫혀 같은 버튼으로 돌아오면 data-hl-rect가 빠져
+     하네스가 timeout(riverside 'Visit' 메뉴), 후보는 있는데 갈 수 있는 것이 없으면 위젯 상태 문구가 비어 있음
 """
 from __future__ import annotations
 
@@ -173,6 +175,17 @@ def t_done_after_navigation(tmp: Path):
     assert row["end"] == "done" and "error" not in turns, (brief(row), turns)
 
 
+def t_posthoc_widget(env):
+    from eval import tasks as T
+    fr = {t["id"]: t for t in T.load_tasks([T.TASK_DIR / "fresh_riverside.jsonl"])}
+    row = episode(env, fr["fr02"])
+    noroute = episode(env, fr["fr14"], fr["fr14"]["variants"]["ambiguous"])
+    RESULTS["posthoc_widget"] = {"fr02_menu_pick": [row["end"], [e.get("turn") for e in row["trace"]]],
+                                 "fr14_no_route": [noroute["end"], noroute["trace"][-1].get("note")]}
+    assert row["end"] not in ("error", "harness_error"), RESULTS["posthoc_widget"]
+    assert noroute["end"] == "not_found", RESULTS["posthoc_widget"]
+
+
 def main() -> int:
     ok = True
     from eval.env import Env
@@ -182,7 +195,7 @@ def main() -> int:
         ok &= run(f)
     env = Env()
     try:
-        for f in (t_bar_occlusion, t_unknown_submit_e2e):
+        for f in (t_bar_occlusion, t_unknown_submit_e2e, t_posthoc_widget):
             ok &= run(f, env)
     finally:
         env.close()

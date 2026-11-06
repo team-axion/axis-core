@@ -762,7 +762,9 @@
     var r = hl.el.getBoundingClientRect(), ring = $('.ring'), tip = $('.tip');
     dockBar(r);
     var key = [r.left, r.top, r.width, r.height].join(',');
-    if (key === lastRect && !ring.hidden) return;
+    // 같은 자리여도 render()가 data-hl-rect를 지웠으면 다시 씀(항목 고르기 뒤 같은 요소로 돌아오면 테두리는 그려졌는데
+    // data-hl-rect만 없어서 하네스가 기다리다 timeout, fresh S0 8개)
+    if (key === lastRect && !ring.hidden && host.hasAttribute('data-hl-rect')) return;
     lastRect = key;
     var pad = 6;   // 테두리는 요소 바깥에 (요소를 가리지 않음)
     ring.style.left = (r.left - pad) + 'px'; ring.style.top = (r.top - pad) + 'px';
@@ -805,7 +807,8 @@
       if (my !== epoch) return;
       S.token = r.token; S.sid = r.session_id; S.result = r; S.plan = r.plan; S.rev = r.rev; S.entryUrl = r.entry_url;
       S.lat.server_ms = r.latency_ms.total_ms;
-      setStatus(r.candidates.length ? '' : t('notFound'));
+      // 후보는 있는데 여기서 갈 수 있는 것이 하나도 없으면(plan 없음) 빈 상태로 두지 않고 말해 준다(fresh fr14 '문의')
+      setStatus(!r.candidates.length ? t('notFound') : r.plan ? '' : t('chooseNoRoute'));
       S.phase = r.plan ? 'preview' : 'panel';
       render();
       S.lat.preview_ms = Math.round((performance.now() - S.lat.t_enter) * 10) / 10;
