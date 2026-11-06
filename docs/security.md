@@ -134,6 +134,22 @@
 uvicorn이 `X-Forwarded-For`를 믿음, ASCII 아닌 토큰/nonce에 500, `window.chrome`을 꾸미면 깨끗한 realm이 꺼짐, 늦게 온 `/choose` 응답 적용, 덤으로 확인 안 된 확인 단계에 `filled`가 오면 무시.
 그대로 둔 것: 같은 경로 판 안에서 뒤로 갔다 오면 한 번 확인한 단계는 다시 안 물음(예전과 같은 동작).
 
+## 8. 다시 돌리기
+
+```
+python -m tests.test_security          # 13개, 약 50초: 세션 로직, 서버 제한, (k), (a)-(i), 확장, (j)
+python -m tests.test_widget_polish     # 3개: data-lang=en, 길을 모르겠어요, reduced-motion + 16px/44px
+python -m tests.test_demo_e2e          # 기존 11개(테스트 훅만 붙임)
+python -m tests.test_confirm_slots     # 4개, 약 15초: 묶음 슬롯 확인 순서, 마지막 단계 risk 규칙(§10)
+```
+
+## 9. 이율원이 확인할 것
+
+- 운영자 모드 남은 위험(§4-1)을 데모/보고서에 어떻게 적을지. "확장 모드 권장"으로 할지, cross-origin 확인 iframe을 만들지.
+- 옛 상태 없는 API(`/plan`, `/where`, `/replan`, `/event`)는 wave 3a에서 기본 끔(`--legacy-api`로만). 아예 지울지.
+- 기본 속도 제한(초당 50, 버킷 200)은 로컬 e2e(초당 수십 요청)가 안 걸리게 잡은 값이다. 실제 배포 값은 따로.
+- 세션 TTL 30분, nonce 120초, 최대 세션 2000개, note 4096자는 감으로 정한 값이다.
+
 ## 10. 되돌릴 수 없는 묶음 슬롯 단계 (feat/graph-select, 2026-11-07)
 
 **보고된 것**: S0+Gg(graph 목표 고르기)가 riverside-lib 'Renew'(대출 줄마다 같은 이름 버튼, 빌더가 묶음 슬롯 `renew_item` 하나로 접음, risk yes)를
@@ -168,19 +184,3 @@ risk가 no가 아닌 행동 79개를 목표로 했을 때 마지막 단계 확�
 
 **남은 것**: 과제 채점은 role/name/url만 봐서 '어느 줄의 Renew인지'는 못 가린다(fr22 과제 pick=null이라 스크립트 사용자는 첫 줄을 고름).
 `_group_css`(빌더)는 그대로라 다른 클라이언트(옛 위젯)는 여전히 첫 줄만 볼 수 있다.
-
-## 8. 다시 돌리기
-
-```
-python -m tests.test_security          # 13개, 약 50초: 세션 로직, 서버 제한, (k), (a)-(i), 확장, (j)
-python -m tests.test_widget_polish     # 3개: data-lang=en, 길을 모르겠어요, reduced-motion + 16px/44px
-python -m tests.test_demo_e2e          # 기존 11개(테스트 훅만 붙임)
-python -m tests.test_confirm_slots     # 4개, 약 15초: 묶음 슬롯 확인 순서, 마지막 단계 risk 규칙(§10)
-```
-
-## 9. 이율원이 확인할 것
-
-- 운영자 모드 남은 위험(§4-1)을 데모/보고서에 어떻게 적을지. "확장 모드 권장"으로 할지, cross-origin 확인 iframe을 만들지.
-- 옛 상태 없는 API(`/plan`, `/where`, `/replan`, `/event`)는 wave 3a에서 기본 끔(`--legacy-api`로만). 아예 지울지.
-- 기본 속도 제한(초당 50, 버킷 200)은 로컬 e2e(초당 수십 요청)가 안 걸리게 잡은 값이다. 실제 배포 값은 따로.
-- 세션 TTL 30분, nonce 120초, 최대 세션 2000개, note 4096자는 감으로 정한 값이다.
