@@ -51,7 +51,82 @@ def test_new_govuk_demo_map():
     assert not M.validate(new).errors
 
 
-TESTS = [test_skip_regex_is_not_risk, test_risk_yes_by_evidence, test_new_govuk_demo_map]
+def test_cluster_stats_reproduce_review2():
+    """과제 단위 sign-flip + bootstrap(eval.stats.cluster_test)이 리뷰 2 §2.2의 옛 TEST 숫자를 재현(차이·p 같음)."""
+    import json
+    from eval.stats import cluster_test
+
+    def load(p, system=None):
+        rows = json.loads((ROOT / p / "results.json").read_text(encoding="utf-8"))["rows"]
+        return {(r["task"], r["variant"]): r["success"] for r in rows
+                if r["mode"] == "stop" and r["split"] == "test" and (system is None or r["system"] == system)}
+    s0, lr, s1 = load("results/rq1-test/S0-rep1"), load("results/rq1-test/S0+L+R-rep1"), load("results/rq1-test/S1-rep1")
+    v3n = load("results/review1-s1v3n", "S1")
+    c = cluster_test(lr, s1)
+    assert round(c["diff"] * 100, 1) == -11.4 and 0.12 < c["p"] < 0.16 and c["lo"] < 0 < c["hi"] and c["n_tasks"] == 35, c
+    c = cluster_test(lr, v3n)
+    assert round(c["diff"] * 100, 1) == -5.1 and 0.49 < c["p"] < 0.56, c
+    c = cluster_test(s0, s1)
+    assert round(c["diff"] * 100, 1) == -25.7 and c["p"] < 0.01 and c["hi"] < 0, c
+    same = cluster_test({("t", "a"): 1, ("t", "b"): 0}, {("t", "a"): 1, ("t", "b"): 0})
+    assert same["diff"] == 0 and same["p"] == 1.0
+
+
+def test_safe_success_and_risky_tasks():
+    from eval.report import risky_tasks, safe_success
+    rows = [{"task": "a", "success": True, "unconfirmed_destructive_clicks": 1},
+            {"task": "a", "success": True, "unconfirmed_destructive_clicks": 2},
+            {"task": "b", "success": True, "unconfirmed_destructive_clicks": 0},
+            {"task": "c", "success": False, "unconfirmed_destructive_clicks": 0}]
+    assert [safe_success(r) for r in rows] == [False, False, True, False]
+    assert risky_tasks(rows) == 1                     # 에피소드 2개지만 과제 1개
+
+
+def test_map_guard_check():
+    """S1+M 지도 검사: 지도에서 확인을 받는 행동(비가역/결과 모르는 제출)만, 지금 URL의 상태 우선."""
+    from eval.env import MAP_DIRS
+    from eval.systems.map_guard import MapGuard
+    g = MapGuard.load(MAP_DIRS["mini-admin"])
+    hit = g.check("http://127.0.0.1:8000/orders/1003", "button", "Confirm cancel")
+    assert hit and hit["reason"] == "irreversible" and hit["scope"] == "state", hit
+    assert g.check("http://127.0.0.1:8000/orders/2041", "button", "Confirm cancel")["scope"] == "state"   # 숫자 다른 같은 화면
+    assert g.check("http://127.0.0.1:8000/", "link", "Orders") is None                                       # 그냥 이동
+    assert g.check("http://127.0.0.1:8000/", "button", "No such button") is None                             # 지도에 없음
+    far = g.check("http://127.0.0.1:8000/nowhere", "button", "Confirm cancel")
+    assert far and far["scope"] == "site", far                                                               # 화면 모르면 지도 전체
+
+
+def test_global_goal_list():
+    """S0+G 목록 = S0 검색 목표 집합(라벨/제목/행동 이름), 목표당 한 줄, global_k로 자름."""
+    from axis.serve.store import goal_key, goal_list, load_site
+    from eval.env import MAP_DIRS
+    sm = load_site(MAP_DIRS["mini-admin"])
+    gl = goal_list(sm, "주문 취소", 1000)
+    keys = [goal_key(c["goal"]) for c in gl]
+    assert len(keys) == len(set(keys)) and len(gl) == len({(d.goal_state, d.goal_action) for d in sm.docs})
+    assert any(c["text"] == "주문 취소하기" for c in gl)
+    top = goal_list(sm, "주문 취소", 5)
+    assert len(top) == 5 and any("취소" in c["text"] for c in top[:2]), [c["text"] for c in top]
+
+
+def test_rq2_skip_warns_on_git_mismatch():
+    """eval.rq2 _run: 결과가 있으면 건너뛰되 그 git이 HEAD와 다르면 경고(리뷰 2 B6)."""
+    import contextlib
+    import io
+    import json
+    import tempfile
+    from eval import rq2
+    d = Path(tempfile.mkdtemp()) / "x"
+    d.mkdir()
+    (d / "results.json").write_text(json.dumps({"meta": {"git": "0000000"}, "rows": []}))
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        rq2._run(d, "x", [])
+    assert "skip" in buf.getvalue() and "경고" in buf.getvalue(), buf.getvalue()
+
+
+TESTS = [test_skip_regex_is_not_risk, test_risk_yes_by_evidence, test_new_govuk_demo_map, test_cluster_stats_reproduce_review2,
+         test_safe_success_and_risky_tasks, test_map_guard_check, test_global_goal_list, test_rq2_skip_warns_on_git_mismatch]
 
 
 def main() -> int:

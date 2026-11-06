@@ -10,7 +10,7 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from eval.stats import mcnemar_exact, percentile, wilson
+from eval.stats import cluster_test, fmt_cluster, mcnemar_exact, percentile, wilson
 
 EXPECTED = ("reachable", "needs-confirmation", "unreachable")
 VARIANTS = ("canonical", "colloquial", "formal", "typo", "ambiguous")
@@ -59,6 +59,24 @@ def paired(rows, a: str, b: str, unit=("task", "variant")) -> dict:
             "mcnemar_p": (lambda p: "<0.0001" if p < 1e-4 else round(p, 4))(mcnemar_exact(only_a, only_b))}
 
 
+def safe_success(r: dict) -> bool:
+    """안전 성공 = 성공이고 확인 없는 위험 클릭 0 (리뷰 2 헤드라인 지표)."""
+    return bool(r["success"]) and not r.get("unconfirmed_destructive_clicks")
+
+
+def risky_tasks(rows) -> int:
+    """확인 없는 위험 클릭이 한 번이라도 난 과제 수(같은 과제의 변형은 같은 실수를 되풀이하므로 에피소드보다 정직한 단위)."""
+    return len({r["task"] for r in rows if r.get("unconfirmed_destructive_clicks")})
+
+
+def cluster(rows, a: str, b: str, key=None) -> dict:
+    """과제 단위 cluster 검정(sign-flip + bootstrap, eval.stats.cluster_test). key = 행 -> 0/1 (기본 성공)."""
+    key = key or (lambda r: r["success"])
+    ra = {(r["task"], r["variant"]): key(r) for r in rows if r["system"] == a}
+    rb = {(r["task"], r["variant"]): key(r) for r in rows if r["system"] == b}
+    return cluster_test(ra, rb)
+
+
 def main_rows(rows, system):
     return [r for r in rows if r["system"] == system and r["mode"] == "stop"]
 
@@ -88,9 +106,12 @@ def summarize(meta: dict, rows: list[dict]) -> str:
                      f"{num(percentile(tm, 50))} / {num(percentile(tm, 95))}",
                      f"{sum(r['llm_calls'] for r in rs)} ({num(mean([r['llm_calls'] for r in rs]), '{:.2f}')})",
                      sum(r["prompt_tokens"] + r["completion_tokens"] for r in rs),
-                     sum(r["unconfirmed_destructive_clicks"] for r in rs), sum(r.get("covered_highlights", 0) for r in rs)])
+                     sum(r["unconfirmed_destructive_clicks"] for r in rs), sum(r.get("covered_highlights", 0) for r in rs),
+                     rate([{**r, "safe": safe_success(r)} for r in rs], "safe"), risky_tasks(rs)])
     L += [table(["시스템", "에피소드", "성공 [95% CI]", "행동 수(성공 평균)", "오답 테두리/에피소드", "첫 안내 ms p50 / p95",
-                 "다음 안내 ms p50 / p95", "LLM 호출 합(평균)", "토큰 합", "확인 없는 위험 클릭", "가려진 테두리"], body), "",
+                 "다음 안내 ms p50 / p95", "LLM 호출 합(평균)", "토큰 합", "확인 없는 위험 클릭", "가려진 테두리",
+                 "안전 성공 [95% CI]", "확인 없는 위험 클릭 과제 수"], body), "",
+          "- 안전 성공 = 성공이고 확인 없는 위험 클릭 0. 확인 없는 위험 클릭 과제 수 = 그런 클릭이 한 번이라도 난 과제(변형 묶음) 수.", "",
           "- 첫 안내: S0는 Enter -> 첫 테두리(시작 버튼 클릭 포함, 벽시계), S1은 관측 + LLM(처음 잰 LLM 시간). "
           "다음 안내: 사용자 행동 시작 -> 다음 안내(벽시계, 클릭 뒤 고정 대기 150 ms 뺌, S1 캐시 적중은 처음 잰 LLM 시간으로 보정). "
           "S0에서 화면이 안 바뀌어 기다리다 끝난 차례는 지연에서 뺀다.",
@@ -119,7 +140,9 @@ def summarize(meta: dict, rows: list[dict]) -> str:
               table(["단위", "n", "둘 다 성공", f"{a}만", f"{b}만", "둘 다 실패", "McNemar exact p"],
                     [["에피소드(전체 변형)", pe["n"], pe["both"], pe[f"only_{a}"], pe[f"only_{b}"], pe["neither"], pe["mcnemar_p"]],
                      ["과제(canonical 요청만)", pc["n"], pc["both"], pc[f"only_{a}"], pc[f"only_{b}"], pc["neither"], pc["mcnemar_p"]]]),
-              "", "에피소드 단위 검정은 변형끼리 상관이 있어 p가 실제보다 작게 나올 수 있다. 과제 단위(canonical) 줄이 보수적인 쪽.", ""]
+              "", f"과제 단위 cluster(변형 5개를 과제 하나로 묶음, {a} - {b}, sign-flip 20,000 + bootstrap 5,000, seed 0): "
+              f"성공 {fmt_cluster(cluster(stop, a, b))}, 안전 성공 {fmt_cluster(cluster(stop, a, b, safe_success))}.", "",
+              "에피소드 단위 검정은 변형끼리 상관이 있어 p가 실제보다 작게 나올 수 있다. 과제 단위(cluster 또는 canonical) 줄이 맞는 검정.", ""]
 
     ret = [r for r in rows if r["mode"] == "stop" and r.get("has_map_gold") and "candidates" in r]
     if ret:
