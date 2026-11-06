@@ -1,0 +1,761 @@
+{
+ "site": "datago",
+ "card": {
+  "format": "axis-completeness/1",
+  "site": "datago",
+  "version_id": "datago-20261106-8023fa",
+  "builder": {
+   "depth": 2,
+   "max_states": 20,
+   "max_clicks": 45,
+   "max_page_loads": 110,
+   "loads": 2,
+   "safe_forms": null,
+   "tool_version": "axis-builder/0.1.1"
+  },
+  "frontier": {
+   "transitions": 695,
+   "unknown": 620,
+   "unknown_rate": 0.8921,
+   "unknown_rate_excl_offsite": 0.8718,
+   "by_reason": {
+    "budget": 183,
+    "depth_limit": 158,
+    "off_site": 110,
+    "inferred_inplace": 73,
+    "js_nav_not_repeated": 41,
+    "post_navigation": 28,
+    "click_failed": 15,
+    "error": 8,
+    "not_executed_risky": 4
+   },
+   "by_group": {
+    "unvisited_budget": 341,
+    "off_site": 110,
+    "interaction_not_copied": 73,
+    "dynamic_js": 64,
+    "risky_skipped": 32
+   },
+   "budget_frontier_share": 0.5829,
+   "by_depth": {
+    "0": {
+     "states": 1,
+     "transitions": 47,
+     "unknown": 27,
+     "by_reason": {
+      "budget": 14,
+      "off_site": 8,
+      "post_navigation": 4,
+      "click_failed": 1
+     }
+    },
+    "1": {
+     "states": 10,
+     "transitions": 394,
+     "unknown": 351,
+     "by_reason": {
+      "budget": 169,
+      "off_site": 68,
+      "inferred_inplace": 49,
+      "js_nav_not_repeated": 27,
+      "post_navigation": 20,
+      "error": 8,
+      "click_failed": 8,
+      "not_executed_risky": 2
+     }
+    },
+    "2": {
+     "states": 7,
+     "transitions": 254,
+     "unknown": 242,
+     "by_reason": {
+      "depth_limit": 158,
+      "off_site": 34,
+      "inferred_inplace": 24,
+      "js_nav_not_repeated": 14,
+      "click_failed": 6,
+      "post_navigation": 4,
+      "not_executed_risky": 2
+     }
+    }
+   }
+  },
+  "interaction": {
+   "states_by_kind": {
+    "page": 11,
+    "modal": 7
+   },
+   "inplace_state_share": 0.3889,
+   "transitions_only_after_interaction": 299,
+   "transitions_only_after_interaction_share": 0.4302,
+   "opener_actions": 83,
+   "opener_unresolved": 73,
+   "opener_unresolved_share": 0.8795,
+   "opener_elements": 10,
+   "opener_elements_unresolved": 0,
+   "interaction_unresolved_share": 0.0,
+   "builder_counters": {
+    "inplace_not_repeated": 73,
+    "inplace_budget_skipped": 0,
+    "scroll_appended": 0,
+    "occluded_candidates": 0
+   }
+  },
+  "templates": {
+   "page_states": 11,
+   "url_templates": 11,
+   "wildcard_states": 1,
+   "suspect_word_wildcard_states": 0,
+   "suspect_template_share": 0.0,
+   "suspect_templates": [],
+   "collection_item_actions": 29
+  },
+  "reach": {
+   "states": 18,
+   "reachable_from_entry": 18,
+   "reachable_share": 1.0,
+   "cap_hits": [
+    "max_clicks",
+    "page_budget"
+   ],
+   "build_status": "partial",
+   "doc_loads": 74,
+   "clicks": 45
+  },
+  "risk": {
+   "yes": 32,
+   "unknown": 364,
+   "risky_skipped": 32
+  },
+  "validator_unknown_dst_rate": 0.8745,
+  "gate_proposal": {
+   "enforced": false,
+   "checks": [
+    {
+     "check": "unknown_rate_excl_offsite",
+     "value": 0.8718,
+     "op": "<=",
+     "threshold": 0.6,
+     "ok": false
+    },
+    {
+     "check": "budget_frontier_share",
+     "value": 0.5829,
+     "op": "<=",
+     "threshold": 0.15,
+     "ok": false
+    },
+    {
+     "check": "suspect_template_share",
+     "value": 0.0,
+     "op": "<=",
+     "threshold": 0.25,
+     "ok": true
+    },
+    {
+     "check": "interaction_unresolved_share",
+     "value": 0.0,
+     "op": "<=",
+     "threshold": 0.5,
+     "ok": true
+    },
+    {
+     "check": "reachable_share",
+     "value": 1.0,
+     "op": ">=",
+     "threshold": 0.9,
+     "ok": true
+    }
+   ],
+   "would_pass": false
+  }
+ },
+ "tasks": {
+  "tasks": 12,
+  "where": {
+   "state": 9,
+   "action": 3
+  },
+  "in_map_and_plan": 12,
+  "agree_with_author_map_goal": "12/12",
+  "rows": [
+   {
+    "task": "rs-dg01",
+    "expected": "reachable",
+    "depth": 2,
+    "where": "state",
+    "plan_reachable": true,
+    "author_map_goal": true
+   },
+   {
+    "task": "rs-dg02",
+    "expected": "reachable",
+    "depth": 2,
+    "where": "state",
+    "plan_reachable": true,
+    "author_map_goal": true
+   },
+   {
+    "task": "rs-dg03",
+    "expected": "reachable",
+    "depth": 2,
+    "where": "state",
+    "plan_reachable": true,
+    "author_map_goal": true
+   },
+   {
+    "task": "rs-dg04",
+    "expected": "reachable",
+    "depth": 2,
+    "where": "state",
+    "plan_reachable": true,
+    "author_map_goal": true
+   },
+   {
+    "task": "rs-dg05",
+    "expected": "reachable",
+    "depth": 2,
+    "where": "state",
+    "plan_reachable": true,
+    "author_map_goal": true
+   },
+   {
+    "task": "rs-dg06",
+    "expected": "reachable",
+    "depth": 1,
+    "where": "state",
+    "plan_reachable": true,
+    "author_map_goal": true
+   },
+   {
+    "task": "rs-dg07",
+    "expected": "reachable",
+    "depth": 1,
+    "where": "state",
+    "plan_reachable": true,
+    "author_map_goal": true
+   },
+   {
+    "task": "rs-dg08",
+    "expected": "reachable",
+    "depth": 1,
+    "where": "state",
+    "plan_reachable": true,
+    "author_map_goal": true
+   },
+   {
+    "task": "rs-dg09",
+    "expected": "reachable",
+    "depth": 1,
+    "where": "state",
+    "plan_reachable": true,
+    "author_map_goal": true
+   },
+   {
+    "task": "rs-dg10",
+    "expected": "needs-confirmation",
+    "depth": 2,
+    "where": "action",
+    "plan_reachable": true,
+    "author_map_goal": true
+   },
+   {
+    "task": "rs-dg11",
+    "expected": "needs-confirmation",
+    "depth": 2,
+    "where": "action",
+    "plan_reachable": true,
+    "author_map_goal": true
+   },
+   {
+    "task": "rs-dg12",
+    "expected": "needs-confirmation",
+    "depth": 1,
+    "where": "action",
+    "plan_reachable": true,
+    "author_map_goal": true
+   }
+  ],
+  "s0": {
+   "fix1": {
+    "episodes": 36,
+    "by_where": {
+     "in_map/fail": 26,
+     "in_map/success": 10
+    },
+    "fail_ends": {
+     "in_map/not_found": 3,
+     "in_map/done": 8,
+     "in_map/error": 4,
+     "in_map/action_budget": 6,
+     "in_map/stopped_at_confirm": 5
+    }
+   },
+   "main": {
+    "episodes": 36,
+    "by_where": {
+     "in_map/fail": 26,
+     "in_map/success": 10
+    },
+    "fail_ends": {
+     "in_map/not_found": 3,
+     "in_map/done": 9,
+     "in_map/error": 5,
+     "in_map/action_budget": 6,
+     "in_map/stopped_at_confirm": 1,
+     "in_map/irreversible_without_confirm": 2
+    }
+   }
+  }
+ },
+ "fetch": {
+  "loads": 60,
+  "cap": 60,
+  "stopped": null,
+  "sitemap": {
+   "declared": [
+    "https://www.data.go.kr/sitemap.xml"
+   ],
+   "fetched": [
+    {
+     "url": "https://www.data.go.kr/sitemap.xml",
+     "ok": false
+    }
+   ],
+   "children": 0,
+   "urls": 0
+  }
+ },
+ "saturation_html_bfs": {
+  "pages": 57,
+  "curve": [
+   {
+    "fetched": 1,
+    "templates_fetched": 1,
+    "discovered": 31,
+    "templates_discovered": 28
+   },
+   {
+    "fetched": 2,
+    "templates_fetched": 2,
+    "discovered": 31,
+    "templates_discovered": 28
+   },
+   {
+    "fetched": 3,
+    "templates_fetched": 3,
+    "discovered": 55,
+    "templates_discovered": 49
+   },
+   {
+    "fetched": 4,
+    "templates_fetched": 4,
+    "discovered": 55,
+    "templates_discovered": 49
+   },
+   {
+    "fetched": 5,
+    "templates_fetched": 5,
+    "discovered": 55,
+    "templates_discovered": 49
+   },
+   {
+    "fetched": 6,
+    "templates_fetched": 6,
+    "discovered": 55,
+    "templates_discovered": 49
+   },
+   {
+    "fetched": 7,
+    "templates_fetched": 7,
+    "discovered": 55,
+    "templates_discovered": 49
+   },
+   {
+    "fetched": 8,
+    "templates_fetched": 8,
+    "discovered": 55,
+    "templates_discovered": 49
+   },
+   {
+    "fetched": 9,
+    "templates_fetched": 9,
+    "discovered": 55,
+    "templates_discovered": 49
+   },
+   {
+    "fetched": 10,
+    "templates_fetched": 10,
+    "discovered": 55,
+    "templates_discovered": 49
+   },
+   {
+    "fetched": 11,
+    "templates_fetched": 11,
+    "discovered": 55,
+    "templates_discovered": 49
+   },
+   {
+    "fetched": 12,
+    "templates_fetched": 12,
+    "discovered": 55,
+    "templates_discovered": 49
+   },
+   {
+    "fetched": 13,
+    "templates_fetched": 13,
+    "discovered": 55,
+    "templates_discovered": 49
+   },
+   {
+    "fetched": 14,
+    "templates_fetched": 14,
+    "discovered": 55,
+    "templates_discovered": 49
+   },
+   {
+    "fetched": 15,
+    "templates_fetched": 15,
+    "discovered": 55,
+    "templates_discovered": 49
+   },
+   {
+    "fetched": 16,
+    "templates_fetched": 16,
+    "discovered": 55,
+    "templates_discovered": 49
+   },
+   {
+    "fetched": 17,
+    "templates_fetched": 17,
+    "discovered": 55,
+    "templates_discovered": 49
+   },
+   {
+    "fetched": 18,
+    "templates_fetched": 18,
+    "discovered": 55,
+    "templates_discovered": 49
+   },
+   {
+    "fetched": 19,
+    "templates_fetched": 18,
+    "discovered": 57,
+    "templates_discovered": 49
+   },
+   {
+    "fetched": 20,
+    "templates_fetched": 18,
+    "discovered": 94,
+    "templates_discovered": 86
+   },
+   {
+    "fetched": 21,
+    "templates_fetched": 18,
+    "discovered": 97,
+    "templates_discovered": 87
+   },
+   {
+    "fetched": 22,
+    "templates_fetched": 19,
+    "discovered": 99,
+    "templates_discovered": 89
+   },
+   {
+    "fetched": 23,
+    "templates_fetched": 20,
+    "discovered": 101,
+    "templates_discovered": 91
+   },
+   {
+    "fetched": 24,
+    "templates_fetched": 21,
+    "discovered": 101,
+    "templates_discovered": 91
+   },
+   {
+    "fetched": 25,
+    "templates_fetched": 22,
+    "discovered": 103,
+    "templates_discovered": 91
+   },
+   {
+    "fetched": 26,
+    "templates_fetched": 23,
+    "discovered": 103,
+    "templates_discovered": 91
+   },
+   {
+    "fetched": 27,
+    "templates_fetched": 24,
+    "discovered": 123,
+    "templates_discovered": 92
+   },
+   {
+    "fetched": 28,
+    "templates_fetched": 25,
+    "discovered": 123,
+    "templates_discovered": 92
+   },
+   {
+    "fetched": 29,
+    "templates_fetched": 26,
+    "discovered": 123,
+    "templates_discovered": 92
+   },
+   {
+    "fetched": 30,
+    "templates_fetched": 27,
+    "discovered": 123,
+    "templates_discovered": 92
+   },
+   {
+    "fetched": 31,
+    "templates_fetched": 28,
+    "discovered": 123,
+    "templates_discovered": 92
+   },
+   {
+    "fetched": 32,
+    "templates_fetched": 29,
+    "discovered": 123,
+    "templates_discovered": 92
+   },
+   {
+    "fetched": 33,
+    "templates_fetched": 30,
+    "discovered": 123,
+    "templates_discovered": 92
+   },
+   {
+    "fetched": 34,
+    "templates_fetched": 31,
+    "discovered": 123,
+    "templates_discovered": 92
+   },
+   {
+    "fetched": 35,
+    "templates_fetched": 32,
+    "discovered": 123,
+    "templates_discovered": 92
+   },
+   {
+    "fetched": 36,
+    "templates_fetched": 33,
+    "discovered": 123,
+    "templates_discovered": 92
+   },
+   {
+    "fetched": 37,
+    "templates_fetched": 34,
+    "discovered": 123,
+    "templates_discovered": 92
+   },
+   {
+    "fetched": 38,
+    "templates_fetched": 35,
+    "discovered": 123,
+    "templates_discovered": 92
+   },
+   {
+    "fetched": 39,
+    "templates_fetched": 36,
+    "discovered": 123,
+    "templates_discovered": 92
+   },
+   {
+    "fetched": 40,
+    "templates_fetched": 37,
+    "discovered": 123,
+    "templates_discovered": 92
+   },
+   {
+    "fetched": 41,
+    "templates_fetched": 38,
+    "discovered": 123,
+    "templates_discovered": 92
+   },
+   {
+    "fetched": 42,
+    "templates_fetched": 39,
+    "discovered": 123,
+    "templates_discovered": 92
+   },
+   {
+    "fetched": 43,
+    "templates_fetched": 39,
+    "discovered": 126,
+    "templates_discovered": 93
+   },
+   {
+    "fetched": 44,
+    "templates_fetched": 39,
+    "discovered": 126,
+    "templates_discovered": 93
+   },
+   {
+    "fetched": 45,
+    "templates_fetched": 39,
+    "discovered": 128,
+    "templates_discovered": 93
+   },
+   {
+    "fetched": 46,
+    "templates_fetched": 40,
+    "discovered": 128,
+    "templates_discovered": 93
+   },
+   {
+    "fetched": 47,
+    "templates_fetched": 41,
+    "discovered": 128,
+    "templates_discovered": 93
+   },
+   {
+    "fetched": 48,
+    "templates_fetched": 42,
+    "discovered": 128,
+    "templates_discovered": 93
+   },
+   {
+    "fetched": 49,
+    "templates_fetched": 43,
+    "discovered": 130,
+    "templates_discovered": 93
+   },
+   {
+    "fetched": 50,
+    "templates_fetched": 43,
+    "discovered": 130,
+    "templates_discovered": 93
+   },
+   {
+    "fetched": 51,
+    "templates_fetched": 43,
+    "discovered": 130,
+    "templates_discovered": 93
+   },
+   {
+    "fetched": 52,
+    "templates_fetched": 44,
+    "discovered": 130,
+    "templates_discovered": 93
+   },
+   {
+    "fetched": 53,
+    "templates_fetched": 45,
+    "discovered": 130,
+    "templates_discovered": 93
+   },
+   {
+    "fetched": 54,
+    "templates_fetched": 46,
+    "discovered": 130,
+    "templates_discovered": 93
+   },
+   {
+    "fetched": 55,
+    "templates_fetched": 47,
+    "discovered": 130,
+    "templates_discovered": 93
+   },
+   {
+    "fetched": 56,
+    "templates_fetched": 48,
+    "discovered": 130,
+    "templates_discovered": 93
+   },
+   {
+    "fetched": 57,
+    "templates_fetched": 49,
+    "discovered": 130,
+    "templates_discovered": 93
+   }
+  ],
+  "tail_new_templates_per_page": 0.818,
+  "tail_new_discovered_templates_per_page": 0.0,
+  "tail_new_urls_per_page": 0.182
+ },
+ "sample_sitemap": null,
+ "sample_links": {
+  "n": 60,
+  "exact": {
+   "k": 4,
+   "rate": 0.0667,
+   "ci95": [
+    0.0262,
+    0.1593
+   ]
+  },
+  "template": {
+   "k": 4,
+   "rate": 0.0667,
+   "ci95": [
+    0.0262,
+    0.1593
+   ]
+  },
+  "template_narrow": {
+   "k": 4,
+   "rate": 0.0667,
+   "ci95": [
+    0.0262,
+    0.1593
+   ]
+  },
+  "template_narrow_not_word_wildcard": 4,
+  "examples_missing": [
+   "/IrosPersonalInfoProtectionPrevious6.jsp",
+   "/IrosPersonalInfoProtectionPrevious23.jsp",
+   "/en/data/22640/linkedData.do",
+   "/IrosPersonalInfoProtectionPrevious22.jsp",
+   "/en/data/15166042/fileData.do",
+   "/en/data/15164376/openapi.do",
+   "/en/data/15164442/openapi.do",
+   "/en/tcs/eds/ctm/selectContestDataList.do"
+  ],
+  "examples_hit": [
+   [
+    "/index.do",
+    [
+     "/index.do"
+    ]
+   ],
+   [
+    "/tcs/eds/ctm/selectContestDataList.do",
+    [
+     "/tcs/eds/ctm/selectContestDataList.do"
+    ]
+   ],
+   [
+    "/llm/sch/curation/curationList.do",
+    [
+     "/llm/sch/curation/curationList.do"
+    ]
+   ],
+   [
+    "/",
+    [
+     "/"
+    ]
+   ]
+  ]
+ },
+ "capture_recapture_sitemap": null,
+ "capture_recapture_links": {
+  "n1": 11,
+  "n2": 42,
+  "m": 4,
+  "unstable": false,
+  "N_hat": 102.2,
+  "ci95": [
+   49,
+   161.5
+  ],
+  "map_share": 0.1076,
+  "map_share_ci95": [
+   0.0681,
+   0.2245
+  ]
+ }
+}

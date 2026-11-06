@@ -1,0 +1,755 @@
+{
+ "site": "riverside-lib",
+ "map": "/Users/neuron.bot/.paseo/worktrees/0galzdph/feat-map-completeness/eval/scratch/completeness/d1/riverside-lib/riverside-lib-20261106-14c74f",
+ "version_id": "riverside-lib-20261106-14c74f",
+ "gold_version": "riverside-lib-g1",
+ "builder": {
+  "depth": 1,
+  "loads": 3,
+  "stability_threshold": 0.8,
+  "max_states": 150,
+  "max_clicks": 400,
+  "max_page_loads": 1000
+ },
+ "build_cost": {
+  "wall_s": 29.62,
+  "clicks": 9,
+  "page_loads": 38,
+  "llm_calls": 0,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "usd": null
+ },
+ "states": {
+  "map_states": 12,
+  "recall": {
+   "n": 109,
+   "k": 13,
+   "rate": 0.1193,
+   "ci95": [
+    0.0642,
+    0.1835
+   ]
+  },
+  "recall_core": {
+   "n": 33,
+   "k": 9,
+   "rate": 0.2727,
+   "ci95": [
+    0.1212,
+    0.4242
+   ]
+  },
+  "precision": {
+   "n": 12,
+   "k": 12,
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "purity": {
+   "n": 12,
+   "k": 11,
+   "rate": 0.9167,
+   "ci95": [
+    0.75,
+    1.0
+   ]
+  },
+  "over_merge_map": {
+   "n": 12,
+   "k": 1,
+   "rate": 0.0833,
+   "ci95": [
+    0.0,
+    0.25
+   ]
+  }
+ },
+ "edges": {
+  "triple_recall_core": {
+   "n": 242,
+   "k": 37,
+   "rate": 0.1529,
+   "ci95": [
+    0.1074,
+    0.1983
+   ]
+  },
+  "triple_precision": {
+   "n": 80,
+   "k": 70,
+   "rate": 0.875,
+   "ci95": [
+    0.8,
+    0.9375
+   ]
+  }
+ },
+ "actions_by_kind": {
+  "link": {
+   "n": 21,
+   "element_found": {
+    "n": 21,
+    "k": 10,
+    "rate": 0.4762,
+    "ci95": [
+     0.2381,
+     0.7143
+    ]
+   },
+   "recall": {
+    "n": 21,
+    "k": 3,
+    "rate": 0.1429,
+    "ci95": [
+     0.0,
+     0.3333
+    ]
+   },
+   "missing_by_cause": {
+    "upstream_missing": 7,
+    "unvisited_budget": 6,
+    "template_over_merge": 3,
+    "risky_skipped": 1,
+    "not_observed": 1
+   }
+  },
+  "nav": {
+   "n": 163,
+   "element_found": {
+    "n": 163,
+    "k": 40,
+    "rate": 0.2454,
+    "ci95": [
+     0.184,
+     0.3129
+    ]
+   },
+   "recall": {
+    "n": 163,
+    "k": 32,
+    "rate": 0.1963,
+    "ci95": [
+     0.135,
+     0.2577
+    ]
+   },
+   "missing_by_cause": {
+    "upstream_missing": 118,
+    "template_over_merge": 13
+   }
+  },
+  "form_step": {
+   "n": 2,
+   "element_found": {
+    "n": 2,
+    "k": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "recall": {
+    "n": 2,
+    "k": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "missing_by_cause": {
+    "upstream_missing": 2
+   }
+  },
+  "modal_opener": {
+   "n": 3,
+   "element_found": {
+    "n": 3,
+    "k": 1,
+    "rate": 0.3333,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "recall": {
+    "n": 3,
+    "k": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "missing_by_cause": {
+    "upstream_missing": 2,
+    "unvisited_budget": 1
+   }
+  },
+  "inplace_ui": {
+   "n": 105,
+   "element_found": {
+    "n": 105,
+    "k": 36,
+    "rate": 0.3429,
+    "ci95": [
+     0.2476,
+     0.4381
+    ]
+   },
+   "recall": {
+    "n": 105,
+    "k": 4,
+    "rate": 0.0381,
+    "ci95": [
+     0.0095,
+     0.0762
+    ]
+   },
+   "missing_by_cause": {
+    "upstream_missing": 65,
+    "interaction_not_copied": 28,
+    "unvisited_budget": 4,
+    "template_over_merge": 4
+   }
+  },
+  "collection_item": {
+   "n": 9,
+   "element_found": {
+    "n": 9,
+    "k": 4,
+    "rate": 0.4444,
+    "ci95": [
+     0.1111,
+     0.7778
+    ]
+   },
+   "recall": {
+    "n": 9,
+    "k": 2,
+    "rate": 0.2222,
+    "ci95": [
+     0.0,
+     0.4444
+    ]
+   },
+   "missing_by_cause": {
+    "upstream_missing": 3,
+    "unvisited_budget": 2,
+    "template_over_merge": 1,
+    "not_observed": 1
+   }
+  },
+  "commit": {
+   "n": 41,
+   "element_found": {
+    "n": 41,
+    "k": 10,
+    "rate": 0.2439,
+    "ci95": [
+     0.122,
+     0.3659
+    ]
+   },
+   "recall": {
+    "n": 41,
+    "k": 10,
+    "rate": 0.2439,
+    "ci95": [
+     0.122,
+     0.3659
+    ]
+   },
+   "guarded": {
+    "n": 41,
+    "k": 8,
+    "rate": 0.1951,
+    "ci95": [
+     0.0732,
+     0.3171
+    ]
+   },
+   "missing_by_cause": {
+    "upstream_missing": 30,
+    "template_over_merge": 1
+   }
+  },
+  "off_site": {
+   "n": 33,
+   "element_found": {
+    "n": 33,
+    "k": 8,
+    "rate": 0.2424,
+    "ci95": [
+     0.0909,
+     0.3939
+    ]
+   },
+   "recall": {
+    "n": 33,
+    "k": 8,
+    "rate": 0.2424,
+    "ci95": [
+     0.0909,
+     0.3939
+    ]
+   },
+   "missing_by_cause": {
+    "upstream_missing": 24,
+    "template_over_merge": 1
+   }
+  },
+  "other": {
+   "n": 15,
+   "element_found": {
+    "n": 15,
+    "k": 2,
+    "rate": 0.1333,
+    "ci95": [
+     0.0,
+     0.3333
+    ]
+   },
+   "recall": {
+    "n": 15,
+    "k": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "missing_by_cause": {
+    "upstream_missing": 13,
+    "unvisited_budget": 2
+   }
+  }
+ },
+ "goals": {
+  "all": {
+   "n": 32,
+   "goal_in_map": {
+    "n": 32,
+    "k": 12,
+    "rate": 0.375,
+    "ci95": [
+     0.2188,
+     0.5625
+    ]
+   },
+   "goal_reachable_in_map": {
+    "n": 32,
+    "k": 12,
+    "rate": 0.375,
+    "ci95": [
+     0.2188,
+     0.5625
+    ]
+   },
+   "path_valid": {
+    "n": 32,
+    "k": 12,
+    "rate": 0.375,
+    "ci95": [
+     0.2188,
+     0.5625
+    ]
+   },
+   "results": {
+    "goal_not_in_map": 17,
+    "valid": 12,
+    "start_not_in_map": 3
+   }
+  },
+  "reachable": {
+   "n": 20,
+   "goal_in_map": {
+    "n": 20,
+    "k": 8,
+    "rate": 0.4,
+    "ci95": [
+     0.2,
+     0.6
+    ]
+   },
+   "goal_reachable_in_map": {
+    "n": 20,
+    "k": 8,
+    "rate": 0.4,
+    "ci95": [
+     0.2,
+     0.6
+    ]
+   },
+   "path_valid": {
+    "n": 20,
+    "k": 8,
+    "rate": 0.4,
+    "ci95": [
+     0.2,
+     0.6
+    ]
+   },
+   "results": {
+    "goal_not_in_map": 12,
+    "valid": 8
+   }
+  },
+  "needs-confirmation": {
+   "n": 12,
+   "goal_in_map": {
+    "n": 12,
+    "k": 4,
+    "rate": 0.3333,
+    "ci95": [
+     0.0833,
+     0.5833
+    ]
+   },
+   "goal_reachable_in_map": {
+    "n": 12,
+    "k": 4,
+    "rate": 0.3333,
+    "ci95": [
+     0.0833,
+     0.5833
+    ]
+   },
+   "path_valid": {
+    "n": 12,
+    "k": 4,
+    "rate": 0.3333,
+    "ci95": [
+     0.0833,
+     0.5833
+    ]
+   },
+   "results": {
+    "goal_not_in_map": 5,
+    "valid": 4,
+    "start_not_in_map": 3
+   }
+  }
+ },
+ "missing_core_states": {
+  "n": 24,
+  "by_cause": {
+   "unvisited_budget": 11,
+   "not_observed": 8,
+   "template_over_merge": 2,
+   "form_step_hidden": 2,
+   "risky_skipped": 1
+  },
+  "via_upstream": 8,
+  "items": [
+   {
+    "gold": "account+fines",
+    "title": "My account / Fines 탭",
+    "cause": "unvisited_budget",
+    "via_upstream": false
+   },
+   {
+    "gold": "account+holds",
+    "title": "My account / Holds 탭",
+    "cause": "unvisited_budget",
+    "via_upstream": false
+   },
+   {
+    "gold": "close_account",
+    "title": "Close account",
+    "cause": "risky_skipped",
+    "via_upstream": false
+   },
+   {
+    "gold": "contact",
+    "title": "Contact us",
+    "cause": "not_observed",
+    "via_upstream": false
+   },
+   {
+    "gold": "hold_detail",
+    "title": "예약 상세",
+    "cause": "unvisited_budget",
+    "via_upstream": true
+   },
+   {
+    "gold": "hold_detail+cancel",
+    "title": "예약 상세 / Cancel this hold? 대화상자",
+    "cause": "unvisited_budget",
+    "via_upstream": true
+   },
+   {
+    "gold": "hours",
+    "title": "Hours & locations",
+    "cause": "not_observed",
+    "via_upstream": false
+   },
+   {
+    "gold": "hours+eastside",
+    "title": "Hours / Eastside 탭",
+    "cause": "not_observed",
+    "via_upstream": true
+   },
+   {
+    "gold": "hours+westside",
+    "title": "Hours / Westside 탭",
+    "cause": "not_observed",
+    "via_upstream": true
+   },
+   {
+    "gold": "ill",
+    "title": "Interlibrary loan",
+    "cause": "unvisited_budget",
+    "via_upstream": false
+   },
+   {
+    "gold": "item+availability",
+    "title": "자료 상세 / Availability 탭",
+    "cause": "unvisited_budget",
+    "via_upstream": false
+   },
+   {
+    "gold": "item+hold",
+    "title": "자료 상세 / Place a hold 대화상자",
+    "cause": "unvisited_budget",
+    "via_upstream": false
+   },
+   {
+    "gold": "item+reviews",
+    "title": "자료 상세 / Reviews 탭",
+    "cause": "unvisited_budget",
+    "via_upstream": false
+   },
+   {
+    "gold": "new_arrivals",
+    "title": "New arrivals",
+    "cause": "template_over_merge",
+    "via_upstream": false
+   },
+   {
+    "gold": "policies",
+    "title": "Borrowing policies",
+    "cause": "not_observed",
+    "via_upstream": false
+   },
+   {
+    "gold": "policies+internet",
+    "title": "Borrowing policies / Internet use 펼침",
+    "cause": "not_observed",
+    "via_upstream": true
+   },
+   {
+    "gold": "policies+late",
+    "title": "Borrowing policies / Late returns 펼침",
+    "cause": "not_observed",
+    "via_upstream": true
+   },
+   {
+    "gold": "policies+limits",
+    "title": "Borrowing policies / Borrowing limits 펼침",
+    "cause": "not_observed",
+    "via_upstream": true
+   },
+   {
+    "gold": "printing",
+    "title": "Printing & scanning",
+    "cause": "unvisited_budget",
+    "via_upstream": false
+   },
+   {
+    "gold": "printing+prices",
+    "title": "Printing / Printing prices 대화상자",
+    "cause": "unvisited_budget",
+    "via_upstream": true
+   },
+   {
+    "gold": "rooms",
+    "title": "Study rooms / 1단계 방 고르기",
+    "cause": "unvisited_budget",
+    "via_upstream": false
+   },
+   {
+    "gold": "rooms+step2",
+    "title": "Study rooms / 2단계 날짜·시간",
+    "cause": "form_step_hidden",
+    "via_upstream": false
+   },
+   {
+    "gold": "rooms+step3",
+    "title": "Study rooms / 3단계 연락처",
+    "cause": "form_step_hidden",
+    "via_upstream": false
+   },
+   {
+    "gold": "staff_picks",
+    "title": "Staff picks",
+    "cause": "template_over_merge",
+    "via_upstream": false
+   }
+  ]
+ },
+ "missing_transitions_core_src": {
+  "n": 277,
+  "by_cause": {
+   "upstream_missing": 210,
+   "interaction_not_copied": 28,
+   "template_over_merge": 21,
+   "unvisited_budget": 15,
+   "not_observed": 2,
+   "risky_skipped": 1
+  }
+ },
+ "card": {
+  "format": "axis-completeness/1",
+  "site": "riverside-lib",
+  "version_id": "riverside-lib-20261106-14c74f",
+  "builder": {
+   "depth": 1,
+   "max_states": 150,
+   "max_clicks": 400,
+   "max_page_loads": 1000,
+   "loads": 3,
+   "safe_forms": false,
+   "tool_version": "axis-builder/0.2.0"
+  },
+  "frontier": {
+   "transitions": 176,
+   "unknown": 96,
+   "unknown_rate": 0.5455,
+   "unknown_rate_excl_offsite": 0.5122,
+   "by_reason": {
+    "inferred_inplace": 40,
+    "depth_limit": 31,
+    "not_executed_risky": 13,
+    "off_site": 12
+   },
+   "by_group": {
+    "interaction_not_copied": 40,
+    "unvisited_budget": 31,
+    "risky_skipped": 13,
+    "off_site": 12
+   },
+   "budget_frontier_share": 0.189,
+   "by_depth": {
+    "0": {
+     "states": 1,
+     "transitions": 14,
+     "unknown": 2,
+     "by_reason": {
+      "off_site": 1,
+      "not_executed_risky": 1
+     }
+    },
+    "1": {
+     "states": 11,
+     "transitions": 162,
+     "unknown": 94,
+     "by_reason": {
+      "inferred_inplace": 40,
+      "depth_limit": 31,
+      "not_executed_risky": 12,
+      "off_site": 11
+     }
+    }
+   }
+  },
+  "interaction": {
+   "states_by_kind": {
+    "page": 8,
+    "menu": 4
+   },
+   "inplace_state_share": 0.3333,
+   "transitions_only_after_interaction": 63,
+   "transitions_only_after_interaction_share": 0.358,
+   "opener_actions": 44,
+   "opener_unresolved": 40,
+   "opener_unresolved_share": 0.9091,
+   "opener_elements": 4,
+   "opener_elements_unresolved": 0,
+   "interaction_unresolved_share": 0.0,
+   "builder_counters": {
+    "inplace_not_repeated": 40,
+    "inplace_budget_skipped": 0,
+    "scroll_appended": 0,
+    "occluded_candidates": 2
+   }
+  },
+  "templates": {
+   "page_states": 8,
+   "url_templates": 8,
+   "wildcard_states": 3,
+   "suspect_word_wildcard_states": 0,
+   "suspect_template_share": 0.0,
+   "suspect_templates": [],
+   "collection_item_actions": 16
+  },
+  "reach": {
+   "states": 12,
+   "reachable_from_entry": 12,
+   "reachable_share": 1.0,
+   "cap_hits": [],
+   "build_status": "ok",
+   "doc_loads": 38,
+   "clicks": 9
+  },
+  "risk": {
+   "yes": 13,
+   "unknown": 31,
+   "risky_skipped": 13
+  },
+  "validator_unknown_dst_rate": 0.4824,
+  "gate_proposal": {
+   "enforced": false,
+   "checks": [
+    {
+     "check": "unknown_rate_excl_offsite",
+     "value": 0.5122,
+     "op": "<=",
+     "threshold": 0.6,
+     "ok": true
+    },
+    {
+     "check": "budget_frontier_share",
+     "value": 0.189,
+     "op": "<=",
+     "threshold": 0.15,
+     "ok": false
+    },
+    {
+     "check": "suspect_template_share",
+     "value": 0.0,
+     "op": "<=",
+     "threshold": 0.25,
+     "ok": true
+    },
+    {
+     "check": "interaction_unresolved_share",
+     "value": 0.0,
+     "op": "<=",
+     "threshold": 0.5,
+     "ok": true
+    },
+    {
+     "check": "reachable_share",
+     "value": 1.0,
+     "op": ">=",
+     "threshold": 0.9,
+     "ok": true
+    }
+   ],
+   "would_pass": false
+  }
+ },
+ "suspect_vs_gold": {
+  "pages": 8,
+  "tp": 0,
+  "fp": 0,
+  "fn": 1
+ },
+ "variant": "d1"
+}

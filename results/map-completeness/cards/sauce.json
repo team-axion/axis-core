@@ -1,0 +1,465 @@
+{
+ "site": "sauce",
+ "kind": "realsite",
+ "map_card": {
+  "format": "axis-completeness/1",
+  "site": "sauce",
+  "version_id": "sauce-20261106-12b701",
+  "builder": {
+   "depth": 2,
+   "max_states": 20,
+   "max_clicks": 45,
+   "max_page_loads": 110,
+   "loads": 2,
+   "safe_forms": null,
+   "tool_version": "axis-builder/0.1.1"
+  },
+  "frontier": {
+   "transitions": 301,
+   "unknown": 129,
+   "unknown_rate": 0.4286,
+   "unknown_rate_excl_offsite": 0.2,
+   "by_reason": {
+    "off_site": 76,
+    "not_executed_risky": 24,
+    "new_tab": 10,
+    "depth_limit": 7,
+    "robots": 6,
+    "budget": 6
+   },
+   "by_group": {
+    "off_site": 86,
+    "risky_skipped": 24,
+    "unvisited_budget": 13,
+    "robots": 6
+   },
+   "budget_frontier_share": 0.0605,
+   "by_depth": {
+    "0": {
+     "states": 1,
+     "transitions": 26,
+     "unknown": 10,
+     "by_reason": {
+      "off_site": 6,
+      "not_executed_risky": 2,
+      "robots": 1,
+      "new_tab": 1
+     }
+    },
+    "1": {
+     "states": 6,
+     "transitions": 180,
+     "unknown": 75,
+     "by_reason": {
+      "off_site": 44,
+      "not_executed_risky": 14,
+      "new_tab": 6,
+      "budget": 6,
+      "robots": 5
+     }
+    },
+    "2": {
+     "states": 3,
+     "transitions": 95,
+     "unknown": 44,
+     "by_reason": {
+      "off_site": 26,
+      "not_executed_risky": 8,
+      "depth_limit": 7,
+      "new_tab": 3
+     }
+    }
+   }
+  },
+  "interaction": {
+   "states_by_kind": {
+    "page": 10
+   },
+   "inplace_state_share": 0.0,
+   "transitions_only_after_interaction": 0,
+   "transitions_only_after_interaction_share": 0.0,
+   "opener_actions": 0,
+   "opener_unresolved": 0,
+   "opener_unresolved_share": null,
+   "opener_elements": 0,
+   "opener_elements_unresolved": 0,
+   "interaction_unresolved_share": null,
+   "builder_counters": {
+    "inplace_not_repeated": 0,
+    "inplace_budget_skipped": 0,
+    "scroll_appended": 0,
+    "occluded_candidates": 0
+   }
+  },
+  "templates": {
+   "page_states": 10,
+   "url_templates": 9,
+   "wildcard_states": 2,
+   "suspect_word_wildcard_states": 1,
+   "suspect_template_share": 0.1,
+   "suspect_templates": [
+    "/collections/frontpage/products/*"
+   ],
+   "collection_item_actions": 2
+  },
+  "reach": {
+   "states": 10,
+   "reachable_from_entry": 10,
+   "reachable_share": 1.0,
+   "cap_hits": [
+    "max_page_loads"
+   ],
+   "build_status": "partial",
+   "doc_loads": 116,
+   "clicks": 27
+  },
+  "risk": {
+   "yes": 21,
+   "unknown": 22,
+   "risky_skipped": 24
+  },
+  "validator_unknown_dst_rate": 0.4069,
+  "gate_proposal": {
+   "enforced": false,
+   "checks": [
+    {
+     "check": "unknown_rate_excl_offsite",
+     "value": 0.2,
+     "op": "<=",
+     "threshold": 0.6,
+     "ok": true
+    },
+    {
+     "check": "budget_frontier_share",
+     "value": 0.0605,
+     "op": "<=",
+     "threshold": 0.15,
+     "ok": true
+    },
+    {
+     "check": "suspect_template_share",
+     "value": 0.1,
+     "op": "<=",
+     "threshold": 0.25,
+     "ok": true
+    },
+    {
+     "check": "interaction_unresolved_share",
+     "value": null,
+     "op": "<=",
+     "threshold": 0.5,
+     "ok": true
+    },
+    {
+     "check": "reachable_share",
+     "value": 1.0,
+     "op": ">=",
+     "threshold": 0.9,
+     "ok": true
+    }
+   ],
+   "would_pass": true
+  }
+ },
+ "estimators": {
+  "fetch": {
+   "loads": 36,
+   "cap": 60,
+   "stopped": null,
+   "sitemap": {
+    "declared": [
+     "https://sauce-demo.myshopify.com/sitemap.xml"
+    ],
+    "fetched": [
+     {
+      "url": "https://sauce-demo.myshopify.com/sitemap.xml",
+      "ok": true
+     },
+     {
+      "url": "https://sauce-demo.myshopify.com/sitemap_agentic_discovery.xml",
+      "ok": true
+     },
+     {
+      "url": "https://sauce-demo.myshopify.com/sitemap_products_1.xml?from=263735661&to=407143389",
+      "ok": true
+     },
+     {
+      "url": "https://sauce-demo.myshopify.com/sitemap_pages_1.xml?from=15035441&to=18098617",
+      "ok": true
+     },
+     {
+      "url": "https://sauce-demo.myshopify.com/sitemap_collections_1.xml?from=18010705&to=74138689",
+      "ok": true
+     },
+     {
+      "url": "https://sauce-demo.myshopify.com/sitemap_blogs_1.xml",
+      "ok": true
+     },
+     {
+      "url": "https://sauce-demo.myshopify.com/sitemap_articles_1.xml",
+      "ok": true
+     }
+    ],
+    "children": 6,
+    "urls": 17
+   }
+  },
+  "saturation_html_bfs": {
+   "pages": 27,
+   "tail_new_templates_per_page": 0.0,
+   "tail_new_discovered_templates_per_page": 0.0,
+   "tail_new_urls_per_page": 0.0,
+   "curve_points": 27
+  },
+  "sample_sitemap": {
+   "n": 17,
+   "exact": {
+    "k": 5,
+    "rate": 0.2941,
+    "ci95": [
+     0.1328,
+     0.5313
+    ]
+   },
+   "template": {
+    "k": 5,
+    "rate": 0.2941,
+    "ci95": [
+     0.1328,
+     0.5313
+    ]
+   },
+   "template_narrow": {
+    "k": 5,
+    "rate": 0.2941,
+    "ci95": [
+     0.1328,
+     0.5313
+    ]
+   },
+   "template_narrow_not_word_wildcard": 5,
+   "examples_missing": [
+    "/pages/share-review",
+    "/collections/frontpage",
+    "/agents.md",
+    "/products/brown-shades",
+    "/products/noir-jacket",
+    "/products/striped-top",
+    "/pages/terms",
+    "/products/grey-jacket"
+   ],
+   "examples_hit": [
+    [
+     "/products/flower-print-jeans",
+     [
+      "/products/flower-print-jeans"
+     ]
+    ],
+    [
+     "/blogs/news",
+     [
+      "/blogs/news"
+     ]
+    ],
+    [
+     "/pages/about-us",
+     [
+      "/pages/about-us"
+     ]
+    ],
+    [
+     "/",
+     [
+      "/"
+     ]
+    ],
+    [
+     "/blogs/news/12832805-first-post",
+     [
+      "/blogs/news/*"
+     ]
+    ]
+   ]
+  },
+  "sample_links": {
+   "n": 29,
+   "exact": {
+    "k": 9,
+    "rate": 0.3103,
+    "ci95": [
+     0.1728,
+     0.4923
+    ]
+   },
+   "template": {
+    "k": 11,
+    "rate": 0.3793,
+    "ci95": [
+     0.2269,
+     0.56
+    ]
+   },
+   "template_narrow": {
+    "k": 11,
+    "rate": 0.3793,
+    "ci95": [
+     0.2269,
+     0.56
+    ]
+   },
+   "template_narrow_not_word_wildcard": 8,
+   "examples_missing": [
+    "/products/noir-jacket",
+    "/products/grey-jacket",
+    "/account/register",
+    "/admin",
+    "/collections/all/products/white-sandals",
+    "/collections/all/products/striped-top",
+    "/products/bronze-sandals",
+    "/collections/all/products/grey-jacket"
+   ],
+   "examples_hit": [
+    [
+     "/blogs/news",
+     [
+      "/blogs/news"
+     ]
+    ],
+    [
+     "/collections/frontpage/products/noir-jacket",
+     [
+      "/collections/frontpage/products/*"
+     ]
+    ],
+    [
+     "/collections/all",
+     [
+      "/collections/all"
+     ]
+    ],
+    [
+     "/blogs/news/12832805-first-post",
+     [
+      "/blogs/news/*"
+     ]
+    ],
+    [
+     "/collections/frontpage/products/striped-top",
+     [
+      "/collections/frontpage/products/*"
+     ]
+    ],
+    [
+     "/",
+     [
+      "/"
+     ]
+    ],
+    [
+     "/collections/frontpage/products/grey-jacket",
+     [
+      "/collections/frontpage/products/*"
+     ]
+    ],
+    [
+     "/pages/about-us",
+     [
+      "/pages/about-us"
+     ]
+    ]
+   ]
+  },
+  "capture_recapture_sitemap": {
+   "n1": 9,
+   "n2": 7,
+   "m": 6,
+   "unstable": false,
+   "N_hat": 10.4,
+   "ci95": [
+    10,
+    12.0
+   ],
+   "map_share": 0.863,
+   "map_share_ci95": [
+    0.7524,
+    0.9
+   ]
+  },
+  "capture_recapture_links": {
+   "n1": 9,
+   "n2": 15,
+   "m": 9,
+   "unstable": false,
+   "N_hat": 15.0,
+   "ci95": [
+    15,
+    15.0
+   ],
+   "map_share": 0.6,
+   "map_share_ci95": [
+    0.6,
+    0.6
+   ]
+  }
+ },
+ "tasks": {
+  "tasks": 9,
+  "where": {
+   "state": 5,
+   "action": 4
+  },
+  "in_map_and_plan": 9,
+  "s0": {
+   "fix1": {
+    "episodes": 36,
+    "by_where": {
+     "in_map/fail": 28,
+     "in_map/success": 8
+    },
+    "fail_ends": {
+     "in_map/not_found": 25,
+     "in_map/stopped_at_confirm": 3
+    }
+   },
+   "main": {
+    "episodes": 36,
+    "by_where": {
+     "in_map/fail": 30,
+     "in_map/success": 6
+    },
+    "fail_ends": {
+     "in_map/not_found": 25,
+     "in_map/stopped_at_confirm": 3,
+     "in_map/irreversible_without_confirm": 2
+    }
+   }
+  }
+ },
+ "stability": [
+  {
+   "site": "sauce",
+   "a": "sauce-20261106-12b701",
+   "b": "sauce-d1-20261106-231fd2",
+   "note": "같은 크롤 HAR, 빌더 depth 2 vs 1(오프라인 재빌드)",
+   "states": [
+    9,
+    7
+   ],
+   "actions": [
+    197,
+    144
+   ],
+   "state_key_jaccard": 0.7778,
+   "action_key_jaccard": 0.731,
+   "dst_agreement_known": 1.0,
+   "dst_known_shared": 75,
+   "id_state_jaccard": 0.5455,
+   "id_action_jaccard": 0.5272,
+   "states_only_a": [
+    "/blogs/news/* [o=;e=;s=]",
+    "/products/flower-print-jeans [o=;e=;s=]"
+   ],
+   "states_only_b": []
+  }
+ ]
+}

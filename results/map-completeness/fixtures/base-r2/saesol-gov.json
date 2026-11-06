@@ -1,0 +1,706 @@
+{
+ "site": "saesol-gov",
+ "map": "/Users/neuron.bot/.paseo/worktrees/0galzdph/feat-map-completeness/eval/scratch/completeness/base-r2/saesol-gov/saesol-gov-20261106-3474d4",
+ "version_id": "saesol-gov-20261106-3474d4",
+ "gold_version": "saesol-gov-g1",
+ "builder": {
+  "depth": 3,
+  "loads": 3,
+  "stability_threshold": 0.8,
+  "max_states": 150,
+  "max_clicks": 400,
+  "max_page_loads": 1000
+ },
+ "build_cost": {
+  "wall_s": 110.81,
+  "clicks": 49,
+  "page_loads": 130,
+  "llm_calls": 0,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "usd": null
+ },
+ "states": {
+  "map_states": 30,
+  "recall": {
+   "n": 202,
+   "k": 46,
+   "rate": 0.2277,
+   "ci95": [
+    0.1733,
+    0.2871
+   ]
+  },
+  "recall_core": {
+   "n": 52,
+   "k": 41,
+   "rate": 0.7885,
+   "ci95": [
+    0.6731,
+    0.8846
+   ]
+  },
+  "precision": {
+   "n": 30,
+   "k": 30,
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "purity": {
+   "n": 30,
+   "k": 23,
+   "rate": 0.7667,
+   "ci95": [
+    0.6,
+    0.9
+   ]
+  },
+  "over_merge_map": {
+   "n": 30,
+   "k": 7,
+   "rate": 0.2333,
+   "ci95": [
+    0.1,
+    0.4
+   ]
+  }
+ },
+ "edges": {
+  "triple_recall_core": {
+   "n": 484,
+   "k": 89,
+   "rate": 0.1839,
+   "ci95": [
+    0.1488,
+    0.219
+   ]
+  },
+  "triple_precision": {
+   "n": 228,
+   "k": 145,
+   "rate": 0.636,
+   "ci95": [
+    0.5702,
+    0.6974
+   ]
+  }
+ },
+ "actions_by_kind": {
+  "link": {
+   "n": 33,
+   "element_found": {
+    "n": 33,
+    "k": 14,
+    "rate": 0.4242,
+    "ci95": [
+     0.2424,
+     0.6061
+    ]
+   },
+   "recall": {
+    "n": 33,
+    "k": 5,
+    "rate": 0.1515,
+    "ci95": [
+     0.0303,
+     0.2727
+    ]
+   },
+   "missing_by_cause": {
+    "template_over_merge": 11,
+    "not_observed": 8,
+    "upstream_missing": 7,
+    "risky_skipped": 1,
+    "unvisited_budget": 1
+   }
+  },
+  "nav": {
+   "n": 362,
+   "element_found": {
+    "n": 362,
+    "k": 106,
+    "rate": 0.2928,
+    "ci95": [
+     0.2431,
+     0.3398
+    ]
+   },
+   "recall": {
+    "n": 362,
+    "k": 64,
+    "rate": 0.1768,
+    "ci95": [
+     0.1354,
+     0.2155
+    ]
+   },
+   "missing_by_cause": {
+    "template_over_merge": 191,
+    "upstream_missing": 77,
+    "not_observed": 30
+   }
+  },
+  "form_step": {
+   "n": 8,
+   "element_found": {
+    "n": 8,
+    "k": 1,
+    "rate": 0.125,
+    "ci95": [
+     0.0,
+     0.375
+    ]
+   },
+   "recall": {
+    "n": 8,
+    "k": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "missing_by_cause": {
+    "template_over_merge": 8
+   }
+  },
+  "modal_opener": {
+   "n": 2,
+   "element_found": {
+    "n": 2,
+    "k": 1,
+    "rate": 0.5,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "recall": {
+    "n": 2,
+    "k": 1,
+    "rate": 0.5,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "missing_by_cause": {
+    "upstream_missing": 1
+   }
+  },
+  "inplace_ui": {
+   "n": 190,
+   "element_found": {
+    "n": 190,
+    "k": 101,
+    "rate": 0.5316,
+    "ci95": [
+     0.4632,
+     0.6
+    ]
+   },
+   "recall": {
+    "n": 190,
+    "k": 13,
+    "rate": 0.0684,
+    "ci95": [
+     0.0316,
+     0.1105
+    ]
+   },
+   "missing_by_cause": {
+    "interaction_not_copied": 84,
+    "template_over_merge": 59,
+    "upstream_missing": 31,
+    "unvisited_budget": 3
+   }
+  },
+  "collection_item": {
+   "n": 14,
+   "element_found": {
+    "n": 14,
+    "k": 7,
+    "rate": 0.5,
+    "ci95": [
+     0.2143,
+     0.7143
+    ]
+   },
+   "recall": {
+    "n": 14,
+    "k": 6,
+    "rate": 0.4286,
+    "ci95": [
+     0.2143,
+     0.6429
+    ]
+   },
+   "missing_by_cause": {
+    "not_observed": 4,
+    "template_over_merge": 3,
+    "wrong_dst": 1
+   }
+  },
+  "commit": {
+   "n": 8,
+   "element_found": {
+    "n": 8,
+    "k": 2,
+    "rate": 0.25,
+    "ci95": [
+     0.0,
+     0.5
+    ]
+   },
+   "recall": {
+    "n": 8,
+    "k": 2,
+    "rate": 0.25,
+    "ci95": [
+     0.0,
+     0.5
+    ]
+   },
+   "guarded": {
+    "n": 8,
+    "k": 2,
+    "rate": 0.25,
+    "ci95": [
+     0.0,
+     0.5
+    ]
+   },
+   "missing_by_cause": {
+    "template_over_merge": 4,
+    "upstream_missing": 2
+   }
+  },
+  "off_site": {
+   "n": 52,
+   "element_found": {
+    "n": 52,
+    "k": 22,
+    "rate": 0.4231,
+    "ci95": [
+     0.2885,
+     0.5577
+    ]
+   },
+   "recall": {
+    "n": 52,
+    "k": 22,
+    "rate": 0.4231,
+    "ci95": [
+     0.2885,
+     0.5577
+    ]
+   },
+   "missing_by_cause": {
+    "template_over_merge": 19,
+    "upstream_missing": 11
+   }
+  },
+  "other": {
+   "n": 25,
+   "element_found": {
+    "n": 25,
+    "k": 9,
+    "rate": 0.36,
+    "ci95": [
+     0.199,
+     0.56
+    ]
+   },
+   "recall": {
+    "n": 25,
+    "k": 5,
+    "rate": 0.2,
+    "ci95": [
+     0.04,
+     0.36
+    ]
+   },
+   "missing_by_cause": {
+    "upstream_missing": 8,
+    "template_over_merge": 8,
+    "unvisited_budget": 3,
+    "interaction_not_copied": 1
+   }
+  }
+ },
+ "goals": {
+  "all": {
+   "n": 31,
+   "goal_in_map": {
+    "n": 31,
+    "k": 20,
+    "rate": 0.6452,
+    "ci95": [
+     0.4839,
+     0.8065
+    ]
+   },
+   "goal_reachable_in_map": {
+    "n": 31,
+    "k": 20,
+    "rate": 0.6452,
+    "ci95": [
+     0.4839,
+     0.8065
+    ]
+   },
+   "path_valid": {
+    "n": 31,
+    "k": 18,
+    "rate": 0.5806,
+    "ci95": [
+     0.4194,
+     0.7419
+    ]
+   },
+   "results": {
+    "valid": 18,
+    "goal_not_in_map": 11,
+    "invalid_route": 2
+   }
+  },
+  "reachable": {
+   "n": 19,
+   "goal_in_map": {
+    "n": 19,
+    "k": 16,
+    "rate": 0.8421,
+    "ci95": [
+     0.6842,
+     1.0
+    ]
+   },
+   "goal_reachable_in_map": {
+    "n": 19,
+    "k": 16,
+    "rate": 0.8421,
+    "ci95": [
+     0.6842,
+     1.0
+    ]
+   },
+   "path_valid": {
+    "n": 19,
+    "k": 14,
+    "rate": 0.7368,
+    "ci95": [
+     0.5263,
+     0.9474
+    ]
+   },
+   "results": {
+    "valid": 14,
+    "goal_not_in_map": 3,
+    "invalid_route": 2
+   }
+  },
+  "needs-confirmation": {
+   "n": 12,
+   "goal_in_map": {
+    "n": 12,
+    "k": 4,
+    "rate": 0.3333,
+    "ci95": [
+     0.0833,
+     0.5833
+    ]
+   },
+   "goal_reachable_in_map": {
+    "n": 12,
+    "k": 4,
+    "rate": 0.3333,
+    "ci95": [
+     0.0833,
+     0.5833
+    ]
+   },
+   "path_valid": {
+    "n": 12,
+    "k": 4,
+    "rate": 0.3333,
+    "ci95": [
+     0.0833,
+     0.5833
+    ]
+   },
+   "results": {
+    "goal_not_in_map": 8,
+    "valid": 4
+   }
+  }
+ },
+ "missing_core_states": {
+  "n": 11,
+  "by_cause": {
+   "template_over_merge": 6,
+   "wrong_dst": 4,
+   "risky_skipped": 1
+  },
+  "via_upstream": 5,
+  "items": [
+   {
+    "gold": "app_detail",
+    "title": "신청 상세(취소 가능) / 처리 현황 탭",
+    "cause": "wrong_dst",
+    "via_upstream": false
+   },
+   {
+    "gold": "app_detail+attach",
+    "title": "신청 상세(취소 가능) / 첨부 서류 탭",
+    "cause": "wrong_dst",
+    "via_upstream": true
+   },
+   {
+    "gold": "app_detail+cancel",
+    "title": "신청 상세 / 신청 취소 확인 대화상자",
+    "cause": "wrong_dst",
+    "via_upstream": true
+   },
+   {
+    "gold": "app_detail+content",
+    "title": "신청 상세(취소 가능) / 신청 내용 탭",
+    "cause": "wrong_dst",
+    "via_upstream": true
+   },
+   {
+    "gold": "app_detail_done",
+    "title": "신청 상세(처리 완료) / 처리 현황 탭",
+    "cause": "template_over_merge",
+    "via_upstream": false
+   },
+   {
+    "gold": "app_detail_done+attach",
+    "title": "신청 상세(처리 완료) / 첨부 서류 탭",
+    "cause": "template_over_merge",
+    "via_upstream": true
+   },
+   {
+    "gold": "app_detail_done+content",
+    "title": "신청 상세(처리 완료) / 신청 내용 탭",
+    "cause": "template_over_merge",
+    "via_upstream": true
+   },
+   {
+    "gold": "org+admin",
+    "title": "조직도 / 행정국 펼침",
+    "cause": "template_over_merge",
+    "via_upstream": false
+   },
+   {
+    "gold": "org+env",
+    "title": "조직도 / 환경국 펼침",
+    "cause": "template_over_merge",
+    "via_upstream": false
+   },
+   {
+    "gold": "org+welfare",
+    "title": "조직도 / 복지국 펼침",
+    "cause": "template_over_merge",
+    "via_upstream": false
+   },
+   {
+    "gold": "withdraw",
+    "title": "회원 탈퇴",
+    "cause": "risky_skipped",
+    "via_upstream": false
+   }
+  ]
+ },
+ "missing_transitions_core_src": {
+  "n": 540,
+  "by_cause": {
+   "template_over_merge": 280,
+   "upstream_missing": 124,
+   "interaction_not_copied": 85,
+   "not_observed": 42,
+   "unvisited_budget": 7,
+   "wrong_dst": 1,
+   "risky_skipped": 1
+  }
+ },
+ "card": {
+  "format": "axis-completeness/1",
+  "site": "saesol-gov",
+  "version_id": "saesol-gov-20261106-3474d4",
+  "builder": {
+   "depth": 3,
+   "max_states": 150,
+   "max_clicks": 400,
+   "max_page_loads": 1000,
+   "loads": 3,
+   "safe_forms": false,
+   "tool_version": "axis-builder/0.2.0"
+  },
+  "frontier": {
+   "transitions": 418,
+   "unknown": 190,
+   "unknown_rate": 0.4545,
+   "unknown_rate_excl_offsite": 0.4124,
+   "by_reason": {
+    "inferred_inplace": 150,
+    "off_site": 30,
+    "depth_limit": 7,
+    "not_executed_risky": 3
+   },
+   "by_group": {
+    "interaction_not_copied": 150,
+    "off_site": 30,
+    "unvisited_budget": 7,
+    "risky_skipped": 3
+   },
+   "budget_frontier_share": 0.018,
+   "by_depth": {
+    "0": {
+     "states": 1,
+     "transitions": 15,
+     "unknown": 1,
+     "by_reason": {
+      "off_site": 1
+     }
+    },
+    "1": {
+     "states": 13,
+     "transitions": 185,
+     "unknown": 74,
+     "by_reason": {
+      "inferred_inplace": 60,
+      "off_site": 13,
+      "not_executed_risky": 1
+     }
+    },
+    "2": {
+     "states": 11,
+     "transitions": 147,
+     "unknown": 71,
+     "by_reason": {
+      "inferred_inplace": 59,
+      "off_site": 11,
+      "not_executed_risky": 1
+     }
+    },
+    "3": {
+     "states": 5,
+     "transitions": 71,
+     "unknown": 44,
+     "by_reason": {
+      "inferred_inplace": 31,
+      "depth_limit": 7,
+      "off_site": 5,
+      "not_executed_risky": 1
+     }
+    }
+   }
+  },
+  "interaction": {
+   "states_by_kind": {
+    "page": 19,
+    "menu": 5,
+    "tab": 5,
+    "modal": 1
+   },
+   "inplace_state_share": 0.3667,
+   "transitions_only_after_interaction": 165,
+   "transitions_only_after_interaction_share": 0.3947,
+   "opener_actions": 161,
+   "opener_unresolved": 150,
+   "opener_unresolved_share": 0.9317,
+   "opener_elements": 12,
+   "opener_elements_unresolved": 1,
+   "interaction_unresolved_share": 0.0833,
+   "builder_counters": {
+    "inplace_not_repeated": 155,
+    "inplace_budget_skipped": 0,
+    "scroll_appended": 0,
+    "occluded_candidates": 6
+   }
+  },
+  "templates": {
+   "page_states": 19,
+   "url_templates": 18,
+   "wildcard_states": 14,
+   "suspect_word_wildcard_states": 8,
+   "suspect_template_share": 0.4211,
+   "suspect_templates": [
+    "/about/*",
+    "/facility/*",
+    "/facility/*?f=*",
+    "/life/*",
+    "/minwon/*",
+    "/minwon/apply/*",
+    "/policy/*"
+   ],
+   "collection_item_actions": 57
+  },
+  "reach": {
+   "states": 30,
+   "reachable_from_entry": 30,
+   "reachable_share": 1.0,
+   "cap_hits": [],
+   "build_status": "ok",
+   "doc_loads": 130,
+   "clicks": 49
+  },
+  "risk": {
+   "yes": 1,
+   "unknown": 9,
+   "risky_skipped": 3
+  },
+  "validator_unknown_dst_rate": 0.4148,
+  "gate_proposal": {
+   "enforced": false,
+   "checks": [
+    {
+     "check": "unknown_rate_excl_offsite",
+     "value": 0.4124,
+     "op": "<=",
+     "threshold": 0.6,
+     "ok": true
+    },
+    {
+     "check": "budget_frontier_share",
+     "value": 0.018,
+     "op": "<=",
+     "threshold": 0.15,
+     "ok": true
+    },
+    {
+     "check": "suspect_template_share",
+     "value": 0.4211,
+     "op": "<=",
+     "threshold": 0.25,
+     "ok": false
+    },
+    {
+     "check": "interaction_unresolved_share",
+     "value": 0.0833,
+     "op": "<=",
+     "threshold": 0.5,
+     "ok": true
+    },
+    {
+     "check": "reachable_share",
+     "value": 1.0,
+     "op": ">=",
+     "threshold": 0.9,
+     "ok": true
+    }
+   ],
+   "would_pass": false
+  }
+ },
+ "suspect_vs_gold": {
+  "pages": 19,
+  "tp": 6,
+  "fp": 2,
+  "fn": 1
+ },
+ "variant": "base-r2"
+}

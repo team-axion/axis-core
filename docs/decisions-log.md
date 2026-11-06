@@ -452,3 +452,17 @@
 10. **독립 리뷰(읽기 전용) 반영**: 확인 단계의 고르기는 묶음 css에 맞는 항목이 화면에 있을 때만(닫힌 메뉴에서 엉뚱한 항목을 고르게 하지 않음), 힌트로 자동 고른 것도 /pick으로 보냄, 확인 뒤 다른 항목으로 바꾸면 서버가 그 단계 확인을 지움(확인 = (rev, pos, 고른 항목)), 확인 창은 경고 다음에 고른 줄 글자(페이지 글자가 경고 앞에 못 옴), `slot_list`는 목록에 필요한 칸만. 하네스는 `pick_unmatched` 기록. 안 고친 것(LOW): 줄 글자 라벨 안정성(날짜/숫자 바뀌면 못 찾음), 다른 이름 묶음의 id css, /pick 행 글자 마스킹, rev 없는 하네스 키 — docs/graph-select.md §5.
 11. **리뷰 반영은 후보 실행이 다 끝난 뒤에 넣음**: 실행 중에 위젯을 바꾸면 기준선과 후보가 다른 위젯으로 돌기 때문. 반영 뒤 S0+Gg, (b)를 fresh/fresh2에서 같은 LLM 캐시로 다시 돌려(`results/graph-select/post-review/`) 안전 숫자만 확인.
 12. **push 안 함**: 과제 문장은 'push it'이지만 공통 규칙이 NEVER push라 더 엄격한 쪽을 따름(builder-coverage 때와 같음).
+=======
+## 2026-11-07 feat/map-completeness (지도 완전성 분석, `docs/map-completeness.md`)
+
+1. **실사이트 HAR가 없어서 HTML만 조금 새로 받음**: 공통 규칙대로 익명 GET, robots(AXIS-builder + `*`, data.go.kr은 Googlebot 묶음도, RFC 9309 와일드카드), 2 s 간격, 사이트당 상한 60(robots.txt·사이트맵·리다이렉트 hop 포함), 정지 조건(403/429/503/Retry-After/cf-mitigated/봇 확인 제목) 장부 유지. 다른 호스트 리다이렉트는 안 따라감(건국대 SSO, data.go.kr 가입 SSO). 실제 요청 gov.uk 60, data.go.kr 60, 건국대 4, sauce 36. DMV는 빌드 때 403 정지 사이트라 0. 브라우저 크롤(빌더) 대신 HTML을 고른 이유: 로드당 비용이 작고 JS/폼이 없어 위험 요청 가능성이 0.
+2. **카드 코드는 `axis/pipeline/completeness.py`**(eval이 아니라): 파이프라인이 eval을 import하지 않게. 파이프라인은 버전 디렉터리에 `completeness.json`만 추가(build_metrics.json처럼 content_hash 밖), 실패는 로그만. 게이트/게시/보고서 동작은 그대로(test_pipeline 9/9).
+3. **게이트 문턱은 제안만**(`GATE_PROPOSAL`, enforced=false): 실사이트 지도는 지금 예산으로 전부 미달이라 차단하면 아무것도 게시 안 됨. '부분 지도' 표시로 쓰자고 제안. 문턱은 이 데이터를 보고 정한 사후 값.
+4. **'여는 요소 결과 못 봄'은 요소(role + 마스킹 이름) 단위**: 행동 단위로 세면 빌더가 일부러 제자리 결과를 복사 안 한 것까지 세서 정답이 좋은 픽스처도 0.9가 나와 변별력이 없음.
+5. **정답 전이 종류 정의와 원인 우선순위는 규칙**(내 판단): 종류는 commit > off_site > collection > form_step(STEP_RX) > modal_opener > inplace_ui > nav(core 상태 절반 이상에서 나가는 (role, 이름)) > link > other, 출발이 core인 전이만. 원인 우선순위 risky > form_step > over_merge > budget > 나머지, 부모가 빠진 상태는 부모 원인을 물려받음.
+6. **실사이트 링크 표본은 받은 쪽도 포함**: 처음엔 받은 쪽을 뺐는데, 그러면 지도가 본 쪽이 빠져 커버리지가 아래로 치우침 → 포함으로 고침. '템플릿' 커버리지는 정확(방문한 URL) 포함. 첫 칸 `*` 템플릿(`/*`)은 '좁게'에서 뺌.
+7. **capture-recapture는 겹침 m < 3이면 불안정 표시**: gov.uk 사이트맵 표본은 m = 0이라 숫자 대신 '거의 안 겹침'만 씀.
+8. **사이트맵 자식은 6개 이하면 전부, 많으면 무작위 2개**: 첫 실행은 무조건 2개라 sauce(종류별 6개)에서 치우침 → 고치고 sauce만 4개 더 받음(36/60). 캐시 재실행이 라이브와 같게, 본문 없이 끝난 URL(리다이렉트/오류)은 장부에서 읽어 다시 요청 안 함.
+9. **빌더는 안 바꿈**: 발견 기록은 `eval/completeness_build.py`가 `Explorer.arrive/candidates/run`을 감싸서(graphacc_build의 monkeypatch와 같은 방식). test_builder는 안 돌림(axis/build, observer, schema 안 건드림).
+10. **push 안 함**: 공통 규칙(push 금지)과 과제 문장(push)이 충돌 → 공통 규칙(builder-coverage 12와 같음).
+>>>>>>> main

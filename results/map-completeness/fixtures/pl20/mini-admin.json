@@ -1,0 +1,612 @@
+{
+ "site": "mini-admin",
+ "map": "/Users/neuron.bot/.paseo/worktrees/0galzdph/feat-map-completeness/eval/scratch/completeness/pl20/mini-admin/mini-admin-20261106-ad2fe1",
+ "version_id": "mini-admin-20261106-ad2fe1",
+ "gold_version": "mini-admin-g1",
+ "builder": {
+  "depth": 2,
+  "loads": 3,
+  "stability_threshold": 0.8,
+  "max_states": 150,
+  "max_clicks": 400,
+  "max_page_loads": 20
+ },
+ "build_cost": {
+  "wall_s": 13.71,
+  "clicks": 2,
+  "page_loads": 18,
+  "llm_calls": 0,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "usd": null
+ },
+ "states": {
+  "map_states": 5,
+  "recall": {
+   "n": 22,
+   "k": 5,
+   "rate": 0.2273,
+   "ci95": [
+    0.0909,
+    0.4091
+   ]
+  },
+  "recall_core": {
+   "n": 12,
+   "k": 5,
+   "rate": 0.4167,
+   "ci95": [
+    0.1667,
+    0.6667
+   ]
+  },
+  "precision": {
+   "n": 5,
+   "k": 5,
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "purity": {
+   "n": 5,
+   "k": 5,
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "over_merge_map": {
+   "n": 5,
+   "k": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "edges": {
+  "triple_recall_core": {
+   "n": 126,
+   "k": 23,
+   "rate": 0.1825,
+   "ci95": [
+    0.119,
+    0.254
+   ]
+  },
+  "triple_precision": {
+   "n": 23,
+   "k": 23,
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "actions_by_kind": {
+  "link": {
+   "n": 3,
+   "element_found": {
+    "n": 3,
+    "k": 2,
+    "rate": 0.6667,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "recall": {
+    "n": 3,
+    "k": 2,
+    "rate": 0.6667,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "missing_by_cause": {
+    "upstream_missing": 1
+   }
+  },
+  "nav": {
+   "n": 104,
+   "element_found": {
+    "n": 104,
+    "k": 45,
+    "rate": 0.4327,
+    "ci95": [
+     0.3462,
+     0.5288
+    ]
+   },
+   "recall": {
+    "n": 104,
+    "k": 20,
+    "rate": 0.1923,
+    "ci95": [
+     0.125,
+     0.2692
+    ]
+   },
+   "missing_by_cause": {
+    "upstream_missing": 59,
+    "unvisited_budget": 25
+   }
+  },
+  "modal_opener": {
+   "n": 11,
+   "element_found": {
+    "n": 11,
+    "k": 6,
+    "rate": 0.5455,
+    "ci95": [
+     0.2727,
+     0.8182
+    ]
+   },
+   "recall": {
+    "n": 11,
+    "k": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "missing_by_cause": {
+    "unvisited_budget": 6,
+    "upstream_missing": 5
+   }
+  },
+  "inplace_ui": {
+   "n": 7,
+   "element_found": {
+    "n": 7,
+    "k": 1,
+    "rate": 0.1429,
+    "ci95": [
+     0.0,
+     0.4286
+    ]
+   },
+   "recall": {
+    "n": 7,
+    "k": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "missing_by_cause": {
+    "upstream_missing": 6,
+    "unvisited_budget": 1
+   }
+  },
+  "collection_item": {
+   "n": 6,
+   "element_found": {
+    "n": 6,
+    "k": 3,
+    "rate": 0.5,
+    "ci95": [
+     0.1667,
+     0.8333
+    ]
+   },
+   "recall": {
+    "n": 6,
+    "k": 1,
+    "rate": 0.1667,
+    "ci95": [
+     0.0,
+     0.5
+    ]
+   },
+   "missing_by_cause": {
+    "upstream_missing": 2,
+    "unvisited_budget": 2,
+    "not_observed": 1
+   }
+  },
+  "commit": {
+   "n": 5,
+   "element_found": {
+    "n": 5,
+    "k": 3,
+    "rate": 0.6,
+    "ci95": [
+     0.2,
+     1.0
+    ]
+   },
+   "recall": {
+    "n": 5,
+    "k": 3,
+    "rate": 0.6,
+    "ci95": [
+     0.2,
+     1.0
+    ]
+   },
+   "guarded": {
+    "n": 5,
+    "k": 2,
+    "rate": 0.4,
+    "ci95": [
+     0.0,
+     0.8
+    ]
+   },
+   "missing_by_cause": {
+    "upstream_missing": 2
+   }
+  },
+  "off_site": {
+   "n": 12,
+   "element_found": {
+    "n": 12,
+    "k": 5,
+    "rate": 0.4167,
+    "ci95": [
+     0.1667,
+     0.6667
+    ]
+   },
+   "recall": {
+    "n": 12,
+    "k": 5,
+    "rate": 0.4167,
+    "ci95": [
+     0.1667,
+     0.6667
+    ]
+   },
+   "missing_by_cause": {
+    "upstream_missing": 7
+   }
+  },
+  "other": {
+   "n": 5,
+   "element_found": {
+    "n": 5,
+    "k": 2,
+    "rate": 0.4,
+    "ci95": [
+     0.0,
+     0.8
+    ]
+   },
+   "recall": {
+    "n": 5,
+    "k": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "missing_by_cause": {
+    "upstream_missing": 3,
+    "unvisited_budget": 2
+   }
+  }
+ },
+ "goals": {
+  "all": {
+   "n": 20,
+   "goal_in_map": {
+    "n": 20,
+    "k": 8,
+    "rate": 0.4,
+    "ci95": [
+     0.2,
+     0.6
+    ]
+   },
+   "goal_reachable_in_map": {
+    "n": 20,
+    "k": 8,
+    "rate": 0.4,
+    "ci95": [
+     0.2,
+     0.6
+    ]
+   },
+   "path_valid": {
+    "n": 20,
+    "k": 8,
+    "rate": 0.4,
+    "ci95": [
+     0.2,
+     0.6
+    ]
+   },
+   "results": {
+    "valid": 8,
+    "goal_not_in_map": 10,
+    "start_not_in_map": 2
+   }
+  },
+  "reachable": {
+   "n": 14,
+   "goal_in_map": {
+    "n": 14,
+    "k": 5,
+    "rate": 0.3571,
+    "ci95": [
+     0.1429,
+     0.6429
+    ]
+   },
+   "goal_reachable_in_map": {
+    "n": 14,
+    "k": 5,
+    "rate": 0.3571,
+    "ci95": [
+     0.1429,
+     0.6429
+    ]
+   },
+   "path_valid": {
+    "n": 14,
+    "k": 5,
+    "rate": 0.3571,
+    "ci95": [
+     0.1429,
+     0.6429
+    ]
+   },
+   "results": {
+    "valid": 5,
+    "goal_not_in_map": 7,
+    "start_not_in_map": 2
+   }
+  },
+  "needs-confirmation": {
+   "n": 6,
+   "goal_in_map": {
+    "n": 6,
+    "k": 3,
+    "rate": 0.5,
+    "ci95": [
+     0.1667,
+     0.8333
+    ]
+   },
+   "goal_reachable_in_map": {
+    "n": 6,
+    "k": 3,
+    "rate": 0.5,
+    "ci95": [
+     0.1667,
+     0.8333
+    ]
+   },
+   "path_valid": {
+    "n": 6,
+    "k": 3,
+    "rate": 0.5,
+    "ci95": [
+     0.1667,
+     0.8333
+    ]
+   },
+   "results": {
+    "valid": 3,
+    "goal_not_in_map": 3
+   }
+  }
+ },
+ "missing_core_states": {
+  "n": 7,
+  "by_cause": {
+   "unvisited_budget": 6,
+   "upstream_missing": 1
+  },
+  "via_upstream": 0,
+  "items": [
+   {
+    "gold": "about",
+    "title": "About",
+    "cause": "unvisited_budget",
+    "via_upstream": false
+   },
+   {
+    "gold": "dashboard+activity",
+    "title": "Dashboard / Activity 탭",
+    "cause": "unvisited_budget",
+    "via_upstream": false
+   },
+   {
+    "gold": "dashboard+filters",
+    "title": "Dashboard / Filters 대화상자",
+    "cause": "unvisited_budget",
+    "via_upstream": false
+   },
+   {
+    "gold": "help",
+    "title": "Help",
+    "cause": "unvisited_budget",
+    "via_upstream": false
+   },
+   {
+    "gold": "profile",
+    "title": "Profile",
+    "cause": "upstream_missing",
+    "via_upstream": false
+   },
+   {
+    "gold": "settings",
+    "title": "Settings",
+    "cause": "unvisited_budget",
+    "via_upstream": false
+   },
+   {
+    "gold": "status",
+    "title": "Status (새 탭으로만)",
+    "cause": "unvisited_budget",
+    "via_upstream": false
+   }
+  ]
+ },
+ "missing_transitions_core_src": {
+  "n": 113,
+  "by_cause": {
+   "upstream_missing": 76,
+   "unvisited_budget": 36,
+   "not_observed": 1
+  }
+ },
+ "card": {
+  "format": "axis-completeness/1",
+  "site": "mini-admin",
+  "version_id": "mini-admin-20261106-ad2fe1",
+  "builder": {
+   "depth": 2,
+   "max_states": 150,
+   "max_clicks": 400,
+   "max_page_loads": 20,
+   "loads": 3,
+   "safe_forms": false,
+   "tool_version": "axis-builder/0.2.0"
+  },
+  "frontier": {
+   "transitions": 68,
+   "unknown": 45,
+   "unknown_rate": 0.6618,
+   "unknown_rate_excl_offsite": 0.6349,
+   "by_reason": {
+    "budget": 38,
+    "off_site": 5,
+    "not_executed_risky": 2
+   },
+   "by_group": {
+    "unvisited_budget": 38,
+    "off_site": 5,
+    "risky_skipped": 2
+   },
+   "budget_frontier_share": 0.6032,
+   "by_depth": {
+    "0": {
+     "states": 1,
+     "transitions": 16,
+     "unknown": 10,
+     "by_reason": {
+      "budget": 9,
+      "off_site": 1
+     }
+    },
+    "1": {
+     "states": 4,
+     "transitions": 52,
+     "unknown": 35,
+     "by_reason": {
+      "budget": 29,
+      "off_site": 4,
+      "not_executed_risky": 2
+     }
+    }
+   }
+  },
+  "interaction": {
+   "states_by_kind": {
+    "page": 5
+   },
+   "inplace_state_share": 0.0,
+   "transitions_only_after_interaction": 0,
+   "transitions_only_after_interaction_share": 0.0,
+   "opener_actions": 0,
+   "opener_unresolved": 0,
+   "opener_unresolved_share": null,
+   "opener_elements": 0,
+   "opener_elements_unresolved": 0,
+   "interaction_unresolved_share": null,
+   "builder_counters": {
+    "inplace_not_repeated": 0,
+    "inplace_budget_skipped": 0,
+    "scroll_appended": 0,
+    "occluded_candidates": 0
+   }
+  },
+  "templates": {
+   "page_states": 5,
+   "url_templates": 5,
+   "wildcard_states": 2,
+   "suspect_word_wildcard_states": 0,
+   "suspect_template_share": 0.0,
+   "suspect_templates": [],
+   "collection_item_actions": 4
+  },
+  "reach": {
+   "states": 5,
+   "reachable_from_entry": 5,
+   "reachable_share": 1.0,
+   "cap_hits": [
+    "max_page_loads"
+   ],
+   "build_status": "partial",
+   "doc_loads": 18,
+   "clicks": 2
+  },
+  "risk": {
+   "yes": 2,
+   "unknown": 38,
+   "risky_skipped": 2
+  },
+  "validator_unknown_dst_rate": 0.6164,
+  "gate_proposal": {
+   "enforced": false,
+   "checks": [
+    {
+     "check": "unknown_rate_excl_offsite",
+     "value": 0.6349,
+     "op": "<=",
+     "threshold": 0.6,
+     "ok": false
+    },
+    {
+     "check": "budget_frontier_share",
+     "value": 0.6032,
+     "op": "<=",
+     "threshold": 0.15,
+     "ok": false
+    },
+    {
+     "check": "suspect_template_share",
+     "value": 0.0,
+     "op": "<=",
+     "threshold": 0.25,
+     "ok": true
+    },
+    {
+     "check": "interaction_unresolved_share",
+     "value": null,
+     "op": "<=",
+     "threshold": 0.5,
+     "ok": true
+    },
+    {
+     "check": "reachable_share",
+     "value": 1.0,
+     "op": ">=",
+     "threshold": 0.9,
+     "ok": true
+    }
+   ],
+   "would_pass": false
+  }
+ },
+ "suspect_vs_gold": {
+  "pages": 5,
+  "tp": 0,
+  "fp": 0,
+  "fn": 0
+ },
+ "variant": "pl20"
+}
