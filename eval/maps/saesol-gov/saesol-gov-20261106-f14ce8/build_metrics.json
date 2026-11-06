@@ -1,0 +1,93 @@
+{
+ "version_id": "saesol-gov-20261106-f14ce8",
+ "build_status": "ok",
+ "wall_s": 130.57,
+ "clicks": 70,
+ "page_loads": 157,
+ "goto_loads": 110,
+ "open_pages_at_end": 1,
+ "cap_hits": [],
+ "counters": {
+  "prefetch_rules_neutralized": 0,
+  "clicks": 70,
+  "off_site_links": 31,
+  "form_type": 37,
+  "search_submits": 2,
+  "inferred": 332,
+  "inplace_not_repeated": 155,
+  "self_loops": 5,
+  "skipped_risky": 3,
+  "form_select": 4,
+  "frontier_unexecuted": 7,
+  "doc_requests": 157,
+  "goto_loads": 110,
+  "prefetch_requests_blocked": 0,
+  "settle_calls": 220,
+  "settle_timeouts": 0,
+  "settle_waited_ms": 117737,
+  "settle_ignored_mutations": 0
+ },
+ "volatile_regions": {},
+ "merged_states_on_final_templating": 1,
+ "duplicate_action_ids_merged": 14,
+ "variant_split_templates": [],
+ "collection_templates": [
+  "/about/*",
+  "/life/*",
+  "/minwon/*",
+  "/minwon/apply/*",
+  "/news/notice/*",
+  "/news/notice?page=*",
+  "/policy/*"
+ ],
+ "collection_signature_merges": 0,
+ "warnings": [],
+ "validator_errors": [],
+ "validator_warnings": [],
+ "validator_metrics": {
+  "states": 30,
+  "actions": 458,
+  "actions_by_kind": {
+   "click": 385,
+   "type": 36,
+   "submit": 33,
+   "select": 4
+  },
+  "entry_states": [
+   "s_df53cddef7"
+  ],
+  "reachable_states": 30,
+  "unreachable_states": 0,
+  "unknown_dst": 190,
+  "unknown_dst_rate": 0.4148,
+  "unknown_dst_rate_transition": 0.4545,
+  "unknown_dst_by_reason": {
+   "off_site": 30,
+   "inferred_inplace": 150,
+   "not_executed_risky": 3,
+   "not_executed_budget": 7
+  },
+  "unknown_dst_rate_excl_offsite": 0.3738,
+  "coverage_loss": {
+   "post_navigation": 0,
+   "robots": 0
+  },
+  "in_place_actions": 55,
+  "inferred_actions(observed_n=0)": 398,
+  "risk": {
+   "yes": 1,
+   "no": 448,
+   "unknown": 9
+  },
+  "param_slot_actions": 97,
+  "collection_item_actions": 57,
+  "states_with_volatile_regions": 0,
+  "actions_with_stability": 458,
+  "is_dag(excl. self-loops)": false,
+  "nontrivial_scc": 1,
+  "labels": 0,
+  "label_sets": [],
+  "validation_runs": 0
+ },
+ "skipped_risky_actions": 3
+}

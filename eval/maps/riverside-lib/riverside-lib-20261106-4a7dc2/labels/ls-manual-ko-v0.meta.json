@@ -1,0 +1,14 @@
+{
+  "label_set": "ls-manual-ko-v0",
+  "producer": "manual",
+  "created_at": "2026-11-06T03:19:40.508978Z",
+  "langs": [
+    "ko"
+  ],
+  "cost": {
+    "llm_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0
+  },
+  "notes": "fresh held-out 평가용 수동 한국어 라벨. 지도(빌더 출력)만 보고 운영자 입장에서 씀, 평가 과제(eval/tasks/fresh_*.jsonl)를 보기 전 (2026-11-06, feat/map-fixes-v2). 상태당 2-3문장, 위험/제출 행동만 목표 문장 + 안내."
+}
