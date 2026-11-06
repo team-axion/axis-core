@@ -15,6 +15,19 @@ v0.1 (2026-11-06, docs/builder-v01.md):
 - 무한 스크롤: URL로 열리는 새 상태에서 끝까지 스크롤(최대 cfg.scroll번), 붙은 요소는 묶음/슬롯으로만 접는다.
 - 같은 출처 iframe 안 링크/버튼도 누른다(입력·제출은 안 함). iframe 안 이동은 self-loop + note.
 - 상태당 시간 예산(page_budget_s), dst 모름 사유 rev3(inferred_inplace/click_failed/new_tab/post_navigation/robots), Action.note.
+
+v0.2 (2026-11-06, docs/builder-v02.md):
+- href 먼저: 같은 출처 GET 링크(onclick/target 없음)는 누르고 돌아오는 대신 주소로 한 번 연다(문서 1개, 부모 상태 복귀 불필요).
+  같은 URL 템플릿이 이미 상태면 열지 않고 dst를 그 상태로 채운다(observed_n=0, note).
+- 후보 순서: DOM 순서 대신 점수(새 URL 템플릿 > 버튼/탭 > 이미 아는 템플릿, 영역 가중, 같은 영역+role의 새 상태 확률
+  (S+1)/(N+2), 여러 상태에서 본 아직 안 누른 전역 메뉴는 뒤로). 동점은 DOM 순서(결정적).
+- 예산 분리: 제자리 상태(메뉴/대화상자/호버) 상한 따로(max_inplace_states), 제자리 탐색이 쓰는 문서 로드는
+  max_page_loads × inplace_load_share까지.
+- 예산 때문에 안 누른 같은 출처 GET 링크는 href 템플릿이 이미 상태 하나면 dst를 채운다(observed_n=0, note).
+- 경계: 다른 출처 로그인/SSO(IdP 호스트, 인증 경로, 리다이렉트 hop)는 auth_boundary, 로그인/결제 화면(같은 출처, 비밀번호/카드 칸)은
+  관문 상태로 두고 더 펼치지 않음. 관문 근거(gate)는 writer가 그 상태로 가는 행동에 붙인다(스키마 rev4).
+- 쿠키/동의 배너: 감지해서 그 안 버튼은 안 누르고, 화면을 가리는(fixed/sticky) 배너는 CSS로 숨겨 가려진 후보가 안 버려지게.
+- 실사이트 감속(polite): 문서 403 → 정지, 429/503 → Retry-After만큼 쉬고 요청 간격 2배 + 한 번 다시, 두 번째면 정지.
 """
 from __future__ import annotations
 
@@ -29,7 +42,9 @@ from ..crawl.urls import normalize, page_key
 from . import forms as F
 from . import risk as R
 from ._paths import models, obs_stability
+from . import gates as GT
 from . import prefetch as PF
+from . import robotsfetch as RF
 from .snapshot import Snap, content_sig, flags, loc_json, locator_of, slot_locator
 from .stability import StabInfo, ekey, inherit, measure
 from .templates import Templater, origin_of, path_query
@@ -58,6 +73,16 @@ class Config:
     max_hovers: int = 8              # 상태당 호버 시도 상한
     scroll: int = 3                  # 무한 스크롤: 새 상태당 끝까지 스크롤 횟수 상한 (0 = 끔)
     frames: bool = True              # 같은 출처 iframe 안 요소 클릭
+    # v0.2 (끄면 v0.1 동작, 측정용)
+    href_first: bool = True          # 같은 출처 GET 링크는 주소로 한 번 열기 (+ 같은 템플릿이면 안 열고 dst 채움)
+    prioritize: bool = True          # 후보 점수 순서 (끄면 DOM 순서)
+    split_budget: bool = True        # 제자리 상태 상한/문서 로드 몫을 따로
+    max_inplace_states: int = 0      # 0 = max(2, max_states // 2)
+    inplace_load_share: float = 0.35  # 제자리 탐색(호버, 제자리 상태 펼치기, 제자리 결과 클릭)이 쓸 수 있는 문서 로드 몫
+    infer_href: bool = True          # 예산으로 안 누른 GET 링크의 dst를 href 템플릿으로 채우기
+    hide_banners: bool = True        # 쿠키/동의 배너 감지(그 안 안 누름) + 가리는 배너 CSS 숨김
+    gates: bool = True               # 관문 상태(로그인/결제 화면) 판정 + 더 안 펼침, auth_boundary
+    polite: bool = False             # 실사이트 감속/정지 (빌드에서 robots를 지킬 때 켬)
 
 
 @dataclass
@@ -76,6 +101,8 @@ class Node:
     csig: str = ""                    # 내용 서명 (첫 관측)
     scroll_snap: Snap | None = None   # 스크롤 뒤 관측 (붙은 요소 포함) - 후보는 이것으로
     appended: set = field(default_factory=set)   # 스크롤로 붙은 요소의 ekey
+    gate: str | None = None           # v0.2 관문 화면(auth|apply|pay)과 근거
+    gate_why: str = ""
 
     @property
     def cands_snap(self) -> Snap:
@@ -125,6 +152,8 @@ class ClickResult:
     dialogs: list = field(default_factory=list)
     refused: str = ""        # 누르기 직전 검사에서 거절한 근거
     note: str = ""
+    gate: str | None = None  # v0.2: 다른 출처 로그인/결제로 가는 이동이면 auth|pay (host_list 근거)
+    gate_why: str = ""
 
 
 def _slug(s: str) -> str:
@@ -158,13 +187,53 @@ class Explorer:
         self.warnings: list[str] = []
         self.at: Key | None = None
         self.t0 = time.monotonic()
+        # v0.2
+        self.delay_ms = cfg.delay_ms            # 감속하면 늘어남 (cfg는 manifest에 처음 값 그대로)
+        self.stop_reason: str | None = None     # 실사이트 정지(403, 429/503 두 번)
+        self.throttled = 0
+        self.ident_seen = Counter()             # 후보 정체성 -> 본 상태 수 (전역 메뉴 판정)
+        self.cls_stats: dict = {}               # (영역 첫 칸, role) -> [실행 수 N, 새 상태 낸 수 S]
+        self.inplace_docs = 0                   # 제자리 탐색에 쓴 문서 로드
+        self.occluded_by = Counter()            # 가려진 후보의 covered_by (새 상태 첫 관측 기준)
+        self.banner_texts: list[str] = []
+        self.max_inplace = cfg.max_inplace_states or max(2, cfg.max_states // 2)
 
     # ───────── 공통 ─────────
     def warn(self, msg: str):
         self.warnings.append(msg)
         self.log("  ! " + msg)
 
+    def stop(self, why: str):
+        if not self.stop_reason:
+            self.stop_reason = why
+            self.cap_hits.add("site_stopped")
+            self.warn(f"W_SITE_STOP {why} (polite mode: no more requests)")
+
+    async def polite(self, status: int | None, retry_after: str | None, url: str) -> None:
+        """실사이트 감속(cfg.polite): 문서 403 → 정지. 429/503 → Retry-After(없으면 30 s, 최대 120 s)만큼 쉬고 요청 간격 2배,
+        두 번째면 정지(다시 시도·우회 안 함). siteguard가 켜져 있으면 거기서 먼저 정지한다(더 엄격)."""
+        if not self.cfg.polite or status not in (403, 429, 503) or self.stop_reason:
+            return
+        if status == 403:
+            self.stop(f"HTTP 403 {path_query(url)}")
+            return
+        self.throttled += 1
+        if self.throttled >= 2:
+            self.stop(f"HTTP {status} again ({self.throttled}x) {path_query(url)}")
+            return
+        wait = min(RF.retry_after_s(retry_after, 30.0), 120.0)
+        self.delay_ms = max(self.delay_ms * 2, 1000)
+        self.c["throttle_waits"] += 1
+        self.warn(f"W_THROTTLED HTTP {status} at {path_query(url)}: waiting {wait:.0f}s, delay_ms -> {self.delay_ms}")
+        await asyncio.sleep(wait)
+
+    def inplace_over(self) -> bool:
+        """제자리 탐색 문서 로드 몫을 다 썼나 (split_budget)."""
+        return self.cfg.split_budget and self.inplace_docs >= self.cfg.inplace_load_share * self.cfg.max_page_loads
+
     def out_of_budget(self) -> str | None:
+        if self.stop_reason:
+            return "site_stopped"
         if self.br.guard and self.br.guard.stopped:      # 실사이트 정지(429/403/봇 확인, siteguard.py): 더 누르지 않음
             return "site_stopped"
         if self.c["clicks"] >= self.cfg.max_clicks:
@@ -178,14 +247,41 @@ class Explorer:
         return None
 
     async def pause(self):
-        if self.cfg.delay_ms:
-            await asyncio.sleep(self.cfg.delay_ms / 1000)
+        if self.delay_ms:
+            await asyncio.sleep(self.delay_ms / 1000)
 
     async def goto(self, url: str) -> int | None:
         await self.pause()
-        return await self.br.goto(url, self.cfg.quiet_ms, self.cfg.max_wait_ms)
+        st = await self.br.goto(url, self.cfg.quiet_ms, self.cfg.max_wait_ms)
+        if self.cfg.polite and st in (403, 429, 503):
+            await self.polite(st, self.br.t.main_retry_after, url)
+            if st != 403 and not self.stop_reason:          # 쉬었으면 한 번만 다시 (두 번째 429/503이면 polite()가 정지)
+                await self.pause()
+                st = await self.br.goto(url, self.cfg.quiet_ms, self.cfg.max_wait_ms)
+                await self.polite(st, self.br.t.main_retry_after, url)
+        return st
+
+    async def consent(self) -> None:
+        """쿠키/동의 배너 감지 + 가리는 배너 숨김(browser.BANNER_JS). 숨기기 전 관측에서 가려졌던 후보 수를 센다(측정)."""
+        b = await self.br.hide_banners(False)
+        if not b.get("detected"):
+            return
+        self.c["consent_banner_docs"] += 1
+        self.banner_texts += [t for t in b.get("texts", []) if t not in self.banner_texts][:max(0, 5 - len(self.banner_texts))]
+        if not b.get("fixed"):
+            return
+        before, _ = await self.br.observe()
+        await self.br.hide_banners(True)
+        after, _ = await self.br.observe()
+        self.c["consent_banner_hidden_docs"] += 1
+        cov = lambda o: sum(1 for e in o["elements"] if e["vis"].get("covered") and e["vis"].get("visible")  # noqa: E731
+                            and e.get("role") in CLICK_ROLES)
+        self.c["occluded_before_hide"] += cov(before)
+        self.c["occluded_after_hide"] += cov(after)
 
     async def snapshot(self) -> Snap:
+        if self.cfg.hide_banners:
+            await self.consent()
         obs, extras = await self.br.observe()
         url = self.br.page.url
         await self.check_prefetch()
@@ -264,13 +360,20 @@ class Explorer:
             # 같은 상태의 다른 인스턴스(다른 주문, login vs register처럼 합쳐진 화면)면 요소가 다를 수 있다 → 대표 URL로 다시 감
             self.at = n.key if normalize(snap.url) == normalize(n.url) else None
             return n.key
-        if len(self.nodes) >= self.cfg.max_states:
+        n_inplace = sum(1 for x in self.nodes.values() if x.via is not None)
+        if self.cfg.split_budget and via is not None:       # v0.2: 제자리 상태는 따로 센다
+            if n_inplace >= self.max_inplace:
+                self.cap_hits.add("max_inplace_states")
+                return None
+        elif len(self.nodes) - (n_inplace if self.cfg.split_budget else 0) >= self.cfg.max_states:
             self.cap_hits.add("max_states")
             return None
         snaps = [snap.obs]
         reachable, reloaded = entry, False
         need = max(1, self.cfg.loads - 1)
         for i in range(need):
+            if self.stop_reason:
+                break
             await self.goto(snap.url)
             s2 = await self.snapshot()
             if self.key_of(s2) != key:
@@ -282,6 +385,14 @@ class Explorer:
         stab = measure(snaps, thr) if reachable or parent is None else inherit(snap.obs, parent.stab, thr)
         node = Node(key, snap.url, snap, stab, 0 if parent is None else parent.depth + 1, len(self.nodes), entry,
                     reachable, via, [path_query(snap.url)], csig=content_sig(snap.obs))
+        if self.cfg.gates and not entry:      # v0.2 관문 화면 (도착 화면 DOM 사실, gates.gate_of_page)
+            node.gate, node.gate_why = GT.gate_of_page(snap.extras.get("page"))
+            if node.gate:
+                self.c[f"gate_states_{node.gate}"] += 1
+        cov = [e for e in snap.elements if e["vis"].get("covered") and e["vis"].get("visible") and e["vis"]["ax_included"]
+               and e.get("role") in CLICK_ROLES]
+        self.c["occluded_candidates"] += len(cov)       # 가려져서 후보에서 빠지는 요소(forms.usable), 새 상태 첫 관측 기준
+        self.occluded_by.update((e["vis"].get("covered_by") or "?")[:50] for e in cov)
         self.nodes[key] = node
         self.at = key if reachable else None
         if reloaded and self.cfg.scroll > 0:     # 지금 페이지 = 방금 새로 로드한 이 상태
@@ -414,6 +525,10 @@ class Explorer:
         snap, st = node.cands_snap, node.stab
         els = [e for e in snap.elements if F.usable(e, self.cfg.frames) and e.get("role") in CLICK_ROLES
                and not snap.extra(e)["submit"]]
+        if self.cfg.hide_banners:       # 쿠키/동의 배너 안 버튼/링크는 절대 안 누름(동의는 사용자 결정)
+            n0 = len(els)
+            els = [e for e in els if not snap.extra(e).get("consent")]
+            self.c["consent_elements_skipped"] += n0 - len(els)
         concrete, slots, scrolled = [], {}, []
         for e in els:     # 템플릿 계산에 쓰는 URL 집합에는 안정(구체) 요소의 href만 (피드 무작위 링크가 템플릿을 흔들지 않게)
             if e.get("href") and st.decision.get(ekey(e), "concrete") == "concrete":
@@ -495,8 +610,51 @@ class Explorer:
             if id(e) not in grouped:
                 kind, tmpl = self.href_info(e, snap.url)
                 out.append(Cand("el", [e], f"el|{ekey(e)}|{flags(e)}|{kind}:{tmpl}"))
-        out.sort(key=lambda c: c.els[0]["i"])
+        for c in out:
+            self.ident_seen[c.ident] += 1
+        if self.cfg.prioritize:
+            known = {self.curkey(n)[0] for n in self.nodes.values()}
+            out.sort(key=lambda c: self.prio(node, c, known))
+        else:
+            out.sort(key=lambda c: c.els[0]["i"])
         return out
+
+    @staticmethod
+    def cls_of(el: dict) -> tuple:
+        """우선순위 통계 묶음: (영역 키 첫 칸, role)."""
+        return ((el.get("region") or "page").split(">")[0].split(":")[0].split("#")[0], el.get("role"))
+
+    REGION_W = {"main": 1.0, "page": 0.5, "navigation": 0.5, "banner": 0.25, "complementary": 0.0, "contentinfo": -1.0}
+
+    def prio(self, node: Node, c: Cand, known: set) -> tuple:
+        """후보 정렬 키(작을수록 먼저). 비용 0인 것(결과를 이미 앎, 다른 출처)은 맨 앞, 나머지는 점수 큰 순, 동점은 DOM 순서.
+        점수 = 새 URL 템플릿 링크 2 / 링크 아닌 버튼·탭 1 / 이미 아는 템플릿 0 / 같은 페이지 앵커 -1
+             + 영역 가중(main 1 … footer -1) + 같은 (영역, role) 묶음이 새 상태를 낸 비율 (S+1)/(N+2) (Dincturk류 확률 모델)
+             - 1.5 (여러 상태에서 본 아직 안 누른 정체성 = 전역 메뉴류는 뒤로)."""
+        el = c.els[0]
+        kind, tmpl = self.href_info(el, node.cands_snap.url)
+        if c.ident in self.outcomes or (kind == "off" and c.kind == "el"):
+            return (0, 0.0, el["i"])
+        score = {"same": 2.0 if tmpl not in known else 0.0, "": 1.0, "anchor": -1.0}.get(kind, 0.0)
+        cls = self.cls_of(el)
+        score += self.REGION_W.get(cls[0], 0.5)
+        n_, s_ = self.cls_stats.get(cls, (0, 0))
+        score += (s_ + 1) / (n_ + 2)
+        if self.ident_seen[c.ident] >= 2:
+            score -= 1.5
+        return (1, -round(score, 6), el["i"])
+
+    def nav_state_for(self, tmpl: str) -> "Node | None":
+        """URL로 도착한(제자리 아님) 상태 중 이 템플릿인 것이 딱 하나면 그 상태 (variant가 여럿이면 None = 열어 봐야 앎)."""
+        hits = [n for n in self.nodes.values() if n.via is None and self.curkey(n)[0] == tmpl]
+        return hits[0] if len(hits) == 1 else None
+
+    @staticmethod
+    def plain_link(node: Node, el: dict, hkind: str) -> bool:
+        """그냥 GET 링크(href 먼저/href 추론 대상): 같은 출처 http(s) href, role=link, iframe 밖, onclick/target 표시 없음.
+        href='#'·javascript:(hkind가 same이 아님), role=button 같은 JS 동작 요소는 클릭으로만."""
+        return (hkind == "same" and el.get("role") == "link" and not el.get("frame_path")
+                and not node.cands_snap.extra(el).get("js"))
 
     def cand_locator(self, c: Cand) -> "M.Locator":
         if c.kind == "el":
@@ -513,9 +671,16 @@ class Explorer:
         상태당 시간 예산(page_budget_s)을 넘으면 남은 후보는 실행하지 않는다(not_executed_budget, cap page_budget)."""
         t0 = time.monotonic()
         over = lambda: time.monotonic() - t0 > self.cfg.page_budget_s  # noqa: E731
+        if node.gate in ("auth", "pay"):
+            # v0.2 경계: 로그인/결제 화면은 더 안 펼친다(입력칸/버튼/링크 행동 없음, 자격 증명은 절대 안 다룸)
+            self.c["boundary_states_not_expanded"] += 1
+            self.log(f"  | boundary {node.key[0]} gate={node.gate} ({node.gate_why[:60]}): not expanded")
+            return
         if click_ok and self.cfg.hover:     # 호버는 상태 예산의 1/3까지만 (호버 상태 열기가 클릭을 굶기지 않게, konkuk 실측)
             try:
+                d0 = self.br.doc_requests
                 await self.do_hovers(node, lambda: time.monotonic() - t0 > self.cfg.page_budget_s / 3)
+                self.inplace_docs += self.br.doc_requests - d0
             except Exception as e:  # noqa: BLE001
                 self.c["candidate_errors"] += 1
                 self.at = None
@@ -527,7 +692,14 @@ class Explorer:
                 self.c["page_budget_skipped"] += 1
                 ok = False
             try:
-                await self.handle(node, c, ok)
+                n0, d0 = len(self.nodes), self.br.doc_requests
+                ran = await self.handle(node, c, ok)
+                if ran:     # 실제로 실행한 후보만: 영역+role별 새 상태 확률(우선순위), 제자리 탐색 문서 로드 몫
+                    st = self.cls_stats.setdefault(self.cls_of(c.els[0]), [0, 0])
+                    st[0] += 1
+                    st[1] += len(self.nodes) > n0
+                    if ran == "inplace":
+                        self.inplace_docs += self.br.doc_requests - d0
             except Exception as e:  # noqa: BLE001
                 self.c["candidate_errors"] += 1
                 self.at = None
@@ -539,7 +711,8 @@ class Explorer:
             self.at = None
             self.warn(f"W_FORM_ERROR {node.key[0]}: {type(e).__name__}: {str(e)[:100]}")
 
-    async def handle(self, node: Node, c: Cand, click_ok: bool) -> None:
+    async def handle(self, node: Node, c: Cand, click_ok: bool) -> str | None:
+        """후보 하나를 기록한다. 실제로 실행했으면(문서 로드/클릭을 씀) 'inplace'(제자리 탐색 몫) 또는 'nav', 아니면 None."""
         el = c.els[0]
         loc = self.cand_locator(c)
         slot = (M.ParamSlot(name=c.slot_name, source="collection_item", value_kind="item", required=True)
@@ -558,10 +731,16 @@ class Explorer:
             return
         hkind, _ = self.href_info(el, node.snap.url)
         if hkind == "off" and c.kind == "el":
+            g, why = GT.classify_target(el["href"]) if self.cfg.gates else (None, "")
+            if g:       # v0.2 경계: 다른 출처 로그인/SSO(auth_boundary) 또는 결제(off_site + gate pay). 따라가지 않음
+                self.c[f"boundary_links_{g}"] += 1
+                add(None, "auth_boundary" if g == "auth" else "off_site", self.boundary_risk(g, why), 0,
+                    note=f"{'auth boundary' if g == 'auth' else 'payment host'}: {why}"[:300])
+                return None
             add(None, "off_site", M.Risk(irreversible="no", reason="다른 사이트 링크 (따라가지 않음)",
                                          evidence=[R.ev("label_regex", R.NO_MATCH), R.ev("observed", f"off-site href {origin_of(el['href'])}")]), 0)
             self.c["off_site_links"] += 1
-            return
+            return None
         if c.ident in self.outcomes:
             oc = self.outcomes[c.ident]
             self.c["inferred"] += 1
@@ -577,21 +756,55 @@ class Explorer:
                 add(None, "inferred_inplace", oc.risk, 0, note="in-place result (menu/modal/tab) not copied")
             else:
                 add(None, oc.reason, oc.risk, 0, note="inferred: same failure as in another state")
-            return
+            return None
         unk = R.unknown("실행 안 함 (예산/깊이)", R.ev("label_regex", R.NO_MATCH))
-        if not click_ok:
-            self.c["frontier_unexecuted"] += 1
-            add(None, "not_executed_budget", unk, 0)
-            return
-        cap = self.out_of_budget()
-        if cap:
-            self.cap_hits.add(cap)
-            add(None, "not_executed_budget", unk, 0)
-            return
         if hkind == "same" and not self.robots.allowed(el["href"]):
             self.c["robots_skipped"] += 1
             add(None, "robots", R.unknown("robots.txt가 막음", R.ev("observed", "robots.txt disallow")), 0)
-            return
+            return None
+        plain = c.kind == "el" and self.plain_link(node, el, hkind)
+        direct = plain and self.cfg.href_first
+        cap = self.out_of_budget()
+        blocked = not click_ok or cap is not None
+        if (direct and not blocked) or (plain and blocked and self.cfg.infer_href):
+            tgt = self.nav_state_for(self.tm.template(el["href"], add=False))
+            if tgt is not None:
+                # v0.2: 같은 URL 템플릿이 이미 상태 하나 → 열지 않고 dst를 그 상태로
+                #   (href 먼저: 템플릿당 한 번만 연다 / 깊이·예산으로 못 누른 GET 링크도 같은 규칙으로 채움)
+                if cap:
+                    self.cap_hits.add(cap)
+                why = "not executed: depth/budget" if blocked else "same URL template already visited"
+                self.c["href_inferred_budget" if blocked else "href_inferred"] += 1
+                rk = M.Risk(irreversible="no", reason="같은 URL 템플릿 상태로 가는 GET 링크 (열어 보지 않고 추론)",
+                            evidence=[R.ev("observed", f"href template {tgt.key[0]} matches a visited state"),
+                                      R.ev("label_regex", R.NO_MATCH)])
+                add(tgt.key, None, rk, 0, note=f"inferred from href template ({why})")
+                return None
+        if not click_ok:
+            self.c["frontier_unexecuted"] += 1
+            add(None, "not_executed_budget", unk, 0)
+            return None
+        if cap:
+            self.cap_hits.add(cap)
+            add(None, "not_executed_budget", unk, 0)
+            return None
+        if direct:
+            res = await self.visit_href(node, el)
+            if res is not None:
+                rk = (self.boundary_risk(res.gate, res.gate_why) if res.gate else
+                      R.unknown(f"주소로 열기 실패 ({res.reason}) {res.note}".strip(), R.ev("label_regex", R.NO_MATCH)) if res.kind == "null" else
+                      M.Risk(irreversible="no", reason="링크 주소를 열어 봄 (GET 문서, 클릭 안 함)",
+                             evidence=[R.ev("observed", "href-first: GET document load"), R.ev("label_regex", R.NO_MATCH)]))
+                add(res.dst, res.reason, rk, 1, note=("href-first: destination observed by opening the link address"
+                                                      + (f"; {res.note}" if res.note else ""))[:300])
+                self.outcomes[c.ident] = Outcome(res.kind, res.dst, res.reason, rk)
+                return "nav"
+        if node.via is not None and self.inplace_over():
+            # v0.2 예산 분리: 제자리 상태(메뉴/대화상자) 안을 펼치는 데 쓸 문서 로드 몫을 다 씀
+            self.cap_hits.add("inplace_page_loads")
+            self.c["inplace_budget_skipped"] += 1
+            add(None, "not_executed_budget", unk, 0, note="in-place exploration page-load share used up")
+            return None
         results = []
         for k in range(1 if c.kind == "el" else min(2, len(c.els))):
             if not await self.reach(node):
@@ -607,7 +820,7 @@ class Explorer:
                 break
         if not results:
             add(None, "error", unk, 0)
-            return
+            return "inplace" if node.via is not None else "nav"
         first = results[0]
         if first.refused:
             self.c["refused_at_click"] += 1
@@ -617,6 +830,8 @@ class Explorer:
         elif first.dialogs:
             rk = M.Risk(irreversible="yes", reason="누르면 확인 창이 뜸 (빌더가 취소함)",
                         evidence=[R.ev("confirm_dialog", f"{d[0]}: {d[1]}") for d in first.dialogs[:2]] + [R.ev("label_regex", R.NO_MATCH)])
+        elif first.gate:
+            rk = self.boundary_risk(first.gate, first.gate_why)
         elif first.reason in ("error", "timeout", "nondeterministic", "click_failed"):
             rk = R.unknown(f"클릭 실패 ({first.reason}) {first.note}".strip(), R.ev("label_regex", R.NO_MATCH))
         else:
@@ -629,6 +844,31 @@ class Explorer:
         add(first.dst, first.reason, rk, len(results), dst_consistency=round(same / len(results), 4) if len(results) > 1 else None,
             note=note or None)
         self.outcomes[c.ident] = Outcome(first.kind, first.dst, first.reason, rk)
+        return "inplace" if (node.via is not None or first.kind == "inplace") else "nav"
+
+    @staticmethod
+    def boundary_risk(gate: str, why: str) -> "M.Risk":
+        what = {"auth": "로그인/SSO 화면", "pay": "결제 화면", "apply": "신청 폼"}[gate]
+        return M.Risk(irreversible="no", reason=f"{what}으로 가는 이동 (빌더는 따라가지 않음)", gate=gate,
+                      evidence=[R.ev("host_list", why), R.ev("label_regex", R.NO_MATCH)])
+
+    async def visit_href(self, node: Node, el: dict) -> "ClickResult | None":
+        """href 먼저: 링크 주소를 바로 연다(부모 상태로 돌아가거나 누르지 않음). None이면 클릭으로 되돌아감(주소가 HTTP ≥ 400:
+        SPA처럼 주소로는 안 열리는 링크일 수 있음)."""
+        self.br.t.reset()
+        self.at = None
+        self.c["href_first_visits"] += 1
+        try:
+            await self.goto(el["href"])
+        except Exception as e:  # noqa: BLE001 - 막힌 이동(다른 출처) 등
+            self.c["href_first_fallback"] += 1
+            self.warn(f"W_HREF_FIRST_FAILED {path_query(el['href'])}: {type(e).__name__}; falling back to click")
+            return None
+        res = await self.after_action(node, node.url, None, True, False)
+        if res.reason == "error" and not self.stop_reason:
+            self.c["href_first_fallback"] += 1
+            return None
+        return res
 
     async def click(self, node: Node, loc: dict, pick: int, real_href: bool, prefill: list | None = None,
                     coll: bool = False) -> ClickResult:
@@ -660,6 +900,24 @@ class Explorer:
             return ClickResult("null", reason="click_failed", note=type(e).__name__)
         await self.br.settle(self.cfg.quiet_ms, self.cfg.max_wait_ms)
         await self.br.close_strays()
+        return await self.after_action(node, url_before, frames_before, real_href, coll, loc, pick)
+
+    def auth_hop(self, urls: list[str]) -> tuple[str | None, str]:
+        """이번 행동이 거친 다른 출처 URL(막힌 이동, 새 탭, 리다이렉트 hop, 도착 URL) 중 로그인/결제 대상이 있나."""
+        if not self.cfg.gates:
+            return None, ""
+        for u in urls:
+            if u and origin_of(u) != self.origin:
+                g, why = GT.classify_target(u)
+                if g:
+                    return g, why
+        return None, ""
+
+    async def after_action(self, node: Node, url_before: str, frames_before: list | None, real_href: bool,
+                           coll: bool, loc: dict | None = None, pick: int = 0) -> ClickResult:
+        """클릭/주소 열기 뒤 결과 분류. 주소 열기(loc=None)면 iframe 안 이동 판정을 안 하고(frames_before=None),
+        제자리 상태로 보지 않는다(재생할 클릭이 없음 → 이동)."""
+        t = self.br.t
         if t.dialogs:
             self.c["dialogs_dismissed"] += len(t.dialogs)
             if any(d[0] in ("confirm", "prompt", "beforeunload") for d in t.dialogs):
@@ -675,27 +933,31 @@ class Explorer:
                 self.c["post_navigation_blocked"] += 1
             return ClickResult("null", reason="post_navigation" if nav else "not_executed_risky", nonget=list(t.nonget),
                                note=f"{'document navigation ' if nav else ''}{t.nonget[0][0]} {urlparse(t.nonget[0][1]).path} blocked")
+        g, gwhy = self.auth_hop([*t.offsite_nav, *t.popups, *t.redirects, self.br.page.url])
+        greason = "auth_boundary" if g == "auth" else "off_site"
         if t.offsite_nav:
             self.c["offsite_nav_blocked"] += 1
-            return ClickResult("null", reason="off_site", note=f"navigation to {origin_of(t.offsite_nav[0])} blocked")
+            return ClickResult("null", reason=greason, note=f"navigation to {origin_of(t.offsite_nav[0])} blocked", gate=g, gate_why=gwhy)
         if t.websockets:
             self.c["websockets_blocked"] += len(t.websockets)
         if t.popups:
             self.c["popups_closed"] += len(t.popups)
             same = origin_of(t.popups[0]) == self.origin
-            return ClickResult("null", reason="new_tab" if same else "off_site",
-                               note=f"opened new tab {path_query(t.popups[0]) if same else origin_of(t.popups[0])} (closed)")
+            return ClickResult("null", reason="new_tab" if same else greason,
+                               note=f"opened new tab {path_query(t.popups[0]) if same else origin_of(t.popups[0])} (closed)",
+                               gate=None if same else g, gate_why=gwhy)
         url = self.br.page.url
         if origin_of(url) != self.origin:
-            return ClickResult("null", reason="off_site", note=f"navigated off-site to {origin_of(url)}")
+            return ClickResult("null", reason=greason, note=f"navigated off-site to {origin_of(url)}", gate=g, gate_why=gwhy)
         if t.main_status and t.main_status >= 400:
+            await self.polite(t.main_status, t.main_retry_after, url)
             return ClickResult("null", reason="error", note=f"HTTP {t.main_status}")
         snap = await self.snapshot()
         if not snap.integrity_ok:
             return ClickResult("null", reason="error", note="observer integrity not ok")
         moved = page_key(url) != page_key(url_before)
         note = "" if not t.dialogs else f"dialog dismissed: {t.dialogs[0][0]}"
-        frames_after = self.own_frames()
+        frames_after = self.own_frames() if frames_before is not None else None
         key = self.key_of(snap)
         if key == self.curkey(node):
             self.at = node.key if not moved else None      # 같은 상태의 다른 인스턴스로 이동했으면 복귀 필요
@@ -709,7 +971,7 @@ class Explorer:
                 self.c["self_loops"] += 1
                 return ClickResult("noop", node.key, note=(note + "; " if note else "") + "no observable change (self-loop)")
             return ClickResult("nav", node.key, note=note)
-        kind = "inplace" if (not moved and key[0] == self.curkey(node)[0]) else "nav"
+        kind = "inplace" if (loc is not None and not moved and key[0] == self.curkey(node)[0]) else "nav"
         via = (node.key, loc, pick) if kind == "inplace" else None
         dst = await self.arrive(snap, node, via, coll=coll)
         if dst is None:
@@ -742,6 +1004,10 @@ class Explorer:
                 if oc.kind == "inplace":
                     self.add_edge(node, "hover", loc, None, None, "inferred_inplace", oc.risk, 0, el, stab,
                                   note="hover menu opened in another state; not copied")
+                continue
+            if self.inplace_over():
+                self.cap_hits.add("inplace_page_loads")
+                self.c["inplace_budget_skipped"] += 1
                 continue
             if tried >= self.cfg.max_hovers or over() or self.out_of_budget() or not await self.reach(node):
                 continue

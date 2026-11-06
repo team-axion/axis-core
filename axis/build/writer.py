@@ -7,6 +7,7 @@
 2. ID는 전부 models.py 공식(state_id_of / element_key_of / action_id_of)으로. 같은 action_id가 두 번 나오면
    실제로 실행한 쪽(observed_n 큰 쪽)을 남긴다.
 3. in-place 쌍(A→B, B→A, 같은 url_template)은 reverse_action_id로 잇는다.
+4. (v0.2, rev4) 관문: 상태의 gate(도착 화면 DOM 사실)를 State.gate로, 그 상태로 가는 행동의 risk.gate + 근거(dst_form)로 붙인다.
 """
 from __future__ import annotations
 
@@ -33,9 +34,10 @@ def to_models(ex: Explorer) -> tuple[list, list, dict]:
     for n in nodes:
         groups.setdefault(final[n.key], []).append(n)
     coll_merged = sum(len({n.csig for n in ns}) - 1 for (t, _, _), ns in groups.items() if t in coll)
-    sid, states = {}, []
+    sid, states, gates = {}, [], {}
     for (tmpl, uik, variant), ns in groups.items():
         rep = ns[0]
+        g = next(((n.gate, n.gate_why) for n in ns if n.gate), None)
         state_id = M.state_id_of(tmpl, uik, variant)
         for n in ns:
             sid[n.key] = state_id
@@ -49,7 +51,9 @@ def to_models(ex: Explorer) -> tuple[list, list, dict]:
             entry=any(n.entry for n in ns), signature=rep.snap.signature,
             observed_n=sum(n.observed_n for n in ns),
             volatile_regions=sorted(v for v in rep.stab.volatile if not parts or v in parts),
-            url_reachable=any(n.url_reachable for n in ns), depth=min(n.depth for n in ns)))
+            url_reachable=any(n.url_reachable for n in ns), depth=min(n.depth for n in ns), gate=g[0] if g else None))
+        if g:
+            gates[state_id] = g
     merged = len(ex.nodes) - len(states)
 
     ids, by_id = [], {}
@@ -59,8 +63,12 @@ def to_models(ex: Explorer) -> tuple[list, list, dict]:
         ek = M.element_key_of(e.locator, e.slot.name if e.slot else None)
         aid = M.action_id_of(src, e.kind, ek)
         ids.append(aid)
+        risk = e.risk
+        if dst in gates and dst != src and not risk.gate:
+            g, why = gates[dst]
+            risk = risk.model_copy(update={"gate": g, "evidence": [*risk.evidence, M.Evidence(source="dst_form", detail=why[:300])]})
         a = M.Action(action_id=aid, src_state=src, dst_state=dst, dst_unknown_reason=e.reason if dst is None else None,
-                     kind=e.kind, locator=e.locator, element_key=ek, param_slot=e.slot, risk=e.risk,
+                     kind=e.kind, locator=e.locator, element_key=ek, param_slot=e.slot, risk=risk,
                      observed_n=e.observed_n, region=e.region, stability=e.stability, dst_consistency=e.dst_consistency,
                      note=e.note)
         if aid not in by_id or a.observed_n > by_id[aid][0].observed_n:

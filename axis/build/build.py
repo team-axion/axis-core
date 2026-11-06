@@ -7,8 +7,6 @@ import json
 import platform
 import subprocess
 import time
-import urllib.error
-import urllib.request
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from importlib.metadata import version as pkg_version
@@ -17,6 +15,7 @@ from urllib.parse import urlparse
 
 from . import forms as F
 from ..crawl import robots as RB
+from . import robotsfetch as RF
 from ._paths import ROOT, models
 from .browser import Browser
 from .explore import Config, Explorer
@@ -24,34 +23,20 @@ from .risk import RiskRules
 from .writer import to_models, write_version
 
 M = models
-TOOL_VERSION = "axis-builder/0.1.1"   # v0.1 = builder-v01.md (settle, prefetch, hover, scroll, iframe, rev3)
-UA_NAME = "AXIS-builder"
+TOOL_VERSION = "axis-builder/0.2.0"   # v0.1 = builder-v01.md (settle, prefetch, hover, scroll, iframe, rev3), v0.2 = builder-v02.md
+UA_NAME = RF.UA_NAME
 
 
 class Robots:
-    """robots.txt (한 번 읽음, axis.crawl.robots로 '*'/'$'/Allow 해석). 꺼져 있거나 못 읽으면(404 등) 전부 허용.
-    AXIS-builder 묶음(없으면 '*')과 '*' 묶음 둘 다 허용해야 연다."""
+    """robots.txt (빌드마다 한 번 읽음, robotsfetch: RFC 9309 — 5xx/연결 실패/시간 초과면 전부 금지, 429/503은 Retry-After 뒤
+    한 번 더, 401/403 전부 금지, 404 등은 전부 허용). AXIS-builder 묶음(없으면 '*')과 '*' 묶음 둘 다 허용해야 연다."""
 
-    def __init__(self, start_url: str, enabled: bool, log=print):
+    def __init__(self, start_url: str, enabled: bool, log=print, sleep=time.sleep):
         self.enabled, self.rp, self.status = enabled, None, "off"
         if not enabled:
             return
         p = urlparse(start_url)
-        url = f"{p.scheme}://{p.netloc}/robots.txt"
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA_NAME}), timeout=10) as r:
-                text = r.read().decode("utf-8", "replace")
-            g = RB.parse(text)
-            self.rp = [RB.rules_for(g, UA_NAME), RB.rules_for(g, "*")]
-            self.status = f"loaded {url}"
-        except urllib.error.HTTPError as e:
-            if e.code in (401, 403):          # urllib.robotparser.read()와 같은 해석: 접근 거부면 전부 금지
-                self.rp = [[(False, 1, RB._compile("/"))]]
-                self.status = f"HTTP {e.code} -> disallow all"
-            else:
-                self.status = f"HTTP {e.code} -> allow all"
-        except Exception as e:  # noqa: BLE001
-            self.status = f"unavailable ({type(e).__name__}) -> allow all"
+        self.rp, self.status = RF.fetch(f"{p.scheme}://{p.netloc}/robots.txt", [UA_NAME, "*"], sleep=sleep, log=log)
         log(f"[robots] {self.status}")
 
     def allowed(self, url: str) -> bool:
@@ -85,16 +70,22 @@ async def abuild_graph(url: str, site: str, out: str | Path, *, depth: int = 2, 
                        block_media: bool = False, max_wall_s: float = 1800, max_page_loads: int = 1000, quiet_ms: int = 500,
                        max_wait_ms: int = 8000, account_role: str = "anon", page_budget_s: float = 120,
                        hover: bool = True, max_hovers: int = 8, scroll: int = 3, frames: bool = True,
+                       href_first: bool = True, prioritize: bool = True, split_budget: bool = True,
+                       max_inplace_states: int = 0, inplace_load_share: float = 0.35, infer_href: bool = True,
+                       hide_banners: bool = True, gates: bool = True, polite: bool | None = None,
                        log=print) -> BuildResult:
     from playwright.async_api import async_playwright
 
     t0 = time.monotonic()
     respect_robots = default_robots(url) if respect_robots is None else respect_robots
+    polite = respect_robots if polite is None else polite       # 실사이트(robots를 지킴)면 403 정지 / 429·503 감속
     cfg = Config(depth=depth, max_states=max_states, max_clicks=max_clicks, loads=loads,
                  stability_threshold=stability_threshold, delay_ms=delay_ms, quiet_ms=quiet_ms,
                  max_wait_ms=max_wait_ms, max_wall_s=max_wall_s, max_page_loads=max_page_loads,
                  explore_search=explore_search, page_budget_s=page_budget_s, hover=hover, max_hovers=max_hovers,
-                 scroll=scroll, frames=frames)
+                 scroll=scroll, frames=frames, href_first=href_first, prioritize=prioritize, split_budget=split_budget,
+                 max_inplace_states=max_inplace_states, inplace_load_share=inplace_load_share, infer_href=infer_href,
+                 hide_banners=hide_banners, gates=gates, polite=polite)
     rules = RiskRules(block_regex or [])
     robots = Robots(url, respect_robots, log)
     if not robots.allowed(url):
@@ -120,6 +111,8 @@ async def abuild_graph(url: str, site: str, out: str | Path, *, depth: int = 2, 
                         f"redirects), e.g. {br.offsite_redirects[0][:100]}")
             for k, v in br.settle_stats.items():
                 ex.c[f"settle_{k}"] = v
+            if ex.stop_reason:
+                status = "partial" if ex.nodes else "failed"
             open_pages = len(br.ctx.pages)      # 1이어야 함 (팝업은 클릭마다 닫음)
             await br.close()
     if ex.cap_hits and status == "ok":
@@ -133,7 +126,12 @@ async def abuild_graph(url: str, site: str, out: str | Path, *, depth: int = 2, 
               "respect_robots": respect_robots, "robots": robots.status, "block_media": block_media,
               "activate": activate, "loads_per_page": loads, "stability_threshold": stability_threshold,
               "volatile_region_ratio": M.VOLATILE_REGION_RATIO, "slot_fixtures": {"query": F.SEARCH_FIXTURE},
-              "risk_patterns": rules.patterns}
+              "risk_patterns": rules.patterns,
+              # v0.2: 쿠키/동의 배너는 감지·숨김만(누르지 않음). 문서 수 = 배너를 본 문서 로드 수
+              "consent_banners": {"rule": "BannerClick-style words + fixed/sticky or cookie-named ancestor; never clicked",
+                                  "docs_detected": ex.c["consent_banner_docs"], "docs_hidden": ex.c["consent_banner_hidden_docs"],
+                                  "texts": ex.banner_texts},
+              "stop_reason": ex.stop_reason}
     created = datetime.now(timezone.utc)
     ch = M.content_hash(states, actions)
     vid = f"{site}-{created:%Y%m%d}-{hashlib.sha1((ch + created.isoformat()).encode()).hexdigest()[:6]}"
@@ -147,11 +145,14 @@ async def abuild_graph(url: str, site: str, out: str | Path, *, depth: int = 2, 
                   account_role=account_role,
                   build_cost=M.BuildCost(wall_s=wall, clicks=ex.c["clicks"], page_loads=ex.c["doc_requests"], llm_calls=0),
                   build_status=status,
-                  notes=f"click-BFS v0.1 depth={depth}; warnings={len(ex.warnings)}; caps={sorted(ex.cap_hits)}",
+                  notes=(f"click-BFS v0.2 depth={depth}; warnings={len(ex.warnings)}; caps={sorted(ex.cap_hits)}"
+                         + (f"; consent banner detected on {ex.c['consent_banner_docs']} doc(s), hidden (CSS) on "
+                            f"{ex.c['consent_banner_hidden_docs']}, never clicked" if ex.c["consent_banner_docs"] else "")),
                   schema_rev=M.SCHEMA_REV)
     metrics = {"version_id": vid, "build_status": status, "wall_s": wall, "clicks": ex.c["clicks"],
                "page_loads": ex.c["doc_requests"], "goto_loads": page_loads, "open_pages_at_end": open_pages, "cap_hits": sorted(ex.cap_hits), "counters": dict(ex.c),
                "volatile_regions": {s.state_id: s.volatile_regions for s in states if s.volatile_regions},
+               "occluded_by_top": ex.occluded_by.most_common(8), "inplace_docs": ex.inplace_docs,
                **merge_info, "warnings": ex.warnings}
     vdir = write_version(Path(out), site, vid, man_kw, states, actions)
     gv = M.load_version(vdir)
