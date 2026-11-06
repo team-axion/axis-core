@@ -1,10 +1,11 @@
 # 중간보고 슬라이드 (2026-11-21, 초안 11/16)
 
-`midterm.pptx` 20장(16:9, 한국어) + 발표 대본 `script.md`. 슬라이드는 손으로 고치지 말고 `build.py`(내용·배치)와 `script.md`(발표자 노트)를 고친 뒤 다시 빌드한다.
+`midterm.pptx` 20장(16:9, 한국어) + 발표 대본 `script.md`. 슬라이드는 손으로 고치지 말고 `build.py`(내용·배치)와 `script.md.tmpl`(발표자 노트, `script.md`는 여기서 생성)을 고친 뒤 다시 빌드한다.
 
 ## 빌드
 
 ```
+python tools/make_numbers.py && python tools/render_numbers.py   # results/ -> results/numbers.json -> script.md (프로젝트 venv)
 python3 -m venv slides/.venv && slides/.venv/bin/pip install -r slides/requirements.txt   # 한 번 (.venv는 git 무시)
 slides/.venv/bin/python slides/build.py     # -> slides/midterm.pptx (노트 = script.md의 '## N.' 절)
 slides/.venv/bin/python slides/check.py     # 글자 넘침/슬라이드 밖 검사, 문제 0이어야 함 (아니면 종료 코드 1)
@@ -17,9 +18,9 @@ bash slides/render.sh                       # (선택) LibreOffice -> slides/ren
 
 ## 내용 규칙
 
-- 숫자는 `docs/eval.md`(§0, §11-15, 설계는 §2-8), `docs/review-1.md`, `docs/labeler.md`, `docs/pipeline.md`, `docs/builder-v01.md`, `results/`, `docs/figures/`에서만 가져왔다. 데모 슬라이드(19)만 `docs/demo.md` §2 대본을 쓴다. 슬라이드마다 아래 '출처' 줄에 위치를 적었다.
+- 결과 숫자는 손으로 적지 않는다: `build.py`는 `F("{{키}}")`/`V("키")`, 대본은 `{{키}}`로 `results/numbers.json`(`tools/make_numbers.py`가 `results/`에서 계산, 키마다 출처)을 쓴다. `python -m tests.test_numbers`가 결과 슬라이드와 대본에 키가 아닌 숫자가 있으면 실패한다. 데모 슬라이드(19)는 `docs/demo.md` §2 대본. 슬라이드마다 아래 '출처' 줄은 사람이 읽는 위치 안내.
 - 차트는 그림이 아니라 PowerPoint 차트(값을 고칠 수 있음). 그림은 `docs/figures/*.png`, `docs/demo-assets/*.png` 그대로.
-- 결론은 정직하게: 성공률은 지도(S0 50%, S0+L+R 64%)가 지도 없는 LLM(S1 75%)에 진다. 지도가 이기는 축은 비용/지연/결정성/위험 표시.
+- 결론은 정직하게: 성공률은 지도(S0, S0+L+R)가 지도 없는 LLM(S1)에 진다(헤드라인은 fresh held-out, 키 `fresh.*.succ.pct`). 지도가 이기는 축은 비용/지연/결정성/위험 표시.
 
 ## 슬라이드 순서
 

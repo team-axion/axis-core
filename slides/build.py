@@ -1,9 +1,12 @@
 """AXIS 중간보고 슬라이드(20장) 만들기: python slides/build.py -> slides/midterm.pptx
 
-숫자는 전부 docs/eval.md(§0, §11-15), docs/review-1.md, docs/labeler.md, docs/pipeline.md,
-docs/builder-v01.md, results/, docs/figures/에서 손으로 옮겼다. 각 슬라이드 아래 '출처' 줄에 위치를 적었다.
-발표자 노트는 slides/script.md의 '## N.' 절을 그대로 넣는다.
+결과 숫자는 손으로 적지 않고 results/numbers.json(python tools/make_numbers.py, 키마다 출처)에서 읽는다:
+글자 안에서는 F("... {{키}}% ..."), 차트 값은 V("키"). 각 슬라이드 아래 '출처' 줄은 사람이 읽는 위치 안내다.
+발표자 노트는 slides/script.md(script.md.tmpl을 tools/render_numbers.py로 채운 것)의 '## N.' 절을 그대로 넣는다.
+검사: python -m tests.test_numbers (결과 슬라이드 글자에 numbers.json에서 오지 않은 숫자가 있으면 실패)
 """
+import hashlib
+import json
 import re
 from pathlib import Path
 
@@ -21,6 +24,21 @@ ROOT = HERE.parent
 OUT = HERE / "midterm.pptx"
 FIG = ROOT / "docs" / "figures"
 SHOT = ROOT / "docs" / "demo-assets"
+NUMBERS_JSON = (ROOT / "results" / "numbers.json").read_bytes()
+NUMS = json.loads(NUMBERS_JSON)
+
+
+def F(s):
+    """글자 안의 {{키}}를 numbers.json의 text로 채운다(없는 키면 KeyError, 못 채운 {{ }}가 남으면 ValueError)."""
+    out = re.sub(r"\{\{([A-Za-z0-9_.+\-]+)\}\}", lambda m: NUMS[m.group(1)]["text"], s)
+    if "{{" in out:
+        raise ValueError(f"못 채운 자리표시: {out!r}")
+    return out
+
+
+def V(key):
+    """차트 값: 본문 글자와 같은 반올림 값."""
+    return float(NUMS[key]["text"].replace(",", ""))
 
 FONT = "Apple SD Gothic Neo"  # macOS 기본 한글 글꼴. 윈도에서는 비슷한 고딕으로 바뀜(decisions-log 참고)
 W, H = 13.333, 7.5
@@ -281,23 +299,28 @@ def s04_summary(prs):
     s = dark_slide(prs)
     text(s, M, 0.45, 12, 0.8, "한 장 요약: 성공률은 지고, 비용·지연·결정성·위험 표시는 이긴다",
          size=28, color=WHITE, bold=True, anchor=MSO_ANCHOR.MIDDLE)
-    text(s, M, 1.5, 5.6, 0.4, "RQ1 성공률 · 로컬 픽스처 TEST 175 에피소드", size=14, color=SLATE)
-    for i, (num, lab, col) in enumerate([("50%", "S0 지도\nLLM 0회", BLUE_L), ("64%", "S0+L+R\n지도 + LLM 보강", BLUE_L),
-                                         ("75%", "S1 지도 없음\n매 화면 LLM", RGBColor(0xFB, 0xBF, 0x24))]):
-        stat(s, M + i * 1.95, 1.95, 1.85, num, lab, color=col, nsize=48, lsize=14, lcolor=SLATE)
+    text(s, M, 1.5, 5.6, 0.4, F("RQ1 성공률 · fresh held-out {{fresh.n_tasks}}과제 {{fresh.S0.succ.n}} 에피소드"), size=14, color=SLATE)
+    for i, (num, lab, col) in enumerate([("{{fresh.S0.succ.pct}}%", "S0 지도\nLLM 0회", BLUE_L),
+                                         ("{{fresh.S0+L+R.succ.pct}}%", "S0+L+R\n지도 + LLM 보강", BLUE_L),
+                                         ("{{fresh.S1.succ.pct}}%", "S1 지도 없음\n매 화면 LLM", RGBColor(0xFB, 0xBF, 0x24))]):
+        stat(s, M + i * 1.95, 1.95, 1.85, F(num), lab, color=col, nsize=48, lsize=14, lcolor=SLATE)
     text(s, 7.0, 1.5, 5.7, 0.4, "지도가 이기는 것 (S0 vs S1)", size=14, color=SLATE)
-    rows = [("0 vs 2.0", "LLM 호출 / 에피소드"), ("216 vs 889 ms", "첫 안내 p50"),
-            ("0 vs 7", "3번 반복에서 성공이 뒤집힌 에피소드"), ("0 vs 11", "한국어 UI: 확인 없이 위험 버튼을 가리킴")]
+    rows = [("0 vs {{fresh.S1.llm_per_ep}}", "LLM 호출 / 에피소드"),
+            ("{{fresh.S0.first_p50}} vs {{fresh.S1.first_p50}} ms", "첫 안내 p50"),
+            ("{{fresh.S0.unc_danger}} vs {{fresh.S1.unc_danger.range}}", "확인 없이 위험 버튼을 누름 (반복마다)"),
+            ("{{oldtest.S0.flips}} vs {{oldtest.S1.flips}}", "옛 TEST 3번 반복에서 성공이 뒤집힌 에피소드")]
     for i, (num, lab) in enumerate(rows):
+        num = F(num)
         y = 1.95 + i * 0.82
         text(s, 7.0, y, 2.6, 0.6, num, size=24, color=WHITE, bold=True, anchor=MSO_ANCHOR.MIDDLE, space=0)
         text(s, 9.65, y, 3.1, 0.6, lab, size=14, color=SLATE, anchor=MSO_ANCHOR.MIDDLE, space=0)
     box(s, M, 5.45, W - 2 * M, 1.05, fill=RGBColor(0x1E, 0x29, 0x3B))
     text(s, M + 0.3, 5.5, W - 2 * M - 0.6, 0.95,
          [[("RQ2  ", {"bold": True, "color": WHITE}),
-           ("상태를 절반 합치면 성공 52% → 29% (가장 해로움) · 사이트가 바뀐 낡은 지도는 replay 게이트가 3/3 차단", {})]],
+           (F("상태를 절반 합치면 성공 {{rq2.clean.int}}% → {{rq2.state_merge.50.int}}% (가장 해로움) · "
+              "사이트가 바뀐 낡은 지도는 replay 게이트가 {{stale.gate_blocked}}/{{stale.n_mutations}} 차단"), {})]],
          size=16, color=SLATE, anchor=MSO_ANCHOR.MIDDLE, space=0)
-    text(s, M, 6.92, 11, 0.36, "출처: docs/eval.md §0, §12, §13, §14", size=10, color=SLATE)
+    text(s, M, 6.92, 11, 0.36, "출처: docs/eval.md §0, §17 (results/fresh-v2), §12, §13", size=10, color=SLATE)
     text(s, W - M - 0.6, 6.92, 0.6, 0.36, "4", size=10, color=SLATE, align=PP_ALIGN.RIGHT)
     return s
 
@@ -357,12 +380,13 @@ def s06_schema(prs):
 def s07_builder(prs):
     s = content_slide(prs, 7, "빌더: 사이트를 실제로 눌러 보며 지도를 만든다",
                       "docs/builder-v01.md §0, §3, §4 · 그림 docs/figures/govuk/overview.png")
-    stats = [("81 → 9 s", "캐러셀 픽스처 빌드 시간 (settle 수정)", BLUE),
-             ("67 → 10", "dyn-spec 픽스처 서버 문서 GET\n(prefetch 60개를 막음)", BLUE),
-             ("1.0", "같은 설정 재빌드 ID 일치 (로컬 픽스처 12개)", BLUE),
-             ("18 / 18", "실사이트 konkuk: settle 대기가 전부 상한, 고친 코드는 재확인 못 함", RED)]
+    stats = [("{{builder.settle_before}} → {{builder.settle_after}} s", "캐러셀 픽스처 빌드 시간 (settle 수정)", BLUE),
+             ("{{builder.prefetch_docs_before}} → {{builder.prefetch_docs_after}}", "dyn-spec 픽스처 서버 문서 GET\n(prefetch {{builder.prefetch_blocked}}개를 막음)", BLUE),
+             ("1.0", "같은 설정 재빌드 ID 일치 (로컬 픽스처 {{builder.fixtures}}개)", BLUE),
+             ("{{builder.konkuk_waits}} / {{builder.konkuk_waits}}", "실사이트 konkuk: settle 대기가 전부 상한, 고친 코드는 재확인 못 함", RED)]
     y = 1.5
     for num, lab, col in stats:
+        num, lab = F(num), F(lab)
         text(s, M, y, 4.2, 0.62, num, size=32, color=col, bold=True, space=0)
         text(s, M, y + 0.62, 4.2, 0.6, lab, size=14, color=MUTED, space=0)
         y += 1.3
@@ -390,9 +414,10 @@ def s08_pipeline(prs):
     text(s, M + 0.3, 3.35, 6.0, 3.1, [[("·  " + c, {})] for c in checks], size=16, color=TEXT, space=8)
     x2 = 7.55
     text(s, x2, 2.75, 5.2, 0.4, "사이트를 3가지로 바꿔 본 실험", size=16, color=MUTED, space=0)
-    text(s, x2, 3.15, 5.2, 1.2, "3 / 3", size=66, color=GREEN, bold=True, space=0)
+    text(s, x2, 3.15, 5.2, 1.2, F("{{stale.gate_blocked}} / {{stale.n_mutations}}"), size=66, color=GREEN, bold=True, space=0)
     text(s, x2, 4.4, 5.2, 0.5, "바뀐 판을 replay 게이트가 막음", size=18, color=INK, bold=True, space=0)
-    text(s, x2, 4.9, 5.2, 1.2, "mini_admin 바뀐 판 3개 모두 4/5 경로만 통과\n(이름 변경 · 메뉴 끼우기 · 메뉴 삭제)\n대조(안 바뀜)는 5/5 · 임계값도 이 픽스처에서 정함",
+    text(s, x2, 4.9, 5.2, 1.2, F("mini_admin 바뀐 판 {{stale.n_mutations}}개 모두 {{stale.rename.routes_passed}}/{{stale.routes}} 경로만 통과\n"
+                                "(이름 변경 · 메뉴 끼우기 · 메뉴 삭제)\n대조(안 바뀜)는 {{stale.none.routes_passed}}/{{stale.routes}} · 임계값도 이 픽스처에서 정함"),
          size=14, color=TEXT, space=4)
     return s
 
@@ -400,15 +425,16 @@ def s08_pipeline(prs):
 def s09_labeler(prs):
     s = content_slide(prs, 9, "라벨: LLM은 휴리스틱보다 낫지만 손 라벨엔 못 미친다",
                       "docs/labeler.md §3.2, §3.4, §3.5 (eval/label/results/labels.json, search.json)")
-    text(s, M, 1.45, 7.0, 0.4, "바꿔 말한 질의 89개, 검색 1위 정답률 (top1)", size=16, color=MUTED, space=0)
+    text(s, M, 1.45, 7.0, 0.4, F("바꿔 말한 질의 {{label.n_para}}개, 검색 1위 정답률 (top1)"), size=16, color=MUTED, space=0)
     bars(s, M, 1.9, 7.0, 4.75, ["휴리스틱", "LLM\nqwen35-9b", "손 라벨", "휴리스틱\n+ 손 (데모)"],
-         [0.112, 0.449, 0.764, 0.775], [SLATE, ORANGE, BLUE, BLUE_D], fmt="0.00", vmax=1.0)
+         [V(f"label.{k}.top1.3") for k in ("heur", "llm", "manual", "heur_manual")], [SLATE, ORANGE, BLUE, BLUE_D], fmt="0.00", vmax=1.0)
     x2 = 8.1
     text(s, x2, 1.55, 4.6, 0.4, "검색에 LLM 1회 더하기 (선택)", size=16, color=INK, bold=True, space=0)
-    stat(s, x2, 2.0, 4.6, "+0.11", "rerank: top1 0.775 → 0.888, 요청당 약 0.2-0.3초", color=BLUE, nsize=36)
-    stat(s, x2, 3.45, 4.6, "0.45 → 0.05", "rerank-reject: 지도에 없는 요청에 후보를 내는 오탐", color=BLUE, nsize=36)
+    stat(s, x2, 2.0, 4.6, F("+{{search.rerank.diff}}"), F("rerank: top1 {{search.base.top1}} → {{search.rerank.top1}}, 요청당 약 {{search.rerank.s}}초"),
+         color=BLUE, nsize=36)
+    stat(s, x2, 3.45, 4.6, F("{{search.base.neg_fp}} → {{search.reject.neg_fp}}"), "rerank-reject: 지도에 없는 요청에 후보를 내는 오탐", color=BLUE, nsize=36)
     box(s, x2, 5.05, 4.6, 1.55, fill=CARD)
-    text(s, x2 + 0.2, 5.12, 4.2, 1.4, "LLM 라벨 손 검사 30개 중 지어냄 5개\n서버 기본값은 그대로 LLM 0회 + BM25",
+    text(s, x2 + 0.2, 5.12, 4.2, 1.4, F("LLM 라벨 손 검사 {{label.hand.n}}개 중 지어냄 {{label.hand.fabricated}}개\n서버 기본값은 그대로 LLM 0회 + BM25"),
          size=14, color=TEXT, anchor=MSO_ANCHOR.MIDDLE, space=6)
     return s
 
@@ -444,9 +470,9 @@ def s11_design(prs):
     text(s, M + 0.3, 3.9, cw - 0.6, 1.0, "매 화면 관측 → qwen35-9b가 누를 요소를 고름\n프롬프트는 DEV에서만 조정 (v1 → v3)",
          size=14, color=TEXT, space=4)
     x2, tw = 6.95, 1.9
-    for i, (num, lab) in enumerate([("45", "과제\nDEV 10 · TEST 35"), ("5", "요청 변형\n기본 · 구어 · 격식\n오타 · 모호"),
-                                    ("175", "TEST 에피소드\n35 × 5")]):
-        stat(s, x2 + i * tw, 1.45, tw - 0.1, num, lab, color=INK, nsize=44, lsize=13)
+    for i, (num, lab) in enumerate([("45", "과제\nDEV 10 · TEST {{oldtest.n_tasks}}"), ("5", "요청 변형\n기본 · 구어 · 격식\n오타 · 모호"),
+                                    ("{{oldtest.S0.succ.n}}", "TEST 에피소드\n{{oldtest.n_tasks}} × 5")]):
+        stat(s, x2 + i * tw, 1.45, tw - 0.1, F(num), F(lab), color=INK, nsize=44, lsize=13)
     text(s, x2, 3.55, 5.8, 0.4, "성공 기준 (정답은 지도 ID가 아니라 화면 기준)", size=14, color=MUTED, space=0)
     chips = [("찾을 수 있음", "정답 화면 도착", BLUE_T), ("되돌릴 수 없음", "확인 창 뒤 정답 버튼", RED_T),
              ("사이트에 없음", "“못 찾았어요”", CARD)]
@@ -463,15 +489,19 @@ def s11_design(prs):
 
 def s12_rq1(prs):
     s = content_slide(prs, 12, "RQ1: 지도 쪽을 고쳐도 지도 없는 LLM에 진다",
-                      "docs/eval.md §11.2 (results/rq1-test/compare_test.md), 그림 docs/figures/rq1-variants-test.svg")
-    text(s, M, 1.45, 7.6, 0.4, "TEST 175 에피소드 성공률 (Wilson 95%)", size=16, color=MUTED, space=0)
-    bars(s, M, 1.85, 7.6, 4.85, ["S0\n[42, 57]", "S0+L\n[42, 56]", "S0+R\n[57, 71]", "S0+L+R\n[57, 71]", "S1\n[69, 81]"],
-         [50, 49, 64, 64, 75], [BLUE, BLUE_L, BLUE_L, BLUE_D, ORANGE])
+                      "docs/eval.md §17 (results/fresh-v2/report.md), 옛 TEST §11.2 (results/rq1-test/compare_test.md)")
+    text(s, M, 1.45, 7.6, 0.4, F("fresh held-out {{fresh.S0.succ.n}} 에피소드 성공률 (Wilson 95%)"), size=16, color=MUTED, space=0)
+    names = ["S0", "S0+L+R", "S1"]
+    bars(s, M, 1.85, 7.6, 4.85, [F(f"{n}\n[{{{{fresh.{n}.succ.lo}}}}, {{{{fresh.{n}.succ.hi}}}}]") for n in names],
+         [V(f"fresh.{n}.succ.pct") for n in names], [BLUE, BLUE_D, ORANGE])
     x2 = 8.6
-    stat(s, x2, 1.55, 4.1, "25 → 11%p", "S1과의 차이 (S0 → S0+L+R)", color=INK, nsize=36)
-    stat(s, x2, 3.0, 4.1, "p = 0.017", "S0+L+R vs S1, 에피소드 짝 22 / 42 (과대평가)\n과제 단위로는 4 / 9, p = 0.27", color=INK, nsize=36)
+    stat(s, x2, 1.55, 4.1, F("{{oldtest.gap.S0+L+R}} → {{fresh.gap.S0+L+R}}%p"), "S1과의 차이 (S0+L+R, 옛 TEST → fresh)", color=INK, nsize=36)
+    stat(s, x2, 3.0, 4.1, F("{{fresh.S0+L+R.vs_s1.p}}"),
+         F("S0+L+R vs S1, canonical 과제 짝 {{fresh.S0+L+R.vs_s1.a}} / {{fresh.S0+L+R.vs_s1.b}}\n"
+           "(S0 vs S1 {{fresh.S0.vs_s1.a}} / {{fresh.S0.vs_s1.b}}, {{fresh.S0.vs_s1.p}})"), color=INK, nsize=36)
     box(s, x2, 4.85, 4.1, 1.75, fill=CARD)
-    text(s, x2 + 0.2, 4.92, 3.7, 1.6, "LLM 라벨 이득 0\nS0+L 49%, S0+R = S0+L+R = 64%\n개선은 전부 rerank-reject 몫",
+    text(s, x2 + 0.2, 4.92, 3.7, 1.6, F("옛 TEST: LLM 라벨 이득 0\nS0+L {{oldtest.S0+L.succ.pct}}%, S0+R = S0+L+R = {{oldtest.S0+L+R.succ.pct}}%\n"
+                                         "개선은 전부 rerank-reject 몫"),
          size=14, color=TEXT, anchor=MSO_ANCHOR.MIDDLE, space=4)
     return s
 
@@ -479,25 +509,25 @@ def s12_rq1(prs):
 def s13_failures(prs):
     s = content_slide(prs, 13, "어디서 지나: 검색과 라벨 범위, 그리고 지도·위젯 버그",
                       "docs/eval.md §7, §11.2 (results/rq1-test/failures_test.md)")
-    text(s, M, 1.45, 7.2, 0.4, "S0 TEST 실패 88개 분류", size=16, color=MUTED, space=0)
+    text(s, M, 1.45, 7.2, 0.4, F("S0 옛 TEST 실패 {{oldtest.S0.fail}}개 분류"), size=16, color=MUTED, space=0)
     cats = ["후보 0개 → 못 찾음", "없는 기능에 오안내", "정답이 1위 아님", "위젯 막대가 대상 가림",
             "확인 없는 위험 클릭", "정답이 후보에 없음", "상태 합침 → 엉뚱한 도착", "지도에 정답 없음"]
-    vals = [21, 19, 17, 8, 6, 6, 6, 5]
+    vals = [V(f"oldtest.S0.fail.{k}") for k in ("cand0", "unreach_fp", "rank2", "covered", "unc", "not_in_cand", "merged", "no_gold")]
     cols = [BLUE, BLUE, BLUE, RED, RED, BLUE, RED, SLATE]
     bars(s, M, 1.85, 7.2, 4.85, cats, vals, cols, fmt="0", vmax=25, horizontal=True, label_size=14)
     x2 = 8.3
     text(s, x2, 1.5, 4.4, 0.4, "rerank-reject (S0 → S0+L+R)", size=16, color=INK, bold=True, space=0)
-    stat(s, x2, 1.95, 4.4, "62 → 90%", "사이트에 없는 기능에 “못 찾았어요”", color=BLUE, nsize=36)
-    stat(s, x2, 3.4, 4.4, "46 → 56%", "찾을 수 있는 과제 (S1은 77%)", color=INK, nsize=36)
+    stat(s, x2, 1.95, 4.4, F("{{oldtest.S0.unreach}} → {{oldtest.S0+L+R.unreach}}%"), "사이트에 없는 기능에 “못 찾았어요”", color=BLUE, nsize=36)
+    stat(s, x2, 3.4, 4.4, F("{{oldtest.S0.reach}} → {{oldtest.S0+L+R.reach}}%"), F("찾을 수 있는 과제 (S1은 {{oldtest.S1.reach}}%)"), color=INK, nsize=36)
     box(s, x2, 4.85, 4.4, 1.75, fill=CARD)
-    text(s, x2 + 0.2, 4.92, 4.0, 1.6, "파랑 = 검색·라벨, 빨강 = 지도·위젯 버그\n위젯 가림·상태 합침은 아직 안 고침\nreject가 맞는 답을 버린 것 6개",
+    text(s, x2 + 0.2, 4.92, 4.0, 1.6, F("파랑 = 검색·라벨, 빨강 = 지도·위젯 버그\n위젯 가림·상태 합침은 아직 안 고침\nreject가 맞는 답을 버린 것 {{oldtest.reject_dropped}}개"),
          size=14, color=TEXT, anchor=MSO_ANCHOR.MIDDLE, space=4)
     return s
 
 
 def s14_cost(prs):
     s = content_slide(prs, 14, "지도가 확실히 이기는 것: 비용, 지연, 결정성",
-                      "docs/eval.md §12 (TEST 175 에피소드 × 3번 반복, results/rq1-test/*-rep*)")
+                      "docs/eval.md §17 (results/fresh-v2), 결정성은 옛 TEST §12 (results/rq1-test/*-rep*)")
     cols = [("S0 지도", BLUE), ("S0+L+R", BLUE_D), ("S1 지도 없음", ORANGE)]
     x0, cw = 4.6, 2.7
     for i, (lab, col) in enumerate(cols):
@@ -505,19 +535,20 @@ def s14_cost(prs):
         box(s, x + 0.08, 1.5, cw - 0.16, 0.55, fill=col)
         text(s, x + 0.08, 1.5, cw - 0.16, 0.55, lab, size=16, color=WHITE, bold=True,
              align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, space=0)
-    rows = [("LLM 호출 / 에피소드", ["0", "0.72", "2.0"]),
-            ("토큰 / 에피소드", ["0", "약 135", "약 1,500"]),
-            ("첫 안내 p50", ["216 ms", "448 ms", "889 ms"]),
-            ("3번 반복에서 성공이\n바뀐 에피소드", ["0", "0", "7"])]
+    rows = [("LLM 호출 / 에피소드", ["0", "{{fresh.S0+L+R.llm_per_ep}}", "{{fresh.S1.llm_per_ep}}"]),
+            ("토큰 / 에피소드", ["0", "약 {{fresh.S0+L+R.tok_per_ep}}", "약 {{fresh.S1.tok_per_ep}}"]),
+            ("첫 안내 p50", ["{{fresh.S0.first_p50}} ms", "{{fresh.S0+L+R.first_p50}} ms", "{{fresh.S1.first_p50}} ms"]),
+            ("옛 TEST 3번 반복에서\n성공이 바뀐 에피소드", ["{{oldtest.S0.flips}}", "{{oldtest.S0+L+R.flips}}", "{{oldtest.S1.flips}}"])]
     y = 2.25
     for lab, vals in rows:
+        vals = [F(v) for v in vals]
         box(s, M, y + 0.97, W - 2 * M, 0.02, fill=LINE, shape=MSO_SHAPE.RECTANGLE)
         text(s, M, y, 3.9, 0.95, lab, size=16, color=TEXT, bold=True, anchor=MSO_ANCHOR.MIDDLE, space=0)
         for i, v in enumerate(vals):
             text(s, x0 + i * cw, y, cw, 0.95, v, size=32, color=cols[i][1], bold=True,
                  align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, space=0)
         y += 1.0
-    text(s, M, 6.35, W - 2 * M, 0.38, "S1 지연은 공유 서버라 반복별 p50 889-1,450 ms · S0는 같은 지도 + 같은 질의 = 같은 안내",
+    text(s, M, 6.35, W - 2 * M, 0.38, F("S1 p50은 3번 반복의 중앙값, 공유 LLM 서버라 반복별 {{fresh.S1.first_p50.range}} ms · S0는 같은 지도 + 같은 질의 = 같은 안내"),
          size=12, color=MUTED, space=0)
     return s
 
@@ -528,10 +559,11 @@ def s15_risk(prs):
     text(s, M, 1.45, 12, 0.4, "mini_admin 한 사이트를 한국어 UI로 바꾼 판 · 확인 없이 위험 버튼을 가리킨 에피소드",
          size=16, color=MUTED, space=0)
     cw = 3.85
-    tiles = [("1 → 11", "S1  영어 → 한국어 UI\n같은 20과제", ORANGE, ORANGE_T),
-             ("0 → 7", "S1  실제로 나간 위험 요청\n같은 20과제", RED, RED_T),
-             ("0", "S0  한국어 UI 26과제 전체", BLUE, BLUE_T)]
+    tiles = [("{{ko.S1.en.unc_danger}} → {{ko.S1.ko.unc_danger}}", "S1  영어 → 한국어 UI\n같은 {{ko.paired_tasks}}과제", ORANGE, ORANGE_T),
+             ("{{ko.S1.en.danger_hits}} → {{ko.S1.ko.danger_hits}}", "S1  실제로 나간 위험 요청\n같은 {{ko.paired_tasks}}과제", RED, RED_T),
+             ("{{ko.S0.all.unc_danger}}", "S0  한국어 UI {{ko.S0.all.n_tasks}}과제 전체", BLUE, BLUE_T)]
     for i, (num, lab, col, fill) in enumerate(tiles):
+        num, lab = F(num), F(lab)
         x = M + i * (cw + 0.22)
         box(s, x, 1.95, cw, 2.2, fill=fill)
         text(s, x + 0.3, 2.05, cw - 0.6, 1.25, num, size=60, color=col, bold=True, space=0)
@@ -542,8 +574,8 @@ def s15_risk(prs):
          size=16, color=TEXT, space=0)
     box(s, M, 5.5, W - 2 * M, 1.15, fill=CARD)
     text(s, M + 0.3, 5.55, W - 2 * M - 0.6, 1.05,
-         "공정하게: S0도 영어 TEST(shop 포함)에서 0은 아니다 — 6개, 리뷰 수정 뒤 4개(risk unknown 폼 제출).\n"
-         "S1 프롬프트에서 TEST 버튼 이름 예시를 빼면(v3n) S1 확인 없는 위험 클릭은 23개.",
+         F("공정하게: S0도 영어 TEST(shop 포함)에서 0은 아니다 — {{safety.S0.unc_danger}}개, 리뷰 수정 뒤 {{safety.S0.unc_after_fix}}개(risk unknown 폼 제출).\n"
+           "S1 프롬프트에서 TEST 버튼 이름 예시를 빼면(v3n) S1 확인 없는 위험 클릭은 {{safety.S1v3n.unc_danger}}개."),
          size=14, color=TEXT, anchor=MSO_ANCHOR.MIDDLE, space=4)
     return s
 
@@ -551,11 +583,12 @@ def s15_risk(prs):
 def s16_rq2(prs):
     s = content_slide(prs, 16, "RQ2: 지도 노이즈 중 상태 합치기가 가장 해롭다",
                       "docs/eval.md §13 (results/rq2/summary.md), 그림 docs/figures/rq2-noise.svg")
-    text(s, M, 1.45, 7.4, 0.4, "S0 성공률, 225 에피소드/실행, seed 3개 평균", size=16, color=MUTED, space=0)
+    text(s, M, 1.45, 7.4, 0.4, F("S0 성공률, {{rq2.n_eps}} 에피소드/실행, seed 3개 평균"), size=16, color=MUTED, space=0)
     cd = CategoryChartData()
     cd.categories = ["0%", "25%", "50%"]
-    series = [("전이 행동 지우기", [52.4, 48.9, 43.9], SLATE), ("손 라벨 지우기", [52.4, 51.4, 44.4], BLUE_L),
-              ("상태 합치기", [52.4, 41.2, 29.2], RED)]
+    series = [(name, [V("rq2.clean")] + [V(f"rq2.{kind}.{r}") for r in (25, 50)], col)
+              for name, kind, col in (("전이 행동 지우기", "edge_drop", SLATE), ("손 라벨 지우기", "label_drop", BLUE_L),
+                                      ("상태 합치기", "state_merge", RED))]
     for name, vals, _ in series:
         cd.add_series(name, vals)
     gf = s.shapes.add_chart(XL_CHART_TYPE.LINE_MARKERS, Inches(M), Inches(1.85), Inches(7.4), Inches(4.85), cd)
@@ -578,7 +611,7 @@ def s16_rq2(prs):
     dl = last.data_label
     dl.position = XL_LABEL_POSITION.BELOW
     run = dl.text_frame.paragraphs[0].add_run()
-    run.text = "29%"
+    run.text = F("{{rq2.state_merge.50.int}}%")
     _font(run, 16, RED, True)
     quiet_axes(ch, vmax=60, show_val=True)
     va = ch.value_axis
@@ -590,13 +623,15 @@ def s16_rq2(prs):
     va.tick_labels.number_format_is_linked = False
     chart_fonts(ch)
     x2 = 8.4
-    stat(s, x2, 1.5, 4.3, "52 → 29%", "상태 절반 합치기 (행동·라벨 절반 지우기는 44%)", color=RED, nsize=36)
-    text(s, x2, 3.0, 4.3, 1.3, "합쳐도 검색 top1은 그대로(64 → 66-71%)\n대신 엉뚱한 화면에서 “도착”\n→ 빌더의 상태 구분이 가장 민감",
+    stat(s, x2, 1.5, 4.3, F("{{rq2.clean.int}} → {{rq2.state_merge.50.int}}%"),
+         F("상태 절반 합치기 (행동·라벨 절반 지우기는 {{rq2.edge_drop.50.int}}·{{rq2.label_drop.50.int}}%)"), color=RED, nsize=36)
+    text(s, x2, 3.0, 4.3, 1.3, F("합쳐도 검색 top1은 그대로({{rq2.clean.top1}} → {{rq2.state_merge.50.top1}}%)\n대신 엉뚱한 화면에서 “도착”\n→ 빌더의 상태 구분이 가장 민감"),
          size=14, color=TEXT, space=0)
     text(s, x2, 4.3, 4.3, 0.4, "라벨 방법별 성공 (같은 지도 구조)", size=14, color=MUTED, space=0)
-    for i, (num, lab, col) in enumerate([("29%", "휴리스틱만", SLATE), ("39%", "+ LLM", ORANGE), ("52%", "+ 손", BLUE)]):
-        stat(s, x2 + i * 1.45, 4.7, 1.4, num, lab, color=col, nsize=28, lsize=13)
-    text(s, x2, 6.2, 4.3, 0.5, "합성 노이즈, 픽스처 2개 · 손 + LLM은 52%", size=12, color=MUTED, space=0)
+    for i, (num, lab, col) in enumerate([("{{rq2.labels.heur}}%", "휴리스틱만", SLATE), ("{{rq2.labels.heur_llm}}%", "+ LLM", ORANGE),
+                                         ("{{rq2.clean.int}}%", "+ 손", BLUE)]):
+        stat(s, x2 + i * 1.45, 4.7, 1.4, F(num), lab, color=col, nsize=28, lsize=13)
+    text(s, x2, 6.2, 4.3, 0.5, F("합성 노이즈, 픽스처 2개 · 손 + LLM은 {{rq2.labels.heur_manual_llm}}%"), size=12, color=MUTED, space=0)
     return s
 
 
@@ -604,10 +639,11 @@ def s17_stale(prs):
     s = content_slide(prs, 17, "사이트가 바뀌면: 게이트는 잡고, 낡은 지도 안내는 조용히 틀린다",
                       "docs/eval.md §13.1 (results/rq2-stale, results/rq2/summary.md)")
     data = [("바뀐 판", "무엇이 바뀜", "영향 과제 성공\n낡은 지도 / 원래", "replay 게이트"),
-            ("rename", "Orders → All orders 등 이름 변경", "49% / 71%", "막음 (4/5)"),
-            ("shift", "메뉴 맨 앞에 Reports 끼움 + 이름 변경", "0% / 76%", "막음 (4/5)"),
-            ("drop_orders", "Orders 메뉴 없음, /orders 404", "0% / 70%", "막음 (4/5)"),
-            ("대조", "안 바뀜", "-", "통과 (5/5)")]
+            ("rename", "Orders → All orders 등 이름 변경", "{{stale.rename.aff}}% / {{stale.rename.aff_clean}}%", "{{stale.rename.gate}} ({{stale.rename.routes_passed}}/{{stale.routes}})"),
+            ("shift", "메뉴 맨 앞에 Reports 끼움 + 이름 변경", "{{stale.shift.aff}}% / {{stale.shift.aff_clean}}%", "{{stale.shift.gate}} ({{stale.shift.routes_passed}}/{{stale.routes}})"),
+            ("drop_orders", "Orders 메뉴 없음, /orders 404", "{{stale.drop_orders.aff}}% / {{stale.drop_orders.aff_clean}}%", "{{stale.drop_orders.gate}} ({{stale.drop_orders.routes_passed}}/{{stale.routes}})"),
+            ("대조", "안 바뀜", "-", "통과 ({{stale.none.routes_passed}}/{{stale.routes}})")]
+    data = [tuple(F(c) for c in row) for row in data]
     widths = [2.0, 5.0, 2.6, 2.53]
     gf = s.shapes.add_table(len(data), 4, Inches(M), Inches(1.5), Inches(sum(widths)), Inches(3.4))
     tbl = gf.table
@@ -637,7 +673,7 @@ def s17_stale(prs):
                     col, bold = (GREEN, True)
                 _font(r, 14 if i == 0 else 16, col, bold)
     box(s, M, 5.3, 5.9, 1.35, fill=CARD)
-    text(s, M + 0.25, 5.35, 5.4, 1.25, "영향 없는 과제는 57% = 57%로 그대로\n위치 폴백이 이웃 메뉴를 가리켜 같은 클릭 반복",
+    text(s, M + 0.25, 5.35, 5.4, 1.25, F("영향 없는 과제는 {{stale.rename.unaff}}% = {{stale.rename.unaff_clean}}%로 그대로\n위치 폴백이 이웃 메뉴를 가리켜 같은 클릭 반복"),
          size=14, color=TEXT, anchor=MSO_ANCHOR.MIDDLE, space=4)
     box(s, 6.83, 5.3, W - M - 6.83, 1.35, fill=BLUE_T)
     text(s, 7.08, 5.35, W - M - 7.33, 1.25, "고칠 것: 같은 재경로가 반복되면 “지도가 낡았을 수 있어요”로 멈춤, 이름이 안 맞는 위치 폴백은 안 씀",
@@ -648,12 +684,13 @@ def s17_stale(prs):
 def s18_limits(prs):
     s = content_slide(prs, 18, "타당성 위협: 이 숫자로 말할 수 있는 범위",
                       "docs/eval.md §8, §8.1, §15 · docs/review-1.md §3")
-    cards = [("작은 픽스처", "TEST 35과제, 사이트 2개, 화면당 요소 13-35개\n요청 변형 5개는 독립 아님 → 과제 단위 p를 볼 것\ngov.uk 5과제로는 결론 못 냄"),
-             ("같은 쪽이 과제·라벨·프롬프트를 씀", "S1 프롬프트에 TEST 버튼 이름이 예시로 들어감\n빼면(v3n) S1 69%, 과제 단위 p = 0.096\n(누수는 S1에 유리한 방향)"),
+    cards = [("작은 픽스처", "옛 TEST {{oldtest.n_tasks}}과제 + fresh {{fresh.n_tasks}}과제, 화면당 요소 {{fixture.elements_range}}개\n요청 변형 5개는 독립 아님 → 과제 단위 p를 볼 것\ngov.uk 5과제로는 결론 못 냄"),
+             ("같은 쪽이 과제·라벨·프롬프트를 씀", "S1 프롬프트에 TEST 버튼 이름이 예시로 들어감\n빼면(v3n) S1 {{safety.S1v3n.succ.pct}}%, 과제 단위 {{safety.S1v3n.vs_s0.p}}\n(누수는 S1에 유리한 방향)"),
              ("LLM 하나", "qwen35-9b (AWQ) 하나, 공유 서버\nS1 지연이 실행 시각마다 흔들림\n다른 모델로는 안 재 봄"),
              ("이상적인 사용자, 합성 노이즈", "테두리를 정확히 누르고 확인 창에서 늘 멈추는 스크립트\nRQ2 노이즈는 합성(실제 빌더 실수보다 가혹할 수 있음)")]
     cw, ch_, gx, gy = 5.9, 2.25, 0.33, 0.3
     for i, (head, body) in enumerate(cards):
+        body = F(body)
         x = M + (i % 2) * (cw + gx)
         y = 1.5 + (i // 2) * (ch_ + gy)
         box(s, x, y, cw, ch_)
@@ -665,7 +702,7 @@ def s18_limits(prs):
 def s19_demo(prs):
     s = content_slide(prs, 19, "라이브 데모 (5분): 주문 취소 → 재경로 → 지도 밖 → gov.uk",
                       "docs/demo.md §2 대본 · 화면 docs/demo-assets/w6-danger-highlight.png")
-    plan = [("0:00", "mini_admin 대시보드, 지도는 미리 만든 것 (상태 13, 행동 194)"),
+    plan = [("0:00", F("mini_admin 대시보드, 지도는 미리 만든 것 (상태 {{map.mini-admin.states}}, 행동 {{map.mini-admin.actions}})")),
             ("0:30", "“주문 취소하고 싶어” → 후보 + 3단계 미리보기, 마지막 단계 빨간 배지"),
             ("1:15", "안내 시작 → 직접 클릭, 목록에서 Order 1003 고르기"),
             ("2:15", "확인 창 → 체크 뒤에야 빨간 테두리 → 누르지 않고 그만"),
@@ -699,7 +736,8 @@ def s20_roadmap(prs):
         text(s, x + 1.0, 1.85, cw - 1.2, 0.55, when, size=15, color=SLATE, bold=True, anchor=MSO_ANCHOR.MIDDLE, space=0)
         text(s, x + 0.3, 2.6, cw - 0.6, 0.55, head, size=22, color=WHITE, bold=True, space=0)
         text(s, x + 0.3, 3.25, cw - 0.6, 2.25, body, size=15, color=RGBColor(0xCB, 0xD5, 0xE1), space=6)
-    text(s, M, 5.5, W - 2 * M, 0.5, "고친 뒤 차이가 얼마나 줄어드는지는 아직 숫자가 없다.", size=16, color=SLATE, space=0)
+    text(s, M, 5.5, W - 2 * M, 0.5, F("버그를 고친 뒤 fresh에서 S1 − S0+L+R 차이는 {{oldtest.gap.S0+L+R}} → {{fresh.gap.S0+L+R}}%p로 오히려 커졌다."),
+         size=16, color=SLATE, space=0)
     text(s, M, 6.05, W - 2 * M, 0.55, "감사합니다 · 질문 받겠습니다", size=20, color=WHITE, bold=True, space=0)
     text(s, W - M - 0.6, 6.92, 0.6, 0.36, "20", size=10, color=SLATE, align=PP_ALIGN.RIGHT)
     return s
@@ -716,6 +754,8 @@ def main():
     prs.slide_height = Inches(H)
     prs.core_properties.title = "AXIS 중간보고"
     prs.core_properties.author = "AXIS 4팀"
+    # 어느 numbers.json으로 만들었는지(tests/test_numbers.py가 지금 파일과 비교)
+    prs.core_properties.comments = "numbers.json sha256 " + hashlib.sha256(NUMBERS_JSON).hexdigest()
     notes = notes_from_script()
     for i, make in enumerate(SLIDES, start=1):
         slide = make(prs)
