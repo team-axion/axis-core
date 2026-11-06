@@ -471,6 +471,61 @@ def test_rev3_migration_mini_admin():
             pass
 
 
+def test_rev4_fields_and_backward_hash():
+    from models import content_hash
+    """rev4: Risk.gate / State.gate / auth_boundary / evidence dst_form·host_list 왕복, 기본값이면 content_hash에서 빠짐."""
+    gv = load_version(HERE / "maps" / "demo-shop" / "v0")
+    assert validate(gv).ok and content_hash(gv.state_list, gv.action_list) == gv.manifest.content_hash
+    s0 = gv.state_list[0]
+    s1 = State.model_validate({**s0.model_dump(), "gate": "auth"})
+    assert State.model_validate_json(s1.model_dump_json()).gate == "auth"
+    a0 = gv.action_list[0]
+    a1 = Action.model_validate({**a0.model_dump(), "dst_state": None, "dst_unknown_reason": "auth_boundary",
+                                "risk": {"irreversible": "no", "reason": "로그인", "gate": "auth",
+                                         "evidence": [{"source": "host_list", "detail": "IdP host accounts.google.com"}]}})
+    assert Action.model_validate_json(a1.model_dump_json()).risk.gate == "auth"
+    try:
+        State.model_validate({**s0.model_dump(), "gate": "login"})
+        raise AssertionError("unknown gate accepted")
+    except ValueError:
+        pass
+    # 기본값(gate None)이면 해시가 rev3와 같고, 채우면 달라진다
+    assert content_hash([s0], [a0]) != content_hash([s1], [a0])
+    # 검증기: 근거 없는 gate는 경고, auth_boundary는 사이트 밖으로 셈
+    a2 = Action.model_validate({**a0.model_dump(), "risk": {"irreversible": "no", "gate": "pay", "evidence": []}})
+    swap = lambda new: GraphVersion(gv.dir, gv.manifest.model_copy(update={"schema_rev": 4}), gv.state_list,  # noqa: E731
+                                    [new if a.action_id == a0.action_id else a for a in gv.action_list], {}, [], [], [])
+    rep = validate(swap(a2), check_ids=False)
+    assert any(w.startswith("W_GATE_NO_EVIDENCE") for w in rep.warnings), rep.warnings
+    rep1 = validate(swap(a1), check_ids=False)
+    m = rep1.metrics
+    assert m["gate"]["auth"] == 1 and m["unknown_dst_by_reason"].get("auth_boundary") == 1
+    n, unk = m["actions"], m["unknown_dst"]
+    off = m["unknown_dst_by_reason"].get("off_site", 0) + 1
+    assert m["unknown_dst_rate_excl_offsite"] == round((unk - off) / (n - off), 4)
+
+
+def test_rev4_migration_datago():
+    """rev4 변환: 옛 data.go.kr 지도의 SSO(auth.data.go.kr 등) off_site → auth_boundary + gate auth, ID 그대로."""
+    from migrate_rev4 import migrate
+    src = HERE.parent / "maps" / "datago" / "datago-20261106-8023fa"
+    if not src.exists():
+        print("  SKIP (maps/datago 없음)")
+        return
+    base = Path(os.environ.get("TMPDIR", tempfile.gettempdir()))
+    with tempfile.TemporaryDirectory(dir=base) as td:
+        old_dir = Path(td) / "datago" / src.name
+        shutil.copytree(src, old_dir, ignore=shutil.ignore_patterns("validation"))
+        ndir, changes = migrate(old_dir, log=lambda *x: None)
+        old, new = load_version(old_dir), load_version(ndir)
+        rep_old, rep_new = validate(old), validate(new)
+        print(f"  {ndir.name}: changes={dict(changes)} errors={rep_new.errors} gate={rep_new.metrics['gate']}")
+        assert rep_new.ok and set(new.states) == set(old.states) and set(new.actions) == set(old.actions)
+        assert changes["off_site->auth_boundary"] >= 1 and rep_new.metrics["gate"]["auth"] == changes["off_site->auth_boundary"]
+        assert new.manifest.schema_rev == 4 and new.manifest.builder.config["gates"] is False
+        assert rep_new.metrics["unknown_dst_rate_excl_offsite"] == rep_old.metrics["unknown_dst_rate_excl_offsite"]
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in list(globals().items()):
