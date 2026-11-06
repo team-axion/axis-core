@@ -241,19 +241,21 @@ def run_live(code_root: Path, site: str, tag: str, mode: str, cap: int, out_root
     from axis.build.siteguard import Ledger
     from eval import realsite as RS
     gp = _guard(site, tag, mode, cap)
-    out = out_root / f"{site}-{tag}-{mode}"
-    if out.exists():
-        import shutil
-        shutil.rmtree(out)
-    t0 = time.monotonic()
-    p = subprocess.run([PY, "-m", "axis.build", "--url", RS.SITES[site]["url"], "--site", site, "--out", str(out), "--quiet",
-                        *_args(cap)], cwd=code_root, capture_output=True, text=True, timeout=1800,
-                       env={**os.environ, "AXIS_SITE_GUARD": str(gp)})
-    vd = next((d for d in (out / site).iterdir() if d.is_dir()), None) if (out / site).exists() else None
+    out = out_root.resolve() / f"{site}-{tag}-{mode}"     # 절대 경로(옛 빌더는 cwd가 다름)
+    vd = next((d for d in (out / site).iterdir() if (d / "build_metrics.json").exists()), None) if (out / site).exists() else None
+    t0, err = time.monotonic(), ""
+    if vd is None or mode != "live":       # 라이브 지도가 이미 있으면 다시 크롤하지 않고 지표만 다시 읽음(예산 보호)
+        if out.exists():
+            import shutil
+            shutil.rmtree(out)
+        p = subprocess.run([PY, "-m", "axis.build", "--url", RS.SITES[site]["url"], "--site", site, "--out", str(out), "--quiet",
+                            *_args(cap)], cwd=code_root, capture_output=True, text=True, timeout=1800,
+                           env={**os.environ, "AXIS_SITE_GUARD": str(gp)})
+        err = (p.stderr or p.stdout)[-800:]
+        vd = next((d for d in (out / site).iterdir() if d.is_dir()), None) if (out / site).exists() else None
     led = Ledger(json.loads(gp.read_text())["ledger"]) if mode == "live" else None
     if vd is None:
-        return {"error": (p.stderr or p.stdout)[-800:], "ledger_docs": led.n if led else None,
-                "stopped": led.stop_reason if led else None}
+        return {"error": err, "ledger_docs": led.n if led else None, "stopped": led.stop_reason if led else None}
     bm = json.loads((vd / "build_metrics.json").read_text(encoding="utf-8"))
     vm, c = bm["validator_metrics"], bm["counters"]
     tasks = [json.loads(l) for l in (TASKS / "realsite" / f"{site}.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]

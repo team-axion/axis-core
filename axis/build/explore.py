@@ -766,8 +766,11 @@ class Explorer:
         direct = plain and self.cfg.href_first
         cap = self.out_of_budget()
         blocked = not click_ok or cap is not None
-        if (direct and not blocked) or (plain and blocked and self.cfg.infer_href):
-            tgt = self.nav_state_for(self.tm.template(el["href"], add=False))
+        tmpl = self.tm.template(el["href"], add=False) if plain else ""
+        # 예산으로 못 누른 링크는 '*' 없는 템플릿(그 페이지 하나)일 때만 채운다: 컬렉션 템플릿(/minwon/apply/*)으로 채우면 서버가
+        # 행동 목표를 도착 상태로 합쳐서 '대형 폐기물 신고'가 '전입 신고'와 한 후보가 됨(fresh fs04 실측)
+        if (direct and not blocked) or (plain and blocked and self.cfg.infer_href and "*" not in tmpl):
+            tgt = self.nav_state_for(tmpl)
             if tgt is not None:
                 # v0.2: 같은 URL 템플릿이 이미 상태 하나 → 열지 않고 dst를 그 상태로
                 #   (href 먼저: 템플릿당 한 번만 연다 / 깊이·예산으로 못 누른 GET 링크도 같은 규칙으로 채움)
