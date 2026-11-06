@@ -792,6 +792,30 @@ class Report:
         return not self.errors
 
 
+def risk_evidence_kind(a: "Action") -> str:
+    """irreversible=yes 행동이 무엇 때문에 yes인지 하나로: name_regex(이름 사전) | href_regex(주소 패턴) | network(non-GET 관측)
+    | confirm_dialog(확인 창 관측) | other. 이름 사전 '맞지 않음' 근거(빌더가 같이 남김)는 세지 않는다(리뷰 2 B8)."""
+    srcs = set()
+    for e in a.risk.evidence:
+        if e.source == "label_regex":
+            if e.detail.startswith("no destructive pattern"):
+                continue
+            srcs.add("href_regex" if "in href" in e.detail else "name_regex")
+        elif e.source in ("network", "confirm_dialog"):
+            srcs.add(e.source)
+    for k in ("network", "confirm_dialog", "name_regex", "href_regex"):   # 관측 근거가 있으면 그쪽이 먼저
+        if k in srcs:
+            return k
+    return "other"
+
+
+def risk_yes_by_evidence(gv: "GraphVersion") -> dict[str, int]:
+    out = {k: 0 for k in ("name_regex", "href_regex", "network", "confirm_dialog", "other")}
+    for a in gv.action_list:
+        if a.risk.irreversible == "yes":
+            out[risk_evidence_kind(a)] += 1
+    return out
+
 def validate(gv: GraphVersion, check_ids: bool = True) -> Report:
     r = Report()
     E, W = r.errors.append, r.warnings.append
@@ -931,6 +955,7 @@ def validate(gv: GraphVersion, check_ids: bool = True) -> Report:
         "in_place_actions": sum(a.in_place for a in gv.action_list),
         "inferred_actions(observed_n=0)": sum(a.observed_n == 0 for a in gv.action_list),
         "risk": {t: sum(a.risk.irreversible == t for a in gv.action_list) for t in ("yes", "no", "unknown")},
+        "risk_yes_by_evidence": risk_yes_by_evidence(gv),
         "param_slot_actions": sum(a.param_slot is not None for a in gv.action_list),
         "collection_item_actions": sum(bool(a.param_slot and a.param_slot.source == "collection_item")
                                        for a in gv.action_list),

@@ -1,6 +1,7 @@
 """python -m axis.serve [--maps maps] [--host 127.0.0.1] [--port 8765] [--db axis.db]
                        [--cors REGEX] [--rate 50 --burst 200] [--max-body 262144]
-                       [--lex base] [--label-sets a,b] [--llm-rewrite max|concat] [--llm-rerank [--llm-rerank-reject]]"""
+                       [--lex base] [--label-sets a,b] [--llm-rewrite max|concat] [--llm-rerank [--llm-rerank-reject]]
+                       [--legacy-api]"""
 from __future__ import annotations
 
 import argparse
@@ -32,6 +33,8 @@ def main(argv=None) -> None:
     ap.add_argument("--llm-url", help="기본 http://localhost:18001/v1 (AXIS_LLM_URL)")
     ap.add_argument("--llm-model", help="기본 qwen35-9b (AXIS_LLM_MODEL)")
     ap.add_argument("--llm-timeout", type=float, default=8.0)
+    ap.add_argument("--legacy-api", action="store_true",
+                    help="옛 상태 없는 API(/plan, /where, /replan, /event)를 켬. 인증 없음, 확인 단계 locator 포함(기본 끔)")
     a = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
     cfg = SearchConfig(lex=LEX[a.lex], rewrite=a.llm_rewrite, rerank=a.llm_rerank or a.llm_rerank_reject,
@@ -39,7 +42,8 @@ def main(argv=None) -> None:
                        llm_timeout=a.llm_timeout)
     sets = [x.strip() for x in a.label_sets.split(",") if x.strip()] if a.label_sets else None
     uvicorn.run(create_app(Path(a.maps), Path(a.db), cors=a.cors, rate=a.rate, burst=a.burst,
-                           max_body=a.max_body, search=cfg, label_sets=sets), host=a.host, port=a.port,
+                           max_body=a.max_body, search=cfg, label_sets=sets,
+                           legacy_api=a.legacy_api), host=a.host, port=a.port,
                 log_level="warning",
                 proxy_headers=False)   # X-Forwarded-For로 client IP를 바꾸면 IP별 속도 제한이 무력해짐
 

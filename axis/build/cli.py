@@ -27,6 +27,8 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("--headless", dest="headless", action="store_true", default=True)
     g.add_argument("--headed", dest="headless", action="store_false")
     ap.add_argument("--block-regex", action="append", default=[], help="extra destructive-name regex (repeatable)")
+    ap.add_argument("--skip-regex", action="append", default=[],
+                    help="never click names matching this regex, without marking them risky (e.g. cookie consent; repeatable)")
     ap.add_argument("--seed", type=int, default=0)
     r = ap.add_mutually_exclusive_group()
     r.add_argument("--respect-robots", dest="robots", action="store_true", default=None,
@@ -45,7 +47,7 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     res = build_graph(a.url, a.site, a.out, depth=a.depth, max_states=a.max_states, max_clicks=a.max_clicks,
                       loads=a.loads, stability_threshold=a.stability_threshold, delay_ms=a.delay_ms,
-                      headless=a.headless, block_regex=a.block_regex, seed=a.seed, respect_robots=a.robots,
+                      headless=a.headless, block_regex=a.block_regex, skip_regex=a.skip_regex, seed=a.seed, respect_robots=a.robots,
                       explore_search=a.explore_search, activate=a.activate, block_media=a.block_media,
                       max_wall_s=a.max_wall_s, max_page_loads=a.max_page_loads, quiet_ms=a.quiet_ms, max_wait_ms=a.max_wait_ms,
                       account_role=a.account_role, page_budget_s=a.page_budget_s, hover=a.hover,

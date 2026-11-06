@@ -7,6 +7,7 @@ GET  /telemetry/drift?site=&window_days=   버전/지점별 집계(ID와 숫자�
 - site, version_id, session_id는 서버가 세션에서 정한다(위젯이 보낸 값은 안 믿음).
 - /verify는 세션의 지금 단계가 아니거나, 확인(confirm) 전이거나, guide가 아니면 409. 확인 전 단계는 locator를 안 주는 규칙과
   같은 이유로 대체 요소도 안 준다. 비가역/위험/슬롯 행동은 verify.py가 lost.
+- drift 이벤트는 안내를 시작해(phase guide/lost) /session/check를 한 번 이상 보낸 세션만 받는다(미리보기 세션은 409).
 - drift 이벤트의 state_id/action_id는 그 세션 경로의 지금 단계까지(0..pos)에 있어야 한다(아무 지도 ID로 보고서를 부풀리지 못하게).
   replan_loop은 위젯 값을 안 믿고 서버 경로 판(rev)이 3 이상일 때만 받으며 ID 없이 replans=rev로 쓴다.
   같은 (세션, 종류, 상태, 행동)은 한 번만 쓴다(중복은 ok + duplicate). 세션당 MAX_DRIFT_PER_SESSION개까지(넘으면 429).
@@ -67,6 +68,10 @@ def router(sites: dict, events, sessions: Sessions) -> APIRouter:
         sm = sites[g.site]
         fields = req.model_dump(exclude={"token"})
         with g.lock:
+            # 토큰은 POST /session으로 공짜로 받으니, 미리보기만 한 세션으로 재빌드 권고를 부풀리지 못하게:
+            # 안내를 시작해(guide/lost) 화면을 한 번 이상 보고한 세션만 받는다(리뷰 2 B10)
+            if g.phase not in ("guide", "lost") or g.checks < 1:
+                raise HTTPException(409, "drift only from a started guide session that has reported a screen")
             if req.kind == "replan_loop":
                 if g.rev < 3:
                     raise HTTPException(409, "no replan loop in this session")

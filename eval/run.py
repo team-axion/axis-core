@@ -75,12 +75,13 @@ def gold_keys_by_task(tasks: list[dict], maps: dict | None = None) -> dict:
     return out
 
 
-SEARCH = {"base": None, "rerank": {"rerank": True}, "rerank-reject": {"rerank": True, "rerank_reject": True}}
+SEARCH = {"base": None, "rerank": {"rerank": True}, "rerank-reject": {"rerank": True, "rerank_reject": True},
+          "global": {"global_pick": True}}   # global = S0+G: 지도 목표 전체 목록에서 LLM 1회(wave 3a)
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--systems", default="S0,S1")
+    ap.add_argument("--systems", default="S0,S1", help="S0 | S1 | S1+M(S1 + 지도 위험 표시로 확인 강제, wave 3a)")
     ap.add_argument("--split", default="test", help="dev | test | showcase | all")
     ap.add_argument("--tasks", nargs="*", help="과제 파일(기본: eval/tasks의 mini_admin, shop_site)")
     ap.add_argument("--sites", default=None)
@@ -127,7 +128,7 @@ def main(argv=None) -> int:
         search["cache_dir"] = str((llm_cache or CACHE.parent) / "rerank")
     env_kw = {"maps": maps or None, "search": search or None, "mutation": a.mutation,
               "label_sets": [x for x in a.label_sets.split(",") if x] if a.label_sets else None}
-    needs_llm = any(s in ("S1", "S2") for s in systems) or bool(search)
+    needs_llm = any(s in ("S1", "S1+M", "S2") for s in systems) or bool(search)
     if needs_llm and not llm_up and not a.llm_cache_only:
         print("LLM 서버가 꺼져 있음 -> --llm-cache-only로 캐시만 쓰거나 S0만 돌리세요")
         return 3

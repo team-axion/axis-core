@@ -162,6 +162,7 @@ def router(sites: dict, events, sessions: Sessions, run_plan: Callable, log_even
                 g.phase, g.pos = "guide", 0
             if g.phase not in ("guide", "lost"):
                 return {**view(sessions, g), "decision": g.phase, "where": brief_where(None), "expected_state": None}
+            g.checks += 1
             sm = sites[g.site]
             st = g.step()
             f = req.filled or {}

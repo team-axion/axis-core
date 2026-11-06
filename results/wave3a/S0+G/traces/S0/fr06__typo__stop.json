@@ -1,0 +1,98 @@
+{
+ "task": "fr06",
+ "site": "riverside-lib",
+ "split": "fresh",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "typo",
+ "request": "최근에 새로들어온 책 목록 보여줘",
+ "system": "S0",
+ "mode": "stop",
+ "success": true,
+ "end": "gold_state_reached",
+ "actions": 2,
+ "turns": 2,
+ "highlights": 2,
+ "wrong_highlights": 0,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 1575.5,
+ "turn_ms": [
+  370.0
+ ],
+ "llm_calls": 1,
+ "llm_errors": 0,
+ "prompt_tokens": 2145,
+ "completion_tokens": 7,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 1575.5,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "guide",
+     "pos": "0",
+     "n": "2",
+     "hl": "1",
+     "rect": "48,42,68,21",
+     "href": "http://127.0.0.1:63840/",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 1354.5,
+     "tokens_in": 2145,
+     "tokens_out": 7,
+     "cached": 0,
+     "errors": 0
+    }
+   },
+   "el": {
+    "role": "button",
+    "name": "Discover"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 181.1,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "New arrivals"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/catalog/new"
+  ]
+ ],
+ "wall_s": 2.44
+}

@@ -3,16 +3,18 @@
     python -m axis.serve [--maps maps] [--port 8765] [--db axis.db]
 
 GET  /health, /maps, /widget.js, /observer.js, /demo/
-POST /plan    {site, query, current?: {url, ui, signature}, session_id?, client?, k?}
-POST /where   {site, snapshot: {url, ui, signature}, expected_state?}
-POST /replan  {site, current, goal: {state_id | action_id}, session_id?}
-POST /event   {session_id, step: {StepEvent 필드}, note?}
+POST /plan    {site, query, current?: {url, ui, signature}, session_id?, client?, k?}     (legacy_api=True일 때만)
+POST /where   {site, snapshot: {url, ui, signature}, expected_state?}                    (legacy_api=True일 때만)
+POST /replan  {site, current, goal: {state_id | action_id}, session_id?}                 (legacy_api=True일 때만)
+POST /event   {session_id, step: {StepEvent 필드}, note?}                                (legacy_api=True일 때만)
 POST /session, /session/{state,choose,check,confirm,pick,event,end}   위젯 세션 API (axis/serve/guide.py)
 POST /verify, /telemetry/drift {token, ...}   런타임 폴백·drift 기록, 세션 토큰 필요 (axis/serve/runtime.py, docs/pipeline.md)
 GET  /telemetry/drift?site=   버전/지점별 drift 집계 (ID와 숫자만)
 응답마다 latency_ms(서버 안 시간)와 llm_calls. 기본 설정은 LLM 0회(검색 옵션은 axis.serve.search.SearchConfig,
 LLM 질의 바꿔 쓰기/다시 고르기는 --llm-rewrite/--llm-rerank로 켤 때만 목표 검색(/plan, /session)에서 부름).
-/plan /where /replan은 상태 없는 도구용 API로 남긴다(locator 포함). 위젯은 /session/*만 쓴다(docs/security.md).
+/plan /where /replan /event는 상태 없는 도구용 옛 API(인증 없음, 확인 단계 locator 포함)라 기본으로 끈다(리뷰 2 B9).
+--legacy-api(create_app(legacy_api=True))로만 켠다. 위젯은 /session/*만 쓴다(docs/security.md).
+입력 검증 실패(422)는 필드 위치와 종류만 돌려준다(입력값/pydantic 링크를 되돌려 주지 않음, 리뷰 2 B12).
 모든 요청은 IP별 토큰 버킷 + 본문 크기 제한 + POST는 JSON만(axis/serve/limits.py).
 """
 from __future__ import annotations
@@ -24,11 +26,12 @@ import uuid
 from pathlib import Path
 from typing import Any, Optional
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import APIRouter, FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, model_validator
+from pydantic import BaseModel, Field, model_validator
 
 from axis.build._paths import ROOT, models as M
 from axis.serve import guide, runtime
@@ -59,29 +62,29 @@ class Snapshot(BaseModel):
 
 
 class PlanReq(BaseModel):
-    site: str
-    query: str
+    site: str = Field(max_length=100)
+    query: str = Field(max_length=500)
     current: Optional[Snapshot] = None
-    session_id: Optional[str] = None
-    client: str = "widget"
-    k: int = 5
+    session_id: Optional[str] = Field(None, max_length=64)
+    client: str = Field("widget", max_length=20)
+    k: int = Field(5, ge=1, le=20)
 
 
 class WhereReq(BaseModel):
-    site: str
+    site: str = Field(max_length=100)
     snapshot: Snapshot
     expected_state: Optional[str] = None
 
 
 class ReplanReq(BaseModel):
-    site: str
+    site: str = Field(max_length=100)
     current: Optional[Snapshot] = None
     goal: dict[str, Optional[str]]
-    session_id: Optional[str] = None
+    session_id: Optional[str] = Field(None, max_length=64)
 
 
 class EventReq(BaseModel):
-    session_id: str
+    session_id: str = Field(max_length=64)
     step: dict[str, Any] = {}
     note: Optional[dict[str, Any]] = None
 
@@ -93,8 +96,9 @@ def ms(t0: float) -> float:
 def create_app(maps_root: Path = ROOT / "maps", db_path: Path = ROOT / "axis.db", *, cors: str = ORIGINS,
                rate: float = 50.0, burst: int = 200, max_body: int = 256 * 1024,
                sessions: Optional[Sessions] = None, search: Optional[SearchConfig] = None,
-               label_sets: Optional[list[str]] = None) -> FastAPI:
-    """search: 검색 설정(기본 = LLM 0회 BM25 base). label_sets: 쓸 라벨 세트 이름(None = 지도에 있는 것 전부)."""
+               label_sets: Optional[list[str]] = None, legacy_api: bool = False) -> FastAPI:
+    """search: 검색 설정(기본 = LLM 0회 BM25 base). label_sets: 쓸 라벨 세트 이름(None = 지도에 있는 것 전부).
+    legacy_api: 옛 상태 없는 API(/plan, /where, /replan, /event)를 켠다(기본 끔)."""
     search = search or SearchConfig()
     t0 = time.perf_counter()
     sites = load_all(maps_root, label_sets, search.lex)
@@ -119,6 +123,13 @@ def create_app(maps_root: Path = ROOT / "maps", db_path: Path = ROOT / "axis.db"
         return resp
 
     app.state.sites, app.state.events, app.state.sessions = sites, events, sessions
+
+    @app.exception_handler(RequestValidationError)
+    async def invalid(request: Request, exc: RequestValidationError):
+        # 기본 응답은 입력값(input)과 pydantic 문서 링크까지 되돌려 준다. 위치와 종류만
+        detail = [{"loc": [str(x) for x in e.get("loc", ())][:6], "type": str(e.get("type", ""))[:60]}
+                  for e in exc.errors()[:20]]
+        return JSONResponse({"detail": detail}, status_code=422)
 
     def site(sid: str) -> SiteMap:
         if sid not in sites:
@@ -179,17 +190,19 @@ def create_app(maps_root: Path = ROOT / "maps", db_path: Path = ROOT / "axis.db"
                 **({"llm": {"tokens_in": tok_in, "tokens_out": tok_out, "cached": llm_cached,
                             "errors": len(llm_errors)}} if search.uses_llm else {})}
 
-    @app.post("/plan")
+    old = APIRouter()   # 옛 상태 없는 API: legacy_api일 때만 붙인다(아니면 경로 자체가 없음 = 404)
+
+    @old.post("/plan")
     def plan(req: PlanReq):
         return run_plan(req.site, req.query, req.current, req.client, req.k, req.session_id)
 
-    @app.post("/where")
+    @old.post("/where")
     def where_ep(req: WhereReq):
         t = time.perf_counter()
         res = locate(site(req.site), req.snapshot.model_dump(), req.expected_state)
         return {**res, "latency_ms": {"locate_ms": ms(t), "total_ms": ms(t)}, "llm_calls": 0}
 
-    @app.post("/replan")
+    @old.post("/replan")
     def replan(req: ReplanReq):
         t = time.perf_counter()
         sm = site(req.site)
@@ -224,12 +237,14 @@ def create_app(maps_root: Path = ROOT / "maps", db_path: Path = ROOT / "axis.db"
         except Exception as e:  # noqa: BLE001  (잘못된 enum 값 등)
             raise HTTPException(422, str(e)[:300])
 
-    @app.post("/event")
+    @old.post("/event")
     def event(req: EventReq):
         if not events.has_session(req.session_id):
             raise HTTPException(404, "unknown session")
         return {"ok": True, "step_idx": log_event(req.session_id, req.step, req.note)}
 
+    if legacy_api:
+        app.include_router(old)
     app.include_router(guide.router(sites, events, sessions, run_plan, log_event))
     app.include_router(runtime.router(sites, events, sessions))
 

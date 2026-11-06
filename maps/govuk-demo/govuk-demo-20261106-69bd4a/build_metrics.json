@@ -1,0 +1,95 @@
+{
+ "version_id": "govuk-demo-20261106-69bd4a",
+ "build_status": "partial",
+ "wall_s": 87.17,
+ "clicks": 12,
+ "page_loads": 41,
+ "goto_loads": 31,
+ "open_pages_at_end": 1,
+ "cap_hits": [
+  "max_page_loads"
+ ],
+ "counters": {
+  "prefetch_rules_neutralized": 0,
+  "skipped_policy": 20,
+  "clicks": 12,
+  "off_site_links": 36,
+  "form_type": 4,
+  "get_forms_not_filled": 5,
+  "inferred": 53,
+  "inplace_not_repeated": 18,
+  "frontier_unexecuted": 237,
+  "skipped_risky": 2,
+  "doc_requests": 41,
+  "goto_loads": 31,
+  "prefetch_requests_blocked": 0,
+  "settle_calls": 52,
+  "settle_timeouts": 0,
+  "settle_waited_ms": 28071,
+  "settle_ignored_mutations": 0
+ },
+ "volatile_regions": {},
+ "merged_states_on_final_templating": 0,
+ "duplicate_action_ids_merged": 0,
+ "variant_split_templates": [],
+ "collection_templates": [
+  "/*",
+  "/browse/*"
+ ],
+ "collection_signature_merges": 0,
+ "warnings": [],
+ "validator_errors": [],
+ "validator_warnings": [],
+ "validator_metrics": {
+  "states": 11,
+  "actions": 387,
+  "actions_by_kind": {
+   "click": 376,
+   "type": 4,
+   "submit": 7
+  },
+  "entry_states": [
+   "s_df53cddef7"
+  ],
+  "reachable_states": 11,
+  "unreachable_states": 0,
+  "unknown_dst": 337,
+  "unknown_dst_rate": 0.8708,
+  "unknown_dst_rate_transition": 0.8799,
+  "unknown_dst_by_reason": {
+   "not_executed_budget": 281,
+   "off_site": 36,
+   "inferred_inplace": 18,
+   "not_executed_risky": 2
+  },
+  "unknown_dst_rate_excl_offsite": 0.8575,
+  "coverage_loss": {
+   "post_navigation": 0,
+   "robots": 0
+  },
+  "in_place_actions": 6,
+  "inferred_actions(observed_n=0)": 376,
+  "risk": {
+   "yes": 0,
+   "no": 104,
+   "unknown": 283
+  },
+  "risk_yes_by_evidence": {
+   "name_regex": 0,
+   "href_regex": 0,
+   "network": 0,
+   "confirm_dialog": 0,
+   "other": 0
+  },
+  "param_slot_actions": 58,
+  "collection_item_actions": 54,
+  "states_with_volatile_regions": 0,
+  "actions_with_stability": 387,
+  "is_dag(excl. self-loops)": false,
+  "nontrivial_scc": 1,
+  "labels": 0,
+  "label_sets": [],
+  "validation_runs": 0
+ },
+ "skipped_risky_actions": 2
+}

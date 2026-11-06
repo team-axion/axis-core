@@ -60,6 +60,19 @@ def unknown_submit(a) -> bool:
     return a.kind == "submit" and a.risk.irreversible == "unknown" and a.dst_state is None and not in_search
 
 
+def confirm_reason(a) -> Optional[str]:
+    """지도 행동 하나가 확인 창을 받아야 하는 이유(위젯 경로 규칙과 같음), 아니면 None.
+    irreversible(빌더가 비가역으로 판정) | unknown_submit(결과 모르는 폼 제출) | not_executed_risky / post_navigation
+    (위험 이름/POST라서 빌더가 일부러 안 누름). 마지막 단계 이름 규칙(mark_commit_looking)은 경로 위치를 알아야 해서 여기 없음."""
+    if a.risk.irreversible == "yes":
+        return "irreversible"
+    if unknown_submit(a):
+        return "unknown_submit"
+    if a.risk.irreversible == "unknown" and a.dst_unknown_reason in ("not_executed_risky", "post_navigation"):
+        return a.dst_unknown_reason
+    return None
+
+
 def _josa(word: str, a: str, b: str) -> str:
     """한글 단어 뒤 조사: 받침 있으면 a(을), 없으면 b(를). 영어 이름 뒤에는 조사를 안 붙이게 문장을 짠다."""
     ch = word[-1:] if word else ""
@@ -123,8 +136,7 @@ def step_payload(sm: "SiteMap", s, i: int, lang: str = "ko") -> dict:
     # 또는 결과를 모르는 폼 제출(unknown_submit). 예산 때문에 안 누른 링크는 아님
     if lang == "en" and warn:
         warn = WARN_EN[warn]
-    confirm = s.irreversible == "yes" or submit_unk or (s.irreversible == "unknown"
-                                                        and a.dst_unknown_reason in ("not_executed_risky", "post_navigation"))
+    confirm = s.irreversible == "yes" or confirm_reason(a) is not None
     return {
         "idx": i, "action_id": a.action_id, "kind": a.kind, "src": s.src, "dst": s.dst,
         "irreversible": s.irreversible, "confirm": confirm, "prereq": s.prereq, "in_place": a.in_place,

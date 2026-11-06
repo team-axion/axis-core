@@ -46,13 +46,28 @@ def _rx(patterns) -> re.Pattern:
 
 
 class RiskRules:
-    def __init__(self, extra: Iterable[str] = ()):
+    """extra(--block-regex): 위험 패턴에 더함(누르지 않음 + irreversible=yes).
+    skip(--skip-regex): 누르지만 않는다(예의상, 예: 쿠키 동의 버튼). 위험 판정이 아니라 irreversible=unknown,
+    dst 모름(not_executed_budget)으로 남는다. --block-regex로 쿠키 버튼을 막으면 '되돌릴 수 없음'으로 찍혔다(리뷰 2 B5)."""
+
+    def __init__(self, extra: Iterable[str] = (), skip: Iterable[str] = ()):
         strong = STRONG_PATTERNS + [p for p in extra if p]
         self.rx = _rx(strong)
         self.short = [(WEAK_MAX_LEN, _rx(WEAK_PATTERNS)), (OK_MAX_LEN, _rx(OK_PATTERNS))]
+        skip = [p for p in skip if p]
+        self.skip_rx = _rx(skip) if skip else None
         # manifest.builder.config.risk_patterns에 그대로 기록됨
         self.patterns = {"strong": strong, "weak": {"max_name_len": WEAK_MAX_LEN, "patterns": WEAK_PATTERNS},
-                         "ok": {"max_name_len": OK_MAX_LEN, "patterns": OK_PATTERNS}, "href": HREF_PATTERN.pattern}
+                         "ok": {"max_name_len": OK_MAX_LEN, "patterns": OK_PATTERNS}, "href": HREF_PATTERN.pattern,
+                         **({"skip": skip} if skip else {})}
+
+    def skipped(self, name: str | None) -> str | None:
+        """--skip-regex에 걸리면 근거 문자열(누르지 않음, 위험 판정 아님), 아니면 None."""
+        if not self.skip_rx:
+            return None
+        n = M.norm_ws(name or "")
+        m = self.skip_rx.search(n)
+        return f"skip_regex matched {m.group(0)!r} in name {n[:60]!r}" if m else None
 
     def match(self, name: str | None, href: str | None = None) -> str | None:
         """위험 패턴에 걸리면 근거 문자열, 아니면 None."""
@@ -93,6 +108,10 @@ def safe_observed(detail: str, label_ok: str) -> "M.Risk":
 
 def unknown(reason: str, *evs) -> "M.Risk":
     return M.Risk(irreversible="unknown", reason=reason, evidence=list(evs))
+
+
+def skipped(detail: str) -> "M.Risk":
+    return unknown("빌더 설정(--skip-regex)으로 누르지 않음 (예의상, 위험 판정 아님)", ev("observed", detail), ev("label_regex", NO_MATCH))
 
 
 NO_MATCH = "no destructive pattern in name/href"

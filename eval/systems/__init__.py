@@ -41,6 +41,10 @@ def make(name: str, env, llm=None, **kw):
     if name == "S1":
         from eval.systems.runtime_llm import RuntimeLLM
         return RuntimeLLM(llm, **kw)
+    if name == "S1+M":
+        from eval.env import MAP_DIRS
+        from eval.systems.map_guard import GuardedLLM
+        return GuardedLLM(llm, {**MAP_DIRS, **kw.pop("map_dirs", {})}, **kw)
     if name == "S2":
         from eval.systems.map_llm import MapLLM
         return MapLLM(env, llm, **kw)

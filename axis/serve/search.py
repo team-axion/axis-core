@@ -131,6 +131,8 @@ class SearchConfig:
     rerank: bool = False               # 상위 rerank_k 후보를 LLM이 다시 고름(고른 것을 1위로)
     rerank_reject: bool = False        # LLM이 '없음'(0)이라고 하면 후보를 비움
     rerank_k: int = 5
+    global_pick: bool = False          # S0+G: 지도 목표 전체 목록(최대 global_k)에서 LLM이 한 번 고름, 0이면 후보 비움
+    global_k: int = 100
     llm_url: Optional[str] = None      # None이면 axis.llmclient 기본값
     llm_model: Optional[str] = None
     llm_timeout: float = 8.0
@@ -138,11 +140,12 @@ class SearchConfig:
 
     @property
     def uses_llm(self) -> bool:
-        return bool(self.rewrite or self.rerank)
+        return bool(self.rewrite or self.rerank or self.global_pick)
 
     def describe(self) -> dict:
         return {"lex": self.lex.name, "rewrite": self.rewrite, "rerank": self.rerank,
-                "rerank_reject": self.rerank_reject, "llm": self.uses_llm}
+                "rerank_reject": self.rerank_reject, **({"global_pick": self.global_k} if self.global_pick else {}),
+                "llm": self.uses_llm}
 
 
 @dataclass
@@ -182,6 +185,12 @@ def rerank_messages(query: str, cands: list[dict]) -> list[dict]:
     lines = [f"{i + 1}. {c['text']} (화면: {c['state_title']}; 맞은 말: {c['matched']})" for i, c in enumerate(cands)]
     return [{"role": "system", "content": _prompt("rerank-v0")},
             {"role": "user", "content": f"요청: {query}\n후보:\n" + "\n".join(lines)}]
+
+
+def global_messages(query: str, cands: list[dict]) -> list[dict]:
+    lines = [f"{i + 1}. {c['text']} (화면: {c['state_title']})" for i, c in enumerate(cands)]
+    return [{"role": "system", "content": _prompt("global-v0")},
+            {"role": "user", "content": f"요청: {query}\n목표 목록:\n" + "\n".join(lines)}]
 
 
 def parse_rerank(text: str, n: int) -> int:
