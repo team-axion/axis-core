@@ -1,0 +1,27 @@
+{
+ "run_id": "run-20261106T031556-600",
+ "site": "dmv",
+ "url": "https://www.dmv.ca.gov/portal/",
+ "active_before": null,
+ "labels": [
+  "heuristic",
+  "llm"
+ ],
+ "started_at": "2026-11-06T03:15:56.600301+00:00",
+ "version_id": "dmv-20261106-829ece",
+ "build": {
+  "build_status": "partial",
+  "states": 5,
+  "actions": 164,
+  "wall_s": 78.39,
+  "validator_errors": 0,
+  "validator_warnings": 0
+ },
+ "label_errors": [],
+ "outcome": "failed",
+ "why": "PermissionError: dmv: 이미 정지된 사이트 (HTTP 403 https://cdn.dmv.ca.gov/dmv-cdn/prod/isam/json/dosmessage.json) - 다시 시도하지 않음",
+ "wall_s": 96.8,
+ "finished_at": "2026-11-06T03:17:33.442406+00:00",
+ "active_after": null,
+ "diff": null
+}

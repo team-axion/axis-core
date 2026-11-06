@@ -1,0 +1,91 @@
+{
+ "version_id": "dmv-20261106-829ece",
+ "build_status": "partial",
+ "wall_s": 78.39,
+ "clicks": 10,
+ "page_loads": 44,
+ "goto_loads": 13,
+ "open_pages_at_end": 1,
+ "cap_hits": [
+  "site_stopped"
+ ],
+ "counters": {
+  "prefetch_rules_neutralized": 15,
+  "off_site_links": 29,
+  "clicks": 10,
+  "frame_navigations": 2,
+  "self_loops": 2,
+  "candidate_errors": 1,
+  "skipped_risky": 9,
+  "form_type": 4,
+  "get_forms_not_filled": 3,
+  "form_select": 2,
+  "inferred": 25,
+  "inplace_not_repeated": 4,
+  "doc_requests": 44,
+  "goto_loads": 13,
+  "prefetch_requests_blocked": 0,
+  "settle_calls": 25,
+  "settle_timeouts": 1,
+  "settle_waited_ms": 34220,
+  "settle_ignored_mutations": 3
+ },
+ "volatile_regions": {},
+ "merged_states_on_final_templating": 0,
+ "duplicate_action_ids_merged": 0,
+ "variant_split_templates": [],
+ "collection_templates": [],
+ "collection_signature_merges": 0,
+ "warnings": [
+  "W_CANDIDATE_ERROR /portal el|#page>banner>navigation:Utility Navigation|link|MyDMV|0||: Error: Page.goto: net::ERR_FAILED at https://www.dmv.ca.gov/portal/mydmv\nCall log:\n  - navigating to \"https"
+ ],
+ "validator_errors": [],
+ "validator_warnings": [],
+ "validator_metrics": {
+  "states": 5,
+  "actions": 164,
+  "actions_by_kind": {
+   "click": 154,
+   "type": 4,
+   "submit": 4,
+   "select": 2
+  },
+  "entry_states": [
+   "s_b6e9d009a0"
+  ],
+  "reachable_states": 5,
+  "unreachable_states": 0,
+  "unknown_dst": 131,
+  "unknown_dst_rate": 0.7988,
+  "unknown_dst_rate_transition": 0.8291,
+  "unknown_dst_by_reason": {
+   "off_site": 29,
+   "nondeterministic": 4,
+   "not_executed_budget": 85,
+   "not_executed_risky": 9,
+   "inferred_inplace": 4
+  },
+  "unknown_dst_rate_excl_offsite": 0.7556,
+  "coverage_loss": {
+   "post_navigation": 0,
+   "robots": 0
+  },
+  "in_place_actions": 25,
+  "inferred_actions(observed_n=0)": 154,
+  "risk": {
+   "yes": 8,
+   "no": 66,
+   "unknown": 90
+  },
+  "param_slot_actions": 19,
+  "collection_item_actions": 13,
+  "states_with_volatile_regions": 0,
+  "actions_with_stability": 164,
+  "is_dag(excl. self-loops)": false,
+  "nontrivial_scc": 1,
+  "labels": 0,
+  "label_sets": [],
+  "validation_runs": 0
+ },
+ "skipped_risky_actions": 9
+}

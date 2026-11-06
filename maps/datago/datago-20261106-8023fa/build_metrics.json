@@ -1,0 +1,113 @@
+{
+ "version_id": "datago-20261106-8023fa",
+ "build_status": "partial",
+ "wall_s": 257.96,
+ "clicks": 45,
+ "page_loads": 74,
+ "goto_loads": 64,
+ "open_pages_at_end": 1,
+ "cap_hits": [
+  "max_clicks",
+  "page_budget"
+ ],
+ "counters": {
+  "prefetch_rules_neutralized": 0,
+  "clicks": 45,
+  "dialogs_dismissed": 7,
+  "self_loops": 7,
+  "nonget_blocked": 6,
+  "post_navigation_blocked": 4,
+  "page_budget_skipped": 19,
+  "frontier_unexecuted": 172,
+  "off_site_links": 78,
+  "form_type": 11,
+  "inferred": 197,
+  "nav_nohref_not_repeated": 41,
+  "inplace_not_repeated": 73,
+  "skipped_risky": 26,
+  "form_select": 3,
+  "doc_requests": 74,
+  "goto_loads": 64,
+  "prefetch_requests_blocked": 0,
+  "offsite_redirect_hops": 2,
+  "settle_calls": 135,
+  "settle_timeouts": 0,
+  "settle_waited_ms": 83596,
+  "settle_ignored_mutations": 0
+ },
+ "volatile_regions": {},
+ "merged_states_on_final_templating": 0,
+ "duplicate_action_ids_merged": 0,
+ "variant_split_templates": [],
+ "collection_templates": [],
+ "collection_signature_merges": 0,
+ "warnings": [
+  "W_REACH_MISMATCH goto /uim/login/login.do?acrValues=3&endPoint=https%3A%2F%2Fwww.data.go.kr%2F&tx=20261106121947262_5000000537_68a9fcb8-d8e2-491b-bf7c-4d64043c3974 gave ('/uim/login/login.do?acrValues=*&endPoint=*&tx=*', 'o=dialog:;e=;s=', 'da39a3'), expected ('/uim/login/login.do?acrValues=*&endPoint=*&tx=*', 'o=;e=;s=', 'da39a3')",
+  "W_CANNOT_RESTORE ('/uim/login/login.do?acrValues=*&endPoint=*&tx=*', 'o=;e=;s=', 'da39a3'); skipping el|#page|link|사용자 등록|0||:",
+  "W_REACH_MISMATCH goto /uim/login/login.do?acrValues=3&endPoint=https%3A%2F%2Fwww.data.go.kr%2F&tx=20261106121947262_5000000537_68a9fcb8-d8e2-491b-bf7c-4d64043c3974 gave ('/uim/login/login.do?acrValues=*&endPoint=*&tx=*', 'o=dialog:;e=;s=', 'da39a3'), expected ('/uim/login/login.do?acrValues=*&endPoint=*&tx=*', 'o=;e=;s=', 'da39a3')",
+  "W_CANNOT_RESTORE ('/uim/login/login.do?acrValues=*&endPoint=*&tx=*', 'o=;e=;s=', 'da39a3'); skipping el|#page|link|사용자 관리|0||:",
+  "W_REACH_MISMATCH goto /uim/login/login.do?acrValues=3&endPoint=https%3A%2F%2Fwww.data.go.kr%2F&tx=20261106121947262_5000000537_68a9fcb8-d8e2-491b-bf7c-4d64043c3974 gave ('/uim/login/login.do?acrValues=*&endPoint=*&tx=*', 'o=dialog:;e=;s=', 'da39a3'), expected ('/uim/login/login.do?acrValues=*&endPoint=*&tx=*', 'o=;e=;s=', 'da39a3')",
+  "W_CANNOT_RESTORE ('/uim/login/login.do?acrValues=*&endPoint=*&tx=*', 'o=;e=;s=', 'da39a3'); skipping el|#page|link|모바일 신분증 스마트폰의 모바일 신분증으로 로그인|0||:",
+  "W_REACH_MISMATCH goto /uim/login/login.do?acrValues=3&endPoint=https%3A%2F%2Fwww.data.go.kr%2F&tx=20261106121947262_5000000537_68a9fcb8-d8e2-491b-bf7c-4d64043c3974 gave ('/uim/login/login.do?acrValues=*&endPoint=*&tx=*', 'o=dialog:;e=;s=', 'da39a3'), expected ('/uim/login/login.do?acrValues=*&endPoint=*&tx=*', 'o=;e=;s=', 'da39a3')",
+  "W_CANNOT_RESTORE ('/uim/login/login.do?acrValues=*&endPoint=*&tx=*', 'o=;e=;s=', 'da39a3'); skipping el|#page|link|간편인증 네이버, 카카오, 금융기관 등의 전자서명으로 로그인|0||:",
+  "W_REACH_MISMATCH goto /uim/login/login.do?acrValues=3&endPoint=https%3A%2F%2Fwww.data.go.kr%2F&tx=20261106121947262_5000000537_68a9fcb8-d8e2-491b-bf7c-4d64043c3974 gave ('/uim/login/login.do?acrValues=*&endPoint=*&tx=*', 'o=dialog:;e=;s=', 'da39a3'), expected ('/uim/login/login.do?acrValues=*&endPoint=*&tx=*', 'o=;e=;s=', 'da39a3')",
+  "W_CANNOT_RESTORE ('/uim/login/login.do?acrValues=*&endPoint=*&tx=*', 'o=;e=;s=', 'da39a3'); skipping el|#page|link|공동인증서 개인 컴퓨터, USB 등에 보관되어 있는 인증서로 로그인|0||:",
+  "W_REACH_MISMATCH goto /uim/login/login.do?acrValues=3&endPoint=https%3A%2F%2Fwww.data.go.kr%2F&tx=20261106121947262_5000000537_68a9fcb8-d8e2-491b-bf7c-4d64043c3974 gave ('/uim/login/login.do?acrValues=*&endPoint=*&tx=*', 'o=dialog:;e=;s=', 'da39a3'), expected ('/uim/login/login.do?acrValues=*&endPoint=*&tx=*', 'o=;e=;s=', 'da39a3')",
+  "W_CANNOT_RESTORE ('/uim/login/login.do?acrValues=*&endPoint=*&tx=*', 'o=;e=;s=', 'da39a3'); skipping el|#page|link|금융인증서 은행 앱 또는 인터넷뱅킹 사이트에서 발급한 금융결제원 인증서로 로그인|0||:",
+  "W_REACH_MISMATCH goto /uim/login/login.do?acrValues=3&endPoint=https%3A%2F%2Fwww.data.go.kr%2F&tx=20261106121947262_5000000537_68a9fcb8-d8e2-491b-bf7c-4d64043c3974 gave ('/uim/login/login.do?acrValues=*&endPoint=*&tx=*', 'o=dialog:;e=;s=', 'da39a3'), expected ('/uim/login/login.do?acrValues=*&endPoint=*&tx=*', 'o=;e=;s=', 'da39a3')",
+  "W_CANNOT_RESTORE ('/uim/login/login.do?acrValues=*&endPoint=*&tx=*', 'o=;e=;s=', 'da39a3'); skipping el|#page|link|민간ID 네이버, 카카오, 페이코ID로 로그인|0||:",
+  "W_REACH_MISMATCH goto /uim/login/login.do?acrValues=3&endPoint=https%3A%2F%2Fwww.data.go.kr%2F&tx=20261106121947262_5000000537_68a9fcb8-d8e2-491b-bf7c-4d64043c3974 gave ('/uim/login/login.do?acrValues=*&endPoint=*&tx=*', 'o=dialog:;e=;s=', 'da39a3'), expected ('/uim/login/login.do?acrValues=*&endPoint=*&tx=*', 'o=;e=;s=', 'da39a3')",
+  "W_CANNOT_RESTORE ('/uim/login/login.do?acrValues=*&endPoint=*&tx=*', 'o=;e=;s=', 'da39a3'); skipping el|#page|link|아이디 로그인 공공데이터포털 회원 가입 시 등록한 아이디를 이용하여 로그인|0||anchor:#",
+  "W_OFFSITE_REDIRECT 2 redirect hop(s) left the origin (route cannot block redirects), e.g. https://sso.anyid.go.kr/sso/raon/oidc/auth?tx=20261106121947262_5000000537_68a9fcb8-d8e2-491b-bf7c-4"
+ ],
+ "validator_errors": [],
+ "validator_warnings": [],
+ "validator_metrics": {
+  "states": 18,
+  "actions": 709,
+  "actions_by_kind": {
+   "click": 695,
+   "type": 11,
+   "select": 3
+  },
+  "entry_states": [
+   "s_2df4c4b6cd"
+  ],
+  "reachable_states": 18,
+  "unreachable_states": 0,
+  "unknown_dst": 620,
+  "unknown_dst_rate": 0.8745,
+  "unknown_dst_rate_transition": 0.8921,
+  "unknown_dst_by_reason": {
+   "click_failed": 15,
+   "off_site": 110,
+   "post_navigation": 28,
+   "not_executed_budget": 382,
+   "error": 8,
+   "not_executed_risky": 4,
+   "inferred_inplace": 73
+  },
+  "unknown_dst_rate_excl_offsite": 0.8514,
+  "coverage_loss": {
+   "post_navigation": 28,
+   "robots": 0
+  },
+  "in_place_actions": 58,
+  "inferred_actions(observed_n=0)": 664,
+  "risk": {
+   "yes": 32,
+   "no": 313,
+   "unknown": 364
+  },
+  "param_slot_actions": 43,
+  "collection_item_actions": 29,
+  "states_with_volatile_regions": 0,
+  "actions_with_stability": 709,
+  "is_dag(excl. self-loops)": true,
+  "nontrivial_scc": 0,
+  "labels": 0,
+  "label_sets": [],
+  "validation_runs": 0
+ },
+ "skipped_risky_actions": 4
+}

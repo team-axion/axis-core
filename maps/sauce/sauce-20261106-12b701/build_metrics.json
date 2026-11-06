@@ -1,0 +1,115 @@
+{
+ "version_id": "sauce-20261106-12b701",
+ "build_status": "partial",
+ "wall_s": 186.7,
+ "clicks": 27,
+ "page_loads": 116,
+ "goto_loads": 29,
+ "open_pages_at_end": 1,
+ "cap_hits": [
+  "max_page_loads"
+ ],
+ "counters": {
+  "prefetch_rules_neutralized": 51,
+  "clicks": 27,
+  "prefetch_navs": 18,
+  "robots_skipped": 6,
+  "self_loops": 3,
+  "skipped_risky": 24,
+  "off_site_links": 76,
+  "popups_closed": 1,
+  "form_type": 13,
+  "inferred": 155,
+  "form_select": 3,
+  "frontier_unexecuted": 7,
+  "doc_requests": 116,
+  "goto_loads": 29,
+  "prefetch_requests_blocked": 0,
+  "offsite_redirect_hops": 4,
+  "settle_calls": 65,
+  "settle_timeouts": 0,
+  "settle_waited_ms": 110348,
+  "settle_ignored_mutations": 17
+ },
+ "volatile_regions": {},
+ "merged_states_on_final_templating": 0,
+ "duplicate_action_ids_merged": 0,
+ "variant_split_templates": [
+  "/account/login"
+ ],
+ "collection_templates": [
+  "/collections/frontpage/products/*",
+  "/products/flower-print-jeans"
+ ],
+ "collection_signature_merges": 0,
+ "warnings": [
+  "W_PREFETCH_NAV /search was served by navigational-prefetch (not neutralized)",
+  "W_PREFETCH_NAV /pages/about-us was served by navigational-prefetch (not neutralized)",
+  "W_PREFETCH_NAV / was served by navigational-prefetch (not neutralized)",
+  "W_PREFETCH_NAV / was served by navigational-prefetch (not neutralized)",
+  "W_PREFETCH_NAV /collections/all was served by navigational-prefetch (not neutralized)",
+  "W_PREFETCH_NAV /blogs/news was served by navigational-prefetch (not neutralized)",
+  "W_PREFETCH_NAV /pages/about-us was served by navigational-prefetch (not neutralized)",
+  "W_PREFETCH_NAV /collections/frontpage/products/grey-jacket was served by navigational-prefetch (not neutralized)",
+  "W_PREFETCH_NAV /search was served by navigational-prefetch (not neutralized)",
+  "W_PREFETCH_NAV /pages/about-us was served by navigational-prefetch (not neutralized)",
+  "W_PREFETCH_NAV /search was served by navigational-prefetch (not neutralized)",
+  "W_PREFETCH_NAV /pages/about-us was served by navigational-prefetch (not neutralized)",
+  "W_PREFETCH_NAV / was served by navigational-prefetch (not neutralized)",
+  "W_PREFETCH_NAV /search was served by navigational-prefetch (not neutralized)",
+  "W_PREFETCH_NAV / was served by navigational-prefetch (not neutralized)",
+  "W_PREFETCH_NAV /pages/about-us was served by navigational-prefetch (not neutralized)",
+  "W_PREFETCH_NAV /products/flower-print-jeans was served by navigational-prefetch (not neutralized)",
+  "W_PREFETCH_NAV /blogs/news/12832805-first-post was served by navigational-prefetch (not neutralized)",
+  "W_OFFSITE_REDIRECT 4 redirect hop(s) left the origin (route cannot block redirects), e.g. https://developers.google.com/"
+ ],
+ "validator_errors": [],
+ "validator_warnings": [],
+ "validator_metrics": {
+  "states": 10,
+  "actions": 317,
+  "actions_by_kind": {
+   "click": 287,
+   "type": 13,
+   "submit": 14,
+   "select": 3
+  },
+  "entry_states": [
+   "s_df53cddef7"
+  ],
+  "reachable_states": 10,
+  "unreachable_states": 0,
+  "unknown_dst": 129,
+  "unknown_dst_rate": 0.4069,
+  "unknown_dst_rate_transition": 0.4286,
+  "unknown_dst_by_reason": {
+   "robots": 6,
+   "not_executed_risky": 24,
+   "off_site": 76,
+   "new_tab": 10,
+   "not_executed_budget": 13
+  },
+  "unknown_dst_rate_excl_offsite": 0.2199,
+  "coverage_loss": {
+   "post_navigation": 0,
+   "robots": 6
+  },
+  "in_place_actions": 64,
+  "inferred_actions(observed_n=0)": 290,
+  "risk": {
+   "yes": 21,
+   "no": 274,
+   "unknown": 22
+  },
+  "param_slot_actions": 18,
+  "collection_item_actions": 2,
+  "states_with_volatile_regions": 0,
+  "actions_with_stability": 317,
+  "is_dag(excl. self-loops)": false,
+  "nontrivial_scc": 1,
+  "labels": 0,
+  "label_sets": [],
+  "validation_runs": 0
+ },
+ "skipped_risky_actions": 24
+}

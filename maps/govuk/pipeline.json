@@ -1,0 +1,40 @@
+{
+  "site": "govuk",
+  "url": "https://www.gov.uk/",
+  "builder_args": [
+    "--depth",
+    "2",
+    "--max-states",
+    "20",
+    "--max-clicks",
+    "45",
+    "--loads",
+    "2",
+    "--stability-threshold",
+    "1.0",
+    "--delay-ms",
+    "1000",
+    "--block-media",
+    "--max-page-loads",
+    "110",
+    "--max-hovers",
+    "4",
+    "--max-wall-s",
+    "1500",
+    "--block-regex",
+    "(?:accept|reject|allow|agree|deny|decline|hide|dismiss)\\b.{0,30}\\bcookies?\\b|\\bcookies?\\b.{0,20}(?:accept|reject|settings|preferences)|쿠키.{0,10}(?:동의|허용|거부)"
+  ],
+  "labels": [
+    "heuristic",
+    "llm"
+  ],
+  "gate": {
+    "require_build_ok": false,
+    "replay": {
+      "enabled": true,
+      "top_n": 3,
+      "min_pass_rate": 1.0,
+      "delay_ms": 1000
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+ "run_id": "run-20261106T033833-303",
+ "site": "sauce",
+ "url": "https://sauce-demo.myshopify.com/",
+ "active_before": null,
+ "labels": [
+  "heuristic",
+  "llm"
+ ],
+ "started_at": "2026-11-06T03:38:33.303681+00:00",
+ "version_id": "sauce-20261106-12b701",
+ "build": {
+  "build_status": "partial",
+  "states": 10,
+  "actions": 317,
+  "wall_s": 186.7,
+  "validator_errors": 0,
+  "validator_warnings": 0
+ },
+ "label_errors": [],
+ "checks": [
+  {
+   "name": "validator",
+   "ok": true,
+   "detail": "errors=0 warnings=1"
+  },
+  {
+   "name": "build_status",
+   "ok": true,
+   "detail": "build_status=partial"
+  },
+  {
+   "name": "labels",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "name": "diff",
+   "ok": true,
+   "detail": "ACTIVE 없음: 첫 버전이라 diff 검사 건너뜀"
+  },
+  {
+   "name": "replay",
+   "ok": true,
+   "detail": "경로 3/3 통과 = 1.0 (하한 1.0)",
+   "run_id": "pipeline-20261106T034252092065Z-path"
+  }
+ ],
+ "replay": {
+  "run_id": "pipeline-20261106T034252092065Z-path",
+  "routes": 3,
+  "passed": 3,
+  "pass_rate": 1.0,
+  "failed": [],
+  "nonget_blocked": 0,
+  "needs_routes": true
+ },
+ "outcome": "published",
+ "why": "게이트 통과",
+ "wall_s": 258.8,
+ "finished_at": "2026-11-06T03:42:52.138827+00:00",
+ "active_after": "sauce-20261106-12b701",
+ "diff": null
+}

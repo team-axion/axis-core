@@ -1,0 +1,96 @@
+{
+ "version_id": "konkuk-20261106-427652",
+ "build_status": "partial",
+ "wall_s": 575.62,
+ "clicks": 45,
+ "page_loads": 75,
+ "goto_loads": 54,
+ "open_pages_at_end": 1,
+ "cap_hits": [
+  "max_clicks",
+  "page_budget"
+ ],
+ "counters": {
+  "prefetch_rules_neutralized": 0,
+  "hovers": 4,
+  "hover_states": 4,
+  "clicks": 45,
+  "nonget_blocked": 3,
+  "self_loops": 1,
+  "popups_closed": 20,
+  "page_budget_skipped": 143,
+  "frontier_unexecuted": 94,
+  "off_site_links": 150,
+  "skipped_risky": 16,
+  "form_type": 8,
+  "form_select": 28,
+  "inferred": 100,
+  "inplace_not_repeated": 6,
+  "doc_requests": 75,
+  "goto_loads": 54,
+  "prefetch_requests_blocked": 0,
+  "settle_calls": 115,
+  "settle_timeouts": 0,
+  "settle_waited_ms": 163991,
+  "settle_ignored_mutations": 357024
+ },
+ "volatile_regions": {},
+ "merged_states_on_final_templating": 0,
+ "duplicate_action_ids_merged": 0,
+ "variant_split_templates": [
+  "/konkuk/index.do"
+ ],
+ "collection_templates": [],
+ "collection_signature_merges": 0,
+ "warnings": [],
+ "validator_errors": [],
+ "validator_warnings": [],
+ "validator_metrics": {
+  "states": 8,
+  "actions": 521,
+  "actions_by_kind": {
+   "hover": 12,
+   "click": 473,
+   "type": 8,
+   "select": 28
+  },
+  "entry_states": [
+   "s_317ee73940"
+  ],
+  "reachable_states": 8,
+  "unreachable_states": 0,
+  "unknown_dst": 453,
+  "unknown_dst_rate": 0.8695,
+  "unknown_dst_rate_transition": 0.934,
+  "unknown_dst_by_reason": {
+   "not_executed_risky": 17,
+   "new_tab": 15,
+   "not_executed_budget": 165,
+   "off_site": 151,
+   "inferred_inplace": 14,
+   "click_failed": 91
+  },
+  "unknown_dst_rate_excl_offsite": 0.8162,
+  "coverage_loss": {
+   "post_navigation": 0,
+   "robots": 0
+  },
+  "in_place_actions": 46,
+  "inferred_actions(observed_n=0)": 475,
+  "risk": {
+   "yes": 17,
+   "no": 248,
+   "unknown": 256
+  },
+  "param_slot_actions": 80,
+  "collection_item_actions": 44,
+  "states_with_volatile_regions": 0,
+  "actions_with_stability": 521,
+  "is_dag(excl. self-loops)": false,
+  "nontrivial_scc": 1,
+  "labels": 0,
+  "label_sets": [],
+  "validation_runs": 0
+ },
+ "skipped_risky_actions": 17
+}
