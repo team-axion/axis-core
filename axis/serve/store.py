@@ -56,6 +56,8 @@ class SiteMap:
     bm25: BM25
     hints: dict[str, str] = field(default_factory=dict)   # action_id -> 한국어 action_hint 라벨
     ko_text: dict[tuple, str] = field(default_factory=dict)  # (state_id, action_id) -> 대표 한국어 라벨
+    negs: dict[str, list[str]] = field(default_factory=dict)  # (labeler-v1) state_id -> negative 라벨(검색 문서 아님)
+    cache: dict = field(default_factory=dict)                 # (labeler-v1) 다필드 색인/임베딩, 처음 쓸 때 만듦
 
     @property
     def entry(self) -> str:
@@ -112,7 +114,11 @@ def site_from_gv(name: str, gv: M.GraphVersion, label_sets: Optional[list[str]] 
     G = M.to_networkx(gv)
     _cached_projection(G)
     docs, hints, ko = build_docs(gv, label_sets)
-    return SiteMap(name, gv, G, docs, BM25([d.text for d in docs], lex=lex), hints, ko)
+    negs: dict[str, list[str]] = {}
+    for lb in gv.labels:
+        if lb.kind == "negative" and (label_sets is None or lb.label_set in label_sets):
+            negs.setdefault(lb.state_id, []).append(lb.text)
+    return SiteMap(name, gv, G, docs, BM25([d.text for d in docs], lex=lex), hints, ko, negs)
 
 
 def load_site(site_dir: Path, label_sets: Optional[list[str]] = None, lex: LexConfig = BASE) -> SiteMap:
@@ -237,26 +243,120 @@ def search_goals(sm: SiteMap, query: str, k: int = 5, cfg: Optional[SearchConfig
             queries = [query] + rw if cfg.rewrite == "max" else [" ".join([query] + rw)]
     best: dict[tuple, tuple[float, Doc]] = {}
     for q in queries:
-        for h in sm.bm25.top(q, k=200):
-            if h.score < MIN_SCORE:
-                break
-            d = sm.docs[h.doc]
-            key = (d.goal_state, d.goal_action)
-            if key not in best or h.score > best[key][0]:
-                best[key] = (h.score, d)
+        for key, (score, d) in (_lexical_fields(sm, q, cfg.fields) if cfg.fields else _lexical(sm, q)).items():
+            if key not in best or score > best[key][0]:
+                best[key] = (score, d)
+    if cfg.dense:
+        best = _dense_merge(sm, query, best, cfg)
+    if cfg.neg_reject and best:
+        best = _neg_reject(sm, query, best)
     ranked = sorted(best.items(), key=lambda kv: -kv[1][0])[:max(k, cfg.rerank_k if cfg.rerank else 0)]
     out = [_cand(sm, gs, ga, score, d) for (gs, ga), (score, d) in ranked]
     if cfg.global_pick:
         return _global_pick(sm, query, out, k, cfg, st, llm)
     if cfg.rerank and (len(out) >= 2 or cfg.rerank_reject and out):
         top = out[:cfg.rerank_k]
-        pick = _ask(llm, rerank_messages(query, top), lambda t: parse_rerank(t, len(top)), st, 20)
+        negs = [sm.negs.get(_cand_state(sm, c), []) for c in top] if cfg.rerank_prompt == "rerank-v1" else None
+        pick = _ask(llm, rerank_messages(query, top, cfg.rerank_prompt, negs), lambda t: parse_rerank(t, len(top)), st, 20)
         if pick:
             out.insert(0, out.pop(pick - 1))
             out[0]["reranked"] = True
         elif pick == 0 and cfg.rerank_reject:
             out = []
     return out[:k]
+
+
+def _lexical(sm: SiteMap, q: str) -> dict[tuple, tuple[float, Doc]]:
+    """한 색인 BM25(예전 그대로): 목표별 최고 문서 점수, MIN_SCORE 미만은 버림."""
+    best: dict[tuple, tuple[float, Doc]] = {}
+    for h in sm.bm25.top(q, k=200):
+        if h.score < MIN_SCORE:
+            break
+        d = sm.docs[h.doc]
+        key = (d.goal_state, d.goal_action)
+        if key not in best or h.score > best[key][0]:
+            best[key] = (h.score, d)
+    return best
+
+
+def doc_field(d: Doc) -> str:
+    return d.source if d.source != "label" else (d.label.view if d.label and d.label.view else "label")
+
+
+def _field_index(sm: SiteMap) -> dict[str, tuple[list[int], BM25]]:
+    if "fields" not in sm.cache:
+        by: dict[str, list[int]] = {}
+        for i, d in enumerate(sm.docs):
+            by.setdefault(doc_field(d), []).append(i)
+        sm.cache["fields"] = {f: (ix, BM25([sm.docs[i].text for i in ix], lex=sm.bm25.lex)) for f, ix in by.items()}
+    return sm.cache["fields"]
+
+
+def _lexical_fields(sm: SiteMap, q: str, weights: str) -> dict[tuple, tuple[float, Doc]]:
+    """(labeler-v1) 칸(view)마다 따로 BM25(길이 정규화도 칸 안에서) -> 목표 점수 = 칸별 최고 점수의 가중합(mf-max는 최댓값)."""
+    from axis.serve.search import FIELD_WEIGHTS
+    w = FIELD_WEIGHTS[weights]
+    per: dict[tuple, dict[str, tuple[float, Doc]]] = {}
+    for f, (ix, bm) in _field_index(sm).items():
+        for h in bm.top(q, k=200):
+            d = sm.docs[ix[h.doc]]
+            key = (d.goal_state, d.goal_action)
+            if f not in per.setdefault(key, {}) or h.score > per[key][f][0]:
+                per[key][f] = (h.score, d)
+    best = {}
+    for key, fs in per.items():
+        top = max(fs.values(), key=lambda sd: sd[0])
+        score = top[0] if not w else sum(w.get(f, 1.0) * sc for f, (sc, _) in fs.items())
+        if score >= MIN_SCORE:
+            best[key] = (score, top[1])
+    return best
+
+
+def _dense_merge(sm: SiteMap, query: str, best: dict, cfg: SearchConfig) -> dict:
+    """(labeler-v1) 임베딩: 목표 점수 = 그 목표 문서들과 질의의 코사인 최댓값. hybrid면 BM25 순위와 RRF(k=60), 아니면 임베딩만.
+    임베딩 쪽은 코사인 dense_min 이상만 후보(그래야 '못 찾음'이 나옴)."""
+    import numpy as np
+    from axis.serve import dense
+    key = ("dense", cfg.dense)
+    if key not in sm.cache:
+        sm.cache[key] = dense.encode(cfg.dense, [d.text for d in sm.docs])
+    cos = sm.cache[key] @ dense.encode(cfg.dense, [query], query=True)[0]
+    dbest: dict[tuple, tuple[float, Doc]] = {}
+    for i in np.argsort(-cos)[:200]:
+        if cos[i] < cfg.dense_min:
+            break
+        d = sm.docs[i]
+        kk = (d.goal_state, d.goal_action)
+        if kk not in dbest:
+            dbest[kk] = (float(cos[i]), d)
+    if not cfg.hybrid:
+        return dbest
+    out: dict[tuple, tuple[float, Doc]] = {}
+    for ranking in (best, dbest):
+        for r, (kk, (_, d)) in enumerate(sorted(ranking.items(), key=lambda kv: -kv[1][0])):
+            prev = out.get(kk, (0.0, d))
+            out[kk] = (prev[0] + 1.0 / (60 + r + 1), prev[1])
+    return out
+
+
+def _cand_state(sm: SiteMap, c: dict) -> str:
+    return c["goal"]["state_id"] or sm.gv.actions[c["goal"]["action_id"]].src_state
+
+
+def _neg_reject(sm: SiteMap, query: str, best: dict) -> dict:
+    """(labeler-v1, LLM 0) 1위 목표의 화면 negative 라벨 중 하나가 그 목표의 긍정 문서보다 요청과 BM25로 더 맞으면 그 화면 목표를 전부 뺀다.
+    negative는 검색 문서가 아니므로 같은 어휘(BM25 idf)로 따로 점수만 낸다."""
+    (gs, ga), (score, d) = max(best.items(), key=lambda kv: kv[1][0])
+    sid = gs or sm.gv.actions[ga].src_state
+    negs = sm.negs.get(sid)
+    if not negs:
+        return best
+    pos = [i for i, x in enumerate(sm.docs) if (x.goal_state, x.goal_action) == (gs, ga)]
+    bm = BM25([sm.docs[i].text for i in pos] + negs, lex=sm.bm25.lex)
+    sc = bm.scores(query)
+    if float(sc[len(pos):].max()) > float(sc[:len(pos)].max()):
+        return {kk: v for kk, v in best.items() if (kk[0] or sm.gv.actions[kk[1]].src_state) != sid}
+    return best
 
 
 def goal_list(sm: SiteMap, query: str, n: int) -> list[dict]:

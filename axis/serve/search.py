@@ -137,15 +137,36 @@ class SearchConfig:
     llm_model: Optional[str] = None
     llm_timeout: float = 8.0
     cache_dir: Optional[str] = None    # 평가 전용: LLM 응답 디스크 캐시(재현용). 서버 기본은 None(사용자 요청문을 남기지 않음)
+    # (labeler-v1, 전부 기본 끔, LLM 0회) docs/labeler-v1.md §4
+    fields: Optional[str] = None       # 다필드 BM25: 라벨 view별 색인 + 가중합(FIELD_WEIGHTS 이름). None = 한 색인(예전)
+    dense: Optional[str] = None        # 임베딩 모델 이름(axis.serve.dense, fastembed, CPU). None = 끔
+    dense_min: float = 0.6             # 임베딩 쪽 후보가 되려면 코사인 이 값 이상(못 찾음을 낼 수 있게)
+    hybrid: bool = False               # BM25 목표 순위 + 임베딩 목표 순위를 RRF(k=60)로 합침. False면 dense만
+    neg_reject: bool = False           # 1위 화면의 negative 라벨이 그 화면 긍정 문서보다 요청과 더 맞으면 그 화면 후보를 뺌
+    rerank_prompt: str = "rerank-v0"   # rerank-v1 = 후보마다 '이 화면에 없는 것'(negative 라벨)을 같이 보여 줌
 
     @property
     def uses_llm(self) -> bool:
         return bool(self.rewrite or self.rerank or self.global_pick)
 
     def describe(self) -> dict:
+        extra = {k: getattr(self, k) for k in ("fields", "dense", "hybrid", "neg_reject") if getattr(self, k)}
+        if self.dense:
+            extra["dense_min"] = self.dense_min
+        if self.rerank_prompt != "rerank-v0":
+            extra["rerank_prompt"] = self.rerank_prompt
         return {"lex": self.lex.name, "rewrite": self.rewrite, "rerank": self.rerank,
                 "rerank_reject": self.rerank_reject, **({"global_pick": self.global_k} if self.global_pick else {}),
-                "llm": self.uses_llm}
+                **extra, "llm": self.uses_llm}
+
+
+# 다필드 BM25 칸 가중치. 칸 = 문서 출처(title, action_name) 또는 라벨 view(summary, request, action, en), view 없는 예전 라벨은 label.
+# 목표 점수 = sum_칸 w * (그 칸에서 목표 문서 최고 점수). dev 질의(eval/label/queries.jsonl)로만 골랐다(docs/labeler-v1.md §4).
+FIELD_WEIGHTS = {
+    "mf-sum": {"title": 1.0, "action_name": 1.0, "label": 1.0, "summary": 1.0, "request": 1.0, "action": 1.0, "en": 1.0},
+    "mf-req": {"title": 0.5, "action_name": 0.5, "label": 1.0, "summary": 0.7, "request": 1.0, "action": 1.0, "en": 0.5},
+    "mf-max": {},   # 칸마다 따로 정규화한 점수의 최댓값(가중치 1, 합 대신 max)
+}
 
 
 @dataclass
@@ -181,9 +202,14 @@ def parse_rewrite(text: str) -> list[str]:
     return out[:4]
 
 
-def rerank_messages(query: str, cands: list[dict]) -> list[dict]:
-    lines = [f"{i + 1}. {c['text']} (화면: {c['state_title']}; 맞은 말: {c['matched']})" for i, c in enumerate(cands)]
-    return [{"role": "system", "content": _prompt("rerank-v0")},
+def rerank_messages(query: str, cands: list[dict], prompt: str = "rerank-v0",
+                    negs: Optional[list[list[str]]] = None) -> list[dict]:
+    """negs(rerank-v1): 후보마다 그 화면의 negative 라벨(이 화면에 없는 것)."""
+    lines = []
+    for i, c in enumerate(cands):
+        no = f"; 이 화면에 없는 것: {', '.join(negs[i][:3])}" if negs and negs[i] else ""
+        lines.append(f"{i + 1}. {c['text']} (화면: {c['state_title']}; 맞은 말: {c['matched']}{no})")
+    return [{"role": "system", "content": _prompt(prompt)},
             {"role": "user", "content": f"요청: {query}\n후보:\n" + "\n".join(lines)}]
 
 

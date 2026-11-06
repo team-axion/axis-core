@@ -76,7 +76,9 @@ def gold_keys_by_task(tasks: list[dict], maps: dict | None = None) -> dict:
 
 
 SEARCH = {"base": None, "rerank": {"rerank": True}, "rerank-reject": {"rerank": True, "rerank_reject": True},
-          "global": {"global_pick": True}}   # global = S0+G: 지도 목표 전체 목록에서 LLM 1회(wave 3a)
+          "global": {"global_pick": True},   # global = S0+G: 지도 목표 전체 목록에서 LLM 1회(wave 3a)
+          # (labeler-v1) LLM 0회 다필드 BM25 / LLM 1회 rerank-reject에 negative 라벨을 보여 주는 판
+          "mf-sum": {"fields": "mf-sum"}, "rerank-reject-v1": {"rerank": True, "rerank_reject": True, "rerank_prompt": "rerank-v1"}}
 
 
 def main(argv=None) -> int:
