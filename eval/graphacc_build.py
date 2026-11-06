@@ -7,11 +7,14 @@ from __future__ import annotations
 
 import argparse
 import functools
+import os
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+# 빌더 코드: AXIS_CODE_ROOT(다른 체크아웃, 예: feat/builder-v02 worktree)가 있으면 그쪽 axis/를 먼저 import
+CODE_ROOT = Path(os.environ.get("AXIS_CODE_ROOT") or ROOT)
+sys.path.insert(0, str(CODE_ROOT))
 
 
 def main(argv=None) -> int:
@@ -20,6 +23,7 @@ def main(argv=None) -> int:
     ap.add_argument("rest", nargs=argparse.REMAINDER)
     a = ap.parse_args(argv)
     from axis.build import cli, templates
+    print(f"builder code: {Path(cli.__file__).resolve().parents[2]}", flush=True)
     from axis.crawl.urls import url_templates
     templates.url_templates = functools.partial(url_templates, min_vary=a.min_vary)
     rest = a.rest[1:] if a.rest[:1] == ["--"] else a.rest

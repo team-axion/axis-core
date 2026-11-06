@@ -85,8 +85,9 @@ def rate(bits: list, boot: int) -> dict:
 def literal(rx: str) -> str | None:
     """'^/orders/1003$' 같은 글자 그대로 정규식 → '/orders/1003'. 메타 문자가 남으면 None."""
     s = rx.removeprefix("^").removesuffix("$")
-    s = re.sub(r"\\(.)", r"\1", s)
-    return None if re.search(r"[\[\]()*+?{}|]", s) else s
+    if re.search(r"(?<!\\)[\[\]()*+?{}|]", s):      # 이스케이프 안 된 메타 문자가 있으면 글자 그대로가 아님
+        return None
+    return re.sub(r"\\(.)", r"\1", s)
 
 
 # ───────────── 맞춤 ─────────────
@@ -166,7 +167,8 @@ def gold_index(gold: dict) -> dict:
     return out
 
 
-def match_action(m: Match, idx: dict, a) -> tuple[dict | None, str]:
+def match_action(m: Match, idx: dict, a, prefer: set | None = None) -> tuple[dict | None, str]:
+    """prefer: 후보가 여럿일 때 도착이 이 정답 상태들인 것을 먼저(경로 시뮬레이션에서 사용자가 목표 쪽 항목을 고름)."""
     if a.kind not in SCORED_KINDS or a.locator is None:
         return None, "kind"
     srcs = sorted(m.R.get(a.src_state, ()))
@@ -187,13 +189,27 @@ def match_action(m: Match, idx: dict, a) -> tuple[dict | None, str]:
                     cands.append(t)
             elif re.fullmatch(t["name"], name) or re.fullmatch(t["name"], M.mask_text(name)):
                 cands.append(t)
+    why = "ok"
+    if not cands and slot and a.dst_state:
+        # 빌더가 이름 있는 형제 링크(메뉴 항목 등)를 묶음 슬롯 하나로 접은 경우: 같은 role의 이름 있는 정답 전이 중 도착이
+        # 이 슬롯 dst 상태에 대응하는 것들을 슬롯이 덮는다고 본다(위젯은 항목 고르기를 띄움). 대개 dst가 합쳐진 상태라 도착 판정은 merged_dst
+        covered = m.R.get(a.dst_state, set())
+        for gs in srcs:
+            for t in idx.get(gs, []):
+                if t["role"] == role and not t["collection"] and t["dst"] in covered and \
+                        (not t.get("region") or re.search(t["region"], a.region or "")):
+                    cands.append(t)
+        why = "slot_over_named"
     if not cands:
         return None, "no_gold_element"
     want = m.canon(a.dst_state)
     for t in cands:
+        if prefer and t["dst"] in prefer:
+            return t, why
+    for t in cands:
         if t["dst"] == want:
-            return t, "ok"
-    return cands[0], "ok"
+            return t, why
+    return cands[0], why
 
 
 def match_actions(m: Match):
@@ -202,6 +218,7 @@ def match_actions(m: Match):
         t, why = match_action(m, idx, a)
         m.act[a.action_id] = t
         m.act_note[a.action_id] = why
+    m.slot_over_named = sum(1 for v in m.act_note.values() if v == "slot_over_named")
 
 
 # ───────────── 지표 ─────────────
@@ -316,6 +333,7 @@ def edge_metrics(m: Match, boot: int) -> dict:
         "unknown_rate_gold_known": rate(unk, boot), "unknown_rate_gold_known_nonirr": rate(unk_nonirr, boot),
         "unknown_reasons": dict(reasons),
         "offsite": dict(Counter(oc[a.action_id] for a, t in matched if t["dst"] == OFFSITE)),
+        "slot_over_named": sum(1 for a in acts if m.act_note.get(a.action_id) == "slot_over_named"),
     }
 
 
@@ -403,15 +421,17 @@ def gold_start(gold: dict, path: str) -> str | None:
     return c[0] if c else None
 
 
-def simulate(m: Match, idx: dict, start: str, action_ids: list[str]) -> tuple[str | None, dict | None, str]:
+def simulate(m: Match, idx: dict, start: str, action_ids: list[str], goal: set | None = None) -> tuple[str | None, dict | None, str]:
     """지도 경로를 정답 그래프에서 실행해 본다 → (마지막 정답 상태, 마지막 전이, 실패 사유 또는 'ok')."""
     cur, last = start, None
     for k, aid in enumerate(action_ids):
         a = m.gv.actions[aid]
         if a.kind in ("type", "select"):
             continue
-        Mx = Match(m.gold, m.gv, R={a.src_state: {cur}}, cat={a.src_state: "pure"})
-        t, why = match_action(Mx, idx, a)
+        Mx = Match(m.gold, m.gv, R={a.src_state: {cur}, **({a.dst_state: m.R.get(a.dst_state, set())} if a.dst_state
+                                                              and a.dst_state != a.src_state else {})},
+                   cat={a.src_state: "pure"})
+        t, why = match_action(Mx, idx, a, prefer=goal)
         if t is None:
             return cur, None, f"step {k}: {a.locator.role if a.locator else a.kind} '{a.locator.name if a.locator else ''}' not on gold {cur} ({why})"
         if t["dst"] in (COMBO, OFFSITE):
@@ -467,12 +487,19 @@ def path_metrics(m: Match, tasks: list[dict], boot: int) -> dict:
         p = min(plans, key=lambda p: p.cost)
         row["plan"] = [f"{gv.actions[x].kind}:{(gv.actions[x].locator.name if gv.actions[x].locator else '') or '<slot>'}"
                        for x in p.action_ids]
-        end, last, why = simulate(m, idx, gs, p.action_ids)
+        # 슬롯 단계에서 사용자는 목표 쪽 항목을 고른다(평가 실행기의 pick과 같은 의미). 경로 끝까지 갈 상태들 = 목표 + 행동 목표의 출발
+        goal_side = set(gstates) | {t["src"] for t in gold["transitions"] if t["tid"] in gtrans}
+        end, last, why = simulate(m, idx, gs, p.action_ids, goal_side)
         ok = why == "ok" and ((task["goal"]["type"] == "state" and end in gstates) or
                               (task["goal"]["type"] == "action" and last is not None and last["tid"] in gtrans))
         row["result"] = "valid" if ok else "invalid_route"
         row["why"] = why if why != "ok" else (None if ok else f"ends at gold {end}")
         row["route_match"] = route_match(task, p, gv)
+        # 유효해도 지도가 화면을 합쳐서 겨우 맞은 경우: 목표가 합쳐진 지도 상태에 있거나, 접힌 슬롯을 지나야 함(pick 오라클 덕)
+        goal_sids = set().union(*[m.Rinv.get(x, set()) for x in gstates]) if task["goal"]["type"] == "state" else \
+            {gv.actions[x].src_state for x in p.action_ids[-1:]}
+        row["graph_weak"] = any(m.cat.get(x) == "merged" for x in goal_sids) or \
+            any(m.act_note.get(x) == "slot_over_named" for x in p.action_ids)
     def bits(f):
         return [int(f(r)) for r in rows if r["result"] not in ("gold_unmapped", "goal_out_of_scope")]
     return {"tasks": len(rows), "results": dict(Counter(r["result"] for r in rows)),

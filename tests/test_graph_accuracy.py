@@ -58,6 +58,7 @@ def helpers():
     assert GA.tmpl_match("/orders/1003", "/orders/*") and not GA.tmpl_match("/orders", "/orders/*")
     assert GA.tmpl_match("/search?q=a&page=2", "/search?page=*&q=*") and not GA.tmpl_match("/search?q=a", "/search?page=*&q=*")
     assert GA.literal("^/orders/1003$") == "/orders/1003" and GA.literal(r"^/orders/\d+$") is None
+    assert GA.literal(r"^/events\?page=3$") == "/events?page=3" and GA.literal(r"^/(a|b)$") is None
     assert GA.url_fullmatch(r"/search\?page=\d+&q=[^&]+", "/search?q=x&page=2")      # 쿼리를 정렬해서도 봄
     lo, hi = GA.ci([1] * 8 + [0] * 2, 500)
     assert 0.5 <= lo <= 0.8 <= hi <= 1.0

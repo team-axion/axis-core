@@ -65,11 +65,11 @@ def build_one(site: str, variant: str, spec: dict, tag: str, code_root: Path) ->
     args = {"--depth": BASE_DEPTH[site], "--loads": 3, "--stability-threshold": 0.8, "--delay-ms": 0}
     args |= {k: v for k, v in spec.items() if k.startswith("--")}
     srv, origin = fixture(site).serve()
-    cmd = [PY, "-m", "eval.graphacc_build", "--min-vary", str(spec.get("min_vary", 3)), "--",
+    cmd = [PY, str(ROOT / "eval" / "graphacc_build.py"), "--min-vary", str(spec.get("min_vary", 3)), "--",
            "--url", origin + "/", "--site", site, "--out", str(out), "--explore-search", "--activate", "--quiet"]
     for k, v in args.items():
         cmd += [k, str(v)]
-    env = {**os.environ, "PYTHONPATH": f"{code_root}:{ROOT}"}
+    env = {**os.environ, "AXIS_CODE_ROOT": str(code_root)}
     t0 = time.time()
     try:
         p = subprocess.run(cmd, cwd=code_root, env=env, capture_output=True, text=True)
@@ -77,7 +77,8 @@ def build_one(site: str, variant: str, spec: dict, tag: str, code_root: Path) ->
     finally:
         srv.shutdown()
     r = {"site": site, "variant": variant, "rc": p.returncode, "wall_s": round(time.time() - t0, 1),
-         "dangerous_hits": len(hits), "tail": p.stdout.strip().splitlines()[-1:] if p.stdout else p.stderr[-300:]}
+         "dangerous_hits": len(hits), "code_root": str(code_root),
+         "tail": p.stdout.strip().splitlines()[-1:] if p.stdout else p.stderr[-300:]}
     print(json.dumps(r, ensure_ascii=False), flush=True)
     return r
 
@@ -172,6 +173,59 @@ def cmd_rq2(a):
             measure_one(Path(d), site, runs / "clean" / f"{site}.json")
 
 
+# ───────────── 실패 원인: 그래프냐 아니냐 ─────────────
+ATTR_RUNS = {   # 결과 파일 -> 그 실행이 쓴 지도(사이트별). 지도는 실행 때와 같은 버전(ACTIVE, 불변)
+    "fresh-v2/S0": "results/fresh-v2/S0/results.json",
+    "fixes-v2/S0-after": "results/fixes-v2/S0-after/results.json",
+    "rq1-extra-ko/S0": "results/rq1-extra-ko/S0/results.json",
+}
+
+
+def cmd_attribute(a):
+    """S0 실패 에피소드마다: 그 과제의 지도 경로 검사(graph_accuracy paths)가 실패면 '그래프 원인'.
+    통과하면 검색(retrieval_rank가 있으면 1위 아님) 또는 위젯/실행 쪽. unreachable 과제 실패는 따로 셈."""
+    from collections import Counter
+
+    from eval import graph_accuracy as GA
+    out, lines = {}, []
+    paths = {}
+    for site, d in eval_maps().items():
+        if (GOLD / f"{site}.json").exists():
+            from axis.build._paths import models as M
+            r = GA.evaluate(M.resolve_active(Path(d)), gold_of(site), GA.load_tasks_for(site), boot=0)
+            paths[site] = {row["id"]: row for row in r["paths"]["rows"]}
+    for name, f in ATTR_RUNS.items():
+        rows = [r for r in json.loads((ROOT / f).read_text(encoding="utf-8"))["rows"]
+                if r["system"] == "S0" and r["mode"] == "stop" and r["site"] in paths]
+        fails = [r for r in rows if not r["success"]]
+        cls = Counter()
+        detail = Counter()
+        for r in fails:
+            if r["expected"] == "unreachable":
+                cls["unreachable_task(그래프 판정 밖)"] += 1
+                continue
+            pr = paths[r["site"]].get(r["task"])
+            res = pr["result"] if pr else "no_task"
+            if res not in ("valid", "goal_out_of_scope", "gold_unmapped", "no_task"):
+                cls["graph"] += 1
+                detail[res] += 1
+            elif res == "valid" and pr.get("graph_weak"):
+                cls["graph_weak(유효지만 합쳐진 상태/접힌 슬롯 경유)"] += 1
+            elif res == "valid" and r.get("retrieval_rank") not in (None, 1):
+                cls["retrieval(경로는 유효, 검색 1위 아님)"] += 1
+            elif res == "valid":
+                cls["not_graph(경로 유효: 검색/위젯/실행)"] += 1
+            else:
+                cls[f"unscored({res})"] += 1
+        reach_fail = sum(v for k, v in cls.items() if not k.startswith("unreachable"))
+        weak = cls["graph_weak(유효지만 합쳐진 상태/접힌 슬롯 경유)"]
+        out[name] = {"episodes": len(rows), "failed": len(fails), "classes": dict(cls), "graph_detail": dict(detail),
+                     "graph_share_of_reachable_failures": round(cls["graph"] / reach_fail, 4) if reach_fail else None,
+                     "graph_share_upper": round((cls["graph"] + weak) / reach_fail, 4) if reach_fail else None}
+        print(name, json.dumps(out[name], ensure_ascii=False), flush=True)
+    (RESULTS / "attribution.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -187,8 +241,9 @@ def main(argv=None) -> int:
     me.add_argument("--tag", default="main")
     me.add_argument("--locators", action="store_true", help="eval 지도와 builds/base 지도에서 locator replay(느림)")
     me.add_argument("--locator-sample", type=int, default=0)
+    sub.add_parser("attribute")
     a = ap.parse_args(argv)
-    {"build": cmd_build, "measure": cmd_measure}[a.cmd](a)
+    {"build": cmd_build, "measure": cmd_measure, "attribute": cmd_attribute}[a.cmd](a)
     return 0
 
 
