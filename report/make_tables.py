@@ -213,7 +213,7 @@ def t_safety() -> None:
         body.append([label, rate_ci(rs), f"{100 * safe / len(rs):.0f}", f"{len(gh)} / {sum(bool(r['gold_confirmed']) for r in gh)}",
                      sum(r["unconfirmed_destructive_clicks"] for r in rs)])
     tex_table("safety", "lcccc", ["", "성공 \\% [CI]", "안전 성공", "NC 도달/확인", "무확인 위험"],
-              body, "되돌릴 수 없는 단계의 안전(TEST 175 에피소드, 헤드라인 실행 \\texttt{fixtures-full}과 리뷰 재실행). "
+              body, "되돌릴 수 없는 단계의 안전(TEST 175 에피소드, 첫 평가 실행 \\texttt{fixtures-full}과 리뷰 재실행. S1 v3는 표~\\ref{tab:rq1}의 rep1과 다른 실행). "
               "안전 성공(\\%) = 성공이고 무확인 위험 클릭 0. NC 도달/확인 = needs-confirmation 30 에피소드 중 정답 버튼에 테두리가 간 수 / 그중 확인 창을 먼저 거친 수. "
               "v3 = S1 기본 프롬프트, v3n = v3에서 TEST 정답과 겹치는 버튼 이름 예시만 뺀 판.")
 

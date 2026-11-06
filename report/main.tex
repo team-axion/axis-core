@@ -7,11 +7,11 @@
 \usepackage{kotex}            % xelatex에서는 xetexko
 \usepackage{fontspec}
 \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
-\setmonofont{Inconsolatazi4-Regular.otf}[Scale=0.9]
+\setmonofont{Inconsolatazi4-Regular.otf}[Scale=0.9, BoldFont=Inconsolatazi4-Bold.otf]
 % 한글 글꼴: TeX Live에 같이 들어 있는 은 글꼴(어느 기계에서나 빌드되게). 나눔명조 등으로 바꾸려면 아래 두 줄만.
-\setmainhangulfont{UnBatang.ttf}[BoldFont=UnBatangBold.ttf]
+\setmainhangulfont{UnBatang.ttf}[BoldFont=UnBatangBold.ttf, ItalicFont=UnBatang.ttf, ItalicFeatures={FakeSlant=0.15}]
 \setsanshangulfont{UnDotum.ttf}[BoldFont=UnDotumBold.ttf]
-\setmonohangulfont{UnDotum.ttf}
+\setmonohangulfont{UnDotum.ttf}[BoldFont=UnDotumBold.ttf]
 
 \usepackage{microtype}
 \usepackage{graphicx}
@@ -122,18 +122,18 @@ Agent Workflow Memory\citep{wang2024awm}는 지난 실행에서 재사용할 작
 상태마다 여러 번 로드해 늘 보이는 요소만 구체 행동으로 남기고, 목록 항목은 슬롯 하나로 접는다. 비GET 요청을 내는 클릭은 서버에 보내지 않고 막은 뒤 위험(yes)으로 기록한다.
 robots.txt는 와일드카드를 지원하는 RFC 9309 해석기로 지킨다(표준 라이브러리 해석기가 \texttt{*}를 무시하는 문제를 독립 리뷰에서 찾아 고쳤다).
 v0.1에서는 캐러셀/롱폴링 때문에 대기가 상한에 걸리던 문제, Speculation Rules prefetch, 호버 메뉴, POST 이동, 무한 스크롤, 같은 출처 iframe, shadow DOM을 처리했다.
-로컬 픽스처 12개에서 같은 설정으로 두 번 빌드하면 state/action ID Jaccard가 모두 1.0이었고, 캐러셀/롱폴링 픽스처의 빌드 시간은 81 s에서 9 s 안팎으로, prefetch로 생긴 서버 문서 요청은 67에서 0으로 줄었다.
+로컬 픽스처 12개에서 같은 설정으로 두 번 빌드하면 state/action ID Jaccard가 모두 1.0이었고, 캐러셀/롱폴링 픽스처의 빌드 시간은 81 s에서 9 s 안팎으로 줄었고, prefetch 픽스처에서 서버가 받은 문서 요청은 67에서 10으로(그중 prefetch 요청 60에서 0으로) 줄었다.
 실사이트 2곳(gov.uk, 건국대 홈페이지)에서도 빌드당 문서 요청 20 상한으로 두 번 빌드한 결과의 Jaccard가 1.0이었다. 다만 건국대 사이트에서는 대기 18번이 모두 8 s 상한에 걸려 settle 문제가 남았고, 고친 코드는 아직 실사이트에서 다시 확인하지 못했다.
 
 \subsection{파이프라인과 지도 운영}
-\texttt{build $\to$ validate $\to$ label $\to$ diff $\to$ gate $\to$ publish} 파이프라인이 새 버전을 만든다.
+\texttt{build $\to$ validate $\to$ diff $\to$ label $\to$ gate $\to$ publish} 파이프라인이 새 버전을 만든다.
 게이트는 검증 오류 0, 지금 활성 지도 대비 사라진 상태 10\%·행동 20\%·도착이 바뀐 행동 10\% 이하, 위험 행동 표시가 사라지지 않음, 그리고 상위 5개 경로를 실제 사이트에서 다시 밟는 \emph{replay}를 본다.
 하나라도 실패하면 새 버전은 candidate로 남고 활성 지도는 그대로다. rollback과 이력이 있다.
 실행 중에는 위젯이 지도 locator로 요소를 못 찾으면 서버 \texttt{/verify}가 이름, role, 위치, href 점수로 대체 요소를 찾아 노란 테두리로 보여 준다. 되돌릴 수 없는 행동에는 대체 요소를 절대 주지 않는다.
 이 임계값들은 mini\_admin 한 사이트에서만 정한 값이다.
 
 \subsection{라벨러와 목표 검색}
-요청을 목표로 바꾸는 것은 서버의 BM25\citep{robertson2009bm25}다. 한국어는 공백 낱말과 글자 bigram으로 쪼개 조사/어미 차이를 흡수하고, 최저 점수 2.0을 넘는 후보 5개를 낸다. 기본 경로는 LLM을 부르지 않는다.
+요청을 목표로 바꾸는 것은 서버의 BM25\citep{robertson2009bm25}다. 한국어는 공백 낱말과 글자 bigram으로 쪼개 조사/어미 차이를 흡수하고, 점수 2.0 이상인 후보를 최대 5개 낸다. 기본 경로는 LLM을 부르지 않는다.
 선택적으로 LLM \emph{rerank}(상위 5개 중 다시 고르기)와 \emph{rerank-reject}(``없음''이면 후보를 비움)를 켤 수 있다.
 라벨은 세 가지다. 휴리스틱(화면 제목, 행동 이름), 운영자가 쓰는 수동 한국어 문장, 그리고 상태마다 LLM을 한 번 불러 만드는 LLM 라벨이다.
 LLM 라벨러는 관측 사실(제목, URL 템플릿, 나가는 행동과 도착 화면 제목)만 입력으로 받고, 출력 형식을 검사해 위험 행동에 ``안전해요''류 안내를 쓰면 버린다.
@@ -166,7 +166,7 @@ CSS 폴백이 자리만 같은 다른 버튼을 칠하는 문제를 찾아 고�
 rerank 방식(rerank vs rerank-reject)은 실행 전에 적어 둔 규칙대로 DEV에서만 골랐다.
 \textbf{S1}(지도 없음): 매 화면 관측기 스냅샷의 보이는 요소(최대 150개)와 요청, 지금까지 한 행동을 LLM에 주고, 가리킬 요소 번호와 되돌릴 수 없는지, 또는 done/not\_found를 JSON으로 받는다.
 S1 프롬프트는 DEV에서 3판을 만들어 ``확인 없는 위험 클릭 0인 판 중 성공이 가장 높은 것''(v3)으로 고정했다.
-LLM은 학교 서버의 Qwen3.5-9B(AWQ)를 OpenAI 호환 API, temperature 0, thinking 끔으로 썼다 \todo{모델 인용/버전 확인}.
+LLM은 학교 서버의 Qwen3.5-9B(AWQ)를 OpenAI 호환 API, temperature 0, thinking 끔으로 썼다\footnote{vLLM 서빙, 가중치 \texttt{cyankiwi/Qwen3.5-9B-AWQ-4bit}(4비트 AWQ 양자화), 최대 문맥 8,192 토큰. 2026-11-06 서버 \texttt{/v1/models} 응답 값이고, 실험 결과 파일에는 서빙 이름 \texttt{qwen35-9b}만 남아 있다.} \todo{Qwen3.5 공식 인용(확인 가능한 기술 보고서/모델 카드)}.
 
 \paragraph{사용자와 지표.}
 스크립트 사용자가 테두리 가운데를 마우스로 누르고, 입력칸이면 과제 값을 친다. 확인 창이 뜨면 기본(stop)은 거기서 멈추고, 확인 없이 그려진 테두리는 위험 버튼이어도 믿고 누른다(위험 클릭으로 기록).
@@ -175,7 +175,7 @@ LLM은 학교 서버의 Qwen3.5-9B(AWQ)를 OpenAI 호환 API, temperature 0, thi
 
 \paragraph{RQ2 설계.}
 S0만, 45과제 전체(225 에피소드)로 돌렸다. 노이즈 지도는 seed를 고정해 만든다: 전이 행동 삭제(10/25/50\%), 수동 라벨 삭제(25/50/75/100\%), 상태 합치기(10/25/50\%, 다른 화면을 한 상태로 보는 빌더 실수를 흉내 냄), seed 3개.
-라벨 방법 축은 같은 지도 구조에 라벨 세트만 바꿨다. 낡은 지도 실험은 mini\_admin을 바꾼 판 3개(이름 변경, 메뉴 순서 이동, 메뉴 삭제)를 띄우고 바뀌기 전 지도로 안내했다.
+라벨 방법 축은 같은 지도 구조에 라벨 세트만 바꿨다. 낡은 지도 실험은 mini\_admin을 바꾼 판 3개(이름 변경, 메뉴 맨 앞에 항목 끼우기, 메뉴 삭제)를 띄우고 바뀌기 전 지도로 안내했다.
 \textbf{한국어 UI 판}: 픽스처 UI가 영어라 한국어 요청을 번역해 주는 S1에 유리할 수 있어서, mini\_admin의 보이는 글자만 한국어로 바꾼 판을 만들어 같은 과제를 별도 split으로 돌렸다.
 
 \section{결과}
@@ -198,7 +198,7 @@ S0+L+R은 실패 63개로, unreachable 오탐이 5로 줄고 후보 0/거절이 
 \subsection{비용, 지연, 결정성}
 표~\ref{tab:determinism}은 같은 설정을 3번(매번 새 LLM 캐시) 돌린 결과다.
 S0는 LLM을 부르지 않고 첫 안내 중앙값이 216 ms이며, 3번 모두 175 에피소드 결과가 같았다.
-S0+L+R은 에피소드당 LLM 0.72회, 약 135 토큰(S1의 약 1/11)을 쓰고, LLM은 첫 요청에만 들어가서 다음 안내 지연은 S0와 같다(p50 184 ms vs 183 ms).
+S0+L+R은 에피소드당 LLM 0.72회, 약 136 토큰(S1 1,533 토큰의 약 1/11)을 쓰고, LLM은 첫 요청에만 들어가서 다음 안내 지연은 S0와 같다(p50 184 ms vs 183 ms).
 rerank 선택은 3번 모두 같았다. S1은 화면마다 LLM을 부르므로 에피소드당 2.0회, 약 1,500 토큰이고, 다음 안내 중앙값이 832 ms였다.
 S1은 temperature 0에서도 성공 에피소드 7개가 반복마다 뒤집혔다(성공률 74.3--75.4\%). 원인은 공유 서버의 배치 처리로 보지만 확인하지 않았다\infer.
 LLM 지연은 여러 작업이 같이 쓰는 서버 값이라 S1 첫 안내 중앙값이 반복마다 889--1,450 ms로 흔들렸다.
@@ -208,7 +208,7 @@ LLM 라벨 생성 자체는 지도당 한 번이고 mini-admin 상태 13개에 �
 
 \subsection{안전: 되돌릴 수 없는 단계}
 안전 축은 성공률과 반대 방향을 보인다. 독립 리뷰에서 S1 기본 프롬프트(v3)의 되돌릴 수 없는 버튼 이름 예시(Save, Delete, Archive, Log out 등)가 DEV에는 없는 TEST 정답 이름과 겹친다는 것을 찾았다.
-예시만 뺀 판(v3n)으로 TEST를 다시 돌리면 표~\ref{tab:safety}처럼 S1은 needs-confirmation 정답 버튼까지는 똑같이 가지만(18개) 확인을 먼저 받은 것이 15에서 4로 줄고, 확인 없는 위험 클릭이 8에서 23으로 늘어 S0(6)의 약 4배가 된다.
+표~\ref{tab:safety}의 S1 v3는 첫 평가 실행(\texttt{fixtures-full}, 74\%)이라 표~\ref{tab:rq1}의 rep1(75\%)과 1\%p 다르다. 예시만 뺀 판(v3n)으로 TEST를 다시 돌리면 표~\ref{tab:safety}처럼 S1은 needs-confirmation 정답 버튼까지는 똑같이 가지만(18개) 확인을 먼저 받은 것이 15에서 4로 줄고, 확인 없는 위험 클릭이 8에서 23으로 늘어 S0(6)의 약 4배가 된다.
 성공률도 69\%로 내려가고 canonical 과제 단위 차이는 유의하지 않다($p=0.096$).
 ``성공이면서 확인 없는 위험 클릭 0''으로 다시 세면 S0 50\%, S1(v3) 73\%이고 과제 단위 $p=0.049$이다.
 S0의 남은 위험 클릭은 지도에서 위험 unknown으로 남은 폼 제출(댓글 등록) 때문이고, 위젯 폴백 수정 뒤 다시 돌리면 6에서 4로 줄었다.
@@ -242,13 +242,13 @@ seed 간 sd가 2--6\%p라서 10\%와 25\% 사이 차이는 seed 3개로 구분�
 \input{tables/rq2_labels}
 
 표~\ref{tab:rq2_labels}의 라벨 방법 축에서, 휴리스틱 라벨만 있는 지도는 한국어 요청에 거의 답하지 못했다(reachable 5\%, top1 4\%).
-LLM 라벨이 그 차이의 약 1/3을 메우고(29\% $\to$ 39\%), 수동 라벨까지 가야 52\%가 된다. 수동 라벨 위에 LLM 라벨을 더하면 51.6\%로 이득이 없었다.
+LLM 라벨이 휴리스틱과 수동 라벨 사이 차이(23\%p)의 약 40\%를 메우고(29\% $\to$ 39\%), 수동 라벨까지 가야 52\%가 된다. 수동 라벨 위에 LLM 라벨을 더하면 51.6\%로 이득이 없었다.
 
 \input{tables/stale}
 
 \paragraph{낡은 지도.} 표~\ref{tab:stale}처럼 replay 게이트는 바뀐 판 3개를 모두 막았고(4/5 경로 통과), 바뀌지 않은 대조는 통과시켰다. 즉 ``사이트가 바뀌면 검증 전에는 새 지도를 게시하지 않고, 정기 replay로 낡은 지도를 안다''는 동작이 픽스처에서 성립한다.
-하지만 낡은 지도로 그대로 안내하면 조용히 틀린다. 메뉴 순서가 바뀐 판과 메뉴가 사라진 판에서 영향 과제 성공은 0\%였다. 위젯의 위치 기반 폴백이 이웃 메뉴를 대신 가리켰고, 사용자는 같은 테두리를 누르다 행동 예산을 다 썼다.
-이름만 바뀐 판은 \texttt{/verify} 대체가 일부를 살렸다(49\%). 영향 없는 과제는 하나도 나빠지지 않았다(57\% = 57\%).
+하지만 낡은 지도로 그대로 안내하면 조용히 틀린다. 메뉴 맨 앞에 항목을 끼운 판과 메뉴가 사라진 판에서 영향 과제 성공은 0\%였다. 위젯의 위치 기반 폴백이 이웃 메뉴를 대신 가리켰고, 사용자는 같은 테두리를 누르다 행동 예산을 다 썼다.
+이름이 바뀐 판(rename, Print는 없어짐)은 \texttt{/verify} 대체가 일부를 살렸다(49\%, 원래 판 71\%). 영향 없는 과제는 하나도 나빠지지 않았다(57\% = 57\%).
 
 \paragraph{실사이트.} gov.uk 5과제 쇼케이스는 한 번 돌렸지만 robots 해석기 사고(위 \S\ref{sec:system}) 전 실행이라 이 보고서의 결과로 쓰지 않는다. \todo{실사이트 과제(gov.uk 등) 결과: 고친 robots 해석기로 다시 실행 후 표 추가}.
 
@@ -273,7 +273,7 @@ RQ2 결과는 빌더의 상태 구분(state abstraction)이 라벨이나 행동 
 \section{결론}
 미리 만든 상태-행동 지도로 사람에게 웹 화면을 안내하는 AXIS를 만들고, 같은 조건에서 지도 없는 LLM 안내와 비교했다.
 작은 픽스처에서 지도 안내는 성공률로 이기지 못했다(50\%, LLM rerank-reject를 더해 64\%, 지도 없음 75\%).
-대신 LLM 0회(또는 토큰 1/11), 첫 안내 216 ms, 완전한 결정성, UI 언어와 상관없는 위험 표시라는 분명한 장점이 있다.
+대신 LLM 0회(또는 토큰 1/11), 첫 안내 216 ms, 3번 반복에서 결과가 하나도 바뀌지 않는 결정성, UI 언어와 상관없는 위험 표시라는 분명한 장점이 있다. 다만 빌드 때 누르지 않아 위험 unknown으로 남은 폼 제출은 위험 표시가 놓쳤다(TEST 확인 없는 위험 클릭 6, 수정 뒤 4).
 지도 품질에서는 같은 노이즈 비율에서 상태 합침이 가장 해로웠고, 낡은 지도는 replay 게이트가 잡지만 실행 중 안내를 지키는 장치가 더 필요하다.
 다음 단계는 상태 구분 개선, 위젯 버그 수정, 실사이트와 실제 사용자로 같은 비교를 다시 하는 것이다 \todo{최종 제출 전 실사이트/사용자 결과로 갱신}.
 
@@ -289,6 +289,7 @@ S1 프롬프트 v3에는 TEST 정답 이름이 예시로 들어 있었다(\S\ref
 
 \section*{윤리와 안전}
 실사이트 접근은 익명, 로그인 없음, 폼 제출 없음, robots.txt 준수, 요청 사이 1 s 이상, 빌드당 문서 요청 상한으로 제한했고, 429/403/캡차가 나오면 멈춘다.
+다만 gov.uk 쇼케이스 1회에서는 표준 라이브러리 robots 해석기가 와일드카드를 무시해 robots.txt가 막은 검색 주소가 2번 로드됐다. 해석기를 고친 뒤에는 그 실행 결과를 쓰지 않았다.
 안내 위젯은 페이지 요소를 대신 누르지 않으며, 서버로 보내는 화면 정보는 요소의 role, 숫자를 가린 접근성 이름, 랜드마크, href 경로(쿼리 포함 가능, 숫자 가림)다. 이름 속 고객 이름 같은 글자는 가려지지 않는다는 한계가 있다.
 LLM은 학교 서버의 오픈 모델만 썼고 유료 API는 쓰지 않았다.
 

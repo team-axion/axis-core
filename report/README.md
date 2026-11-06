@@ -31,13 +31,14 @@ xelatex main && bibtex main && xelatex main && xelatex main          # -> main.p
 
 - 본문 숫자는 `docs/eval.md` §0·§11-15, `docs/review-1.md`, `docs/labeler.md`, `docs/pipeline.md`, `docs/builder-v01.md`의 [측정] 값만 썼다.
 - gov.uk 쇼케이스(eval.md §6.2)는 robots 해석기 사고 전 실행이라 숫자를 안 썼다(본문 [TODO]).
+- 2026-11-06 숫자 감사(feat/numcheck): 본문/표 숫자를 `docs/*`와 `results/`에 다시 맞춤. 표 8개는 `make_tables.py`로 다시 만들어 바이트 단위로 같았다(안전 표 캡션만 고침). 고친 것은 `docs/decisions-log.md` 2026-11-06 feat/numcheck.
 - 주장 태그: 본문의 작은 회색 [판단]/[추론]은 `\showtagsfalse` 한 줄로 끈다.
 
 ## 팀이 채울 것 ([TODO], PDF에서 빨간 글자)
 
 1. 저자 이름 4명, 연락 이메일, 감사의 글.
 2. 실사이트 과제 결과(고친 robots 해석기로 gov.uk 등 다시 실행) — 결과 절과 결론.
-3. Qwen3.5-9B 모델 인용/정확한 버전.
+3. Qwen3.5-9B 공식 인용(기술 보고서/모델 카드). 정확한 가중치는 채움: 2026-11-06 서버 `/v1/models`의 root `cyankiwi/Qwen3.5-9B-AWQ-4bit`(vLLM, 최대 문맥 8,192) → 본문 각주. 실험 때 값은 결과 파일에 없어서(서빙 이름 `qwen35-9b`만) 같은 가중치였는지 팀이 확인할 것.
 4. 상용 제품 투어/온보딩 도구 관련 연구(확인 가능한 문헌만).
 5. 실제 사용자 연구를 할지(한계 절).
 6. 주 결과를 S1 프롬프트 v3로 둘지 v3n으로 둘지(review-1 §8-1). 지금 초안은 v3를 주 결과로 두고 v3n을 안전 절에 같이 보고한다.
