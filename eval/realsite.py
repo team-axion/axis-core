@@ -231,12 +231,12 @@ def _init(mode: str, sites: list[str], env_kw: dict, llm_cache: str | None, cach
     R._W["env"] = RealEnv(mode, sites, **env_kw)
     R._W["llm"] = LLM(cache_dir=Path(llm_cache) / "s1" if llm_cache else LCACHE, cache_only=cache_only)
     R._W["sys"] = {}
-    _patient_wait()
+    _patient_wait(30 if mode == "live" else 12)     # 라이브는 예의 장치가 문서 요청 사이를 1 s 벌려서 더 오래(1.5 s)
     if mode == "live":
         _no_typing()
 
 
-def _patient_wait():
+def _patient_wait(n: int = 12):
     """실사이트 작업자만: 클릭 뒤 이동이 아직 안 보이면 600 ms까지 더 기다린다. 재생/예의 route 응답이 Python을 거쳐서
     최상위 이동이 150 ms(executor SETTLE_MS)보다 늦게 시작하고(sauce 실측 약 200 ms), 그 사이 스냅샷이 옛 페이지를 읽다가
     'Execution context was destroyed'로 에피소드가 깨졌다. 이동 없는 클릭(메뉴 펼침)은 최대 600 ms 늦어진다(지연 통계에 들어감)."""
@@ -245,7 +245,7 @@ def _patient_wait():
 
     def wait_load(page, navs, done):
         page.wait_for_timeout(X.SETTLE_MS)
-        for _ in range(12):
+        for _ in range(n):
             if navs or done:
                 break
             page.wait_for_timeout(50)
@@ -260,6 +260,19 @@ def _patient_wait():
             pass
     X.wait_load = wait_load
     assert orig
+    snap = X.snapshot
+
+    def snapshot(page):
+        """페이지가 load 뒤에 한 번 더 이동하면(data.go.kr 공지 라이브 실측) 관측 중 컨텍스트가 사라진다 → 3번까지 다시."""
+        for k in range(3):
+            try:
+                return snap(page)
+            except Exception as e:  # noqa: BLE001
+                if "Execution context was destroyed" not in str(e) or k == 2:
+                    raise
+                orig_rest(page, [], [True])
+                page.wait_for_timeout(300)
+    X.snapshot = snapshot
 
 
 def _no_typing():
