@@ -23,6 +23,10 @@ from typing import Optional
 IDLE_TTL_S = 30 * 60
 NONCE_TTL_S = 120
 MAX_SESSIONS = 2000
+# 맴돌기 감지(낡은 지도: 누른 링크가 다른 곳으로 가거나, 같은 테두리를 눌러도 화면이 안 바뀜). 넘으면 phase lost, decision 'loop'
+MAX_REPLANS = 4          # 목표 하나에 자동 재경로 상한('길을 모르겠어요' 재시작은 사용자가 고른 것이라 셈을 새로 시작)
+MAX_SAME_REPLAN = 2      # 같은 화면에서 또 재경로하면 = 같은 곳을 돌고 있음
+MAX_STUCK = 3            # 테두리를 눌렀는데 같은 화면, 같은 단계에 그대로(제자리 단계 아님) 3번
 
 
 @dataclass
@@ -40,6 +44,10 @@ class Guide:
     picked: dict = field(default_factory=dict)   # 단계 idx -> 사용자가 고른 항목 이름
     confirmed: set = field(default_factory=set)  # {(rev, pos)}
     nonce: Optional[tuple] = None                # (값, rev, pos, 만료 시각)
+    replans: int = 0                             # 이 목표의 자동 재경로 수
+    replan_from: dict = field(default_factory=dict)   # 재경로한 화면(state_id) -> 횟수
+    stuck: dict = field(default_factory=dict)    # (rev, pos, state_id) -> 테두리를 눌렀는데 안 바뀐 횟수
+    looped: bool = False                         # 맴돌기로 멈춤. 사용자가 '여기서 다시 찾기'를 누를 때까지 lost 그대로
     seen: float = field(default_factory=time.monotonic)
     lock: threading.Lock = field(default_factory=threading.Lock, repr=False)   # 이 세션만 잠금(다른 세션은 안 막음)
 
@@ -54,6 +62,24 @@ class Guide:
     def set_plan(self, plan: Optional[dict]) -> None:
         self.plan, self.rev, self.pos = plan, self.rev + 1, 0
         self.filled, self.picked, self.nonce = set(), {}, None
+
+    def reset_loops(self) -> None:
+        self.replans, self.replan_from, self.stuck, self.looped = 0, {}, {}, False
+
+    def loop_after_replan(self, state_id: Optional[str]) -> bool:
+        """자동 재경로 한 번을 센다. 목표 하나에 MAX_REPLANS번을 넘었거나 같은 화면에서 MAX_SAME_REPLAN번째면 맴돌기."""
+        self.replans += 1
+        n = self.replan_from[state_id] = self.replan_from.get(state_id, 0) + 1
+        return self.replans > MAX_REPLANS or n >= MAX_SAME_REPLAN
+
+    def loop_after_stay(self, state_id: Optional[str], did: str) -> bool:
+        """사용자가 테두리를 눌렀는데(did=followed) 같은 화면의 같은 단계 그대로. 제자리 단계(입력/메뉴 열기)는 안 셈."""
+        st = self.step()
+        if did != "followed" or not st or st.get("in_place"):
+            return False
+        k = (self.rev, self.pos, state_id)
+        self.stuck[k] = self.stuck.get(k, 0) + 1
+        return self.stuck[k] >= MAX_STUCK
 
 
 class Sessions:

@@ -1,0 +1,110 @@
+{
+ "task": "fs18",
+ "site": "saesol-gov",
+ "split": "fresh",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "typo",
+ "request": "공지사항 3패이지 보여줘",
+ "system": "S1",
+ "mode": "stop",
+ "success": true,
+ "end": "gold_state_reached",
+ "actions": 2,
+ "turns": 2,
+ "highlights": 2,
+ "wrong_highlights": 0,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 1165.9,
+ "turn_ms": [
+  1392.5
+ ],
+ "llm_calls": 2,
+ "llm_errors": 0,
+ "prompt_tokens": 1880,
+ "completion_tokens": 34,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 1165.9,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":30,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 22,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "link",
+    "name": "공지 더 보기"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "공지 더 보기",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1352.6,
+   "url": "/news/notice",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":37,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 31,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "link",
+    "name": "3"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "3",
+    "text": null
+   },
+   "did": "click"
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/news/notice"
+  ],
+  [
+   "GET",
+   "/news/notice?page=3"
+  ]
+ ],
+ "wall_s": 2.97
+}

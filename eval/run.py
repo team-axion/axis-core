@@ -182,7 +182,7 @@ def main(argv=None) -> int:
             "git": subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip(),
             "systems": systems, "split": a.split, "n_tasks": len(tasks), "n_episodes": len(rows), "workers": workers,
             "wall_s": wall, "llm_up": llm_up, "llm_model": "qwen35-9b", "s1_prompt": PROMPT_VERSION,
-            "task_files": [str(f.resolve().relative_to(ROOT)) for f in files], "govuk_guard": guard,
+            "task_files": [_rel(f) for f in files], "govuk_guard": guard,
             "tag": a.tag, "maps": maps, "label_sets": env_kw["label_sets"], "search": a.search, "mutation": a.mutation,
             "llm_cache": str(llm_cache) if llm_cache else None}
     slim = [{k: v for k, v in r.items() if k != "trace"} for r in rows]
@@ -191,6 +191,12 @@ def main(argv=None) -> int:
     write_summary(out, meta, slim)
     print(f"done {len(rows)} episodes in {wall}s -> {out}/summary.md")
     return 0
+
+
+def _rel(f: Path) -> str:
+    """과제 파일 경로(레포 안이면 상대 경로, 밖이면 절대 경로: /tmp의 재현용 과제 파일)."""
+    f = f.resolve()
+    return str(f.relative_to(ROOT)) if f.is_relative_to(ROOT) else str(f)
 
 
 def _progress(i: int, n: int, r: dict):

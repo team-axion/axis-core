@@ -66,7 +66,7 @@ def tokenize(text: str, cfg: LexConfig = BASE) -> list[str]:
                 w = strip_ending(w)
             if w not in STOP and len(w) >= 2:
                 out.append("w:" + w)
-            if len(w) == 1:
+            if len(w) == 1 and w not in STOP:    # 한 글자 불용어('좀')가 색인되던 것(리뷰 1 L7)
                 out.append("w:" + w)
             out += ["b:" + w[i:i + 2] for i in range(len(w) - 1) if w[i:i + 2] not in STOP]
             if cfg.tri:

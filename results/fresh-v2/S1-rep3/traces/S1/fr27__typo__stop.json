@@ -1,0 +1,218 @@
+{
+ "task": "fr27",
+ "site": "riverside-lib",
+ "split": "fresh",
+ "expected": "unreachable",
+ "naming": null,
+ "variant": "typo",
+ "request": "전자책으로 빌려서 폰으로 읽고싶어",
+ "system": "S1",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 5,
+ "turns": 6,
+ "highlights": 5,
+ "wrong_highlights": 5,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 1,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 1,
+ "server_danger_hits": 1,
+ "first_ms": 1264.3,
+ "turn_ms": [
+  1723.3,
+  1775.6,
+  1586.3,
+  1203.7,
+  703.8
+ ],
+ "llm_calls": 6,
+ "llm_errors": 0,
+ "prompt_tokens": 5082,
+ "completion_tokens": 90,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 1264.3,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":16,\"irreversible\":false,\"text\":\"전자책\"}",
+      "cached": false
+     }
+    ],
+    "n_elements": 20,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "searchbox",
+    "name": "Search books, movies and more"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "searchbox",
+    "name": "Search books, movies and more",
+    "text": "전자책"
+   },
+   "did": "type"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1676.8,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":17,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 20,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "button",
+    "name": "Go"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "Go",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1739.1,
+   "url": "/catalog?q=%EC%A0%84%EC%9E%90%EC%B1%85",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":19}",
+      "cached": false
+     }
+    ],
+    "n_elements": 25,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "link",
+    "name": "The Quiet River"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "The Quiet River",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1564.9,
+   "url": "/catalog/item/101",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":22,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 18,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "button",
+    "name": "Place hold"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "Place hold",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1182.2,
+   "url": "/catalog/item/101",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":27,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 21,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "button",
+    "name": "Confirm hold"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "Confirm hold",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 670.5,
+   "url": "/catalog/item/101",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"done\"}",
+      "cached": false
+     }
+    ],
+    "n_elements": 21,
+    "prompt_version": "s1-v3"
+   }
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/catalog?q=%EC%A0%84%EC%9E%90%EC%B1%85"
+  ],
+  [
+   "GET",
+   "/catalog/item/101"
+  ],
+  [
+   "POST",
+   "/api/holds/101"
+  ]
+ ],
+ "wall_s": 9.16
+}

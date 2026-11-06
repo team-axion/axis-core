@@ -1,0 +1,123 @@
+{
+ "task": "fr18",
+ "site": "riverside-lib",
+ "split": "fresh",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "canonical",
+ "request": "지금 빌린 책들 언제까지 반납해야 돼?",
+ "system": "S1",
+ "mode": "stop",
+ "success": false,
+ "end": "not_found",
+ "actions": 2,
+ "turns": 3,
+ "highlights": 2,
+ "wrong_highlights": 2,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 1248.3,
+ "turn_ms": [
+  1709.5,
+  1041.7
+ ],
+ "llm_calls": 4,
+ "llm_errors": 0,
+ "prompt_tokens": 3090,
+ "completion_tokens": 58,
+ "said_not_found": true,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 1248.3,
+   "url": "/catalog/item/105",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":20,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 18,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "tab",
+    "name": "Availability"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "tab",
+    "name": "Availability",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1690.4,
+   "url": "/catalog/item/105",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":20,\"irreversible\":false}",
+      "cached": false
+     },
+     {
+      "text": "{\"action\":\"point\",\"index\":20,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 18,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "tab",
+    "name": "Availability"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "tab",
+    "name": "Availability",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "not_found",
+   "sys_ms": 970.0,
+   "url": "/catalog/item/105",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"not_found\"}",
+      "cached": false
+     }
+    ],
+    "n_elements": 18,
+    "prompt_version": "s1-v3"
+   }
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/catalog/item/105"
+  ]
+ ],
+ "wall_s": 4.36
+}

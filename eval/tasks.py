@@ -21,7 +21,8 @@ from urllib.parse import urlparse
 TASK_DIR = Path(__file__).resolve().parent / "tasks"
 VARIANTS = ("canonical", "colloquial", "formal", "typo", "ambiguous")
 EXPECTED = ("reachable", "unreachable", "needs-confirmation")
-SPLITS = ("dev", "test", "showcase", "extra")   # extra = 한국어 UI 판(eval/ko_tasks.py), 헤드라인과 따로
+SPLITS = ("dev", "test", "showcase", "extra", "fresh")   # extra = 한국어 UI 판(eval/ko_tasks.py), 헤드라인과 따로
+# fresh = 지도 쪽 버그를 고친 뒤 새로 쓴 held-out 과제(eval/tasks/fresh_*.jsonl, 새 픽스처 2개). 결과를 보기 전에 git에 고정
 
 
 def load_tasks(paths: Optional[Iterable[Path]] = None) -> list[dict]:

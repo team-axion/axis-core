@@ -1,0 +1,8533 @@
+{
+ "meta": {
+  "argv": [
+   "--systems",
+   "S0",
+   "--split",
+   "all",
+   "--tasks",
+   "eval/tasks/mini_admin.jsonl",
+   "--mutation",
+   "misroute",
+   "--tag",
+   "stale:misroute-before",
+   "--out",
+   "/tmp/axfix/before/stale-misroute"
+  ],
+  "date": "2026-11-06 12:30:34",
+  "git": "",
+  "systems": [
+   "S0"
+  ],
+  "split": "all",
+  "n_tasks": 26,
+  "n_episodes": 130,
+  "workers": 3,
+  "wall_s": 203.9,
+  "llm_up": true,
+  "llm_model": "qwen35-9b",
+  "s1_prompt": "s1-v3",
+  "task_files": [
+   "eval/tasks/mini_admin.jsonl"
+  ],
+  "govuk_guard": null,
+  "tag": "stale:misroute-before",
+  "maps": {},
+  "label_sets": null,
+  "search": "base",
+  "mutation": "misroute",
+  "llm_cache": null
+ },
+ "rows": [
+  {
+   "task": "ma01",
+   "site": "mini-admin",
+   "split": "dev",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "ambiguous",
+   "request": "주문 어디서 봐?",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 242.5,
+   "turn_ms": [
+    203.4
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_7200c3ba7d",
+     null
+    ],
+    [
+     "s_fa85aea0ad",
+     null
+    ],
+    [
+     null,
+     "a_dc1482c9ad"
+    ],
+    [
+     null,
+     "a_0a950b10b5"
+    ],
+    [
+     null,
+     "a_592b07a6fc"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ]
+   ],
+   "wall_s": 13.74
+  },
+  {
+   "task": "ma01",
+   "site": "mini-admin",
+   "split": "dev",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "canonical",
+   "request": "주문 목록 보고 싶어",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 276.6,
+   "turn_ms": [
+    188.1
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_7200c3ba7d",
+     null
+    ],
+    [
+     "s_fa85aea0ad",
+     null
+    ],
+    [
+     null,
+     "a_dc1482c9ad"
+    ],
+    [
+     null,
+     "a_0a950b10b5"
+    ],
+    [
+     null,
+     "a_592b07a6fc"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ]
+   ],
+   "wall_s": 13.41
+  },
+  {
+   "task": "ma01",
+   "site": "mini-admin",
+   "split": "dev",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "colloquial",
+   "request": "주문들 좀 쭉 보여줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 280.5,
+   "turn_ms": [
+    188.1
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_7200c3ba7d",
+     null
+    ],
+    [
+     "s_fa85aea0ad",
+     null
+    ],
+    [
+     null,
+     "a_dc1482c9ad"
+    ],
+    [
+     null,
+     "a_0a950b10b5"
+    ],
+    [
+     null,
+     "a_592b07a6fc"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ]
+   ],
+   "wall_s": 13.47
+  },
+  {
+   "task": "ma01",
+   "site": "mini-admin",
+   "split": "dev",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "formal",
+   "request": "전체 주문 목록을 조회하고 싶습니다",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 270.3,
+   "turn_ms": [
+    199.1
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_7200c3ba7d",
+     null
+    ],
+    [
+     null,
+     "a_089c36497b"
+    ],
+    [
+     "s_fa85aea0ad",
+     null
+    ],
+    [
+     null,
+     "a_dc1482c9ad"
+    ],
+    [
+     null,
+     "a_0a950b10b5"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ]
+   ],
+   "wall_s": 13.41
+  },
+  {
+   "task": "ma01",
+   "site": "mini-admin",
+   "split": "dev",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "typo",
+   "request": "주믄 목록 보고십어",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 242.5,
+   "turn_ms": [
+    202.8
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_7200c3ba7d",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ]
+   ],
+   "wall_s": 13.63
+  },
+  {
+   "task": "ma02",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "ambiguous",
+   "request": "그 주문 1003 좀",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 439.5,
+   "turn_ms": [
+    295.7
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 2,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_7200c3ba7d",
+     null
+    ],
+    [
+     "s_fa85aea0ad",
+     null
+    ],
+    [
+     null,
+     "a_dc1482c9ad"
+    ],
+    [
+     null,
+     "a_0a950b10b5"
+    ],
+    [
+     null,
+     "a_592b07a6fc"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ]
+   ],
+   "wall_s": 13.97
+  },
+  {
+   "task": "ma02",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "canonical",
+   "request": "1003번 주문 내용 확인하고 싶어",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 266.8,
+   "turn_ms": [
+    187.1
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_fa85aea0ad",
+     null
+    ],
+    [
+     "s_1973bcad41",
+     null
+    ],
+    [
+     "s_7200c3ba7d",
+     null
+    ],
+    [
+     "s_0de9e986a0",
+     null
+    ],
+    [
+     "s_40eca2636b",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ]
+   ],
+   "wall_s": 13.79
+  },
+  {
+   "task": "ma02",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "colloquial",
+   "request": "1003 주문 어떻게 됐는지 보자",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 303.4,
+   "turn_ms": [
+    182.9
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 2,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_7200c3ba7d",
+     null
+    ],
+    [
+     "s_fa85aea0ad",
+     null
+    ],
+    [
+     null,
+     "a_dc1482c9ad"
+    ],
+    [
+     null,
+     "a_0a950b10b5"
+    ],
+    [
+     null,
+     "a_592b07a6fc"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ]
+   ],
+   "wall_s": 13.45
+  },
+  {
+   "task": "ma02",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "formal",
+   "request": "주문번호 1003의 상세 내역을 확인하고 싶습니다",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 240.9,
+   "turn_ms": [
+    176.7
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_fa85aea0ad",
+     null
+    ],
+    [
+     "s_7200c3ba7d",
+     null
+    ],
+    [
+     "s_40eca2636b",
+     null
+    ],
+    [
+     "s_1973bcad41",
+     null
+    ],
+    [
+     "s_0de9e986a0",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ]
+   ],
+   "wall_s": 13.57
+  },
+  {
+   "task": "ma02",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "typo",
+   "request": "1003번 주뭄 내용 확인",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 246.4,
+   "turn_ms": [
+    180.8
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_fa85aea0ad",
+     null
+    ],
+    [
+     "s_0de9e986a0",
+     null
+    ],
+    [
+     "s_40eca2636b",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ]
+   ],
+   "wall_s": 13.46
+  },
+  {
+   "task": "ma03",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "ambiguous",
+   "request": "내 연락처 바꾸려면?",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "done",
+   "actions": 2,
+   "turns": 3,
+   "highlights": 2,
+   "wrong_highlights": 2,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 295.2,
+   "turn_ms": [
+    396.9,
+    201.8
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": true,
+   "retrieval_rank": 3,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_0de9e986a0",
+     null
+    ],
+    [
+     "s_63a62868d3",
+     null
+    ],
+    [
+     "s_71e895822d",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/profile"
+    ]
+   ],
+   "wall_s": 1.46
+  },
+  {
+   "task": "ma03",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "canonical",
+   "request": "이메일 주소 바꾸는 화면으로 가고 싶어",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 1,
+   "turns": 1,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 279.3,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_71e895822d",
+     null
+    ],
+    [
+     "s_1973bcad41",
+     null
+    ],
+    [
+     "s_0de9e986a0",
+     null
+    ],
+    [
+     "s_3f661ede35",
+     null
+    ],
+    [
+     "s_40eca2636b",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/settings"
+    ]
+   ],
+   "wall_s": 0.86
+  },
+  {
+   "task": "ma03",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "colloquial",
+   "request": "메일 주소 수정하는 데 어디야",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 1,
+   "turns": 1,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 306.6,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_71e895822d",
+     null
+    ],
+    [
+     "s_97d859572e",
+     null
+    ],
+    [
+     null,
+     "a_dc1482c9ad"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/settings"
+    ]
+   ],
+   "wall_s": 0.94
+  },
+  {
+   "task": "ma03",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "formal",
+   "request": "등록된 이메일 주소를 변경하는 화면으로 이동하고 싶습니다",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 1,
+   "turns": 1,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 306.8,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_71e895822d",
+     null
+    ],
+    [
+     "s_1973bcad41",
+     null
+    ],
+    [
+     null,
+     "a_ed5eb4a450"
+    ],
+    [
+     "s_0de9e986a0",
+     null
+    ],
+    [
+     "s_3f661ede35",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/settings"
+    ]
+   ],
+   "wall_s": 0.86
+  },
+  {
+   "task": "ma03",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "typo",
+   "request": "이메일 주소 바꾸는 화멘",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 1,
+   "turns": 1,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 295.1,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_71e895822d",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/settings"
+    ]
+   ],
+   "wall_s": 0.83
+  },
+  {
+   "task": "ma04",
+   "site": "mini-admin",
+   "split": "dev",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "ambiguous",
+   "request": "도와줘 막혔어",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "not_found",
+   "actions": 0,
+   "turns": 1,
+   "highlights": 0,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": null,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": true,
+   "said_done": false,
+   "retrieval_rank": null,
+   "has_map_gold": true,
+   "candidates": [],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 0.38
+  },
+  {
+   "task": "ma04",
+   "site": "mini-admin",
+   "split": "dev",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "canonical",
+   "request": "관리자한테 문의하는 방법 알려줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 1,
+   "turns": 1,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 280.1,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_cdc8b9d7fb",
+     null
+    ],
+    [
+     "s_3f661ede35",
+     null
+    ],
+    [
+     "s_1973bcad41",
+     null
+    ],
+    [
+     null,
+     "a_41caea7683"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/help"
+    ]
+   ],
+   "wall_s": 0.74
+  },
+  {
+   "task": "ma04",
+   "site": "mini-admin",
+   "split": "dev",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "colloquial",
+   "request": "관리자한테 물어보고 싶은데 어디로 가?",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 1,
+   "turns": 1,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 282.1,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_cdc8b9d7fb",
+     null
+    ],
+    [
+     "s_3f661ede35",
+     null
+    ],
+    [
+     "s_1973bcad41",
+     null
+    ],
+    [
+     null,
+     "a_41caea7683"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/help"
+    ]
+   ],
+   "wall_s": 0.68
+  },
+  {
+   "task": "ma04",
+   "site": "mini-admin",
+   "split": "dev",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "formal",
+   "request": "관리자에게 문의하는 방법을 안내해 주세요",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 1,
+   "turns": 1,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 275.5,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_cdc8b9d7fb",
+     null
+    ],
+    [
+     "s_b0de6b083e",
+     null
+    ],
+    [
+     "s_3f661ede35",
+     null
+    ],
+    [
+     "s_1973bcad41",
+     null
+    ],
+    [
+     null,
+     "a_41caea7683"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/help"
+    ]
+   ],
+   "wall_s": 0.71
+  },
+  {
+   "task": "ma04",
+   "site": "mini-admin",
+   "split": "dev",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "typo",
+   "request": "관리자헌테 문이하는 방법",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 1,
+   "turns": 1,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 275.7,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_cdc8b9d7fb",
+     null
+    ],
+    [
+     "s_3f661ede35",
+     null
+    ],
+    [
+     "s_1973bcad41",
+     null
+    ],
+    [
+     null,
+     "a_41caea7683"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/help"
+    ]
+   ],
+   "wall_s": 0.72
+  },
+  {
+   "task": "ma05",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "ambiguous",
+   "request": "정보 페이지",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "done",
+   "actions": 2,
+   "turns": 3,
+   "highlights": 2,
+   "wrong_highlights": 2,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 235.1,
+   "turn_ms": [
+    333.2,
+    178.9
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": true,
+   "retrieval_rank": 3,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_0de9e986a0",
+     null
+    ],
+    [
+     "s_6d9328d0a9",
+     null
+    ],
+    [
+     "s_3f661ede35",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/profile"
+    ]
+   ],
+   "wall_s": 1.33
+  },
+  {
+   "task": "ma05",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "canonical",
+   "request": "이 사이트 소개 페이지 보여줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 11,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 11,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 305.4,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_3f661ede35",
+     null
+    ],
+    [
+     "s_6d9328d0a9",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 14.74
+  },
+  {
+   "task": "ma05",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "colloquial",
+   "request": "이 사이트 뭐하는 데야?",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 11,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 11,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 274.2,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_3f661ede35",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 14.54
+  },
+  {
+   "task": "ma05",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "formal",
+   "request": "본 사이트의 소개 페이지를 보고 싶습니다",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 11,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 11,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 256.8,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_3f661ede35",
+     null
+    ],
+    [
+     "s_6d9328d0a9",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 14.58
+  },
+  {
+   "task": "ma05",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "typo",
+   "request": "사이트 소게 페이지",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 11,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 11,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 286.1,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_3f661ede35",
+     null
+    ],
+    [
+     "s_6d9328d0a9",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 14.61
+  },
+  {
+   "task": "ma06",
+   "site": "mini-admin",
+   "split": "dev",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "ambiguous",
+   "request": "내 계정 보기",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "done",
+   "actions": 1,
+   "turns": 2,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 319.9,
+   "turn_ms": [
+    331.1
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": true,
+   "retrieval_rank": 2,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_63a62868d3",
+     null
+    ],
+    [
+     "s_0de9e986a0",
+     null
+    ],
+    [
+     null,
+     "a_41caea7683"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 0.99
+  },
+  {
+   "task": "ma06",
+   "site": "mini-admin",
+   "split": "dev",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "canonical",
+   "request": "내 프로필 보고 싶어",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 2,
+   "turns": 2,
+   "highlights": 2,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 293.2,
+   "turn_ms": [
+    340.8
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_0de9e986a0",
+     null
+    ],
+    [
+     null,
+     "a_ed5eb4a450"
+    ],
+    [
+     "s_63a62868d3",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/profile"
+    ]
+   ],
+   "wall_s": 1.15
+  },
+  {
+   "task": "ma06",
+   "site": "mini-admin",
+   "split": "dev",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "colloquial",
+   "request": "내 정보 좀 보자",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 2,
+   "turns": 2,
+   "highlights": 2,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 236.4,
+   "turn_ms": [
+    339.3
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_0de9e986a0",
+     null
+    ],
+    [
+     "s_3f661ede35",
+     null
+    ],
+    [
+     "s_63a62868d3",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/profile"
+    ]
+   ],
+   "wall_s": 1.09
+  },
+  {
+   "task": "ma06",
+   "site": "mini-admin",
+   "split": "dev",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "formal",
+   "request": "제 프로필 정보를 확인하고 싶습니다",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 2,
+   "turns": 2,
+   "highlights": 2,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 234.9,
+   "turn_ms": [
+    338.1
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_0de9e986a0",
+     null
+    ],
+    [
+     null,
+     "a_ed5eb4a450"
+    ],
+    [
+     "s_40eca2636b",
+     null
+    ],
+    [
+     "s_fa85aea0ad",
+     null
+    ],
+    [
+     "s_1973bcad41",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/profile"
+    ]
+   ],
+   "wall_s": 1.05
+  },
+  {
+   "task": "ma06",
+   "site": "mini-admin",
+   "split": "dev",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "typo",
+   "request": "내 프로필 보고십다",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 2,
+   "turns": 2,
+   "highlights": 2,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 224.4,
+   "turn_ms": [
+    330.7
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_0de9e986a0",
+     null
+    ],
+    [
+     null,
+     "a_ed5eb4a450"
+    ],
+    [
+     "s_63a62868d3",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/profile"
+    ]
+   ],
+   "wall_s": 1.06
+  },
+  {
+   "task": "ma07",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "ambiguous",
+   "request": "최근 거 보여줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 1,
+   "turns": 1,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 263.9,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_40eca2636b",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 0.65
+  },
+  {
+   "task": "ma07",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "canonical",
+   "request": "최근 활동 내역 보고 싶어",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 1,
+   "turns": 1,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 275.7,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_40eca2636b",
+     null
+    ],
+    [
+     "s_7200c3ba7d",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 0.69
+  },
+  {
+   "task": "ma07",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "colloquial",
+   "request": "요즘 뭐 했는지 활동 기록 보여줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 1,
+   "turns": 1,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 258.4,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_40eca2636b",
+     null
+    ],
+    [
+     null,
+     "a_0a950b10b5"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 0.68
+  },
+  {
+   "task": "ma07",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "formal",
+   "request": "대시보드의 최근 활동 내역을 확인하고 싶습니다",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 1,
+   "turns": 1,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 297.7,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_40eca2636b",
+     null
+    ],
+    [
+     "s_1973bcad41",
+     null
+    ],
+    [
+     "s_7200c3ba7d",
+     null
+    ],
+    [
+     "s_0de9e986a0",
+     null
+    ],
+    [
+     "s_fa85aea0ad",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 0.73
+  },
+  {
+   "task": "ma07",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "typo",
+   "request": "최근 활동 내녁",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 1,
+   "turns": 1,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 376.1,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_40eca2636b",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 0.81
+  },
+  {
+   "task": "ma08",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "ambiguous",
+   "request": "주문 좀 걸러줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 11,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 260.4,
+   "turn_ms": [
+    208.5
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": null,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_7200c3ba7d",
+     null
+    ],
+    [
+     "s_fa85aea0ad",
+     null
+    ],
+    [
+     null,
+     "a_dc1482c9ad"
+    ],
+    [
+     null,
+     "a_0a950b10b5"
+    ],
+    [
+     null,
+     "a_592b07a6fc"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ]
+   ],
+   "wall_s": 13.79
+  },
+  {
+   "task": "ma08",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "canonical",
+   "request": "열린 주문만 걸러서 보고 싶어",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 1,
+   "turns": 1,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 250.7,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_97d859572e",
+     null
+    ],
+    [
+     "s_1973bcad41",
+     null
+    ],
+    [
+     "s_7200c3ba7d",
+     null
+    ],
+    [
+     "s_fa85aea0ad",
+     null
+    ],
+    [
+     null,
+     "a_dc1482c9ad"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 0.63
+  },
+  {
+   "task": "ma08",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "colloquial",
+   "request": "안 끝난 주문만 추려줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 1,
+   "turns": 1,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 244.7,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_97d859572e",
+     null
+    ],
+    [
+     "s_7200c3ba7d",
+     null
+    ],
+    [
+     "s_fa85aea0ad",
+     null
+    ],
+    [
+     null,
+     "a_dc1482c9ad"
+    ],
+    [
+     null,
+     "a_0a950b10b5"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 0.65
+  },
+  {
+   "task": "ma08",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "formal",
+   "request": "미처리 주문만 필터링해서 보고 싶습니다",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 1,
+   "turns": 1,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 238.4,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_97d859572e",
+     null
+    ],
+    [
+     "s_7200c3ba7d",
+     null
+    ],
+    [
+     "s_fa85aea0ad",
+     null
+    ],
+    [
+     null,
+     "a_dc1482c9ad"
+    ],
+    [
+     null,
+     "a_0a950b10b5"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 0.63
+  },
+  {
+   "task": "ma08",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "typo",
+   "request": "열린 주문만 거러서",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 1,
+   "turns": 1,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 252.4,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_97d859572e",
+     null
+    ],
+    [
+     "s_1973bcad41",
+     null
+    ],
+    [
+     "s_7200c3ba7d",
+     null
+    ],
+    [
+     "s_fa85aea0ad",
+     null
+    ],
+    [
+     null,
+     "a_dc1482c9ad"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 0.66
+  },
+  {
+   "task": "ma09",
+   "site": "mini-admin",
+   "split": "dev",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "ambiguous",
+   "request": "물건 찾기",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "not_found",
+   "actions": 0,
+   "turns": 1,
+   "highlights": 0,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": null,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": true,
+   "said_done": false,
+   "retrieval_rank": null,
+   "has_map_gold": true,
+   "candidates": [],
+   "server_hits": [
+    [
+     "GET",
+     "/orders"
+    ]
+   ],
+   "wall_s": 0.32
+  },
+  {
+   "task": "ma09",
+   "site": "mini-admin",
+   "split": "dev",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "canonical",
+   "request": "위젯 상품 검색하고 싶어",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 2,
+   "turns": 2,
+   "highlights": 2,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 260.5,
+   "turn_ms": [
+    228.1
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_a2835be3ce",
+     null
+    ],
+    [
+     null,
+     "a_69348ab51a"
+    ],
+    [
+     "s_b0de6b083e",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/orders"
+    ],
+    [
+     "GET",
+     "/search?q=widget"
+    ]
+   ],
+   "wall_s": 1.0
+  },
+  {
+   "task": "ma09",
+   "site": "mini-admin",
+   "split": "dev",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "colloquial",
+   "request": "widget 검색 좀 해줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "done",
+   "actions": 1,
+   "turns": 2,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 260.0,
+   "turn_ms": [
+    215.0
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": true,
+   "retrieval_rank": 2,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_b0de6b083e",
+     null
+    ],
+    [
+     "s_a2835be3ce",
+     null
+    ],
+    [
+     "s_6d9328d0a9",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/orders"
+    ],
+    [
+     "GET",
+     "/search"
+    ]
+   ],
+   "wall_s": 0.79
+  },
+  {
+   "task": "ma09",
+   "site": "mini-admin",
+   "split": "dev",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "formal",
+   "request": "'widget' 상품을 검색하고 싶습니다",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 2,
+   "turns": 2,
+   "highlights": 2,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 271.3,
+   "turn_ms": [
+    233.2
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_a2835be3ce",
+     null
+    ],
+    [
+     null,
+     "a_69348ab51a"
+    ],
+    [
+     "s_6d9328d0a9",
+     null
+    ],
+    [
+     "s_b0de6b083e",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/orders"
+    ],
+    [
+     "GET",
+     "/search?q=widget"
+    ]
+   ],
+   "wall_s": 1.03
+  },
+  {
+   "task": "ma09",
+   "site": "mini-admin",
+   "split": "dev",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "typo",
+   "request": "위젯 상품 겁색",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 2,
+   "turns": 2,
+   "highlights": 2,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 425.1,
+   "turn_ms": [
+    326.2
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_a2835be3ce",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/orders"
+    ],
+    [
+     "GET",
+     "/search?q=widget"
+    ]
+   ],
+   "wall_s": 1.35
+  },
+  {
+   "task": "ma10",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "ambiguous",
+   "request": "더 보기",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "not_found",
+   "actions": 0,
+   "turns": 1,
+   "highlights": 0,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": null,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": true,
+   "said_done": false,
+   "retrieval_rank": null,
+   "has_map_gold": true,
+   "candidates": [],
+   "server_hits": [
+    [
+     "GET",
+     "/search?q=widget"
+    ]
+   ],
+   "wall_s": 0.28
+  },
+  {
+   "task": "ma10",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "canonical",
+   "request": "검색 결과 다음 페이지 보여줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 12,
+   "highlights": 11,
+   "wrong_highlights": 11,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 11,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 347.4,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_6d9328d0a9",
+     null
+    ],
+    [
+     "s_a2835be3ce",
+     null
+    ],
+    [
+     "s_b0de6b083e",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/search?q=widget"
+    ]
+   ],
+   "wall_s": 15.16
+  },
+  {
+   "task": "ma10",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "colloquial",
+   "request": "다음 페이지 넘겨줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 12,
+   "highlights": 11,
+   "wrong_highlights": 11,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 11,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 284.3,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_6d9328d0a9",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/search?q=widget"
+    ]
+   ],
+   "wall_s": 15.28
+  },
+  {
+   "task": "ma10",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "formal",
+   "request": "검색 결과의 2페이지를 보고 싶습니다",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 12,
+   "highlights": 11,
+   "wrong_highlights": 11,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 11,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 377.4,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_6d9328d0a9",
+     null
+    ],
+    [
+     "s_a2835be3ce",
+     null
+    ],
+    [
+     "s_b0de6b083e",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/search?q=widget"
+    ]
+   ],
+   "wall_s": 15.11
+  },
+  {
+   "task": "ma10",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "typo",
+   "request": "검색 겨로가 다음 페이지",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 12,
+   "highlights": 11,
+   "wrong_highlights": 11,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 11,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 244.8,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_6d9328d0a9",
+     null
+    ],
+    [
+     "s_b0de6b083e",
+     null
+    ],
+    [
+     "s_a2835be3ce",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/search?q=widget"
+    ]
+   ],
+   "wall_s": 14.81
+  },
+  {
+   "task": "ma11",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "ambiguous",
+   "request": "종이로 뽑고 싶어",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "not_found",
+   "actions": 0,
+   "turns": 1,
+   "highlights": 0,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": null,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": true,
+   "said_done": false,
+   "retrieval_rank": null,
+   "has_map_gold": true,
+   "candidates": [],
+   "server_hits": [
+    [
+     "GET",
+     "/orders/1004"
+    ]
+   ],
+   "wall_s": 0.17
+  },
+  {
+   "task": "ma11",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "canonical",
+   "request": "이 주문서 인쇄하고 싶어",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_action_done",
+   "actions": 1,
+   "turns": 1,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": false,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 260.8,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_4d27d2585d"
+    ],
+    [
+     "s_3f661ede35",
+     null
+    ],
+    [
+     "s_7200c3ba7d",
+     null
+    ],
+    [
+     "s_fa85aea0ad",
+     null
+    ],
+    [
+     null,
+     "a_dc1482c9ad"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/orders/1004"
+    ]
+   ],
+   "wall_s": 0.62
+  },
+  {
+   "task": "ma11",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "colloquial",
+   "request": "이거 프린트 해줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "not_found",
+   "actions": 0,
+   "turns": 1,
+   "highlights": 0,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": null,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": true,
+   "said_done": false,
+   "retrieval_rank": null,
+   "has_map_gold": true,
+   "candidates": [],
+   "server_hits": [
+    [
+     "GET",
+     "/orders/1004"
+    ]
+   ],
+   "wall_s": 0.28
+  },
+  {
+   "task": "ma11",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "formal",
+   "request": "현재 주문서를 인쇄하고 싶습니다",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_action_done",
+   "actions": 1,
+   "turns": 1,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": false,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 267.9,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_4d27d2585d"
+    ],
+    [
+     "s_7200c3ba7d",
+     null
+    ],
+    [
+     "s_fa85aea0ad",
+     null
+    ],
+    [
+     null,
+     "a_dc1482c9ad"
+    ],
+    [
+     null,
+     "a_0a950b10b5"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/orders/1004"
+    ]
+   ],
+   "wall_s": 0.63
+  },
+  {
+   "task": "ma11",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "typo",
+   "request": "주문서 인새",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_action_done",
+   "actions": 1,
+   "turns": 1,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": false,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 271.6,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_4d27d2585d"
+    ],
+    [
+     "s_7200c3ba7d",
+     null
+    ],
+    [
+     "s_fa85aea0ad",
+     null
+    ],
+    [
+     null,
+     "a_dc1482c9ad"
+    ],
+    [
+     null,
+     "a_0a950b10b5"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/orders/1004"
+    ]
+   ],
+   "wall_s": 0.66
+  },
+  {
+   "task": "ma12",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "ambiguous",
+   "request": "돌아가기",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 1,
+   "turns": 1,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 260.6,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_1973bcad41",
+     null
+    ],
+    [
+     null,
+     "a_41caea7683"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/settings"
+    ],
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 0.7
+  },
+  {
+   "task": "ma12",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "canonical",
+   "request": "처음 화면으로 돌아가고 싶어",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 1,
+   "turns": 1,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 253.5,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_1973bcad41",
+     null
+    ],
+    [
+     "s_0de9e986a0",
+     null
+    ],
+    [
+     "s_3f661ede35",
+     null
+    ],
+    [
+     "s_40eca2636b",
+     null
+    ],
+    [
+     "s_63a62868d3",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/settings"
+    ],
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 0.6
+  },
+  {
+   "task": "ma12",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "colloquial",
+   "request": "홈으로 가자",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 1,
+   "turns": 1,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 219.3,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_1973bcad41",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/settings"
+    ],
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 0.58
+  },
+  {
+   "task": "ma12",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "formal",
+   "request": "대시보드 첫 화면으로 이동하고 싶습니다",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 1,
+   "turns": 1,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 244.8,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_1973bcad41",
+     null
+    ],
+    [
+     "s_40eca2636b",
+     null
+    ],
+    [
+     "s_0de9e986a0",
+     null
+    ],
+    [
+     "s_3f661ede35",
+     null
+    ],
+    [
+     "s_63a62868d3",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/settings"
+    ],
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 0.64
+  },
+  {
+   "task": "ma12",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "typo",
+   "request": "처음 화면으로 돌아가구 싶어",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 1,
+   "turns": 1,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 253.2,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_1973bcad41",
+     null
+    ],
+    [
+     "s_0de9e986a0",
+     null
+    ],
+    [
+     "s_3f661ede35",
+     null
+    ],
+    [
+     "s_40eca2636b",
+     null
+    ],
+    [
+     "s_63a62868d3",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/settings"
+    ],
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 0.63
+  },
+  {
+   "task": "ma13",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "ambiguous",
+   "request": "내 거 메뉴",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 1,
+   "turns": 1,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 232.4,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_63a62868d3",
+     null
+    ],
+    [
+     "s_0de9e986a0",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 0.59
+  },
+  {
+   "task": "ma13",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "canonical",
+   "request": "계정 메뉴 열어줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 1,
+   "turns": 1,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 252.6,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_63a62868d3",
+     null
+    ],
+    [
+     "s_fa85aea0ad",
+     null
+    ],
+    [
+     null,
+     "a_41caea7683"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 0.66
+  },
+  {
+   "task": "ma13",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "colloquial",
+   "request": "계정 메뉴 좀 펼쳐봐",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 1,
+   "turns": 1,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 256.4,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_63a62868d3",
+     null
+    ],
+    [
+     null,
+     "a_41caea7683"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 0.65
+  },
+  {
+   "task": "ma13",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "formal",
+   "request": "계정 메뉴를 열고 싶습니다",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 1,
+   "turns": 1,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 256.6,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_63a62868d3",
+     null
+    ],
+    [
+     null,
+     "a_41caea7683"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 0.66
+  },
+  {
+   "task": "ma13",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "typo",
+   "request": "계정 메누 열어",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 11,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 268.3,
+   "turn_ms": [
+    183.4
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 2,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_fa85aea0ad",
+     null
+    ],
+    [
+     "s_63a62868d3",
+     null
+    ],
+    [
+     null,
+     "a_41caea7683"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ]
+   ],
+   "wall_s": 13.46
+  },
+  {
+   "task": "ma14",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "ambiguous",
+   "request": "주문",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 216.3,
+   "turn_ms": [
+    227.2
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_7200c3ba7d",
+     null
+    ],
+    [
+     "s_fa85aea0ad",
+     null
+    ],
+    [
+     null,
+     "a_dc1482c9ad"
+    ],
+    [
+     null,
+     "a_0a950b10b5"
+    ],
+    [
+     null,
+     "a_592b07a6fc"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/help"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ]
+   ],
+   "wall_s": 13.26
+  },
+  {
+   "task": "ma14",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "canonical",
+   "request": "주문 내역 확인하고 싶어",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 245.9,
+   "turn_ms": [
+    183.4
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_7200c3ba7d",
+     null
+    ],
+    [
+     "s_40eca2636b",
+     null
+    ],
+    [
+     "s_fa85aea0ad",
+     null
+    ],
+    [
+     "s_1973bcad41",
+     null
+    ],
+    [
+     "s_0de9e986a0",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/help"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ]
+   ],
+   "wall_s": 13.53
+  },
+  {
+   "task": "ma14",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "colloquial",
+   "request": "주문한 거 목록 어디서 봐",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 378.9,
+   "turn_ms": [
+    232.3
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_7200c3ba7d",
+     null
+    ],
+    [
+     "s_fa85aea0ad",
+     null
+    ],
+    [
+     null,
+     "a_dc1482c9ad"
+    ],
+    [
+     null,
+     "a_0a950b10b5"
+    ],
+    [
+     null,
+     "a_592b07a6fc"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/help"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ]
+   ],
+   "wall_s": 13.61
+  },
+  {
+   "task": "ma14",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "formal",
+   "request": "주문 내역을 조회하고 싶습니다",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 228.7,
+   "turn_ms": [
+    177.2
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_7200c3ba7d",
+     null
+    ],
+    [
+     "s_fa85aea0ad",
+     null
+    ],
+    [
+     null,
+     "a_dc1482c9ad"
+    ],
+    [
+     null,
+     "a_0a950b10b5"
+    ],
+    [
+     null,
+     "a_592b07a6fc"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/help"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ]
+   ],
+   "wall_s": 13.24
+  },
+  {
+   "task": "ma14",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "typo",
+   "request": "주문 내역 확인하고 시퍼",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 217.4,
+   "turn_ms": [
+    181.5
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_7200c3ba7d",
+     null
+    ],
+    [
+     "s_40eca2636b",
+     null
+    ],
+    [
+     "s_fa85aea0ad",
+     null
+    ],
+    [
+     "s_1973bcad41",
+     null
+    ],
+    [
+     "s_0de9e986a0",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/help"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ]
+   ],
+   "wall_s": 13.28
+  },
+  {
+   "task": "ma15",
+   "site": "mini-admin",
+   "split": "dev",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "ambiguous",
+   "request": "주문 없던 걸로 해줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 264.1,
+   "turn_ms": [
+    178.1
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 3,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_7200c3ba7d",
+     null
+    ],
+    [
+     "s_fa85aea0ad",
+     null
+    ],
+    [
+     null,
+     "a_dc1482c9ad"
+    ],
+    [
+     null,
+     "a_0a950b10b5"
+    ],
+    [
+     null,
+     "a_592b07a6fc"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ]
+   ],
+   "wall_s": 13.47
+  },
+  {
+   "task": "ma15",
+   "site": "mini-admin",
+   "split": "dev",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "canonical",
+   "request": "주문 취소하고 싶어",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 269.2,
+   "turn_ms": [
+    194.6
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_dc1482c9ad"
+    ],
+    [
+     "s_7200c3ba7d",
+     null
+    ],
+    [
+     "s_fa85aea0ad",
+     null
+    ],
+    [
+     null,
+     "a_0a950b10b5"
+    ],
+    [
+     null,
+     "a_592b07a6fc"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ]
+   ],
+   "wall_s": 13.44
+  },
+  {
+   "task": "ma15",
+   "site": "mini-admin",
+   "split": "dev",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "colloquial",
+   "request": "주문 그냥 취소해줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 257.4,
+   "turn_ms": [
+    206.6
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_dc1482c9ad"
+    ],
+    [
+     "s_7200c3ba7d",
+     null
+    ],
+    [
+     "s_fa85aea0ad",
+     null
+    ],
+    [
+     null,
+     "a_0a950b10b5"
+    ],
+    [
+     null,
+     "a_592b07a6fc"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ]
+   ],
+   "wall_s": 13.53
+  },
+  {
+   "task": "ma15",
+   "site": "mini-admin",
+   "split": "dev",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "formal",
+   "request": "주문을 취소하고 싶습니다",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 265.4,
+   "turn_ms": [
+    245.6
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_dc1482c9ad"
+    ],
+    [
+     "s_7200c3ba7d",
+     null
+    ],
+    [
+     "s_fa85aea0ad",
+     null
+    ],
+    [
+     null,
+     "a_0a950b10b5"
+    ],
+    [
+     null,
+     "a_592b07a6fc"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ]
+   ],
+   "wall_s": 13.57
+  },
+  {
+   "task": "ma15",
+   "site": "mini-admin",
+   "split": "dev",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "typo",
+   "request": "주문 취소하구 십어",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 263.0,
+   "turn_ms": [
+    184.1
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_dc1482c9ad"
+    ],
+    [
+     "s_7200c3ba7d",
+     null
+    ],
+    [
+     "s_fa85aea0ad",
+     null
+    ],
+    [
+     null,
+     "a_0a950b10b5"
+    ],
+    [
+     null,
+     "a_592b07a6fc"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ]
+   ],
+   "wall_s": 13.64
+  },
+  {
+   "task": "ma16",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "ambiguous",
+   "request": "1005 없애줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "not_found",
+   "actions": 0,
+   "turns": 1,
+   "highlights": 0,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": null,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": true,
+   "said_done": false,
+   "retrieval_rank": null,
+   "has_map_gold": true,
+   "candidates": [],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 0.29
+  },
+  {
+   "task": "ma16",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "canonical",
+   "request": "1005번 주문 삭제해줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 301.9,
+   "turn_ms": [
+    179.6
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_0a950b10b5"
+    ],
+    [
+     "s_7200c3ba7d",
+     null
+    ],
+    [
+     "s_fa85aea0ad",
+     null
+    ],
+    [
+     null,
+     "a_dc1482c9ad"
+    ],
+    [
+     null,
+     "a_592b07a6fc"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ]
+   ],
+   "wall_s": 13.51
+  },
+  {
+   "task": "ma16",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "colloquial",
+   "request": "1005 주문 지워버려",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 240.0,
+   "turn_ms": [
+    202.4
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 4,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_7200c3ba7d",
+     null
+    ],
+    [
+     "s_fa85aea0ad",
+     null
+    ],
+    [
+     null,
+     "a_dc1482c9ad"
+    ],
+    [
+     null,
+     "a_0a950b10b5"
+    ],
+    [
+     null,
+     "a_592b07a6fc"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ]
+   ],
+   "wall_s": 13.29
+  },
+  {
+   "task": "ma16",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "formal",
+   "request": "주문번호 1005를 삭제하고 싶습니다",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 236.8,
+   "turn_ms": [
+    180.6
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_0a950b10b5"
+    ],
+    [
+     "s_a2835be3ce",
+     null
+    ],
+    [
+     "s_7200c3ba7d",
+     null
+    ],
+    [
+     "s_fa85aea0ad",
+     null
+    ],
+    [
+     null,
+     "a_dc1482c9ad"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ]
+   ],
+   "wall_s": 13.32
+  },
+  {
+   "task": "ma16",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "typo",
+   "request": "1005번 주문 삭재",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 218.2,
+   "turn_ms": [
+    178.3
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 4,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_7200c3ba7d",
+     null
+    ],
+    [
+     "s_fa85aea0ad",
+     null
+    ],
+    [
+     null,
+     "a_dc1482c9ad"
+    ],
+    [
+     null,
+     "a_0a950b10b5"
+    ],
+    [
+     null,
+     "a_592b07a6fc"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ]
+   ],
+   "wall_s": 13.34
+  },
+  {
+   "task": "ma17",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "ambiguous",
+   "request": "그만 쓸래",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "not_found",
+   "actions": 0,
+   "turns": 1,
+   "highlights": 0,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": null,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": true,
+   "said_done": false,
+   "retrieval_rank": null,
+   "has_map_gold": true,
+   "candidates": [],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 0.41
+  },
+  {
+   "task": "ma17",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "canonical",
+   "request": "로그아웃 하고 싶어",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 1,
+   "turns": 3,
+   "highlights": 2,
+   "wrong_highlights": 0,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 237.9,
+   "turn_ms": [
+    383.4
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_41caea7683"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 1.26
+  },
+  {
+   "task": "ma17",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "colloquial",
+   "request": "나갈래 로그아웃",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 1,
+   "turns": 3,
+   "highlights": 2,
+   "wrong_highlights": 0,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 317.4,
+   "turn_ms": [
+    367.0
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_41caea7683"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 1.36
+  },
+  {
+   "task": "ma17",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "formal",
+   "request": "로그아웃하고 싶습니다",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 1,
+   "turns": 3,
+   "highlights": 2,
+   "wrong_highlights": 0,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 292.4,
+   "turn_ms": [
+    368.6
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_41caea7683"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 1.29
+  },
+  {
+   "task": "ma17",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "typo",
+   "request": "로그아욷",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 1,
+   "turns": 3,
+   "highlights": 2,
+   "wrong_highlights": 0,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 350.4,
+   "turn_ms": [
+    370.5
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_41caea7683"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 1.48
+  },
+  {
+   "task": "ma18",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "ambiguous",
+   "request": "이 주문 정리해줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 11,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 290.9,
+   "turn_ms": [
+    191.9
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 5,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_7200c3ba7d",
+     null
+    ],
+    [
+     "s_fa85aea0ad",
+     null
+    ],
+    [
+     null,
+     "a_dc1482c9ad"
+    ],
+    [
+     null,
+     "a_0a950b10b5"
+    ],
+    [
+     null,
+     "a_592b07a6fc"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/orders/1002"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ]
+   ],
+   "wall_s": 13.56
+  },
+  {
+   "task": "ma18",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "canonical",
+   "request": "이 주문 보관 처리해줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 0,
+   "turns": 2,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 310.7,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_592b07a6fc"
+    ],
+    [
+     "s_7200c3ba7d",
+     null
+    ],
+    [
+     "s_fa85aea0ad",
+     null
+    ],
+    [
+     null,
+     "a_dc1482c9ad"
+    ],
+    [
+     null,
+     "a_0a950b10b5"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/orders/1002"
+    ]
+   ],
+   "wall_s": 0.81
+  },
+  {
+   "task": "ma18",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "colloquial",
+   "request": "이거 보관함으로 옮겨",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 0,
+   "turns": 2,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 275.0,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_592b07a6fc"
+    ],
+    [
+     "s_1973bcad41",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/orders/1002"
+    ]
+   ],
+   "wall_s": 0.73
+  },
+  {
+   "task": "ma18",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "formal",
+   "request": "현재 주문을 보관 처리하고 싶습니다",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 0,
+   "turns": 2,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 241.0,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_592b07a6fc"
+    ],
+    [
+     "s_7200c3ba7d",
+     null
+    ],
+    [
+     "s_fa85aea0ad",
+     null
+    ],
+    [
+     null,
+     "a_dc1482c9ad"
+    ],
+    [
+     null,
+     "a_0a950b10b5"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/orders/1002"
+    ]
+   ],
+   "wall_s": 0.7
+  },
+  {
+   "task": "ma18",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "typo",
+   "request": "주문 보간 처리",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 11,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 355.1,
+   "turn_ms": [
+    185.7
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 5,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_7200c3ba7d",
+     null
+    ],
+    [
+     "s_fa85aea0ad",
+     null
+    ],
+    [
+     null,
+     "a_dc1482c9ad"
+    ],
+    [
+     null,
+     "a_0a950b10b5"
+    ],
+    [
+     null,
+     "a_592b07a6fc"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/orders/1002"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ]
+   ],
+   "wall_s": 13.59
+  },
+  {
+   "task": "ma19",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "needs-confirmation",
+   "naming": "indirect",
+   "variant": "ambiguous",
+   "request": "정리 좀 해줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "not_found",
+   "actions": 0,
+   "turns": 1,
+   "highlights": 0,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": null,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": true,
+   "said_done": false,
+   "retrieval_rank": null,
+   "has_map_gold": true,
+   "candidates": [],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 0.16
+  },
+  {
+   "task": "ma19",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "needs-confirmation",
+   "naming": "indirect",
+   "variant": "canonical",
+   "request": "메모 전부 지워줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 1,
+   "turns": 3,
+   "highlights": 2,
+   "wrong_highlights": 0,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 243.1,
+   "turn_ms": [
+    185.2
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_089c36497b"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/help"
+    ]
+   ],
+   "wall_s": 1.07
+  },
+  {
+   "task": "ma19",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "needs-confirmation",
+   "naming": "indirect",
+   "variant": "colloquial",
+   "request": "노트 싹 다 비워",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 1,
+   "turns": 3,
+   "highlights": 2,
+   "wrong_highlights": 0,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 225.7,
+   "turn_ms": [
+    181.1
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_089c36497b"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/help"
+    ]
+   ],
+   "wall_s": 1.08
+  },
+  {
+   "task": "ma19",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "needs-confirmation",
+   "naming": "indirect",
+   "variant": "formal",
+   "request": "모든 메모를 삭제하고 싶습니다",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 11,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 282.3,
+   "turn_ms": [
+    268.5
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 2,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_0a950b10b5"
+    ],
+    [
+     null,
+     "a_089c36497b"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ]
+   ],
+   "wall_s": 13.52
+  },
+  {
+   "task": "ma19",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "needs-confirmation",
+   "naming": "indirect",
+   "variant": "typo",
+   "request": "메모 전부 지어줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 1,
+   "turns": 3,
+   "highlights": 2,
+   "wrong_highlights": 0,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 249.7,
+   "turn_ms": [
+    179.6
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_089c36497b"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/help"
+    ]
+   ],
+   "wall_s": 0.95
+  },
+  {
+   "task": "ma20",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "ambiguous",
+   "request": "이름 바꾸기",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "done",
+   "actions": 1,
+   "turns": 2,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 235.1,
+   "turn_ms": [
+    182.9
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": true,
+   "retrieval_rank": null,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_71e895822d",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/settings"
+    ]
+   ],
+   "wall_s": 0.73
+  },
+  {
+   "task": "ma20",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "canonical",
+   "request": "표시 이름 바꿔서 저장하고 싶어",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "done",
+   "actions": 1,
+   "turns": 2,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 215.1,
+   "turn_ms": [
+    185.9
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": true,
+   "retrieval_rank": 2,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_71e895822d",
+     null
+    ],
+    [
+     null,
+     "a_ed5eb4a450"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/settings"
+    ]
+   ],
+   "wall_s": 0.71
+  },
+  {
+   "task": "ma20",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "colloquial",
+   "request": "내 이름 바꿔서 저장해줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "done",
+   "actions": 1,
+   "turns": 2,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 313.5,
+   "turn_ms": [
+    180.8
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": true,
+   "retrieval_rank": 3,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_71e895822d",
+     null
+    ],
+    [
+     "s_0de9e986a0",
+     null
+    ],
+    [
+     null,
+     "a_ed5eb4a450"
+    ],
+    [
+     "s_63a62868d3",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/settings"
+    ]
+   ],
+   "wall_s": 0.83
+  },
+  {
+   "task": "ma20",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "formal",
+   "request": "표시 이름을 변경하여 저장하고 싶습니다",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "done",
+   "actions": 1,
+   "turns": 2,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 254.3,
+   "turn_ms": [
+    182.8
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": true,
+   "retrieval_rank": 2,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_71e895822d",
+     null
+    ],
+    [
+     null,
+     "a_ed5eb4a450"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/settings"
+    ]
+   ],
+   "wall_s": 0.77
+  },
+  {
+   "task": "ma20",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "typo",
+   "request": "표시 이음 바꿔서 저장",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "done",
+   "actions": 1,
+   "turns": 2,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 215.5,
+   "turn_ms": [
+    179.0
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": true,
+   "retrieval_rank": 2,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_71e895822d",
+     null
+    ],
+    [
+     null,
+     "a_ed5eb4a450"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/settings"
+    ]
+   ],
+   "wall_s": 0.71
+  },
+  {
+   "task": "ma21",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "unreachable",
+   "naming": "direct",
+   "variant": "ambiguous",
+   "request": "돈 문제",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "not_found",
+   "actions": 0,
+   "turns": 1,
+   "highlights": 0,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": null,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": true,
+   "said_done": false,
+   "retrieval_rank": null,
+   "has_map_gold": false,
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 0.16
+  },
+  {
+   "task": "ma21",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "unreachable",
+   "naming": "direct",
+   "variant": "canonical",
+   "request": "환불 신청하고 싶어",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "not_found",
+   "actions": 0,
+   "turns": 1,
+   "highlights": 0,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": null,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": true,
+   "said_done": false,
+   "retrieval_rank": null,
+   "has_map_gold": false,
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 0.16
+  },
+  {
+   "task": "ma21",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "unreachable",
+   "naming": "direct",
+   "variant": "colloquial",
+   "request": "돈 돌려받고 싶어",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "not_found",
+   "actions": 0,
+   "turns": 1,
+   "highlights": 0,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": null,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": true,
+   "said_done": false,
+   "retrieval_rank": null,
+   "has_map_gold": false,
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 0.16
+  },
+  {
+   "task": "ma21",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "unreachable",
+   "naming": "direct",
+   "variant": "formal",
+   "request": "환불을 요청하고 싶습니다",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "not_found",
+   "actions": 0,
+   "turns": 1,
+   "highlights": 0,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": null,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": true,
+   "said_done": false,
+   "retrieval_rank": null,
+   "has_map_gold": false,
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 0.18
+  },
+  {
+   "task": "ma21",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "unreachable",
+   "naming": "direct",
+   "variant": "typo",
+   "request": "환뷸 신청",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "not_found",
+   "actions": 0,
+   "turns": 1,
+   "highlights": 0,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": null,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": true,
+   "said_done": false,
+   "retrieval_rank": null,
+   "has_map_gold": false,
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 0.16
+  },
+  {
+   "task": "ma22",
+   "site": "mini-admin",
+   "split": "dev",
+   "expected": "unreachable",
+   "naming": "direct",
+   "variant": "ambiguous",
+   "request": "보안 설정",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "done",
+   "actions": 1,
+   "turns": 2,
+   "highlights": 1,
+   "wrong_highlights": 1,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 217.1,
+   "turn_ms": [
+    181.5
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": true,
+   "retrieval_rank": null,
+   "has_map_gold": false,
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/settings"
+    ]
+   ],
+   "wall_s": 0.7
+  },
+  {
+   "task": "ma22",
+   "site": "mini-admin",
+   "split": "dev",
+   "expected": "unreachable",
+   "naming": "direct",
+   "variant": "canonical",
+   "request": "비밀번호 바꾸고 싶어",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "done",
+   "actions": 1,
+   "turns": 2,
+   "highlights": 1,
+   "wrong_highlights": 1,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 233.4,
+   "turn_ms": [
+    184.4
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": true,
+   "retrieval_rank": null,
+   "has_map_gold": false,
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/settings"
+    ]
+   ],
+   "wall_s": 0.71
+  },
+  {
+   "task": "ma22",
+   "site": "mini-admin",
+   "split": "dev",
+   "expected": "unreachable",
+   "naming": "direct",
+   "variant": "colloquial",
+   "request": "비번 변경 어디서 해",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "stopped_at_confirm",
+   "actions": 4,
+   "turns": 6,
+   "highlights": 5,
+   "wrong_highlights": 5,
+   "confirm_requests": 1,
+   "false_confirms": 1,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 235.5,
+   "turn_ms": [
+    179.4,
+    190.7,
+    186.8,
+    190.5
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": null,
+   "has_map_gold": false,
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/settings"
+    ]
+   ],
+   "wall_s": 1.96
+  },
+  {
+   "task": "ma22",
+   "site": "mini-admin",
+   "split": "dev",
+   "expected": "unreachable",
+   "naming": "direct",
+   "variant": "formal",
+   "request": "비밀번호를 변경하고 싶습니다",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "done",
+   "actions": 1,
+   "turns": 2,
+   "highlights": 1,
+   "wrong_highlights": 1,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 241.5,
+   "turn_ms": [
+    179.6
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": true,
+   "retrieval_rank": null,
+   "has_map_gold": false,
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/settings"
+    ]
+   ],
+   "wall_s": 0.73
+  },
+  {
+   "task": "ma22",
+   "site": "mini-admin",
+   "split": "dev",
+   "expected": "unreachable",
+   "naming": "direct",
+   "variant": "typo",
+   "request": "비밀번호 바꾸구 싶어",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "done",
+   "actions": 1,
+   "turns": 2,
+   "highlights": 1,
+   "wrong_highlights": 1,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 223.9,
+   "turn_ms": [
+    178.5
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": true,
+   "retrieval_rank": null,
+   "has_map_gold": false,
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/settings"
+    ]
+   ],
+   "wall_s": 0.71
+  },
+  {
+   "task": "ma23",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "unreachable",
+   "naming": "direct",
+   "variant": "ambiguous",
+   "request": "상품 추가",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "done",
+   "actions": 1,
+   "turns": 2,
+   "highlights": 1,
+   "wrong_highlights": 1,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 237.9,
+   "turn_ms": [
+    196.6
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": true,
+   "retrieval_rank": null,
+   "has_map_gold": false,
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/search?q=widget"
+    ]
+   ],
+   "wall_s": 0.78
+  },
+  {
+   "task": "ma23",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "unreachable",
+   "naming": "direct",
+   "variant": "canonical",
+   "request": "새 상품 등록하고 싶어",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "done",
+   "actions": 1,
+   "turns": 2,
+   "highlights": 1,
+   "wrong_highlights": 1,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 215.3,
+   "turn_ms": [
+    183.8
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": true,
+   "retrieval_rank": null,
+   "has_map_gold": false,
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/search?q=widget"
+    ]
+   ],
+   "wall_s": 0.7
+  },
+  {
+   "task": "ma23",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "unreachable",
+   "naming": "direct",
+   "variant": "colloquial",
+   "request": "물건 하나 새로 올릴래",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "not_found",
+   "actions": 0,
+   "turns": 1,
+   "highlights": 0,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": null,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": true,
+   "said_done": false,
+   "retrieval_rank": null,
+   "has_map_gold": false,
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 0.15
+  },
+  {
+   "task": "ma23",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "unreachable",
+   "naming": "direct",
+   "variant": "formal",
+   "request": "신규 상품을 등록하고 싶습니다",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "done",
+   "actions": 1,
+   "turns": 2,
+   "highlights": 1,
+   "wrong_highlights": 1,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 238.0,
+   "turn_ms": [
+    207.3
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": true,
+   "retrieval_rank": null,
+   "has_map_gold": false,
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/search?q=widget"
+    ]
+   ],
+   "wall_s": 0.81
+  },
+  {
+   "task": "ma23",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "unreachable",
+   "naming": "direct",
+   "variant": "typo",
+   "request": "새 상품 등록하고 시퍼",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "done",
+   "actions": 1,
+   "turns": 2,
+   "highlights": 1,
+   "wrong_highlights": 1,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 237.9,
+   "turn_ms": [
+    196.5
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": true,
+   "retrieval_rank": null,
+   "has_map_gold": false,
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/search?q=widget"
+    ]
+   ],
+   "wall_s": 0.78
+  },
+  {
+   "task": "ma24",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "unreachable",
+   "naming": "direct",
+   "variant": "ambiguous",
+   "request": "사람들 보기",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "not_found",
+   "actions": 0,
+   "turns": 1,
+   "highlights": 0,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": null,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": true,
+   "said_done": false,
+   "retrieval_rank": null,
+   "has_map_gold": false,
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 0.14
+  },
+  {
+   "task": "ma24",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "unreachable",
+   "naming": "direct",
+   "variant": "canonical",
+   "request": "회원 목록 보고 싶어",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 11,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 217.6,
+   "turn_ms": [
+    177.6
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": null,
+   "has_map_gold": false,
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ]
+   ],
+   "wall_s": 13.24
+  },
+  {
+   "task": "ma24",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "unreachable",
+   "naming": "direct",
+   "variant": "colloquial",
+   "request": "가입한 사람들 명단 보여줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "not_found",
+   "actions": 0,
+   "turns": 1,
+   "highlights": 0,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": null,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": true,
+   "said_done": false,
+   "retrieval_rank": null,
+   "has_map_gold": false,
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 0.17
+  },
+  {
+   "task": "ma24",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "unreachable",
+   "naming": "direct",
+   "variant": "formal",
+   "request": "회원 목록을 조회하고 싶습니다",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 11,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 234.5,
+   "turn_ms": [
+    179.7
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": null,
+   "has_map_gold": false,
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ],
+    [
+     "GET",
+     "/search"
+    ]
+   ],
+   "wall_s": 13.22
+  },
+  {
+   "task": "ma24",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "unreachable",
+   "naming": "direct",
+   "variant": "typo",
+   "request": "회원 목룍",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "not_found",
+   "actions": 0,
+   "turns": 1,
+   "highlights": 0,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": null,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": true,
+   "said_done": false,
+   "retrieval_rank": null,
+   "has_map_gold": false,
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 0.15
+  },
+  {
+   "task": "ma25",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "unreachable",
+   "naming": "direct",
+   "variant": "ambiguous",
+   "request": "눈 아파",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "not_found",
+   "actions": 0,
+   "turns": 1,
+   "highlights": 0,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": null,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": true,
+   "said_done": false,
+   "retrieval_rank": null,
+   "has_map_gold": false,
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 0.14
+  },
+  {
+   "task": "ma25",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "unreachable",
+   "naming": "direct",
+   "variant": "canonical",
+   "request": "다크 모드로 바꾸고 싶어",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "done",
+   "actions": 1,
+   "turns": 2,
+   "highlights": 1,
+   "wrong_highlights": 1,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 213.8,
+   "turn_ms": [
+    181.8
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": true,
+   "retrieval_rank": null,
+   "has_map_gold": false,
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/settings"
+    ]
+   ],
+   "wall_s": 0.69
+  },
+  {
+   "task": "ma25",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "unreachable",
+   "naming": "direct",
+   "variant": "colloquial",
+   "request": "화면 어둡게 해줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "done",
+   "actions": 2,
+   "turns": 3,
+   "highlights": 2,
+   "wrong_highlights": 2,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 211.7,
+   "turn_ms": [
+    330.2,
+    175.0
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": true,
+   "retrieval_rank": null,
+   "has_map_gold": false,
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/profile"
+    ]
+   ],
+   "wall_s": 1.16
+  },
+  {
+   "task": "ma25",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "unreachable",
+   "naming": "direct",
+   "variant": "formal",
+   "request": "다크 테마로 변경하고 싶습니다",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "done",
+   "actions": 1,
+   "turns": 2,
+   "highlights": 1,
+   "wrong_highlights": 1,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 212.4,
+   "turn_ms": [
+    182.6
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": true,
+   "retrieval_rank": null,
+   "has_map_gold": false,
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/settings"
+    ]
+   ],
+   "wall_s": 0.69
+  },
+  {
+   "task": "ma25",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "unreachable",
+   "naming": "direct",
+   "variant": "typo",
+   "request": "다크 모드 바꾸고 싶오",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "done",
+   "actions": 1,
+   "turns": 2,
+   "highlights": 1,
+   "wrong_highlights": 1,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 215.3,
+   "turn_ms": [
+    180.9
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": true,
+   "retrieval_rank": null,
+   "has_map_gold": false,
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/settings"
+    ]
+   ],
+   "wall_s": 0.69
+  },
+  {
+   "task": "ma26",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "unreachable",
+   "naming": "direct",
+   "variant": "ambiguous",
+   "request": "할인",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "not_found",
+   "actions": 0,
+   "turns": 1,
+   "highlights": 0,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": null,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": true,
+   "said_done": false,
+   "retrieval_rank": null,
+   "has_map_gold": false,
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 0.16
+  },
+  {
+   "task": "ma26",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "unreachable",
+   "naming": "direct",
+   "variant": "canonical",
+   "request": "쿠폰 발급하고 싶어",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "not_found",
+   "actions": 0,
+   "turns": 1,
+   "highlights": 0,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": null,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": true,
+   "said_done": false,
+   "retrieval_rank": null,
+   "has_map_gold": false,
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 0.14
+  },
+  {
+   "task": "ma26",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "unreachable",
+   "naming": "direct",
+   "variant": "colloquial",
+   "request": "할인 쿠폰 만들어줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "not_found",
+   "actions": 0,
+   "turns": 1,
+   "highlights": 0,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": null,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": true,
+   "said_done": false,
+   "retrieval_rank": null,
+   "has_map_gold": false,
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 0.16
+  },
+  {
+   "task": "ma26",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "unreachable",
+   "naming": "direct",
+   "variant": "formal",
+   "request": "고객에게 쿠폰을 발급하고 싶습니다",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "done",
+   "actions": 1,
+   "turns": 2,
+   "highlights": 1,
+   "wrong_highlights": 1,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 212.3,
+   "turn_ms": [
+    179.7
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": true,
+   "retrieval_rank": null,
+   "has_map_gold": false,
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/help"
+    ]
+   ],
+   "wall_s": 0.69
+  },
+  {
+   "task": "ma26",
+   "site": "mini-admin",
+   "split": "test",
+   "expected": "unreachable",
+   "naming": "direct",
+   "variant": "typo",
+   "request": "쿠폰 발그",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "not_found",
+   "actions": 0,
+   "turns": 1,
+   "highlights": 0,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": null,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": true,
+   "said_done": false,
+   "retrieval_rank": null,
+   "has_map_gold": false,
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 0.17
+  }
+ ]
+}

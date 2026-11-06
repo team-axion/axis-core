@@ -20,6 +20,7 @@ VALUE_KO = {"search_query": "검색어", "free_text": "내용", "number": "숫�
 
 WARN_IRREVERSIBLE = "이 단계는 되돌릴 수 없어요. 누르면 바로 처리되고 취소할 방법이 없을 수 있어요."
 WARN_UNKNOWN = "이 버튼을 누르면 어떤 일이 일어나는지 지도에 기록이 없어요. 화면 안내를 잘 읽고 누르세요."
+WARN_SUBMIT = "이 버튼은 적은 내용을 사이트로 보내요. 보낸 뒤 어떻게 되는지 지도에 기록이 없어서, 한 번 보내면 되돌리지 못할 수 있어요."
 # 위젯 data-lang="en"용. 수동 라벨(hint, 후보 문구)은 지도에 한국어로만 있어서 그대로 둔다
 ROLE_EN = {"link": "link", "button": "button", "tab": "tab", "menuitem": "menu item", "checkbox": "checkbox",
            "radio": "option", "combobox": "drop-down", "textbox": "text box", "searchbox": "search box",
@@ -27,7 +28,17 @@ ROLE_EN = {"link": "link", "button": "button", "tab": "tab", "menuitem": "menu i
 VALUE_EN = {"search_query": "a search term", "free_text": "the text", "number": "a number", "email": "an email address",
             "date": "a date", "password": "a password", "enum": "a value", "item": "an item"}
 WARN_EN = {WARN_IRREVERSIBLE: "This step cannot be undone. It takes effect as soon as you press it, and there may be no way to cancel.",
-           WARN_UNKNOWN: "The map has no record of what this button does. Read the page carefully before pressing it."}
+           WARN_UNKNOWN: "The map has no record of what this button does. Read the page carefully before pressing it.",
+           WARN_SUBMIT: "This button sends what you typed to the site. The map has no record of what happens next, so it may not be possible to undo."}
+
+
+def unknown_submit(a) -> bool:
+    """결과를 모르는 폼 제출: 빌더가 안 눌러 본(dst 모름, risk unknown) submit 행동. 검색 폼(role=search 안)은 빼고.
+    폼은 서버 상태를 바꿀 수 있으니(댓글 올리기, 가입, 문의 보내기) 되돌릴 수 없다고 보고 확인을 받는다(되돌릴 수 있다는 근거가 생길 때까지).
+    리뷰 전 shop 'Post comment'(not_executed_budget)가 확인 없이 테두리로 나와 사용자가 눌러 버렸다(docs/eval.md §7)."""
+    loc = a.locator
+    in_search = bool(loc and (loc.role == "searchbox" or any(w.role == "search" for w in loc.within)))
+    return a.kind == "submit" and a.risk.irreversible == "unknown" and a.dst_state is None and not in_search
 
 
 def _josa(word: str, a: str, b: str) -> str:
@@ -86,13 +97,15 @@ def step_payload(sm: "SiteMap", s, i: int, lang: str = "ko") -> dict:
         # 'Order 2021'처럼 빌드 때 본 인스턴스 이름이면 힌트로 안 씀(어떤 행인지는 사용자가 고름)
         if any(ch.isdigit() for ch in slot_hint):
             slot_hint = None
-    warn = WARN_IRREVERSIBLE if s.irreversible == "yes" else WARN_UNKNOWN if (s.irreversible == "unknown" and a.dst_state is None) else None
-    # 확인 창: 비가역이거나, 위험 이름/POST라서 빌더가 일부러 안 누른 행동(risk unknown이어도, rev3 post_navigation 포함).
-    # 예산 때문에 안 누른 링크는 아님
+    submit_unk = unknown_submit(a)
+    warn = (WARN_IRREVERSIBLE if s.irreversible == "yes" else WARN_SUBMIT if submit_unk
+            else WARN_UNKNOWN if (s.irreversible == "unknown" and a.dst_state is None) else None)
+    # 확인 창: 비가역이거나, 위험 이름/POST라서 빌더가 일부러 안 누른 행동(risk unknown이어도, rev3 post_navigation 포함),
+    # 또는 결과를 모르는 폼 제출(unknown_submit). 예산 때문에 안 누른 링크는 아님
     if lang == "en" and warn:
         warn = WARN_EN[warn]
-    confirm = s.irreversible == "yes" or (s.irreversible == "unknown"
-                                          and a.dst_unknown_reason in ("not_executed_risky", "post_navigation"))
+    confirm = s.irreversible == "yes" or submit_unk or (s.irreversible == "unknown"
+                                                        and a.dst_unknown_reason in ("not_executed_risky", "post_navigation"))
     return {
         "idx": i, "action_id": a.action_id, "kind": a.kind, "src": s.src, "dst": s.dst,
         "irreversible": s.irreversible, "confirm": confirm, "prereq": s.prereq, "in_place": a.in_place,
