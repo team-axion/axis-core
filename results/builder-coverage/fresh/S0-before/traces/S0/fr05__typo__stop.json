@@ -1,0 +1,103 @@
+{
+ "task": "fr05",
+ "site": "riverside-lib",
+ "split": "fresh",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "typo",
+ "request": "한번에 책 몇권까지 빌릴수있어?",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 2,
+ "turns": 4,
+ "highlights": 2,
+ "wrong_highlights": 2,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v2",
+ "first_ms": 228.4,
+ "turn_ms": [
+  181.0,
+  180.3
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 228.4,
+   "url": "/events",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "Riverside Public Library"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "pick",
+   "sys_ms": 0.0,
+   "url": "/",
+   "note": "",
+   "picked": "The Quiet River"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "The Quiet River"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 0.0,
+   "url": "/catalog/item/101",
+   "note": ""
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/events"
+  ],
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/catalog/item/101"
+  ]
+ ],
+ "wall_s": 1.25
+}
