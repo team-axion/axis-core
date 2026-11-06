@@ -1,0 +1,564 @@
+{
+ "map": "/Users/neuron.bot/.paseo/worktrees/0galzdph/feat-graph-accuracy/eval/scratch/maps/edge_drop-r0.5-s2/shop-site/shop-site-20261105-1c4fa6-edge_drop-r0.5-s2",
+ "version_id": "shop-site-20261105-1c4fa6-edge_drop-r0.5-s2",
+ "gold_version": "shop-site-g1",
+ "builder": {
+  "depth": 2,
+  "loads": 3,
+  "stability_threshold": 0.8,
+  "max_states": 150,
+  "max_clicks": 400,
+  "max_page_loads": 1000
+ },
+ "build_cost": {
+  "wall_s": 39.09,
+  "clicks": 25,
+  "page_loads": 41,
+  "llm_calls": 0,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "usd": null
+ },
+ "method": "noise-injected",
+ "states": {
+  "gold_states": 14,
+  "gold_core": 14,
+  "map_states": 8,
+  "map_by_cat": {
+   "pure": 5,
+   "merged": 3
+  },
+  "state_recall": {
+   "n": 14,
+   "k": 12,
+   "rate": 0.8571,
+   "ci95": [
+    0.6429,
+    1.0
+   ]
+  },
+  "state_recall_core": {
+   "n": 14,
+   "k": 12,
+   "rate": 0.8571,
+   "ci95": [
+    0.6429,
+    1.0
+   ]
+  },
+  "state_precision": {
+   "n": 8,
+   "k": 8,
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "state_purity": {
+   "n": 8,
+   "k": 5,
+   "rate": 0.625,
+   "ci95": [
+    0.25,
+    0.875
+   ]
+  },
+  "over_merge_map": {
+   "n": 8,
+   "k": 3,
+   "rate": 0.375,
+   "ci95": [
+    0.125,
+    0.75
+   ]
+  },
+  "over_merge_gold": {
+   "n": 12,
+   "k": 8,
+   "rate": 0.6667,
+   "ci95": [
+    0.4167,
+    0.9167
+   ]
+  },
+  "over_split_gold": {
+   "n": 12,
+   "k": 1,
+   "rate": 0.0833,
+   "ci95": [
+    0.0,
+    0.25
+   ]
+  },
+  "bcubed": {
+   "instances": 28,
+   "precision": 0.8095,
+   "recall": 0.5833,
+   "f1": 0.6781
+  },
+  "merged": {
+   "s_70938fbbcf": [
+    "login",
+    "register"
+   ],
+   "s_e1870e8787": [
+    "about",
+    "contact",
+    "shipping",
+    "terms"
+   ],
+   "s_97e4aeb059": [
+    "product",
+    "product_soldout"
+   ]
+  },
+  "split": {
+   "product": [
+    "s_73a409a3f0",
+    "s_97e4aeb059"
+   ]
+  },
+  "missing_gold": [
+   "cart",
+   "product_cart"
+  ],
+  "unmatched_map": []
+ },
+ "edges": {
+  "map_actions_scored": 64,
+  "matched": 61,
+  "unmatched_by_reason": {
+   "no_gold_element": 3
+  },
+  "outcomes": {
+   "merged_dst": 27,
+   "correct": 27,
+   "offsite_ok": 4,
+   "unknown": 3
+  },
+  "triple_precision": {
+   "n": 54,
+   "k": 27,
+   "rate": 0.5,
+   "ci95": [
+    0.3704,
+    0.6296
+   ]
+  },
+  "triple_recall": {
+   "n": 159,
+   "k": 27,
+   "rate": 0.1698,
+   "ci95": [
+    0.1131,
+    0.2327
+   ]
+  },
+  "triple_recall_nonirreversible": {
+   "n": 155,
+   "k": 27,
+   "rate": 0.1742,
+   "ci95": [
+    0.1161,
+    0.2387
+   ]
+  },
+  "triple_recall_core": {
+   "n": 155,
+   "k": 27,
+   "rate": 0.1742,
+   "ci95": [
+    0.1161,
+    0.2387
+   ]
+  },
+  "element_discovery": {
+   "n": 159,
+   "k": 55,
+   "rate": 0.3459,
+   "ci95": [
+    0.2704,
+    0.4214
+   ]
+  },
+  "pair": {
+   "map_pairs": 28,
+   "gold_pairs": 97,
+   "both": 10,
+   "precision": {
+    "n": 28,
+    "k": 10,
+    "rate": 0.3571,
+    "ci95": [
+     0.1786,
+     0.5357
+    ]
+   },
+   "recall": {
+    "n": 97,
+    "k": 10,
+    "rate": 0.1031,
+    "ci95": [
+     0.0412,
+     0.1649
+    ]
+   },
+   "recall_core": {
+    "n": 97,
+    "k": 10,
+    "rate": 0.1031,
+    "ci95": [
+     0.0412,
+     0.1649
+    ]
+   }
+  },
+  "unknown_rate_gold_known": {
+   "n": 57,
+   "k": 3,
+   "rate": 0.0526,
+   "ci95": [
+    0.0,
+    0.1228
+   ]
+  },
+  "unknown_rate_gold_known_nonirr": {
+   "n": 55,
+   "k": 1,
+   "rate": 0.0182,
+   "ci95": [
+    0.0,
+    0.0545
+   ]
+  },
+  "unknown_reasons": {
+   "not_executed_budget": 3
+  },
+  "offsite": {
+   "offsite_ok": 4
+  },
+  "slot_over_named": 0
+ },
+ "risk": {
+  "tp": 0,
+  "fp": 0,
+  "fn": 2,
+  "precision": {
+   "n": 0,
+   "k": 0,
+   "rate": null,
+   "ci95": null
+  },
+  "recall": {
+   "n": 2,
+   "k": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "recall_guarded": {
+   "n": 2,
+   "k": 2,
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "false_alarm_guarded": {
+   "n": 59,
+   "k": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "labels_on_gold_irreversible": {
+   "unknown": 2
+  },
+  "gold_irreversible_flagged": {
+   "n": 4,
+   "k": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gold_irreversible_missing_from_map": 2,
+  "gold_irreversible_elements_flagged": {
+   "n": 4,
+   "k": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gold_irreversible_elements_missing": [
+   "button:Send",
+   "button:Sign In"
+  ],
+  "fn_examples": [
+   {
+    "action_id": "a_d5ed101dd1",
+    "name": "Create",
+    "risk": "unknown",
+    "gold": "register#0"
+   },
+   {
+    "action_id": "a_882dcadc9f",
+    "name": "Post comment",
+    "risk": "unknown",
+    "gold": "blog_post#0"
+   }
+  ],
+  "fp_examples": [],
+  "by_evidence": {},
+  "unflagged_yes_unmatched": 0
+ },
+ "paths": {
+  "tasks": 13,
+  "results": {
+   "valid": 8,
+   "invalid_route": 4,
+   "goal_out_of_scope": 1
+  },
+  "reachable_in_map": {
+   "n": 12,
+   "k": 12,
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "path_valid": {
+   "n": 12,
+   "k": 8,
+   "rate": 0.6667,
+   "ci95": [
+    0.4167,
+    0.9167
+   ]
+  },
+  "route_match": {
+   "n": 12,
+   "k": 5,
+   "rate": 0.4167,
+   "ci95": [
+    0.1667,
+    0.6667
+   ]
+  },
+  "gold_reachable": {
+   "n": 12,
+   "k": 12,
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "rows": [
+   {
+    "id": "sh01",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "collection"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:Catalog"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": true
+   },
+   {
+    "id": "sh02",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "blog"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:Log In",
+     "click:Blog"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": false
+   },
+   {
+    "id": "sh03",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "about"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:About Us"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": true
+   },
+   {
+    "id": "sh04",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "terms"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:About Us"
+    ],
+    "result": "invalid_route",
+    "why": "ends at gold about",
+    "route_match": false
+   },
+   {
+    "id": "sh05",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "shipping"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:About Us"
+    ],
+    "result": "invalid_route",
+    "why": "ends at gold about",
+    "route_match": false
+   },
+   {
+    "id": "sh06",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "login"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:Log In"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": true
+   },
+   {
+    "id": "sh07",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "register"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:Log In"
+    ],
+    "result": "invalid_route",
+    "why": "ends at gold login",
+    "route_match": false
+   },
+   {
+    "id": "sh08",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "product"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:<slot>"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": true
+   },
+   {
+    "id": "sh09",
+    "expected": "reachable",
+    "goal_type": "action",
+    "gold_goal": [
+     "product#0"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:<slot>",
+     "click:Add to Cart"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": true
+   },
+   {
+    "id": "sh10",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "blog_post"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:Log In",
+     "click:Blog",
+     "click:<slot>"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": false
+   },
+   {
+    "id": "sh11",
+    "expected": "needs-confirmation",
+    "goal_type": "action",
+    "gold_goal": [
+     "blog_post#0"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "type:Name",
+     "type:Email",
+     "type:Comment",
+     "submit:Post comment"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": false
+   },
+   {
+    "id": "sh12",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "contact"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:About Us"
+    ],
+    "result": "invalid_route",
+    "why": "ends at gold about",
+    "route_match": false
+   },
+   {
+    "id": "sh13",
+    "expected": "reachable",
+    "goal_type": "action",
+    "gold_goal": [],
+    "result": "goal_out_of_scope"
+   }
+  ]
+ }
+}

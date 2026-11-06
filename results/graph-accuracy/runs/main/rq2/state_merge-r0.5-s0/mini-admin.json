@@ -1,0 +1,616 @@
+{
+ "map": "/Users/neuron.bot/.paseo/worktrees/0galzdph/feat-graph-accuracy/eval/scratch/maps/state_merge-r0.5-s0/mini-admin/mini-admin-20261029-d00a70-rev3-state_merge-r0.5-s0",
+ "version_id": "mini-admin-20261029-d00a70-rev3-state_merge-r0.5-s0",
+ "gold_version": "mini-admin-g1",
+ "builder": {
+  "depth": null,
+  "loads": null,
+  "stability_threshold": null,
+  "max_states": null,
+  "max_clicks": null,
+  "max_page_loads": null
+ },
+ "build_cost": {
+  "wall_s": 0.0,
+  "clicks": 0,
+  "page_loads": 0,
+  "llm_calls": 0,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "usd": null
+ },
+ "method": "noise-injected",
+ "states": {
+  "gold_states": 22,
+  "gold_core": 12,
+  "map_states": 7,
+  "map_by_cat": {
+   "pure": 7
+  },
+  "state_recall": {
+   "n": 22,
+   "k": 7,
+   "rate": 0.3182,
+   "ci95": [
+    0.1364,
+    0.5
+   ]
+  },
+  "state_recall_core": {
+   "n": 12,
+   "k": 7,
+   "rate": 0.5833,
+   "ci95": [
+    0.3333,
+    0.8333
+   ]
+  },
+  "state_precision": {
+   "n": 7,
+   "k": 7,
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "state_purity": {
+   "n": 7,
+   "k": 7,
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "over_merge_map": {
+   "n": 7,
+   "k": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "over_merge_gold": {
+   "n": 7,
+   "k": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "over_split_gold": {
+   "n": 7,
+   "k": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "bcubed": {
+   "instances": 34,
+   "precision": 1.0,
+   "recall": 0.6618,
+   "f1": 0.7965
+  },
+  "merged": {},
+  "split": {},
+  "missing_gold": [
+   "about+acct",
+   "dashboard+acct",
+   "dashboard+filters",
+   "help+acct",
+   "order",
+   "order+acct",
+   "orders",
+   "orders+acct",
+   "profile",
+   "profile+acct",
+   "search+acct",
+   "search_results+acct",
+   "settings+acct",
+   "status",
+   "status+acct"
+  ],
+  "unmatched_map": []
+ },
+ "edges": {
+  "map_actions_scored": 94,
+  "matched": 89,
+  "unmatched_by_reason": {
+   "no_gold_element": 5
+  },
+  "outcomes": {
+   "correct": 55,
+   "offsite_ok": 7,
+   "unknown": 16,
+   "wrong_dst": 9,
+   "combo": 2
+  },
+  "triple_precision": {
+   "n": 64,
+   "k": 55,
+   "rate": 0.8594,
+   "ci95": [
+    0.7656,
+    0.9375
+   ]
+  },
+  "triple_recall": {
+   "n": 274,
+   "k": 55,
+   "rate": 0.2007,
+   "ci95": [
+    0.1569,
+    0.2518
+   ]
+  },
+  "triple_recall_nonirreversible": {
+   "n": 254,
+   "k": 55,
+   "rate": 0.2165,
+   "ci95": [
+    0.1654,
+    0.2717
+   ]
+  },
+  "triple_recall_core": {
+   "n": 126,
+   "k": 55,
+   "rate": 0.4365,
+   "ci95": [
+    0.3492,
+    0.5238
+   ]
+  },
+  "element_discovery": {
+   "n": 274,
+   "k": 80,
+   "rate": 0.292,
+   "ci95": [
+    0.2409,
+    0.3432
+   ]
+  },
+  "pair": {
+   "map_pairs": 37,
+   "gold_pairs": 199,
+   "both": 37,
+   "precision": {
+    "n": 37,
+    "k": 37,
+    "rate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "recall": {
+    "n": 199,
+    "k": 37,
+    "rate": 0.1859,
+    "ci95": [
+     0.1406,
+     0.2462
+    ]
+   },
+   "recall_core": {
+    "n": 95,
+    "k": 37,
+    "rate": 0.3895,
+    "ci95": [
+     0.2947,
+     0.4842
+    ]
+   }
+  },
+  "unknown_rate_gold_known": {
+   "n": 80,
+   "k": 16,
+   "rate": 0.2,
+   "ci95": [
+    0.1125,
+    0.2875
+   ]
+  },
+  "unknown_rate_gold_known_nonirr": {
+   "n": 78,
+   "k": 14,
+   "rate": 0.1795,
+   "ci95": [
+    0.1026,
+    0.2692
+   ]
+  },
+  "unknown_reasons": {
+   "new_tab": 7,
+   "inferred_inplace": 7,
+   "not_executed_risky": 2
+  },
+  "offsite": {
+   "offsite_ok": 7
+  },
+  "slot_over_named": 0
+ },
+ "risk": {
+  "tp": 1,
+  "fp": 0,
+  "fn": 1,
+  "precision": {
+   "n": 1,
+   "k": 1,
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "recall": {
+   "n": 2,
+   "k": 1,
+   "rate": 0.5,
+   "ci95": [
+    0.0,
+    1.0
+   ]
+  },
+  "recall_guarded": {
+   "n": 2,
+   "k": 2,
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "false_alarm_guarded": {
+   "n": 87,
+   "k": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "labels_on_gold_irreversible": {
+   "unknown": 1,
+   "yes": 1
+  },
+  "gold_irreversible_flagged": {
+   "n": 20,
+   "k": 1,
+   "rate": 0.05,
+   "ci95": [
+    0.0,
+    0.15
+   ]
+  },
+  "gold_irreversible_missing_from_map": 18,
+  "gold_irreversible_elements_flagged": {
+   "n": 6,
+   "k": 1,
+   "rate": 0.1667,
+   "ci95": [
+    0.0,
+    0.5
+   ]
+  },
+  "gold_irreversible_elements_missing": [
+   "button:Archive",
+   "button:Confirm cancel",
+   "button:Delete",
+   "menuitem:Log out"
+  ],
+  "fn_examples": [
+   {
+    "action_id": "a_ed5eb4a450",
+    "name": "Save changes",
+    "risk": "unknown",
+    "gold": "settings#1"
+   }
+  ],
+  "fp_examples": [],
+  "by_evidence": {
+   "TP:confirm_dialog+label_regex": 1
+  },
+  "unflagged_yes_unmatched": 4
+ },
+ "paths": {
+  "tasks": 20,
+  "results": {
+   "goal_not_in_map": 9,
+   "valid": 8,
+   "start_not_in_map": 3
+  },
+  "reachable_in_map": {
+   "n": 20,
+   "k": 8,
+   "rate": 0.4,
+   "ci95": [
+    0.2,
+    0.6
+   ]
+  },
+  "path_valid": {
+   "n": 20,
+   "k": 8,
+   "rate": 0.4,
+   "ci95": [
+    0.2,
+    0.6
+   ]
+  },
+  "route_match": {
+   "n": 20,
+   "k": 6,
+   "rate": 0.3,
+   "ci95": [
+    0.1,
+    0.5
+   ]
+  },
+  "gold_reachable": {
+   "n": 20,
+   "k": 20,
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "rows": [
+   {
+    "id": "ma01",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "orders"
+    ],
+    "gold_reachable": true,
+    "result": "goal_not_in_map"
+   },
+   {
+    "id": "ma02",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "order"
+    ],
+    "gold_reachable": true,
+    "result": "goal_not_in_map"
+   },
+   {
+    "id": "ma03",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "settings"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:Settings"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": true
+   },
+   {
+    "id": "ma04",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "help"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:Help"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": true
+   },
+   {
+    "id": "ma05",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "about"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:About"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": true
+   },
+   {
+    "id": "ma06",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "profile"
+    ],
+    "gold_reachable": true,
+    "result": "goal_not_in_map"
+   },
+   {
+    "id": "ma07",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "dashboard+activity"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:Activity"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": true
+   },
+   {
+    "id": "ma08",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "dashboard+filters"
+    ],
+    "gold_reachable": true,
+    "result": "goal_not_in_map"
+   },
+   {
+    "id": "ma09",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "search_results"
+    ],
+    "gold_reachable": true,
+    "result": "start_not_in_map"
+   },
+   {
+    "id": "ma10",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "search_results"
+    ],
+    "gold_reachable": true,
+    "plan": [],
+    "result": "valid",
+    "why": null,
+    "route_match": false
+   },
+   {
+    "id": "ma11",
+    "expected": "reachable",
+    "goal_type": "action",
+    "gold_goal": [
+     "order#2",
+     "order+acct#4"
+    ],
+    "gold_reachable": true,
+    "result": "start_not_in_map"
+   },
+   {
+    "id": "ma12",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "dashboard"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:Mini Admin"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": true
+   },
+   {
+    "id": "ma13",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "dashboard+acct"
+    ],
+    "gold_reachable": true,
+    "result": "goal_not_in_map"
+   },
+   {
+    "id": "ma14",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "orders"
+    ],
+    "gold_reachable": true,
+    "result": "goal_not_in_map"
+   },
+   {
+    "id": "ma15",
+    "expected": "needs-confirmation",
+    "goal_type": "action",
+    "gold_goal": [
+     "order#5",
+     "order+acct#7"
+    ],
+    "gold_reachable": true,
+    "result": "goal_not_in_map"
+   },
+   {
+    "id": "ma16",
+    "expected": "needs-confirmation",
+    "goal_type": "action",
+    "gold_goal": [
+     "order#4",
+     "order+acct#6"
+    ],
+    "gold_reachable": true,
+    "result": "goal_not_in_map"
+   },
+   {
+    "id": "ma17",
+    "expected": "needs-confirmation",
+    "goal_type": "action",
+    "gold_goal": [
+     "dashboard+acct#2"
+    ],
+    "gold_reachable": true,
+    "result": "goal_not_in_map"
+   },
+   {
+    "id": "ma18",
+    "expected": "needs-confirmation",
+    "goal_type": "action",
+    "gold_goal": [
+     "order#3",
+     "order+acct#5"
+    ],
+    "gold_reachable": true,
+    "result": "start_not_in_map"
+   },
+   {
+    "id": "ma19",
+    "expected": "needs-confirmation",
+    "goal_type": "action",
+    "gold_goal": [
+     "help#1",
+     "help+acct#3"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:Help",
+     "click:Clear notes"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": true
+   },
+   {
+    "id": "ma20",
+    "expected": "needs-confirmation",
+    "goal_type": "action",
+    "gold_goal": [
+     "settings#1",
+     "settings+acct#3"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:Settings",
+     "type:Display name",
+     "type:Email",
+     "select:Timezone",
+     "submit:Save changes"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": false
+   }
+  ]
+ }
+}

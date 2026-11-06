@@ -127,8 +127,14 @@ def report(tag: str) -> str:
         L += [f"## 2. 빌더 설정 변형: {s} (지금 빌더, 기본 = 평가 지도 설정)", ""] + table(rows, "변형") + [""]
         base = dict(rows)
         if "base" in base and "base-r2" in base:
-            same = headline(base["base"]) == headline(base["base-r2"])
-            L += [f"같은 설정 두 번 빌드(base vs base-r2) 지표 같음: {same}", ""]
+            h1, h2 = ({k: v for k, v in headline(base[x]).items() if k != "locator_valid"} for x in ("base", "base-r2"))
+            from axis.build._paths import models as M
+            cv = M.compare_versions(M.load_version(base["base"]["map"]), M.load_version(base["base-r2"]["map"]))
+            j = {k: cv.get(k) for k in ("state_jaccard", "action_jaccard", "dst_agreement")}
+            L += [f"같은 설정 두 번 빌드(base vs base-r2): 지표 같음 {h1 == h2}, compare_versions {j}", ""]
+        loc = base.get("base", {}).get("locators")
+        if loc:
+            L += [f"base 지도 locator 유효(맞춘 행동 무작위 120개): {ci_cell(loc['valid'])}, 결과 {loc['results']}", ""]
         pts = [(r["build_cost"]["page_loads"], headline(r)) for v, r in rows if v.startswith("pl") or v == "base"]
         if pts:
             curve[s] = sorted(pts, key=lambda p: p[0])

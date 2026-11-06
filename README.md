@@ -49,6 +49,7 @@ python -m tests.test_review_fixes                                           # �
 python -m tests.test_map_fixes                                              # 지도 쪽(S0) 버그 고친 것 회귀 10개, 약 1분 (docs/eval.md §16)
 bash eval/rq_runs.sh fixes|fresh && python -m eval.fresh_report             # 고친 뒤 옛 TEST 재측정 + fresh held-out (docs/eval.md §16-17)
 python -m eval.realsite build|run|status ... && python -m tests.test_realsite   # 실사이트 평가(예의 장치 + HAR 오프라인 재생, docs/realsite.md)
+python -m eval.graph_accuracy --map <버전 디렉터리> --gold eval/graphgold/<site>.json && python -m tests.test_graph_accuracy   # 지도 정확도(정답 그래프 대비, docs/graph-accuracy.md)
 ```
 `observer/test_volatile.py`는 난수 피드를 쓰는 불안정 테스트다(5번 로드 + 임계값 0.8이면 우연히 안정 판정되는 요소가 생김). 임계값/로드 횟수는 빌더에서 실사이트로 정한다.
 
@@ -62,5 +63,6 @@ python -m eval.realsite build|run|status ... && python -m tests.test_realsite   
 - 있음(평가 2차, 2026-11-06): 지도 쪽 개선 변형 — LLM 라벨 + LLM rerank-reject(S0+L+R) TEST 64% [57, 71] vs S1 75% [69, 81](여전히 짐, LLM 라벨 이득 0), RQ2 노이즈(상태 합치기가 가장 해로움, 낡은 지도는 replay 게이트가 3/3 잡음), 3번 반복 결정성(S0·S0+L+R 0, S1 7 에피소드 뒤집힘), 한국어 UI 판 extra split(S1 위험 클릭 1 → 11). `docs/eval.md` §11-15
 - 있음(평가 3차, 2026-11-06): 지도 쪽 버그 고침(막대 가림, 결과 모르는 폼 제출 확인, 맴돌기 감지, `/verify` 문턱, 마지막 링크 뒤 안내 끝) + 새 픽스처 2개·새 과제 68개 fresh held-out(결과 전 고정 d5e460e): S0 22% [18, 27], S0+L+R 34% [29, 39], S1 61% [56, 66], 확인 없는 위험 클릭 0 / 0 / 15-16. 순위는 옛 TEST와 같고 차이는 커짐. `docs/eval.md` §16-17, `results/fresh-v2/summary.md`
 - 있음(실사이트, 2026-11-06): 4곳(gov.uk, data.go.kr, 건국대, sauce-demo) 59과제 오프라인 재생 204 에피소드 — S0+L+R 43% vs S1 47%(p = 0.33), 한국어 UI에서는 지도 쪽이 앞섬, 문서 로드 519/800, dmv는 403 정지(`docs/realsite.md`)
+- 있음(지도 정확도, 2026-11-06): 픽스처 5개 정답 그래프(상태 369 / 전이 5,918, 코드에서 손으로) 대비 평가 지도 — 아는 간선 정밀도 0.47-1.00, core 전이 재현율 0.18-0.83, 과병합(URL 템플릿) shop 38%·saesol 23%, locator 0.98-1.00. 템플릿 일반화를 끄면 경로 유효 +0.11~0.17. RQ2 노이즈 지도에서 경로 유효 ↔ S0 성공 순위 상관 0.98, fresh S0 실패의 36-55%가 그래프 탓(`docs/graph-accuracy.md`)
 - 없음: 임베딩 검색, 음성 입력
 - 결정 기록: 관측기는 위젯/빌더 공용 JS 하나. 상세는 `schema/schema.md` §9

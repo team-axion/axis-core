@@ -417,5 +417,34 @@
     "map_dst": "/state-pension-age"
    }
   ]
+ },
+ "self_agreement": {
+  "pairs_3class": {
+   "agree": 30,
+   "n": 30,
+   "kappa": 1.0
+  },
+  "pairs_same_state": {
+   "agree": 30,
+   "n": 30,
+   "kappa": 1.0
+  },
+  "action_dst_exact": {
+   "agree": 20,
+   "n": 20
+  },
+  "action_dst_category": {
+   "agree": 20,
+   "n": 20,
+   "kappa": 1.0
+  },
+  "action_risk": {
+   "agree": 20,
+   "n": 20
+  },
+  "flagged": {
+   "agree": 5,
+   "n": 5
+  }
  }
 }
