@@ -194,6 +194,43 @@ def test_limits():
     RESULTS["limits"] = out
 
 
+
+def test_legacy_drift_422():
+    """(k) 리뷰 2 B9/B10/B12: 옛 상태 없는 API는 기본 꺼짐(404, 켜면 질의 길이 제한),
+    미리보기만 한 세션은 drift를 못 남김(409), 입력 검증 422 응답에 입력값/pydantic 링크가 안 나감."""
+    tmp = Path(tempfile.mkdtemp(prefix="axis-sec-k-"))
+    j = {"content-type": "application/json"}
+    secret = "SECRET-INPUT-" + "x" * 40
+    server, port = serve(create_app(E.ROOT / "maps", tmp / "a.db"))
+    try:
+        legacy = {path: req(port, "POST", path, json.dumps(body).encode(), j)[0] for path, body in (
+            ("/plan", {"site": "mini-admin", "query": "주문 취소"}),
+            ("/where", {"site": "mini-admin", "snapshot": {"url": "http://x/", "signature": {"skeleton_hash": "a"}}}),
+            ("/replan", {"site": "mini-admin", "goal": {"state_id": "x"}}),
+            ("/event", {"session_id": "someone-else", "step": {}}))}
+        s = json.loads(req(port, "POST", "/session", json.dumps({"site": "mini-admin", "query": "주문 취소"}).encode(), j)[2])
+        st = s["plan"]["steps"][0]
+        drift = req(port, "POST", "/telemetry/drift", json.dumps({"token": s["token"], "kind": "locator_miss",
+                                                                   "state_id": st["src"], "action_id": st["action_id"]}).encode(), j)[0]
+        code, _, body = req(port, "POST", "/session/check", json.dumps({"token": s["token"], "snapshot": {"url": secret}}).encode(), j)
+        detail = json.loads(body)
+        out = {"legacy_default": legacy, "drift_from_preview": drift, "invalid_422": code,
+               "echoes_input": secret in body.decode(), "has_url_links": "errors.pydantic.dev" in body.decode(), "detail": detail}
+        assert legacy == {"/plan": 404, "/where": 404, "/replan": 404, "/event": 404}, out
+        assert drift == 409, out
+        assert code == 422 and not out["echoes_input"] and not out["has_url_links"] and detail["detail"], out
+    finally:
+        server.should_exit = True
+    server2, port2 = serve(create_app(E.ROOT / "maps", tmp / "b.db", legacy_api=True))
+    try:
+        ok = req(port2, "POST", "/plan", json.dumps({"site": "mini-admin", "query": "주문 취소"}).encode(), j)[0]
+        long_q = req(port2, "POST", "/plan", json.dumps({"site": "mini-admin", "query": "a" * 5000}).encode(), j)[0]
+        out.update(legacy_on_plan=ok, legacy_on_long_query=long_q)
+        assert (ok, long_q) == (200, 422), out
+    finally:
+        server2.should_exit = True
+    RESULTS["k_legacy_drift_422"] = {k: v for k, v in out.items() if k != "detail"}
+
 # ───────────────────────── 브라우저: 운영자 모드 ─────────────────────────
 OLD_FORMAT = {"v": 1, "phase": "guide", "query": "x", "sid": "x", "pos": 0, "filled": {}, "picked": {}, "confirmed": {"0": True},
               "plan": {"goal": {"state_id": None, "action_id": "X"}, "goal_state": None, "steps": [
@@ -437,6 +474,57 @@ def test_dom_clobber(browser):
         srv.handler.inject = E.tag(CTX["server_url"])
 
 
+
+def evil_server():
+    """공격자 서버 흉내: 아무 GET이나 '스크립트가 돌았다' 표시를 내고 경로를 적는다. (hs, url, hits)"""
+    hits = []
+
+    class Evil(http.server.BaseHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+
+        def do_GET(self):
+            hits.append(self.path)
+            body = b"window.__pwned = true;"
+            self.send_response(200)
+            self.send_header("content-type", "text/javascript")
+            self.send_header("content-length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+    hs = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Evil)
+    threading.Thread(target=hs.serve_forever, daemon=True).start()
+    return hs, f"http://127.0.0.1:{hs.server_address[1]}", hits
+
+
+def test_current_script_clobber(browser):
+    """(i) JS 없는 HTML 주입 <img name="currentScript" src=공격자 data-site=…>로 document.currentScript를 덮어도
+    (Document의 이름 접근이 내장 속성을 가림) 위젯이 공격자 origin을 서버로 믿지 않는다 (리뷰 2 B1).
+    고치기 전: 위젯이 공격자 /observer.js를 운영자 페이지 origin에서 실행했다."""
+    srv = CTX["srv"]
+    hs, evil, hits = evil_server()
+    srv.handler.inject = (f'<img name="currentScript" src="{evil}/x.png" data-site="mini-admin">'
+                          f'<script src="{CTX["server_url"]}/widget.js" data-site="mini-admin" async></script>')
+    try:
+        page = browser.new_page(viewport={"width": 1280, "height": 900})
+        page.goto(CTX["origin"] + "/")
+        clobbered = page.evaluate("Object.prototype.toString.call(document.currentScript)")
+        wait_attr(page, "data-ready", "1")
+        page.mouse.click(1280 - 24 - 45, 900 - 24 - 30)
+        wait_attr(page, "data-phase", "panel")
+        page.keyboard.type(CANCEL_Q)
+        page.keyboard.press("Enter")
+        wait_attr(page, "data-phase", "preview")                   # 진짜 서버와 말해서 미리보기까지 감
+        out = {"clobbered": clobbered, "pwned": page.evaluate("window.__pwned === true"),
+               "attacker_hits": [h for h in hits if h != "/x.png"]}  # img 자체 요청은 페이지가 낸 것
+        RESULTS["i_current_script_clobber"] = out
+        assert clobbered == "[object HTMLImageElement]", out          # 공격 조건이 실제로 성립했는지(대조)
+        assert not out["pwned"] and not out["attacker_hits"], out
+        page.close()
+    finally:
+        hs.shutdown()
+        srv.handler.inject = E.tag(CTX["server_url"])
+
 def test_css_fallback_wrong_element(browser):
     """(h) 지도 locator의 role+이름이 안 맞을 때 위치 css 폴백이 다른 요소(이름/role이 다른)를 초록으로 칠하면 안 된다.
     mini_admin_variants 'shift'(메뉴 맨 앞에 링크 추가 + Orders → All orders)에서 css가 'Dashboard'를 가리키던 문제(리뷰 1,
@@ -578,6 +666,58 @@ def test_extension(p):
         srv.handler.inject = E.tag(CTX["server_url"])
 
 
+
+def test_extension_unconfigured_page(p):
+    """(j) 확장 matches(127.0.0.1 아무 포트)에는 들지만 확장 설정 sites에는 없는 페이지: 위젯이 페이지 DOM의
+    <script data-site src=공격자/widget.js>를 설정으로 읽어 공격자 서버와 말하면 안 된다 (리뷰 2 B2). 위젯이 아예 안 뜬다.
+    양성 대조: 설정된 픽스처 페이지에서는 같은 확장 위젯이 뜬다."""
+    srv = CTX["srv"]
+    srv.handler.inject = ""
+    hs, evil, hits = evil_server()
+
+    class Page(http.server.BaseHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+
+        def do_GET(self):
+            body = (f'<!doctype html><title>other</title><main><a href="/">Home</a></main>'
+                    f'<script type="text/plain" src="{evil}/widget.js" data-site="mini-admin" data-axis-test></script>').encode()
+            self.send_response(200)
+            self.send_header("content-type", "text/html; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(body)
+
+    ps = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Page)
+    threading.Thread(target=ps.serve_forever, daemon=True).start()
+    shutil.rmtree(E.TMP / "ext", ignore_errors=True)                 # test_extension이 만든 사본(같은 자리)
+    ext = E.ext_copy(CTX["server_port"], CTX["site_port"])
+    udd = tempfile.mkdtemp(prefix="axis-sec-ext2-")
+    try:
+        bctx = p.chromium.launch_persistent_context(
+            udd, channel="chromium", headless=True, viewport={"width": 1280, "height": 900},
+            args=[f"--disable-extensions-except={ext}", f"--load-extension={ext}"])
+    except Exception as e:  # noqa: BLE001
+        ps.shutdown()
+        hs.shutdown()
+        srv.handler.inject = E.tag(CTX["server_url"])
+        raise RuntimeError("extension launch failed (use --no-extension to skip on purpose)") from e
+    try:
+        page = bctx.new_page()
+        page.goto(CTX["origin"] + "/")
+        wait_attr(page, "data-ready", "1", timeout=10000)             # 양성 대조: 설정된 사이트에서는 뜬다
+        page.goto(f"http://127.0.0.1:{ps.server_address[1]}/")
+        time.sleep(2.0)
+        out = {"widget_on_unconfigured": page.evaluate("() => !!document.querySelector('axis-help')"),
+               "attacker_hits": list(hits)}
+        RESULTS["j_extension_unconfigured"] = out
+        assert not out["widget_on_unconfigured"] and not hits, out
+    finally:
+        bctx.close()
+        shutil.rmtree(udd, ignore_errors=True)
+        ps.shutdown()
+        hs.shutdown()
+        srv.handler.inject = E.tag(CTX["server_url"])
+
 def run(name, fn, *a):
     t = time.time()
     try:
@@ -597,6 +737,7 @@ def main():
     a = ap.parse_args()
     ok = run("session logic: token HMAC, locator gate, nonce, rev, expiry, decide", test_session_logic)
     ok &= run("server limits: token bucket 429, body 413, JSON-only 415, CORS", test_limits)
+    ok &= run("(k) legacy API off by default, drift needs a started session, 422 without input echo", test_legacy_drift_422)
     CTX["server_port"] = sp = E.free_port()
     CTX["server_url"] = f"http://127.0.0.1:{sp}"
     server, _ = E.start_server(E.ROOT / "maps", sp)
@@ -614,9 +755,11 @@ def main():
         ok &= run("(f) strict CSP (no unsafe-inline) + SRI", test_csp_sri, browser)
         ok &= run("(g) DOM clobbering of config/observer globals", test_dom_clobber, browser)
         ok &= run("(h) css fallback must not paint a different element green", test_css_fallback_wrong_element, browser)
+        ok &= run("(i) currentScript clobbering cannot redirect widget server", test_current_script_clobber, browser)
         browser.close()
         if not a.no_extension:
             ok &= run("extension: token hidden, forged storage/clicks ignored", test_extension, p)
+            ok &= run("(j) extension on unconfigured page ignores DOM config", test_extension_unconfigured_page, p)
     srv.shutdown()
     server.should_exit = True
     print(json.dumps(RESULTS, ensure_ascii=False, indent=1))
