@@ -27,6 +27,8 @@ STEP_RX = re.compile(r"^\s*(?:next(?:\s+step)?|continue|proceed|다음(?:\s*단�
 BACK_RX = re.compile(r"^\s*(?:[<‹←«]\s*)?(?:back|previous(?:\s+step)?|prev|이전(?:\s*단계)?|뒤로(?:\s*가기)?)\s*$", re.I)
 # GET이어도 서버 상태를 바꾸는 흔한 링크(세션 끝내기, 구독 해지 메일 링크) → 확인 화면 입구로 열지 않음
 SESSION_RX = re.compile(r"log[\s-]*(?:out|off)|sign[\s-]*(?:out|off)|로그\s*아웃|unsubscribe|구독\s*(?:취소|해지)|opt[\s-]*out", re.I)
+# 주소 자체가 동작인 GET 경로(…/delete, …/destroy) → 확인 화면 입구로 안 엶. withdraw/close는 확인 화면 이름으로 흔해서 뺌(리뷰, decisions-log)
+ACTION_PATH_RX = re.compile(r"(?:^|[/_.-])(?:delete|destroy|remove|purge|clear|reset|erase|deactivate|unregister|cancel|drop|revoke)(?:$|[/_.-])", re.I)
 
 # 고정 더미 값(사람 정보 아님, 결정적). manifest builder.config.safe_forms에 그대로 기록
 DUMMY = {"text": "AXIS test", "email": "axis-test@example.invalid", "tel": "000-0000-0000", "number": "1",
@@ -53,11 +55,12 @@ def is_back(name: str | None) -> bool:
 
 
 def precommit_link_ok(name: str | None, href: str | None) -> bool:
-    """위험 이름 GET 링크를 확인 화면 입구로 열어도 되나: 쿼리 없음, 세션/구독 해지 아님, API 주소 아님."""
+    """위험 이름 GET 링크를 확인 화면 입구로 열어도 되나: 쿼리 없음, 세션/구독 해지 아님, API 주소 아님, 경로가 동작 동사 아님."""
     if not href:
         return False
     p = urlparse(href)
-    return not p.query and not SESSION_RX.search(name or "") and not SESSION_RX.search(p.path) and "/api/" not in p.path + "/"
+    return (not p.query and not SESSION_RX.search(name or "") and not SESSION_RX.search(p.path) and "/api/" not in p.path + "/"
+            and not ACTION_PATH_RX.search(p.path))
 
 
 def dummy_for(tag: str, typ: str) -> str | None:
@@ -105,17 +108,17 @@ async def fill_plan(br, fields: list[tuple[dict, dict]]) -> list[tuple[dict, str
     return plan
 
 
-async def apply_fill(br, plan: list[tuple[dict, str]]) -> bool:
+async def apply_fill(br, plan: list[tuple[dict, str]], timeout: float | None = None) -> bool:
     """fill_plan 결과를 지금 페이지에 넣는다(요청 없음: 입력/체크만). 칸을 못 찾으면 False."""
     for loc, v in plan:
         h, _ = await br.handle(loc)
         if h is None:
             return False
         if v == "__check__":
-            await h.check(timeout=3000)
+            await h.check(timeout=timeout)
         elif v == "__select_first__":
             await h.evaluate("(s) => { const o = Array.from(s.options).find((x) => x.value !== '' && !x.disabled);"
                              " if (o) { s.value = o.value; s.dispatchEvent(new Event('change', {bubbles: true})); } }")
         else:
-            await h.fill(v, timeout=3000)
+            await h.fill(v, timeout=timeout)     # None = Playwright 기본(예전 검색 폼 채우기와 같음)
     return True

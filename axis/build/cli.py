@@ -59,6 +59,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--form-steps", type=int, default=4, help="safe-forms: max chain of form steps / dialog openers")
     ap.add_argument("--quiet", action="store_true", help="less progress output")
     a = ap.parse_args(argv)
+    if a.form_steps < 0:
+        ap.error("--form-steps must be >= 0")
     res = build_graph(a.url, a.site, a.out, depth=a.depth, max_states=a.max_states, max_clicks=a.max_clicks,
                       loads=a.loads, stability_threshold=a.stability_threshold, delay_ms=a.delay_ms,
                       headless=a.headless, block_regex=a.block_regex, skip_regex=a.skip_regex, seed=a.seed, respect_robots=a.robots,

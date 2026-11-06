@@ -91,6 +91,21 @@ def test_1_refuses_external():
     except ValueError:
         pass
     Explorer(type("B", (), {"guard": None})(), Config(safe_forms=True), RiskRules(), None, "http://127.0.0.1:9/")   # 로컬은 됨
+    # 시작 주소가 loopback이어도 다른 호스트로 리다이렉트되면 거절(리뷰): 가짜 브라우저가 goto 뒤 외부 주소에 있음
+    import asyncio
+
+    class RedirBr:
+        guard, doc_requests, origin = None, 0, None
+        page = type("P", (), {"url": "https://app.example.com/"})()
+
+        async def goto(self, url, *a):
+            return 200
+    ex = Explorer(RedirBr(), Config(safe_forms=True, delay_ms=0), RiskRules(), None, "http://127.0.0.1:9/")
+    try:
+        asyncio.run(ex.run("http://127.0.0.1:9/"))
+        raise AssertionError("safe_forms followed a start redirect off loopback")
+    except ValueError as e:
+        assert "only allowed on local" in str(e), e
     # 확인 화면 입구 규칙
     assert SF.precommit_link_ok("Close my account", "http://127.0.0.1:9/account/close")
     assert SF.precommit_link_ok("회원 탈퇴", "http://127.0.0.1:9/my/withdraw")
@@ -99,6 +114,8 @@ def test_1_refuses_external():
     assert not SF.precommit_link_ok("Delete", "http://127.0.0.1:9/items/5?action=delete")
     assert not SF.precommit_link_ok("Remove", "http://127.0.0.1:9/api/items/5/remove")
     assert not SF.precommit_link_ok("구독 해지", "http://127.0.0.1:9/mail/stop")
+    for path in ("/items/5/delete", "/posts/3/destroy", "/holds/2/cancel", "/cart/clear", "/user_remove"):
+        assert not SF.precommit_link_ok("Delete", "http://127.0.0.1:9" + path), path      # 주소 자체가 동작인 GET
     for n in ("Next", "Continue", "다음 단계", "다음", "계속", "Next step", "Next ›"):
         assert SF.is_step(n), n
     for n in ("Next steps for your application", "다음 공지 보기", "Submit", "Done", "Continue reading the full article"):

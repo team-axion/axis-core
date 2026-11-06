@@ -469,10 +469,10 @@ class Explorer:
         if node.url_reachable:
             await self.goto(node.url)
             s = await self.snapshot()
-            if self.key_of(s) == self.curkey(node):
+            if self.key_of(s, node.step) == self.curkey(node):
                 self.at = node.key
                 return True
-            self.warn(f"W_REACH_MISMATCH goto {path_query(node.url)} gave {self.key_of(s)}, expected {self.curkey(node)}")
+            self.warn(f"W_REACH_MISMATCH goto {path_query(node.url)} gave {self.key_of(s, node.step)}, expected {self.curkey(node)}")
             return False
         if not node.via or not await self.reach(self.nodes[node.via[0]], guard + 1):
             return False
@@ -522,6 +522,8 @@ class Explorer:
         if origin_of(self.br.page.url) != self.origin:      # http→https, apex→www 같은 시작 리다이렉트
             self.warn(f"W_START_REDIRECT {self.origin} -> {origin_of(self.br.page.url)}; using the final origin")
             self.origin = self.tm.origin = origin_of(self.br.page.url)
+            if self.cfg.safe_forms:     # 리다이렉트로 다른 호스트에 갔으면 safe-forms는 거기서 못 씀(리뷰)
+                SF.local_only(self.br.page.url)
         self.br.origin = self.origin                        # 이제부터 다른 출처 문서 이동은 브라우저에서 막음
         snap = await self.snapshot()
         if status and status >= 400:
@@ -751,11 +753,11 @@ class Explorer:
                 self.warn(f"W_FORM_ERROR {node.key[0]} (safe-forms step): {type(e).__name__}: {str(e)[:100]}")
 
     # ───────── safe-forms (opt-in, 로컬 사이트만, safeforms.py) ─────────
-    def step_button(self, node: Node, el: dict) -> bool:
+    def step_button(self, node: Node, el: dict, snap: Snap | None = None) -> bool:
         """폼 안 '다음/Continue' 버튼(링크·제출형 아님, 위험 이름 아님). 클라이언트 쪽 단계 전환용."""
-        x = node.cands_snap.extra(el)
-        return (el.get("role") == "button" and not el.get("href") and SF.is_step(el.get("name")) and x["form"] >= 0
-                and not x["submit"] and not self.rules.match(el.get("name")))     # 제출형(GET 폼 '다음')은 do_forms가
+        x = (snap or node.cands_snap).extra(el)
+        return (el.get("role") == "button" and not el.get("href") and not el.get("frame_path") and SF.is_step(el.get("name"))
+                and x["form"] >= 0 and not x["submit"] and not x.get("consent") and not self.rules.match(el.get("name")))     # 제출형(GET 폼 '다음')은 do_forms가
 
     def probe_ok(self, c: Cand) -> bool:
         """깊이 끝에서도 눌러 볼 후보: 본문(chrome 영역 밖) 버튼 하나, href·iframe·펼침(메뉴/아코디언) 아님."""
@@ -770,18 +772,37 @@ class Explorer:
         return (node.filled and el.get("role") == "button" and not el.get("href") and self.cls_of(el)[0] not in M.CHROME_REGIONS
                 and node.cands_snap.extra(el)["form"] >= 0 and not SF.is_step(el.get("name")) and not SF.is_back(el.get("name")))
 
-    def mark_children(self, node: Node, n0: int, chain: bool = False, filled: bool = False) -> None:
-        """이번 행동으로 새로 생긴 상태에 사슬 길이/채움 표시를 물려준다(제자리 결과만 filled를 이어받음)."""
+    def mark_children(self, node: Node, n0: int, chain: bool = False, filled: bool = False, dst: Key | None = None) -> None:
+        """이번 행동으로 새로 생긴 상태에 사슬 길이/채움 표시를 물려준다(제자리 결과만 filled를 이어받음).
+        filled 단계 결과가 이미 있던 상태(dst)면 그 상태도 filled로(마지막 버튼을 안 누르게, 리뷰)."""
         for n in list(self.nodes.values())[n0:]:
             n.chain = node.chain + (1 if chain or filled else 0)
             n.filled = filled or (node.filled and n.via is not None)
+        if filled and dst is not None and dst != node.key and (n := self.find(dst)) is not None:
+            n.filled = True
+
+    def result_risk(self, res: "ClickResult", ok_reason: str, ok_detail: str) -> "M.Risk":
+        """safe-forms 단계 클릭 결과의 위험(handle()과 같은 순서: 거절, non-GET, 확인 창, 관문, 실패, 그 밖은 안전)."""
+        if res.refused:
+            return R.risky(res.refused) if res.reason == "not_executed_risky" else R.unknown(res.refused, R.ev("observed", res.refused))
+        if res.nonget:
+            return R.from_network(res.nonget, R.NO_MATCH)
+        if res.dialogs:
+            return M.Risk(irreversible="yes", reason="누르면 확인 창이 뜸 (빌더가 취소함)",
+                          evidence=[R.ev("confirm_dialog", f"{d[0]}: {d[1]}") for d in res.dialogs[:2]] + [R.ev("label_regex", R.NO_MATCH)])
+        if res.gate:
+            return self.boundary_risk(res.gate, res.gate_why)
+        if res.dst is None:
+            return R.unknown(f"폼 단계 실패 ({res.reason}) {res.note}".strip(), R.ev("label_regex", R.NO_MATCH))
+        return M.Risk(irreversible="no", reason=ok_reason,
+                      evidence=[R.ev("observed", ok_detail), R.ev("network", "GET only"), R.ev("label_regex", R.NO_MATCH)])
 
     async def do_steps(self, node: Node, field_edges: dict) -> None:
         """폼 단계 버튼: 같은 폼의 보이는 칸에 고정 더미 값을 넣고 누른다. 결과(다음 단계)는 내용 서명으로 가른 제자리 상태.
         같은 상태에서 한 번씩(다른 단계의 같은 이름 버튼과 결과를 나누지 않음). 사슬 상한/예산이면 실행 안 함."""
-        snap = node.cands_snap
+        snap = node.snap        # do_forms(field_edges)와 같은 관측 = 같은 폼 번호
         keep = lambda e: node.stab.decision.get(ekey(e), "concrete") == "concrete"  # noqa: E731
-        for el in [e for e in snap.elements if F.usable(e) and keep(e) and self.step_button(node, e)]:
+        for el in [e for e in snap.elements if F.usable(e) and keep(e) and self.step_button(node, e, snap)]:
             loc, stab, fidx = locator_of(el), self.stab_of(node, el), snap.extra(el)["form"]
             add = lambda dst, reason, risk, n, note=None: self.add_edge(  # noqa: E731
                 node, "click", loc, None, dst, reason, risk, n, el, stab, requires=field_edges.get(fidx, []), note=note)
@@ -792,6 +813,7 @@ class Explorer:
                 add(None, "not_executed_budget", R.unknown("폼 단계 버튼, 실행 안 함 (safe-forms 사슬 상한/예산)",
                                                             R.ev("label_regex", R.NO_MATCH)), 0)
                 continue
+            self.at = None          # 새로 도달(앞 행동이 남긴 칸 값 없이) → 기록한 채움 목록이 재생과 같음
             if not await self.reach(node):
                 add(None, "error", R.unknown("폼 단계 버튼, 상태 복귀 실패", R.ev("label_regex", R.NO_MATCH)), 0)
                 continue
@@ -805,19 +827,13 @@ class Explorer:
                 continue
             n0 = len(self.nodes)
             res = await self.click(node, loc_json(loc), 0, False, prefill=plan, step=True)
-            self.mark_children(node, n0, filled=True)
+            self.mark_children(node, n0, filled=True, dst=res.dst)
             self.c["safe_form_steps"] += 1
             self.c["safe_form_fields_filled"] += len(plan)
-            if res.nonget:
+            if res.nonget or res.dialogs:
                 self.risky_names.setdefault(f"button|{el['name_masked']}", "not_executed_risky")
-                rk = R.from_network(res.nonget, R.NO_MATCH)
-            elif res.refused or res.reason in ("error", "timeout", "nondeterministic", "click_failed"):
-                rk = R.unknown(f"폼 단계 버튼 실패 ({res.reason}) {res.note}".strip(), R.ev("label_regex", R.NO_MATCH))
-            else:
-                rk = M.Risk(irreversible="no", reason="폼 단계 버튼 (safe-forms: 칸에 고정 더미 값을 넣고 눌러 봄, non-GET 없음)",
-                            evidence=[R.ev("observed", f"safe-forms step: {len(plan)} field(s) filled with fixed dummy values"),
-                                      R.ev("network", "GET only" if not res.nonget else "non-GET blocked"),
-                                      R.ev("label_regex", R.NO_MATCH)])
+            rk = self.result_risk(res, "폼 단계 버튼 (safe-forms: 칸에 고정 더미 값을 넣고 눌러 봄, non-GET 없음)",
+                                  f"safe-forms step: {len(plan)} field(s) filled with fixed dummy values")
             add(res.dst, res.reason, rk, 1, note=("safe-forms: form step" + (f"; {res.note}" if res.note else ""))[:300])
 
     async def handle(self, node: Node, c: Cand, click_ok: bool) -> str | None:
@@ -1289,11 +1305,15 @@ class Explorer:
         도착 화면은 filled(그 화면 폼의 커밋 버튼은 안 누름), 사슬 +1. 깊이 끝/사슬 상한/예산이면 실행 안 함."""
         path = urlparse(p.action).path if p.action else ""
         cap = self.out_of_budget()
-        if node.chain >= self.cfg.form_steps or cap or node.depth >= self.cfg.depth or not await self.reach(node):
+        if node.chain >= self.cfg.form_steps or cap or node.depth >= self.cfg.depth:
             if cap:
                 self.cap_hits.add(cap)
             add(None, "not_executed_budget", R.unknown("GET 폼 단계, 실행 안 함 (깊이/사슬 상한/예산)",
                                                         R.ev("observed", f"form method=GET action={path}")), 0)
+            return
+        self.at = None
+        if not await self.reach(node):
+            add(None, "error", R.unknown("GET 폼 단계, 상태 복귀 실패", R.ev("observed", f"form method=GET action={path}")), 0)
             return
         plan = await SF.fill_plan(self.br, [(loc_json(locator_of(f)), f) for f in p.fields])
         if plan is None:
@@ -1303,13 +1323,12 @@ class Explorer:
             return
         n0 = len(self.nodes)
         res = await self.click(node, loc_json(loc), 0, False, prefill=plan)
-        self.mark_children(node, n0, filled=True)
-        for i in field_idx:
-            self.edges[i].observed_n = 1
+        self.mark_children(node, n0, filled=True, dst=res.dst)
+        if res.dst is not None:
+            for i in field_idx:
+                self.edges[i].observed_n = 1
         self.c["safe_form_get_steps"] += 1
         self.c["safe_form_fields_filled"] += len(plan)
-        rk = (R.from_network(res.nonget, R.NO_MATCH) if res.nonget else
-              M.Risk(irreversible="no", reason="GET 폼 단계 (safe-forms: 칸에 고정 더미 값을 넣고 제출, GET 문서 이동만)",
-                     evidence=[R.ev("observed", f"form method=GET action={path}; {len(plan)} field(s) dummy-filled"),
-                               R.ev("network", res.note or "GET only"), R.ev("label_regex", R.NO_MATCH)]))
+        rk = self.result_risk(res, "GET 폼 단계 (safe-forms: 칸에 고정 더미 값을 넣고 제출, GET 문서 이동만)",
+                              f"form method=GET action={path}; {len(plan)} field(s) dummy-filled")
         add(res.dst, res.reason, rk, 1, note=("safe-forms: GET form step" + (f"; {res.note}" if res.note else ""))[:300])
