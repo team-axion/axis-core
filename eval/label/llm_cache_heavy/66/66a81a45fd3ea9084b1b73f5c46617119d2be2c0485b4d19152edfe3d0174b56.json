@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 아래 화면을 찾는 한국어 사용자 요청을 만들었는데, 일부가 다른 화면과 헷갈려서 검색이 이 화면을 못 찾았다.\n그 요청들을 대신할 새 요청을 같은 개수만큼 만들어. 이 화면에만 있는 낱말(제목, 본문, 요소 이름에서)을 하나 이상 넣고, 말투는 다양하게.\n특정 번호/날짜/이름 같은 예시 값은 쓰지 마. 사실에 없는 기능을 지어내지 마. 문장 2-60자.\n출력은 JSON 하나만: {\"requests\": [\"...\"]}\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Check your State Pension forecast\nURL 패턴: /check-state-pension\n열린 UI: 펼친 것 button:Check how much pension you could get , Hide This Section\n요소(역할:이름 → 도착 화면):\n- link:View cookies → Cookies on GOV.UK\n- link:Go to the GOV.UK homepage → Welcome to GOV.UK\n- link:<목록 항목> → HMRC online services: sign in or set up an account: Sign in or set up an account\n- button:No this page is not useful → (안 가 봄)\n- button:Show navigation menu → (안 가 봄)\n- link:Find out if you’ll pay tax on your pension → (안 눌러 봄: 위험)\n- link:State Pension age → (안 가 봄)\n- link:<목록 항목> → (안 가 봄)\n- link:BR19 application form → (안 가 봄)\n- button:Accept additional cookies → (안 눌러 봄: 위험)\n- link:workplace pension → (안 가 봄)\n- button:Start now → (사이트 밖)\n- link:Help → (안 가 봄)\n- link:HMRC app → (안 가 봄)\n- link:Get involved → (안 가 봄)\n- link:Government Digital Service → (안 가 봄)\n- button:Check how much pension you could get , Hide This Section → (안 가 봄)\n- link:personal pension → (안 가 봄)\n- link:© Crown copyright → (사이트 밖)\n- button:Reject additional cookies → (안 눌러 봄: 위험)\n- button:Report a problem with this page → (안 가 봄)\n- link:Open Government Licence v3.0 → (사이트 밖)\n- link:Contact → (안 가 봄)\n- link:Departments → (안 가 봄)\n- button:Show search menu → (안 가 봄)\n\n헷갈린 요청:\n- 연금 예상 수령액 조회하고 싶습니다 (→ 'Welcome to GOV.UK' 화면으로 검색됨)\n- 연금으로 받을 세금이 얼마나 될지 계산해 줘 (→ 'Check your State Pension forecast' 화면으로 검색됨)\n새 요청 2개를 만들어."
+  }
+ ],
+ "max_tokens": 140,
+ "text": "{\"requests\": [\"연금 예상 수령액 계산하기\", \"State Pension forecast 확인하기\"]}",
+ "latency_ms": 723.8,
+ "tokens_in": 638,
+ "tokens_out": 19
+}

@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 아래 화면을 찾는 한국어 사용자 요청을 만들었는데, 일부가 다른 화면과 헷갈려서 검색이 이 화면을 못 찾았다.\n그 요청들을 대신할 새 요청을 같은 개수만큼 만들어. 이 화면에만 있는 낱말(제목, 본문, 요소 이름에서)을 하나 이상 넣고, 말투는 다양하게.\n특정 번호/날짜/이름 같은 예시 값은 쓰지 마. 사실에 없는 기능을 지어내지 마. 문장 2-60자.\n출력은 JSON 하나만: {\"requests\": [\"...\"]}\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Budget 2026\nURL 패턴: /government/*/*\n열린 UI: 없음\n제목들: Budget | Featured | Latest updates | Subscriptions\n본문 발췌: The Chancellor of the Exchequer presented the Budget to Parliament on Wednesday October Breathing space for today, fresh hope for the future This is the full Budget with supporting and related documents Budget document This is the full Budget document in print, web and HTML accessible versions Budget : Breathing space for today, hope for the future The Chancellor has unveiled a Budget that gives families and businesses breathing space today, whil\n[본문] 요소(역할:이름 → 도착 화면):\n- link:View cookies → Cookies on GOV.UK\n- button:Reject additional cookies → (안 눌러 봄: 위험)\n- button:No this page is not useful → (안 가 봄)\n- button:Accept additional cookies → (안 눌러 봄: 위험)\n- link:See more updates → (안 가 봄)\n- button:Yes this page is useful → (안 가 봄)\n- link:Get email updates → (안 가 봄)\n- button:Report a problem with this page → (안 가 봄)\n[머리글] 요소(역할:이름 → 도착 화면):\n- link:Go to the GOV.UK homepage → Welcome to GOV.UK\n- button:Show search menu → (안 가 봄)\n- button:Show navigation menu → (안 가 봄)\n[바닥글] 요소(역할:이름 → 도착 화면):\n- link:<목록 항목> → (안 가 봄)\n- link:How government works → (안 가 봄)\n- link:Departments → (안 가 봄)\n- link:Get involved → (안 가 봄)\n- link:Government Digital Service → (안 가 봄)\n\n헷갈린 요청:\n- 가계부담 경감 관련 조항을 좀 더 자세히 보여줘. (→ 'eVisas: access and use your online immigration status: What an eVisa is' 화면으로 검색됨)\n- 기업에 대한 세제 지원 내용을 찾아줘. (→ 'Find a job' 화면으로 검색됨)\n- 예산안 관련 최신 업데이트 뉴스가 뭐가 있는지 알려줘. (→ 'Benefits' 화면으로 검색됨)\n- 예산안 관련 추가 문서를 다운로드할 수 있는 링크를 줘. (→ 'Download the GOV.UK app' 화면으로 검색됨)\n- 예산안 문서의 웹 버전과 인쇄용 버전을 모두 보여줘. (→ 'Welcome to GOV.UK' 화면으로 검색됨)\n- 이 페이지의 내용을 이메일로 구독하고 싶습니다. (→ 'Budget 2026' 화면으로 검색됨)\n새 요청 6개를 만들어."
+  }
+ ],
+ "max_tokens": 300,
+ "text": "{\"requests\": [\"예산안 2026 관련 주요 내용과 전망을 요약해 줘.\", \"재무장관이 국회에 제출한 예산안全文을 어디서 볼 수 있어?\", \"오늘 발표된 예산안으로 기업과 가정에 어떤 혜택이 있는지 알려줘.\", \"예산안 2026 문서의 웹 버전과 인쇄용 PDF 파일을 모두 보여줘.\", \"예산안 2026 관련 최신 뉴스와 업데이트 내용을 모아줘.\", \"예산안 2026 문서의 웹, 웹, HTML 등 다양한 버전으로 제공되는지 확인해 줘.\"]}",
+ "latency_ms": 2384.6,
+ "tokens_in": 750,
+ "tokens_out": 125
+}

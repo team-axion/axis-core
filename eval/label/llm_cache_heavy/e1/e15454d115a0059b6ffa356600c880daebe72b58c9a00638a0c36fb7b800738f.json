@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 아래 화면을 찾는 한국어 사용자 요청을 만들었는데, 일부가 다른 화면과 헷갈려서 검색이 이 화면을 못 찾았다.\n그 요청들을 대신할 새 요청을 같은 개수만큼 만들어. 이 화면에만 있는 낱말(제목, 본문, 요소 이름에서)을 하나 이상 넣고, 말투는 다양하게.\n특정 번호/날짜/이름 같은 예시 값은 쓰지 마. 사실에 없는 기능을 지어내지 마. 문장 2-60자.\n출력은 JSON 하나만: {\"requests\": [\"...\"]}\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: First Post\nURL 패턴: /blogs/news/*\n열린 UI: 없음\n제목들: First Post\n폼 칸: Search\n본문 발췌: Posted by Shopify This is your store’s blog. You can use it to talk about new product launches, experiences, tips or other news you want your customers to read about You can check out Shopify’s for inspiration and advice for your own store and for your store’s blog How do I remove this post? Log in to your store’s then go to the blog section to delete this post Why use Shopify? gives you everything you need to and run an online store. Pick an eco\n[본문] 요소(역할:이름 → 도착 화면):\n- link:News → News\n- link:First Post → (같은 화면)\n- link:Shopify → (사이트 밖)\n- link:shopping cart software → (사이트 밖)\n- link:admin area → (안 가 봄)\n- link:ecommerce blog → (사이트 밖)\n- link:ecommerce hosting → (사이트 밖)\n- link:Back to posts → (안 가 봄)\n- link:sell online → (사이트 밖)\n- link:ecommerce template → (사이트 밖)\n- link:저장 → (사이트 밖)\n[메뉴] 요소(역할:이름 → 도착 화면):\n- link:Refer a friend → (같은 화면)\n- link:Home → Sauce Demo\n- link:Catalog → Products\n- link:Blog → News\n- link:Wish list → (같은 화면)\n[머리글] 요소(역할:이름 → 도착 화면):\n- textbox:Search → (같은 화면)\n- link:My Cart (0) → (같은 화면)\n- link:Log In → Account\n- link:Sauce Demo → Sauce Demo\n- link:Check Out → (안 눌러 봄: 위험)\n[바닥글] 요소(역할:이름 → 도착 화면):\n- link:About Us → About Us\n- link:Search → Search\n- link:Sauce → (사이트 밖)\n- link:Shopping Cart by Shopify → (사이트 밖)\n\n헷갈린 요청:\n- 검색창으로 제품 찾는 거죠? (→ 'Products' 화면으로 검색됨)\n- 새로운 제품 출시 소식은 여기서 볼 수 있죠? (→ 'News' 화면으로 검색됨)\n- 쇼핑카트 소프트웨어 추천해줘 (→ 'News' 화면으로 검색됨)\n- 이 글은 누가 쓴 거예요? (→ 'First Post' 화면으로 검색됨)\n새 요청 4개를 만들어."
+  }
+ ],
+ "max_tokens": 220,
+ "text": "{\"requests\": [\"이 블로그 글은 누가 작성한 건가요?\", \"내 스토어 블로그에서 새 제품 출시 소식을 쓸 수 있나요?\", \"고객들에게 팁이나 경험을 공유하는 데 이 글이 도움이 되나요?\", \"내 스토어 블로그를 삭제하는 방법은 무엇인가요?\"]}",
+ "latency_ms": 1600.7,
+ "tokens_in": 714,
+ "tokens_out": 62
+}

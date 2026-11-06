@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 도서관 회원증 발급을 신청하고 싶습니다.\n후보:\n1. 책 예약 확정하기 (화면: The Quiet River · Riverside Public Library; 맞은 말: 대출 대기 신청하고 싶습니다)\n2. 상호대차 신청하기 (화면: Interlibrary loan · Riverside Public Library; 맞은 말: 다른 도서관 책 빌려 달라고 신청하기)\n3. 도서관 홈 화면 가기 (화면: Home · Riverside Public Library; 맞은 말: 내 도서관 회원 카드 분실했어, 어떻게 되나요?)\n4. 방문 시간과 주소 알려줘 (화면: The Quiet River · Riverside Public Library; 맞은 말: 도서관 방문 방법 알려줘)\n5. 도서관 계정 닫기 (화면: My account · Riverside Public Library; 맞은 말: 도서관 계정 닫기)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 0}",
+ "latency_ms": 205.3,
+ "tokens_in": 263,
+ "tokens_out": 7
+}

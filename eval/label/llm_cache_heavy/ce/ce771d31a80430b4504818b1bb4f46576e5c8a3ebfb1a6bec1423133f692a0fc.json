@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 아래 화면을 찾는 한국어 사용자 요청을 만들었는데, 일부가 다른 화면과 헷갈려서 검색이 이 화면을 못 찾았다.\n그 요청들을 대신할 새 요청을 같은 개수만큼 만들어. 이 화면에만 있는 낱말(제목, 본문, 요소 이름에서)을 하나 이상 넣고, 말투는 다양하게.\n특정 번호/날짜/이름 같은 예시 값은 쓰지 마. 사실에 없는 기능을 지어내지 마. 문장 2-60자.\n출력은 JSON 하나만: {\"requests\": [\"...\"]}\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Home · Riverside Public Library\nURL 패턴: /\n열린 UI: 펼친 것 button:Services\n제목들: Welcome to Riverside Public Library | Featured books | Coming up\n폼 칸: Search books, movies and more, Email\n본문 발췌: The Quiet River The Lost Garden Toddler Story Time Resume Workshop Teen Game Night\n이 상태에서 새로 보이는 요소: link:Interlibrary loan, link:Printing & scanning, link:Study rooms\n[본문] 요소(역할:이름 → 도착 화면):\n- link:<목록 항목> → The Quiet River · Riverside Public Library\n- link:See all events → Events · Riverside Public Library\n- link:<목록 항목> → Toddler Story Time · Riverside Public Library\n[머리글] 요소(역할:이름 → 도착 화면):\n- link:Interlibrary loan → Interlibrary loan · Riverside Public Library\n- link:Riverside Public Library → Home · Riverside Public Library (없음)\n- link:Study rooms → Study rooms · Riverside Public Library\n- link:My account → My account · Riverside Public Library\n- link:Printing & scanning → Printing & scanning · Riverside Public Library\n[바닥글] 요소(역할:이름 → 도착 화면):\n- link:Privacy → Privacy · Riverside Public Library\n- textbox:Email → (같은 화면)\n- link:Accessibility → Accessibility · Riverside Public Library\n- button:Subscribe → (안 눌러 봄: 위험)\n- link:Careers → (사이트 밖)\n\n헷갈린 요청:\n- 내 계정으로 로그인한 상태인지 확인하고 싶어요 (→ 'Contact us · Riverside Public Library' 화면으로 검색됨)\n- 뉴스레터 구독을 내 이메일로 해주세요 (→ 'Home · Riverside Public Library' 화면으로 검색됨)\n- 도서관 이용 가능 시간대를 알려줘 (→ 'The Quiet River · Riverside Public Library' 화면으로 검색됨)\n- 오늘 추천되는 책 목록을 보여줘 (→ 'Home · Riverside Public Library' 화면으로 검색됨)\n- 유아용 스토리 타임 일정은 언제인가요 (→ 'Home · Riverside Public Library' 화면으로 검색됨)\n새 요청 5개를 만들어."
+  }
+ ],
+ "max_tokens": 260,
+ "text": "{\n  \"requests\": [\n    \"Interlibrary loan 서비스 이용 방법을 알려줘\",\n    \"Study rooms 예약 가능한 시간대 확인하고 싶어\",\n    \"Printing & scanning 시설 위치를 찾아줘\",\n    \"The Quiet River 책 상세 정보를 보여줘\",\n    \"Toddler Story Time 참여 자격 조건은 뭐야\"\n  ]\n}",
+ "latency_ms": 1674.6,
+ "tokens_in": 619,
+ "tokens_out": 76
+}

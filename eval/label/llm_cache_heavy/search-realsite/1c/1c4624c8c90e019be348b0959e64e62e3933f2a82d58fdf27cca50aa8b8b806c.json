@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 세금 계정\n후보:\n1. 영국 세무청 (HMRC) 온라인 서비스에 로그인하거나 새 계정을 생성하는 방법을 안내하는 정보 페이지입니다. (화면: HMRC online services: sign in or set up an account: Sign in or set up an account; 맞은 말: 세금 신고를 위해 HMRC 계정을 어떻게 만드나요?)\n2. 아이돌봄 계정 로그인해줘 (화면: Benefits; 맞은 말: 아이돌봄 계정 로그인해줘)\n3. 세금, MOT, 보험 정보 (화면: Tax your vehicle; 맞은 말: 세금, MOT, 보험 정보)\n4. 유니버설 크레딧 계정 로그인 화면으로 (화면: Universal Credit: What Universal Credit is; 맞은 말: 내 유니버설 크레딧 계정 접속)\n5. eVisa 접속을 위해 UKVI 계정 설정 방법 알려줘 (화면: eVisas: access and use your online immigration status: What an eVisa is; 맞은 말: eVisa 접속을 위해 UKVI 계정 설정 방법 알려줘)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 3}",
+ "latency_ms": 216.0,
+ "tokens_in": 322,
+ "tokens_out": 7
+}

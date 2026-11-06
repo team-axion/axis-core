@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: HMRC 온라인 서비스에 로그인하고 싶어\n후보:\n1. 영국 세무청 (HMRC) 온라인 서비스에 로그인하거나 새 계정을 생성하는 방법을 안내하는 정보 페이지입니다. (화면: HMRC online services: sign in or set up an account: Sign in or set up an account; 맞은 말: 영국 세무청 온라인 서비스 로그인 페이지로 가줘)\n2. HMRC 서비스 이용 가능 여부 확인해줘 (화면: HMRC online services: sign in or set up an account: Sign in or set up an account; 맞은 말: HMRC 서비스 이용 가능 여부 확인해줘)\n3. 아이돌봄 계정 로그인해줘 (화면: Benefits; 맞은 말: 아이돌봄 계정 로그인해줘)\n4. 디지털 서비스 부처 이동 (화면: Welcome to GOV.UK; 맞은 말: 디지털 서비스 부처 이동)\n5. 국가 경력 서비스의 진로 상담을 받고 싶습니다 (화면: Find a job; 맞은 말: 국가 경력 서비스의 진로 지도 정보를 확인하고 싶어요)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 1}",
+ "latency_ms": 215.6,
+ "tokens_in": 318,
+ "tokens_out": 7
+}

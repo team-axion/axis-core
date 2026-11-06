@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 화면 하나의 사실(제목, 경로, 본문 발췌, 폼 칸, 구역별 요소)을 보고, 사용자가 이 화면을 찾아오게 만드는 말을 만든다.\n출력은 JSON 하나만:\n{\"summary\": [\"이 화면이 무엇을 하는 곳인지 중립적인 한국어 1-2문장\"],\n \"requests\": [\"이 화면에 와야 해결되는 한국어 사용자 요청 6-10개\"],\n \"en\": [\"같은 뜻의 짧은 영어 요청 1-2개\"],\n \"negatives\": [\"이 화면과 비슷해 보이지만 이 화면에서는 못 하는 요청 2-3개\"]}\n규칙:\n- requests는 진짜 사용자가 도움창에 칠 말. 서로 다른 말투로 섞어: 구어체(\"~좀 보여줘\"), 격식체(\"~하고 싶습니다\"), 오타 하나 섞인 말, 다른 낱말(동의어), 영어 낱말 섞기, 문제 상황으로 돌려 말하기(예: \"휠체어로 들어갈 수 있어?\", \"카드를 잃어버렸어\").\n- 이 화면이 직접 해결하는 일만. 모든 화면에 있는 머리글/바닥글/메뉴 링크(로그인, 고객센터, 쿠키 등)는 이 화면이 그 기능 자체일 때만 쓴다.\n- 특정 번호, 날짜, 사람 이름, 상품/글 하나의 이름(목록의 예시 값)은 쓰지 마. \"주문 2021\" 대신 \"주문 상세\".\n- 사실에 없는 기능을 지어내지 마. 열린 창/펼친 메뉴/선택된 탭이 있으면 그 상태에서 하는 일을 쓴다.\n- 문장 2-60자, summary/requests/negatives는 한국어, en은 영어.\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Help using GOV.UK - Help Pages\nURL 패턴: /help\n열린 UI: 없음\n경로: Home\n제목들: Help using GOV.UK\n본문 발췌: Find out about GOV.UK, including the use of cookies, accessibility of the site, the privacy notice and terms and conditions of use Information about the website and the team that are building it Details of accessibility and help using the internet Beta services on GOV.UK How new services are developed on GOV.UK and what it means for users Information about browsers and how to upgrade yours How cookies are used on GOV.UK and each cookie’s purpose \n[본문] 요소(역할:이름 → 도착 화면):\n- button:Yes this page is useful → (같은 화면)\n- button:No this page is not useful → (같은 화면)\n- link:View cookies → Cookies on GOV.UK\n- button:Reject additional cookies → (안 눌러 봄: 위험)\n- button:Accept additional cookies → (안 눌러 봄: 위험)\n- button:Report a problem with this page → (모름)\n- link:Government contacts → (안 가 봄)\n- link:<목록 항목> → (안 가 봄)\n[메뉴] 요소(역할:이름 → 도착 화면):\n- link:Home → Welcome to GOV.UK\n[머리글] 요소(역할:이름 → 도착 화면):\n- link:Go to the GOV.UK homepage → Welcome to GOV.UK\n- button:Show search menu → (모름)\n- button:Show navigation menu → (모름)\n[바닥글] 요소(역할:이름 → 도착 화면):\n- link:Help → (같은 화면)\n- link:<목록 항목> → Benefits\n- link:<목록 항목> → (같은 화면)\n- link:<목록 항목> → Departments, agencies and public bodies\n- link:© Crown copyright → (사이트 밖)"
+  }
+ ],
+ "max_tokens": 700,
+ "text": "```json\n{\n  \"summary\": \"GOV.UK 웹사이트의 사용 방법, 쿠키 정책, 접근성, 개인정보 보호 및 약관 등 사이트 전반에 대한 정보를 제공하는 도움말 페이지입니다.\",\n  \"requests\": [\n    \"GOV.UK 사이트에서 쿠키가 어떻게 쓰이는지 알려줘\",\n    \"이 사이트의 접근성 기준이 궁금한데 설명 좀 해줘\",\n    \"개인정보 보호 정책과 이용 약관을 보여줄 수 있어?\",\n    \"GOV.UK 팀이 누구인지 소개해 줄 수 있어?\",\n    \"웹 브라우저 업데이트가 필요한 경우 어떻게 해야 할까?\",\n    \"이 페이지의 문제점을 신고하는 방법은 뭐야?\",\n    \"GOV.UK 에서 제공하는 베타 서비스는 어떤 건데?\",\n    \"새로운 서비스가 개발될 때 사용자에게 어떤 영향을 미치는지 알려줘\",\n    \"GOV.UK 홈페이지로 바로 이동하는 링크가 있어?\",\n    \"정부 기관 연락처 정보를 찾을 수 있는 곳 있어?\"\n  ],\n  \"en\": [\n    \"How are cookies used on GOV.UK?\",\n    \"Where can I find the privacy notice and terms of use?\"\n  ],\n  \"negatives\": [\n    \"GOV.UK 사이트에서 특정 정부 부처의 예산 내역을 확인하고 싶어\",\n    \"이 웹사이트를 통해 내 개인 신용 점수를 조회할 수 있어?\",\n    \"GOV.UK 에서 판매하는 공공 서비스 상품 구매 방법을 알려줘\"\n  ]\n}\n```",
+ "latency_ms": 5609.1,
+ "tokens_in": 824,
+ "tokens_out": 324
+}

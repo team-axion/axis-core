@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 도서 반납이 늦어질 경우 연체료가 부과됩니까?\n후보:\n1. 연체료 확인하기 (화면: My account · Riverside Public Library; 맞은 말: 연체료 확인하기)\n2. 도서관 홈 화면 가기 (화면: Home · Riverside Public Library; 맞은 말: 추천 도서 보기)\n3. 새로 들어온 책 보기 (화면: New arrivals · Riverside Public Library; 맞은 말: 신착 도서 보기)\n4. 예약 도서 상세 보기 (화면: Hold: The Night Train · Riverside Public Library; 맞은 말: 예약 도서 상세 보기)\n5. 사서 추천 도서 보기 (화면: Staff picks · Riverside Public Library; 맞은 말: 사서 추천 도서 보기)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 1}",
+ "latency_ms": 202.0,
+ "tokens_in": 253,
+ "tokens_out": 7
+}

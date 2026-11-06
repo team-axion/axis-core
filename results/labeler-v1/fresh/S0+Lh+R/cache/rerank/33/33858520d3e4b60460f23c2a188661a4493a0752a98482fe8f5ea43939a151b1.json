@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 한 번에 책 몇 권까지 빌릴 수 있어?\n후보:\n1. 방 B 는 몇 명까지 수용해? (화면: Study rooms · Riverside Public Library; 맞은 말: 방 B 는 몇 명까지 수용해?)\n2. 스터디룸 예약하기 (화면: Study rooms · Riverside Public Library; 맞은 말: 방 A(2명)는 몇 시간까지 가능할까요?)\n3. 예약 도서 상세 보기 (화면: Hold: The Night Train · Riverside Public Library; 맞은 말: 이 책 대출 취소할 수 있어?)\n4. 내 대출 목록 보기 (화면: My account · Riverside Public Library; 맞은 말: 대출된 책 언제까지 빌려야 되나요?)\n5. 어린이·청소년 행사 보기 (화면: Kids & teens events · Riverside Public Library; 맞은 말: 과학 실험실 프로그램은 몇 살부터 참여할 수 있나요?)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 4}",
+ "latency_ms": 207.5,
+ "tokens_in": 289,
+ "tokens_out": 7
+}

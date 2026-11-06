@@ -1,0 +1,70 @@
+{
+ "task": "fr09",
+ "site": "riverside-lib",
+ "split": "fresh",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "ambiguous",
+ "request": "평점?",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 0,
+ "turns": 1,
+ "highlights": 0,
+ "wrong_highlights": 0,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": null,
+ "turn_ms": [],
+ "llm_calls": 1,
+ "llm_errors": 0,
+ "prompt_tokens": 171,
+ "completion_tokens": 7,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "done",
+   "sys_ms": 483.2,
+   "url": "/catalog/item/117",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "done",
+     "pos": "0",
+     "n": "0",
+     "hl": null,
+     "rect": null,
+     "href": "http://127.0.0.1:61384/catalog/item/117",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 178.3,
+     "tokens_in": 171,
+     "tokens_out": 7,
+     "cached": 0,
+     "errors": 0
+    }
+   }
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/catalog/item/117"
+  ]
+ ],
+ "wall_s": 0.77
+}

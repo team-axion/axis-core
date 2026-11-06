@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 영국 정부 부처 목록 보여줘\n후보:\n1. 정부 부처와 기관 목록 보기 (화면: Departments, agencies and public bodies; 맞은 말: 정부 부처와 기관 목록 보기)\n2. 영국 정부 다른 앱 보기 (화면: Download the GOV.UK app; 맞은 말: 영국 정부 다른 앱 보기)\n3. 수당 목록 확인하기 (화면: Universal Credit: What Universal Credit is; 맞은 말: 수당 목록 확인하기)\n4. GOV.UK 홈페이지로 들어오기 (화면: Welcome to GOV.UK; 맞은 말: 주요 정부 부처와 기관 찾기)\n5. 검색창에 부처 이름 입력하기 (화면: Departments, agencies and public bodies; 맞은 말: 검색 결과로 부처 찾기)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 1}",
+ "latency_ms": 195.5,
+ "tokens_in": 265,
+ "tokens_out": 7
+}

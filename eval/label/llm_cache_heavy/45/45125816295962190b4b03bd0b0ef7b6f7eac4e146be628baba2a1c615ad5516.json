@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 아래 화면을 찾는 한국어 사용자 요청을 만들었는데, 일부가 다른 화면과 헷갈려서 검색이 이 화면을 못 찾았다.\n그 요청들을 대신할 새 요청을 같은 개수만큼 만들어. 이 화면에만 있는 낱말(제목, 본문, 요소 이름에서)을 하나 이상 넣고, 말투는 다양하게.\n특정 번호/날짜/이름 같은 예시 값은 쓰지 마. 사실에 없는 기능을 지어내지 마. 문장 2-60자.\n출력은 JSON 하나만: {\"requests\": [\"...\"]}\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Benefits\nURL 패턴: /browse/*\n열린 UI: 없음\n경로: Home\n제목들: Benefits | Most viewed | Topics\n본문 발췌: Sign in to your Universal Credit account Universal Credit Sign in to your childcare account Manage an existing benefit, payment or claim Sign in to your account, report changes, find out about overpayments, or appeal a decision. Includes existing Universal Credit and tax credits claims Benefits and financial support if you're looking for work Help if you're looking for a new job, are out of work or affected by redundancy. Includes Universal Credi\n[본문] 요소(역할:이름 → 도착 화면):\n- link:View cookies → Cookies on GOV.UK\n- button:No this page is not useful → (같은 화면)\n- link:Universal Credit → Universal Credit: What Universal Credit is\n- button:Yes this page is useful → (같은 화면)\n- button:Accept additional cookies → (안 눌러 봄: 위험)\n- link:Sign in to your childcare account → (안 가 봄)\n- link:Sign in to your Universal Credit account → (안 가 봄)\n- button:Report a problem with this page → (모름)\n- link:<목록 항목> → (안 가 봄)\n- button:Reject additional cookies → (안 눌러 봄: 위험)\n[메뉴] 요소(역할:이름 → 도착 화면):\n- link:Home → Welcome to GOV.UK\n[머리글] 요소(역할:이름 → 도착 화면):\n- link:Go to the GOV.UK homepage → Welcome to GOV.UK\n- button:Show search menu → (모름)\n- button:Show navigation menu → (모름)\n[바닥글] 요소(역할:이름 → 도착 화면):\n- link:How government works → Departments, agencies and public bodies\n- link:<목록 항목> → (같은 화면)\n- link:Departments → Departments, agencies and public bodies\n- link:Get involved → Departments, agencies and public bodies\n- link:<목록 항목> → Help using GOV.UK - Help Pages\n\n헷갈린 요청:\n- 결재 결정에 이의 제기하는 절차가 궁금해 (→ 'eVisas: access and use your online immigration status: What an eVisa is' 화면으로 검색됨)\n- 과다 지급된 금액이 있는지 확인하는 방법 알려줘 (→ 'Check your State Pension forecast' 화면으로 검색됨)\n- 근로 실직 시 받을 수 있는 지원금 정보 찾아줘 (→ 'Find a job' 화면으로 검색됨)\n- 기존 복지금이나 지급 내역 관리하는 곳으로 이동해줘 (→ 'Welcome to GOV.UK' 화면으로 검색됨)\n- 아동 돌봄 계좌로 로그인하는 방법 좀 보여줘 (→ 'HMRC online services: sign in or set up an account: Sign in or set up an account' 화면으로 검색됨)\n- 유니버설 크레딧 신청하는 법 좀 알려줘 (→ 'Universal Credit: What Universal Credit is' 화면으로 검색됨)\n- 일자리 구하는 데 도움이 되는 복지 지원금 조회하고 싶습니다 (→ 'Find a job' 화면으로 검색됨)\n새 요청 7개를 만들어."
+  }
+ ],
+ "max_tokens": 340,
+ "text": "{\"requests\": [\"기존 복지금 관리 및 과다 지급 신고하는 곳으로\", \"유니버설 크레딧 계좌 로그인 페이지로\", \"일자리 구하기 지원금 관련 정보 확인하고 싶어요\", \"유니버설 크레딧 또는 세금 크레딧 내역 관리\", \"유니버설 크레딧 계좌에 로그인하여 변경 사항 신고\", \"유니버설 크레딧 과다 지급 여부 확인 및 이의 제기\", \"유니버설 크레딧 또는 아동 돌봄 계좌 로그인\"]}",
+ "latency_ms": 2794.5,
+ "tokens_in": 852,
+ "tokens_out": 118
+}

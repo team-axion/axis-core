@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 자동차 검사 기록 확인\n후보:\n1. 라이선스 확인 (화면: Welcome to GOV.UK; 맞은 말: 라이선스 확인)\n2. 영국 정부 복지 서비스인 유니버설 크레딧과 아동 돌봄 계좌에 대한 정보, 신청 방법, 및 문제 신고를 안내하는 메인 정보 페이지입니다. (화면: Benefits; 맞은 말: 유니버설 크레딧 과다 지급 확인)\n3. 영국 정부 서비스와 정보를 검색하거나, 특정 부처나 서비스(연금, 세금, 이민 등)로 바로 이동할 수 있는 GOV.UK 메인 페이지입니다. (화면: Welcome to GOV.UK; 맞은 말: 영국 비자 상태 확인 페이지로 가줘)\n4. 영국 비자 및 이민 상태 (eVisa) 에 대한 기본 개념과 정의, 그리고 온라인으로 상태를 확인하는 방법을 안내하는 정보 페이지입니다. (화면: eVisas: access and use your online immigration status: What an eVisa is; 맞은 말: 영국 체류 허가 조건은 eVisa 에서 확인 가능한가요?)\n5. 차량 MOT 이력 확인하기 (화면: Welcome to GOV.UK; 맞은 말: 차량 MOT 이력 확인하기)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 5}",
+ "latency_ms": 225.8,
+ "tokens_in": 357,
+ "tokens_out": 7
+}

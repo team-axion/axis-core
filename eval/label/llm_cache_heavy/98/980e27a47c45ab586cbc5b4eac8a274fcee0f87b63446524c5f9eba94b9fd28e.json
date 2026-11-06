@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 아래 화면을 찾는 한국어 사용자 요청을 만들었는데, 일부가 다른 화면과 헷갈려서 검색이 이 화면을 못 찾았다.\n그 요청들을 대신할 새 요청을 같은 개수만큼 만들어. 이 화면에만 있는 낱말(제목, 본문, 요소 이름에서)을 하나 이상 넣고, 말투는 다양하게.\n특정 번호/날짜/이름 같은 예시 값은 쓰지 마. 사실에 없는 기능을 지어내지 마. 문장 2-60자.\n출력은 JSON 하나만: {\"requests\": [\"...\"]}\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: 사이트맵\nURL 패턴: /*/*/subview.do\n열린 UI: 없음\n폼 칸: 검색어를 입력하세요\n본문 발췌: /WEB-INF/jsp/k web/com/cop/site/layout.jsp konkuk_sub fnctId=sitemap,fnctNo= 건국대학교(학교법인 건국대학교) GOOD HEALTH AND WELL-BEING QUALITY EDUCATION GENDER EQUALITY CLEAN WATER AND SANITATION AFFORDABLE AND CLEAN ENERGY DECENT WORK AND ECONOMIC GROWTH INDUSTRY, INNOVATION AND INFRASTRUCTURE REDUCED INEQUALITIES SUSTAINABLE CITIES AND COMMUNITIES RESPONSIBLE CONSUMPTION AND PRODUCTION LIFE BELOW WATER PEACE, JUSTICE AND STRONG INSTITUTIONS PARTNERSHIPS FOR\n[본문] 요소(역할:이름 → 도착 화면):\n- link:일반대학원 → (사이트 밖)\n- link:한국어 단기과정 → (사이트 밖)\n- link:환경보건과학과 → (사이트 밖)\n- link:외국어과정 → (사이트 밖)\n- link:학군단 → (사이트 밖)\n- button:POPUP ZONE → (안 가 봄)\n- button:기타 → (안 가 봄)\n- link:한국어 정규과정 → (사이트 밖)\n- link:국제교류 → (안 가 봄)\n- link:규정집 → (사이트 밖)\n- link:미래지식교육원 → (안 가 봄)\n- button:예비 건국인 → (안 가 봄)\n- link:부동산과학원 → (안 가 봄)\n- link:산림조경학과 → (사이트 밖)\n- link:2026 KU진로취업창업 가이드북 → (사이트 밖)\n- link:진로/취업 → (사이트 밖)\n- link:창업 → (사이트 밖)\n- link:캠퍼스 맵 → (안 가 봄)\n- link:연구자 정보(PURE) → (사이트 밖)\n- link:국가R&D통합공고 → (사이트 밖)\n[머리글] 요소(역할:이름 → 도착 화면):\n- button:KU Service → (같은 화면)\n- link:KU 건국대학교 KONKUK UNIV. → 건국대학교\n- link:<목록 항목> → 건국대학교\n- link:사이트맵 → (같은 화면)\n- link:대학/대학원 → (모름)\n[바닥글] 요소(역할:이름 → 도착 화면):\n- combobox:관련 사이트 바로가기 → (같은 화면)\n- link:<목록 항목> → (안 가 봄)\n- link:대학정보공시 → (사이트 밖)\n- link:예결산공고 → (안 가 봄)\n- button:이동 → (안 가 봄)\n\n헷갈린 요청:\n- 국제교류 관련 페이지로 넘어가. (→ '사이트맵' 화면으로 검색됨)\n- 미래지식교육원 링크를 찾아줘. (→ '사이트맵' 화면으로 검색됨)\n- 산림조경학과로 바로 가. (→ '사이트맵' 화면으로 검색됨)\n- 외국어과정에 대한 정보를 보여줘. (→ '건국대학교' 화면으로 검색됨)\n- 진로/취업 가이드북을 보여줘. (→ '건국대학교' 화면으로 검색됨)\n- 캠퍼스 맵을 열어줘. (→ '건국대학교' 화면으로 검색됨)\n- 학군단 페이지로 이동하고 싶습니다. (→ '사이트맵' 화면으로 검색됨)\n- 한국어 단기과정은 어디에 있나요? (→ '건국대학교' 화면으로 검색됨)\n새 요청 8개를 만들어."
+  }
+ ],
+ "max_tokens": 380,
+ "text": "{\"requests\": [\"사이트맵 화면에서 'POPUP ZONE' 버튼이 보입니다.\", \"건국대학교 사이트맵의 '기타' 항목을 확인하고 싶습니다.\", \"사이트맵 페이지의 '예비 건국인' 버튼을 눌러주세요.\", \"사이트맵 화면에 있는 '2026 KU진로취업창업 가이드북' 링크를 따라가.\", \"사이트맵에서 '산림조경학과'로 이동하는 방법을 알려주세요.\", \"사이트맵 화면의 '연구자 정보 (PURE)' 항목을 찾아주세요.\", \"사이트맵 페이지의 '국가 R&D 통합공고' 링크를 클릭하고 싶습니다.\", \"사이트맵 화면에서 '캠퍼스 맵'으로 이동하는 방법을 알려주세요.\"]}",
+ "latency_ms": 2799.1,
+ "tokens_in": 968,
+ "tokens_out": 152
+}

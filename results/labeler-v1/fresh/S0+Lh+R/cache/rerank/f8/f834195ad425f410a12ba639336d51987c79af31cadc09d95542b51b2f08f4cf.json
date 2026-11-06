@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 한국어 페이지로 전환할 수 있습니까?\n후보:\n1. 개인정보 보호 안내 보기 (화면: Privacy · Riverside Public Library; 맞은 말: 개인정보 처리방침 페이지로 가줘)\n2. 검색 결과 다음 쪽 보기 (화면: Results for test · Riverside Public Library; 맞은 말: 검색 결과 페이지에서 다음 페이지로 넘어가는 방법을 알려줘)\n3. 책 서평 보기 (화면: The Quiet River · Riverside Public Library; 맞은 말: 리버사이드 공공도서관의 'The Quiet River'라는 책 상세 페이지로, 리뷰를 확인하거나 예약할 수 있습니다.)\n4. 책 검색 결과 보기 (화면: Results for test · Riverside Public Library; 맞은 말: 검색 결과 화면의 'My account' 링크를 통해 내 계정 페이지로 접속할 수 있나요?)\n5. 연체료 확인하기 (화면: My account · Riverside Public Library; 맞은 말: 이 화면은 리버사이드 공공도서관의 개인 계정 관리 페이지로, 대출 현황, 미납금, 예약된 도서 등을 확인하고 관리할 수 있습니다.)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 0}",
+ "latency_ms": 217.2,
+ "tokens_in": 321,
+ "tokens_out": 7
+}

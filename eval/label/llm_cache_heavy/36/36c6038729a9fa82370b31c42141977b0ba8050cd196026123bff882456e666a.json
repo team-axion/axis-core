@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 화면 하나의 사실(제목, 경로, 본문 발췌, 폼 칸, 구역별 요소)을 보고, 사용자가 이 화면을 찾아오게 만드는 말을 만든다.\n출력은 JSON 하나만:\n{\"summary\": [\"이 화면이 무엇을 하는 곳인지 중립적인 한국어 1-2문장\"],\n \"requests\": [\"이 화면에 와야 해결되는 한국어 사용자 요청 6-10개\"],\n \"en\": [\"같은 뜻의 짧은 영어 요청 1-2개\"],\n \"negatives\": [\"이 화면과 비슷해 보이지만 이 화면에서는 못 하는 요청 2-3개\"]}\n규칙:\n- requests는 진짜 사용자가 도움창에 칠 말. 서로 다른 말투로 섞어: 구어체(\"~좀 보여줘\"), 격식체(\"~하고 싶습니다\"), 오타 하나 섞인 말, 다른 낱말(동의어), 영어 낱말 섞기, 문제 상황으로 돌려 말하기(예: \"휠체어로 들어갈 수 있어?\", \"카드를 잃어버렸어\").\n- 이 화면이 직접 해결하는 일만. 모든 화면에 있는 머리글/바닥글/메뉴 링크(로그인, 고객센터, 쿠키 등)는 이 화면이 그 기능 자체일 때만 쓴다.\n- 특정 번호, 날짜, 사람 이름, 상품/글 하나의 이름(목록의 예시 값)은 쓰지 마. \"주문 2021\" 대신 \"주문 상세\".\n- 사실에 없는 기능을 지어내지 마. 열린 창/펼친 메뉴/선택된 탭이 있으면 그 상태에서 하는 일을 쓴다.\n- 문장 2-60자, summary/requests/negatives는 한국어, en은 영어.\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Results for test · Riverside Public Library\nURL 패턴: /catalog?page=*&q=*\n열린 UI: 없음\n제목들: Results for \"test\"\n폼 칸: Search books, movies and more, Email\n본문 발췌: Mindful Mornings Chess for Beginners Budget Travel Europe Watercolor Basics Quiet Leadership\n[본문] 요소(역할:이름 → 도착 화면):\n- link:Next → (같은 화면)\n- link:<목록 항목> → The Quiet River · Riverside Public Library\n- link:<목록 항목> → Events · Riverside Public Library\n- link:Previous → (같은 화면)\n[머리글] 요소(역할:이름 → 도착 화면):\n- link:My account → My account · Riverside Public Library\n- button:Go → Results for test · Riverside Public Library\n- searchbox:Search books, movies and more → (같은 화면)\n- link:Riverside Public Library → Home · Riverside Public Library\n- button:Visit → (모름)\n[바닥글] 요소(역할:이름 → 도착 화면):\n- textbox:Email → (같은 화면)\n- link:Accessibility → Accessibility · Riverside Public Library\n- link:Privacy → Privacy · Riverside Public Library\n- button:Subscribe → (안 눌러 봄: 위험)\n- link:Careers → (사이트 밖)"
+  }
+ ],
+ "max_tokens": 700,
+ "text": "{\n  \"summary\": \"리버사이드 공공 도서관의 검색 결과 페이지로, 'test'라는 키워드로 검색한 책, 영화, 기타 자료의 목록을 보여줍니다.\",\n  \"requests\": [\n    \"검색 결과에서 'The Quiet River' 책 정보 좀 보여줘\",\n    \"검색 결과 목록을 위로 스크롤 좀 해줘\",\n    \"이 결과 페이지에서 다음 페이지로 넘어가는 법을 알려줘\",\n    \"검색 결과에서 'Events' 탭으로 이동하고 싶어\",\n    \"검색 결과 화면에서 내 계정(My account)으로 가는 길 좀\",\n    \"검색 결과에서 'Budget Travel Europe' 책 제목을 좀 더 크게 보여줘\",\n    \"검색 결과 화면에서 'Previous' 버튼으로 이전 결과로 돌아가는 법\",\n    \"검색 결과에서 'Mindful Mornings' 책이 있는지 확인하고 싶어\",\n    \"검색 결과 화면에서 'Accessibility' 링크로 가는 방법\",\n    \"검색 결과에서 'Visit' 버튼이 왜 안 눌려?\"\n  ],\n  \"en\": [\n    \"Show me details for 'The Quiet River' in the search results\",\n    \"How do I navigate to the next page of search results?\"\n  ],\n  \"negatives\": [\n    \"검색 결과에서 특정 날짜에 열리는 행사 일정 확인\",\n    \"검색 결과 화면에서 도서관에 직접 방문하는 길 찾기\",\n    \"검색 결과에서 'Careers' 페이지로 이동\"\n  ]\n}",
+ "latency_ms": 5491.3,
+ "tokens_in": 687,
+ "tokens_out": 317
+}

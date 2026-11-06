@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 아래 화면을 찾는 한국어 사용자 요청을 만들었는데, 일부가 다른 화면과 헷갈려서 검색이 이 화면을 못 찾았다.\n그 요청들을 대신할 새 요청을 같은 개수만큼 만들어. 이 화면에만 있는 낱말(제목, 본문, 요소 이름에서)을 하나 이상 넣고, 말투는 다양하게.\n특정 번호/날짜/이름 같은 예시 값은 쓰지 마. 사실에 없는 기능을 지어내지 마. 문장 2-60자.\n출력은 JSON 하나만: {\"requests\": [\"...\"]}\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: HMRC online services: sign in or set up an account: Sign in or set up an account\nURL 패턴: /*\n열린 UI: 없음\n경로: Home > Money and tax > Dealing with HMRC\n제목들: HMRC online services: sign in or set up an account | Contents | Sign in or set up an account | Which sign in details to use | If you already use HMRC online services | If you have never used HMRC online services | What you can do with your HMRC online account | Services you sign in to separately\n본문 발췌: Sign in to your HM Revenue and Customs ( HMRC ) online account for things like a personal or business tax account, Self Assessment, Corporation Tax, PAYE for employers, VAT and the Construction Industry Scheme If you do not already have sign in details, you’ll be able to create them This guide is also available in Welsh (Cymraeg) There are ways to sign in to HMRC online services: Government Gateway – sign in with a user ID (up to characters) and \n[본문] 요소(역할:이름 → 도착 화면):\n- button:Yes this page is useful → (같은 화면)\n- link:<목록 항목> → (같은 화면)\n- button:No this page is not useful → (같은 화면)\n- link:View cookies → Cookies on GOV.UK\n- link:HMRC service availability and issues → (안 가 봄)\n- link:Payroll → (안 가 봄)\n- link:Paying HMRC: detailed information → (안 가 봄)\n- link:<목록 항목> → (안 가 봄)\n- link:business tax account → (안 가 봄)\n- link:Next : Get help with signing in to HMRC online services → (안 가 봄)\n- button:Sign in → (사이트 밖)\n- link:Capital Gains Tax on UK property account → (안 가 봄)\n- button:Report a problem with this page → (모름)\n- link:tax agent accounts → (안 가 봄)\n- link:View a printable version of the whole guide → (안 가 봄)\n- link:Get help with signing in to HMRC online services → (안 가 봄)\n- link:Business tax and returns → (안 가 봄)\n- button:Accept additional cookies → (안 눌러 봄: 위험)\n- button:Reject additional cookies → (안 눌러 봄: 위험)\n[메뉴] 요소(역할:이름 → 도착 화면):\n- link:Home → Welcome to GOV.UK\n- link:Money and tax → Benefits\n- link:Dealing with HMRC → (안 가 봄)\n[머리글] 요소(역할:이름 → 도착 화면):\n- link:Go to the GOV.UK homepage → Welcome to GOV.UK\n- button:Show search menu → (모름)\n- button:Show navigation menu → (모름)\n[바닥글] 요소(역할:이름 → 도착 화면):\n- link:Departments → Departments, agencies and public bodies\n- link:<목록 항목> → Departments, agencies and public bodies\n- link:<목록 항목> → Benefits\n- link:<목록 항목> → Help using GOV.UK - Help Pages\n- link:How government works → Departments, agencies and public bodies\n\n헷갈린 요청:\n- HMRC 온라인 서비스 로그인 방법 좀 알려줘 (→ 'HMRC online services: sign in or set up an account: Sign in or set up an account' 화면으로 검색됨)\n- 저는 HMRC 계정이 처음이라 설정하는 법을 알고 싶습니다 (→ 'Check your State Pension age' 화면으로 검색됨)\n새 요청 2개를 만들어."
+  }
+ ],
+ "max_tokens": 140,
+ "text": "{\"requests\": [\"HMRC 온라인 서비스 로그인 페이지로 이동해 주세요\", \"영국 세무청 HMRC 계정이 처음인 경우 설정 방법 안내\"]}",
+ "latency_ms": 1261.2,
+ "tokens_in": 957,
+ "tokens_out": 33
+}

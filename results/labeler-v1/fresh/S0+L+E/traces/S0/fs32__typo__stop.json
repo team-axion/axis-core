@@ -1,0 +1,92 @@
+{
+ "task": "fs32",
+ "site": "saesol-gov",
+ "split": "fresh",
+ "expected": "unreachable",
+ "naming": null,
+ "variant": "typo",
+ "request": "중고차 샀는데 자동차 이전등록 하고싶어",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 2,
+ "turns": 4,
+ "highlights": 2,
+ "wrong_highlights": 2,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 292.0,
+ "turn_ms": [
+  178.0,
+  175.9
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "pick",
+   "sys_ms": 292.0,
+   "url": "/",
+   "note": "",
+   "picked": "전입 신고 하기"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "전입 신고 하기"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/minwon/apply/move-in",
+   "note": "",
+   "el": {
+    "role": "textbox",
+    "name": "연락처"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "type"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 0.0,
+   "url": "/minwon/apply/move-in",
+   "note": ""
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/minwon/apply/move-in"
+  ]
+ ],
+ "wall_s": 1.29
+}

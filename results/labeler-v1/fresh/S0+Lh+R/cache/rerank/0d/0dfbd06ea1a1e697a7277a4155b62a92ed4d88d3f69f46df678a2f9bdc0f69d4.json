@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 지금 빌린책들 언제까지 반납해야되?\n후보:\n1. 내 대출 목록 보기 (화면: My account · Riverside Public Library; 맞은 말: 대출된 책 언제까지 빌려야 되나요?)\n2. 책 상세 정보 보기 (화면: The Quiet River · Riverside Public Library; 맞은 말: 이 책이 언제까지 대출 가능한지 알려줘.)\n3. 내 예약 도서 목록 보기 (화면: My account · Riverside Public Library; 맞은 말: 예약된 책들 중 오늘까지 갱신 가능한 거 알려줘)\n4. 리버사이드 공공도서관의 어린이 및 청소년을 위한 행사 목록 페이지입니다. 연령대별 프로그램과 검색 기능을 통해 관련 이벤트를 찾을 수 있습니다. (화면: Kids & teens events · Riverside Public Library; 맞은 말: 게임 나이트는 언제 있어?)\n5. 방 B 는 몇 명까지 수용해? (화면: Study rooms · Riverside Public Library; 맞은 말: 방 B 는 몇 명까지 수용해?)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 1}",
+ "latency_ms": 257.7,
+ "tokens_in": 309,
+ "tokens_out": 7
+}

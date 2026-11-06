@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: Benefits I can get while I'm looking for work\n후보:\n1. 구직자 대상 재정 지원 혜택 확인하기 (화면: Find a job; 맞은 말: Benefits and financial support if you're looking for work)\n2. 다음: 지원금, 세금 및 고용 정보 확인하기 (화면: Cost of living support: Overview; 맞은 말: Next : Benefits, tax and work)\n3. 받을 수 있는 지원금 확인하기 (화면: Cost of living support: Overview; 맞은 말: Check benefits and financial support you can get)\n4. 정부 연락처 찾기 (화면: Help using GOV.UK - Help Pages; 맞은 말: Looking for government contact details)\n5. 자녀 양육 계좌 로그인하기 (화면: Benefits; 맞은 말: Benefits 보기)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 3}",
+ "latency_ms": 196.2,
+ "tokens_in": 265,
+ "tokens_out": 7
+}

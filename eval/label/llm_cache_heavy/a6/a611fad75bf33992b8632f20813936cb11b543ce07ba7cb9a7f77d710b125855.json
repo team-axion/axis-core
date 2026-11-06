@@ -1,0 +1,26 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 화면 하나의 사실(제목, 경로, 본문 발췌, 폼 칸, 구역별 요소)을 보고, 사용자가 이 화면을 찾아오게 만드는 말을 만든다.\n출력은 JSON 하나만:\n{\"summary\": [\"이 화면이 무엇을 하는 곳인지 중립적인 한국어 1-2문장\"],\n \"requests\": [\"이 화면에 와야 해결되는 한국어 사용자 요청 6-10개\"],\n \"en\": [\"같은 뜻의 짧은 영어 요청 1-2개\"],\n \"negatives\": [\"이 화면과 비슷해 보이지만 이 화면에서는 못 하는 요청 2-3개\"]}\n규칙:\n- requests는 진짜 사용자가 도움창에 칠 말. 서로 다른 말투로 섞어: 구어체(\"~좀 보여줘\"), 격식체(\"~하고 싶습니다\"), 오타 하나 섞인 말, 다른 낱말(동의어), 영어 낱말 섞기, 문제 상황으로 돌려 말하기(예: \"휠체어로 들어갈 수 있어?\", \"카드를 잃어버렸어\").\n- 이 화면이 직접 해결하는 일만. 모든 화면에 있는 머리글/바닥글/메뉴 링크(로그인, 고객센터, 쿠키 등)는 이 화면이 그 기능 자체일 때만 쓴다.\n- 특정 번호, 날짜, 사람 이름, 상품/글 하나의 이름(목록의 예시 값)은 쓰지 마. \"주문 2021\" 대신 \"주문 상세\".\n- 사실에 없는 기능을 지어내지 마. 열린 창/펼친 메뉴/선택된 탭이 있으면 그 상태에서 하는 일을 쓴다.\n- 문장 2-60자, summary/requests/negatives는 한국어, en은 영어.\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Budget 2026\nURL 패턴: /government/*/*\n열린 UI: 없음\n요소(역할:이름 → 도착 화면):\n- link:View cookies → Cookies on GOV.UK\n- link:Go to the GOV.UK homepage → Welcome to GOV.UK\n- button:Reject additional cookies → (안 눌러 봄: 위험)\n- link:<목록 항목> → (안 가 봄)\n- button:No this page is not useful → (안 가 봄)\n- link:How government works → (안 가 봄)\n- link:Departments → (안 가 봄)\n- link:Get involved → (안 가 봄)\n- button:Accept additional cookies → (안 눌러 봄: 위험)\n- link:Government Digital Service → (안 가 봄)\n- link:See more updates → (안 가 봄)\n- link:Contact → (안 가 봄)\n- link:Help → (안 가 봄)\n- button:Show search menu → (안 가 봄)\n- link:© Crown copyright → (사이트 밖)\n- button:Yes this page is useful → (안 가 봄)\n- link:Rhestr o Wasanaethau Cymraeg → (안 가 봄)\n- link:Get email updates → (안 가 봄)\n- button:Show navigation menu → (안 가 봄)\n- button:Report a problem with this page → (안 가 봄)\n- link:Open Government Licence v3.0 → (사이트 밖)"
+  },
+  {
+   "role": "assistant",
+   "content": "{\"summary\": [\"2026 년 정부 예산 개요 페이지입니다.\", \"예산 관련 주요 항목과 정책 방향을 확인하는 곳입니다.\"], \"requests\": [\"2026 년 예산 전체를 보여줘\", \"2026 년 예산 요약 좀 알려줘\", \"2026 년 예산 관련 뉴스 업데이트\", \"2026 년 예산에서 교육 예산은 얼마야?\", \"2026 년 예산 관련 최신 소식\", \"2026 년 예산 계획 자세히\", \"2026 년 예산 관련 정보 좀\", \"2026 년 예산에서 교통 예산은?\", \"2026 년 예산 관련 자료 다운로드\", \"2026 년 예산 관련 문의처\"], \"en\": [\"2026 budget overview\", \"2026 budget summary\"], \"negatives\": [\"2026 년 예산 수정안 제출하기\", \"2026 년 예산 관련 세금 환급 신청하기\", \"2026 년 예산 관련 법안 통과시키기\"]"
+  },
+  {
+   "role": "user",
+   "content": "형식 오류: Extra data: line 1 column 62 (char 61). 규칙대로 JSON 하나만 다시 출력해."
+  }
+ ],
+ "max_tokens": 700,
+ "text": "{\"summary\": [\"2026 년 정부 예산 개요 페이지입니다.\", \"예산 관련 주요 항목과 정책 방향을 확인하는 곳입니다.\"], \"requests\": [\"2026 년 예산 전체 보여줘\", \"2026 년 예산 요약 좀 알려줘\", \"2026 년 예산 관련 뉴스 업데이트\", \"2026 년 예산에서 교육 예산은 얼마야?\", \"2026 년 예산 관련 최신 소식\", \"2026 년 예산 계획 자세히\", \"2026 년 예산 관련 정보 좀\", \"2026 년 예산에서 교통 예산은?\", \"2026 년 예산 관련 자료 다운로드\", \"2026 년 예산 관련 문의처\"], \"en\": [\"2026 budget overview\", \"2026 budget summary\"], \"negatives\": [\"2026 년 예산 수정안 제출하기\", \"2026 년 예산 관련 세금 환급 신청하기\", \"2026 년 예산 관련 법안 통과시키기\"]}",
+ "latency_ms": 3186.0,
+ "tokens_in": 973,
+ "tokens_out": 210
+}

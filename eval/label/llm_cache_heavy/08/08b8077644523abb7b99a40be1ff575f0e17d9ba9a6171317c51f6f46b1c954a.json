@@ -1,0 +1,26 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 아래 화면을 찾는 한국어 사용자 요청을 만들었는데, 일부가 다른 화면과 헷갈려서 검색이 이 화면을 못 찾았다.\n그 요청들을 대신할 새 요청을 같은 개수만큼 만들어. 이 화면에만 있는 낱말(제목, 본문, 요소 이름에서)을 하나 이상 넣고, 말투는 다양하게.\n특정 번호/날짜/이름 같은 예시 값은 쓰지 마. 사실에 없는 기능을 지어내지 마. 문장 2-60자.\n출력은 JSON 하나만: {\"requests\": [\"...\"]}\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Account\nURL 패턴: /account/login\n열린 UI: 없음\n제목들: Customer Login\n폼 칸: Search, Email Address, Password\n본문 발췌: Forgot your password?\n[본문] 요소(역할:이름 → 도착 화면):\n- textbox:Email Address → (같은 화면)\n- link:Login → (같은 화면)\n- link:Forgot your password? → Account\n- textbox:Password → (같은 화면)\n- button:Sign In → (안 눌러 봄: 위험)\n[메뉴] 요소(역할:이름 → 도착 화면):\n- link:About Us → About Us\n- link:Home → Sauce Demo\n- link:Wish list → (같은 화면)\n- link:Blog → News\n- link:Refer a friend → (같은 화면)\n- link:Catalog → Products\n[머리글] 요소(역할:이름 → 도착 화면):\n- link:Log In → (같은 화면)\n- textbox:Search → (같은 화면)\n- link:Search → Search\n- link:My Cart (0) → (같은 화면)\n- link:Sauce Demo → Sauce Demo\n[바닥글] 요소(역할:이름 → 도착 화면):\n- link:Shopping Cart by Shopify → (사이트 밖)\n- link:Sauce → (사이트 밖)\n\n헷갈린 요청:\n- 고객 로그인 페이지를 보여줘 (→ 'News' 화면으로 검색됨)\n새 요청 1개를 만들어."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"requests\": [\"로그인 폼에서 비밀번호를 입력하는 화면\"}]"
+  },
+  {
+   "role": "user",
+   "content": "형식 오류: Expecting ',' delimiter: line 1 column 38 (char 37). 규칙대로 JSON 하나만 다시 출력해."
+  }
+ ],
+ "max_tokens": 100,
+ "text": "{\"requests\": [\"로그인 폼에서 비밀번호를 입력하는 화면\"]}",
+ "latency_ms": 594.0,
+ "tokens_in": 537,
+ "tokens_out": 16
+}

@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: Financial support for families with children\n후보:\n1. 받을 수 있는 지원금 확인하기 (화면: Cost of living support: Overview; 맞은 말: Check benefits and financial support you can get)\n2. 구직자 대상 재정 지원 혜택 확인하기 (화면: Find a job; 맞은 말: Benefits and financial support if you're looking for work)\n3. 저소득층을 위한 재정 지원 확인하기 (화면: Cost of living support: Overview; 맞은 말: Benefits and financial support if you're on a low income)\n4. Benefits and financial support if you're on a low income (화면: Universal Credit: What Universal Credit is; 맞은 말: Benefits and financial support if you're on a low income)\n5. Check what other financial support you could get , Show This Section (화면: Check your State Pension forecast; 맞은 말: Check what other financial support you could get , Show This Section)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 1}",
+ "latency_ms": 210.7,
+ "tokens_in": 295,
+ "tokens_out": 7
+}

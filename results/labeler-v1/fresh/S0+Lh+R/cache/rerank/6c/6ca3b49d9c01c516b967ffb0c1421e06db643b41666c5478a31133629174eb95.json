@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 현재 열람실 잔여 좌석을 확인하고 싶습니다.\n후보:\n1. 내 대출 목록 보기 (화면: My account · Riverside Public Library; 맞은 말: 내 대출 탭에서 현재 빌린 책 목록을 확인하고 싶습니다)\n2. 연체료 확인하기 (화면: My account · Riverside Public Library; 맞은 말: 미납금이 0 인지 확인하고 싶습니다)\n3. 행사 자세히 보기 (화면: Toddler Story Time · Riverside Public Library; 맞은 말: 유아 프로그램 일정 확인하고 싶습니다)\n4. 장애인 편의 시설 안내 보기 (화면: Accessibility · Riverside Public Library; 맞은 말: 대자본 도서 대출 가능 여부 확인하고 싶습니다)\n5. 도서관 운영 시간 보기 (화면: Hours & locations · Riverside Public Library; 맞은 말: 동쪽 지점의 위치를 지도에서 확인하고 싶습니다.)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 0}",
+ "latency_ms": 207.2,
+ "tokens_in": 278,
+ "tokens_out": 7
+}

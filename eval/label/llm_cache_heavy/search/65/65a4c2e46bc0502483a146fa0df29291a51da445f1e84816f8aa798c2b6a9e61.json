@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 이 사이트 지도에 있는 목표 전체 목록을 보고 요청을 이루는 목표 하나를 골라.\n- 목표 문장과 화면 이름만 보고 판단해. 요청을 이루는 목표가 목록에 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 환경설정\n목표 목록:\n1. 사용자의 주문 검색을 위한 메인 프로필 페이지입니다. (화면: Profile)\n2. 이 화면은 위젯 관련 검색 결과를 보여주는 곳이며, 위젯 종류나 주문 번호를 입력하여 관련 정보를 찾을 수 있습니다. (화면: Results for widget)\n3. 주문 대시보드 화면으로, 현재 주문 상태와 활동 내역을 한눈에 확인하고 검색할 수 있는 메인 페이지입니다. (화면: Dashboard)\n4. 이 화면은 미니 관리자 테스트 사이트의 소개 페이지로, 사이트의 목적과 개발자 정보를 담고 있습니다. (화면: About)\n5. 최근 주문 활동 내역 좀 보여줘 (화면: Dashboard)\n6. 주문 대시보드에서 현재 주문 상태, 추천 항목, 활동 내역을 한눈에 확인하고 검색할 수 있는 메인 화면입니다. (화면: Dashboard)\n7. 로그아웃 해줘 (화면: Dashboard)\n8. 주문 검색 결과를 보여주는 화면으로, 검색어에 맞는 주문 목록을 확인하고 개별 주문 상세로 이동할 수 있습니다. (화면: Results for widget)\n9. 이 화면은 사용자의 계정 설정을 관리하는 곳으로, 닉네임, 이메일, 시간대 등을 수정할 수 있습니다. (화면: Settings)\n10. 'Save changes' 하기 (화면: Settings)\n11. Orders 화면 열기 (화면: Orders)\n12. 주문 대시보드 화면으로, 현재 열린 주문만 필터링하여 주문 목록과 위젯 검색 결과를 한눈에 확인할 수 있는 곳입니다. (화면: Dashboard)\n13. Search orders 검색하기 (화면: Results for widget)\n14. 주문 번호나 제품명을 입력하여 관련 정보를 검색하는 화면입니다. (화면: Search)\n15. 주문 검색, 설정, 및 기타 도움말 관련 기능을 안내하는 메인 지원 페이지입니다. (화면: Help)\n16. 'Clear notes' 하기 (화면: Help)\n17. 주문 목록에서 특정 주문을 검색하거나, 해당 주문의 상세 정보를 확인하고 인쇄하거나 삭제/보관/취소 확인 등의 행동을 취할 수 있는 화면입니다. (화면: Order 2021)\n18. 'Delete' 하기 (화면: Order 2021)\n19. 'Archive' 하기 (화면: Order 2021)\n20. 취소 요청을 완료해줘 (화면: Order 2021)\n21. 필터로 검색해줘 (화면: Dashboard)\n22. 이메일 주소 입력해줘 (화면: Settings)\n23. 표시 이름 입력해줘 (화면: Settings)\n24. 시간대 선택해줘 (화면: Settings)\n25. 미완료 주문만 보게 해줘 (화면: Dashboard)\n26. Docs (화면: Dashboard)\n27. Status page (화면: Dashboard)\n28. Account (화면: Orders)\n29. Docs (화면: Orders)\n30. Status page (화면: Orders)\n31. Account (화면: Search)\n32. Docs (화면: Search)\n33. Status page (화면: Search)\n34. Account (화면: Settings)\n35. Docs (화면: Settings)\n36. Status page (화면: Settings)\n37. Account (화면: Help)\n38. Docs (화면: Help)\n39. Status page (화면: Help)\n40. Activity (화면: Dashboard)\n41. Open filters (화면: Dashboard)\n42. Docs (화면: Dashboard)\n43. Status page (화면: Dashboard)\n44. Account (화면: Dashboard)\n45. Docs (화면: Dashboard)\n46. Status page (화면: Dashboard)\n47. Account (화면: Results for widget)\n48. Docs (화면: Results for widget)\n49. Status page (화면: Results for widget)\n50. Account (화면: Dashboard)\n51. Activity (화면: Dashboard)\n52. Open filters (화면: Dashboard)\n53. Docs (화면: Dashboard)\n54. Status page (화면: Dashboard)\n55. Account (화면: Order 2021)\n56. Docs (화면: Order 2021)\n57. Status page (화면: Order 2021)\n58. Account (화면: About)\n59. Docs (화면: About)\n60. Status page (화면: About)\n61. Account (화면: Profile)\n62. Docs (화면: Profile)\n63. Status page (화면: Profile)\n64. Account (화면: Results for widget)\n65. Docs (화면: Results for widget)\n66. Status page (화면: Results for widget)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 9}",
+ "latency_ms": 442.4,
+ "tokens_in": 1205,
+ "tokens_out": 7
+}

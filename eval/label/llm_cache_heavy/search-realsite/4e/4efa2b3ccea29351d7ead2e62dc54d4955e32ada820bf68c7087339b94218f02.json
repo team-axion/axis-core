@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 연금 받는 나이 확인 좀\n후보:\n1. 연금 수령 가능 나이가 언제인지 알고 싶어 (화면: Check your State Pension forecast; 맞은 말: 연금 수령 기준 나이가 궁금한데)\n2. 참여 방법 확인 (화면: Welcome to GOV.UK; 맞은 말: 참여 방법 확인)\n3. 내 연금 받을 나이가 언제인지 알려줘 (화면: Check your State Pension age; 맞은 말: 내 연금 받을 나이가 언제인지 알려줘)\n4. 유니버설 크레딧 전환 페이지로 (화면: Universal Credit: What Universal Credit is; 맞은 말: 전환 절차 확인)\n5. 저작권 정보 확인 (화면: Welcome to GOV.UK; 맞은 말: 저작권 정보 확인)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 3}",
+ "latency_ms": 195.2,
+ "tokens_in": 261,
+ "tokens_out": 7
+}

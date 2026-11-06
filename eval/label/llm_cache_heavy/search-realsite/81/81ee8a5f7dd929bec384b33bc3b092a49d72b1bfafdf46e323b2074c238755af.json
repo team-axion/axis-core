@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 오늘 런던 날씨 알려줘\n후보:\n1. 이 페이지는 차량 등록증 (V C) 또는 세금 고지서 번호를 사용하여 자동차, 오토바이 등의 차량세를 온라인으로 납부하는 방법을 안내합니다. (화면: Tax your vehicle; 맞은 말: 차량세 내는 방법 좀 알려줘)\n2. 이 화면은 사용자가 국가 연금 (State Pension) 수령액, 수령 시작 시기, 그리고 연금을 늘리는 방법을 예측하고 확인하는 도구입니다. (화면: Check your State Pension forecast; 맞은 말: 내 연금 예상치를 알려줘)\n3. 내 연금 받을 나이가 언제인지 알려줘 (화면: Check your State Pension age; 맞은 말: 내 연금 시작 시점을 알려줘)\n4. 얼마나 일하면 퇴직 가능해? (화면: Check your State Pension age; 맞은 말: 내 퇴직 가능 시기를 알려줘)\n5. 영국 비자 신청하는 법 좀 알려줘 (화면: eVisas: access and use your online immigration status: What an eVisa is; 맞은 말: 영국 비자 신청하는 법 좀 알려줘)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 0}",
+ "latency_ms": 222.3,
+ "tokens_in": 337,
+ "tokens_out": 7
+}

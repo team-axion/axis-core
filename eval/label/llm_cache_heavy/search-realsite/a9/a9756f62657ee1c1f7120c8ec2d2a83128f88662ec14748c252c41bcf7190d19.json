@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 가족 지원\n후보:\n1. UKVI 관련 지원 영상 좀 보여줘 (화면: eVisas: access and use your online immigration status: What an eVisa is; 맞은 말: UKVI 관련 지원 영상 좀 보여줘)\n2. 다른 금융 지원금 정보 (화면: Check your State Pension age; 맞은 말: 다른 금융 지원금 정보)\n3. 유니버설 크레딧 계좌에 변경 사항 신고하는 곳으로 가줘 (화면: Benefits; 맞은 말: 일자리 구하기 지원금 관련 정보 확인하고 싶어요)\n4. 장애인에게 주어지는 생활비 보조금이나 지원이 있는지 검색해 줘. (화면: Cost of living support: Overview; 맞은 말: 유아 돌봄 비용 (childcare) 을 줄여주는 정부 지원이 있는지 알려줘.)\n5. 영국 정부 서비스(GOV.UK)의 메인 검색 페이지로, 다양한 정부 부처와 서비스 링크를 통해 원하는 정보를 찾거나 검색할 수 있습니다. (화면: Welcome to GOV.UK; 맞은 말: 자신에게 맞는 정부 지원금 (Benefits) 을 찾아볼 수 있는 곳으로 가주세요.)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 5}",
+ "latency_ms": 231.0,
+ "tokens_in": 339,
+ "tokens_out": 7
+}

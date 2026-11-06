@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 아래 화면을 찾는 한국어 사용자 요청을 만들었는데, 일부가 다른 화면과 헷갈려서 검색이 이 화면을 못 찾았다.\n그 요청들을 대신할 새 요청을 같은 개수만큼 만들어. 이 화면에만 있는 낱말(제목, 본문, 요소 이름에서)을 하나 이상 넣고, 말투는 다양하게.\n특정 번호/날짜/이름 같은 예시 값은 쓰지 마. 사실에 없는 기능을 지어내지 마. 문장 2-60자.\n출력은 JSON 하나만: {\"requests\": [\"...\"]}\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Benefits\nURL 패턴: /browse/*\n열린 UI: 없음\n경로: Home\n제목들: Benefits | Most viewed | Topics\n본문 발췌: Sign in to your Universal Credit account Universal Credit Sign in to your childcare account Manage an existing benefit, payment or claim Sign in to your account, report changes, find out about overpayments, or appeal a decision. Includes existing Universal Credit and tax credits claims Benefits and financial support if you're looking for work Help if you're looking for a new job, are out of work or affected by redundancy. Includes Universal Credi\n[본문] 요소(역할:이름 → 도착 화면):\n- link:View cookies → Cookies on GOV.UK\n- button:Accept additional cookies → (안 눌러 봄: 위험)\n- link:Sign in to your childcare account → (안 가 봄)\n- link:Sign in to your Universal Credit account → (안 가 봄)\n- button:Report a problem with this page → (안 가 봄)\n- link:<목록 항목> → (안 눌러 봄: 위험)\n- button:No this page is not useful → (안 가 봄)\n- link:Universal Credit → (안 가 봄)\n- button:Reject additional cookies → (안 눌러 봄: 위험)\n- button:Yes this page is useful → (안 가 봄)\n[메뉴] 요소(역할:이름 → 도착 화면):\n- link:Home → (안 가 봄)\n[머리글] 요소(역할:이름 → 도착 화면):\n- link:Go to the GOV.UK homepage → Welcome to GOV.UK\n- button:Show search menu → (안 가 봄)\n- button:Show navigation menu → (안 가 봄)\n[바닥글] 요소(역할:이름 → 도착 화면):\n- link:How government works → (안 가 봄)\n- link:Government Digital Service → (안 가 봄)\n- link:<목록 항목> → (안 가 봄)\n- link:Contact → (안 가 봄)\n- link:Rhestr o Wasanaethau Cymraeg → (안 가 봄)\n\n헷갈린 요청:\n- 과다 지급된 금액을 되돌려 받을 수 있는 방법 (→ 'Check your State Pension forecast' 화면으로 검색됨)\n- 복지 혜택 관련 최신 뉴스나 업데이트가 있어? (→ 'Budget 2026' 화면으로 검색됨)\n- 실업급여를 신청하는 절차가 궁금한데 (→ 'eVisas: access and use your online immigration status: What an eVisa is' 화면으로 검색됨)\n- 아동 돌봄 계좌에 돈을 넣는 법을 알고 싶습니다 (→ 'Benefits' 화면으로 검색됨)\n- 이 페이지에 있는 링크가 다 작동하는지 확인해 줘 (→ 'Welcome to GOV.UK' 화면으로 검색됨)\n- 일자리 구하는 데 도움이 되는 복지 혜택이 뭐가 있어? (→ 'Welcome to GOV.UK' 화면으로 검색됨)\n새 요청 6개를 만들어."
+  }
+ ],
+ "max_tokens": 300,
+ "text": "{\"requests\": [\"유니버설 크레딧 계좌 로그인 방법\", \"아동 돌봄 계좌 관리하기\", \"과다 지급 신고하는 곳\", \"일자리 구하기 지원 혜택\", \"유니버설 크레딧 과다 지급 확인\", \"복지 혜택 관리 페이지\"]}",
+ "latency_ms": 1746.1,
+ "tokens_in": 816,
+ "tokens_out": 62
+}

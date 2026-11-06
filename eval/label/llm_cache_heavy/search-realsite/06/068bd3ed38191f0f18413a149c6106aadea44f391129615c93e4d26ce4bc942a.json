@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 여권 잃어버렸는데 한국 여권 다시 만들어야 돼\n후보:\n1. 영국 세무청 (HMRC) 온라인 서비스에 로그인하거나 새 계정을 생성하는 방법을 안내하는 정보 페이지입니다. (화면: HMRC online services: sign in or set up an account: Sign in or set up an account; 맞은 말: VAT 관련 업무를 위해 HMRC 온라인으로 들어가는 게 어떻게 되죠?)\n2. 유니버설 크레딧은 스코틀랜드에서 어떻게 지급되나요? (화면: Universal Credit: What Universal Credit is; 맞은 말: 유니버설 크레딧은 생활비 지원금으로 월급처럼 매달 들어오나요?)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 0}",
+ "latency_ms": 195.1,
+ "tokens_in": 240,
+ "tokens_out": 7
+}

@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 아래 화면을 찾는 한국어 사용자 요청을 만들었는데, 일부가 다른 화면과 헷갈려서 검색이 이 화면을 못 찾았다.\n그 요청들을 대신할 새 요청을 같은 개수만큼 만들어. 이 화면에만 있는 낱말(제목, 본문, 요소 이름에서)을 하나 이상 넣고, 말투는 다양하게.\n특정 번호/날짜/이름 같은 예시 값은 쓰지 마. 사실에 없는 기능을 지어내지 마. 문장 2-60자.\n출력은 JSON 하나만: {\"requests\": [\"...\"]}\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Welcome to GOV.UK\nURL 패턴: /\n열린 UI: 펼친 것 button:Hide search menu\n제목들: The best place to find government services and information | Popular on GOV.UK | Featured | More on GOV.UK\n폼 칸: Search\n본문 발췌: HMRC account: sign in or set up eVisas: access and use your online immigration status Universal Credit account: sign in Personal tax account: sign in or set up Childcare account: sign in Check your State Pension forecast Includes eligibility, appeals, tax credits and Universal Credit Births, deaths, marriages and care Parenting, civil partnerships, divorce and Lasting Power of Attorney Business and self-employed Tools and guidance for businesses \n이 상태에서 새로 보이는 요소: button:Hide search menu, button:Search, combobox:Search GOV.UK\n[본문] 요소(역할:이름 → 도착 화면):\n- link:<목록 항목> → Benefits\n- link:View cookies → Cookies on GOV.UK\n- link:Budget 2026 → Budget 2026\n- link:<목록 항목> → HMRC online services: sign in or set up an account: Sign in or set up an account\n- link:Get the GOV.UK app → Download the GOV.UK app\n- combobox:Search → (같은 화면)\n- link:Find a job → Find a job\n- link:Check your State Pension forecast → Check your State Pension forecast\n- link:eVisas: access and use your online immigration status → eVisas: access and use your online immigration status: What an eVisa is\n- link:Universal Credit → (안 가 봄)\n- button:Report a problem with this page → (안 가 봄)\n- button:Search GOV.UK → (안 가 봄)\n- link:Departments → (안 가 봄)\n- link:Check your State Pension age → (안 가 봄)\n- link:Tax your vehicle → (안 가 봄)\n- button:No this page is not useful → (안 가 봄)\n- button:Reject additional cookies → (안 눌러 봄: 위험)\n- link:Check MOT history of a vehicle → (안 가 봄)\n- button:Accept additional cookies → (안 눌러 봄: 위험)\n- button:Yes this page is useful → (안 가 봄)\n[머리글] 요소(역할:이름 → 도착 화면):\n- combobox:Search GOV.UK → (같은 화면)\n- link:Go to the GOV.UK homepage → Welcome to GOV.UK (없음)\n- button:Hide search menu → (안 가 봄)\n- button:Search → (안 가 봄)\n- button:Show navigation menu → (안 가 봄)\n[바닥글] 요소(역할:이름 → 도착 화면):\n- link:Get involved → (안 가 봄)\n- link:How government works → (안 가 봄)\n- link:Rhestr o Wasanaethau Cymraeg → (안 가 봄)\n- link:Contact → (안 가 봄)\n- link:© Crown copyright → (사이트 밖)\n\n헷갈린 요청:\n- GOV.UK 앱 다운로드 페이지로 (→ 'Welcome to GOV.UK' 화면으로 검색됨)\n- 내 아이 양육비 (Childcare) 관련 정보 (→ 'Welcome to GOV.UK' 화면으로 검색됨)\n- 내 연금 예상 수령액을 확인하고 싶습니다 (→ 'Welcome to GOV.UK' 화면으로 검색됨)\n- 내 차량의 MOT 기록을 찾아볼 수 있어? (→ 'Welcome to GOV.UK' 화면으로 검색됨)\n- 영국 비자 상태 확인 페이지로 가줘 (→ 'Cookies on GOV.UK' 화면으로 검색됨)\n- 영국 정부 부처 목록을 보여줘 (→ 'Welcome to GOV.UK' 화면으로 검색됨)\n- 이 페이지가 도움이 안 됐어 (→ 'Welcome to GOV.UK' 화면으로 검색됨)\n- 정부 서비스 검색창을 펼쳐주세요 (→ 'Welcome to GOV.UK' 화면으로 검색됨)\n새 요청 8개를 만들어."
+  }
+ ],
+ "max_tokens": 380,
+ "text": "{\"requests\": [\"GOV.UK 앱 다운로드 페이지로\", \"내 아이 양육비 (Childcare) 관련 정보\", \"내 연금 예상 수령액을 확인하고 싶습니다\", \"내 차량의 MOT 기록을 찾아볼 수 있어?\", \"영국 비자 상태 확인 페이지로 가줘\", \"영국 정부 부처 목록을 보여줘\", \"이 페이지가 도움이 안 됐어\", \"정부 서비스 검색창을 펼쳐주세요\"]}",
+ "latency_ms": 2029.6,
+ "tokens_in": 1062,
+ "tokens_out": 91
+}

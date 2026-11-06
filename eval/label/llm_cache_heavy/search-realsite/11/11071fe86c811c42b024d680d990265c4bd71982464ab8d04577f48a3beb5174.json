@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 중고차 검사 이력 조회하고 싶어\n후보:\n1. 차량 MOT 이력 확인해줘 (화면: Tax your vehicle; 맞은 말: 차량 검사 이력 조회)\n2. 내 차의 MOT 기록 좀 보여줘 (화면: Check the MOT history of a vehicle; 맞은 말: 과거 MOT 검사 시 마일리지 기록 조회하는 법)\n3. 중고차 구매 전 상태를 확인하고 싶어요 (화면: Check the MOT history of a vehicle; 맞은 말: 중고차 구매 전 상태를 확인하고 싶어요)\n4. 트럭이나 버스의 MOT 검사를 받고 싶어요 (화면: Check the MOT history of a vehicle; 맞은 말: 트럭 MOT 검사를 예약하고 싶습니다)\n5. 차량 및 운전자 정보를 확인하고 싶어요 (화면: Check the MOT history of a vehicle; 맞은 말: 운전자 데이터 조회를 요청해 주세요)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 1}",
+ "latency_ms": 199.0,
+ "tokens_in": 286,
+ "tokens_out": 7
+}

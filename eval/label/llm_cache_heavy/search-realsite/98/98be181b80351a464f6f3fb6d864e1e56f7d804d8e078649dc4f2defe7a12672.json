@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 영국 정부가 어떻게 운영되는지 알고 싶어\n후보:\n1. 영국 정부 앱 목록을 보고 싶습니다 (화면: Download the GOV.UK app; 맞은 말: 다른 영국 정부 앱을 알고 싶습니다)\n2. 영국 입국 시 비자가 필요한지 확인하고 싶어 (화면: eVisas: access and use your online immigration status: What an eVisa is; 맞은 말: 나도 영국 비자가 필요한 건지 알고 싶네)\n3. 영국 정부 앱 (GOV.UK) 을 iOS 나 안드로이드로 다운로드하는 방법과 앱의 주요 기능을 안내하는 페이지입니다. (화면: Download the GOV.UK app; 맞은 말: 영국 정부 앱 다운로드 방법 좀 알려줘)\n4. 영국 입국 시 통제 면제 대상이 누구인지 알고 싶어 (화면: eVisas: access and use your online immigration status: What an eVisa is; 맞은 말: 영국 입국 시 통제 면제 대상이 누구인지 알고 싶어)\n5. 영국 정부 부처, 기관 및 공공 단체의 목록을 확인하고, 특정 부서를 검색하여 해당 기관의 역할과 연락처 정보를 찾는 페이지입니다. (화면: Departments, agencies and public bodies; 맞은 말: 영국 정부에서 어떤 부처들이 있는지 나열해 줘.)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 5}",
+ "latency_ms": 225.0,
+ "tokens_in": 365,
+ "tokens_out": 7
+}

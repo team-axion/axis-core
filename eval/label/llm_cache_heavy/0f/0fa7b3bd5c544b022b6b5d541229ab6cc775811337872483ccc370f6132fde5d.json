@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 화면 하나의 사실(제목, 경로, 본문 발췌, 폼 칸, 구역별 요소)을 보고, 사용자가 이 화면을 찾아오게 만드는 말을 만든다.\n출력은 JSON 하나만:\n{\"summary\": [\"이 화면이 무엇을 하는 곳인지 중립적인 한국어 1-2문장\"],\n \"requests\": [\"이 화면에 와야 해결되는 한국어 사용자 요청 6-10개\"],\n \"en\": [\"같은 뜻의 짧은 영어 요청 1-2개\"],\n \"negatives\": [\"이 화면과 비슷해 보이지만 이 화면에서는 못 하는 요청 2-3개\"]}\n규칙:\n- requests는 진짜 사용자가 도움창에 칠 말. 서로 다른 말투로 섞어: 구어체(\"~좀 보여줘\"), 격식체(\"~하고 싶습니다\"), 오타 하나 섞인 말, 다른 낱말(동의어), 영어 낱말 섞기, 문제 상황으로 돌려 말하기(예: \"휠체어로 들어갈 수 있어?\", \"카드를 잃어버렸어\").\n- 이 화면이 직접 해결하는 일만. 모든 화면에 있는 머리글/바닥글/메뉴 링크(로그인, 고객센터, 쿠키 등)는 이 화면이 그 기능 자체일 때만 쓴다.\n- 특정 번호, 날짜, 사람 이름, 상품/글 하나의 이름(목록의 예시 값)은 쓰지 마. \"주문 2021\" 대신 \"주문 상세\".\n- 사실에 없는 기능을 지어내지 마. 열린 창/펼친 메뉴/선택된 탭이 있으면 그 상태에서 하는 일을 쓴다.\n- 문장 2-60자, summary/requests/negatives는 한국어, en은 영어.\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: eVisas: access and use your online immigration status: What an eVisa is\nURL 패턴: /evisa\n열린 UI: 없음\n경로: Home > Visas and immigration > What you need to do\n제목들: eVisas: access and use your online immigration status | Contents | What an eVisa is | Access your eVisa | How to use your eVisa | Related content | Collection | Explore the topic\n본문 발췌: An eVisa is a digital record of: your identity and immigration status - for example the type of visa you have or if you have indefinite leave to remain (settlement) in the UK the conditions of your status - for example if you’re allowed to work or study in the UK You’ll get an eVisa when you successfully apply for a visa or other type of permission to be in the UK eVisas have replaced physical immigration documents If you have a biometric residen\n[본문] 요소(역할:이름 → 도착 화면):\n- link:View cookies → Cookies on GOV.UK\n- link:eVisa support videos → (안 가 봄)\n- link:What you need to do → (안 가 봄)\n- button:No this page is not useful → (안 가 봄)\n- link:Check if you need a UK visa → (안 가 봄)\n- button:Reject additional cookies → (안 눌러 봄: 위험)\n- link:How to apply for a visa to come to the UK → (안 가 봄)\n- button:Report a problem with this page → (안 가 봄)\n- button:Accept additional cookies → (안 눌러 봄: 위험)\n- link:Next : Set up a UKVI account to access your eVisa → (안 가 봄)\n- link:UKVI support videos → (안 가 봄)\n- link:Entering the UK: exemptions to controls → (안 가 봄)\n- link:EU, EEA and Swiss citizens → (안 가 봄)\n- link:apply for a visa → (안 가 봄)\n- link:in some situations → (안 가 봄)\n- button:Yes this page is useful → (안 가 봄)\n[메뉴] 요소(역할:이름 → 도착 화면):\n- link:Visas and immigration → (안 가 봄)\n- link:Home → (안 가 봄)\n[머리글] 요소(역할:이름 → 도착 화면):\n- link:Go to the GOV.UK homepage → Welcome to GOV.UK\n- button:Show search menu → (안 가 봄)\n- button:Show navigation menu → (안 가 봄)\n[바닥글] 요소(역할:이름 → 도착 화면):\n- link:Get involved → (안 가 봄)\n- link:<목록 항목> → (안 가 봄)\n- link:Help → (안 가 봄)\n- link:Contact → (안 가 봄)\n- link:How government works → (안 가 봄)"
+  }
+ ],
+ "max_tokens": 700,
+ "text": "```json\n{\n  \"summary\": \"영국 비자 및 이민 상태 (eVisa) 에 대한 기본 개념과 정의, 그리고 온라인으로 상태를 확인하는 방법을 안내하는 정보 페이지입니다.\",\n  \"requests\": [\n    \"eVisa 란 정확히 무엇인가요?\",\n    \"영국 비자 없이 들어갈 수 있는 조건이 궁금합니다.\",\n    \"eVisa 를 어떻게 신청해야 하나요?\",\n    \"영국 체류 자격을 온라인으로 확인하는 법을 알려주세요.\",\n    \"eVisa 가 종이 비자 대신 왜 도입되었나요?\",\n    \"영국에서 일하거나 공부할 수 있는 조건은 eVisa 에 어떻게 나와있나요?\",\n    \"영국 비자 신청 절차가 궁금합니다.\",\n    \"영국 국경관리청 (UKVI) 계정을 어떻게 설정하나요?\",\n    \"영국 입국 면제 대상이 누구인가요?\",\n    \"EU 나 스위스 시민권자는 비자가 필요한가요?\"\n  ],\n  \"en\": [\n    \"What is an eVisa?\",\n    \"How do I check my UK immigration status online?\"\n  ],\n  \"negatives\": [\n    \"eVisa 신청서 양식을 다운로드하고 싶습니다.\",\n    \"영국 비자 발급 비용은 얼마인가요?\",\n    \"eVisa 관련 고객지원 전화번호를 알려주세요.\"\n  ]\n}\n```",
+ "latency_ms": 5405.3,
+ "tokens_in": 1048,
+ "tokens_out": 301
+}

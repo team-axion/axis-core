@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 국세청 온라인 서비스\n후보:\n1. 영국 세무청 (HMRC) 의 온라인 서비스에 로그인하거나 새 계정을 생성하는 방법을 안내하는 정보 페이지입니다. (화면: HMRC online services: sign in or set up an account: Sign in or set up an account; 맞은 말: HMRC 온라인 서비스 로그인 방법 좀 알려줘)\n2. 디지털 서비스 (화면: Welcome to GOV.UK; 맞은 말: 디지털 서비스)\n3. 웨일스어 서비스 (화면: Welcome to GOV.UK; 맞은 말: 웨일스어 서비스)\n4. 영국 정부 서비스(GOV.UK)의 메인 검색 페이지로, 다양한 정부 서비스와 정보에 대한 링크와 검색 기능을 제공합니다. (화면: Welcome to GOV.UK; 맞은 말: 정부 서비스 검색 기능 사용법)\n5. 세무사 계정 관리하기 (화면: HMRC online services: sign in or set up an account: Sign in or set up an account; 맞은 말: 세무사 계정 관련 서비스 접속하기)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 0}",
+ "latency_ms": 213.7,
+ "tokens_in": 320,
+ "tokens_out": 7
+}

@@ -102,6 +102,10 @@ def create_app(maps_root: Path = ROOT / "maps", db_path: Path = ROOT / "axis.db"
     search = search or SearchConfig()
     t0 = time.perf_counter()
     sites = load_all(maps_root, label_sets, search.lex)
+    if search.dense:     # (labeler-v1, 선택) 임베딩 모델 적재 + 문서 인코딩을 시작할 때 한 번(첫 요청이 timeout 나지 않게)
+        from axis.serve.store import search_goals
+        for sm in sites.values():
+            search_goals(sm, "warmup", cfg=search)
     log.info("search config: %s, label_sets=%s", search.describe(), label_sets or "all")
     events = EventLog(db_path)
     sessions = sessions or Sessions()

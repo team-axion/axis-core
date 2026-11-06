@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 정부에 대해 알고 싶어\n후보:\n1. 개인 연금에 대해 알고 싶어 (화면: Check your State Pension forecast; 맞은 말: 개인 연금에 대해 알고 싶어)\n2. 직장 연금이나 개인 연금 정보 (화면: Check your State Pension age; 맞은 말: 직장 연금이나 개인 연금에 대해 알고 싶어요)\n3. 영국 정부 부처, 기관 및 공공 단체의 목록을 확인하고, 특정 부서를 검색하여 해당 기관의 역할과 연락처 정보를 찾는 페이지입니다. (화면: Departments, agencies and public bodies; 맞은 말: 내부사기 수사국 (Serious Fraud Office) 에 대해 더 자세히 알고 싶어.)\n4. 영국 정부 앱 목록을 보고 싶습니다 (화면: Download the GOV.UK app; 맞은 말: 다른 영국 정부 앱을 알고 싶습니다)\n5. 비자와 이민 관련 정보 좀 알려줘 (화면: eVisas: access and use your online immigration status: What an eVisa is; 맞은 말: 영국 비자와 이민 제도에 대해 궁금한 게 있어)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 3}",
+ "latency_ms": 220.5,
+ "tokens_in": 322,
+ "tokens_out": 7
+}

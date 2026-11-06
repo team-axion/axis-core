@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 화면 하나의 사실(제목, 경로, 본문 발췌, 폼 칸, 구역별 요소)을 보고, 사용자가 이 화면을 찾아오게 만드는 말을 만든다.\n출력은 JSON 하나만:\n{\"summary\": [\"이 화면이 무엇을 하는 곳인지 중립적인 한국어 1-2문장\"],\n \"requests\": [\"이 화면에 와야 해결되는 한국어 사용자 요청 6-10개\"],\n \"en\": [\"같은 뜻의 짧은 영어 요청 1-2개\"],\n \"negatives\": [\"이 화면과 비슷해 보이지만 이 화면에서는 못 하는 요청 2-3개\"]}\n규칙:\n- requests는 진짜 사용자가 도움창에 칠 말. 서로 다른 말투로 섞어: 구어체(\"~좀 보여줘\"), 격식체(\"~하고 싶습니다\"), 오타 하나 섞인 말, 다른 낱말(동의어), 영어 낱말 섞기, 문제 상황으로 돌려 말하기(예: \"휠체어로 들어갈 수 있어?\", \"카드를 잃어버렸어\").\n- 이 화면이 직접 해결하는 일만. 모든 화면에 있는 머리글/바닥글/메뉴 링크(로그인, 고객센터, 쿠키 등)는 이 화면이 그 기능 자체일 때만 쓴다.\n- 특정 번호, 날짜, 사람 이름, 상품/글 하나의 이름(목록의 예시 값)은 쓰지 마. \"주문 2021\" 대신 \"주문 상세\".\n- 사실에 없는 기능을 지어내지 마. 열린 창/펼친 메뉴/선택된 탭이 있으면 그 상태에서 하는 일을 쓴다.\n- 문장 2-60자, summary/requests/negatives는 한국어, en은 영어.\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Welcome to GOV.UK\nURL 패턴: /\n열린 UI: 없음\n요소(역할:이름 → 도착 화면):\n- link:Find a job → Find a job\n- combobox:Search → (같은 화면)\n- link:Check your State Pension forecast → Check your State Pension forecast\n- button:Show navigation menu → Welcome to GOV.UK (펼친 것 button:Hide navigation menu)\n- link:View cookies → Cookies on GOV.UK\n- link:Budget 2026 → Budget 2026\n- link:eVisas: access and use your online immigration status → eVisas: access and use your online immigration status: What an eVisa is\n- button:Show search menu → Welcome to GOV.UK (펼친 것 button:Hide search menu)\n- link:Get the GOV.UK app → Download the GOV.UK app\n- link:Go to the GOV.UK homepage → (같은 화면)\n- link:<목록 항목> → Benefits\n- link:<목록 항목> → HMRC online services: sign in or set up an account: Sign in or set up an account\n- link:Contact → (안 가 봄)\n- link:<목록 항목> → (안 가 봄)\n- button:Search GOV.UK → (안 가 봄)\n- link:Get involved → (안 가 봄)\n- link:Universal Credit → (안 가 봄)\n- button:Accept additional cookies → (안 눌러 봄: 위험)\n- link:Tax your vehicle → (안 가 봄)\n- link:Check your State Pension age → (안 가 봄)\n- link:Government Digital Service → (안 가 봄)\n- link:© Crown copyright → (사이트 밖)\n- link:Rhestr o Wasanaethau Cymraeg → (안 가 봄)\n- link:Departments → (안 가 봄)\n- button:Report a problem with this page → (안 가 봄)"
+  }
+ ],
+ "max_tokens": 700,
+ "text": "```json\n{\n  \"summary\": \"영국 정부 공식 포털인 GOV.UK 의 메인 페이지로, 다양한 정부 서비스 검색, 로그인, 앱 다운로드 및 주요 정책 정보에 접근하는 곳입니다.\",\n  \"requests\": [\n    \"GOV.UK 앱 다운로드 방법 좀 알려줘\",\n    \"내 국가연금 수령액 조회하고 싶습니다\",\n    \"이 사이트의 쿠키 정책은 어떻게 되나요?\",\n    \"2026 년 예산안 내용 좀 보여줘\",\n    \"영국 비자 상태 확인하는 법을 영어로 알려줘\",\n    \"휠체어 사용자인데 이 사이트에서 복지금 신청 가능해?\",\n    \"검색창이 안 뜨는 것 같아\",\n    \"내 차량 세금 계산하는 곳으로 가줘\",\n    \"영국 정부 디지털 서비스 로그인 페이지로\",\n    \"이 페이지의 저작권 소유자는 누구야?\"\n  ],\n  \"en\": [\n    \"How do I download the GOV.UK app?\",\n    \"Show me the 2026 Budget details.\"\n  ],\n  \"negatives\": [\n    \"내 운전면허증 갱신하는 곳으로\",\n    \"내 은행 계좌 잔액 조회하는 곳으로\",\n    \"영국 날씨 예보 페이지로\"\n  ]\n}\n```",
+ "latency_ms": 5551.4,
+ "tokens_in": 827,
+ "tokens_out": 286
+}

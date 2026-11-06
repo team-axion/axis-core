@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 컬러 프린트 얼마야?\n후보:\n1. 개인정보 보호 안내 보기 (화면: Privacy · Riverside Public Library; 맞은 말: 대출 이력 보관 기간은 얼마나 되나요?)\n2. 행사 목록 다음 쪽 보기 (화면: Events · Riverside Public Library; 맞은 말: D 프린팅 (D Printing) 행사는 언제 열리나요?)\n3. 인쇄 요금 보기 (화면: Printing & scanning · Riverside Public Library; 맞은 말: 라이브러리 PC 에서 프린터 사용법)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 3}",
+ "latency_ms": 192.5,
+ "tokens_in": 201,
+ "tokens_out": 7
+}

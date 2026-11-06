@@ -4,3 +4,4 @@ networkx>=3.2
 numpy>=1.26
 fastapi>=0.115   # axis/serve 데모 서버
 uvicorn>=0.30
+fastembed>=0.9  # (선택, labeler-v1) 임베딩 검색 실험(axis/serve/dense.py). 서버 기본 경로는 안 씀, onnxruntime CPU

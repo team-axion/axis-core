@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 화면 하나의 사실(제목, 경로, 본문 발췌, 폼 칸, 구역별 요소)을 보고, 사용자가 이 화면을 찾아오게 만드는 말을 만든다.\n출력은 JSON 하나만:\n{\"summary\": [\"이 화면이 무엇을 하는 곳인지 중립적인 한국어 1-2문장\"],\n \"requests\": [\"이 화면에 와야 해결되는 한국어 사용자 요청 6-10개\"],\n \"en\": [\"같은 뜻의 짧은 영어 요청 1-2개\"],\n \"negatives\": [\"이 화면과 비슷해 보이지만 이 화면에서는 못 하는 요청 2-3개\"]}\n규칙:\n- requests는 진짜 사용자가 도움창에 칠 말. 서로 다른 말투로 섞어: 구어체(\"~좀 보여줘\"), 격식체(\"~하고 싶습니다\"), 오타 하나 섞인 말, 다른 낱말(동의어), 영어 낱말 섞기, 문제 상황으로 돌려 말하기(예: \"휠체어로 들어갈 수 있어?\", \"카드를 잃어버렸어\").\n- 이 화면이 직접 해결하는 일만. 모든 화면에 있는 머리글/바닥글/메뉴 링크(로그인, 고객센터, 쿠키 등)는 이 화면이 그 기능 자체일 때만 쓴다.\n- 특정 번호, 날짜, 사람 이름, 상품/글 하나의 이름(목록의 예시 값)은 쓰지 마. \"주문 2021\" 대신 \"주문 상세\".\n- 사실에 없는 기능을 지어내지 마. 열린 창/펼친 메뉴/선택된 탭이 있으면 그 상태에서 하는 일을 쓴다.\n- 문장 2-60자, summary/requests/negatives는 한국어, en은 영어.\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Find a job\nURL 패턴: /find-a-job\n열린 UI: 없음\n요소(역할:이름 → 도착 화면):\n- link:View cookies → Cookies on GOV.UK\n- link:Go to the GOV.UK homepage → Welcome to GOV.UK\n- link:Home → (안 가 봄)\n- link:Benefits and financial support if you're looking for work → (안 가 봄)\n- link:Universal Credit → (안 가 봄)\n- link:<목록 항목> → (안 가 봄)\n- link:Finding a job → (안 가 봄)\n- link:Working, jobs and pensions → (안 가 봄)\n- link:jobs in Northern Ireland → (사이트 밖)\n- link:Contact → (안 가 봄)\n- button:Show 2 more related content links → (안 가 봄)\n- link:Government Digital Service → (안 가 봄)\n- link:Get involved → (안 가 봄)\n- link:Help → (안 가 봄)\n- button:Report a problem with this page → (안 가 봄)\n- link:Rhestr o Wasanaethau Cymraeg → (안 가 봄)\n- button:Yes this page is useful → (안 가 봄)\n- link:Open Government Licence v3.0 → (사이트 밖)\n- link:Departments → (안 가 봄)\n- button:No this page is not useful → (안 가 봄)\n- link:Advertise a job → (안 가 봄)\n- button:Reject additional cookies → (안 눌러 봄: 위험)\n- button:Show navigation menu → (안 가 봄)\n- link:National Careers Service: careers advice and guidance → (사이트 밖)\n- button:Start now → (사이트 밖)"
+  }
+ ],
+ "max_tokens": 700,
+ "text": "```json\n{\n  \"summary\": \"이 화면은 구직자나 고용주에게 일자리 찾기, 구직 지원, 그리고 일자리 광고와 관련된 정보를 제공하는 메인 페이지입니다.\",\n  \"requests\": [\n    \"일자리 찾는 법을 알려줘\",\n    \"구직 지원 서비스는 어디에 있니?\",\n    \"Northern Ireland 에서 일하는 법을 알고 싶어\",\n    \"일하는 곳과 연금에 대한 정보를 원해\",\n    \"일자리 광고를 하고 싶어요\",\n    \"일자리 관련 정부 서비스 링크를 보여줘\",\n    \"구직자 혜택과 재정 지원이 뭐가 있어?\",\n    \"일자리 찾기 시작하는 방법을 알려줘\",\n    \"일자리 관련 뉴스나 업데이트가 있을까?\",\n    \"일자리 검색 필터를 어떻게 설정하지?\"\n  ],\n  \"en\": [\n    \"How do I find a job?\",\n    \"Where can I get career advice?\"\n  ],\n  \"negatives\": [\n    \"내 이력서를 작성하고 싶어요\",\n    \"구직자 등록을 하고 싶습니다\",\n    \"일자리 검색 결과를 필터링하고 싶어요\"\n  ]\n}\n```",
+ "latency_ms": 4860.4,
+ "tokens_in": 786,
+ "tokens_out": 254
+}

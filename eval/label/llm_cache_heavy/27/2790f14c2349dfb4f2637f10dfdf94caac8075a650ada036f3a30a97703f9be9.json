@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 화면 하나의 사실(제목, 경로, 본문 발췌, 폼 칸, 구역별 요소)을 보고, 사용자가 이 화면을 찾아오게 만드는 말을 만든다.\n출력은 JSON 하나만:\n{\"summary\": [\"이 화면이 무엇을 하는 곳인지 중립적인 한국어 1-2문장\"],\n \"requests\": [\"이 화면에 와야 해결되는 한국어 사용자 요청 6-10개\"],\n \"en\": [\"같은 뜻의 짧은 영어 요청 1-2개\"],\n \"negatives\": [\"이 화면과 비슷해 보이지만 이 화면에서는 못 하는 요청 2-3개\"]}\n규칙:\n- requests는 진짜 사용자가 도움창에 칠 말. 서로 다른 말투로 섞어: 구어체(\"~좀 보여줘\"), 격식체(\"~하고 싶습니다\"), 오타 하나 섞인 말, 다른 낱말(동의어), 영어 낱말 섞기, 문제 상황으로 돌려 말하기(예: \"휠체어로 들어갈 수 있어?\", \"카드를 잃어버렸어\").\n- 이 화면이 직접 해결하는 일만. 모든 화면에 있는 머리글/바닥글/메뉴 링크(로그인, 고객센터, 쿠키 등)는 이 화면이 그 기능 자체일 때만 쓴다.\n- 특정 번호, 날짜, 사람 이름, 상품/글 하나의 이름(목록의 예시 값)은 쓰지 마. \"주문 2021\" 대신 \"주문 상세\".\n- 사실에 없는 기능을 지어내지 마. 열린 창/펼친 메뉴/선택된 탭이 있으면 그 상태에서 하는 일을 쓴다.\n- 문장 2-60자, summary/requests/negatives는 한국어, en은 영어.\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Dashboard\nURL 패턴: /\n열린 UI: 선택된 탭 tab:Activity\n제목들: Dashboard | Recommended\n폼 칸: Search orders\n본문 발췌: Order - Doohickey Order - Bracket\n[본문] 요소(역할:이름 → 도착 화면):\n- tab:Overview → Dashboard (선택된 탭 tab:Overview)\n- link:<목록 항목> → Order 2021\n- tab:Activity → (같은 화면)\n- button:Open filters → (안 가 봄)\n[머리글] 요소(역할:이름 → 도착 화면):\n- link:Mini Admin → Dashboard (선택된 탭 tab:Overview)\n- link:Search → Search\n- link:Dashboard → Dashboard (선택된 탭 tab:Overview)\n- button:Search → Results for widget\n- link:Help → Help\n[바닥글] 요소(역할:이름 → 도착 화면):\n- link:About → About\n- link:Status page → (사이트 밖)\n- link:Docs → (사이트 밖)"
+  }
+ ],
+ "max_tokens": 700,
+ "text": "```json\n{\n  \"summary\": \"이 화면은 주문 관리 대시보드로, 현재 '활동' 탭이 선택된 상태이며 여기서 주문 검색과 활동 내역을 확인할 수 있습니다.\",\n  \"requests\": [\n    \"최근 주문 활동 내역 좀 보여줘\",\n    \"주문 검색창으로 'Bracket' 관련 건 찾아보고 싶습니다\",\n    \"검색창에 'Doohickey' 입력해서 결과 좀 봐줘\",\n    \"활동 탭에서 최근 업데이트된 주문 목록 좀 확인하고 싶어\",\n    \"검색 결과에서 'Order 2021' 같은 특정 건목은 못 찾겠어\",\n    \"필터 열려서 주문 상태만 걸러서 보여줄 수 있어?\",\n    \"주문 내역에서 'Bracket' 타입의 건만 필터링하고 싶네\",\n    \"활동 탭에서 'Doohickey' 관련 건만 보여줘\",\n    \"검색창에 'Order' 입력해서 관련 건목 좀 찾아봐\",\n    \"최근에 들어온 주문 활동 로그 좀 보여줘\"\n  ],\n  \"en\": [\n    \"Show recent order activity\",\n    \"Search for 'Bracket' orders\"\n  ],\n  \"negatives\": [\n    \"내 주문 상세 페이지로 가줘\",\n    \"새 주문을 생성하고 싶어\",\n    \"주문 상태를 변경하고 싶다\"\n  ]\n}\n```",
+ "latency_ms": 5926.6,
+ "tokens_in": 639,
+ "tokens_out": 301
+}

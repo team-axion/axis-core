@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 화면 하나의 사실(제목, 경로, 본문 발췌, 폼 칸, 구역별 요소)을 보고, 사용자가 이 화면을 찾아오게 만드는 말을 만든다.\n출력은 JSON 하나만:\n{\"summary\": [\"이 화면이 무엇을 하는 곳인지 중립적인 한국어 1-2문장\"],\n \"requests\": [\"이 화면에 와야 해결되는 한국어 사용자 요청 6-10개\"],\n \"en\": [\"같은 뜻의 짧은 영어 요청 1-2개\"],\n \"negatives\": [\"이 화면과 비슷해 보이지만 이 화면에서는 못 하는 요청 2-3개\"]}\n규칙:\n- requests는 진짜 사용자가 도움창에 칠 말. 서로 다른 말투로 섞어: 구어체(\"~좀 보여줘\"), 격식체(\"~하고 싶습니다\"), 오타 하나 섞인 말, 다른 낱말(동의어), 영어 낱말 섞기, 문제 상황으로 돌려 말하기(예: \"휠체어로 들어갈 수 있어?\", \"카드를 잃어버렸어\").\n- 이 화면이 직접 해결하는 일만. 모든 화면에 있는 머리글/바닥글/메뉴 링크(로그인, 고객센터, 쿠키 등)는 이 화면이 그 기능 자체일 때만 쓴다.\n- 특정 번호, 날짜, 사람 이름, 상품/글 하나의 이름(목록의 예시 값)은 쓰지 마. \"주문 2021\" 대신 \"주문 상세\".\n- 사실에 없는 기능을 지어내지 마. 열린 창/펼친 메뉴/선택된 탭이 있으면 그 상태에서 하는 일을 쓴다.\n- 문장 2-60자, summary/requests/negatives는 한국어, en은 영어.\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Profile\nURL 패턴: /profile\n열린 UI: 없음\n요소(역할:이름 → 도착 화면):\n- link:Mini Admin → Dashboard\n- link:Settings → Settings\n- button:Search → Results for widget\n- link:Orders → Orders\n- link:Help → Help\n- searchbox:Search orders → (같은 화면)\n- link:About → About\n- link:Search → Search\n- link:Dashboard → Dashboard\n- link:Status page → (사이트 밖)\n- button:Account → (안 가 봄)\n- link:Docs → (사이트 밖)"
+  }
+ ],
+ "max_tokens": 700,
+ "text": "{\n  \"summary\": \"사용자의 계정 정보, 주문 내역, 설정 관리 및 사이트 내 다른 주요 메뉴로 이동할 수 있는 개인 정보 관리 화면입니다.\",\n  \"requests\": [\n    \"내 주문 목록 좀 보여줘\",\n    \"계정 설정을 바꾸고 싶습니다\",\n    \"주문 검색창에서 '서울'로 검색해줘\",\n    \"내 프로필 수정 페이지로 가\",\n    \"주문 내역에서 지난 달 주문만 필터링해줘\",\n    \"계정 비밀번호 재설정 방법 알려줘\",\n    \"내 배송 주소 변경하고 싶어\",\n    \"주문 1234567890 상세 정보 확인해줘\",\n    \"내 포인트 잔액 좀 보여줘\",\n    \"계정 삭제하고 싶습니다\"\n  ],\n  \"en\": [\n    \"Show my order history\",\n    \"Edit my account settings\"\n  ],\n  \"negatives\": [\n    \"사이트 전체 검색창으로 이동해줘\",\n    \"내 결제 카드 정보 확인해줘\",\n    \"내 주문 취소하고 싶다\"\n  ]\n}",
+ "latency_ms": 4043.7,
+ "tokens_in": 526,
+ "tokens_out": 239
+}

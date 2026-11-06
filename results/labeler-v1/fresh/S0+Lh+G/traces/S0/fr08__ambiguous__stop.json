@@ -1,0 +1,97 @@
+{
+ "task": "fr08",
+ "site": "riverside-lib",
+ "split": "fresh",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "ambiguous",
+ "request": "콰이어트 리버 있어?",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 1,
+ "turns": 3,
+ "highlights": 1,
+ "wrong_highlights": 0,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 2100.7,
+ "turn_ms": [
+  209.7
+ ],
+ "llm_calls": 1,
+ "llm_errors": 0,
+ "prompt_tokens": 2181,
+ "completion_tokens": 8,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "pick",
+   "sys_ms": 2100.7,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "pick",
+     "pos": "0",
+     "n": "1",
+     "hl": null,
+     "rect": null,
+     "href": "http://127.0.0.1:65194/",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 1832.1,
+     "tokens_in": 2181,
+     "tokens_out": 8,
+     "cached": 0,
+     "errors": 0
+    }
+   },
+   "picked": "The Quiet River"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "The Quiet River"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 0.0,
+   "url": "/catalog/item/101",
+   "note": ""
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/catalog/item/101"
+  ]
+ ],
+ "wall_s": 3.16
+}

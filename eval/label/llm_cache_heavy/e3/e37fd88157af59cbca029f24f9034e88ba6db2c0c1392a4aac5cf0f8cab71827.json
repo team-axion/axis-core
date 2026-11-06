@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 아래 화면을 찾는 한국어 사용자 요청을 만들었는데, 일부가 다른 화면과 헷갈려서 검색이 이 화면을 못 찾았다.\n그 요청들을 대신할 새 요청을 같은 개수만큼 만들어. 이 화면에만 있는 낱말(제목, 본문, 요소 이름에서)을 하나 이상 넣고, 말투는 다양하게.\n특정 번호/날짜/이름 같은 예시 값은 쓰지 마. 사실에 없는 기능을 지어내지 마. 문장 2-60자.\n출력은 JSON 하나만: {\"requests\": [\"...\"]}\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Cost of living support: Overview\nURL 패턴: /cost-of-living\n열린 UI: 없음\n경로: Home\n제목들: Cost of living support | Contents | Overview | Check benefits and financial support you can get | Scams | Support available in England | Benefits, tax and work | Living costs: bills, housing and health\n본문 발췌: Find out what support is available to help with the cost of living. This includes income and disability benefits, bills and allowances, childcare, housing and travel This guide is also available in Welsh (Cymraeg) Answer a few questions to find out what support you might be able to get to help with living costs if you live in the UK Check benefits and financial support you can get There will be no Cost of Living Payment for and there are no more \n[본문] 요소(역할:이름 → 도착 화면):\n- button:No this page is not useful → (같은 화면)\n- link:View cookies → Cookies on GOV.UK\n- button:Yes this page is useful → (같은 화면)\n- button:Report a problem with this page → (모름)\n- link:Household energy → (안 가 봄)\n- link:Benefits and financial support if you're on a low income → (안 가 봄)\n- link:<목록 항목> → (안 가 봄)\n- button:Reject additional cookies → (안 눌러 봄: 위험)\n- link:Help with your energy bills → (안 가 봄)\n- link:Universal Credit: information for landlords → (안 가 봄)\n- button:Accept additional cookies → (안 눌러 봄: 위험)\n- link:support in Scotland → (사이트 밖)\n- link:Universal Credit: information for employers → (안 가 봄)\n- link:support in Northern Ireland → (사이트 밖)\n- link:in Welsh (Cymraeg) → (안 가 봄)\n- link:Financial help if you're disabled → (안 가 봄)\n- link:support in Wales → (사이트 밖)\n- link:Check benefits and financial support you can get → (안 가 봄)\n- link:Next : Benefits, tax and work → (안 가 봄)\n- link:Report anything you think is suspicious → (안 가 봄)\n[메뉴] 요소(역할:이름 → 도착 화면):\n- link:Home → Welcome to GOV.UK\n[머리글] 요소(역할:이름 → 도착 화면):\n- link:Go to the GOV.UK homepage → Welcome to GOV.UK\n- button:Show navigation menu → (모름)\n- button:Show search menu → (모름)\n[바닥글] 요소(역할:이름 → 도착 화면):\n- link:<목록 항목> → Departments, agencies and public bodies\n- link:How government works → Departments, agencies and public bodies\n- link:<목록 항목> → Benefits\n- link:<목록 항목> → Help using GOV.UK - Help Pages\n- link:Departments → Departments, agencies and public bodies\n\n헷갈린 요청:\n- 생활비 지원금 신청을 위해 먼저 어떤 정보를 알아야 할지 요약해 줘. (→ 'Find a job' 화면으로 검색됨)\n- 영국에서 살면서 생활비가 너무 많이 들어요. 어떤 지원금을 받을 수 있는지 알려줘. (→ 'eVisas: access and use your online immigration status: What an eVisa is' 화면으로 검색됨)\n- 저소득층이 받을 수 있는 금전적 지원과 혜택 목록을 보여주고 싶습니다. (→ 'Cost of living support: Overview' 화면으로 검색됨)\n- 전기세나 난방비 부담을 덜어주는 정부 지원 프로그램이 뭐가 있을까요? (→ 'Cost of living support: Overview' 화면으로 검색됨)\n새 요청 4개를 만들어."
+  }
+ ],
+ "max_tokens": 220,
+ "text": "{\"requests\": [\"영국에서 살 때 전기세와 난방비 부담을 줄여주는 지원이 뭐가 있을까요?\", \"저소득층이 받을 수 있는 생활비 지원금과 혜택 종류를 자세히 알려줘.\", \"영국 거주 시 생활비 부담을 덜어주는 정부 지원 프로그램 목록을 보여줘.\", \"생활비 지원금 신청 전 알아야 할 정보와 지원 가능 항목을 요약해 줘.\"]}",
+ "latency_ms": 2974.9,
+ "tokens_in": 985,
+ "tokens_out": 90
+}

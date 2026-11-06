@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 아래 화면을 찾는 한국어 사용자 요청을 만들었는데, 일부가 다른 화면과 헷갈려서 검색이 이 화면을 못 찾았다.\n그 요청들을 대신할 새 요청을 같은 개수만큼 만들어. 이 화면에만 있는 낱말(제목, 본문, 요소 이름에서)을 하나 이상 넣고, 말투는 다양하게.\n특정 번호/날짜/이름 같은 예시 값은 쓰지 마. 사실에 없는 기능을 지어내지 마. 문장 2-60자.\n출력은 JSON 하나만: {\"requests\": [\"...\"]}\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Welcome to GOV.UK\nURL 패턴: /\n열린 UI: 없음\n요소(역할:이름 → 도착 화면):\n- link:Find a job → Find a job\n- combobox:Search → (같은 화면)\n- link:Check your State Pension forecast → Check your State Pension forecast\n- button:Show navigation menu → Welcome to GOV.UK (펼친 것 button:Hide navigation menu)\n- link:View cookies → Cookies on GOV.UK\n- link:Budget 2026 → Budget 2026\n- link:eVisas: access and use your online immigration status → eVisas: access and use your online immigration status: What an eVisa is\n- button:Show search menu → Welcome to GOV.UK (펼친 것 button:Hide search menu)\n- link:Get the GOV.UK app → Download the GOV.UK app\n- link:Go to the GOV.UK homepage → (같은 화면)\n- link:<목록 항목> → Benefits\n- link:<목록 항목> → HMRC online services: sign in or set up an account: Sign in or set up an account\n- link:Contact → (안 가 봄)\n- link:<목록 항목> → (안 가 봄)\n- button:Search GOV.UK → (안 가 봄)\n- link:Get involved → (안 가 봄)\n- link:Universal Credit → (안 가 봄)\n- button:Accept additional cookies → (안 눌러 봄: 위험)\n- link:Tax your vehicle → (안 가 봄)\n- link:Check your State Pension age → (안 가 봄)\n- link:Government Digital Service → (안 가 봄)\n- link:© Crown copyright → (사이트 밖)\n- link:Rhestr o Wasanaethau Cymraeg → (안 가 봄)\n- link:Departments → (안 가 봄)\n- button:Report a problem with this page → (안 가 봄)\n\n헷갈린 요청:\n- GOV.UK 앱 다운로드 페이지로 (→ 'Welcome to GOV.UK' 화면으로 검색됨)\n- GOV.UK 홈페이지로 이동해줘 (→ 'Welcome to GOV.UK' 화면으로 검색됨)\n- 국가연금 수령액 조회하는 곳으로 (→ 'Welcome to GOV.UK' 화면으로 검색됨)\n- 영국 정부 디지털 서비스 로그인 페이지로 (→ 'Welcome to GOV.UK' 화면으로 검색됨)\n- 이 페이지의 저작권 소유자는 누구야? (→ 'Welcome to GOV.UK' 화면으로 검색됨)\n- 휠체어 사용자인데 이 사이트에서 복지금 신청 가능해? (→ 'Welcome to GOV.UK' 화면으로 검색됨)\n새 요청 6개를 만들어."
+  }
+ ],
+ "max_tokens": 300,
+ "text": "{\n  \"requests\": [\n    \"GOV.UK 앱 다운로드 링크는 어디에?\",\n    \"영국 정부 디지털 서비스 로그인 페이지로\",\n    \"이 사이트의 저작권 소유자는 누구야?\",\n    \"휠체어 사용자인데 복지금 신청 가능해?\",\n    \"국가연금 수령액 조회하는 곳으로\",\n    \"GOV.UK 홈페이지로 이동해줘\"\n  ]\n}",
+ "latency_ms": 1474.7,
+ "tokens_in": 757,
+ "tokens_out": 91
+}

@@ -1,0 +1,319 @@
+LLM 서버: 켜짐
+  mini-admin heavy-full: {"states": 13, "ok": 12, "failed": ["s_7200c3ba7d"], "key_actions": 18, "rounds": [{"round": 1, "checked": 131, "failed": 63}, {"round": 2, "checked": 108, "failed": 29}], "self_top3_round0": 0.519, "self_top3_round0_n": 131, "final_dropped": 19, "replies": 46, "retries": 3, "errors": 0, "cache_hits": 0, "tokens_in": 23439, "tokens_out": 7464, "llm_ms": 135109, "wall_s": 54.2, "labels": 166, "by_v
+  mini-admin heavy-noinputs: {"states": 13, "ok": 13, "failed": [], "key_actions": 18, "rounds": [{"round": 1, "checked": 141, "failed": 87}, {"round": 2, "checked": 116, "failed": 46}], "self_top3_round0": 0.383, "self_top3_round0_n": 141, "final_dropped": 25, "replies": 48, "retries": 2, "errors": 0, "cache_hits": 8, "tokens_in": 21767, "tokens_out": 6290, "llm_ms": 116621, "wall_s": 33.0, "labels": 172, "by_view": {"capabi
+  govuk-demo heavy-full: {"states": 11, "ok": 11, "failed": [], "key_actions": 90, "rounds": [{"round": 1, "checked": 345, "failed": 162}, {"round": 2, "checked": 221, "failed": 42}], "self_top3_round0": 0.53, "self_top3_round0_n": 345, "final_dropped": 20, "replies": 38, "retries": 1, "errors": 0, "cache_hits": 0, "tokens_in": 30588, "tokens_out": 10728, "llm_ms": 189827, "wall_s": 67.4, "labels": 257, "by_view": {"capab
+  govuk-demo heavy-noinputs: {"states": 11, "ok": 10, "failed": ["s_cf5aa756be"], "key_actions": 90, "rounds": [{"round": 1, "checked": 335, "failed": 155}, {"round": 2, "checked": 219, "failed": 53}], "self_top3_round0": 0.537, "self_top3_round0_n": 335, "final_dropped": 23, "replies": 42, "retries": 5, "errors": 0, "cache_hits": 11, "tokens_in": 27561, "tokens_out": 10827, "llm_ms": 189254, "wall_s": 32.5, "labels": 239, "b
+
+== dev: 라벨 설정 (검색 base) ==
+| 설정 | top1 [95%] | top3 | MRR | 후보 0 | 부정 오탐 |
+| heavy | 0.348 [0.247, 0.449] | 0.517 | 0.448 | 5 | 0.5 |
+| heavy-noaction | 0.382 [0.281, 0.483] | 0.483 | 0.448 | 11 | 0.5 |
+| heavy-noen | 0.348 [0.247, 0.449] | 0.528 | 0.451 | 6 | 0.5 |
+| heavy-noinputs | 0.348 [0.247, 0.449] | 0.528 | 0.440 | 6 | 0.4 |
+| heavy-norequest | 0.281 [0.191, 0.371] | 0.427 | 0.356 | 13 | 0.2 |
+| heavy-nosummary | 0.337 [0.236, 0.438] | 0.494 | 0.436 | 7 | 0.45 |
+| heavy-noverify | 0.360 [0.258, 0.461] | 0.596 | 0.481 | 2 | 0.5 |
+| heavy-requestonly | 0.371 [0.27, 0.472] | 0.472 | 0.433 | 11 | 0.45 |
+| heur+heavy | 0.348 [0.247, 0.449] | 0.517 | 0.453 | 5 | 0.5 |
+| heur+llm-v0 | 0.461 [0.36, 0.562] | 0.607 | 0.549 | 4 | 0.45 |
+| heur+manual | 0.775 [0.685, 0.854] | 0.899 | 0.840 | 3 | 0.45 |
+| heur+manual+heavy | 0.719 [0.629, 0.809] | 0.854 | 0.800 | 0 | 0.55 |
+| heuristic | 0.112 [0.056, 0.18] | 0.157 | 0.139 | 70 | 0.0 |
+| llm-v0 | 0.449 [0.348, 0.551] | 0.584 | 0.529 | 5 | 0.4 |
+| manual | 0.764 [0.674, 0.843] | 0.865 | 0.824 | 4 | 0.45 |
+| none | 0.101 [0.045, 0.169] | 0.124 | 0.113 | 74 | 0.0 |
+
+== dev: 검색 설정 ==
+| 라벨 | 검색 | top1 [95%] | top3 | MRR | 후보 0 | 부정 오탐 | LLM/질의 | ms p50 |
+| heur+heavy | dense-e5-large@0.8 | 0.506 [0.404, 0.618] | 0.753 | 0.629 | 0 | 1.0 | 0.0 | 88.12 |
+| heur+heavy | dense-e5-large@0.83 | 0.483 [0.382, 0.596] | 0.708 | 0.595 | 7 | 0.7 | 0.0 | 0.18 |
+| heur+heavy | dense-e5-large@0.86 | 0.393 [0.292, 0.494] | 0.506 | 0.450 | 29 | 0.05 | 0.0 | 0.19 |
+| heur+heavy | dense-minilm@0.5 | 0.360 [0.258, 0.461] | 0.562 | 0.445 | 0 | 0.8 | 0.0 | 4.14 |
+| heur+heavy | dense-minilm@0.6 | 0.360 [0.258, 0.461] | 0.551 | 0.441 | 3 | 0.45 | 0.0 | 0.1 |
+| heur+heavy | dense-minilm@0.7 | 0.337 [0.236, 0.438] | 0.472 | 0.394 | 11 | 0.2 | 0.0 | 0.1 |
+| heur+heavy | global | 0.663 [0.573, 0.764] | 0.775 | 0.717 | 7 | 0.15 | 1.0 | 478.46 |
+| heur+heavy | hybrid-e5-large@0.8 | 0.416 [0.315, 0.517] | 0.730 | 0.569 | 0 | 1.0 | 0.0 | 0.29 |
+| heur+heavy | hybrid-e5-large@0.8+mf-sum | 0.517 [0.416, 0.618] | 0.742 | 0.619 | 0 | 1.0 | 0.0 | 0.47 |
+| heur+heavy | hybrid-e5-large@0.83 | 0.404 [0.303, 0.506] | 0.697 | 0.555 | 2 | 0.8 | 0.0 | 0.23 |
+| heur+heavy | hybrid-e5-large@0.83+mf-sum | 0.494 [0.393, 0.596] | 0.719 | 0.602 | 2 | 0.8 | 0.0 | 0.36 |
+| heur+heavy | hybrid-e5-large@0.86 | 0.393 [0.292, 0.494] | 0.618 | 0.508 | 5 | 0.55 | 0.0 | 0.2 |
+| heur+heavy | hybrid-e5-large@0.86+mf-sum | 0.517 [0.416, 0.618] | 0.629 | 0.573 | 6 | 0.55 | 0.0 | 0.35 |
+| heur+heavy | hybrid-minilm@0.5 | 0.337 [0.236, 0.438] | 0.573 | 0.464 | 0 | 0.9 | 0.0 | 0.12 |
+| heur+heavy | hybrid-minilm@0.5+mf-sum | 0.427 [0.326, 0.528] | 0.596 | 0.519 | 0 | 0.9 | 0.0 | 0.2 |
+| heur+heavy | hybrid-minilm@0.6 | 0.326 [0.225, 0.427] | 0.539 | 0.451 | 0 | 0.8 | 0.0 | 0.11 |
+| heur+heavy | hybrid-minilm@0.6+mf-sum | 0.427 [0.326, 0.528] | 0.573 | 0.517 | 1 | 0.8 | 0.0 | 0.19 |
+| heur+heavy | hybrid-minilm@0.7 | 0.337 [0.236, 0.438] | 0.562 | 0.458 | 1 | 0.7 | 0.0 | 0.11 |
+| heur+heavy | hybrid-minilm@0.7+mf-sum | 0.416 [0.315, 0.517] | 0.596 | 0.513 | 2 | 0.7 | 0.0 | 0.18 |
+| heur+heavy | mf-max | 0.360 [0.258, 0.461] | 0.573 | 0.456 | 6 | 0.5 | 0.0 | 0.1 |
+| heur+heavy | mf-req | 0.404 [0.303, 0.506] | 0.584 | 0.496 | 6 | 0.5 | 0.0 | 0.11 |
+| heur+heavy | mf-sum | 0.438 [0.337, 0.539] | 0.573 | 0.513 | 6 | 0.5 | 0.0 | 0.11 |
+| heur+heavy | neg | 0.337 [0.236, 0.438] | 0.506 | 0.442 | 5 | 0.5 | 0.0 | 0.19 |
+| heur+heavy | rerank-reject | 0.483 [0.371, 0.584] | 0.562 | 0.527 | 21 | 0.0 | 0.86 | 202.95 |
+| heur+heavy | rerank-reject-v1 | 0.461 [0.36, 0.573] | 0.562 | 0.515 | 21 | 0.0 | 0.86 | 245.89 |
+| heur+llm-v0 | dense-e5-large@0.8 | 0.539 [0.438, 0.64] | 0.753 | 0.657 | 0 | 1.0 | 0.0 | 0.16 |
+| heur+llm-v0 | dense-e5-large@0.83 | 0.506 [0.404, 0.607] | 0.719 | 0.615 | 5 | 0.6 | 0.0 | 0.13 |
+| heur+llm-v0 | dense-e5-large@0.86 | 0.404 [0.303, 0.506] | 0.528 | 0.467 | 27 | 0.05 | 0.0 | 0.12 |
+| heur+llm-v0 | dense-minilm@0.5 | 0.371 [0.27, 0.472] | 0.596 | 0.488 | 0 | 0.75 | 0.0 | 0.11 |
+| heur+llm-v0 | dense-minilm@0.6 | 0.371 [0.27, 0.472] | 0.584 | 0.482 | 2 | 0.6 | 0.0 | 0.1 |
+| heur+llm-v0 | dense-minilm@0.7 | 0.360 [0.27, 0.461] | 0.528 | 0.449 | 8 | 0.3 | 0.0 | 0.09 |
+| heur+llm-v0 | global | 0.449 [0.348, 0.562] | 0.584 | 0.526 | 25 | 0.05 | 1.0 | 419.31 |
+| heur+llm-v0 | hybrid-e5-large@0.8 | 0.506 [0.404, 0.607] | 0.775 | 0.634 | 0 | 1.0 | 0.0 | 0.17 |
+| heur+llm-v0 | hybrid-e5-large@0.8+mf-sum | 0.517 [0.416, 0.618] | 0.775 | 0.641 | 0 | 1.0 | 0.0 | 0.22 |
+| heur+llm-v0 | hybrid-e5-large@0.83 | 0.506 [0.404, 0.607] | 0.775 | 0.639 | 1 | 0.7 | 0.0 | 0.13 |
+| heur+llm-v0 | hybrid-e5-large@0.83+mf-sum | 0.517 [0.416, 0.618] | 0.775 | 0.646 | 1 | 0.7 | 0.0 | 0.19 |
+| heur+llm-v0 | hybrid-e5-large@0.86 | 0.472 [0.371, 0.573] | 0.708 | 0.597 | 4 | 0.5 | 0.0 | 0.13 |
+| heur+llm-v0 | hybrid-e5-large@0.86+mf-sum | 0.483 [0.382, 0.584] | 0.708 | 0.598 | 4 | 0.5 | 0.0 | 0.18 |
+| heur+llm-v0 | hybrid-minilm@0.5 | 0.449 [0.348, 0.551] | 0.685 | 0.581 | 0 | 0.9 | 0.0 | 0.11 |
+| heur+llm-v0 | hybrid-minilm@0.5+mf-sum | 0.461 [0.36, 0.562] | 0.708 | 0.589 | 0 | 0.9 | 0.0 | 0.14 |
+| heur+llm-v0 | hybrid-minilm@0.6 | 0.449 [0.348, 0.551] | 0.708 | 0.584 | 0 | 0.8 | 0.0 | 0.1 |
+| heur+llm-v0 | hybrid-minilm@0.6+mf-sum | 0.449 [0.348, 0.551] | 0.719 | 0.587 | 0 | 0.8 | 0.0 | 0.14 |
+| heur+llm-v0 | hybrid-minilm@0.7 | 0.461 [0.36, 0.562] | 0.697 | 0.581 | 1 | 0.7 | 0.0 | 0.11 |
+| heur+llm-v0 | hybrid-minilm@0.7+mf-sum | 0.461 [0.36, 0.562] | 0.697 | 0.578 | 1 | 0.7 | 0.0 | 0.13 |
+| heur+llm-v0 | mf-max | 0.461 [0.36, 0.562] | 0.596 | 0.540 | 4 | 0.45 | 0.0 | 0.14 |
+| heur+llm-v0 | mf-req | 0.472 [0.36, 0.573] | 0.618 | 0.553 | 4 | 0.45 | 0.0 | 0.09 |
+| heur+llm-v0 | mf-sum | 0.494 [0.382, 0.596] | 0.618 | 0.566 | 4 | 0.45 | 0.0 | 0.09 |
+| heur+llm-v0 | neg | 0.461 [0.36, 0.562] | 0.607 | 0.549 | 4 | 0.45 | 0.0 | 0.08 |
+| heur+llm-v0 | rerank-reject | 0.506 [0.393, 0.607] | 0.607 | 0.559 | 21 | 0.05 | 0.86 | 190.09 |
+| heur+llm-v0 | rerank-reject-v1 | 0.427 [0.326, 0.528] | 0.506 | 0.467 | 33 | 0.05 | 0.86 | 196.39 |
+| heur+manual | dense-e5-large@0.8 | 0.888 [0.82, 0.944] | 0.955 | 0.922 | 0 | 1.0 | 0.0 | 0.11 |
+| heur+manual | dense-e5-large@0.83 | 0.865 [0.798, 0.933] | 0.910 | 0.886 | 5 | 0.7 | 0.0 | 0.08 |
+| heur+manual | dense-e5-large@0.86 | 0.764 [0.674, 0.854] | 0.787 | 0.775 | 17 | 0.1 | 0.0 | 0.07 |
+| heur+manual | dense-minilm@0.5 | 0.584 [0.472, 0.685] | 0.685 | 0.657 | 0 | 0.75 | 0.0 | 0.1 |
+| heur+manual | dense-minilm@0.6 | 0.584 [0.472, 0.685] | 0.674 | 0.653 | 1 | 0.45 | 0.0 | 0.08 |
+| heur+manual | dense-minilm@0.7 | 0.562 [0.449, 0.663] | 0.629 | 0.615 | 6 | 0.3 | 0.0 | 0.08 |
+| heur+manual | hybrid-e5-large@0.8 | 0.820 [0.73, 0.899] | 0.944 | 0.892 | 0 | 1.0 | 0.0 | 0.11 |
+| heur+manual | hybrid-e5-large@0.8+mf-sum | 0.831 [0.753, 0.91] | 0.944 | 0.898 | 0 | 1.0 | 0.0 | 0.14 |
+| heur+manual | hybrid-e5-large@0.83 | 0.820 [0.73, 0.899] | 0.944 | 0.887 | 2 | 0.7 | 0.0 | 0.09 |
+| heur+manual | hybrid-e5-large@0.83+mf-sum | 0.831 [0.753, 0.91] | 0.944 | 0.892 | 2 | 0.7 | 0.0 | 0.11 |
+| heur+manual | hybrid-e5-large@0.86 | 0.809 [0.719, 0.888] | 0.944 | 0.871 | 3 | 0.45 | 0.0 | 0.08 |
+| heur+manual | hybrid-e5-large@0.86+mf-sum | 0.831 [0.753, 0.91] | 0.921 | 0.880 | 3 | 0.45 | 0.0 | 0.1 |
+| heur+manual | hybrid-minilm@0.5 | 0.764 [0.674, 0.854] | 0.899 | 0.829 | 0 | 0.8 | 0.0 | 0.09 |
+| heur+manual | hybrid-minilm@0.5+mf-sum | 0.764 [0.674, 0.854] | 0.888 | 0.826 | 0 | 0.8 | 0.0 | 0.12 |
+| heur+manual | hybrid-minilm@0.6 | 0.775 [0.685, 0.865] | 0.876 | 0.830 | 1 | 0.7 | 0.0 | 0.08 |
+| heur+manual | hybrid-minilm@0.6+mf-sum | 0.764 [0.674, 0.854] | 0.876 | 0.822 | 1 | 0.7 | 0.0 | 0.1 |
+| heur+manual | hybrid-minilm@0.7 | 0.787 [0.697, 0.876] | 0.876 | 0.841 | 1 | 0.7 | 0.0 | 0.09 |
+| heur+manual | hybrid-minilm@0.7+mf-sum | 0.787 [0.697, 0.876] | 0.876 | 0.835 | 1 | 0.7 | 0.0 | 0.11 |
+| heur+manual | mf-max | 0.764 [0.663, 0.843] | 0.876 | 0.828 | 4 | 0.45 | 0.0 | 0.08 |
+| heur+manual | mf-req | 0.775 [0.685, 0.854] | 0.876 | 0.835 | 4 | 0.45 | 0.0 | 0.1 |
+| heur+manual | mf-sum | 0.787 [0.697, 0.865] | 0.876 | 0.841 | 4 | 0.45 | 0.0 | 0.17 |
+| heur+manual | neg | 0.775 [0.685, 0.854] | 0.899 | 0.840 | 3 | 0.45 | 0.0 | 0.06 |
+
+== dev: 짝지은 차이 ==
+heavy - llm-v0 {'top1': '-0.101 [-0.225, +0.022]', 'mrr': '-0.081 [-0.187, +0.027]'}
+heavy - manual {'top1': '-0.416 [-0.528, -0.303]', 'mrr': '-0.375 [-0.471, -0.279]'}
+heavy - heuristic {'top1': '+0.236 [+0.146, +0.326]', 'mrr': '+0.310 [+0.222, +0.399]'}
+heur+heavy - heur+llm-v0 {'top1': '-0.112 [-0.225, +0.011]', 'mrr': '-0.096 [-0.198, +0.012]'}
+heavy-noinputs - heavy {'top1': '+0.000 [-0.101, +0.101]', 'mrr': '-0.008 [-0.084, +0.076]'}
+heavy-noverify - heavy {'top1': '+0.011 [-0.056, +0.079]', 'mrr': '+0.032 [-0.030, +0.099]'}
+heavy-nosummary - heavy {'top1': '-0.011 [-0.034, +0.000]', 'mrr': '-0.012 [-0.036, +0.000]'}
+heavy-norequest - heavy {'top1': '-0.067 [-0.157, +0.011]', 'mrr': '-0.092 [-0.168, -0.020]'}
+heavy-noaction - heavy {'top1': '+0.034 [-0.022, +0.090]', 'mrr': '+0.000 [-0.046, +0.046]'}
+heavy-noen - heavy {'top1': '+0.000 [+0.000, +0.000]', 'mrr': '+0.003 [+0.000, +0.008]'}
+heur+manual+heavy - heur+manual {'top1': '-0.056 [-0.124, +0.011]', 'mrr': '-0.040 [-0.080, -0.001]'}
+heur+heavy: mf-sum - base {'top1': '+0.090 [+0.034, +0.157]', 'mrr': '+0.060 [+0.018, +0.103]'}
+heur+llm-v0: mf-sum - base {'top1': '+0.034 [-0.022, +0.090]'}
+heur+heavy: mf-req - base {'top1': '+0.056 [+0.000, +0.112]', 'mrr': '+0.043 [+0.005, +0.082]'}
+heur+llm-v0: mf-req - base {'top1': '+0.011 [-0.045, +0.067]'}
+heur+heavy: mf-max - base {'top1': '+0.011 [-0.045, +0.067]', 'mrr': '+0.003 [-0.032, +0.039]'}
+heur+llm-v0: mf-max - base {'top1': '+0.000 [-0.034, +0.034]'}
+heur+heavy: neg - base {'top1': '-0.011 [-0.034, +0.000]', 'mrr': '-0.011 [-0.034, +0.000]'}
+heur+llm-v0: neg - base {'top1': '+0.000 [+0.000, +0.000]'}
+heur+heavy: dense-minilm@0.5 - base {'top1': '+0.011 [-0.079, +0.101]', 'mrr': '-0.008 [-0.090, +0.069]'}
+heur+llm-v0: dense-minilm@0.5 - base {'top1': '-0.090 [-0.202, +0.022]'}
+heur+heavy: hybrid-minilm@0.5 - base {'top1': '-0.011 [-0.067, +0.045]', 'mrr': '+0.011 [-0.033, +0.054]'}
+heur+llm-v0: hybrid-minilm@0.5 - base {'top1': '-0.011 [-0.079, +0.056]'}
+heur+heavy: hybrid-minilm@0.5+mf-sum - base {'top1': '+0.079 [+0.000, +0.157]', 'mrr': '+0.066 [+0.007, +0.128]'}
+heur+llm-v0: hybrid-minilm@0.5+mf-sum - base {'top1': '+0.000 [-0.079, +0.079]'}
+heur+heavy: dense-minilm@0.6 - base {'top1': '+0.011 [-0.079, +0.101]', 'mrr': '-0.012 [-0.093, +0.066]'}
+heur+llm-v0: dense-minilm@0.6 - base {'top1': '-0.090 [-0.202, +0.022]'}
+heur+heavy: hybrid-minilm@0.6 - base {'top1': '-0.022 [-0.079, +0.034]', 'mrr': '-0.002 [-0.047, +0.040]'}
+heur+llm-v0: hybrid-minilm@0.6 - base {'top1': '-0.011 [-0.079, +0.056]'}
+heur+heavy: hybrid-minilm@0.6+mf-sum - base {'top1': '+0.079 [+0.000, +0.157]', 'mrr': '+0.064 [+0.004, +0.127]'}
+heur+llm-v0: hybrid-minilm@0.6+mf-sum - base {'top1': '-0.011 [-0.090, +0.067]'}
+heur+heavy: dense-minilm@0.7 - base {'top1': '-0.011 [-0.112, +0.079]', 'mrr': '-0.059 [-0.146, +0.022]'}
+heur+llm-v0: dense-minilm@0.7 - base {'top1': '-0.101 [-0.213, +0.011]'}
+heur+heavy: hybrid-minilm@0.7 - base {'top1': '-0.011 [-0.067, +0.045]', 'mrr': '+0.005 [-0.038, +0.049]'}
+heur+llm-v0: hybrid-minilm@0.7 - base {'top1': '+0.000 [-0.079, +0.079]'}
+heur+heavy: hybrid-minilm@0.7+mf-sum - base {'top1': '+0.067 [-0.011, +0.146]', 'mrr': '+0.060 [+0.003, +0.120]'}
+heur+llm-v0: hybrid-minilm@0.7+mf-sum - base {'top1': '+0.000 [-0.079, +0.090]'}
+heur+heavy: dense-e5-large@0.8 - base {'top1': '+0.157 [+0.067, +0.247]', 'mrr': '+0.176 [+0.107, +0.250]'}
+heur+llm-v0: dense-e5-large@0.8 - base {'top1': '+0.079 [-0.034, +0.191]'}
+heur+heavy: hybrid-e5-large@0.8 - base {'top1': '+0.067 [+0.022, +0.124]', 'mrr': '+0.116 [+0.072, +0.166]'}
+heur+llm-v0: hybrid-e5-large@0.8 - base {'top1': '+0.045 [-0.022, +0.112]'}
+heur+heavy: hybrid-e5-large@0.8+mf-sum - base {'top1': '+0.169 [+0.090, +0.258]', 'mrr': '+0.166 [+0.103, +0.234]'}
+heur+llm-v0: hybrid-e5-large@0.8+mf-sum - base {'top1': '+0.056 [-0.022, +0.135]'}
+heur+heavy: dense-e5-large@0.83 - base {'top1': '+0.135 [+0.045, +0.225]', 'mrr': '+0.142 [+0.070, +0.215]'}
+heur+llm-v0: dense-e5-large@0.83 - base {'top1': '+0.045 [-0.067, +0.169]'}
+heur+heavy: hybrid-e5-large@0.83 - base {'top1': '+0.056 [+0.011, +0.112]', 'mrr': '+0.102 [+0.065, +0.145]'}
+heur+llm-v0: hybrid-e5-large@0.83 - base {'top1': '+0.045 [-0.011, +0.101]'}
+heur+heavy: hybrid-e5-large@0.83+mf-sum - base {'top1': '+0.146 [+0.079, +0.225]', 'mrr': '+0.149 [+0.091, +0.212]'}
+heur+llm-v0: hybrid-e5-large@0.83+mf-sum - base {'top1': '+0.056 [-0.011, +0.124]'}
+heur+heavy: dense-e5-large@0.86 - base {'top1': '+0.045 [-0.045, +0.135]', 'mrr': '-0.003 [-0.077, +0.069]'}
+heur+llm-v0: dense-e5-large@0.86 - base {'top1': '-0.056 [-0.169, +0.056]'}
+heur+heavy: hybrid-e5-large@0.86 - base {'top1': '+0.045 [+0.011, +0.090]', 'mrr': '+0.055 [+0.025, +0.089]'}
+heur+llm-v0: hybrid-e5-large@0.86 - base {'top1': '+0.011 [-0.034, +0.056]'}
+heur+heavy: hybrid-e5-large@0.86+mf-sum - base {'top1': '+0.169 [+0.090, +0.258]', 'mrr': '+0.120 [+0.064, +0.181]'}
+heur+llm-v0: hybrid-e5-large@0.86+mf-sum - base {'top1': '+0.022 [-0.045, +0.079]'}
+heur+heavy: rerank-reject - base {'top1': '+0.135 [+0.045, +0.213]', 'mrr': '+0.074 [+0.005, +0.140]'}
+heur+llm-v0: rerank-reject - base {'top1': '+0.045 [-0.045, +0.135]'}
+heur+heavy: rerank-reject-v1 - base {'top1': '+0.112 [+0.000, +0.225]', 'mrr': '+0.062 [-0.012, +0.131]'}
+heur+llm-v0: rerank-reject-v1 - base {'top1': '-0.034 [-0.135, +0.067]'}
+heur+heavy: global - base {'top1': '+0.315 [+0.202, +0.427]', 'mrr': '+0.264 [+0.170, +0.360]'}
+heur+llm-v0: global - base {'top1': '-0.011 [-0.135, +0.124]'}
+
+== heldout: 라벨 설정 (검색 base) ==
+| 설정 | top1 [95%] | top3 | MRR | 후보 0 | 부정 오탐 |
+| heavy | 0.350 [0.233, 0.467] | 0.517 | 0.434 | 4 | 0.417 |
+| heavy-noaction | 0.317 [0.217, 0.433] | 0.467 | 0.383 | 5 | 0.333 |
+| heavy-noen | 0.350 [0.233, 0.467] | 0.517 | 0.434 | 4 | 0.417 |
+| heavy-noinputs | 0.300 [0.183, 0.417] | 0.433 | 0.368 | 4 | 0.333 |
+| heavy-norequest | 0.267 [0.167, 0.383] | 0.417 | 0.344 | 8 | 0.167 |
+| heavy-nosummary | 0.333 [0.217, 0.45] | 0.500 | 0.417 | 5 | 0.417 |
+| heavy-noverify | 0.317 [0.2, 0.433] | 0.600 | 0.454 | 1 | 0.417 |
+| heavy-requestonly | 0.300 [0.183, 0.417] | 0.450 | 0.367 | 6 | 0.333 |
+| heur+heavy | 0.350 [0.233, 0.467] | 0.500 | 0.426 | 3 | 0.417 |
+| heur+llm-v0 | 0.400 [0.283, 0.533] | 0.583 | 0.492 | 9 | 0.417 |
+| heur+manual | 0.617 [0.5, 0.733] | 0.717 | 0.668 | 7 | 0.25 |
+| heur+manual+heavy | 0.600 [0.483, 0.717] | 0.733 | 0.673 | 1 | 0.417 |
+| heuristic | 0.117 [0.033, 0.2] | 0.133 | 0.128 | 46 | 0.0 |
+| llm-v0 | 0.383 [0.267, 0.517] | 0.567 | 0.478 | 9 | 0.417 |
+| manual | 0.600 [0.483, 0.717] | 0.700 | 0.654 | 8 | 0.25 |
+| none | 0.117 [0.033, 0.2] | 0.133 | 0.125 | 50 | 0.0 |
+
+== heldout: 검색 설정 ==
+| 라벨 | 검색 | top1 [95%] | top3 | MRR | 후보 0 | 부정 오탐 | LLM/질의 | ms p50 |
+| heur+heavy | dense-e5-large@0.8 | 0.583 [0.45, 0.717] | 0.733 | 0.668 | 0 | 1.0 | 0.0 | 62.06 |
+| heur+heavy | dense-e5-large@0.83 | 0.550 [0.417, 0.683] | 0.700 | 0.635 | 3 | 0.417 | 0.0 | 0.12 |
+| heur+heavy | dense-e5-large@0.86 | 0.467 [0.35, 0.6] | 0.483 | 0.472 | 17 | 0.083 | 0.0 | 0.11 |
+| heur+heavy | dense-minilm@0.5 | 0.350 [0.233, 0.467] | 0.433 | 0.393 | 0 | 0.75 | 0.0 | 4.39 |
+| heur+heavy | dense-minilm@0.6 | 0.333 [0.217, 0.45] | 0.417 | 0.376 | 2 | 0.583 | 0.0 | 0.11 |
+| heur+heavy | dense-minilm@0.7 | 0.333 [0.217, 0.45] | 0.417 | 0.376 | 3 | 0.25 | 0.0 | 0.1 |
+| heur+heavy | global | 0.550 [0.433, 0.667] | 0.633 | 0.606 | 8 | 0.0 | 1.0 | 864.49 |
+| heur+heavy | hybrid-e5-large@0.8 | 0.467 [0.35, 0.6] | 0.683 | 0.562 | 0 | 1.0 | 0.0 | 0.2 |
+| heur+heavy | hybrid-e5-large@0.8+mf-sum | 0.517 [0.4, 0.65] | 0.633 | 0.582 | 0 | 1.0 | 0.0 | 0.29 |
+| heur+heavy | hybrid-e5-large@0.83 | 0.450 [0.333, 0.583] | 0.683 | 0.551 | 2 | 0.5 | 0.0 | 0.14 |
+| heur+heavy | hybrid-e5-large@0.83+mf-sum | 0.483 [0.367, 0.617] | 0.633 | 0.563 | 3 | 0.5 | 0.0 | 0.26 |
+| heur+heavy | hybrid-e5-large@0.86 | 0.467 [0.35, 0.6] | 0.600 | 0.528 | 3 | 0.417 | 0.0 | 0.13 |
+| heur+heavy | hybrid-e5-large@0.86+mf-sum | 0.500 [0.367, 0.633] | 0.600 | 0.552 | 4 | 0.417 | 0.0 | 0.23 |
+| heur+heavy | hybrid-minilm@0.5 | 0.317 [0.2, 0.433] | 0.517 | 0.436 | 0 | 0.833 | 0.0 | 0.13 |
+| heur+heavy | hybrid-minilm@0.5+mf-sum | 0.367 [0.25, 0.483] | 0.500 | 0.458 | 0 | 0.833 | 0.0 | 0.2 |
+| heur+heavy | hybrid-minilm@0.6 | 0.317 [0.2, 0.433] | 0.500 | 0.423 | 1 | 0.75 | 0.0 | 0.11 |
+| heur+heavy | hybrid-minilm@0.6+mf-sum | 0.367 [0.25, 0.483] | 0.483 | 0.446 | 1 | 0.75 | 0.0 | 0.19 |
+| heur+heavy | hybrid-minilm@0.7 | 0.333 [0.217, 0.45] | 0.500 | 0.428 | 1 | 0.583 | 0.0 | 0.11 |
+| heur+heavy | hybrid-minilm@0.7+mf-sum | 0.383 [0.267, 0.5] | 0.483 | 0.454 | 1 | 0.583 | 0.0 | 0.18 |
+| heur+heavy | mf-max | 0.350 [0.233, 0.483] | 0.483 | 0.430 | 4 | 0.417 | 0.0 | 0.12 |
+| heur+heavy | mf-req | 0.400 [0.283, 0.517] | 0.517 | 0.468 | 4 | 0.417 | 0.0 | 0.13 |
+| heur+heavy | mf-sum | 0.417 [0.3, 0.55] | 0.533 | 0.478 | 4 | 0.417 | 0.0 | 0.13 |
+| heur+heavy | neg | 0.300 [0.183, 0.417] | 0.450 | 0.376 | 3 | 0.417 | 0.0 | 0.2 |
+| heur+heavy | rerank-reject | 0.400 [0.283, 0.533] | 0.483 | 0.444 | 15 | 0.0 | 0.86 | 204.65 |
+| heur+heavy | rerank-reject-v1 | 0.467 [0.35, 0.583] | 0.483 | 0.476 | 16 | 0.0 | 0.86 | 243.19 |
+| heur+llm-v0 | dense-e5-large@0.8 | 0.600 [0.483, 0.717] | 0.833 | 0.714 | 0 | 1.0 | 0.0 | 0.12 |
+| heur+llm-v0 | dense-e5-large@0.83 | 0.583 [0.467, 0.7] | 0.800 | 0.685 | 3 | 0.333 | 0.0 | 0.1 |
+| heur+llm-v0 | dense-e5-large@0.86 | 0.400 [0.283, 0.533] | 0.483 | 0.442 | 24 | 0.0 | 0.0 | 0.08 |
+| heur+llm-v0 | dense-minilm@0.5 | 0.233 [0.133, 0.333] | 0.417 | 0.338 | 0 | 0.833 | 0.0 | 0.16 |
+| heur+llm-v0 | dense-minilm@0.6 | 0.233 [0.133, 0.333] | 0.417 | 0.338 | 2 | 0.667 | 0.0 | 0.11 |
+| heur+llm-v0 | dense-minilm@0.7 | 0.233 [0.133, 0.333] | 0.417 | 0.334 | 2 | 0.25 | 0.0 | 0.09 |
+| heur+llm-v0 | global | 0.417 [0.3, 0.533] | 0.517 | 0.476 | 17 | 0.0 | 1.0 | 817.21 |
+| heur+llm-v0 | hybrid-e5-large@0.8 | 0.550 [0.433, 0.683] | 0.767 | 0.668 | 0 | 1.0 | 0.0 | 0.13 |
+| heur+llm-v0 | hybrid-e5-large@0.8+mf-sum | 0.567 [0.45, 0.684] | 0.783 | 0.684 | 0 | 1.0 | 0.0 | 0.17 |
+| heur+llm-v0 | hybrid-e5-large@0.83 | 0.550 [0.417, 0.667] | 0.733 | 0.652 | 3 | 0.5 | 0.0 | 0.1 |
+| heur+llm-v0 | hybrid-e5-large@0.83+mf-sum | 0.567 [0.45, 0.683] | 0.750 | 0.668 | 3 | 0.5 | 0.0 | 0.14 |
+| heur+llm-v0 | hybrid-e5-large@0.86 | 0.483 [0.367, 0.617] | 0.650 | 0.571 | 8 | 0.417 | 0.0 | 0.09 |
+| heur+llm-v0 | hybrid-e5-large@0.86+mf-sum | 0.500 [0.383, 0.633] | 0.667 | 0.585 | 8 | 0.417 | 0.0 | 0.12 |
+| heur+llm-v0 | hybrid-minilm@0.5 | 0.400 [0.283, 0.517] | 0.617 | 0.506 | 0 | 0.833 | 0.0 | 0.15 |
+| heur+llm-v0 | hybrid-minilm@0.5+mf-sum | 0.383 [0.267, 0.5] | 0.617 | 0.498 | 0 | 0.833 | 0.0 | 0.17 |
+| heur+llm-v0 | hybrid-minilm@0.6 | 0.400 [0.283, 0.517] | 0.617 | 0.509 | 2 | 0.75 | 0.0 | 0.11 |
+| heur+llm-v0 | hybrid-minilm@0.6+mf-sum | 0.383 [0.267, 0.5] | 0.617 | 0.501 | 2 | 0.75 | 0.0 | 0.14 |
+| heur+llm-v0 | hybrid-minilm@0.7 | 0.417 [0.3, 0.533] | 0.617 | 0.517 | 2 | 0.667 | 0.0 | 0.1 |
+| heur+llm-v0 | hybrid-minilm@0.7+mf-sum | 0.400 [0.283, 0.517] | 0.617 | 0.509 | 2 | 0.667 | 0.0 | 0.14 |
+| heur+llm-v0 | mf-max | 0.400 [0.283, 0.533] | 0.583 | 0.492 | 9 | 0.417 | 0.0 | 0.11 |
+| heur+llm-v0 | mf-req | 0.400 [0.283, 0.533] | 0.583 | 0.492 | 9 | 0.417 | 0.0 | 0.12 |
+| heur+llm-v0 | mf-sum | 0.417 [0.3, 0.533] | 0.600 | 0.512 | 9 | 0.417 | 0.0 | 0.26 |
+| heur+llm-v0 | neg | 0.400 [0.283, 0.533] | 0.583 | 0.492 | 9 | 0.417 | 0.0 | 0.06 |
+| heur+llm-v0 | rerank-reject | 0.433 [0.317, 0.55] | 0.517 | 0.480 | 20 | 0.0 | 0.78 | 182.47 |
+| heur+llm-v0 | rerank-reject-v1 | 0.400 [0.283, 0.517] | 0.467 | 0.435 | 27 | 0.0 | 0.78 | 190.28 |
+| heur+manual | dense-e5-large@0.8 | 0.817 [0.716, 0.917] | 0.917 | 0.867 | 0 | 1.0 | 0.0 | 0.12 |
+| heur+manual | dense-e5-large@0.83 | 0.800 [0.7, 0.9] | 0.900 | 0.851 | 4 | 0.333 | 0.0 | 0.09 |
+| heur+manual | dense-e5-large@0.86 | 0.633 [0.517, 0.75] | 0.667 | 0.650 | 17 | 0.0 | 0.0 | 0.08 |
+| heur+manual | dense-minilm@0.5 | 0.483 [0.35, 0.617] | 0.583 | 0.544 | 0 | 0.833 | 0.0 | 0.15 |
+| heur+manual | dense-minilm@0.6 | 0.483 [0.35, 0.617] | 0.583 | 0.539 | 1 | 0.5 | 0.0 | 0.12 |
+| heur+manual | dense-minilm@0.7 | 0.450 [0.333, 0.583] | 0.550 | 0.503 | 4 | 0.333 | 0.0 | 0.09 |
+| heur+manual | hybrid-e5-large@0.8 | 0.733 [0.617, 0.833] | 0.883 | 0.806 | 0 | 1.0 | 0.0 | 0.12 |
+| heur+manual | hybrid-e5-large@0.8+mf-sum | 0.733 [0.617, 0.85] | 0.883 | 0.807 | 0 | 1.0 | 0.0 | 0.14 |
+| heur+manual | hybrid-e5-large@0.83 | 0.717 [0.6, 0.833] | 0.867 | 0.796 | 3 | 0.417 | 0.0 | 0.1 |
+| heur+manual | hybrid-e5-large@0.83+mf-sum | 0.717 [0.6, 0.833] | 0.867 | 0.797 | 3 | 0.417 | 0.0 | 0.15 |
+| heur+manual | hybrid-e5-large@0.86 | 0.700 [0.583, 0.817] | 0.833 | 0.764 | 4 | 0.25 | 0.0 | 0.08 |
+| heur+manual | hybrid-e5-large@0.86+mf-sum | 0.717 [0.6, 0.833] | 0.833 | 0.772 | 4 | 0.25 | 0.0 | 0.11 |
+| heur+manual | hybrid-minilm@0.5 | 0.583 [0.467, 0.7] | 0.750 | 0.676 | 0 | 0.833 | 0.0 | 0.18 |
+| heur+manual | hybrid-minilm@0.5+mf-sum | 0.583 [0.467, 0.7] | 0.767 | 0.674 | 0 | 0.833 | 0.0 | 0.2 |
+| heur+manual | hybrid-minilm@0.6 | 0.567 [0.45, 0.684] | 0.750 | 0.667 | 0 | 0.667 | 0.0 | 0.11 |
+| heur+manual | hybrid-minilm@0.6+mf-sum | 0.567 [0.45, 0.7] | 0.767 | 0.666 | 0 | 0.667 | 0.0 | 0.16 |
+| heur+manual | hybrid-minilm@0.7 | 0.550 [0.433, 0.683] | 0.733 | 0.651 | 1 | 0.583 | 0.0 | 0.09 |
+| heur+manual | hybrid-minilm@0.7+mf-sum | 0.550 [0.433, 0.683] | 0.750 | 0.649 | 1 | 0.583 | 0.0 | 0.12 |
+| heur+manual | mf-max | 0.617 [0.5, 0.733] | 0.700 | 0.662 | 7 | 0.25 | 0.0 | 0.16 |
+| heur+manual | mf-req | 0.633 [0.517, 0.75] | 0.717 | 0.679 | 7 | 0.25 | 0.0 | 0.15 |
+| heur+manual | mf-sum | 0.633 [0.517, 0.75] | 0.717 | 0.679 | 7 | 0.25 | 0.0 | 0.23 |
+| heur+manual | neg | 0.617 [0.5, 0.733] | 0.717 | 0.668 | 7 | 0.25 | 0.0 | 0.06 |
+
+== heldout: 짝지은 차이 ==
+heavy - llm-v0 {'top1': '-0.033 [-0.183, +0.133]', 'mrr': '-0.044 [-0.171, +0.092]'}
+heavy - manual {'top1': '-0.250 [-0.400, -0.083]', 'mrr': '-0.220 [-0.350, -0.084]'}
+heavy - heuristic {'top1': '+0.233 [+0.100, +0.367]', 'mrr': '+0.306 [+0.183, +0.428]'}
+heur+heavy - heur+llm-v0 {'top1': '-0.050 [-0.200, +0.100]', 'mrr': '-0.067 [-0.190, +0.066]'}
+heavy-noinputs - heavy {'top1': '-0.050 [-0.150, +0.050]', 'mrr': '-0.066 [-0.159, +0.024]'}
+heavy-noverify - heavy {'top1': '-0.033 [-0.133, +0.067]', 'mrr': '+0.021 [-0.070, +0.115]'}
+heavy-nosummary - heavy {'top1': '-0.017 [-0.050, +0.000]', 'mrr': '-0.017 [-0.050, +0.000]'}
+heavy-norequest - heavy {'top1': '-0.083 [-0.183, +0.017]', 'mrr': '-0.090 [-0.173, -0.017]'}
+heavy-noaction - heavy {'top1': '-0.033 [-0.117, +0.033]', 'mrr': '-0.051 [-0.126, +0.015]'}
+heavy-noen - heavy {'top1': '+0.000 [+0.000, +0.000]', 'mrr': '+0.000 [+0.000, +0.000]'}
+heur+manual+heavy - heur+manual {'top1': '-0.017 [-0.100, +0.067]', 'mrr': '+0.005 [-0.063, +0.076]'}
+heur+heavy: mf-sum - base {'top1': '+0.067 [+0.000, +0.150]', 'mrr': '+0.052 [-0.003, +0.115]'}
+heur+llm-v0: mf-sum - base {'top1': '+0.017 [-0.033, +0.083]'}
+heur+heavy: mf-req - base {'top1': '+0.050 [-0.017, +0.117]', 'mrr': '+0.043 [-0.010, +0.101]'}
+heur+llm-v0: mf-req - base {'top1': '+0.000 [+0.000, +0.000]'}
+heur+heavy: mf-max - base {'top1': '+0.000 [-0.067, +0.067]', 'mrr': '+0.004 [-0.035, +0.042]'}
+heur+llm-v0: mf-max - base {'top1': '+0.000 [+0.000, +0.000]'}
+heur+heavy: neg - base {'top1': '-0.050 [-0.117, +0.000]', 'mrr': '-0.050 [-0.117, +0.000]'}
+heur+llm-v0: neg - base {'top1': '+0.000 [+0.000, +0.000]'}
+heur+heavy: dense-minilm@0.5 - base {'top1': '+0.000 [-0.133, +0.133]', 'mrr': '-0.032 [-0.160, +0.090]'}
+heur+llm-v0: dense-minilm@0.5 - base {'top1': '-0.167 [-0.317, -0.033]'}
+heur+heavy: hybrid-minilm@0.5 - base {'top1': '-0.033 [-0.150, +0.083]', 'mrr': '+0.010 [-0.076, +0.095]'}
+heur+llm-v0: hybrid-minilm@0.5 - base {'top1': '+0.000 [-0.083, +0.100]'}
+heur+heavy: hybrid-minilm@0.5+mf-sum - base {'top1': '+0.017 [-0.100, +0.150]', 'mrr': '+0.033 [-0.056, +0.129]'}
+heur+llm-v0: hybrid-minilm@0.5+mf-sum - base {'top1': '-0.017 [-0.117, +0.083]'}
+heur+heavy: dense-minilm@0.6 - base {'top1': '-0.017 [-0.150, +0.117]', 'mrr': '-0.049 [-0.176, +0.065]'}
+heur+llm-v0: dense-minilm@0.6 - base {'top1': '-0.167 [-0.317, -0.033]'}
+heur+heavy: hybrid-minilm@0.6 - base {'top1': '-0.033 [-0.150, +0.067]', 'mrr': '-0.002 [-0.078, +0.071]'}
+heur+llm-v0: hybrid-minilm@0.6 - base {'top1': '+0.000 [-0.083, +0.100]'}
+heur+heavy: hybrid-minilm@0.6+mf-sum - base {'top1': '+0.017 [-0.083, +0.133]', 'mrr': '+0.020 [-0.062, +0.105]'}
+heur+llm-v0: hybrid-minilm@0.6+mf-sum - base {'top1': '-0.017 [-0.117, +0.083]'}
+heur+heavy: dense-minilm@0.7 - base {'top1': '-0.017 [-0.150, +0.117]', 'mrr': '-0.049 [-0.176, +0.065]'}
+heur+llm-v0: dense-minilm@0.7 - base {'top1': '-0.167 [-0.317, -0.033]'}
+heur+heavy: hybrid-minilm@0.7 - base {'top1': '-0.017 [-0.117, +0.083]', 'mrr': '+0.003 [-0.072, +0.076]'}
+heur+llm-v0: hybrid-minilm@0.7 - base {'top1': '+0.017 [-0.067, +0.100]'}
+heur+heavy: hybrid-minilm@0.7+mf-sum - base {'top1': '+0.033 [-0.067, +0.133]', 'mrr': '+0.028 [-0.051, +0.112]'}
+heur+llm-v0: hybrid-minilm@0.7+mf-sum - base {'top1': '+0.000 [-0.083, +0.100]'}
+heur+heavy: dense-e5-large@0.8 - base {'top1': '+0.233 [+0.117, +0.367]', 'mrr': '+0.243 [+0.153, +0.342]'}
+heur+llm-v0: dense-e5-large@0.8 - base {'top1': '+0.200 [+0.067, +0.333]'}
+heur+heavy: hybrid-e5-large@0.8 - base {'top1': '+0.117 [+0.050, +0.200]', 'mrr': '+0.136 [+0.078, +0.206]'}
+heur+llm-v0: hybrid-e5-large@0.8 - base {'top1': '+0.150 [+0.067, +0.250]'}
+heur+heavy: hybrid-e5-large@0.8+mf-sum - base {'top1': '+0.167 [+0.083, +0.267]', 'mrr': '+0.156 [+0.083, +0.241]'}
+heur+llm-v0: hybrid-e5-large@0.8+mf-sum - base {'top1': '+0.167 [+0.083, +0.267]'}
+heur+heavy: dense-e5-large@0.83 - base {'top1': '+0.200 [+0.083, +0.317]', 'mrr': '+0.209 [+0.121, +0.298]'}
+heur+llm-v0: dense-e5-large@0.83 - base {'top1': '+0.183 [+0.066, +0.317]'}
+heur+heavy: hybrid-e5-large@0.83 - base {'top1': '+0.100 [+0.033, +0.183]', 'mrr': '+0.125 [+0.073, +0.186]'}
+heur+llm-v0: hybrid-e5-large@0.83 - base {'top1': '+0.150 [+0.067, +0.250]'}
+heur+heavy: hybrid-e5-large@0.83+mf-sum - base {'top1': '+0.133 [+0.050, +0.233]', 'mrr': '+0.138 [+0.074, +0.210]'}
+heur+llm-v0: hybrid-e5-large@0.83+mf-sum - base {'top1': '+0.167 [+0.083, +0.267]'}
+heur+heavy: dense-e5-large@0.86 - base {'top1': '+0.117 [+0.000, +0.233]', 'mrr': '+0.047 [-0.065, +0.159]'}
+heur+llm-v0: dense-e5-large@0.86 - base {'top1': '+0.000 [-0.133, +0.133]'}
+heur+heavy: hybrid-e5-large@0.86 - base {'top1': '+0.117 [+0.033, +0.200]', 'mrr': '+0.103 [+0.050, +0.164]'}
+heur+llm-v0: hybrid-e5-large@0.86 - base {'top1': '+0.083 [+0.017, +0.167]'}
+heur+heavy: hybrid-e5-large@0.86+mf-sum - base {'top1': '+0.150 [+0.050, +0.250]', 'mrr': '+0.126 [+0.058, +0.204]'}
+heur+llm-v0: hybrid-e5-large@0.86+mf-sum - base {'top1': '+0.100 [+0.033, +0.183]'}
+heur+heavy: rerank-reject - base {'top1': '+0.050 [-0.050, +0.150]', 'mrr': '+0.019 [-0.052, +0.085]'}
+heur+llm-v0: rerank-reject - base {'top1': '+0.033 [-0.083, +0.150]'}
+heur+heavy: rerank-reject-v1 - base {'top1': '+0.117 [+0.017, +0.217]', 'mrr': '+0.051 [-0.031, +0.131]'}
+heur+llm-v0: rerank-reject-v1 - base {'top1': '+0.000 [-0.117, +0.117]'}
+heur+heavy: global - base {'top1': '+0.200 [+0.050, +0.350]', 'mrr': '+0.180 [+0.047, +0.312]'}
+heur+llm-v0: global - base {'top1': '+0.017 [-0.117, +0.167]'}

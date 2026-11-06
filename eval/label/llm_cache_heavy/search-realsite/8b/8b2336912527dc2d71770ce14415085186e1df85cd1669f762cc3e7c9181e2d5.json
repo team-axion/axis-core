@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: How does the UK government work?\n후보:\n1. What the app does (화면: Download the GOV.UK app; 맞은 말: What the app does)\n2. 혜택, 세금 및 고용 관련 다음 단계로 가주세요 (화면: Cost of living support: Overview; 맞은 말: Next : Benefits, tax and work)\n3. 영국 정부 앱 목록을 보고 싶습니다 (화면: Download the GOV.UK app; 맞은 말: Other UK government apps)\n4. Benefits and financial support if you're looking for work (화면: Find a job; 맞은 말: Benefits and financial support if you're looking for work)\n5. Department for Work and Pensions Works with 14 agencies and public bodies (화면: Departments, agencies and public bodies; 맞은 말: Department for Work and Pensions Works with 14 agencies and public bodies)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 0}",
+ "latency_ms": 200.7,
+ "tokens_in": 285,
+ "tokens_out": 7
+}

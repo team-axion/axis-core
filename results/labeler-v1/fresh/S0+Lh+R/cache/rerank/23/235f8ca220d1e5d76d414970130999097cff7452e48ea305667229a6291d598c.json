@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: M. Hale이 쓴책 보고싶어\n후보:\n1. 예약 도서 상세 보기 (화면: Hold: The Night Train · Riverside Public Library; 맞은 말: 이 책 대출 취소할 수 있어?)\n2. 구독 신청해줘 (화면: Home · Riverside Public Library; 맞은 말: 이 사이트 구독 신청)\n3. 책이 어느 지점에 있는지 보기 (화면: The Quiet River · Riverside Public Library; 맞은 말: 이 소설의 현재 상태 알려줘.)\n4. 책 서평 보기 (화면: The Quiet River · Riverside Public Library; 맞은 말: 이 책에 대한 리뷰를 좀 보여줘)\n5. 책 상세 정보 보기 (화면: The Quiet River · Riverside Public Library; 맞은 말: 이 책에 대한 내용 확인하고 싶어요)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 0}",
+ "latency_ms": 286.3,
+ "tokens_in": 265,
+ "tokens_out": 7
+}

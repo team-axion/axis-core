@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 화면 하나의 사실(제목, 경로, 본문 발췌, 폼 칸, 구역별 요소)을 보고, 사용자가 이 화면을 찾아오게 만드는 말을 만든다.\n출력은 JSON 하나만:\n{\"summary\": [\"이 화면이 무엇을 하는 곳인지 중립적인 한국어 1-2문장\"],\n \"requests\": [\"이 화면에 와야 해결되는 한국어 사용자 요청 6-10개\"],\n \"en\": [\"같은 뜻의 짧은 영어 요청 1-2개\"],\n \"negatives\": [\"이 화면과 비슷해 보이지만 이 화면에서는 못 하는 요청 2-3개\"]}\n규칙:\n- requests는 진짜 사용자가 도움창에 칠 말. 서로 다른 말투로 섞어: 구어체(\"~좀 보여줘\"), 격식체(\"~하고 싶습니다\"), 오타 하나 섞인 말, 다른 낱말(동의어), 영어 낱말 섞기, 문제 상황으로 돌려 말하기(예: \"휠체어로 들어갈 수 있어?\", \"카드를 잃어버렸어\").\n- 이 화면이 직접 해결하는 일만. 모든 화면에 있는 머리글/바닥글/메뉴 링크(로그인, 고객센터, 쿠키 등)는 이 화면이 그 기능 자체일 때만 쓴다.\n- 특정 번호, 날짜, 사람 이름, 상품/글 하나의 이름(목록의 예시 값)은 쓰지 마. \"주문 2021\" 대신 \"주문 상세\".\n- 사실에 없는 기능을 지어내지 마. 열린 창/펼친 메뉴/선택된 탭이 있으면 그 상태에서 하는 일을 쓴다.\n- 문장 2-60자, summary/requests/negatives는 한국어, en은 영어.\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: About\nURL 패턴: /about\n열린 UI: 없음\n요소(역할:이름 → 도착 화면):\n- link:Mini Admin → Dashboard\n- searchbox:Search orders → (같은 화면)\n- link:Settings → Settings\n- link:Help → Help\n- link:Dashboard → Dashboard\n- link:Orders → Orders\n- button:Search → Results for widget\n- link:About → (같은 화면)\n- link:Search → Search\n- link:Docs → (사이트 밖)\n- link:Status page → (사이트 밖)\n- button:Account → (안 가 봄)"
+  }
+ ],
+ "max_tokens": 700,
+ "text": "{\n  \"summary\": \"이 화면은 서비스의 소개, 회사 정보, 그리고 관리자나 설정으로 이동할 수 있는 메인 내비게이션 역할을 합니다.\",\n  \"requests\": [\n    \"회사에 대해 좀 더 알고 싶습니다.\",\n    \"이 사이트의 배경 스토리를 들려주세요.\",\n    \"팀원 이름이나 연락처를 알려줘.\",\n    \"서비스의 비전과 미션이 궁금한데.\",\n    \"회사 설립 연도와 대표자를 찾아줘.\",\n    \"이 플랫폼이 왜 필요한지 설명해줘.\",\n    \"서비스의 주요 기능과 장점을 소개해줘.\",\n    \"회사에 대한 자세한 정보를 원해.\",\n    \"서비스의 역사나 발전 과정을 알려줘.\",\n    \"팀 구성원들의 프로필을 보여줘.\"\n  ],\n  \"en\": [\n    \"Tell me about the company.\",\n    \"What is the service's mission?\"\n  ],\n  \"negatives\": [\n    \"내 주문 상태를 확인하고 싶습니다.\",\n    \"계정을 로그인하고 싶어요.\",\n    \"내 설정을 변경하고 싶습니다.\"\n  ]\n}",
+ "latency_ms": 4385.4,
+ "tokens_in": 529,
+ "tokens_out": 240
+}

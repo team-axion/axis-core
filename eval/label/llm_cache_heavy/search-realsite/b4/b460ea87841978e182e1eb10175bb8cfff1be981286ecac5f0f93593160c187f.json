@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: I want to check my State Pension forecast\n후보:\n1. 내 연금 예상 수령액 확인하기 (화면: Check your State Pension forecast; 맞은 말: Check your State Pension forecast 보기)\n2. 국가가 정한 퇴직 나이 확인하기 (화면: Check your State Pension age; 맞은 말: Check your State Pension age 보기)\n3. 정부 서비스 찾기 (화면: Welcome to GOV.UK; 맞은 말: Check my state pension age)\n4. 연금 수령 가능 나이 알아보고 싶어 (화면: Check your State Pension forecast; 맞은 말: State Pension age)\n5. 현재 보는 페이지 정보 확인하기 (화면: Check your State Pension forecast; 맞은 말: You are currently viewing: Find out how much State Pension you could get (your forecast))"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 1}",
+ "latency_ms": 194.5,
+ "tokens_in": 267,
+ "tokens_out": 7
+}

@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 미국 비자 인터뷰 예약\n후보:\n1. 영국 비자 신청하는 법 좀 알려줘 (화면: eVisas: access and use your online immigration status: What an eVisa is; 맞은 말: 영국 비자 신청하는 법 좀 알려줘)\n2. 영국 비자 및 이민 상태 (eVisa) 에 대한 기본 개념과 정의, 그리고 온라인으로 상태를 확인하는 방법을 안내하는 정보 페이지입니다. (화면: eVisas: access and use your online immigration status: What an eVisa is; 맞은 말: 영국 비자 신청 절차가 궁금합니다.)\n3. 영국 입국 시 비자가 필요한지 확인하고 싶어 (화면: eVisas: access and use your online immigration status: What an eVisa is; 맞은 말: 영국 입국 비자 필요 여부 체크해줘)\n4. 어떤 경우엔 비자 신청이 안 되는 거야? (화면: eVisas: access and use your online immigration status: What an eVisa is; 맞은 말: 비자 신청 면제되는 경우가 뭐야?)\n5. 영국 정부 서비스와 정보를 검색하거나, 특정 부처나 서비스(연금, 세금, 이민 등)로 바로 이동할 수 있는 GOV.UK 메인 페이지입니다. (화면: Welcome to GOV.UK; 맞은 말: 영국 비자 상태 확인 페이지로 가줘)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 0}",
+ "latency_ms": 232.3,
+ "tokens_in": 388,
+ "tokens_out": 7
+}

@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 화면 하나의 사실(제목, 경로, 본문 발췌, 폼 칸, 구역별 요소)을 보고, 사용자가 이 화면을 찾아오게 만드는 말을 만든다.\n출력은 JSON 하나만:\n{\"summary\": [\"이 화면이 무엇을 하는 곳인지 중립적인 한국어 1-2문장\"],\n \"requests\": [\"이 화면에 와야 해결되는 한국어 사용자 요청 6-10개\"],\n \"en\": [\"같은 뜻의 짧은 영어 요청 1-2개\"],\n \"negatives\": [\"이 화면과 비슷해 보이지만 이 화면에서는 못 하는 요청 2-3개\"]}\n규칙:\n- requests는 진짜 사용자가 도움창에 칠 말. 서로 다른 말투로 섞어: 구어체(\"~좀 보여줘\"), 격식체(\"~하고 싶습니다\"), 오타 하나 섞인 말, 다른 낱말(동의어), 영어 낱말 섞기, 문제 상황으로 돌려 말하기(예: \"휠체어로 들어갈 수 있어?\", \"카드를 잃어버렸어\").\n- 이 화면이 직접 해결하는 일만. 모든 화면에 있는 머리글/바닥글/메뉴 링크(로그인, 고객센터, 쿠키 등)는 이 화면이 그 기능 자체일 때만 쓴다.\n- 특정 번호, 날짜, 사람 이름, 상품/글 하나의 이름(목록의 예시 값)은 쓰지 마. \"주문 2021\" 대신 \"주문 상세\".\n- 사실에 없는 기능을 지어내지 마. 열린 창/펼친 메뉴/선택된 탭이 있으면 그 상태에서 하는 일을 쓴다.\n- 문장 2-60자, summary/requests/negatives는 한국어, en은 영어.\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: About Us\nURL 패턴: /pages/about-us\n열린 UI: 없음\n폼 칸: Search\n본문 발췌: This is a demo site created for an awesome new way to make your Shopify site social. Sauce allows you to let customers to share what they purchase to their friends, and s ee what their friends have purchased or \"wanted\" on your store\n[메뉴] 요소(역할:이름 → 도착 화면):\n- link:About Us → (같은 화면)\n- link:Blog → News\n- link:Wish list → (같은 화면)\n- link:Home → Sauce Demo\n- link:Catalog → Products\n- link:Refer a friend → (같은 화면)\n[머리글] 요소(역할:이름 → 도착 화면):\n- link:Log In → Account\n- link:My Cart (0) → (같은 화면)\n- link:Sauce Demo → Sauce Demo\n- textbox:Search → (같은 화면)\n- link:Check Out → (안 눌러 봄: 위험)\n[바닥글] 요소(역할:이름 → 도착 화면):\n- link:Search → Search\n- link:Sauce → (사이트 밖)\n- link:Shopping Cart by Shopify → (사이트 밖)"
+  }
+ ],
+ "max_tokens": 700,
+ "text": "{\n  \"summary\": \"이 화면은 사용자가 친구에게 구매 내역을 공유하거나 친구들의 구매 내역을 확인하는 데모 사이트의 소개 페이지입니다.\",\n  \"requests\": [\n    \"이 사이트가 뭐하는 곳인지 좀 알려줘\",\n    \"친구들이 샀던 물건들을 볼 수 있는 곳이에요\",\n    \"내 구매 내역을 친구들에게 공유하는 법을 알려줘요\",\n    \"검색창이 있는데 여기서 뭐 검색할 수 있어?\",\n    \"이 사이트는 실제로 쓸 수 있는 건가요?\",\n    \"친구 추천 기능을 여기서 할 수 있어?\",\n    \"내 장바구니가 비어있는데 왜 그래?\",\n    \"로그인 안 하고도 내 구매 내역은 볼 수 있어?\",\n    \"이 사이트는 Shopify 로 만든 거야?\",\n    \"친구에게 링크를 보내면 뭐가 생기지?\"\n  ],\n  \"en\": [\n    \"What is this site about?\",\n    \"How can I share my purchases with friends?\"\n  ],\n  \"negatives\": [\n    \"내 주문 내역을 취소하고 싶어요\",\n    \"결제하기 버튼을 눌러서 주문하고 싶어요\",\n    \"로그인해서 내 계정 설정을 바꾸고 싶어요\"\n  ]\n}",
+ "latency_ms": 4603.7,
+ "tokens_in": 667,
+ "tokens_out": 271
+}

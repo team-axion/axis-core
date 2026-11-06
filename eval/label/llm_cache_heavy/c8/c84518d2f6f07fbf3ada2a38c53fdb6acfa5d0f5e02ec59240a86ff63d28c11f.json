@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 아래 화면을 찾는 한국어 사용자 요청을 만들었는데, 일부가 다른 화면과 헷갈려서 검색이 이 화면을 못 찾았다.\n그 요청들을 대신할 새 요청을 같은 개수만큼 만들어. 이 화면에만 있는 낱말(제목, 본문, 요소 이름에서)을 하나 이상 넣고, 말투는 다양하게.\n특정 번호/날짜/이름 같은 예시 값은 쓰지 마. 사실에 없는 기능을 지어내지 마. 문장 2-60자.\n출력은 JSON 하나만: {\"requests\": [\"...\"]}\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Home · Riverside Public Library\nURL 패턴: /\n열린 UI: 없음\n제목들: Welcome to Riverside Public Library | Featured books | Coming up\n폼 칸: Search books, movies and more, Email\n본문 발췌: The Quiet River The Lost Garden Toddler Story Time Resume Workshop Teen Game Night\n[본문] 요소(역할:이름 → 도착 화면):\n- link:<목록 항목> → The Quiet River · Riverside Public Library\n- link:See all events → Events · Riverside Public Library\n- link:<목록 항목> → Toddler Story Time · Riverside Public Library\n[머리글] 요소(역할:이름 → 도착 화면):\n- link:My account → My account · Riverside Public Library\n- link:Riverside Public Library → (같은 화면)\n- button:Events → Home · Riverside Public Library (펼친 것 button:Events)\n- button:Discover → Home · Riverside Public Library (펼친 것 button:Discover)\n- button:Visit → Home · Riverside Public Library (펼친 것 button:Visit)\n[바닥글] 요소(역할:이름 → 도착 화면):\n- textbox:Email → (같은 화면)\n- link:Privacy → Privacy · Riverside Public Library\n- link:Accessibility → Accessibility · Riverside Public Library\n- link:Careers → (사이트 밖)\n- button:Subscribe → (안 눌러 봄: 위험)\n\n헷갈린 요청:\n- 내일 오후 2 시에 있는 어린이 스토리 타임 시간표 좀 보여줘 (→ 'Events · Riverside Public Library' 화면으로 검색됨)\n- 새로 나온 책 목록을 좀 보여줘 (→ 'New arrivals · Riverside Public Library' 화면으로 검색됨)\n- 어린 아이들을 위한 프로그램은 뭐가 있니? (→ 'Toddler Story Time · Riverside Public Library' 화면으로 검색됨)\n- 이 사이트에서 개인 정보 보호 정책은 어디에 나와? (→ 'Privacy · Riverside Public Library' 화면으로 검색됨)\n- 휠체어로 도서관 건물에 들어갈 수 있어? (→ 'Accessibility · Riverside Public Library' 화면으로 검색됨)\n새 요청 5개를 만들어."
+  }
+ ],
+ "max_tokens": 260,
+ "text": "{\"requests\": [\"The Quiet River 책 정보 좀 알려줘\", \"Discover 메뉴에서 추천하는 책이 뭐가 있니?\", \"Resume Workshop 프로그램은 언제 진행해?\", \"Visit 메뉴로 도서관 위치를 확인하고 싶어\", \"Subscribe 버튼으로 뉴스레터 구독할 수 있어?\"]}",
+ "latency_ms": 1303.2,
+ "tokens_in": 617,
+ "tokens_out": 60
+}

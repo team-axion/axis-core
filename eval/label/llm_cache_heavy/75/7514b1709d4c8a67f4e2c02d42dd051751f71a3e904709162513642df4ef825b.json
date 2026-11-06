@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 화면 하나의 사실(제목, 경로, 본문 발췌, 폼 칸, 구역별 요소)을 보고, 사용자가 이 화면을 찾아오게 만드는 말을 만든다.\n출력은 JSON 하나만:\n{\"summary\": [\"이 화면이 무엇을 하는 곳인지 중립적인 한국어 1-2문장\"],\n \"requests\": [\"이 화면에 와야 해결되는 한국어 사용자 요청 6-10개\"],\n \"en\": [\"같은 뜻의 짧은 영어 요청 1-2개\"],\n \"negatives\": [\"이 화면과 비슷해 보이지만 이 화면에서는 못 하는 요청 2-3개\"]}\n규칙:\n- requests는 진짜 사용자가 도움창에 칠 말. 서로 다른 말투로 섞어: 구어체(\"~좀 보여줘\"), 격식체(\"~하고 싶습니다\"), 오타 하나 섞인 말, 다른 낱말(동의어), 영어 낱말 섞기, 문제 상황으로 돌려 말하기(예: \"휠체어로 들어갈 수 있어?\", \"카드를 잃어버렸어\").\n- 이 화면이 직접 해결하는 일만. 모든 화면에 있는 머리글/바닥글/메뉴 링크(로그인, 고객센터, 쿠키 등)는 이 화면이 그 기능 자체일 때만 쓴다.\n- 특정 번호, 날짜, 사람 이름, 상품/글 하나의 이름(목록의 예시 값)은 쓰지 마. \"주문 2021\" 대신 \"주문 상세\".\n- 사실에 없는 기능을 지어내지 마. 열린 창/펼친 메뉴/선택된 탭이 있으면 그 상태에서 하는 일을 쓴다.\n- 문장 2-60자, summary/requests/negatives는 한국어, en은 영어.\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Cookies on GOV.UK\nURL 패턴: /help/*\n열린 UI: 없음\n경로: Home\n제목들: Success | Your cookie settings were saved | Cookies on GOV.UK | Cookie settings | Cookies that measure website use | Cookies that help with our communications and marketing | Cookies that remember your settings | Strictly necessary cookies\n폼 칸: Do you allow cookies that measure website use?, Use cookies that measure my website use, Do not use cookies that measure my website use, Do you allow cookies that help with communications and marke, Use cookies that help with communications and marketing, Do not use cookies that help with communications and marketi, Do you allow cookies that remember your settings?, Use cookies that remember my settings on the site, Do not use cookies that remember my settings on the site\n본문 발췌: Government services may set additional cookies and, if so, will have their own cookie policy and banner Go back to the page you were looking at Cookies are files saved on your phone, tablet or computer when you visit a website We use cookies to collect and store information about how you use the GOV.UK website and government digital services, such as the pages you visit. 'Government digital services' means any page with service.gov.uk in the URL \n[본문] 요소(역할:이름 → 도착 화면):\n- button:No this page is not useful → (안 가 봄)\n- button:Save changes → (안 가 봄)\n- button:Report a problem with this page → (안 가 봄)\n- button:Yes this page is useful → (안 가 봄)\n- link:read our detailed cookie information → (안 가 봄)\n[메뉴] 요소(역할:이름 → 도착 화면):\n- link:Home → (안 가 봄)\n[머리글] 요소(역할:이름 → 도착 화면):\n- link:Go to the GOV.UK homepage → Welcome to GOV.UK\n- button:Show search menu → (안 가 봄)\n- button:Show navigation menu → (안 가 봄)\n[바닥글] 요소(역할:이름 → 도착 화면):\n- link:Open Government Licence v3.0 → (사이트 밖)\n- link:Get involved → (안 가 봄)\n- link:Departments → (안 가 봄)\n- link:<목록 항목> → (안 가 봄)\n- link:Government Digital Service → (안 가 봄)"
+  }
+ ],
+ "max_tokens": 700,
+ "text": "{\n  \"summary\": \"이 화면은 GOV.UK 웹사이트의 쿠키 사용 설정을 확인하고, 분석/마케팅/기억용 쿠키의 허용 여부를 선택하여 저장하는 곳입니다.\",\n  \"requests\": [\n    \"쿠키 설정을 저장하고 싶습니다.\",\n    \"웹사이트 사용 분석용 쿠키를 허용해 줘.\",\n    \"마케팅 쿠키는 사용하지 않겠습니다.\",\n    \"내 설정을 기억하는 쿠키를 끄고 싶어요.\",\n    \"모든 쿠키를 차단하는 방법은?\",\n    \"쿠키 설정을 변경하고 저장할 수 있어?\",\n    \"분석 쿠키는 왜 필요한 거야?\",\n    \"마케팅 쿠키를 허용하지 않고 설정을 저장하고 싶어.\",\n    \"내 브라우저에서 내 설정을 기억하지 않게 해줘.\",\n    \"쿠키 정책 페이지로 넘어가서 직접 설정하고 싶어.\"\n  ],\n  \"en\": [\n    \"Save my cookie preferences.\",\n    \"Disable marketing and tracking cookies.\"\n  ],\n  \"negatives\": [\n    \"쿠키를 완전히 삭제하고 싶어요.\",\n    \"이 사이트의 모든 쿠키를 차단하는 방법은?\",\n    \"쿠키 정책 페이지로 이동하고 싶어.\"\n  ]\n}",
+ "latency_ms": 4801.2,
+ "tokens_in": 921,
+ "tokens_out": 287
+}

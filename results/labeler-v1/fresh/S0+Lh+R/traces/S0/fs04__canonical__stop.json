@@ -1,0 +1,120 @@
+{
+ "task": "fs04",
+ "site": "saesol-gov",
+ "split": "fresh",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "canonical",
+ "request": "안 쓰는 소파를 버리려는데 어디서 신고해?",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 3,
+ "turns": 4,
+ "highlights": 3,
+ "wrong_highlights": 0,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 600.8,
+ "turn_ms": [
+  360.5,
+  181.7,
+  349.5
+ ],
+ "llm_calls": 1,
+ "llm_errors": 0,
+ "prompt_tokens": 268,
+ "completion_tokens": 7,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 600.8,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "guide",
+     "pos": "0",
+     "n": "3",
+     "hl": "1",
+     "rect": "99,43,66,22",
+     "href": "http://127.0.0.1:61382/",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 282.9,
+     "tokens_in": 268,
+     "tokens_out": 7,
+     "cached": 0,
+     "errors": 0
+    }
+   },
+   "el": {
+    "role": "button",
+    "name": "생활 정보"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 172.5,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "생활 쓰레기 배출"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/life/waste",
+   "note": "",
+   "el": {
+    "role": "tab",
+    "name": "대형 폐기물"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 169.8,
+   "url": "/life/waste",
+   "note": ""
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/life/waste"
+  ]
+ ],
+ "wall_s": 2.29
+}

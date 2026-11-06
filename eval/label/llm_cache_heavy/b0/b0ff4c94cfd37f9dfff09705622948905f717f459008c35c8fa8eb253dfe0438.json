@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 화면 하나의 사실(제목, 경로, 본문 발췌, 폼 칸, 구역별 요소)을 보고, 사용자가 이 화면을 찾아오게 만드는 말을 만든다.\n출력은 JSON 하나만:\n{\"summary\": [\"이 화면이 무엇을 하는 곳인지 중립적인 한국어 1-2문장\"],\n \"requests\": [\"이 화면에 와야 해결되는 한국어 사용자 요청 6-10개\"],\n \"en\": [\"같은 뜻의 짧은 영어 요청 1-2개\"],\n \"negatives\": [\"이 화면과 비슷해 보이지만 이 화면에서는 못 하는 요청 2-3개\"]}\n규칙:\n- requests는 진짜 사용자가 도움창에 칠 말. 서로 다른 말투로 섞어: 구어체(\"~좀 보여줘\"), 격식체(\"~하고 싶습니다\"), 오타 하나 섞인 말, 다른 낱말(동의어), 영어 낱말 섞기, 문제 상황으로 돌려 말하기(예: \"휠체어로 들어갈 수 있어?\", \"카드를 잃어버렸어\").\n- 이 화면이 직접 해결하는 일만. 모든 화면에 있는 머리글/바닥글/메뉴 링크(로그인, 고객센터, 쿠키 등)는 이 화면이 그 기능 자체일 때만 쓴다.\n- 특정 번호, 날짜, 사람 이름, 상품/글 하나의 이름(목록의 예시 값)은 쓰지 마. \"주문 2021\" 대신 \"주문 상세\".\n- 사실에 없는 기능을 지어내지 마. 열린 창/펼친 메뉴/선택된 탭이 있으면 그 상태에서 하는 일을 쓴다.\n- 문장 2-60자, summary/requests/negatives는 한국어, en은 영어.\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Check your State Pension forecast\nURL 패턴: /check-state-pension\n열린 UI: 펼친 것 button:Check how much pension you could get , Hide This Section\n요소(역할:이름 → 도착 화면):\n- link:View cookies → Cookies on GOV.UK\n- link:Go to the GOV.UK homepage → Welcome to GOV.UK\n- link:<목록 항목> → HMRC online services: sign in or set up an account: Sign in or set up an account\n- button:No this page is not useful → (안 가 봄)\n- button:Show navigation menu → (안 가 봄)\n- link:Find out if you’ll pay tax on your pension → (안 눌러 봄: 위험)\n- link:State Pension age → (안 가 봄)\n- link:<목록 항목> → (안 가 봄)\n- link:BR19 application form → (안 가 봄)\n- button:Accept additional cookies → (안 눌러 봄: 위험)\n- link:workplace pension → (안 가 봄)\n- button:Start now → (사이트 밖)\n- link:Help → (안 가 봄)\n- link:HMRC app → (안 가 봄)\n- link:Get involved → (안 가 봄)\n- link:Government Digital Service → (안 가 봄)\n- button:Check how much pension you could get , Hide This Section → (안 가 봄)\n- link:personal pension → (안 가 봄)\n- link:© Crown copyright → (사이트 밖)\n- button:Reject additional cookies → (안 눌러 봄: 위험)\n- button:Report a problem with this page → (안 가 봄)\n- link:Open Government Licence v3.0 → (사이트 밖)\n- link:Contact → (안 가 봄)\n- link:Departments → (안 가 봄)\n- button:Show search menu → (안 가 봄)"
+  }
+ ],
+ "max_tokens": 700,
+ "text": "```json\n{\n  \"summary\": \"이 화면은 사용자가 국가 연금 (State Pension) 수령액의 예상치를 확인하고, 연금 수령 시작 연령이나 세무 관련 정보를 조회할 수 있는 곳입니다.\",\n  \"requests\": [\n    \"내 연금 예상 수령액이 얼마인지 보여줘\",\n    \"연금 수령 시작 나이가 언제인지 알고 싶습니다\",\n    \"연금으로 받을 세금이 얼마나 될지 계산해 줘\",\n    \"연금 수령액 계산 좀 해줘\",\n    \"연금 관련 세금 계산기 있어?\",\n    \"내 연금 예상 금액이 궁금한데\",\n    \"연금 수령 시작 연령 알려줘\",\n    \"연금 예상 수령액 조회하고 싶습니다\",\n    \"연금 세율 계산 좀 해줘\",\n    \"연금 예상 금액 계산기 있어?\"\n  ],\n  \"en\": [\n    \"Check my state pension forecast\",\n    \"Find out my state pension age\"\n  ],\n  \"negatives\": [\n    \"개인 연금 (Personal Pension) 예상액 조회\",\n    \"직장 연금 (Workplace Pension) 정보 확인\",\n    \"세금 신고서 (BR19) 다운로드\"\n  ]\n}\n```",
+ "latency_ms": 4510.9,
+ "tokens_in": 812,
+ "tokens_out": 261
+}

@@ -1,6 +1,7 @@
 """평가용 지도 변형 만들기 (RQ1 라벨 변형 + RQ2 노이즈). 원본 지도(maps/, eval/maps/)는 읽기만 한다.
 
     python -m eval.variants llm-labels                 # 사이트마다 ls-llm-v0 세트를 더한 사본 (LLM, eval/label/llm_cache 캐시)
+    python -m eval.variants heavy-labels --sites saesol-gov,riverside-lib   # ls-heavy-v1을 더한 사본 (labeler-v1, docs/labeler-v1.md)
     python -m eval.variants noise --kind edge_drop --rate 0.25 --seed 0 [--sites mini-admin,shop-site] [--base llm]
     python -m eval.variants list
 
@@ -77,6 +78,31 @@ def make_llm_labels(sites=SITES, out: str = "llm") -> dict:
         stats[site] = {k: st[k] for k in ("states", "ok", "replies", "retries", "cache_hits", "tokens_in", "tokens_out",
                                           "labels", "by_kind")} | {"failed": st["failed"],
                                                                     "latency_ms_per_state": st["latency_ms_per_state"]}
+        print(site, stats[site], flush=True)
+    return stats
+
+
+def make_heavy_labels(sites=SITES, out: str = "heavy", with_v0: bool = False) -> dict:
+    """(labeler-v1) 사이트마다 ls-heavy-v1을 더한 사본(원본 지도의 facts/를 입력으로 씀). with_v0면 ls-llm-v0도 같이(L + Lh).
+    캐시 eval/label/llm_cache_heavy(무거운 라벨), eval/label/llm_cache(v0) — eval.label.eval_heavy와 같은 캐시."""
+    from axis.label import heavy as H
+    from axis.label import llm as L
+    from axis.label.write import write_label_set
+    from axis.llmclient import LLM
+    llm = LLM(cache_dir=ROOT / "eval" / "label" / "llm_cache_heavy", timeout=180)
+    stats = {}
+    for site in sites:
+        vdir = _copy_version(MAP_DIRS[site], SCRATCH / out / site)
+        gv = M.load_version(vdir)
+        labels, meta, st = H.run(gv, "ls-heavy-v1", llm)
+        st.pop("round0_labels")
+        if not st["ok"]:
+            raise RuntimeError(f"{site}: 무거운 라벨 0개(LLM 서버 확인)")
+        write_label_set(vdir, meta, labels)
+        if with_v0:
+            l0, m0, _ = L.run(gv, LLM_SET, LLM(cache_dir=LLM_CACHE, timeout=120), L.VARIANTS["v0"])
+            write_label_set(vdir, m0, l0)
+        stats[site] = {k: v for k, v in st.items() if k != "weak_states"} | {"weak_states": len(st["weak_states"])}
         print(site, stats[site], flush=True)
     return stats
 
@@ -204,7 +230,7 @@ def make_noise(kind: str, rate: float, seed: int, sites=SITES, base: str | None 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("cmd", choices=["llm-labels", "noise", "list"])
+    ap.add_argument("cmd", choices=["llm-labels", "heavy-labels", "noise", "list"])
     ap.add_argument("--kind", choices=KINDS)
     ap.add_argument("--rate", type=float, default=0.25)
     ap.add_argument("--seed", type=int, default=0)
@@ -214,6 +240,8 @@ def main(argv=None) -> int:
     sites = a.sites.split(",")
     if a.cmd == "llm-labels":
         make_llm_labels(sites)
+    elif a.cmd == "heavy-labels":
+        make_heavy_labels(sites)
     elif a.cmd == "noise":
         print(make_noise(a.kind, a.rate, a.seed, sites, a.base))
     else:

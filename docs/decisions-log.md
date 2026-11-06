@@ -295,6 +295,33 @@
 12. **실사이트는 축소 실행**: HAR 재생 캐시가 없어 S1+M은 기록 위 계산(fresh에서 실제 실행과 340/340 일치로 방법 확인), S0+G는 목표 고르기만. 라이브로 다시 돌리는 것은 예의 상한/시간 때문에 안 함.
 13. **복사한 캐시는 커밋 안 함**: results/wave3a/S1+M/cache, S0+L+R/cache는 이미 커밋된 fresh-v2 캐시의 그대로 사본이라 .gitignore(eval/wave3a_runs.sh가 다시 복사). S1+M-v3n 캐시는 새 응답 2개가 있어 커밋.
 
+## 2026-11-06 feat/labeler-v1 (무거운 빌드 때 라벨링: 기획자 원안 실험)
+
+설명 문서 `docs/labeler-v1.md`. 아래 1-9는 무거운 라벨을 하나도 만들기 전에 적었다(사전 등록, 이 커밋이 첫 생성 실행보다 앞섬).
+
+1. **held-out 질의 60 + 부정 12를 먼저 고정**(커밋 a64fb6f1, `eval/label/queries_heldout.jsonl`). 지도 구조(상태 url/ui/제목, 행동 role:name)만 보고 썼고 수동/LLM 라벨 문장은 안 봤다. 같은 두 지도(mini-admin d00a70, govuk-demo fab69f)라 지도 held-out은 아니다(지도 held-out은 fresh 픽스처와 실사이트가 맡음). 질의 작성자 = 에이전트 1명(사람 아님).
+2. **화면 사실은 빌더가 아니라 뒤에 채우는 사이드카**(`facts/<set>.jsonl`, `axis.label.facts`): 이 브랜치는 axis/build·observer를 안 건드리기로 해서(다른 브랜치 담당). 원래 자리는 빌드 때 관측기다. 지도 해시 밖이라 옛 지도를 바꿀 필요 없음 = 변환은 백필 명령. HTML만(JS 실행 없음), 숫자/날짜/이메일/전화/‘항목: 값’ 개인정보 문단 지움.
+3. **실사이트 facts는 라이브 익명 GET**(robots 지킴, 1.5초 간격, 403/429/봇 확인이면 멈춤): gov.uk 9 + 10(데모 지도 fab69f, 같은 사이트), data.go.kr 12, 건국대 4+3(302 세션 쿠키 고친 뒤 다시), sauce 10 = 48 로드. 차단/429 0. 지도는 10-29/11-06 크롤인데 facts는 11-06 저녁 페이지라 내용 차이가 있을 수 있다.
+4. **무거운 라벨은 커밋된 지도(maps/, eval/maps/)에 쓰지 않는다**: 서버 load_site 기본이 '라벨 세트 전부'라서, 넣으면 데모·실사이트 S0+G 재현(캐시 키)이 바뀐다. 평가는 메모리 사본과 eval/scratch 사본으로만. facts는 라벨러 입력이고 서버가 안 읽어서 커밋된 지도에 넣었다.
+5. **weak 표시는 manifest가 아니라 라벨 세트 메타 notes + `labels/<set>.report.json`**: manifest는 불변(빌드 사실)이라. 스키마 구멍으로 적음.
+6. **검증 = 자기 검색(leave-one-out)**: 요청 문장 하나를 빼고 나머지 지도(이 세트 + 제목 + 행동 이름) BM25로 검색해 자기 목표가 3위 안인가. '요약과 같은 낱말을 쓰나'(요청 전부 뺀 색인)로 하면 동의어/간접 요청(바로 그게 필요한 것)을 다 버리게 돼서 '다른 화면과 헷갈리지 않나'를 재는 쪽으로 정함. 상태 요청은 최대 2번 다시 만들기, 행동 요청은 버리기만.
+7. **임베딩 모델**: fastembed(onnxruntime, CPU) `paraphrase-multilingual-MiniLM-L12-v2`(질의 p50 6 ms)와 `multilingual-e5-large`(질의 p50 55 ms, 처음 받기 137 s, 2.2 GB) 둘 다 1초 미만이라 둘 다 잰다. torch 없음. requirements에 fastembed 추가(선택). 코사인 문턱은 dev에서만: '부정 오탐이 같은 라벨의 BM25 base보다 크지 않은 것 중 top1 최대', 없으면 가장 높은 문턱.
+8. **판정 규칙(사전 등록)**:
+   - 라벨 품질(주): held-out top1에서 heavy − llm-v0 짝 부트스트랩 95% 하한 > 0이면 "무거운 라벨이 가벼운 라벨보다 낫다". 상한 대비: heavy − manual.
+   - 끝에서 끝(주): fresh held-out에서 S0+Lh − S0+L 성공 차이의 cluster bootstrap 95% 하한 > 0이면 "실행 LLM 0회로 라벨만 무겁게 해도 안내가 좋아진다". 부: S0+Lh+R − S0+L+R, S0+Lh+G − S0+G, S0+Lh+R − S1.
+   - 실사이트: 재생 불가(HAR 없음, wave 3a와 같은 사정) → 검색 지표만. 후보 0개/1위 오답/도달 불가 후보 수를 S0+L과 비교.
+   - 절제(입력, 관점 a-d, 검증)는 held-out과 dev 둘 다 보고하고, 구간이 0을 넘는 것만 "도움/해로움"이라고 쓴다.
+9. **끝에서 끝에 쓰는 검색 설정**은 dev에서 고른다: dev에서 heur+heavy의 base 대비 top1이 가장 높은 LLM 0회 설정이 base보다 짝 차이 하한 > 0이면 그 설정으로 S0+Lh를 한 번 더 돌린다. 아니면 base만.
+
+### labeler-v1 사후 결정 (사전 등록 뒤)
+
+10. **학교 LLM 서버가 내려가서 무거운 라벨 생성은 미실행**(소유자 공지: 수업 과제, 재개 모름). LLM 단계는 `tools/run_labeler_v1_llm_stage.sh` 하나로 묶고(재개 가능, 응답 캐시, 동시 3 이하, 서버 없으면 exit 3) 문서에 '미실행' 표시. 폴링으로 기다리지 않음.
+11. **임베딩 끝에서 끝 첫 실행을 버림**: 작업자 3이 각자 e5-large를 적재/인코딩하는 동안 첫 요청이 하네스 10 s timeout에 걸려 not_found가 188/308개 나왔다(측정 오류, 시스템 성능 아님). 서버 시작 때 warm-up(`create_app`, dense 켤 때만) + onnx 스레드 2 + 작업자 1로 다시 돌림. 버린 실행은 커밋 안 함.
+12. **S0+L+E(가벼운 라벨 + e5 RRF@0.86) fresh 실행은 탐색용**: 규칙 9를 가벼운 라벨에 적용하면 'base'(dev 하한 ≤ 0)라서 채택된 설정이 아니다. held-out 라벨 표에서 유일하게 구간이 0을 넘은 검색 개선이라 끝에서 끝으로도 한 번 봤다. 헤드라인에 쓰지 않는다.
+13. **실패 25개 손 분류는 가벼운 라벨(S0+L) 것으로 먼저**: 무거운 라벨 출력이 없어서. 같은 4분류(label/retrieval/graph/widget)로 무거운 쪽 표본은 스크립트가 빈 표로 만든다.
+14. eval_heavy의 LLM 검색(rerank/global)은 heur+heavy와 heur+llm-v0에만(heur+manual + rerank는 labeler.md §3.4에 있음) — 호출 약 1/3 절약.
+15. `eval.run --search`가 `dense-<모델>@<문턱>`/`hybrid-<모델>@<문턱>`을 받고, LLM 서버 필요 여부는 rerank/rewrite/global일 때만(임베딩은 LLM 아님).
+
 ## 2026-11-06 feat/wave3c-slides (중간보고 슬라이드를 Hallmark로 다시 만듦)
 
 1. **원본을 HTML 하나로**: `slides/build.py`가 이제 python-pptx 대신 1920x1080 HTML(`slides/deck/index.html`, 표준 라이브러리만)을 만든다. 슬라이드 함수 이름(s01-s20), `F()`/`V()`, 순서와 내용 뜻은 그대로. PDF/PNG는 `slides/export.py`(playwright, print 미디어), PPTX는 `slides/make_pptx.py`. LibreOffice `render.sh`는 지움(더 안 씀), `check.py`는 PPTX 글꼴 폭 계산 대신 브라우저에서 실제 배치를 재는 검사로 바꿈.
@@ -347,7 +374,6 @@
 14. **묶음 표본 두 번째 클릭 전 예산 다시 검사**: v0.1부터 있던 동작(검사 한 번에 reach+click 두 번)이 v0.2 순서에서 상한 40을 41-42로 넘김 → 고침.
 15. **지도 디렉터리는 안 씀**: rev4 변환은 dry-run만(datago 3개 바뀜), 라이브 지도는 `results/builder-v02/live-maps/`에만, fresh v0.2 지도는 git 무시 `eval/scratch/maps/bv02/`. `maps/`, `eval/maps/`의 ACTIVE는 그대로(다른 브랜치가 maps를 다시 빌드 중).
 
-<<<<<<< HEAD
 ## 2026-11-06 feat/polish-v2 (슬라이드, 대본, 보고서 윤문 2차)
 
 자세한 기록과 문체 규칙은 `docs/polish-v2.md`.
@@ -361,7 +387,6 @@
 7. **verify_gates P3/P5 FAIL은 오탐**: "S1만" → 1만, "BM25만" → 25만, `(3)`/`v3)` → 각주, 문장 나누기 → 서법 소실. 실제 숫자/키/인용은 polish_check로 같음을 확인.
 8. **띄어쓰기 지적("LLM 에" 등)은 지금 소스와 렌더에서 재현 안 됨**: 소스 문자열, PNG, PDF 글자층에서 찾지 못했다. 고칠 것이 없었다.
 9. **이율원 확인**: 20장 계획 "unknown 폼 제출에 확인 창"과 보고서 안전 절 "held-out에서는 고친 뒤 0"이 겹침(원본부터, 내용 담당이 정할 것). 리뷰 점수는 2차 리뷰 뒤 다시 매기지 않았다.
-=======
 ## 2026-11-06 feat/widget-v2 (사이트 기술 보완: 가림, 호버, 반복, 두 층 확인 — 위젯 쪽)
 
 1. **가림 판정은 관측기 규칙 그대로**: `observer.js`에 `hitAt`(맨 위 요소가 대상/대상 안/대상을 품음/대상의 label이면 안 가림)을 빼서 `visibility()`의 `covered`와 새 `axisObserve.hitTest(el)`이 같이 쓴다. 가렸다 = **가운데 점**이 가림(관측기와 같음). 안쪽 4점은 `free`로만 낸다(보이는 쪽을 누르라는 안내는 안 함). 가린 '층' = dialog류(`LAYER_SEL`) 또는 가장 가까운 position fixed/sticky 조상. 층이 없는 평범한 겹침(형제 요소)은 우회하지 않는다(무엇을 닫으라고 할지 근거가 없음). 위젯은 대상을 `scrollIntoView({behavior:'instant'})`로 옮긴 뒤 잰다(페이지의 smooth scroll 때문에 잰 위치가 틀리지 않게).
@@ -381,4 +406,10 @@
 15. **메뉴 안 묶음 단계인데 메뉴가 닫혀 있으면 항목 고르기 대신 부모를 다시 가리킨다**: `slotItems`는 묶음 css에 맞는 보이는 항목이 없으면 같은 role/영역 링크로 물러나서(빌더 slot 규칙과 같게 둔 것) 메뉴가 닫힌 채로 새로 연 페이지에서 '가구/고객센터/이벤트'를 고르라고 했다. 공용 함수는 안 바꾸고 showStep에서만 '묶음 css에 맞는 항목 없음 + 부모를 찾을 수 있음'이면 부모로.
 16. **닫을 것 없는 고정 메뉴는 우회하지 않는다**: 건국대 재생에서 오른쪽 고정 퀵메뉴(`div.float-box`, position fixed, dialog 아님)가 탭 버튼을 가렸고, 처음 판은 'Esc 키를 눌러 보세요'를 띄워 틀린 안내가 됐다. 이제 dialog류가 아닌 고정 층이면 먼저 대상을 위/아래 끝 자리로 옮겨 다시 재고, 그래도 가리면 동의 창이거나 닫기 버튼이 있을 때만 우회, 아니면 테두리를 그대로 그리고 '일부 가려져 있어요' 안내(`data-covered`). Esc 안내는 dialog류에만.
 17. **그린 뒤에 뜬 창, 지도에만 있는 창**: data.go.kr 설문은 타이머로 테두리를 그린 뒤 떠서 그리기 때 한 번 재는 것으로는 못 잡았다 → 테두리가 있는 동안 0.3초마다 대상 가운데를 다시 잰다(hitTest 5점, 우회/고정 가림 중에는 안 잼). 또 지도는 '설문 창이 뜬 홈'만 알아서 사용자가 닫으면 lost가 됐다 → `store.locate`가 후보 0이면 그 주소 지도 화면들의 창 묶음을 하나씩 넣어 다시 맞춘다(`missing_overlays`). 실사이트 숫자는 같은 HAR에서 main 코드(base) / 옛 위젯 + 새 서버(w0) / 새 위젯(after)로 다시 돌렸다(docs/widget-v2.md §5.3).
->>>>>>> feat/widget-v2
+### labeler-v1 결과 반영 (2026-11-07)
+
+16. **LLM 단계는 `tools/run_labeler_v1_llm_stage.sh` 한 번으로 실행됨**(로그 `results/labeler-v1/llm_stage.log`). 사전 등록 판정: 라벨 품질 주 판정(held-out heavy − llm-v0 −0.033 [−0.183, +0.133])과
+    끝에서 끝 주 판정(fresh S0+Lh − S0+L −1.2%p [−5.0, +2.6]) 둘 다 "낫다고 할 수 없다"로 적는다. 규칙 9는 mf-sum을 골랐고 그대로 돌렸다(S0+Lh+mf-sum 22%).
+17. 실사이트 검색의 S0+Lh+R − S0+L+R +11.7%p [+2.3, +20.6]은 사전 등록에서 '실사이트는 검색 지표만'으로 정한 부 비교라 결론 문장에는 "검색 지표에서만, 에피소드 미확인"을 붙인다.
+18. 무거운 쪽 실패 25개도 같은 4분류로 에이전트가 채웠다(label 13, retrieval 7, graph 5, widget 0). '요약 끌개'는 분류를 하다가 붙인 이름이다(사전에 정한 유형 아님).
+19. main(e70dec6d) 병합 충돌 2곳(decisions-log, schema/CHANGELOG)은 양쪽 기록을 지우지 않고 그대로 이어 붙였다. 보안 테스트는 고치지 않았다(그대로 ALL PASS).

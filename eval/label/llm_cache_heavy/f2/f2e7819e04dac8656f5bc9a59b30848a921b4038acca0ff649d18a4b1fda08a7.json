@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 아래 화면을 찾는 한국어 사용자 요청을 만들었는데, 일부가 다른 화면과 헷갈려서 검색이 이 화면을 못 찾았다.\n그 요청들을 대신할 새 요청을 같은 개수만큼 만들어. 이 화면에만 있는 낱말(제목, 본문, 요소 이름에서)을 하나 이상 넣고, 말투는 다양하게.\n특정 번호/날짜/이름 같은 예시 값은 쓰지 마. 사실에 없는 기능을 지어내지 마. 문장 2-60자.\n출력은 JSON 하나만: {\"requests\": [\"...\"]}\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: News and communications\nURL 패턴: /search/*\n열린 UI: 없음\n경로: Home\n제목들: News and communications | Filter | results | Topic | Person | Updated\n폼 칸: Search News and communications, Topic, Subtopic, Person, Abena Oppong-Asare MP, Adam Williams, Admiral Sir Ben Key KCB CBE ADC, Admiral Sir George Zambellas KCB DSC ADC, Admiral Sir Mark Stanhope GCB OBE ADC, Admiral Sir Philip Jones KCB ADC\n본문 발췌: Skip to results Subscribe to feed results sorted by Updated (newest) Parole Board Open Management Committee meeting on December The Parole Board is inviting the public to observe its annual Open Management Committee meeting at am- pm on Thursday December Updated: November Landmark agreement between National Housing Bank and Greater Manchester Combined Authority unlocks up to £ m for new homes and regeneration A boost of up to £ m for new homes an\n[본문] 요소(역할:이름 → 도착 화면):\n- button:Yes this page is useful → (같은 화면)\n- button:No this page is not useful → (같은 화면)\n- searchbox:Search News and communications → (같은 화면)\n- combobox:Sort by → (같은 화면)\n- link:View cookies → Cookies on GOV.UK\n- button:Person → (안 가 봄)\n- link:Get emails → (안 가 봄)\n- button:Reject additional cookies → (안 눌러 봄: 위험)\n- button:Accept additional cookies → (안 눌러 봄: 위험)\n- button:Updated → (안 가 봄)\n- button:Search → (안 가 봄)\n- button:Report a problem with this page → (모름)\n- link:<목록 항목> → (안 가 봄)\n- link:Subscribe to feed → (안 눌러 봄: 위험)\n- link:Next page : 2 of 7,055 → (안 가 봄)\n- button:Topic → (안 가 봄)\n[메뉴] 요소(역할:이름 → 도착 화면):\n- link:Home → Welcome to GOV.UK\n[머리글] 요소(역할:이름 → 도착 화면):\n- link:Go to the GOV.UK homepage → Welcome to GOV.UK\n- button:Show navigation menu → (모름)\n- button:Show search menu → (모름)\n[바닥글] 요소(역할:이름 → 도착 화면):\n- link:How government works → Departments, agencies and public bodies\n- link:<목록 항목> → Help using GOV.UK - Help Pages\n- link:Get involved → Departments, agencies and public bodies\n- link:Help → Help using GOV.UK - Help Pages\n- link:Departments → Departments, agencies and public bodies\n\n헷갈린 요청:\n- Admiral Sir Ben Key KCB CBE ADC 관련 뉴스 검색해줘 (→ 'Welcome to GOV.UK' 화면으로 검색됨)\n- Greater Manchester Combined Authority 와 관련된 뉴스 좀 찾아줘 (→ 'HMRC online services: sign in or set up an account: Sign in or set up an account' 화면으로 검색됨)\n- Parole Board 의 회의 일정 알려줘 (→ 'Departments, agencies and public bodies' 화면으로 검색됨)\n- Subtopic 로 필터링된 결과만 보여줘 (→ 'Welcome to GOV.UK' 화면으로 검색됨)\n- 최근 발표된 주택 관련 뉴스 좀 보여줘 (→ 'eVisas: access and use your online immigration status: What an eVisa is' 화면으로 검색됨)\n새 요청 5개를 만들어."
+  }
+ ],
+ "max_tokens": 260,
+ "text": "{\"requests\": [\"Abena Oppong-Asare MP 의 최신 뉴스 검색해줘\", \"Admiral Sir George Zambellas KCB DSC ADC 관련 소식 찾아줘\", \"National Housing Bank 의 주택 관련 뉴스 보여줘\", \"Parole Board 의 공개 위원회 회의 일정 알려줘\", \"Topic 로 필터링된 결과만 보여줘\"]}",
+ "latency_ms": 1446.7,
+ "tokens_in": 939,
+ "tokens_out": 74
+}

@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 아래 화면을 찾는 한국어 사용자 요청을 만들었는데, 일부가 다른 화면과 헷갈려서 검색이 이 화면을 못 찾았다.\n그 요청들을 대신할 새 요청을 같은 개수만큼 만들어. 이 화면에만 있는 낱말(제목, 본문, 요소 이름에서)을 하나 이상 넣고, 말투는 다양하게.\n특정 번호/날짜/이름 같은 예시 값은 쓰지 마. 사실에 없는 기능을 지어내지 마. 문장 2-60자.\n출력은 JSON 하나만: {\"requests\": [\"...\"]}\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Dashboard\nURL 패턴: /\n열린 UI: 선택된 탭 tab:Overview\n요소(역할:이름 → 도착 화면):\n- searchbox:Search orders → (같은 화면)\n- link:<목록 항목> → Order 2021\n- tab:Overview → (같은 화면)\n- link:Find widgets → Results for widget\n- button:Search → Results for widget\n- link:About → About\n- link:Search → Search\n- link:Help → Help\n- link:Dashboard → (같은 화면)\n- link:Settings → Settings\n- link:Orders → Orders\n- tab:Activity → Dashboard (선택된 탭 tab:Activity)\n- link:Mini Admin → (같은 화면)\n- button:Open filters → Dashboard (열린 창 dialog:Filters; 선택된 탭 tab:Overview)\n- button:Account → Dashboard (열린 창 menu:Account; 펼친 것 button:Account; 선택된 탭 tab:Overview)\n- link:Docs → (사이트 밖)\n- link:Status page → (사이트 밖)\n\n헷갈린 요청:\n- widget 찾기 기능은 어디에 있는 거야? (→ 'Orders' 화면으로 검색됨)\n- 대시보드에서 활동 내역으로 전환하는 법 알려줘 (→ 'Dashboard' 화면으로 검색됨)\n- 도움말 페이지로 가는 링크를 찾아줘 (→ 'Help' 화면으로 검색됨)\n- 미니 관리자 메뉴로 바로 접속해줘 (→ 'Help' 화면으로 검색됨)\n- 오버뷰 탭에서 주문 검색창으로 이동해줘 (→ 'Dashboard' 화면으로 검색됨)\n- 위젯 찾기 링크를 클릭해서 결과 화면으로 넘어가 (→ 'Results for widget' 화면으로 검색됨)\n- 필터 설정 창을 열어줘서 조건을 바꿔볼래 (→ 'Dashboard' 화면으로 검색됨)\n새 요청 7개를 만들어."
+  }
+ ],
+ "max_tokens": 340,
+ "text": "{\"requests\": [\"주문 검색창을 통해 주문을 찾을 수 있는 방법은?\", \"오버뷰 탭에서 위젯 검색 기능을 어떻게 사용하나요?\", \"미니 관리자 메뉴에서 대시보드 내부를 관리할 수 있나요?\", \"활동 내역 탭을 통해 최근 작업 기록을 확인하는 법은?\", \"대시보드 상단에서 주문 목록을 바로 조회할 수 있나요?\", \"위젯 검색 결과 화면으로 이동하는 구체적인 경로는?\", \"오버뷰 탭에서 필터 설정 창을 열어 조건을 수정할 수 있나요?\"]}",
+ "latency_ms": 2841.1,
+ "tokens_in": 573,
+ "tokens_out": 116
+}

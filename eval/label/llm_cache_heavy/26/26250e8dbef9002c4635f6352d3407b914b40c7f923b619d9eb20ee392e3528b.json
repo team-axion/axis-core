@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 아래 화면을 찾는 한국어 사용자 요청을 만들었는데, 일부가 다른 화면과 헷갈려서 검색이 이 화면을 못 찾았다.\n그 요청들을 대신할 새 요청을 같은 개수만큼 만들어. 이 화면에만 있는 낱말(제목, 본문, 요소 이름에서)을 하나 이상 넣고, 말투는 다양하게.\n특정 번호/날짜/이름 같은 예시 값은 쓰지 마. 사실에 없는 기능을 지어내지 마. 문장 2-60자.\n출력은 JSON 하나만: {\"requests\": [\"...\"]}\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Check the MOT history of a vehicle\nURL 패턴: /check-mot-history\n열린 UI: 없음\n경로: Home > Driving and transport > Vehicle tax, MOT and insurance\n제목들: Check the MOT history of a vehicle | If you got your test in England, Scotland or Wales | Which test results you can get | If you got your test in Northern Ireland | Check a vehicle’s MOT history | This page is Part of | Explore the topic\n본문 발췌: Check the past results of a vehicle’s MOT tests, including: if it passed or failed the mileage recorded when it was tested when the next MOT is due Your MOT history may also tell you if your vehicle has been recalled for a safety reason, depending on the manufacturer. You can also check if a vehicle model, part or accessory has been recalled You’ll also be able to: download a copy of the current and previous MOT certificates see where each test w\n[본문] 요소(역할:이름 → 도착 화면):\n- link:View cookies → Cookies on GOV.UK\n- button:Yes this page is useful → (같은 화면)\n- button:No this page is not useful → (같은 화면)\n- button:Accept additional cookies → (안 눌러 봄: 위험)\n- button:Reject additional cookies → (안 눌러 봄: 위험)\n- link:check if a vehicle model, part or accessory has been recalle → (안 가 봄)\n- button:Report a problem with this page → (모름)\n- link:Tax your vehicle → (안 가 봄)\n- link:Check a used vehicle you’re buying → (안 가 봄)\n- link:Vehicle and driver data and information → (안 가 봄)\n- link:Get, view or stop MOT reminders → (안 가 봄)\n- button:Start now → (사이트 밖)\n- link:Get an annual test (MOT) for a lorry, bus or trailer: step b → (안 가 봄)\n- link:Buy a vehicle: step by step → (안 눌러 봄: 위험)\n- link:Check the MOT status of a vehicle → (안 가 봄)\n- link:Check if a vehicle is taxed → (안 가 봄)\n- link:apply for a duplicate certificate on NI Direct → (사이트 밖)\n[메뉴] 요소(역할:이름 → 도착 화면):\n- link:Home → Welcome to GOV.UK\n- link:Vehicle tax, MOT and insurance → (안 가 봄)\n- link:Driving and transport → (안 가 봄)\n[머리글] 요소(역할:이름 → 도착 화면):\n- link:Go to the GOV.UK homepage → Welcome to GOV.UK\n- button:Show navigation menu → (모름)\n- button:Show search menu → (모름)\n[바닥글] 요소(역할:이름 → 도착 화면):\n- link:<목록 항목> → Departments, agencies and public bodies\n- link:How government works → Departments, agencies and public bodies\n- link:<목록 항목> → Help using GOV.UK - Help Pages\n- link:Get involved → Departments, agencies and public bodies\n- link:Departments → Departments, agencies and public bodies\n\n헷갈린 요청:\n- 과거 MOT 인증서 복사본을 다운로드할 수 있는 곳이에요 (→ 'Download the GOV.UK app' 화면으로 검색됨)\n- 이 차가 언제 MOT 검사를 받았는지 알고 싶어 (→ 'Check the MOT history of a vehicle' 화면으로 검색됨)\n- 차량 리콜 정보가 MOT 기록에 있는지 확인하고 싶습니다 (→ 'Check the MOT history of a vehicle' 화면으로 검색됨)\n- 차량 번호로 과거 검사 결과 조회해 줘 (→ 'Tax your vehicle' 화면으로 검색됨)\n새 요청 4개를 만들어."
+  }
+ ],
+ "max_tokens": 220,
+ "text": "{\"requests\": [\"차량 MOT 기록에서 리콜 정보 확인 가능해요\", \"과거 MOT 검사 시 마일리지 기록 조회하는 법\", \"현재 및 이전 MOT 인증서 다운로드하는 곳\", \"차량 모델별 리콜 여부 MOT 기록에서 확인해\"]}",
+ "latency_ms": 1400.1,
+ "tokens_in": 976,
+ "tokens_out": 56
+}

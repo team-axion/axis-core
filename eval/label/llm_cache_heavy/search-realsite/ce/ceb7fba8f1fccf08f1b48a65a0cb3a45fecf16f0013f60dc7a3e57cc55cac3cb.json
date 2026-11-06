@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: Show me the list of government departments\n후보:\n1. 영국 정부 부처, 기관 및 공공 단체의 목록을 확인하고, 특정 부서를 검색하여 해당 기관의 역할과 연락처 정보를 찾는 페이지입니다. (화면: Departments, agencies and public bodies; 맞은 말: List all ministerial departments.)\n2. 내 운전 면허(MOT) 기록을 확인하는 곳으로 (화면: Welcome to GOV.UK; 맞은 말: Find government departments)\n3. See all government departments (화면: Departments, agencies and public bodies; 맞은 말: See all government departments)\n4. 장애인에게 주어지는 생활비 보조금이나 지원이 있는지 검색해 줘. (화면: Cost of living support: Overview; 맞은 말: List the benefits for low-income households in England.)\n5. Departments (화면: Welcome to GOV.UK; 맞은 말: Departments)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 3}",
+ "latency_ms": 202.2,
+ "tokens_in": 287,
+ "tokens_out": 7
+}

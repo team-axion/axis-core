@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: Where is the help page for using GOV.UK?\n후보:\n1. GOV.UK 웹사이트의 사용 방법, 쿠키 정책, 접근성, 개인정보 보호 및 약관 등 사이트 전반에 대한 정보를 제공하는 도움말 페이지입니다. (화면: Help using GOV.UK - Help Pages; 맞은 말: Help using GOV.UK - Help Pages 보기)\n2. Using the app (화면: Download the GOV.UK app; 맞은 말: Using the app)\n3. 내 운전 면허(MOT) 기록을 확인하는 곳으로 (화면: Welcome to GOV.UK; 맞은 말: Welcome to GOV.UK 보기)\n4. 영국 정부 서비스 GOV.UK 의 메인 검색 페이지로, 다양한 정부 서비스와 정보에 대한 검색 및 링크를 제공합니다. (화면: Welcome to GOV.UK; 맞은 말: Welcome to GOV.UK 보기)\n5. 이 화면은 GOV.UK 웹사이트의 쿠키 사용 설정을 저장하고 관리하는 곳입니다. (화면: Cookies on GOV.UK; 맞은 말: Cookies on GOV.UK 보기)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 1}",
+ "latency_ms": 225.7,
+ "tokens_in": 337,
+ "tokens_out": 7
+}

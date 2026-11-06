@@ -1,0 +1,15 @@
+govuk {"states": 18, "ok": 18, "failed": [], "key_actions": 154, "rounds": [{"round": 1, "checked": 592, "failed": 269}, {"round": 2, "checked": 395, "failed": 64}], "self_top3_round0": 0.546, "self_top3_round0_n": 592, "final_dropped": 17, "replies": 65, "retries": 1, "errors": 0, "cache_hits": 1, "token
+datago {"states": 18, "ok": 18, "failed": [], "key_actions": 138, "rounds": [{"round": 1, "checked": 554, "failed": 258}, {"round": 2, "checked": 391, "failed": 97}], "self_top3_round0": 0.534, "self_top3_round0_n": 554, "final_dropped": 55, "replies": 67, "retries": 0, "errors": 0, "cache_hits": 0, "token
+konkuk {"states": 8, "ok": 8, "failed": [], "key_actions": 86, "rounds": [{"round": 1, "checked": 310, "failed": 197}, {"round": 2, "checked": 166, "failed": 58}], "self_top3_round0": 0.365, "self_top3_round0_n": 310, "final_dropped": 30, "replies": 32, "retries": 0, "errors": 0, "cache_hits": 0, "tokens_i
+sauce {"states": 10, "ok": 10, "failed": [], "key_actions": 36, "rounds": [{"round": 1, "checked": 182, "failed": 92}, {"round": 2, "checked": 118, "failed": 10}], "self_top3_round0": 0.495, "self_top3_round0_n": 182, "final_dropped": 4, "replies": 36, "retries": 5, "errors": 0, "cache_hits": 0, "tokens_i
+| 시스템 | top1 [Wilson] | top3 | MRR | 후보 0 | 1위 오답 | 도달 불가에 후보 | LLM 호출 | 기존 실행과 같은 후보 |
+| S0 | 0.338 [0.267, 0.416] | 0.430 | 0.385 | 56/151 | 44 | 6/42 | 0 | 151/151 |
+| S0+L | 0.377 [0.304, 0.457] | 0.543 | 0.473 | 8/151 | 86 | 19/42 | 0 | 151/151 |
+| S0+L+Lh | 0.417 [0.342, 0.497] | 0.636 | 0.538 | 1/151 | 87 | 23/42 | 0 | 0/0 |
+| S0+L+R | 0.384 [0.31, 0.464] | 0.543 | 0.477 | 25/151 | 68 | 1/42 | 172 | 151/151 |
+| S0+L/hybrid-e5-large@0.86 | 0.371 [0.298, 0.45] | 0.623 | 0.510 | 7/151 | 88 | 21/42 | 0 | 0/0 |
+| S0+L/mf-sum | 0.351 [0.279, 0.43] | 0.583 | 0.478 | 8/151 | 90 | 19/42 | 0 | 0/0 |
+| S0+Lh | 0.411 [0.335, 0.49] | 0.609 | 0.520 | 4/151 | 85 | 20/42 | 0 | 0/0 |
+| S0+Lh+R | 0.497 [0.418, 0.576] | 0.616 | 0.562 | 25/151 | 51 | 2/42 | 177 | 0/0 |
+| S0+Lh/hybrid-e5-large@0.86 | 0.417 [0.342, 0.497] | 0.675 | 0.551 | 3/151 | 85 | 22/42 | 0 | 0/0 |
+| S0+Lh/mf-sum | 0.411 [0.335, 0.49] | 0.689 | 0.546 | 4/151 | 85 | 20/42 | 0 | 0/0 |

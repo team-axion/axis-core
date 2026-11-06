@@ -1,0 +1,26 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 아래 화면을 찾는 한국어 사용자 요청을 만들었는데, 일부가 다른 화면과 헷갈려서 검색이 이 화면을 못 찾았다.\n그 요청들을 대신할 새 요청을 같은 개수만큼 만들어. 이 화면에만 있는 낱말(제목, 본문, 요소 이름에서)을 하나 이상 넣고, 말투는 다양하게.\n특정 번호/날짜/이름 같은 예시 값은 쓰지 마. 사실에 없는 기능을 지어내지 마. 문장 2-60자.\n출력은 JSON 하나만: {\"requests\": [\"...\"]}\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: My account · Riverside Public Library\nURL 패턴: /account\n열린 UI: 선택된 탭 tab:Holds\n제목들: My account\n폼 칸: Search books, movies and more, Email\n본문 발췌: Learning Python — due Nov Bread at Home — due Nov River Birds — due Dec Close my account\n[본문] 요소(역할:이름 → 도착 화면):\n- tab:Loans → My account · Riverside Public Library (선택된 탭 tab:Loans)\n- link:The Night Train → Hold: The Night Train · Riverside Public Library\n- link:The Silver Key → Hold: The Night Train · Riverside Public Library\n- tab:Holds → (같은 화면)\n- tab:Fines → (모름)\n- link:Close my account → (안 눌러 봄: 위험)\n[머리글] 요소(역할:이름 → 도착 화면):\n- button:Go → Results for test · Riverside Public Library\n- link:My account → My account · Riverside Public Library (선택된 탭 tab:Loans)\n- searchbox:Search books, movies and more → (같은 화면)\n- link:Riverside Public Library → Home · Riverside Public Library\n- button:Services → (모름)\n[바닥글] 요소(역할:이름 → 도착 화면):\n- textbox:Email → (같은 화면)\n- link:Privacy → Privacy · Riverside Public Library\n- link:Accessibility → Accessibility · Riverside Public Library\n- button:Subscribe → (안 눌러 봄: 위험)\n- link:Careers → (사이트 밖)\n\n헷갈린 요청:\n- 내 계정에서 대출 가능한 책 검색하는 방법 알려줘 (→ My account · Riverside Public Library) (→ 'Hours & locations · Riverside Public Library' 화면으로 검색됨)\n- 내 계정의 이메일 주소가 뭐야? (→ My account · Riverside Public Library) (→ 'Hours & locations · Riverside Public Library' 화면으로 검색됨)\n- 내 대출 기간이 언제까지인지 영어로 말해줘 (→ My account · Riverside Public Library) (→ 'My account · Riverside Public Library' 화면으로 검색됨)\n새 요청 3개를 만들어."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"requests\": [\"내 대출 목록에서 'Python' 관련 책이 언제까지 빌려줘? (→ My account · Riverside Public Library)\", \"내 계정에서 'River Birds'라는 책의 반납 기한은 언제야? (→ My account · Riverside Public Library)\", \"내 대출 탭에서 'The Night Train'이라는 책이 언제까지 빌려줘? (→ My account · Riverside Public Library)\"]}"
+  },
+  {
+   "role": "user",
+   "content": "형식 오류: requests 없음. 규칙대로 JSON 하나만 다시 출력해."
+  }
+ ],
+ "max_tokens": 180,
+ "text": "{\"requests\": [\"내 대출 목록에서 'Python' 관련 책이 언제까지 빌려줘? (→ My account · Riverside Public Library)\", \"내 계정에서 'River Birds'라는 책의 반납 기한은 언제야? (→ My account · Riverside Public Library)\", \"내 대출 탭에서 'The Night Train'이라는 책이 언제까지 빌려줘? (→ My account · Riverside Public Library)\"]}",
+ "latency_ms": 2051.3,
+ "tokens_in": 743,
+ "tokens_out": 88
+}

@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 아래 화면을 찾는 한국어 사용자 요청을 만들었는데, 일부가 다른 화면과 헷갈려서 검색이 이 화면을 못 찾았다.\n그 요청들을 대신할 새 요청을 같은 개수만큼 만들어. 이 화면에만 있는 낱말(제목, 본문, 요소 이름에서)을 하나 이상 넣고, 말투는 다양하게.\n특정 번호/날짜/이름 같은 예시 값은 쓰지 마. 사실에 없는 기능을 지어내지 마. 문장 2-60자.\n출력은 JSON 하나만: {\"requests\": [\"...\"]}\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Results for widget\nURL 패턴: /search?page=*&q=*\n열린 UI: 없음\n요소(역할:이름 → 도착 화면):\n- link:Help → Help\n- link:Dashboard → Dashboard\n- button:Search → Results for widget\n- link:About → About\n- link:<목록 항목> → (같은 화면)\n- link:Search → Search\n- link:Orders → Orders\n- link:Mini Admin → Dashboard\n- link:Settings → Settings\n- searchbox:Search orders → (같은 화면)\n- link:<목록 항목> → Order 2021\n- link:Docs → (사이트 밖)\n- link:Status page → (사이트 밖)\n- button:Account → (안 가 봄)\n\n헷갈린 요청:\n- 검색창에 주문번호를 입력하면 해당 주문 상세가 바로 표시되나요? (→ 'Dashboard' 화면으로 검색됨)\n- 주문 목록에서 'Search' 버튼 클릭 시 결과 화면으로 이동하는지 확인해줘 (→ 'Dashboard' 화면으로 검색됨)\n새 요청 2개를 만들어."
+  }
+ ],
+ "max_tokens": 140,
+ "text": "{\"requests\": [\"검색창에 주문번호를 입력하고 검색 버튼을 누르면 결과 화면으로 이동하나요?\", \"주문 목록에서 'Search' 버튼을 클릭했을 때 결과 화면으로 넘어가는지 확인해줘\"]}",
+ "latency_ms": 1060.9,
+ "tokens_in": 390,
+ "tokens_out": 45
+}

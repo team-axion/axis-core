@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 아래 화면을 찾는 한국어 사용자 요청을 만들었는데, 일부가 다른 화면과 헷갈려서 검색이 이 화면을 못 찾았다.\n그 요청들을 대신할 새 요청을 같은 개수만큼 만들어. 이 화면에만 있는 낱말(제목, 본문, 요소 이름에서)을 하나 이상 넣고, 말투는 다양하게.\n특정 번호/날짜/이름 같은 예시 값은 쓰지 마. 사실에 없는 기능을 지어내지 마. 문장 2-60자.\n출력은 JSON 하나만: {\"requests\": [\"...\"]}\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Hours & locations · Riverside Public Library\nURL 패턴: /visit/*\n열린 UI: 선택된 탭 tab:Westside\n제목들: Hours & locations\n폼 칸: Search books, movies and more, Email\n본문 발췌: Mon-Sat , Sun · River Road\n[본문] 요소(역할:이름 → 도착 화면):\n- tab:Westside → (안 가 봄)\n- tab:Eastside → (모름)\n- tab:Central → (안 가 봄)\n[머리글] 요소(역할:이름 → 도착 화면):\n- link:Riverside Public Library → Home · Riverside Public Library\n- searchbox:Search books, movies and more → (같은 화면)\n- link:My account → My account · Riverside Public Library\n- button:Go → Results for test · Riverside Public Library\n- button:Services → (모름)\n[바닥글] 요소(역할:이름 → 도착 화면):\n- link:Privacy → Privacy · Riverside Public Library\n- link:Accessibility → Accessibility · Riverside Public Library\n- textbox:Email → (같은 화면)\n- button:Subscribe → (안 눌러 봄: 위험)\n- link:Careers → (사이트 밖)\n\n헷갈린 요청:\n- 내 계정에서 내 대출한 책 목록을 보고 싶습니다. (→ 'My account · Riverside Public Library' 화면으로 검색됨)\n- 내 계정을 관리하고 싶어요. (→ 'Hours & locations · Riverside Public Library' 화면으로 검색됨)\n- 뉴스레터 구독을 원하는데 이메일 입력창이 어디죠? (→ 'Home · Riverside Public Library' 화면으로 검색됨)\n- 리버 로드 지점의 정확한 주소를 알려주세요. (→ 'Hours & locations · Riverside Public Library' 화면으로 검색됨)\n- 서부 지점 (Westside) 의 운영 시간이 궁금합니다. (→ 'Hours & locations · Riverside Public Library' 화면으로 검색됨)\n- 주말에 도서관이 문을 닫나요? (→ 'The Quiet River · Riverside Public Library' 화면으로 검색됨)\n새 요청 6개를 만들어."
+  }
+ ],
+ "max_tokens": 300,
+ "text": "{\"requests\": [\"서부 지점 (Westside) 의 운영 시간은 어떻게 되나요?\", \"리버 로드 지점의 주소를 찾아보려는데\", \"뉴스레터 구독을 위해 이메일 입력창을 찾고 싶어요\", \"내 계정이 아니라 도서관의 위치 정보를 원해요\", \"주말에 서부 지점이 문을 닫는지 확인하고 싶습니다\", \"서부 지점 (Westside) 의 운영 시간을 알려주세요\"]}",
+ "latency_ms": 2268.7,
+ "tokens_in": 614,
+ "tokens_out": 91
+}

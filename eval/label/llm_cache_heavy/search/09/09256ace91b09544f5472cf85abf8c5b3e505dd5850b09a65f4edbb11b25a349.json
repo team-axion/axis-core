@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장, 화면 이름, '이 화면에 없는 것'을 보고 판단해. 요청이 '이 화면에 없는 것'에 가까우면 그 후보는 고르지 마.\n- 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 연금 예샹액 보기\n후보:\n1. 국가가 지급하는 국가 연금 수령액, 수령 시작 시기, 그리고 연금을 늘리는 방법을 계산해 주는 서비스 화면입니다. (화면: Check your State Pension forecast; 맞은 말: 내 연금 예상액 계산 좀 해줘; 이 화면에 없는 것: 이미 연금을 받고 있는데 내 금액을 확인하고 싶다, 개인 연금 (personal pension) 이나 직장 연금 (workplace pension) 에 대한 정보, 연금에 대한 세금 (tax) 을 얼마나 내야 하는지 알고 싶다)\n2. 개인 연금 정보를 확인하고 싶어 (화면: Check your State Pension forecast; 맞은 말: 개인 연금 정보를 확인하고 싶어; 이 화면에 없는 것: 이미 연금을 받고 있는데 내 금액을 확인하고 싶다, 개인 연금 (personal pension) 이나 직장 연금 (workplace pension) 에 대한 정보, 연금에 대한 세금 (tax) 을 얼마나 내야 하는지 알고 싶다)\n3. 연금에 세금이 붙는지 확인해줘 (화면: Check your State Pension forecast; 맞은 말: 연금 수령 시 세금이 부과되는지 궁금해; 이 화면에 없는 것: 이미 연금을 받고 있는데 내 금액을 확인하고 싶다, 개인 연금 (personal pension) 이나 직장 연금 (workplace pension) 에 대한 정보, 연금에 대한 세금 (tax) 을 얼마나 내야 하는지 알고 싶다)\n4. 최신 연금 검토 시작 소식을 알고 싶어 (화면: Check your State Pension forecast; 맞은 말: 최신 연금 검토 시작 소식을 알고 싶어; 이 화면에 없는 것: 이미 연금을 받고 있는데 내 금액을 확인하고 싶다, 개인 연금 (personal pension) 이나 직장 연금 (workplace pension) 에 대한 정보, 연금에 대한 세금 (tax) 을 얼마나 내야 하는지 알고 싶다)\n5. 근로, 일자리 및 연금 관련 정보를 알고 싶습니다 (화면: Find a job; 맞은 말: 근로와 연금 관련 내용을 알고 싶습니다; 이 화면에 없는 것: 북아일랜드에서 일하는 곳 찾는 법, 일하는 곳 광고하기, 일하는 곳 사기 피는 법)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 0}",
+ "latency_ms": 285.3,
+ "tokens_in": 583,
+ "tokens_out": 7
+}

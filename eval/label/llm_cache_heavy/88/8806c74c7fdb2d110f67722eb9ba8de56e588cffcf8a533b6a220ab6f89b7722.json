@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 아래 화면을 찾는 한국어 사용자 요청을 만들었는데, 일부가 다른 화면과 헷갈려서 검색이 이 화면을 못 찾았다.\n그 요청들을 대신할 새 요청을 같은 개수만큼 만들어. 이 화면에만 있는 낱말(제목, 본문, 요소 이름에서)을 하나 이상 넣고, 말투는 다양하게.\n특정 번호/날짜/이름 같은 예시 값은 쓰지 마. 사실에 없는 기능을 지어내지 마. 문장 2-60자.\n출력은 JSON 하나만: {\"requests\": [\"...\"]}\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Kids & teens events · Riverside Public Library\nURL 패턴: /events?audience=*\n열린 UI: 없음\n제목들: Kids & teens events\n폼 칸: Search books, movies and more, Email\n본문 발췌: Toddler Story Time Teen Game Night Science Fun Lab Coding for Teens\n[본문] 요소(역할:이름 → 도착 화면):\n- link:Kids & teens → (같은 화면)\n- link:Adults → (같은 화면)\n- link:<목록 항목> → Kids & teens events · Riverside Public Library\n- link:Everyone → Events · Riverside Public Library\n- link:<목록 항목> → Toddler Story Time · Riverside Public Library\n[머리글] 요소(역할:이름 → 도착 화면):\n- link:My account → My account · Riverside Public Library\n- button:Go → Results for test · Riverside Public Library\n- link:Riverside Public Library → Home · Riverside Public Library\n- searchbox:Search books, movies and more → (같은 화면)\n- button:Events → (모름)\n[바닥글] 요소(역할:이름 → 도착 화면):\n- link:Privacy → Privacy · Riverside Public Library\n- textbox:Email → (같은 화면)\n- link:Accessibility → Accessibility · Riverside Public Library\n- button:Subscribe → (안 눌러 봄: 위험)\n- link:Careers → (사이트 밖)\n\n헷갈린 요청:\n- teen game night 언제 있어? (→ 'Kids & teens events · Riverside Public Library' 화면으로 검색됨)\n- toddler story time 시간 알려줘 (→ 'Kids & teens events · Riverside Public Library' 화면으로 검색됨)\n- 과학 실험실 예약하고 싶습니다 (→ 'Kids & teens events · Riverside Public Library' 화면으로 검색됨)\n- 어제 신청한 스토리 타임 취소했어 (→ 'Kids & teens events · Riverside Public Library' 화면으로 검색됨)\n- 오늘 아이들 데려갈 만한 행사 좀 추천해줘 (→ 'The Quiet River · Riverside Public Library' 화면으로 검색됨)\n- 이벤트 신청 폼에 이메일 입력하고 보내줘 (→ 'Contact us · Riverside Public Library' 화면으로 검색됨)\n- 청소년 프로그램에 등록하고 싶습니다 (→ 'Toddler Story Time · Riverside Public Library' 화면으로 검색됨)\n- 코딩 클래스 시간표 좀 보여줘 (→ 'Kids & teens events · Riverside Public Library' 화면으로 검색됨)\n새 요청 8개를 만들어."
+  }
+ ],
+ "max_tokens": 380,
+ "text": "{\"requests\": [\"청소년 코딩 클래스는 언제 진행되나요?\", \"아이들을 위한 과학 실험실 프로그램은?\", \"어른들을 위한 행사 페이지로 넘어가려면?\", \"유아 스토리 타임은 어떤 연령대인가요?\", \"청소년 게임 나이트는 언제 열리나요?\", \"이벤트 검색창에 책 제목을 입력하면?\", \"청소년 프로그램 목록을 다시 확인하고 싶어요\", \"유아 스토리 타임과 게임 나이트는 모두?\"]}",
+ "latency_ms": 2480.4,
+ "tokens_in": 690,
+ "tokens_out": 104
+}
