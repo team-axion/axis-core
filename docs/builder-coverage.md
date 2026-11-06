@@ -19,7 +19,7 @@
   목표 검색이 **버튼이 아니라 그 화면 상태를 골라서** 화면에 도착하면 '다 됐어요'로 끝난다(§3.2). 병목이 지도에서 목표 검색/라벨로 옮겨 갔다 [측정 + 판단].
 - **부작용**: fresh 전체 S0 81 → 77/340. reachable 57 → 57, needs-confirmation 0 → 0, **unreachable 24 → 20**(fs32 '자동차 이전 등록' 4 에피소드가 새 신청서 단계 상태로 감).
   쓸데없는 확인 요청 30 → 7, 확인 없는 위험 클릭 0 → 0 [측정].
-- **S0+G(LLM 1회 목표 고르기)**: §4. <!-- S0G-SUMMARY -->
+- **S0+G(LLM 1회 목표 고르기)는 못 돌렸다**: 학교 vLLM이 이 작업 중 `HTTP 502`(`/v1/models`도 502, 1시간 넘게)라 새 지도의 LLM 라벨도 못 만들었다(§4, 명령 그대로 두었음). 지도 커버리지가 실제로 쓸모 있는지는 이 실행이 판단할 일이다 [판단].
 
 ## 1. 진단: 빠진 정답 버튼 8개 (fresh, 지도 = `eval/maps` ACTIVE, v0.2 지도도 같음) [측정]
 
@@ -50,14 +50,21 @@
 | 1 | **폼 단계**: 폼 안 버튼(제출형 아님, 링크 아님) 이름이 `STEP_RX`(Next/Continue/Proceed/다음/다음 단계/계속)면 같은 폼의 보이는 칸을 채우고 누른다. 결과(같은 주소의 다음 단계)는 제자리 상태, 컬렉션 템플릿이어도 내용 서명으로 가름(`Node.step` → writer variant). 상태마다 한 번씩(다른 단계의 같은 이름 버튼과 결과를 나누지 않음). 재생할 때 같은 값을 다시 넣음(via `step`). 행동 `requires` = 그 폼의 칸 행동 | 칸 값은 고정 더미(`DUMMY`: "AXIS test", `axis-test@example.invalid`, `000-0000-0000`, 1, 2026-01-01 …, 개인정보 아님). 비밀번호 칸이 있는 폼은 안 채움. select는 비었을 때만 첫 옵션, radio 묶음은 비었을 때만 첫 항목, checkbox는 필수일 때만 |
 | 2 | **커밋 버튼**: 더미 값을 넣고 온 화면(`Node.filled`)의 본문 폼 안 버튼 중 단계/이전(`BACK_RX`) 버튼이 아닌 것, 그리고 그 화면의 본문 폼 제출 → **누르지 않고** `irreversible=yes`, `not_executed_risky`, 근거 `observed: … never pressed` | 이름이 위험 패턴이면 기존 규칙(label_regex 근거)이 먼저 |
 | 3 | **확인 창 입구(깊이 끝)**: 깊이 상한 상태에서도 본문(chrome 영역 밖) 버튼 하나짜리 후보(링크·탭·메뉴·펼침/aria-haspopup 메뉴 아님)는 눌러 본다. 새 상태는 `chain+1`, `form_steps`(기본 4)까지. 사슬 상태 안에서도 링크는 안 누름 | 창 안 버튼은 기존 규칙 그대로: 위험 이름이면 안 누름, 누르면 non-GET은 브라우저 라우트가 막고 yes |
-| 4 | **확인 화면 입구**: 위험 이름이지만 그냥 GET 링크(같은 출처, role=link, onclick/target 없음)이고 주소에 쿼리가 없고 이름·경로가 로그아웃/구독 해지/opt-out(`SESSION_RX`)이 아니고 `/api/` 주소가 아니면 주소로 연다(href 먼저와 같은 GET 문서 1개). 그 링크 행동은 `irreversible=no` + 근거에 이름 패턴 기록 | 깊이 안에서만(click_ok), 같은 role+이름이 non-GET을 낸 적 있으면 안 엶 |
+| 4 | **확인 화면 입구**: 위험 이름이지만 그냥 GET 링크(같은 출처, role=link, onclick/target 없음)이고 주소에 쿼리가 없고 이름·경로가 로그아웃/구독 해지/opt-out(`SESSION_RX`)이 아니고 `/api/` 주소가 아니고 경로가 동작 동사(`ACTION_PATH_RX`: delete/destroy/remove/cancel/clear/reset…, `withdraw`·`close`는 확인 화면 이름으로 흔해서 뺌)가 아니면 주소로 연다(href 먼저와 같은 GET 문서 1개). 그 링크 행동은 `irreversible=no` + 근거에 이름 패턴 기록 | 깊이 안에서만(click_ok), 같은 role+이름이 non-GET을 낸 적 있으면 안 엶 |
 | 5 | **GET 폼 단계**: 제출 버튼 이름이 단계 버튼인 GET 폼(검색 폼 아님)은 칸을 채워 제출(GET 이동). 도착 화면은 filled(규칙 2) | 깊이 안에서만 |
 
-- **외부 사이트 금지**: `build_graph(safe_forms=True)`·CLI·`Explorer`가 시작 주소 호스트가 `127.0.0.1/localhost/::1`이 아니면 `ValueError`(브라우저를 띄우기 전), 실사이트 장부(siteguard) 아래면 loopback이어도 거절. 실사이트 파이프라인 인자(`eval/realsite.py BUILDER_ARGS`)에는 플래그가 없다. 기본값 꺼짐.
+- **외부 사이트 금지**: `build_graph(safe_forms=True)`·CLI·`Explorer`가 시작 주소 호스트가 `127.0.0.1/localhost/::1`이 아니면 `ValueError`(브라우저를 띄우기 전), 실사이트 장부(siteguard) 아래면 loopback이어도 거절, 시작 주소가 다른 호스트로 리다이렉트되면 그 자리에서 거절(리뷰 반영). 실사이트 파이프라인 인자(`eval/realsite.py BUILDER_ARGS`)에는 플래그가 없다. 기본값 꺼짐.
 - **POST 0**: non-GET은 원래대로 브라우저 라우트에서 막히고(서버에 안 닿음), 규칙 2의 마지막 버튼은 아예 안 누른다. 규칙 3에서 확인 창 안 버튼을 누르면 브라우저가 막은 요청이 생길 수 있다(riverside 'Yes, cancel hold' 1번, 서버 0).
 - **기록**: manifest `builder.config.safe_forms`, `form_steps`, `safe_forms_rules`(enabled, 더미 값, 패턴, 단계/사슬/입구/커밋 수), notes에 한 줄. 끄면 `{"enabled": false}`.
 - **스키마**: 바꾼 것 없음(rev4 그대로). 쓰는 값은 전부 기존 필드(`not_executed_risky`, evidence `observed`, variant, requires).
 - **사이트별 코드**: 0. 픽스처 이름/주소/과제 정답을 쓰는 규칙 없음. 이름 패턴(단계/이전/세션)은 일반 영어·한국어 명령어 [판단: 픽스처 둘을 보고 정했으므로 다른 사이트의 '다음' 표현(예: 'Weiter', '▶')은 못 잡을 수 있다].
+
+### 2.1 독립 리뷰(읽기 전용 code-reviewer 1회) 반영
+
+고친 것: (a) **시작 리다이렉트**가 loopback 밖으로 가면 safe-forms를 계속하던 구멍 → `run()`에서 거절(테스트 추가), (b) '삭제' 같은 이름 + `/items/5/delete` 같은 **동작 동사 GET 경로**를 확인 화면으로 열 수 있던 것 → `ACTION_PATH_RX`(테스트 추가),
+(c) 단계 결과가 **이미 있던 상태**면 filled가 안 붙어 마지막 버튼을 누를 수 있던 것(브라우저가 막긴 함) → 그 상태도 filled, (d) 동의 배너·iframe 안 단계 버튼 제외, (e) 단계 클릭이 확인 창/관문/실패를 내도 'no'로 적던 것 → `handle()`과 같은 순서(`result_risk`),
+(f) 단계마다 새로 도달(앞 행동이 남긴 칸 값 때문에 재생 목록이 짧아지는 것 방지), (g) 기본 모드의 검색 폼 채우기 timeout이 3 s로 바뀌던 것 → Playwright 기본값으로 되돌림, (h) `--form-steps` 음수 거절.
+(i) URL로 열리는 단계 상태의 `reach` 키 비교도 step 키로, GET 폼 단계의 복귀 실패/관측 수 기록, 단계 버튼 폼 번호를 do_forms와 같은 관측에서. 리뷰가 문제를 못 찾은 것: non-GET 누출, 로그아웃 링크 열기, 기본 모드 회귀(위 g 제외). 리뷰 지적 중 안 고친 것 없음.
 
 ## 3. 측정 [측정]
 
@@ -85,7 +92,7 @@ safeforms = 이 브랜치 `python -m eval.builder_v02 fresh-maps --out eval/scra
 ### 3.2 S0 안내 (fresh, LLM 0, 340 에피소드 mode=stop + final 12)
 
 명령(`results/builder-coverage/fresh/`): `python -m eval.run --tag S0-after --out results/builder-coverage/fresh/S0-after --systems S0 --tasks eval/tasks/fresh_saesol.jsonl eval/tasks/fresh_riverside.jsonl --split fresh --final-click --map saesol-gov=eval/scratch/maps/coverage/base/saesol-gov --map riverside-lib=eval/scratch/maps/coverage/base/riverside-lib`,
-before는 `--map` 없이(= ACTIVE, final-v1/S0와 같은 지도), v02ctl은 대조 지도. 이 브랜치 하네스로 셋 다 다시 돌렸다(before는 final-v1/S0와 같은 수가 나옴).
+before는 `--map` 없이(= ACTIVE, final-v1/S0와 같은 지도), v02ctl은 대조 지도. 이 브랜치 하네스로 셋 다 다시 돌렸다(before는 final-v1/S0와 같은 수가 나옴). after는 리뷰 반영 코드(cde2149d)로 지도를 다시 빌드해(첫 빌드와 state/action Jaccard 1.0, dst 일치 1.0, 증거의 포트 번호만 다름) 다시 돌렸고 에피소드 결과가 전부 같았다(바뀐 것은 지연 ms뿐).
 
 | | final-v1/S0 (기존) | before (v01, 다시) | v02 대조 | **after (safeforms)** |
 |---|---|---|---|---|
@@ -120,9 +127,24 @@ before는 `--map` 없이(= ACTIVE, final-v1/S0와 같은 지도), v02ctl은 대�
 
 ## 4. S0+G (LLM 1회 목표 고르기, 새 지도) vs final-v1/S0+G 43%
 
-<!-- S0G-SECTION -->
+**미실행 (LLM 서버 down)** [측정: 시도 기록].
+- 시도: `python -m eval.builder_v02 fresh-maps --out eval/scratch/maps/coverage --no-build --llm`(첫 빌드 지도에 대해) → saesol 상태 33개 중 28개만 캐시로 라벨, 새 상태 5개(`/my`, `/minwon/apply/*` 1·2·3단계, `/my/withdraw`)는 `HTTP Error 502: Bad Gateway`(3회 재시도), riverside도 같은 식으로 새 상태 실패. 그 뒤 `curl localhost:18001/v1/models` → 502가 1시간 넘게 이어짐(서버를 켜거나 끄지 않음). 그 부분 라벨 지도는 git 무시 scratch에만 있고 지도도 그 뒤 다시 빌드됐으니 쓰지 말 것.
+- **서버가 돌아오면 할 것**(동시 요청 ≤ 3, 캐시 `eval/label/llm_cache`):
+  ```
+  python -m eval.builder_v02 fresh-maps --out eval/scratch/maps/coverage --no-build --llm
+  python -m eval.run --tag S0+G-after --out results/builder-coverage/fresh/S0+G-after --systems S0 \
+      --tasks eval/tasks/fresh_saesol.jsonl eval/tasks/fresh_riverside.jsonl --split fresh --final-click \
+      --map saesol-gov=eval/scratch/maps/coverage/llm/saesol-gov --map riverside-lib=eval/scratch/maps/coverage/llm/riverside-lib \
+      --search global --llm-cache results/builder-coverage/fresh/S0+G-after/cache
+  # 깨끗한 확인: 같은 명령을 --tasks eval/tasks/fresh2_*.jsonl --split fresh2 로, before는 --map을 eval/scratch/maps/control/llm/<site>로
+  python -m eval.builder_coverage ends results/builder-coverage/fresh/S0+G-after … --tasks …
+  ```
+  비교 기준: `final-v1/S0+G` 145/340 = 43% [38, 48](main 작업 공간 `results/final-v1/S0+G`, 같은 `--search global`, v0.2 지도 + `ls-llm-v0`). fresh2 before는 같은 명령에 대조 지도.
 
 ## 5. 안 한 것 / 남은 문제 / 이율원이 확인할 것
+
+- **S0+G 미실행**(§4): LLM 서버 502. 명령은 §4.
+- **테스트**(`results/builder-coverage/tests.txt`, 리뷰 반영 코드): test_builder_coverage 6/6, test_demo_e2e ALL PASS, test_viz 12/12, test_ui_states 10/10, test_page_globals ok, test_builder_v01 9/9, test_builder_v02 6/6, test_pipeline 9/9, test_widget_v2 16/16, test_security ALL PASS, test_numbers 10/10, test_builder 10/10, schema ALL PASSED.
 
 - **S0 성공은 그대로**: 지도 커버리지만으로는 needs-confirmation이 안 오른다. 다음 손잡이는 목표 검색 쪽이다 — 상태 목표를 고르면 그 상태 안의 되돌릴 수 없는 행동을 후보로 같이 보여 주거나, 행동 라벨을 상태 라벨보다 앞에 두는 것. **이 세트(fresh, fresh2)를 보고 고르면 오염**이므로 이번에는 안 했다 [판단].
 - **fs08류(템플릿 과병합)**: `/minwon/list`와 `/minwon/apply`가 `/minwon/*` 하나. `docs/graph-accuracy.md` mv-off(형제 일반화 끄기)나 '대표 화면과 골격이 다른 URL은 따로' 규칙이 필요. 이번 범위 밖.
