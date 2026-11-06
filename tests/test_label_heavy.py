@@ -108,8 +108,9 @@ def test_heavy_live_one_state():
         return
     from axis.llmclient import LLM
     gv = M.load_version(MINI)
-    one = dataclasses.replace(gv, state_list=[gv.state_list[0]], action_list=[a for a in gv.action_list
-                                                                             if a.src_state == gv.state_list[0].state_id])
+    s0 = gv.state_list[0].state_id     # 상태 1개짜리 사본: 그 상태에서 나가 다른 상태로 가는 행동은 뺌(BFS가 없는 상태를 찾지 않게)
+    one = dataclasses.replace(gv, state_list=[gv.state_list[0]], action_list=[a for a in gv.action_list if a.src_state == s0
+                                                                             and a.dst_state in (None, s0)])
     labels, meta, st = H.run(one, "ls-heavy-live", LLM(cache_dir=ROOT / ".cache" / "llm", timeout=120), verify=False)
     assert st["ok"] == 1 and any(lb.view == "request" for lb in labels), st
     print(f"PASS test_heavy_live_one_state (labels {len(labels)})")

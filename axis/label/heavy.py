@@ -170,15 +170,34 @@ def action_facts(gv: M.GraphVersion, s: M.State, keys: list[M.Action]) -> str:
 
 
 # ───────────── 출력 검사 ─────────────
-def instance_numbers(s: M.State) -> set[str]:
-    """sample_url에는 있고 url_template에는 없는 숫자(= 인스턴스 값: 주문 번호 등). 라벨에 나오면 버린다."""
-    if not s.sample_urls:
-        return set()
-    return set(re.findall(r"\d{2,}", s.sample_urls[0])) - set(re.findall(r"\d{2,}", s.url_template))
+@dataclass(frozen=True)
+class Inst:
+    nums: frozenset          # sample_url에는 있고 url_template에는 없는 숫자(주문 번호 등)
+    known: str               # 제목 + URL 패턴 + 그 상태 요소 이름(소문자). 여기 없는 숫자/따옴표 값은 지어낸 예시로 봄
 
 
-def _drop_instance(xs: list[str], nums: set[str]) -> list[str]:
-    return [x for x in xs if not any(n in x for n in nums)]
+def instance_numbers(s: M.State, gv: Optional[M.GraphVersion] = None) -> Inst:
+    nums = set(re.findall(r"\d{2,}", s.sample_urls[0])) - set(re.findall(r"\d{2,}", s.url_template)) if s.sample_urls else set()
+    names = [a.locator.name for a in (gv.action_list if gv else []) if a.src_state == s.state_id and a.locator and a.locator.name]
+    return Inst(frozenset(nums), " ".join([s.title, s.url_template, *names]).lower())
+
+
+_quoted = re.compile(r"['\"‘’“”]([^'\"‘’“”]{1,40})['\"‘’“”]")
+
+
+def _drop_instance(xs: list[str], inst: Inst) -> list[str]:
+    """인스턴스/지어낸 예시 값이 든 문장을 버린다: sample_url 인스턴스 숫자, 화면에 없는 2자리 이상 숫자('주문 123', '30일'),
+    화면 요소 이름에 없는 따옴표 값('Bracket'). 2026-11-06 라이브 1상태 손 확인(dev 지도 mini-admin)에서 추가."""
+    out = []
+    for x in xs:
+        if any(n in x for n in inst.nums):
+            continue
+        if any(n not in inst.known for n in re.findall(r"\d{2,}", x)):
+            continue
+        if any(q.strip().lower() not in inst.known for q in _quoted.findall(x)):
+            continue
+        out.append(x)
+    return out
 
 
 @dataclass
@@ -189,7 +208,7 @@ class StateOut:
     negatives: list[str]
 
 
-def check_state(text: str, nums: set[str]) -> StateOut:
+def check_state(text: str, nums: Inst) -> StateOut:
     d = parse_json(text)
     if not isinstance(d, dict):
         raise ValueError("최상위가 객체가 아님")
@@ -204,7 +223,7 @@ def check_state(text: str, nums: set[str]) -> StateOut:
     return out
 
 
-def check_actions(text: str, keys: list[M.Action], nums: set[str]) -> dict[int, dict]:
+def check_actions(text: str, keys: list[M.Action], nums: Inst) -> dict[int, dict]:
     d = parse_json(text)
     acts = d.get("actions") if isinstance(d, dict) else d
     if not isinstance(acts, list):
@@ -354,7 +373,7 @@ def run(gv: M.GraphVersion, label_set: str, llm: LLM, v: HVariant = HVariant(), 
     sys_state, sys_act, sys_regen = _prompt("state", v), _prompt("action", v), _prompt("regen", v)
 
     def one(s: M.State):
-        nums = instance_numbers(s)
+        nums = instance_numbers(s, gv)
         facts = state_facts(gv, s, pf.get(s.state_id), v)
         so = ask(llm, sys_state, facts, lambda t: check_state(t, nums), cost, 700)
         ac = None
@@ -400,7 +419,7 @@ def run(gv: M.GraphVersion, label_set: str, llm: LLM, v: HVariant = HVariant(), 
             def regen(sid: str):
                 own = (sid, None)
                 lines = [f"- {t} (→ '{_winner_title(gv, labels, meta, t, own)}' 화면으로 검색됨)" for t in sorted(fails[sid])]
-                nums = instance_numbers(gv.states[sid])
+                nums = instance_numbers(gv.states[sid], gv)
                 user = facts_by[sid] + "\n\n헷갈린 요청:\n" + "\n".join(lines) + f"\n새 요청 {len(lines)}개를 만들어."
                 return sid, ask(llm, sys_regen, user, lambda t: parse_regen(t, nums), cost, 60 + 40 * len(lines))
             with cf.ThreadPoolExecutor(max_workers=min(workers, 3)) as ex:
@@ -432,7 +451,7 @@ def run(gv: M.GraphVersion, label_set: str, llm: LLM, v: HVariant = HVariant(), 
     return labels, meta, stats
 
 
-def parse_regen(text: str, nums: set[str]) -> list[str]:
+def parse_regen(text: str, nums: Inst) -> list[str]:
     d = parse_json(text)
     xs = _drop_instance(L._clean(d.get("requests") if isinstance(d, dict) else d, True), nums)
     if not xs:
