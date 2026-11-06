@@ -40,6 +40,8 @@ SITES = {
     "dmv": {"url": "https://www.dmv.ca.gov/portal/", "host": "www.dmv.ca.gov", "lang": "en"},
     "datago": {"url": "https://www.data.go.kr/", "host": "www.data.go.kr", "lang": "ko", "robots_agents": ["Googlebot"]},
     "konkuk": {"url": "https://www.konkuk.ac.kr/", "host": "www.konkuk.ac.kr", "lang": "ko"},
+    # dmv가 403으로 정지된 뒤 넣은 다섯 번째 사이트(보정 보고서의 '적합' 목록, Shopify 데모 상점, robots Allow: /)
+    "sauce": {"url": "https://sauce-demo.myshopify.com/", "host": "sauce-demo.myshopify.com", "lang": "en"},
 }
 # 빌더 인자(모든 사이트 같음). loads 2 / 임계값 1.0 = 두 번 다 보인 요소만 구체 행동(예산 때문에 3 → 2, decisions-log)
 BUILDER_ARGS = ["--depth", "2", "--max-states", "20", "--max-clicks", "45", "--loads", "2", "--stability-threshold", "1.0",
@@ -254,7 +256,9 @@ def _job(job: dict) -> dict:
         row["guard"] = {"missing_in_har": len(g.missing), "served": g.served, "doc_loads": g.ledger.n if g.ledger else 0,
                         "stopped": g.stopped}
         row["har_missing"] = g.missing[-20:]
+        row["blocked_submits"] = len(g.blocked_submits)
         g.missing.clear()
+        g.blocked_submits.clear()
     return row
 
 
