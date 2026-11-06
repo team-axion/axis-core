@@ -78,6 +78,8 @@ class Fetcher:
         self.logp.parent.mkdir(parents=True, exist_ok=True)
         old = [json.loads(x) for x in self.logp.open()] if self.logp.exists() else []
         self.n = sum(1 for r in old if r.get("counted"))
+        # 이미 요청했는데 본문이 없었던 URL(리다이렉트/오류/robots/다른 호스트): 캐시 재실행에서 다시 요청하지 않고 같은 결과(None)
+        self.none = {r["url"] for r in old if (r.get("counted") and r.get("status") != 200) or r.get("skipped")}
         self.stopped = next((r["stop"] for r in old if r.get("stop")), None)
         self.last = 0.0
         self.opener = urllib.request.build_opener(_NoRedirect)
@@ -113,6 +115,8 @@ class Fetcher:
         p = self.path(url)
         if p.exists():
             return p.read_text(encoding="utf-8", errors="replace")
+        if url in self.none and not robots and not hops:
+            return None
         if self.offline or self.stopped or self.n >= self.cap or hops > 3:
             return None
         if not robots and not self.allowed(url):
@@ -196,7 +200,7 @@ def bfs(f: Fetcher, budget: int) -> dict:
             continue
         html = f.get(u)
         if html is None:
-            if f.stopped or (f.n >= f.cap and not f.path(u).exists()):
+            if f.stopped or (f.n >= f.cap and u not in f.none):
                 break
             continue
         fetched.append(u)
@@ -268,7 +272,10 @@ def sitemap_urls(f: Fetcher, rng: random.Random, max_maps: int = MAX_SITEMAPS) -
         if "<sitemapindex" in body:
             info["children"] = len(locs)
             kids = [x for x in locs if urlparse(x).hostname == f.host]
-            todo += rng.sample(kids, min(max_maps, len(kids)))
+            kids = [x.replace("&amp;", "&") for x in kids]
+            # 자식이 적으면(Shopify: 종류별 4-6개) 전부, 많으면(gov.uk 36개, 번호 순 묶음) 무작위 max_maps개
+            todo += kids if len(kids) <= 6 else rng.sample(kids, max_maps)
+            max_maps = max(max_maps, len(todo))
         else:
             urls += [x.replace("&amp;", "&") for x in locs if urlparse(x).hostname == f.host]
     info["urls"] = len(urls)
@@ -297,7 +304,7 @@ def locate(gv, url: str) -> dict:
     exact = any(p in s.sample_urls for s in gv.state_list)
     hits = [s for s in pages if GA.tmpl_match(p, s.url_template)]
     narrow = [s for s in hits if not broad(s.url_template)]
-    return {"url": p, "exact": exact, "template": bool(hits), "template_narrow": bool(narrow),
+    return {"url": p, "exact": exact, "template": exact or bool(hits), "template_narrow": exact or bool(narrow),
             "word_wildcard": bool(narrow) and all(PC.word_wildcard(s) for s in narrow),
             "states": sorted({s.url_template for s in hits})[:3]}
 
@@ -316,12 +323,13 @@ def coverage(gv, urls: list[str]) -> dict:
 
 
 def chapman(n1: int, n2: int, m: int) -> dict:
-    """Chapman 추정량 + 정규 근사 95% 구간(하한은 관측한 서로 다른 수 n1 + n2 - m)."""
+    """Chapman 추정량 + 정규 근사 95% 구간(하한은 관측한 서로 다른 수 n1 + n2 - m). 겹침 m < 3이면 불안정(unstable):
+    숫자보다 '지도 템플릿과 표본 템플릿이 거의 안 겹친다'는 사실만 쓴다."""
     N = (n1 + 1) * (n2 + 1) / (m + 1) - 1
     var = (n1 + 1) * (n2 + 1) * (n1 - m) * (n2 - m) / ((m + 1) ** 2 * (m + 2))
     lo = max(n1 + n2 - m, N - 1.96 * math.sqrt(var))
     hi = N + 1.96 * math.sqrt(var)
-    return {"n1": n1, "n2": n2, "m": m, "N_hat": round(N, 1), "ci95": [round(lo, 1), round(hi, 1)],
+    return {"n1": n1, "n2": n2, "m": m, "unstable": m < 3, "N_hat": round(N, 1), "ci95": [round(lo, 1), round(hi, 1)],
             "map_share": round(n1 / N, 4) if N else None,
             "map_share_ci95": [round(n1 / hi, 4) if hi else None, round(n1 / lo, 4) if lo else None]}
 
@@ -463,7 +471,7 @@ def site_card(site: str, fetch: bool) -> dict:
     sm, sm_info = sitemap_urls(f, rng)
     sm_sample = rng.sample(sm, min(N_SAMPLE, len(sm))) if sm else []
     crawl = bfs(f, budget=CAP)            # 상한은 Fetcher가 셈(robots/사이트맵 포함)
-    links = [u for u in crawl["discovered"] if u not in set(crawl["fetched"])]
+    links = list(crawl["discovered"])          # 받은 쪽 포함(지도가 본 쪽을 빼면 커버리지가 아래로 치우침)
     link_sample = random.Random(1).sample(links, min(N_SAMPLE, len(links))) if links else []
     out["fetch"] = {"loads": f.n, "cap": CAP, "stopped": f.stopped, "sitemap": sm_info}
     out["saturation_html_bfs"] = saturation(crawl)

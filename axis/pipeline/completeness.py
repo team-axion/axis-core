@@ -35,7 +35,7 @@ REASON_GROUP = {
 # 공개 게이트 문턱 제안(docs/map-completeness.md §5). 지금 파이프라인 게이트는 이 값을 쓰지 않는다.
 GATE_PROPOSAL = {
     "max_unknown_rate_excl_offsite": 0.60,      # 같은 사이트 행동 중 도착 모름
-    "max_budget_frontier_share": 0.45,          # 같은 사이트 전이 중 예산/깊이로 안 연 것
+    "max_budget_frontier_share": 0.15,          # 같은 사이트 전이 중 예산/깊이로 안 연 것(픽스처 상한 40 빌드 0.19-0.24)
     "max_suspect_template_share": 0.25,         # 단어 칸 '*' 상태(과병합 노출) / 페이지 상태
     "max_interaction_unresolved_share": 0.50,   # 결과를 한 번도 못 본 여는 요소(role+이름) / 여는 요소 전체
     "min_reachable_share": 0.90,                # entry에서 지도 경로로 갈 수 있는 상태

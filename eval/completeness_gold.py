@@ -264,6 +264,12 @@ def run_all(boot: int = 1000) -> int:
         allr.append(headline(r))
         print(json.dumps(allr[-1], ensure_ascii=False), flush=True)
     (RESULTS / "headline.json").write_text(json.dumps(allr, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    # (e) 픽스처 같은 설정 두 번 빌드(base vs base-r2)의 안정성
+    from eval.completeness_realsite import stability
+    from eval.completeness_runs import SITES, vdir_of
+    st = [{"site": s, **stability(vdir_of("base", s), vdir_of("base-r2", s), "픽스처 같은 설정 두 번")}
+          for s in SITES if vdir_of("base", s) and vdir_of("base-r2", s)]
+    (RESULTS / "stability-base-r2.json").write_text(json.dumps(st, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return 0
 
 
