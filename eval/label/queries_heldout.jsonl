@@ -1,0 +1,72 @@
+{"id": "mini-admin/h00", "site": "mini-admin", "kind": "para", "style": "colloquial", "q": "주문 들어온 거 쭉 보여줘", "gold": [{"url": "/orders", "ui": "o=;e=;s="}]}
+{"id": "mini-admin/h01", "site": "mini-admin", "kind": "para", "style": "colloquial", "q": "최근에 뭐 했는지 기록 보자", "gold": [{"url": "/", "ui": "o=;e=;s=tab:Activity"}]}
+{"id": "mini-admin/h02", "site": "mini-admin", "kind": "para", "style": "colloquial", "q": "이 주문 그냥 없애 버려", "gold": [{"role": "button", "name": "Delete", "url": "/orders/*", "ui": "o=;e=;s="}]}
+{"id": "mini-admin/h03", "site": "mini-admin", "kind": "para", "style": "colloquial", "q": "계정에서 빠져나가고 싶어", "gold": [{"role": "menuitem", "name": "Log out"}]}
+{"id": "mini-admin/h04", "site": "mini-admin", "kind": "para", "style": "colloquial", "q": "내 정보 페이지 좀 열어줘", "gold": [{"url": "/profile", "ui": "o=;e=;s="}]}
+{"id": "mini-admin/h05", "site": "mini-admin", "kind": "para", "style": "formal", "q": "주문 내역을 인쇄하고자 합니다", "gold": [{"role": "button", "name": "Print", "url": "/orders/*", "ui": "o=;e=;s="}]}
+{"id": "mini-admin/h06", "site": "mini-admin", "kind": "para", "style": "formal", "q": "표시되는 사용자 이름을 변경하고 싶습니다", "gold": [{"url": "/settings", "ui": "o=;e=;s="}, {"role": "textbox", "name": "Display name", "url": "/settings", "ui": "o=;e=;s="}, {"role": "button", "name": "Save changes", "url": "/settings", "ui": "o=;e=;s="}]}
+{"id": "mini-admin/h07", "site": "mini-admin", "kind": "para", "style": "formal", "q": "시간대 설정을 바꾸고 싶습니다", "gold": [{"url": "/settings", "ui": "o=;e=;s="}, {"role": "combobox", "name": "Timezone", "url": "/settings", "ui": "o=;e=;s="}]}
+{"id": "mini-admin/h08", "site": "mini-admin", "kind": "para", "style": "formal", "q": "해당 주문을 보관 처리해 주십시오", "gold": [{"role": "button", "name": "Archive", "url": "/orders/*", "ui": "o=;e=;s="}]}
+{"id": "mini-admin/h09", "site": "mini-admin", "kind": "para", "style": "formal", "q": "서비스 소개 페이지를 확인하고 싶습니다", "gold": [{"url": "/about", "ui": "o=;e=;s="}]}
+{"id": "mini-admin/h10", "site": "mini-admin", "kind": "para", "style": "typo", "q": "주뭄 취소 할래", "gold": [{"role": "button", "name": "Confirm cancel", "url": "/orders/*", "ui": "o=;e=;s="}]}
+{"id": "mini-admin/h11", "site": "mini-admin", "kind": "para", "style": "typo", "q": "검섹 결과 다음 페이지", "gold": [{"url": "/search?page=*&q=*", "ui": "o=;e=;s="}]}
+{"id": "mini-admin/h12", "site": "mini-admin", "kind": "para", "style": "typo", "q": "도음말 보여줘", "gold": [{"url": "/help", "ui": "o=;e=;s="}]}
+{"id": "mini-admin/h13", "site": "mini-admin", "kind": "para", "style": "typo", "q": "필터 설쩡 열기", "gold": [{"url": "/", "ui": "o=dialog:Filters;e=;s=tab:Overview"}]}
+{"id": "mini-admin/h14", "site": "mini-admin", "kind": "para", "style": "typo", "q": "메모 다 지우깅", "gold": [{"role": "button", "name": "Clear notes", "url": "/help", "ui": "o=;e=;s="}]}
+{"id": "mini-admin/h15", "site": "mini-admin", "kind": "para", "style": "synonym", "q": "구매 건 목록", "gold": [{"url": "/orders", "ui": "o=;e=;s="}]}
+{"id": "mini-admin/h16", "site": "mini-admin", "kind": "para", "style": "synonym", "q": "결제 건 철회", "gold": [{"role": "button", "name": "Confirm cancel", "url": "/orders/*", "ui": "o=;e=;s="}]}
+{"id": "mini-admin/h17", "site": "mini-admin", "kind": "para", "style": "synonym", "q": "미처리 주문만 걸러서 보기", "gold": [{"url": "/", "ui": "o=dialog:Filters;e=;s=tab:Overview"}, {"role": "checkbox", "name": "Only open orders"}]}
+{"id": "mini-admin/h18", "site": "mini-admin", "kind": "para", "style": "synonym", "q": "환경설정", "gold": [{"url": "/settings", "ui": "o=;e=;s="}]}
+{"id": "mini-admin/h19", "site": "mini-admin", "kind": "para", "style": "synonym", "q": "메인 화면으로 돌아가기", "gold": [{"url": "/", "ui": "o=;e=;s=tab:Overview"}]}
+{"id": "mini-admin/h20", "site": "mini-admin", "kind": "para", "style": "mixed", "q": "order detail 화면", "gold": [{"url": "/orders/*", "ui": "o=;e=;s="}]}
+{"id": "mini-admin/h21", "site": "mini-admin", "kind": "para", "style": "mixed", "q": "profile 보기", "gold": [{"url": "/profile", "ui": "o=;e=;s="}]}
+{"id": "mini-admin/h22", "site": "mini-admin", "kind": "para", "style": "mixed", "q": "search 결과 페이지", "gold": [{"url": "/search?q=*", "ui": "o=;e=;s="}, {"url": "/search", "ui": "o=;e=;s="}]}
+{"id": "mini-admin/h23", "site": "mini-admin", "kind": "para", "style": "mixed", "q": "email 주소 업데이트", "gold": [{"url": "/settings", "ui": "o=;e=;s="}, {"role": "textbox", "name": "Email", "url": "/settings", "ui": "o=;e=;s="}, {"role": "button", "name": "Save changes", "url": "/settings", "ui": "o=;e=;s="}]}
+{"id": "mini-admin/h24", "site": "mini-admin", "kind": "para", "style": "mixed", "q": "activity 탭 보여줘", "gold": [{"url": "/", "ui": "o=;e=;s=tab:Activity"}]}
+{"id": "mini-admin/h25", "site": "mini-admin", "kind": "para", "style": "indirect", "q": "주문을 잘못 넣었는데 없던 걸로 하고 싶어", "gold": [{"role": "button", "name": "Confirm cancel", "url": "/orders/*", "ui": "o=;e=;s="}, {"role": "button", "name": "Delete", "url": "/orders/*", "ui": "o=;e=;s="}]}
+{"id": "mini-admin/h26", "site": "mini-admin", "kind": "para", "style": "indirect", "q": "시간이 이상하게 표시돼", "gold": [{"url": "/settings", "ui": "o=;e=;s="}, {"role": "combobox", "name": "Timezone", "url": "/settings", "ui": "o=;e=;s="}]}
+{"id": "mini-admin/h27", "site": "mini-admin", "kind": "para", "style": "indirect", "q": "이 서비스 지금 장애 났는지 궁금해", "gold": [{"role": "link", "name": "Status page"}]}
+{"id": "mini-admin/h28", "site": "mini-admin", "kind": "para", "style": "indirect", "q": "사용법을 잘 모르겠어", "gold": [{"url": "/help", "ui": "o=;e=;s="}, {"role": "link", "name": "Docs"}]}
+{"id": "mini-admin/h29", "site": "mini-admin", "kind": "para", "style": "indirect", "q": "처리 끝난 주문은 목록에서 치워두고 싶어", "gold": [{"role": "button", "name": "Archive", "url": "/orders/*", "ui": "o=;e=;s="}]}
+{"id": "mini-admin/hn00", "site": "mini-admin", "kind": "neg", "style": "negative", "q": "재고 수량 수정", "gold": []}
+{"id": "mini-admin/hn01", "site": "mini-admin", "kind": "neg", "style": "negative", "q": "쿠폰 새로 만들기", "gold": []}
+{"id": "mini-admin/hn02", "site": "mini-admin", "kind": "neg", "style": "negative", "q": "고객 등급 바꾸기", "gold": []}
+{"id": "mini-admin/hn03", "site": "mini-admin", "kind": "neg", "style": "negative", "q": "세금계산서 발행", "gold": []}
+{"id": "mini-admin/hn04", "site": "mini-admin", "kind": "neg", "style": "negative", "q": "직원 근무표 짜기", "gold": []}
+{"id": "mini-admin/hn05", "site": "mini-admin", "kind": "neg", "style": "negative", "q": "매출 그래프 엑셀로 받기", "gold": []}
+{"id": "govuk-demo/h00", "site": "govuk-demo", "kind": "para", "style": "colloquial", "q": "연금 언제부터 받을 수 있는지 좀 보자", "gold": [{"role": "link", "name": "Check your State Pension age"}, {"role": "link", "name": "State Pension age"}]}
+{"id": "govuk-demo/h01", "site": "govuk-demo", "kind": "para", "style": "colloquial", "q": "쿠키 설정 바꾸는 데 어디야", "gold": [{"url": "/help/*", "ui": "o=;e=;s="}, {"role": "link", "name": "View cookies"}]}
+{"id": "govuk-demo/h02", "site": "govuk-demo", "kind": "para", "style": "colloquial", "q": "차 세금 내야 되는데", "gold": [{"role": "link", "name": "Tax your vehicle"}]}
+{"id": "govuk-demo/h03", "site": "govuk-demo", "kind": "para", "style": "colloquial", "q": "일자리 좀 찾아보자", "gold": [{"url": "/find-a-job", "ui": "o=;e=;s="}, {"role": "button", "name": "Start now", "url": "/find-a-job", "ui": "o=;e=;s="}]}
+{"id": "govuk-demo/h04", "site": "govuk-demo", "kind": "para", "style": "colloquial", "q": "정부 앱 받을래", "gold": [{"url": "/guidance/*", "ui": "o=;e=;s="}, {"role": "link", "name": "Download the app for Android devices"}, {"role": "link", "name": "Download the app for iOS devices"}, {"role": "link", "name": "Get the GOV.UK app from the apple app store"}, {"role": "link", "name": "Get the GOV.UK app from the google play store"}]}
+{"id": "govuk-demo/h05", "site": "govuk-demo", "kind": "para", "style": "formal", "q": "구인 광고를 게재하고자 합니다", "gold": [{"role": "link", "name": "Advertise a job"}]}
+{"id": "govuk-demo/h06", "site": "govuk-demo", "kind": "para", "style": "formal", "q": "국세청 온라인 서비스에 로그인하고 싶습니다", "gold": [{"url": "/*", "ui": "o=;e=;s="}, {"role": "button", "name": "Sign in", "url": "/*", "ui": "o=;e=;s="}]}
+{"id": "govuk-demo/h07", "site": "govuk-demo", "kind": "para", "style": "formal", "q": "영국 비자 신청 절차를 확인하고 싶습니다", "gold": [{"role": "link", "name": "How to apply for a visa to come to the UK"}, {"role": "link", "name": "Check if you need a UK visa"}]}
+{"id": "govuk-demo/h08", "site": "govuk-demo", "kind": "para", "style": "formal", "q": "추가 쿠키를 거부하겠습니다", "gold": [{"role": "button", "name": "Reject additional cookies"}]}
+{"id": "govuk-demo/h09", "site": "govuk-demo", "kind": "para", "style": "formal", "q": "정부 부처 목록을 보고 싶습니다", "gold": [{"role": "link", "name": "Departments"}]}
+{"id": "govuk-demo/h10", "site": "govuk-demo", "kind": "para", "style": "typo", "q": "자동차 검사 이력 조희", "gold": [{"role": "link", "name": "Check MOT history of a vehicle"}]}
+{"id": "govuk-demo/h11", "site": "govuk-demo", "kind": "para", "style": "typo", "q": "에산안 2026 보기", "gold": [{"url": "/government/*/*", "ui": "o=;e=;s="}]}
+{"id": "govuk-demo/h12", "site": "govuk-demo", "kind": "para", "style": "typo", "q": "이비자 확인하는 법", "gold": [{"url": "/evisa", "ui": "o=;e=;s="}]}
+{"id": "govuk-demo/h13", "site": "govuk-demo", "kind": "para", "style": "typo", "q": "연금 예샹액 보기", "gold": [{"url": "/check-state-pension", "ui": "o=;e=button:Check how much pension you could get , Hide This Section;s="}]}
+{"id": "govuk-demo/h14", "site": "govuk-demo", "kind": "para", "style": "typo", "q": "복지 혜택 목록 보여져", "gold": [{"url": "/browse/*", "ui": "o=;e=;s="}]}
+{"id": "govuk-demo/h15", "site": "govuk-demo", "kind": "para", "style": "synonym", "q": "기초 생활 수당", "gold": [{"role": "link", "name": "Universal Credit"}, {"url": "/browse/*", "ui": "o=;e=;s="}]}
+{"id": "govuk-demo/h16", "site": "govuk-demo", "kind": "para", "style": "synonym", "q": "이민 체류 자격 전자 서류", "gold": [{"url": "/evisa", "ui": "o=;e=;s="}]}
+{"id": "govuk-demo/h17", "site": "govuk-demo", "kind": "para", "style": "synonym", "q": "페이지 오류 제보하기", "gold": [{"role": "button", "name": "Report a problem with this page"}]}
+{"id": "govuk-demo/h18", "site": "govuk-demo", "kind": "para", "style": "synonym", "q": "업데이트 소식 메일로 받기", "gold": [{"role": "button", "name": "Get emails about this page"}, {"role": "link", "name": "Get email updates"}]}
+{"id": "govuk-demo/h19", "site": "govuk-demo", "kind": "para", "style": "synonym", "q": "사이트 내 찾기 창 열기", "gold": [{"url": "/", "ui": "o=;e=button:Hide search menu;s="}, {"role": "button", "name": "Show search menu"}]}
+{"id": "govuk-demo/h20", "site": "govuk-demo", "kind": "para", "style": "mixed", "q": "State Pension 시작 버튼", "gold": [{"role": "button", "name": "Start now", "url": "/check-state-pension", "ui": "o=;e=button:Check how much pension you could get , Hide This Section;s="}]}
+{"id": "govuk-demo/h21", "site": "govuk-demo", "kind": "para", "style": "mixed", "q": "job 공고 검색 시작", "gold": [{"role": "button", "name": "Start now", "url": "/find-a-job", "ui": "o=;e=;s="}, {"url": "/find-a-job", "ui": "o=;e=;s="}]}
+{"id": "govuk-demo/h22", "site": "govuk-demo", "kind": "para", "style": "mixed", "q": "cookies 전부 허용", "gold": [{"role": "button", "name": "Accept additional cookies"}]}
+{"id": "govuk-demo/h23", "site": "govuk-demo", "kind": "para", "style": "mixed", "q": "android 앱 다운로드", "gold": [{"role": "link", "name": "Download the app for Android devices"}, {"role": "link", "name": "Get the GOV.UK app from the google play store"}]}
+{"id": "govuk-demo/h24", "site": "govuk-demo", "kind": "para", "style": "mixed", "q": "Universal Credit 계정 로그인", "gold": [{"role": "link", "name": "Sign in to your Universal Credit account"}]}
+{"id": "govuk-demo/h25", "site": "govuk-demo", "kind": "para", "style": "indirect", "q": "종이로 뽑아서 보고 싶어", "gold": [{"role": "button", "name": "Print this page"}, {"role": "link", "name": "View a printable version of the whole guide"}]}
+{"id": "govuk-demo/h26", "site": "govuk-demo", "kind": "para", "style": "indirect", "q": "일을 잃어서 당장 생활비가 걱정돼", "gold": [{"role": "link", "name": "Universal Credit"}, {"url": "/browse/*", "ui": "o=;e=;s="}]}
+{"id": "govuk-demo/h27", "site": "govuk-demo", "kind": "para", "style": "indirect", "q": "아이 돌봄 비용 지원 계정에 들어가야 해", "gold": [{"role": "link", "name": "Sign in to your childcare account"}]}
+{"id": "govuk-demo/h28", "site": "govuk-demo", "kind": "para", "style": "indirect", "q": "은퇴 후 수입을 미리 계획하고 싶어", "gold": [{"role": "link", "name": "Plan your retirement income: step by step"}]}
+{"id": "govuk-demo/h29", "site": "govuk-demo", "kind": "para", "style": "indirect", "q": "취업 사기 당할까 봐 걱정돼", "gold": [{"role": "link", "name": "Safer Jobs: advice on avoiding job scams"}]}
+{"id": "govuk-demo/hn00", "site": "govuk-demo", "kind": "neg", "style": "negative", "q": "주민등록등본 발급", "gold": []}
+{"id": "govuk-demo/hn01", "site": "govuk-demo", "kind": "neg", "style": "negative", "q": "한국 운전면허 갱신", "gold": []}
+{"id": "govuk-demo/hn02", "site": "govuk-demo", "kind": "neg", "style": "negative", "q": "건강보험료 조회", "gold": []}
+{"id": "govuk-demo/hn03", "site": "govuk-demo", "kind": "neg", "style": "negative", "q": "미국 비자 인터뷰 예약", "gold": []}
+{"id": "govuk-demo/hn04", "site": "govuk-demo", "kind": "neg", "style": "negative", "q": "런던 날씨 예보", "gold": []}
+{"id": "govuk-demo/hn05", "site": "govuk-demo", "kind": "neg", "style": "negative", "q": "축구 경기 티켓 예매", "gold": []}
