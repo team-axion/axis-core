@@ -82,6 +82,8 @@ def build_docs(gv: M.GraphVersion, label_sets: Optional[list[str]] = None) -> tu
     for lb in gv.labels:
         if label_sets is not None and lb.label_set not in label_sets:
             continue
+        if lb.kind == "negative":      # '이 화면이 안 다루는 요청'(labeler-v1): 거절 신호 전용, 검색 문서로 쓰면 안 됨
+            continue
         if lb.kind == "action_hint":   # 단계 문구도 manual > llm > static_ax
             pri = _TEXT_PRI.get(gv.label_sets[lb.label_set].producer, 0)
             if lb.lang == "ko" and lb.action_id and pri >= hint_pri.get(lb.action_id, -1):

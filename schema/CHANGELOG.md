@@ -2,6 +2,17 @@
 
 `axis-graph/1`을 쓰는 코드가 아직 없어서 `schema_version`은 올리지 않는다. 코드가 이 스키마를 쓰기 시작한 뒤의 변경부터 버전을 올린다(schema.md §5-7).
 
+## 2026-11-06 labeler-v1 (추가만, rev3 그대로)
+
+무거운 라벨러(`axis/label/heavy.py`, `docs/labeler-v1.md`)용. 새 필드/파일은 전부 선택이고 기본값이 있어서 옛 지도는 그대로 로드·검증된다.
+`content_hash`(states+actions)에 안 들어가므로 해시도 그대로다. **변환(migration)**: 옛 지도는 고칠 것이 없다(라벨 view = None, facts 없음).
+화면 사실은 `python -m axis.label.facts <버전 디렉터리>`로 뒤에 채우는(백필) 것이 변환이다(`labels/`처럼 새 파일 추가만).
+
+- `Label.kind`에 `negative`: "이 화면이 다루지 않는 요청"(거절 신호 전용). 서버 검색 문서에는 절대 안 넣는다(`store.build_docs`가 건너뜀).
+- `Label.view: summary / request / action / en`(선택): 다필드 검색의 칸 이름. `label_id` 공식에는 안 넣음(같은 문장이면 같은 ID).
+- `FactsMeta` + `PageFacts`(`facts/<facts_set>.meta.json + .jsonl`): 제목들(h1-h3), 경로(breadcrumb), 본문 발췌(800자 이하, 숫자/날짜/이메일/전화 지움), 폼 칸 이름. `GraphVersion.facts_sets/facts`.
+- 검증기: `E_DANGLING_FACTS_STATE`. `W_LABEL_COUNT`는 `view=request`(합성 요청문)를 세지 않는다.
+
 ## 2026-11-06 rev3
 
 빌더 v0 실측(`docs/builder.md` §7 "스키마 구멍")에서 나온 것. `schema_version`은 `axis-graph/1` 그대로, manifest에 `schema_rev: 3`. 새 필드는 전부 기본값이 있고 옛 enum 값은 그대로 유효해서 rev2 지도는 그대로 로드·검증된다(`schema/maps/demo-shop/v0`, `maps/mini-admin/*`, `maps/govuk-demo/*` 모두 오류/경고 그대로 확인).

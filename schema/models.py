@@ -6,6 +6,7 @@ AXIS 상태-행동 그래프 스키마 v1 (axis-graph/1)
 포함
   - pydantic v2 모델: Locator, Evidence, Risk, ParamSlot, UIState, Signature, State, Action,
     LabelSetMeta, Label, EmbeddingMeta, GraphVersionManifest, ValidationRun, GuideSession, StepEvent
+    (labeler-v1, 추가만) Label.kind=negative, Label.view, FactsMeta/PageFacts(facts/ 사이드카)
   - ID 규칙: state_id_of / action_id_of / label_id_of / element_key_of
   - 로더: load_version(dir) -> GraphVersion, to_networkx(gv) -> nx.MultiDiGraph
   - 검증기: validate(gv) -> Report (errors / warnings / metrics)
@@ -378,9 +379,12 @@ class Label(_Base):
     label_set: str
     state_id: str
     action_id: Optional[str] = None      # 이 문장을 실현하는 행동 (있으면 목표 = 행동)
-    kind: Literal["capability", "action_hint"] = "capability"
+    kind: Literal["capability", "action_hint", "negative"] = "capability"
     lang: Literal["ko", "en"] = "ko"
     text: str = Field(min_length=2, max_length=80)
+    # (labeler-v1, 선택) 라벨이 어느 관점에서 나왔나. 다필드 검색이 칸별 가중치를 줄 때만 쓴다. None = 예전 라벨.
+    # kind=negative는 '이 화면이 다루지 않는 요청'(거절 신호 전용, 검색 문서로는 절대 안 씀)
+    view: Optional[Literal["summary", "request", "action", "en"]] = None
 
     def expected_id(self) -> str:
         return label_id_of(self.label_set, self.state_id, self.action_id, self.lang, self.text)
@@ -395,6 +399,27 @@ class EmbeddingMeta(_Base):
     file: str                            # 'emb/ls-manual-0__hash-bow-64.npy'
     ids_file: str                        # 'emb/ls-manual-0__hash-bow-64.ids.json'
     created_at: datetime
+
+class FactsMeta(_Base):
+    """(labeler-v1, 선택) facts/<facts_set>.meta.json. 빌드 때(또는 뒤에 백필로) 화면 HTML에서 결정적으로 뽑은 사실.
+    라벨러 입력 전용. 지도 그래프(states/actions)와 content_hash에는 안 들어간다(labels/처럼 추가만)."""
+    facts_set: str
+    producer: Literal["html-extract"] = "html-extract"
+    extractor: str                        # 'facts-v1' (추출 규칙 버전)
+    source: Literal["fixture", "live", "har"]
+    created_at: datetime
+    page_loads: int = 0
+    notes: str = ""
+
+
+class PageFacts(_Base):
+    """화면 하나(state)의 사실. 숫자/날짜/이메일/전화번호는 추출할 때 지운다(값 저장 금지 원칙과 같음)."""
+    state_id: str
+    url: str                              # 읽은 sample_url(경로)
+    headings: list[str] = Field(default_factory=list, max_length=12)
+    breadcrumb: list[str] = Field(default_factory=list, max_length=8)
+    text: str = Field(default="", max_length=800)   # 본문 발췌(머리글/메뉴/바닥글 빼고)
+    form_labels: list[str] = Field(default_factory=list, max_length=20)
 
 # ───────────────────────── Manifest / Validation ─────────────────────────
 
@@ -605,6 +630,8 @@ class GraphVersion:
     validations: list[ValidationRun]
     states: dict[str, State] = field(default_factory=dict)
     actions: dict[str, Action] = field(default_factory=dict)
+    facts_sets: dict[str, FactsMeta] = field(default_factory=dict)        # (labeler-v1) facts/
+    facts: dict[str, list[PageFacts]] = field(default_factory=dict)
 
     def __post_init__(self):
         self.states = {s.state_id: s for s in self.state_list}
@@ -625,7 +652,12 @@ def load_version(vdir: str | Path) -> GraphVersion:
             for p in sorted((vdir / "emb").glob("*.meta.json"))]
     vals = [ValidationRun.model_validate_json(p.read_text(encoding="utf-8"))
             for p in sorted((vdir / "validation").glob("*.json"))]
-    return GraphVersion(vdir, man, states, actions, lsets, labels, embs, vals)
+    fsets, facts = {}, {}
+    for mp in sorted((vdir / "facts").glob("*.meta.json")):
+        fm = FactsMeta.model_validate_json(mp.read_text(encoding="utf-8"))
+        fsets[fm.facts_set] = fm
+        facts[fm.facts_set] = [PageFacts.model_validate(d) for d in _read_jsonl(mp.with_name(fm.facts_set + ".jsonl"))]
+    return GraphVersion(vdir, man, states, actions, lsets, labels, embs, vals, facts_sets=fsets, facts=facts)
 
 
 def resolve_active(site_dir: str | Path) -> Path:
@@ -877,6 +909,10 @@ def validate(gv: GraphVersion, check_ids: bool = True) -> Report:
             E(f"E_DANGLING_LABEL_STATE {l.label_id} -> {l.state_id}")
         if l.action_id and (l.action_id not in A or A[l.action_id].src_state != l.state_id):
             E(f"E_LABEL_ACTION {l.label_id} -> {l.action_id} (없거나 state_id의 출발 행동이 아님)")
+    for fs, rows in gv.facts.items():
+        for f in rows:
+            if f.state_id not in S:
+                E(f"E_DANGLING_FACTS_STATE {fs} -> {f.state_id}")
     for e in gv.embeddings:
         try:
             X, ids, _ = load_embeddings(gv, e.label_set, e.model)
@@ -913,7 +949,7 @@ def validate(gv: GraphVersion, check_ids: bool = True) -> Report:
     nontrivial_scc = [c for c in nx.strongly_connected_components(H) if len(c) > 1]
     cap = {sid: 0 for sid in S}
     for l in gv.labels:
-        if l.kind == "capability" and l.lang == "ko":
+        if l.kind == "capability" and l.lang == "ko" and l.view != "request":   # 합성 요청문(labeler-v1)은 세지 않음
             cap[l.state_id] = cap.get(l.state_id, 0) + 1
     if gv.labels:
         bad = sorted(sid for sid, c in cap.items() if not 3 <= c <= 8)
