@@ -676,12 +676,11 @@
   },
   "interaction": {
    "states_by_kind": {
-    "page": 3,
-    "tab": 1
+    "page": 4
    },
-   "inplace_state_share": 0.25,
-   "transitions_only_after_interaction": 16,
-   "transitions_only_after_interaction_share": 0.2623,
+   "inplace_state_share": 0.0,
+   "transitions_only_after_interaction": 0,
+   "transitions_only_after_interaction_share": 0.0,
    "opener_actions": 0,
    "opener_unresolved": 0,
    "opener_unresolved_share": null,
@@ -696,9 +695,9 @@
    }
   },
   "templates": {
-   "page_states": 3,
+   "page_states": 4,
    "url_templates": 4,
-   "wildcard_states": 1,
+   "wildcard_states": 2,
    "suspect_word_wildcard_states": 0,
    "suspect_template_share": 0.0,
    "suspect_templates": [],
@@ -764,7 +763,7 @@
   }
  },
  "suspect_vs_gold": {
-  "pages": 3,
+  "pages": 4,
   "tp": 0,
   "fp": 0,
   "fn": 0

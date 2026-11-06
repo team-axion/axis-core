@@ -65,16 +65,16 @@
   "interaction": {
    "states_by_kind": {
     "hover": 4,
-    "tab": 3,
-    "page": 1
+    "page": 3,
+    "tab": 1
    },
-   "inplace_state_share": 0.875,
-   "transitions_only_after_interaction": 407,
-   "transitions_only_after_interaction_share": 0.8392,
-   "opener_actions": 22,
+   "inplace_state_share": 0.625,
+   "transitions_only_after_interaction": 267,
+   "transitions_only_after_interaction_share": 0.5505,
+   "opener_actions": 19,
    "opener_unresolved": 14,
-   "opener_unresolved_share": 0.6364,
-   "opener_elements": 8,
+   "opener_unresolved_share": 0.7368,
+   "opener_elements": 5,
    "opener_elements_unresolved": 0,
    "interaction_unresolved_share": 0.0,
    "builder_counters": {
@@ -85,13 +85,14 @@
    }
   },
   "templates": {
-   "page_states": 1,
+   "page_states": 3,
    "url_templates": 3,
-   "wildcard_states": 1,
-   "suspect_word_wildcard_states": 1,
-   "suspect_template_share": 1.0,
+   "wildcard_states": 2,
+   "suspect_word_wildcard_states": 2,
+   "suspect_template_share": 0.6667,
    "suspect_templates": [
-    "/*/*/subview.do"
+    "/*/*/subview.do",
+    "/sites/*/index.do"
    ],
    "collection_item_actions": 44
   },
@@ -132,7 +133,7 @@
     },
     {
      "check": "suspect_template_share",
-     "value": 1.0,
+     "value": 0.6667,
      "op": "<=",
      "threshold": 0.25,
      "ok": false

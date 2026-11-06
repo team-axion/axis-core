@@ -660,13 +660,12 @@
   },
   "interaction": {
    "states_by_kind": {
-    "page": 6,
-    "menu": 4,
-    "tab": 2
+    "page": 8,
+    "menu": 4
    },
-   "inplace_state_share": 0.5,
-   "transitions_only_after_interaction": 95,
-   "transitions_only_after_interaction_share": 0.5398,
+   "inplace_state_share": 0.3333,
+   "transitions_only_after_interaction": 63,
+   "transitions_only_after_interaction_share": 0.358,
    "opener_actions": 44,
    "opener_unresolved": 40,
    "opener_unresolved_share": 0.9091,
@@ -681,9 +680,9 @@
    }
   },
   "templates": {
-   "page_states": 6,
+   "page_states": 8,
    "url_templates": 8,
-   "wildcard_states": 2,
+   "wildcard_states": 3,
    "suspect_word_wildcard_states": 0,
    "suspect_template_share": 0.0,
    "suspect_templates": [],
@@ -749,7 +748,7 @@
   }
  },
  "suspect_vs_gold": {
-  "pages": 6,
+  "pages": 8,
   "tp": 0,
   "fp": 0,
   "fn": 1

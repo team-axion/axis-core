@@ -82,12 +82,12 @@
   },
   "interaction": {
    "states_by_kind": {
-    "modal": 9,
-    "page": 9
+    "page": 11,
+    "modal": 7
    },
-   "inplace_state_share": 0.5,
-   "transitions_only_after_interaction": 393,
-   "transitions_only_after_interaction_share": 0.5655,
+   "inplace_state_share": 0.3889,
+   "transitions_only_after_interaction": 299,
+   "transitions_only_after_interaction_share": 0.4302,
    "opener_actions": 83,
    "opener_unresolved": 73,
    "opener_unresolved_share": 0.8795,
@@ -102,7 +102,7 @@
    }
   },
   "templates": {
-   "page_states": 9,
+   "page_states": 11,
    "url_templates": 11,
    "wildcard_states": 1,
    "suspect_word_wildcard_states": 0,
@@ -717,7 +717,9 @@
   "examples_hit": [
    [
     "/index.do",
-    []
+    [
+     "/index.do"
+    ]
    ],
    [
     "/tcs/eds/ctm/selectContestDataList.do",
@@ -733,7 +735,9 @@
    ],
    [
     "/",
-    []
+    [
+     "/"
+    ]
    ]
   ]
  },

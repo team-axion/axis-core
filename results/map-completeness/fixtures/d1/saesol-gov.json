@@ -685,13 +685,12 @@
   },
   "interaction": {
    "states_by_kind": {
-    "page": 8,
-    "menu": 5,
-    "tab": 1
+    "page": 9,
+    "menu": 5
    },
-   "inplace_state_share": 0.4286,
-   "transitions_only_after_interaction": 91,
-   "transitions_only_after_interaction_share": 0.455,
+   "inplace_state_share": 0.3571,
+   "transitions_only_after_interaction": 76,
+   "transitions_only_after_interaction_share": 0.38,
    "opener_actions": 65,
    "opener_unresolved": 60,
    "opener_unresolved_share": 0.9231,
@@ -706,11 +705,11 @@
    }
   },
   "templates": {
-   "page_states": 8,
+   "page_states": 9,
    "url_templates": 9,
    "wildcard_states": 5,
    "suspect_word_wildcard_states": 3,
-   "suspect_template_share": 0.375,
+   "suspect_template_share": 0.3333,
    "suspect_templates": [
     "/life/*",
     "/minwon/apply/*",
@@ -752,7 +751,7 @@
     },
     {
      "check": "suspect_template_share",
-     "value": 0.375,
+     "value": 0.3333,
      "op": "<=",
      "threshold": 0.25,
      "ok": false
@@ -776,7 +775,7 @@
   }
  },
  "suspect_vs_gold": {
-  "pages": 8,
+  "pages": 9,
   "tp": 3,
   "fp": 0,
   "fn": 1

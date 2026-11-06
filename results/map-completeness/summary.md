@@ -157,7 +157,7 @@ base 합계: 상태 {'template_over_merge': 9, 'wrong_dst': 4, 'requires_state':
 
 ## 6. 카드의 '단어 칸 *' 표시 vs 정답 과병합 (픽스처 eval-map + base, 페이지 상태) [측정]
 
-TP 19, FP 6, FN 8 → 정밀도 0.76, 재현율 0.70. (정답 없는 실사이트에서 과병합 '노출'로만 쓰는 근거)
+TP 19, FP 10, FN 8 → 정밀도 0.66, 재현율 0.70. (정답 없는 실사이트에서 과병합 '노출'로만 쓰는 근거)
 
 ## 7. 실사이트 추정 (정답 없음) [측정, 추정치는 추론 포함]
 
@@ -165,9 +165,9 @@ TP 19, FP 6, FN 8 → 정밀도 0.76, 재현율 0.70. (정답 없는 실사이�
 
 | 사이트 | 버전 | 상태 | 문서 로드 | cap | 도착 모름(사이트 안) | 예산 frontier | 위험 건너뜀 | 상호작용 뒤 상태 | 여는 행동 결과 모름 | 단어 '*' 상태 | entry 도달 | 게이트 제안 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| govuk | govuk-20261106-33660c | 18 | 101 | max_clicks,max_states,page_budget | 0.61 | 0.46 | 42 | 0.22 | 0.00 | 0.43 | 0.94 | 미달: unknown_rate_excl_offsite, budget_frontier_share, suspect_template_share |
-| datago | datago-20261106-8023fa | 18 | 74 | max_clicks,page_budget | 0.87 | 0.58 | 32 | 0.50 | 0.00 | 0.00 | 1.00 | 미달: unknown_rate_excl_offsite, budget_frontier_share |
-| konkuk | konkuk-20261106-427652 | 8 | 75 | max_clicks,page_budget | 0.90 | 0.52 | 17 | 0.88 | 0.00 | 1.00 | 1.00 | 미달: unknown_rate_excl_offsite, budget_frontier_share, suspect_template_share |
+| govuk | govuk-20261106-33660c | 18 | 101 | max_clicks,max_states,page_budget | 0.61 | 0.46 | 42 | 0.11 | 0.00 | 0.38 | 0.94 | 미달: unknown_rate_excl_offsite, budget_frontier_share, suspect_template_share |
+| datago | datago-20261106-8023fa | 18 | 74 | max_clicks,page_budget | 0.87 | 0.58 | 32 | 0.39 | 0.00 | 0.00 | 1.00 | 미달: unknown_rate_excl_offsite, budget_frontier_share |
+| konkuk | konkuk-20261106-427652 | 8 | 75 | max_clicks,page_budget | 0.90 | 0.52 | 17 | 0.62 | 0.00 | 0.67 | 1.00 | 미달: unknown_rate_excl_offsite, budget_frontier_share, suspect_template_share |
 | sauce | sauce-20261106-12b701 | 10 | 116 | max_page_loads | 0.20 | 0.06 | 24 | 0.00 | - | 0.10 | 1.00 | 통과 |
 | dmv | dmv-20261106-829ece | 5 | 44 | site_stopped | 0.79 | 0.66 | 9 | 0.40 | 0.00 | 0.67 | 1.00 | 미달: unknown_rate_excl_offsite, budget_frontier_share, suspect_template_share |
 
@@ -185,9 +185,9 @@ TP 19, FP 6, FN 8 → 정밀도 0.76, 재현율 0.70. (정답 없는 실사이�
 
 | 사이트 | 상태 종류 | 상호작용 뒤 상태 몫 | 상호작용 뒤 전이 몫 | 여는 행동(결과 모름) | 여는 요소 결과 한 번도 못 봄 |
 |---|---|---|---|---|---|
-| govuk | {'page': 14, 'menu': 4} | 0.22 | 0.21 | 34 (32) | 0/2 |
-| datago | {'modal': 9, 'page': 9} | 0.50 | 0.57 | 83 (73) | 0/10 |
-| konkuk | {'hover': 4, 'tab': 3, 'page': 1} | 0.88 | 0.84 | 22 (14) | 0/8 |
+| govuk | {'page': 16, 'menu': 2} | 0.11 | 0.10 | 34 (32) | 0/2 |
+| datago | {'page': 11, 'modal': 7} | 0.39 | 0.43 | 83 (73) | 0/10 |
+| konkuk | {'hover': 4, 'page': 3, 'tab': 1} | 0.62 | 0.55 | 19 (14) | 0/5 |
 | sauce | {'page': 10} | 0.00 | 0.00 | 0 (0) | 0/0 |
 | dmv | {'page': 3, 'modal': 2} | 0.40 | 0.18 | 6 (4) | 0/2 |
 
@@ -235,13 +235,13 @@ TP 19, FP 6, FN 8 → 정밀도 0.76, 재현율 0.70. (정답 없는 실사이�
 
 | 사이트 | 버전 | 상태 | 문서 로드 | cap | 도착 모름(사이트 안) | 예산 frontier | 위험 건너뜀 | 상호작용 뒤 상태 | 여는 행동 결과 모름 | 단어 '*' 상태 | entry 도달 | 게이트 제안 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| mini-admin | mini-admin-20261106-f31999 | 13 | 59 | - | 0.15 | 0.00 | 6 | 0.31 | 0.00 | 0.00 | 1.00 | 통과 |
+| mini-admin | mini-admin-20261106-f31999 | 13 | 59 | - | 0.15 | 0.00 | 6 | 0.23 | 0.00 | 0.00 | 1.00 | 통과 |
 | shop-site | shop-site-20261106-c3323f | 9 | 47 | - | 0.09 | 0.01 | 0 | 0.00 | - | 0.56 | 1.00 | 미달: suspect_template_share |
-| saesol-gov | saesol-gov-20261106-b2d8a9 | 30 | 130 | - | 0.41 | 0.02 | 3 | 0.43 | 0.00 | 0.41 | 1.00 | 미달: suspect_template_share |
-| riverside-lib | riverside-lib-20261106-021619 | 34 | 122 | - | 0.43 | 0.02 | 42 | 0.44 | 0.06 | 0.05 | 0.97 | 통과 |
-| govuk | govuk-20261106-33660c | 18 | 101 | max_clicks,max_states,page_budget | 0.61 | 0.46 | 42 | 0.22 | 0.00 | 0.43 | 0.94 | 미달: unknown_rate_excl_offsite, budget_frontier_share, suspect_template_share |
-| datago | datago-20261106-8023fa | 18 | 74 | max_clicks,page_budget | 0.87 | 0.58 | 32 | 0.50 | 0.00 | 0.00 | 1.00 | 미달: unknown_rate_excl_offsite, budget_frontier_share |
-| konkuk | konkuk-20261106-427652 | 8 | 75 | max_clicks,page_budget | 0.90 | 0.52 | 17 | 0.88 | 0.00 | 1.00 | 1.00 | 미달: unknown_rate_excl_offsite, budget_frontier_share, suspect_template_share |
+| saesol-gov | saesol-gov-20261106-b2d8a9 | 30 | 130 | - | 0.41 | 0.02 | 3 | 0.37 | 0.08 | 0.42 | 1.00 | 미달: suspect_template_share |
+| riverside-lib | riverside-lib-20261106-021619 | 34 | 122 | - | 0.43 | 0.02 | 42 | 0.35 | 0.20 | 0.09 | 0.97 | 통과 |
+| govuk | govuk-20261106-33660c | 18 | 101 | max_clicks,max_states,page_budget | 0.61 | 0.46 | 42 | 0.11 | 0.00 | 0.38 | 0.94 | 미달: unknown_rate_excl_offsite, budget_frontier_share, suspect_template_share |
+| datago | datago-20261106-8023fa | 18 | 74 | max_clicks,page_budget | 0.87 | 0.58 | 32 | 0.39 | 0.00 | 0.00 | 1.00 | 미달: unknown_rate_excl_offsite, budget_frontier_share |
+| konkuk | konkuk-20261106-427652 | 8 | 75 | max_clicks,page_budget | 0.90 | 0.52 | 17 | 0.62 | 0.00 | 0.67 | 1.00 | 미달: unknown_rate_excl_offsite, budget_frontier_share, suspect_template_share |
 | sauce | sauce-20261106-12b701 | 10 | 116 | max_page_loads | 0.20 | 0.06 | 24 | 0.00 | - | 0.10 | 1.00 | 통과 |
 | dmv | dmv-20261106-829ece | 5 | 44 | site_stopped | 0.79 | 0.66 | 9 | 0.40 | 0.00 | 0.67 | 1.00 | 미달: unknown_rate_excl_offsite, budget_frontier_share, suspect_template_share |
 

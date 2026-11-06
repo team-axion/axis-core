@@ -579,18 +579,18 @@
   },
   "interaction": {
    "states_by_kind": {
-    "page": 16,
-    "tab": 7,
+    "page": 19,
     "menu": 4,
+    "tab": 4,
     "modal": 1
    },
-   "inplace_state_share": 0.4286,
-   "transitions_only_after_interaction": 191,
-   "transitions_only_after_interaction_share": 0.4716,
-   "opener_actions": 124,
+   "inplace_state_share": 0.3214,
+   "transitions_only_after_interaction": 145,
+   "transitions_only_after_interaction_share": 0.358,
+   "opener_actions": 122,
    "opener_unresolved": 113,
-   "opener_unresolved_share": 0.9113,
-   "opener_elements": 10,
+   "opener_unresolved_share": 0.9262,
+   "opener_elements": 9,
    "opener_elements_unresolved": 0,
    "interaction_unresolved_share": 0.0,
    "builder_counters": {
@@ -601,11 +601,11 @@
    }
   },
   "templates": {
-   "page_states": 16,
+   "page_states": 19,
    "url_templates": 18,
-   "wildcard_states": 6,
-   "suspect_word_wildcard_states": 1,
-   "suspect_template_share": 0.0625,
+   "wildcard_states": 8,
+   "suspect_word_wildcard_states": 2,
+   "suspect_template_share": 0.1053,
    "suspect_templates": [
     "/visit/*"
    ],
@@ -645,7 +645,7 @@
     },
     {
      "check": "suspect_template_share",
-     "value": 0.0625,
+     "value": 0.1053,
      "op": "<=",
      "threshold": 0.25,
      "ok": true
@@ -669,9 +669,9 @@
   }
  },
  "suspect_vs_gold": {
-  "pages": 16,
+  "pages": 19,
   "tp": 1,
-  "fp": 0,
+  "fp": 1,
   "fn": 2
  },
  "variant": "rs-budget"

@@ -643,18 +643,18 @@
   },
   "interaction": {
    "states_by_kind": {
-    "page": 12,
+    "page": 13,
     "menu": 5,
-    "tab": 3,
+    "tab": 2,
     "modal": 1
    },
-   "inplace_state_share": 0.4286,
-   "transitions_only_after_interaction": 134,
-   "transitions_only_after_interaction_share": 0.4527,
-   "opener_actions": 108,
+   "inplace_state_share": 0.381,
+   "transitions_only_after_interaction": 119,
+   "transitions_only_after_interaction_share": 0.402,
+   "opener_actions": 106,
    "opener_unresolved": 98,
-   "opener_unresolved_share": 0.9074,
-   "opener_elements": 9,
+   "opener_unresolved_share": 0.9245,
+   "opener_elements": 8,
    "opener_elements_unresolved": 0,
    "interaction_unresolved_share": 0.0,
    "builder_counters": {
@@ -665,11 +665,11 @@
    }
   },
   "templates": {
-   "page_states": 12,
+   "page_states": 13,
    "url_templates": 13,
    "wildcard_states": 9,
    "suspect_word_wildcard_states": 5,
-   "suspect_template_share": 0.4167,
+   "suspect_template_share": 0.3846,
    "suspect_templates": [
     "/facility/*",
     "/life/*",
@@ -715,7 +715,7 @@
     },
     {
      "check": "suspect_template_share",
-     "value": 0.4167,
+     "value": 0.3846,
      "op": "<=",
      "threshold": 0.25,
      "ok": false
@@ -739,7 +739,7 @@
   }
  },
  "suspect_vs_gold": {
-  "pages": 12,
+  "pages": 13,
   "tp": 5,
   "fp": 0,
   "fn": 1
