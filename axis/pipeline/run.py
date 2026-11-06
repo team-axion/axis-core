@@ -169,6 +169,7 @@ def run(url: str, site: str, maps_root: Path, cfg: dict, builder_args: list[str]
         vbuilt.replace(vdir)
         shutil.rmtree(staging, ignore_errors=True)
         _rmdir_quiet(staging.parent)
+        write_completeness(vdir, log)
         rep["label_errors"] = label(vdir, labels, spec, log)
         gv = M.load_version(vdir)
         if d is not None:
@@ -199,6 +200,19 @@ def run(url: str, site: str, maps_root: Path, cfg: dict, builder_args: list[str]
     except Exception as e:  # noqa: BLE001
         rep.update(outcome="failed", why=f"{type(e).__name__}: {e}")
     return _finish(sdir, rep, d, t0)
+
+
+def write_completeness(vdir: Path, log=print) -> Optional[Path]:
+    """지도 완전성 카드를 버전 디렉터리에 completeness.json으로 남긴다(추가 파일만, docs/map-completeness.md).
+    게이트/게시/보고서는 이 카드를 안 본다. 실패해도 파이프라인은 그대로 간다."""
+    try:
+        from axis.pipeline.completeness import write_card
+        p = write_card(vdir)
+        log(f"[completeness] {p} (게이트에는 안 씀)")
+        return p
+    except Exception as e:  # noqa: BLE001
+        log(f"[completeness] 카드 못 만듦(무시): {type(e).__name__}: {e}")
+        return None
 
 
 def _rmdir_quiet(p: Path) -> None:
