@@ -38,13 +38,26 @@ def find_action(gv: M.GraphVersion, sid: str, spec: dict) -> M.Action:
     return hits[0]
 
 
-def labels_from_spec(gv: M.GraphVersion, spec: dict) -> list[M.Label]:
+def labels_from_spec(gv: M.GraphVersion, spec: dict, skipped: list | None = None) -> list[M.Label]:
+    """skipped에 목록을 주면 지도에 없는 상태/행동은 오류 대신 건너뛰고 거기에 적는다(다시 빌드한 실사이트 지도용)."""
     ls, out = spec["label_set"], []
     for st in spec["states"]:
-        s = find_state(gv, st["url_template"], st.get("ui_key", "o=;e=;s="))
+        try:
+            s = find_state(gv, st["url_template"], st.get("ui_key", "o=;e=;s="))
+        except KeyError as e:
+            if skipped is None:
+                raise
+            skipped.append(str(e).strip("'\""))
+            continue
         out += [make_label(ls, s.state_id, t) for t in st.get("labels", [])]
         for ac in st.get("actions", []):
-            a = find_action(gv, s.state_id, ac)
+            try:
+                a = find_action(gv, s.state_id, ac)
+            except KeyError as e:
+                if skipped is None:
+                    raise
+                skipped.append(str(e).strip("'\""))
+                continue
             out += [make_label(ls, s.state_id, t, action_id=a.action_id) for t in ac.get("goal", [])]
             if ac.get("hint"):
                 out.append(make_label(ls, s.state_id, ac["hint"], kind="action_hint", action_id=a.action_id))
@@ -55,12 +68,17 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="수동 한국어 라벨 쓰기")
     ap.add_argument("version_dir")
     ap.add_argument("spec")
+    ap.add_argument("--skip-missing", action="store_true", help="지도에 없는 상태/행동은 건너뛰고 meta notes에 적음(기본: 오류)")
     a = ap.parse_args(argv)
     spec = json.loads(Path(a.spec).read_text(encoding="utf-8"))
     gv = M.load_version(a.version_dir)
-    labels = labels_from_spec(gv, spec)
+    skipped = [] if a.skip_missing else None
+    labels = labels_from_spec(gv, spec, skipped)
+    note = f" (spec: {Path(a.spec).name}" + (f"; 지도에 없어 건너뜀 {len(skipped)}: {'; '.join(skipped)}" if skipped else "") + ")"
     meta = M.LabelSetMeta(label_set=spec["label_set"], producer="manual", model=None, created_at=M.utcnow(),
-                          langs=["ko"], notes=spec.get("notes", "") + f" (spec: {Path(a.spec).name})")
+                          langs=["ko"], notes=spec.get("notes", "") + note)
+    for x in skipped or []:
+        print("skipped:", x)
     p = write_label_set(Path(a.version_dir), meta, labels)
     print(f"wrote {len(labels)} labels -> {p}")
     return 0

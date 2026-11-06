@@ -46,6 +46,7 @@ $PY -m tests.test_builder                                          # 로컬 픽�
 | `--no-frames` *(v0.1)* | 켬 | 같은 출처 iframe 안 링크/버튼 클릭 끄기 |
 | `--headless` / `--headed` | headless | |
 | `--block-regex` | (없음) | 위험 이름 regex 추가(여러 번 가능) |
+| `--skip-regex` | (없음) | 누르지만 않을 이름 regex(예: 쿠키 동의). 위험 판정이 아니라 risk unknown + `not_executed_budget` + note `not clicked: --skip-regex`(wave 3a, 리뷰 2 B5). `--block-regex`로 쿠키 버튼을 막으면 irreversible=yes로 찍혀 '되돌릴 수 없음'에 오탐이 생긴다 |
 | `--seed` | 0 | manifest에 기록. 탐색 자체는 DOM 순서라 결정적(난수 안 씀). replay 표본 seed는 따로 |
 | `--respect-robots` / `--ignore-robots` | localhost 아니면 켜짐 | robots.txt (Python urllib로 한 번 읽음) |
 | `--explore-search` | 끔 | GET 검색 폼에 `test`를 넣고 제출해 봄 |

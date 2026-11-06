@@ -48,7 +48,8 @@ class Replayer:
         self.br, self.gv, self.base = br, gv, site_url.rstrip("/")
         self.quiet_ms, self.max_ms, self.delay = quiet_ms, max_ms, delay_ms / 1000
         self.fixtures = gv.manifest.builder.config.get("slot_fixtures", {"query": "test"})
-        self.rules = RiskRules(gv.manifest.builder.config.get("block_regex") or [])
+        bc = gv.manifest.builder.config
+        self.rules = RiskRules(bc.get("block_regex") or [], bc.get("skip_regex") or [])
         self.revisit: dict[str, list[bool]] = {}
 
     async def matches(self, sid: str) -> tuple[bool, str]:
@@ -75,8 +76,8 @@ class Replayer:
         if h is None:
             return f"locator miss ({r.get('via')}, {r.get('candidates')} candidates)"
         el = r.get("el") or {}
-        hit = self.rules.match(el.get("name"), el.get("href"))
-        if hit:   # 슬롯이 위험 요소로 해석되면 누르지 않음
+        hit = self.rules.match(el.get("name"), el.get("href")) or self.rules.skipped(el.get("name"))
+        if hit:   # 슬롯이 위험(또는 --skip-regex) 요소로 해석되면 누르지 않음
             return f"refused: resolved element matches risk pattern ({hit[:80]})"
         await asyncio.sleep(self.delay)
         try:

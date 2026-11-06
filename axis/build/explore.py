@@ -379,6 +379,9 @@ class Explorer:
         hit = self.rules.match(el.get("name"), el.get("href"))
         if hit:
             return "not_executed_risky", hit
+        skip = self.rules.skipped(el.get("name"))
+        if skip:
+            return "not_executed_budget", skip
         h = el.get("href") or ""
         if h.startswith(("http://", "https://")) and origin_of(h) != self.origin:
             return "off_site", f"resolved element links off-site ({origin_of(h)})"
@@ -555,6 +558,11 @@ class Explorer:
                                                     evidence=[R.ev("network", f"same role+name as an element that fired non-GET ({role_name})")])
             add(None, "not_executed_risky" if hit else self.risky_names[role_name], r, 0,
                 note=None if hit else "not clicked: same role+name fired non-GET elsewhere")
+            return
+        skip = next((h for h in (self.rules.skipped(e.get("name")) for e in c.els) if h), None)
+        if skip:                    # --skip-regex: 예의상 안 누름(쿠키 동의 등). 위험 판정은 아님
+            self.c["skipped_policy"] += 1
+            add(None, "not_executed_budget", R.skipped(skip), 0, note="not clicked: --skip-regex")
             return
         hkind, _ = self.href_info(el, node.snap.url)
         if hkind == "off" and c.kind == "el":
@@ -735,8 +743,8 @@ class Explorer:
             loc = locator_of(el)
             stab = self.stab_of(node, el)
             ident = f"hover|{ekey(el)}"
-            if self.rules.match(el.get("name"), el.get("href")):
-                continue                     # 위험 이름: 마우스도 안 올림 (클릭 후보 쪽에서 risky로 기록됨)
+            if self.rules.match(el.get("name"), el.get("href")) or self.rules.skipped(el.get("name")):
+                continue                     # 위험/건너뛸 이름: 마우스도 안 올림 (클릭 후보 쪽에서 기록됨)
             if ident in self.outcomes:
                 oc = self.outcomes[ident]
                 if oc.kind == "inplace":
