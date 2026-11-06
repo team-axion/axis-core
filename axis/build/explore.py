@@ -165,6 +165,8 @@ class Explorer:
         self.log("  ! " + msg)
 
     def out_of_budget(self) -> str | None:
+        if self.br.guard and self.br.guard.stopped:      # 실사이트 정지(429/403/봇 확인, siteguard.py): 더 누르지 않음
+            return "site_stopped"
         if self.c["clicks"] >= self.cfg.max_clicks:
             return "max_clicks"
         if time.monotonic() - self.t0 > self.cfg.max_wall_s:

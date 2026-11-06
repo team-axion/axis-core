@@ -14,6 +14,7 @@ from urllib.parse import urlparse
 
 from . import prefetch as PF
 from . import settle as ST
+from . import siteguard as SG
 from ._paths import OBSERVER_JS
 from .templates import origin_of
 
@@ -122,17 +123,20 @@ class Browser:
         self.origin: str | None = None     # 정하면 다른 출처 문서 이동을 막고, non-GET을 이 출처 기준으로 클릭 탓으로 봄
         self.background: set = set()       # 페이지를 열기만 해도 나가는 non-GET (method, path) - 분석 beacon 등
         self.json_mode = False             # Playwright 직렬화가 깨진 페이지를 만나면 True (call 참고)
+        self.guard = SG.Guard.from_env()   # 실사이트 평가용 예의 장치/HAR 기록·재생 (AXIS_SITE_GUARD 있을 때만, siteguard.py)
 
     async def start(self):
         self.browser = await self.pw.chromium.launch(headless=self.headless)
         # service worker를 막아야 페이지 요청이 전부 route를 거친다 (SW가 처리한 요청은 route에 안 걸림)
         self.ctx = await self.browser.new_context(viewport=VIEWPORT, locale=LOCALE, accept_downloads=False,
-                                                  service_workers="block")
+                                                  service_workers="block",
+                                                  **(self.guard.har_kwargs() if self.guard else {}))
         await self.ctx.add_init_script(PF.GUARD_JS)       # speculation rules / link prefetch 끄기 (prefetch.py)
         await self.ctx.route("**/*", self._route)
         self.ctx.on("request", self._ctx_request)
         await self.ctx.route_web_socket("**", self._ws)    # 서버에 연결 안 함 (웹소켓으로 상태를 바꾸는 앱 대비)
         self.ctx.on("page", self._on_page)
+        await SG.attach_async(self)                        # 빌더 route보다 나중에 등록 → 먼저 실행 (설정 없으면 아무것도 안 함)
         self.page = await self.ctx.new_page()
         self._wire(self.page)
         ua = await self.page.evaluate("() => navigator.userAgent")
@@ -141,6 +145,8 @@ class Browser:
         return self
 
     async def close(self):
+        if self.guard:
+            await self.ctx.close()                         # HAR 기록은 컨텍스트를 닫을 때 써진다
         await self.browser.close()
 
     async def close_strays(self) -> int:
