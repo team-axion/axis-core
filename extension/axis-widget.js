@@ -669,9 +669,15 @@
       // (예전에는 확인 창 -> 항목 고르기 순서라 확인 창이 '목록에서 원하는 항목을 고르세요'만 보여 줬다, docs/graph-select.md §안전)
       if (S.slotList && !S.picked[step.idx]) {
         var its = slotItems(S.slotList, sn.obs, sn.nodes);
-        var h1 = step.slot_hint && its.filter(function (e) { return e.label.trim() === step.slot_hint; });
-        if (h1 && h1.length === 1) S.picked[step.idx] = h1[0].label;
-        else if (its.length) { S.phase = 'pick'; S.pickConfirm = true; S.pickItems = its.map(function (e) { return e.label; }).slice(0, 50); }
+        // 묶음 css에 맞는 항목이 화면에 없으면(닫힌 메뉴, 안 그려진 목록) slotItems가 물러난 다른 요소를 고르게 하지 않는다:
+        // 확인 창은 그대로 두고, 확인 뒤 예전 길(메뉴 다시 열기 / 고르기)로 감(리뷰 2026-11-07)
+        if (its.length && inSlotCss(its, S.slotList, sn.nodes)) {
+          var h1 = step.slot_hint && its.filter(function (e) { return e.label.trim() === step.slot_hint; });
+          if (h1 && h1.length === 1) {
+            S.picked[step.idx] = h1[0].label;
+            sapi('/pick', { pos: S.pos, action_id: step.action_id, name: h1[0].label }).catch(noop);
+          } else { S.phase = 'pick'; S.pickConfirm = true; S.pickItems = its.map(function (e) { return e.label; }).slice(0, 50); }
+        }
       }
       render();
       if (!alreadyLogged) post(ev, lat, t0, note, 'ok');
@@ -1417,9 +1423,14 @@
         var b = box.appendChild(el('div', { role: 'listitem' })).appendChild(el('button', { type: 'button', class: 'pick' }, n));
         listen(b, 'click', function () {
           S.picked[step.idx] = n; S.lastDid = null;
-          sapi('/pick', { pos: S.pos, action_id: step.action_id, name: n }).catch(noop);   // 페이지를 옮겨도 기억
+          var pr = sapi('/pick', { pos: S.pos, action_id: step.action_id, name: n }).catch(noop);   // 페이지를 옮겨도 기억
           if (S.pickConfirm) { S.pickConfirm = false; S.phase = 'confirm'; render(); return; }   // 이제 그 항목으로 확인 창
           S.phase = 'guide';
+          if (step.confirm) {   // 확인 단계에서 확인 뒤 고름/바꿈: 서버가 (다른 항목이면) 확인을 지웠는지 물어본 뒤에만 그림
+            clearHl(); render();
+            pr.then(function () { return check('pick'); });
+            return;
+          }
           var sn = snap(), t0 = performance.now();
           showStep(sn, { tier: S.tier, locate_verdict: 'same', user_did: 'followed' }, {}, t0,
             { plan_step: S.pos, reason: 'pick', decision: 'pick' }, false);
@@ -1435,7 +1446,8 @@
     $('#axis-dlg-t').textContent = step.irreversible === 'yes' ? t('dlgTitle') : t('dlgTitleUnk');
     $('.ack-t').textContent = step.irreversible === 'yes' ? t('ack') : t('ackUnk');
     var pk = S.picked[step.idx];
-    $('#axis-dlg-d').textContent = (pk ? t('dlgPicked', pk) : '') + (step.hint ? step.hint + '. ' : '') + (step.warning || '') +
+    // 경고 먼저, 고른 항목(페이지 글자)은 그 뒤에(페이지가 '취소 가능' 같은 글을 경고 앞에 끼우지 못하게, 리뷰 2026-11-07)
+    $('#axis-dlg-d').textContent = (step.warning || '') + (pk ? ' ' + t('dlgPicked', pk) : '') + (step.hint ? step.hint + '. ' : '') +
       t('dlgNext', step.text);
     var ack = $('.ack'), show = $('.show');
     ack.checked = false; show.disabled = true;

@@ -230,6 +230,9 @@ def router(sites: dict, events, sessions: Sessions, run_plan: Callable, log_even
             st = g.step()
             if not st or req.pos != g.pos or req.action_id != st["action_id"]:
                 raise HTTPException(409, "not the current step")
+            old = g.picked.get(str(st["idx"]))
+            if old is not None and old != req.name:
+                g.confirmed.discard((g.rev, g.pos))   # 확인한 뒤 다른 항목으로 바꾸면 그 항목으로 다시 확인(확인은 고른 항목에 묶임)
             g.picked[str(st["idx"])] = req.name
             return {"ok": True}
 

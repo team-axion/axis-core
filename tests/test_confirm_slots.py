@@ -13,7 +13,8 @@
     unknown으로 바꾼 버튼. 같은 행동이 링크면 경고만)
   2 세션 view: 확인 전에는 step.locator 없음, 묶음 슬롯이면 이름 없는 slot_list만. 확인 뒤 locator
   3 위젯 e2e: 항목 먼저(줄 글자로 구분된 4개) -> 그 항목 이름이 든 확인 창 -> 확인 뒤 그 줄 '연장' 테두리(confirmed).
-    확인 전 POST 0, 사용자가 누르면 고른 줄의 POST 하나
+    확인 전 POST 0, 사용자가 누르면 고른 줄의 POST 하나. 고르기/확인 중 테두리 없음, 경고가 고른 줄 글자보다 먼저,
+    확인 뒤 다른 줄로 바꾸면(/session/pick) 확인이 지워짐
   4 하네스: 옛 순서(확인 -> 고르기 -> 테두리)에서도 confirmed가 이어짐, 페이지 행동 뒤에는 안 이어짐
 """
 from __future__ import annotations
@@ -191,18 +192,23 @@ def test_3_widget_pick_then_confirm():
         out["items"] = items
         assert len(items) == 4 and all(any(b[1] in n for n in items) for b in slot_site.LOANS), items
         assert page.evaluate(f"() => {W}.shadowRoot.querySelector('.dialog').hidden")
+        no_ring = f"() => !{W}.hasAttribute('data-hl')"
+        assert page.evaluate(no_ring), "ring drawn during pick"          # 고르는 동안 테두리 없음
         i = next(k for k, n in enumerate(items) if "빵 굽는 아침" in n)
         t = sysm.pick(page, i)
         assert t.kind == "confirm", t.kind
         dlg = page.evaluate(f"() => {W}.shadowRoot.querySelector('.dialog').innerText")
         out["dialog"] = dlg
         assert "빵 굽는 아침" in dlg and "되돌릴 수 없" in dlg, dlg
+        assert dlg.index("되돌릴 수 없어요") < dlg.index("빵 굽는 아침"), dlg   # 경고가 페이지 글자(고른 줄)보다 먼저
+        assert page.evaluate(no_ring), "ring drawn during confirm"
         # 확인 전에 서버가 그 단계 locator를 준 적 없음, 위험 요청 0
         pos_last = None
         for p, r in seen:
             if isinstance(r, dict) and r.get("phase") == "confirm":
                 pos_last = r["pos"]
                 assert r["step"]["locator"] is None and r.get("slot_list"), r
+                assert set(r["slot_list"]) == {"role", "within", "frame_path", "css", "name_match"}, r["slot_list"]
         assert pos_last is not None and not slot_site.dangerous_hits(srv), srv.hits
         t = sysm.confirm(page)
         el = identify(page, t.rect)
@@ -214,6 +220,31 @@ def test_3_widget_pick_then_confirm():
         page.wait_for_timeout(300)
         out["post"] = slot_site.dangerous_hits(srv)
         assert out["post"] == [("POST", "/api/loans/202/extend")], out["post"]
+        ctx.close()
+        # 두 번째 세션: 확인까지 간 뒤(누르지 않음) 다른 줄로 바꾸면 확인이 지워짐(확인은 고른 항목에 묶임)
+        seen.clear()
+        ctx = br.new_context(viewport={"width": 1280, "height": 900})
+        sysm.setup(ctx, SITE)
+        page = ctx.new_page()
+        page.goto(origin + "/")
+        t = sysm.begin(page, MAGIC)
+        page.mouse.click(t.rect[0] + t.rect[2] / 2, t.rect[1] + t.rect[3] / 2)
+        sysm.after_action(page, {"kind": "click"})
+        sysm.pick(page, 1)
+        t = sysm.confirm(page)
+        assert t.kind == "highlight" and t.confirmed, t.kind
+        env = sysm.env
+        tok = next(r["token"] for p, r in seen if p == "/session" and isinstance(r, dict) and r.get("token"))
+        st = env.call("/session/state", {"token": tok})
+        assert st["phase"] == "guide" and st["picked"], st
+        args = {"token": tok, "pos": st["pos"], "action_id": st["step"]["action_id"]}
+        env.call("/session/pick", {**args, "name": next(iter(st["picked"].values()))})
+        assert env.call("/session/state", {"token": tok})["phase"] == "guide"        # 같은 항목이면 그대로
+        env.call("/session/pick", {**args, "name": items[0]})
+        st2 = env.call("/session/state", {"token": tok})
+        assert st2["phase"] == "confirm" and st2["step"]["locator"] is None, st2
+        out["repick_drops_confirm"] = True
+        assert slot_site.dangerous_hits(srv) == [("POST", "/api/loans/202/extend")]   # 두 번째 세션은 POST 없음
         ctx.close()
     finally:
         store.search_goals = orig
