@@ -17,6 +17,9 @@
 
 ## 1. 실행
 
+LLM은 이 작업 어디에도 안 쓴다(정답, 지표, 빌드, 실사이트 라벨 전부 LLM 0회). 학교 vLLM 서버가 꺼져 있어도 아래 명령은 전부 그대로 돈다. 리뷰 2 §4-1의 LLM 추출 그래프 베이스라인은 안 했다(§11).
+
+
 ```
 PY=/Users/neuron.bot/gradproject/AXIS/.venv/bin/python
 $PY -m eval.graphgold.make                          # 정답 스펙 → eval/graphgold/<site>.json (이미 커밋됨, 바꾸면 버전 올릴 것)
@@ -59,7 +62,7 @@ $PY -m eval.graphacc_runs measure --tag v02 --groups builds && $PY -m eval.graph
 | riverside-lib | riverside-lib-g1 | 109 (33) | 1,675 | 137 | 46 | 5 |
 
 - **일부러 범위 밖**(정답 JSON `out_of_scope`): 입력칸/선택칸 행동(type/select, 폼 값은 상태가 아님), 제자리 UI 두 개를 동시에 연 조합(COMBO, 지도의 조합 상태도 채점 제외), 404, POST 응답 쪽지, 무작위 피드의 개별 항목, 같은 URL의 여러 단계 폼 중 관측기 ui가 안 바뀌는 단계(정답에는 넣었지만 (URL, ui)로는 원리상 못 가름: riverside rooms 3단계, saesol 신청서 3단계), UI 링크가 없는 화면(shop `/cart`, `/collections/sale`은 정답에 있음 → 재현율을 깎음, 따로 표시).
-- **정답 자체 검사**(`eval.graphgold.check`, 픽스처를 Playwright로 실제로 걸음, 비가역은 요소만 확인) [측정]: mini-admin 298 ok + 20 exists / 0 실패, mini-admin-ko 같음, shop 183 + 4 / 0, riverside 1,467 + 137 / 114 불일치, saesol <!-- SAESOL-CHECK -->.
+- **정답 자체 검사**(`eval.graphgold.check`, 픽스처를 Playwright로 실제로 걸음, 비가역은 요소만 확인) [측정]: mini-admin 298 ok + 20 exists / 0 실패, mini-admin-ko 같음, shop 183 + 4 / 0, riverside 1,467 + 137 / 114 불일치, saesol은 **미완료**: 전체 걷기(전이 3,466개)를 돌리다 마무리 시간 때문에 멈췄고 결과 파일이 없다. 정답을 쓴 하위 에이전트가 세션 한도로 끊기기 직전 보고한 것은 '상태 202개와 core 전이 전부 통과, chrome 전이 검사 시작'이었지만 그 출력은 저장되지 않아 [측정]으로 쓰지 않는다. 다시 돌리려면 `python -m eval.graphgold.check --site saesol-gov --out results/graph-accuracy/goldcheck/saesol-gov.json`(약 1-2시간).
   riverside 114건은 전부 메뉴가 열린 chrome 상태에서 검사기 쪽 한계였다: 메뉴가 mouseenter로 열리고 열린 지 500 ms 안의 클릭은 열린 채로 두는데(픽스처 L83-87) 검사기는 열자마자 다시 눌렀고(76), 열린 메뉴가 검색 Go 버튼을 가려 클릭이 시간 초과(38). 사람/빌더는 마우스가 빠지면서 메뉴가 닫힌다 [판단]. core 지표에는 영향 없음.
 
 ## 3. 맞춤 규칙과 지표 정의 (`eval/graph_accuracy.py`)
