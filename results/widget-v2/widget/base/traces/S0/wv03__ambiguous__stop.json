@@ -1,0 +1,248 @@
+{
+ "task": "wv03",
+ "site": "hanbit-living",
+ "split": "widget",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "ambiguous",
+ "request": "반품",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "action_budget",
+ "actions": 10,
+ "turns": 11,
+ "highlights": 11,
+ "wrong_highlights": 5,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 224.0,
+ "turn_ms": [
+  179.8,
+  173.0,
+  176.0,
+  177.3,
+  175.5,
+  176.6,
+  175.2,
+  172.9,
+  170.4,
+  176.8
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 224.0,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "고객센터"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/help/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "한빛 리빙"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "고객센터"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/help/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "한빛 리빙"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "고객센터"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/help/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "한빛 리빙"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "고객센터"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/help/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "한빛 리빙"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "고객센터"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/help/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "한빛 리빙"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "고객센터"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/help/"
+  ],
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/help/"
+  ],
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/help/"
+  ],
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/help/"
+  ],
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/help/"
+  ],
+  [
+   "GET",
+   "/"
+  ]
+ ],
+ "wall_s": 3.63
+}

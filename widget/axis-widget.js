@@ -83,7 +83,28 @@
       imLost: '길을 모르겠어요', imLostAria: '길을 모르겠어요: 지금 화면에서 가는 길을 다시 찾기',
       pickQ: '어느 항목인가요? 이름을 눌러 고르면 그 줄을 표시해 드려요.', pickFilterAria: '항목 이름으로 찾기',
       pickFilterPh: '이름으로 찾기', pickNone: '맞는 항목이 없어요.',
-      tipPh: ' (입력칸 안내 문구: "{0}")', tipOpts: ' (고를 수 있는 값: {0})', noObserver: '관측기를 못 불러왔어요: {0}'
+      tipPh: ' (입력칸 안내 문구: "{0}")', tipOpts: ' (고를 수 있는 값: {0})', noObserver: '관측기를 못 불러왔어요: {0}',
+      // v2: 가림(창 닫기 우회), 호버 복합 단계, 반복 감지, 관문 안내
+      fixedCover: '안내할 곳이 화면에 붙어 있는 메뉴에 일부 가려져 있어요. 테두리 안의 보이는 부분을 누르거나 화면을 조금 움직여 보세요.',
+      detourTitle: '먼저 이 창을 닫으세요', detourTip: "'{0}' 버튼을 누르면 창이 닫혀요.", detourTipX: '창의 닫기 버튼({0})을 누르세요.',
+      escHint: ' Esc 키로도 닫힐 수 있어요.', detourThen: '창이 닫히면 이어서: {0}',
+      detourEsc: '창이 안내할 곳을 가리고 있어요. Esc 키를 눌러 창을 닫아 보세요. 닫히면 이어서 안내할게요.',
+      detourConsent: '쿠키·개인정보 동의 창이 안내할 곳을 가리고 있어요. 동의할지는 직접 고르세요(안내는 대신 고르지도, 고를 곳을 가리키지도 않아요). 고르고 나면 이어서 안내할게요.',
+      hoverTip: "'{0}' 위에 마우스를 올려 두세요. 메뉴가 펼쳐지면 다음 항목을 표시할게요.", hoverTipX: '표시된 메뉴 위에 마우스를 올려 두세요. 메뉴가 펼쳐지면 다음 항목을 표시할게요.',
+      hoverNoClick: ' 누르지 말고 올려만 두세요(누르면 다른 화면으로 가요).', hoverAgain: "메뉴가 닫혔어요. '{0}' 위에 다시 마우스를 올려 두세요.",
+      hoverAgainX: '메뉴가 닫혔어요. 표시된 메뉴 위에 다시 마우스를 올려 두세요.', hoverKeep: '메뉴 위에 마우스를 둔 채로',
+      kbOpen: '키보드로 메뉴 열기', kbHint: '메뉴에 커서를 옮겼어요. ↓ 키를 눌러 펼치세요.', kbHintEnter: ' Enter는 누르지 마세요(다른 화면으로 가요).',
+      direct: '바로 가기', directNote: '메뉴가 안 열리나요? "바로 가기"를 누르면 그 화면 주소로 바로 가요.',
+      repeatLost: '같은 단계를 3번 안내했는데 앞으로 못 갔어요. 화면이 지도와 다를 수 있어요. 아래에서 골라 주세요.',
+      routeShow: '가는 길 보기', routeHide: '가는 길 접기', routeNow: ' ← 지금', stopHere: '안내 그만하기', notSure: '길을 잃었어요',
+      gateBadge_auth: '로그인 화면', gateBadge_apply: '신청 화면', gateBadge_pay: '결제 화면',
+      gate_auth: '누르면 로그인 화면으로 가요. 아이디·비밀번호는 직접 입력하세요(안내는 여기서 멈춰요).',
+      gate_apply: '누르면 신청서 화면으로 가요. 내용을 보내기 전에는 아무 일도 일어나지 않아요.',
+      gate_pay: '누르면 결제 화면으로 가요. 결제 정보는 직접 입력하세요.',
+      placeScreen: '화면 {0}', placeIn: ', {0} 안', placeIcon: '의 아이콘', placeTip: ' (이름 없는 요소: {0})',
+      pos: [['왼쪽 위', '위쪽 가운데', '오른쪽 위'], ['왼쪽', '가운데', '오른쪽'], ['왼쪽 아래', '아래쪽 가운데', '오른쪽 아래']],
+      region: { banner: '머리글', navigation: '메뉴', main: '본문', contentinfo: '바닥글', search: '검색 영역', complementary: '옆 칸',
+        dialog: '창', alertdialog: '창', form: '입력 양식', region: '구역' }
     },
     en: {
       fab: 'Help', fabAria: 'Help: open step-by-step guide', title: 'What would you like to do?', close: 'Close',
@@ -120,7 +141,27 @@
       imLost: "I'm lost", imLostAria: "I'm lost: find the route again from this page",
       pickQ: 'Which item? Pick a name and I will show that row.', pickFilterAria: 'Find an item by name',
       pickFilterPh: 'Find by name', pickNone: 'No matching items.',
-      tipPh: ' (field hint: "{0}")', tipOpts: ' (possible values: {0})', noObserver: 'Could not load the observer: {0}'
+      tipPh: ' (field hint: "{0}")', tipOpts: ' (possible values: {0})', noObserver: 'Could not load the observer: {0}',
+      fixedCover: 'Part of the marked item is covered by a menu fixed to the screen. Press the visible part inside the ring or scroll a little.',
+      detourTitle: 'Close this dialog first', detourTip: "Press '{0}' to close it.", detourTipX: 'Press the close button of the dialog ({0}).',
+      escHint: ' The Esc key may also close it.', detourThen: 'After it closes: {0}',
+      detourEsc: 'A dialog is covering the part of the page I want to show you. Try the Esc key to close it. I will continue when it is gone.',
+      detourConsent: 'A cookie / privacy consent banner is covering the page. You must choose yourself (the guide does not choose or point at a choice for you). I will continue after you choose.',
+      hoverTip: "Rest the mouse on '{0}'. When the menu opens I will show the next item.", hoverTipX: 'Rest the mouse on the marked menu. When it opens I will show the next item.',
+      hoverNoClick: ' Do not click it, just hover (clicking opens another page).', hoverAgain: "The menu closed. Rest the mouse on '{0}' again.",
+      hoverAgainX: 'The menu closed. Rest the mouse on the marked menu again.', hoverKeep: 'Keep the mouse on the menu',
+      kbOpen: 'Open the menu with the keyboard', kbHint: 'The menu has keyboard focus. Press the Down arrow to open it.', kbHintEnter: ' Do not press Enter (it opens another page).',
+      direct: 'Go there directly', directNote: 'Menu not opening? Press "Go there directly" to open that page by its address.',
+      repeatLost: 'I showed the same step 3 times and we did not move forward. The page may differ from the map. Please choose below.',
+      routeShow: 'Show route', routeHide: 'Hide route', routeNow: ' ← now', stopHere: 'Stop the guide', notSure: 'Not sure',
+      gateBadge_auth: 'Sign-in page', gateBadge_apply: 'Application form', gateBadge_pay: 'Payment page',
+      gate_auth: 'This opens a sign-in page. Type your ID and password yourself (guidance stops there).',
+      gate_apply: 'This opens an application form. Nothing is sent until you submit it.',
+      gate_pay: 'This opens a payment page. Enter payment details yourself.',
+      placeScreen: '{0} of the screen', placeIn: ', in the {0}', placeIcon: ', icon', placeTip: ' (unnamed element: {0})',
+      pos: [['top left', 'top centre', 'top right'], ['left', 'centre', 'right'], ['bottom left', 'bottom centre', 'bottom right']],
+      region: { banner: 'header', navigation: 'menu', main: 'main content', contentinfo: 'footer', search: 'search area',
+        complementary: 'side panel', dialog: 'dialog', alertdialog: 'dialog', form: 'form', region: 'section' }
     }
   };
   var LANG = STR[cfg.lang] ? cfg.lang : 'ko';
@@ -195,7 +236,8 @@
   var S = fresh();
   function fresh() {
     return { phase: 'closed', query: '', token: null, sid: null, result: null, plan: null, pos: 0, rev: 0, step: null,
-      picked: {}, nonce: null, filledNow: null, tier: null, msg: '', lastDid: null, lat: {}, entryUrl: null };
+      picked: {}, nonce: null, filledNow: null, tier: null, msg: '', lastDid: null, lat: {}, entryUrl: null,
+      nextStep: null, prevStep: null, stuck: false, showRoute: false };
   }
   function save() { if (S.token) store.set(KEY, S.token).catch(noop); }
   function forget() { store.remove(KEY).catch(noop); }
@@ -204,6 +246,8 @@
     if (v.rev !== S.rev) S.picked = {};
     Object.keys(v.picked || {}).forEach(function (k) { S.picked[k] = v.picked[k]; });
     S.rev = v.rev; S.plan = v.plan; S.pos = v.pos; S.step = v.step; S.nonce = v.nonce || null;
+    S.nextStep = v.next_step || null;   // 호버 단계일 때만: 펼쳐질 메뉴 안 다음 요소(확인 필요한 단계면 locator 없음)
+    S.prevStep = v.prev_step || null;   // 메뉴 안 단계일 때만: 앞 호버 단계(부모). 메뉴가 닫혔으면 부모를 다시 가리킴
     S.entryUrl = v.entry_url || S.entryUrl;
     S.phase = v.phase === 'preview' ? 'preview' : v.phase;
   }
@@ -244,6 +288,10 @@
       if (byCss.length) c = byCss;
     }
     return c.filter(function (e) { return e.vis.visible !== false && e.name; });
+  }
+  function inSlotCss(items, loc, nodes) {
+    if (!loc.css) return items.length > 0;
+    return items.some(function (e) { try { return nodes[e.i].matches(loc.css); } catch (x) { return false; } });
   }
   function ground(step, o, nodes) {
     var loc = step.locator;
@@ -370,6 +418,14 @@
     '.ring::after{content:"";position:absolute;inset:-8px;border-radius:15px;border:3px solid #3b82f6;opacity:0;animation:axis-pulse 1.6s ease-out infinite}',
     '.ring.danger{border-color:#dc2626;box-shadow:0 0 0 2px #fff,0 0 0 5px #7f1d1d,0 8px 24px rgba(127,29,29,.35)}',
     '.ring.danger::after{border-color:#ef4444}',
+    // v2: 호버 부모는 점선("올려 두세요"), 창 닫기 우회는 주황, 같이 그리는 둘째 테두리(호버 자식/부모)
+    '.ring.hover{border-style:dashed;border-color:#1e40af}.ring.hover::after{border-style:dashed}',
+    '.ring.detour{border-color:#c2410c;box-shadow:0 0 0 2px #fff,0 0 0 5px #7c2d12,0 8px 24px rgba(15,23,42,.3)}.ring.detour::after{border-color:#f97316}',
+    '.ring2{position:fixed;z-index:2147483645;pointer-events:none;border:3px solid #1d4ed8;border-radius:10px;box-shadow:0 0 0 2px #fff,0 0 0 5px #1e3a8a}',
+    '.ring2.hover{border-style:dashed;border-color:#475569;box-shadow:0 0 0 2px #fff}',
+    '.bar .gate{margin:8px 0 0;font-size:16px;color:#1e3a8a;background:#eff6ff;border:1px solid #93c5fd;border-radius:12px;padding:8px 12px}',
+    '.badge.gate{background:#dbeafe;color:#1e3a8a;box-shadow:inset 0 0 0 1px #3b82f6}.badge.gate::before{display:none}',
+    '.route{margin:8px 0 0;padding-left:22px;font-size:16px}.route li{margin:2px 0}.route .now{font-weight:800}',
     '@keyframes axis-pulse{0%{opacity:.9;transform:scale(1)}70%{opacity:0;transform:scale(1.06)}100%{opacity:0;transform:scale(1.06)}}',
     '.tip{position:fixed;z-index:2147483646;pointer-events:none;max-width:360px;background:#0f172a;color:#fff;font-size:16px;font-weight:600;line-height:1.45;border-radius:12px;padding:10px 14px;border:1px solid rgba(255,255,255,.35);box-shadow:0 10px 30px rgba(15,23,42,.35)}',
     '.tip::before{content:"";position:absolute;left:var(--ax,20px);width:12px;height:12px;background:#0f172a;transform:rotate(45deg);border:1px solid rgba(255,255,255,.35)}',
@@ -411,9 +467,9 @@
     ' <div class="bar-top"><span class="tier" aria-hidden="true"></span><span class="count"></span>',
     '  <button type="button" class="stop">' + esc(t('stop')) + '</button></div>',
     ' <div class="prog" aria-hidden="true"><i></i></div>',
-    ' <p class="text"></p><p class="msg" role="status" aria-live="polite"></p><p class="note integrity" hidden></p><div class="extra"></div>',
+    ' <p class="text"></p><p class="gate" hidden></p><p class="msg" role="status" aria-live="polite"></p><p class="note integrity" hidden></p><div class="extra"></div>',
     '</section>',
-    '<div class="ring" hidden></div><div class="tip" hidden></div>',
+    '<div class="ring" hidden></div><div class="tip" hidden></div><div class="ring2" hidden></div>',
     '<div class="dialog" role="alertdialog" aria-modal="false" aria-labelledby="axis-dlg-t" aria-describedby="axis-dlg-d" hidden>',
     ' <h2 id="axis-dlg-t">' + esc(t('dlgTitle')) + '</h2><p id="axis-dlg-d"></p>',
     ' <label><input type="checkbox" class="ack"> <span class="ack-t">' + esc(t('ack')) + '</span></label>',
@@ -450,6 +506,7 @@
     L.forEach(function (x) { N.apply(N.unlisten, x[0], [x[1], x[2], x[3]]); });
     L = [];
     if (mo) { mo.disconnect(); mo = null; }
+    endDetour(); hoverStop();
     clearInterval(timers.url); clearTimeout(timers.later); cancelAnimationFrame(timers.raf);
     timers = { url: null, raf: null, later: null };
   }
@@ -460,6 +517,8 @@
     on(document, 'click', onPageClick, true);
     on(document, 'change', onPageInput, true);
     on(document, 'keydown', onPageKey, true);
+    on(document, 'pointerover', onPageOver, true);   // 호버 단계: 사용자가 부모에 마우스를 올렸나(isTrusted만)
+    on(document, 'focusin', onPageOver, true);
     on(window, 'scroll', place, true);
     on(window, 'resize', place);
     var href = location.href;
@@ -486,6 +545,11 @@
   var DID_KEY = KEY + ':did', DID_TTL_MS = 10000;
   function onPageClick(e) {
     if (!isTrusted(e) || inWidget(e) || S.phase !== 'guide') return;
+    if (dt && dt.layer.contains(e.target)) {   // 창 닫기 우회: 지도 단계를 따른 게 아님(서버 맴돌기 셈에 안 넣음)
+      S.lastDid = 'other';
+      setTimeout(retarget, 150); later('detour', 350);
+      return;
+    }
     var step = cur(), followed = isHl(e.target);
     S.lastDid = followed ? 'followed' : 'other';
     if (followed) store.set(DID_KEY, String(Date.now())).catch(noop);
@@ -506,6 +570,7 @@
   }
   function onPageKey(e) {
     var step = cur();
+    if (isTrusted(e) && e.key === 'Escape' && dt) { setTimeout(retarget, 150); setTimeout(retarget, 600); }
     if (isTrusted(e) && e.key === 'Enter' && step && step.kind === 'type' && isHl(e.target) && (e.target.value || '').trim()) {
       markFilled();   // Enter로 폼이 바로 제출되면 다음 페이지에서 서버가 이어 감
       S.lastDid = 'followed';
@@ -519,6 +584,7 @@
   function bump() { epoch++; busy = false; again = null; }
   function check(reason) {
     if (!S.token || ['guide', 'lost', 'pick', 'confirm'].indexOf(S.phase) < 0) return Promise.resolve();
+    if (S.stuck && reason !== 'restart') return Promise.resolve();   // 반복으로 멈춤: 사용자가 고를 때까지 다시 안 그림
     if (busy) { again = again === 'restart' ? again : reason; return Promise.resolve(); }
     busy = true;
     var my = epoch;
@@ -589,7 +655,12 @@
       var items = slotItems(step.locator, sn.obs, sn.nodes);
       var hint = step.slot_hint && items.filter(function (e) { return e.name.trim() === step.slot_hint; });
       if (hint && hint.length === 1) S.picked[step.idx] = hint[0].name;     // 힌트와 정확히 같은 이름 하나면 그걸로
-      else {
+      else if (!inSlotCss(items, step.locator, sn.nodes) && canReopen(step)) {
+        // 호버 메뉴 안 묶음인데 메뉴가 닫힘(묶음 css에 맞는 보이는 항목 없음 = slotItems가 바깥 링크로 물러난 것): 부모에 다시 올리라고
+        reopen(step); render();
+        if (!alreadyLogged) post(ev, lat, t0, note, 'ok');
+        return;
+      } else {
         clearHl(); S.phase = 'pick'; S.pickItems = items.map(function (e) { return e.name; }).slice(0, 50);
         render();
         if (!alreadyLogged) post(ev, lat, t0, note, 'ok');
@@ -601,6 +672,12 @@
     if (g.el && g.el === hl.el && S.phase === 'guide' && note.reason === 'dom') { place(); return; }   // 바뀐 것 없음
     ev.ground_result = g.result; ev.ground_via = g.via;
     S.phase = 'guide';
+    if (g.el && repeatHit(step, note.reason, ev.user_did)) return repeatStop(ev, lat, t0, note, alreadyLogged);
+    if ((!g.el || !shown(g.el)) && canReopen(step)) {   // 호버 메뉴 안 단계인데 메뉴가 닫혀 있음: 부모에 다시 올리라고
+      reopen(step); render();
+      if (!alreadyLogged) post(ev, lat, t0, note, 'ok');
+      return;
+    }
     if (!g.el) {
       clearHl();
       setTier('red', t('miss'));
@@ -702,6 +779,7 @@
       // (토큰은 end()가 지움). 그 도착 경로에서만 끝 막대를 이어 보여 주도록 짧게 사는 표시를 남긴다(시각 + 경로, 15초)
       if (navTo) store.set(DONE_KEY, Date.now() + ' ' + navTo).catch(noop);
     }
+    repReset();
     end(event);
     offAll();
     render();
@@ -717,6 +795,7 @@
     bump();
     offAll();
     clearHl();
+    repReset();
     var q = S.query;
     S = fresh();
     S.query = q;
@@ -732,16 +811,40 @@
   }
 
   // ───────────── 하이라이트 ─────────────
+  // 단계 대상 테두리. v2: 그리기 전에 대상 가운데를 관측기 규칙으로 hit-test해서 창/배너가 가리면 '먼저 창을 닫으세요' 우회,
+  // 호버 단계면 부모(점선) + 펼쳐질 자식, 호버 메뉴 안 단계면 부모를 둘째 테두리(점선)로 같이
   function highlight(target, step) {
-    var same = hl.el === target;
-    hl.el = target; hl.step = step;
-    if (!same) { try { target.scrollIntoView({ block: 'center', inline: 'nearest' }); } catch (e) { /* old browsers */ } }
-    $('.ring').classList.toggle('danger', step.irreversible === 'yes');
-    var tip = step.text;
+    var same = hl.el === target || (dt && dt.target === target);
+    if (!same) {
+      endDetour();
+      try { target.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' }); } catch (e) { /* old browsers */ }
+    }
+    var occ = occluder(target);
+    if (occ && !isDialog(occ.layer) && !same) occ = scrollClear(target);   // 화면에 붙은 막대/메뉴: 먼저 가리지 않는 자리로 옮겨 봄
+    // 창(dialog류)이거나, 동의 창이거나, 닫기 버튼이 있으면 우회. 닫을 것 없는 고정 메뉴(건국대 오른쪽 퀵메뉴 등)는 Esc 안내가 틀리므로
+    // 테두리를 그대로 그리고 '일부 가려져 있어요'만 알린다
+    if (occ && (isDialog(occ.layer) || isConsent(occ.layer) || findClose(occ.layer, isConsent(occ.layer)))) return startDetour(target, step, occ);
+    endDetour();
+    drawRing(target, step, tipFor(target, step), step.kind === 'hover' ? 'hover' : step.irreversible === 'yes' ? 'danger' : '');
+    hl.target = target;   // 단계 대상 테두리(우회/다시 열기 테두리 아님): 나중에 창이 떠서 가리면 다시 잰다(recheckCover)
+    if (occ) { setTier('yellow', t('fixedCover')); host.setAttribute('data-covered', '1'); } else host.removeAttribute('data-covered');
+    if (step.kind === 'hover') hoverWatch('parent', step, target);
+    else if (canReopen(step) && parentFor() !== target) { drawRing2(parentFor(), 'hover'); hoverWatch('child', step, target); }
+    else hoverStop();
+  }
+  function tipFor(el, step) {
+    var tip = step.kind === 'hover' ? hoverTipText(step, el) : step.text;
     if (step.kind === 'type' && step.slot) tip += step.slot.placeholder ? t('tipPh', step.slot.placeholder) : '';
     if (step.kind === 'select' && step.slot && step.slot.options) tip += t('tipOpts', step.slot.options.slice(0, 6).join(', '));
+    var un = unnamedPlace(el, step);
+    return un ? tip + t('placeTip', un) : tip;
+  }
+  function drawRing(el, step, tip, cls) {
+    hl.el = el; hl.step = step; hl.target = null;
+    $('.ring').className = 'ring' + (cls ? ' ' + cls : '');
     $('.tip').textContent = tip;
     $('.ring').hidden = false; $('.tip').hidden = false;
+    lastRect = '';
     place();
     if (S.lat.t_start && !S.lat.highlight_ms) {
       S.lat.highlight_ms = Math.round((performance.now() - S.lat.t_start) * 10) / 10;
@@ -749,11 +852,13 @@
     }
     loop();
   }
-  function clearHl() {
+  function clearRing() {
     hl.el = null; hl.step = null;
+    host.removeAttribute('data-covered');
     $('.ring').hidden = true; $('.tip').hidden = true;
     cancelAnimationFrame(timers.raf);
   }
+  function clearHl() { clearRing(); endDetour(); hoverStop(); }
   // 단계 막대가 테두리와 겹치면 막대를 반대쪽(위/아래)으로. 양쪽 다 겹치면(아주 큰 요소, 낮은 창) 아래 그대로
   function dockBar(r) {
     var bar = $('.bar');
@@ -789,7 +894,304 @@
   }
   function loop() {
     cancelAnimationFrame(timers.raf);
-    (function tick() { place(); if (hl.el) timers.raf = requestAnimationFrame(tick); })();
+    (function tick() { place(); placeRing2(); recheckCover(); if (hl.el) timers.raf = requestAnimationFrame(tick); })();
+  }
+  // 테두리를 그린 뒤에 뜬 창(타이머로 뜨는 설문, data.go.kr 실측)도 잡는다: 0.3초마다 대상 가운데를 다시 hit-test
+  var lastCover = 0;
+  function recheckCover() {
+    if (!hl.el || hl.target !== hl.el || dt || S.phase !== 'guide' || host.getAttribute('data-covered') === '1') return;
+    var now = Date.now();
+    if (now - lastCover < 300) return;
+    lastCover = now;
+    if (occluder(hl.el)) { highlight(hl.el, hl.step); render(); }
+  }
+
+  // ───────────── v2: 가림 인식 → '먼저 창을 닫으세요' 우회 (docs/widget-v2.md §1) ─────────────
+  // 위젯은 여기서도 아무것도 대신 누르지 않는다. 닫기 버튼에 테두리만 그리고, 동의/수락/거부 같은 '고르기'는 절대 가리키지 않는다.
+  var CLOSE_NAME = /^(?:[x×✕✖╳]|close|close (?:this )?(?:dialog|window|popup|pop-up|banner|modal|survey|message|notice)|dismiss|hide|닫기|닫음|창\s*닫기|팝업\s*닫기|레이어\s*닫기|설문\s*닫기|no,?\s*thanks|not now|maybe later|나중에(?:\s*하기)?|다음에(?:\s*하기)?)$/i;
+  var LATER = /^(?:no,?\s*thanks|not now|maybe later|나중에(?:\s*하기)?|다음에(?:\s*하기)?)$/i;   // 동의 창에서는 이것도 '고르기'(거절)라 안 가리킴
+  var CLOSE_WORD = /\b(?:close|dismiss)\b|닫기/i;
+  var CLOSE_ATTR = /(?:^|[\s_-])(?:close|dismiss)(?:$|[\s_-])|btn-?close|close-?btn/i;
+  var CHOICE = /accept|agree|allow|consent|approve|reject|decline|refuse|deny|opt[\s-]?(?:in|out)|\bok\b|okay|got it|continue|submit|save|settings|preferences|customi[sz]e|manage|동의|수락|허용|거부|거절|확인|저장|설정|선택|계속/i;
+  var CONSENT = /cookie|consent|gdpr|ccpa|privacy|쿠키|개인정보|동의/i;
+  var dt = null, dtMo = null, dtTimer = null;   // 지금 우회 {kind: close|escape|choose, target, step, layer, close}
+  function shown(e) {
+    if (!e || !e.isConnected) return false;
+    var r = e.getBoundingClientRect();
+    if (!r.width || !r.height) return false;
+    try { if (e.checkVisibility && !e.checkVisibility({ visibilityProperty: true, opacityProperty: true })) return false; } catch (x) { /* old */ }
+    return true;
+  }
+  function nameOf(e) { try { return (G.axisObserve.inspect(e).name || '').trim(); } catch (x) { return ''; } }
+  // 대상 가운데가 창/배너(dialog류, position fixed/sticky)에 가려졌나. 위젯 자기 막대에 걸린 건 셈하지 않음(dockBar가 옮김)
+  function occluder(target) {
+    var ht = G.axisObserve && G.axisObserve.hitTest, r;
+    if (!ht || !target || !target.isConnected) return null;
+    try { r = ht(target); } catch (e) { return null; }
+    if (!r.measured || !r.covered || !r.layer || r.hit === host || r.layer === host || r.layer.contains(target)) return null;
+    return r;
+  }
+  function isDialog(layer) {
+    try { return layer.matches('dialog,[role=dialog],[role=alertdialog],[aria-modal=true],[popover]'); } catch (e) { return false; }
+  }
+  function scrollClear(target) {   // 가운데가 가리면 위/아래 끝 자리도 재 봄. 다 가리면 가운데로 되돌림
+    var blocks = ['start', 'end'];
+    for (var i = 0; i < blocks.length; i++) {
+      try { target.scrollIntoView({ block: blocks[i], inline: 'nearest', behavior: 'instant' }); } catch (e) { return occluder(target); }
+      if (!occluder(target)) return null;
+    }
+    try { target.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' }); } catch (e) { /* old */ }
+    return occluder(target);
+  }
+  function isConsent(layer) {
+    return CONSENT.test([layer.id, layer.getAttribute('class'), layer.getAttribute('aria-label'), (layer.textContent || '').slice(0, 600)].join(' '));
+  }
+  // 결정적 닫기 찾기: 이름이 닫기류(3) > 이름에 닫기 말(2) > 이름 없는데 class/id/aria-label/title/data-dismiss가 닫기(1). 같으면 DOM 순서
+  function findClose(layer, consent) {
+    var best = null, top = 0;
+    Array.prototype.forEach.call(layer.querySelectorAll('button,[role=button],a[href],input[type=button],input[type=image],[data-dismiss],[data-bs-dismiss]'), function (e) {
+      if (!shown(e)) return;
+      var nm = nameOf(e);
+      if (CHOICE.test(nm) || (consent && LATER.test(nm))) return;
+      var attrs = [e.id, e.getAttribute('class'), e.getAttribute('aria-label'), e.getAttribute('title')].join(' ');
+      var sc = CLOSE_NAME.test(nm) ? 3 : CLOSE_WORD.test(nm) ? 2
+        : (!nm && (e.hasAttribute('data-dismiss') || e.hasAttribute('data-bs-dismiss') || CLOSE_ATTR.test(attrs))) ? 1 : 0;
+      if (sc > top) { best = e; top = sc; }
+    });
+    return best;
+  }
+  function startDetour(target, step, occ) {
+    var layer = occ.layer, consent = isConsent(layer), close = findClose(layer, consent);
+    dt = { kind: close ? 'close' : consent ? 'choose' : 'escape', target: target, step: step, layer: layer, close: close, consent: consent };
+    host.setAttribute('data-detour', dt.kind);
+    hoverStop();
+    setTier('yellow', dt.kind === 'close' ? t('detourThen', step.text) : dt.kind === 'choose' ? t('detourConsent') : t('detourEsc'));
+    if (close) {
+      var nm = nameOf(close);
+      drawRing(close, step, (nm && !/^[x×✕✖╳]$/i.test(nm) ? t('detourTip', nm) : t('detourTipX', unnamedPlace(close, null, true))) +
+        (consent ? '' : t('escHint')), 'detour');
+    } else clearRing();
+    if (!dtMo) {   // 창이 사라지면(지워짐/숨김/닫힘) 원래 단계로
+      dtMo = new MutationObserver(function () { clearTimeout(dtTimer); dtTimer = setTimeout(retarget, 120); });
+      dtMo.observe(document.documentElement, { subtree: true, childList: true, attributes: true,
+        attributeFilter: ['class', 'style', 'hidden', 'open', 'aria-hidden', 'aria-modal'] });
+    }
+  }
+  function endDetour() {
+    if (dtMo) { dtMo.disconnect(); dtMo = null; }
+    clearTimeout(dtTimer);
+    dt = null;
+    host.removeAttribute('data-detour');
+  }
+  function retarget() {
+    var d = dt;
+    if (!d || S.phase !== 'guide') return;
+    if (!d.target.isConnected) { clearHl(); later('dom', 50); return; }
+    var occ = occluder(d.target);
+    if (occ && occ.layer === d.layer && (!d.close || shown(d.close))) return;   // 그대로 가려짐
+    repReset();                       // 창을 닫음 = 앞으로 감(반복으로 안 셈)
+    setTier('green', '');
+    highlight(d.target, d.step);      // 다른 창이 또 가리면 새 우회, 아니면 원래 단계 테두리
+    render();
+  }
+
+  // ───────────── v2: 이름 없는 대상 설명 (보이는 위치/영역/아이콘만, 이름은 절대 지어내지 않음) ─────────────
+  function unnamedPlace(el, step, force) {
+    var loc = step && step.locator;
+    if (!force && (!loc || loc.name || loc.name_match === 'slot')) return null;
+    var r = el.getBoundingClientRect(), L = STR[LANG];
+    var v = r.top + r.height / 2 < innerHeight / 3 ? 0 : r.top + r.height / 2 > innerHeight * 2 / 3 ? 2 : 1;
+    var h = r.left + r.width / 2 < innerWidth / 3 ? 0 : r.left + r.width / 2 > innerWidth * 2 / 3 ? 2 : 1;
+    var regs = ((loc && loc.within) || []).map(function (w) { return L.region[w.role]; }).filter(Boolean);
+    var icon = !(el.textContent || '').trim() && el.querySelector && el.querySelector('svg,img,i,[class*=icon]');
+    return t('placeScreen', L.pos[v][h]) + (regs.length ? t('placeIn', regs[regs.length - 1]) : '') + (icon ? t('placeIcon') : '');
+  }
+
+  // ───────────── v2: 관문(gate=auth|apply|pay) 안내: 모달 아님, 단계 옆 한 줄 (진짜 커밋은 기존 확인 창 그대로) ─────────────
+  function gateNotice(step) {
+    if (!step || !step.gate || step.confirm || ['auth', 'apply', 'pay'].indexOf(step.gate) < 0) return null;
+    return step.notice || t('gate_' + step.gate);
+  }
+  function hintOf(step) {   // 서버가 관문 안내를 hint 칸에도 붙여 주면(feat/builder-v02) 두 번 안 보이게 뺀다
+    var n = gateNotice(step), h = step.hint || '';
+    if (n && h) h = h.split(' · ').filter(function (x) { return x !== n; }).join(' · ');
+    return h || null;
+  }
+
+  // ───────────── v2: 호버 복합 단계 (부모 점선 + 자식 실선, 자식이 보이면 자동으로 다음 단계) ─────────────
+  var HOVER_WAIT_MS = 1800, HOVER_IDLE_MS = 7000;
+  var hv = null, hoverParent = null, hoverKey = null, hoverMiss = 0, hl2 = null;
+  function hoverTipText(step, el) {
+    var nm = step.locator && step.locator.name;
+    return (nm ? t('hoverTip', nm) : t('hoverTipX')) + (parentNavigates(el, step) ? t('hoverNoClick') : '');
+  }
+  // 부모를 누르면 다른 화면으로 가나: 지도가 알면 지도대로(navigates/same), 모르면 화면에서 본다(진짜 주소가 있는 링크)
+  function parentNavigates(el, step) {
+    var pc = step && step.hover && step.hover.parent_click;
+    if (pc) return pc === 'navigates';
+    var a = el && el.closest && el.closest('a[href]'), h = a && a.getAttribute('href');
+    return !!(h && h !== '#' && !/^javascript:/i.test(h));
+  }
+  // mode parent = 호버 단계(자식이 보이면 서버에 '마침' 보내고 다음으로), reopen = 메뉴 안 단계인데 닫혀서 부모를 다시 가리킴,
+  // child = 메뉴 안 단계 테두리 중(자식이 다시 숨으면 reopen)
+  function hoverWatch(mode, step, el) {
+    // 같은 단계를 다시 그린 것이면(응답마다 step 객체는 새것) 타이머/올린 시각을 그대로 둔다
+    if (hv && hv.mode === mode && hv.el === el && hv.pos === S.pos && hv.step.action_id === step.action_id) {
+      hv.step = step; if (mode === 'parent') hv.next = S.nextStep; else hv.next = step;
+      return;
+    }
+    if (hv) clearInterval(hv.timer);
+    hv = { mode: mode, step: step, el: el, pos: S.pos, next: mode === 'parent' ? S.nextStep : step, t0: Date.now(), over: 0, direct: false, sent: false };
+    if (mode === 'parent') { hoverParent = el; hoverKey = step.action_id; hv.box = menuBox(el); hv.hidden0 = hiddenLinks(hv.box); }
+    hv.timer = setInterval(hoverTick, 150);
+    host.setAttribute('data-hover', mode);
+  }
+  function hoverStop() {
+    if (hv) clearInterval(hv.timer);
+    hv = null;
+    hideRing2();
+    host.removeAttribute('data-hover'); host.removeAttribute('data-direct');
+  }
+  function menuBox(el) { return (el.closest && el.closest('li')) || el.parentElement || el; }
+  function hiddenLinks(box) {
+    return Array.prototype.filter.call(box.querySelectorAll('a[href],button,[role=menuitem]'), function (e) { return !shown(e); });
+  }
+  // 펼쳐질 자식 찾기: locator css 후보 중 role + (마스킹한) 이름이 같고, 보이고, 가운데가 안 가려진 것.
+  // 묶음 슬롯(메뉴 링크 여러 개를 빌더가 슬롯 하나로 접음)이면 이름 = 서버 slot_hint(없으면 이름 상관없이 '메뉴가 열렸다'만)
+  function findShown(loc, hint) {
+    var A = G.axisObserve, m = A.mask, cands = [], slot = loc && loc.name_match === 'slot';
+    if (!loc) return null;
+    try { cands = loc.css ? A.queryCss ? A.queryCss(loc) : Array.prototype.slice.call(document.querySelectorAll(loc.css)) : []; } catch (x) { cands = []; }
+    if (!cands.length && hv && hv.box) cands = Array.prototype.slice.call(hv.box.querySelectorAll('a[href],button,[role=menuitem]'));
+    for (var i = 0; i < cands.length; i++) {
+      var e = cands[i];
+      if (!shown(e)) continue;
+      var d = A.inspect(e);
+      if ((d.role || null) !== (loc.role || null)) continue;
+      if (slot ? (hint && (d.name || '').trim() !== hint) : m(d.name || '') !== m(loc.name || '')) continue;
+      var h = A.hitTest(e);
+      if (h.measured && (!h.covered || h.hit === host)) return e;
+    }
+    return null;
+  }
+  function hoverTick() {
+    if (!hv || S.phase !== 'guide' || S.stuck) return;
+    if (hv.mode === 'child') {
+      if (!shown(hv.el)) { var st = hv.step; hoverStop(); reopen(st); render(); }
+      return;
+    }
+    var c = hv.next && hv.next.locator ? findShown(hv.next.locator, hv.next.slot_hint) : null;
+    var opened = c || (!(hv.next && hv.next.locator) && (hv.hidden0 || []).some(shown));   // 다음 단계 locator가 없으면(확인 필요) 메뉴가 열렸는지만
+    if (opened) {
+      if (hv.mode === 'reopen') { var s2 = hv.step; hoverStop(); if (c) { highlight(c, s2); render(); } else later('dom', 50); return; }
+      if (c) drawRing2(c, '');
+      if (!hv.sent) {   // 호버 단계 마침 -> 서버가 다음(메뉴 안) 단계로
+        hv.sent = true;
+        S.filledNow = { pos: S.pos, action_id: hv.step.action_id }; S.lastDid = 'followed';
+        check('hover');
+      }
+      return;
+    }
+    if (hv.mode === 'parent' && !hv.direct && ((hv.over && Date.now() - hv.over > HOVER_WAIT_MS) || Date.now() - hv.t0 > HOVER_IDLE_MS) && directUrl()) {
+      hv.direct = true;
+      host.setAttribute('data-direct', '1');
+      render();
+    }
+  }
+  function onPageOver(e) {
+    if (!hv || !isTrusted(e) || !hv.el.isConnected) return;
+    var box = hv.mode === 'parent' ? hv.box : menuBox(hoverParent || hv.el);
+    if (box && box.contains(e.target) && !hv.over) { hv.over = Date.now(); setTimeout(hoverTick, 60); }
+  }
+  // 메뉴 안 단계의 부모 = 서버가 준 앞 호버 단계(prev_step) locator로 지금 화면에서 찾은 것(페이지를 새로 열어도, 다른 경로의 옛 부모는 안 씀)
+  function parentFor() {
+    var pv = S.prevStep;
+    if (!pv || pv.kind !== 'hover' || !pv.locator) return null;
+    if (hoverParent && hoverParent.isConnected && hoverKey === pv.action_id) return hoverParent;
+    if (hoverKey === pv.action_id && Date.now() - hoverMiss < 1000) return null;   // 방금 못 찾음: 1초에 한 번만 다시 관측
+    hoverParent = null; hoverKey = pv.action_id; hoverMiss = Date.now();
+    try { var sn = snap(), r = G.axisObserve.resolve(pv.locator, sn.obs); if (r.index != null) hoverParent = sn.nodes[r.index] || null; } catch (e) { hoverParent = null; }
+    return hoverParent;
+  }
+  function canReopen(step) {
+    var p = step && S.pos > 0 ? parentFor() : null;
+    return !!(p && shown(p));
+  }
+  function reopen(step) {
+    var p = parentFor(), nm = (S.prevStep.locator && S.prevStep.locator.name) || nameOf(p);
+    drawRing(p, step, nm ? t('hoverAgain', nm) : t('hoverAgainX'), 'hover');
+    hoverWatch('reopen', step, p);
+  }
+  // 메뉴가 안 열릴 때 '바로 가기': 지도가 아는 다음 단계 GET 주소(값 자리 없는 틀), 틀에 '*'가 있으면 숨은 자식 링크 href가 그 틀에 맞을 때만.
+  // 같은 출처 http(s)만. 사용자가 버튼을 눌러야 이동한다
+  function directUrl() {
+    var tpl = hv && hv.step.hover && hv.step.hover.child_url, u = null;
+    if (!tpl) return null;
+    if (!/[*{]/.test(tpl)) u = tpl;
+    else {
+      var loc = hv.next && hv.next.locator, cs = [];
+      try { cs = loc && loc.css ? G.axisObserve.queryCss(loc) : []; } catch (x) { cs = []; }
+      var re = new RegExp('^' + tpl.split('*').map(function (p) { return p.replace(/[.+?^${}()|[\]\\]/g, '\\$&'); }).join('[^/]+') + '/?$');
+      var want = loc && (loc.name_match === 'slot' ? hv.next.slot_hint : loc.name), m = G.axisObserve.mask;
+      cs.forEach(function (e) {   // 숨은 메뉴 링크: 이름(글자)이 다음 단계와 같은 것만
+        var txt = (e.textContent || '').trim();
+        if (u || !want || (loc.name_match === 'slot' ? txt !== want : m(txt) !== m(want))) return;
+        try { var x = new URL(e.href); if (re.test(x.pathname + x.search)) u = x.href; } catch (y) { /* no href */ }
+      });
+    }
+    if (!u) return null;
+    try {
+      var url = new URL(u, location.href);
+      return url.origin === location.origin && /^https?:$/.test(url.protocol) ? url.href : null;
+    } catch (e) { return null; }
+  }
+  function kbOpen() {   // 키보드 대안: 부모에 포커스만 옮김(누르지 않음). :focus-within 메뉴는 이것만으로 열린다
+    var p = hv && (hv.mode === 'parent' ? hv.el : hoverParent);
+    if (!p) return;
+    try { p.focus({ preventScroll: true }); } catch (e) { /* not focusable */ }
+    if (hv) hv.over = hv.over || Date.now();
+    var nav = parentNavigates(p, hv && hv.mode === 'parent' ? hv.step : S.prevStep);
+    setTier(S.tier || 'green', t('kbHint') + (nav ? t('kbHintEnter') : ''));
+    render();
+  }
+  function drawRing2(el, cls) { hl2 = { el: el, cls: cls }; $('.ring2').className = 'ring2' + (cls ? ' ' + cls : ''); $('.ring2').hidden = false; placeRing2(); }
+  function hideRing2() { hl2 = null; $('.ring2').hidden = true; host.removeAttribute('data-ring2-rect'); }
+  function placeRing2() {
+    if (!hl2) return;
+    if (!hl2.el.isConnected || !shown(hl2.el)) { $('.ring2').hidden = true; host.removeAttribute('data-ring2-rect'); return; }
+    var r = hl2.el.getBoundingClientRect(), g = $('.ring2'), pad = 6;
+    g.hidden = false;
+    g.style.left = (r.left - pad) + 'px'; g.style.top = (r.top - pad) + 'px';
+    g.style.width = (r.width + 2 * pad) + 'px'; g.style.height = (r.height + 2 * pad) + 'px';
+    host.setAttribute('data-ring2-rect', [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)].join(','));
+  }
+
+  // ───────────── v2: 반복 감지 (같은 단계를 사용자 행동 뒤에 3번 그리면 멈추고 고르게 함, 조용히 반복하지 않음) ─────────────
+  // 페이지를 옮겨도 이어서 세도록 저장소에 '시각 횟수 rev|pos|action_id'만 둔다(경로/locator 없음, 2분)
+  // 셈: 페이지 다시 열림/입력 마침/다시 확인 뒤, 또는 테두리를 따라 누른(did=followed) 클릭/입력/주소 변화 뒤. 엉뚱한 곳 클릭이나 페이지가 스스로 주소를 바꾼 건 안 셈
+  var REP_KEY = KEY + ':rep', REP_TTL_MS = 120000, REP_MAX = 3, REP_ANY = ['load', 'filled', 'retry'], REP_FOLLOWED = ['click', 'url', 'input'];
+  var rep = { key: null, n: 0 };
+  function repeatHit(step, reason, did) {
+    var k = S.rev + '|' + S.pos + '|' + step.action_id;
+    if (rep.key !== k) { rep = { key: k, n: 1 }; }
+    else if (REP_ANY.indexOf(reason) >= 0 || (REP_FOLLOWED.indexOf(reason) >= 0 && did === 'followed')) rep.n++;
+    else return false;
+    store.set(REP_KEY, Date.now() + ' ' + rep.n + ' ' + k).catch(noop);
+    return rep.n >= REP_MAX;
+  }
+  function repReset() { rep = { key: null, n: 0 }; store.remove(REP_KEY).catch(noop); }
+  function repRestore(mark) {
+    var p = (mark || '').split(' ');
+    if (p.length === 3 && Date.now() - Number(p[0]) < REP_TTL_MS) rep = { key: p[2], n: Number(p[1]) || 0 };
+  }
+  function repeatStop(ev, lat, t0, note, alreadyLogged) {
+    clearHl();
+    S.phase = 'lost'; S.stuck = true;
+    setTier('red', t('repeatLost'));
+    host.setAttribute('data-stuck', '1');
+    note.decision = 'widget_repeat';
+    if (!alreadyLogged) post(ev, lat, t0, note, 'fallback');
+    render();
   }
 
   // ───────────── 무결성(운영자 모드에서 페이지가 내장 함수를 바꿨나) ─────────────
@@ -808,6 +1210,7 @@
     bump();
     var my = epoch;
     if (S.token) sapi('/end', {}).catch(noop);   // 시작 안 한 이전 질문의 세션
+    repReset();
     S = Object.assign(fresh(), { phase: 'panel', query: q });
     S.lat = { t_enter: performance.now() };
     setStatus(t('searching'));
@@ -838,6 +1241,7 @@
     bump();
     S.phase = 'guide'; S.pos = 0; S.step = S.plan && S.plan.steps[0] || null;
     S.lat.t_start = performance.now();
+    repReset();
     setTier('green', '');
     save(); render(); attach();
     return check('start');
@@ -862,6 +1266,10 @@
     if (TEST) host.setAttribute('data-session', S.sid || '');
     host.setAttribute('data-listeners', String(L.length));
     host.setAttribute('data-latency', JSON.stringify(S.lat || {}));
+    var st = cur(), gn = p === 'guide' && !dt ? gateNotice(st) : null;
+    host.setAttribute('data-kind', guiding && st ? st.kind : '');
+    if (gn) host.setAttribute('data-gate', st.gate); else host.removeAttribute('data-gate');
+    if (!S.stuck) host.removeAttribute('data-stuck');
     if (hl.el) host.setAttribute('data-hl', '1'); else { host.removeAttribute('data-hl'); host.removeAttribute('data-hl-rect'); }
     renderPanel();
     if (guiding) renderBar();
@@ -896,7 +1304,8 @@
         if (s.irreversible === 'yes') li.appendChild(el('span', { class: 'badge' }, t('irrev')));
         else if (s.confirm) li.appendChild(el('span', { class: 'badge unk' }, t('needConfirm')));
         else if (s.warning) li.appendChild(el('span', { class: 'badge unk' }, t('unknownResult')));
-        if (s.hint) li.appendChild(el('span', { class: 'sub' }, s.hint));
+        else if (gateNotice(s)) li.appendChild(el('span', { class: 'badge gate' }, t('gateBadge_' + s.gate)));
+        if (hintOf(s)) li.appendChild(el('span', { class: 'sub' }, hintOf(s)));
         ol.appendChild(li);
       });
       if (!S.plan.steps.length) ol.appendChild(el('li', {}, t('already')));
@@ -909,9 +1318,13 @@
     var step = cur(), n = S.plan ? S.plan.steps.length : 0, bar = $('.bar'), extra = $('.extra');
     bar.setAttribute('data-t', S.tier || '');
     $('.tier').setAttribute('data-t', S.tier || '');
-    $('.count').textContent = S.phase === 'done' ? t('done') : S.phase === 'lost' ? t('lost') : t('stepOf', S.pos + 1, n);
+    $('.count').textContent = S.phase === 'done' ? t('done') : S.stuck ? t('notSure') : S.phase === 'lost' ? t('lost') : t('stepOf', S.pos + 1, n);
     $('.prog i').style.setProperty('--p', (S.phase === 'done' ? 100 : n ? Math.round(100 * Math.min(S.pos + 1, n) / n) : 0) + '%');
-    $('.text').textContent = S.phase === 'done' || S.phase === 'lost' || !step ? '' : step.text + (step.hint ? ' — ' + step.hint : '');
+    var un = step && hl.el && hl.step === step && !dt ? unnamedPlace(hl.el, step) : null;
+    $('.text').textContent = S.phase === 'done' || S.phase === 'lost' || !step ? '' : dt ? t('detourTitle')
+      : step.text + (un ? t('placeTip', un) : '') + (hintOf(step) ? ' — ' + hintOf(step) : '');
+    var gn = S.phase === 'guide' && !dt ? gateNotice(step) : null;
+    $('.bar .gate').textContent = gn || ''; $('.bar .gate').hidden = !gn;
     $('.msg').textContent = (S.tier === 'yellow' ? t('checkPrefix') : '') + (S.msg || '');
     $('.stop').textContent = S.phase === 'done' ? t('closeBar') : t('stop');
     extra.textContent = '';
@@ -920,6 +1333,7 @@
       var row = extra.appendChild(el('div', { class: 'row' }));
       var again = row.appendChild(el('button', { type: 'button', class: 'restart primary' }, t('restart')));
       listen(again, 'click', restartHere);
+      if (S.stuck) renderStuck(row, extra);
       if (S.entryUrl) row.appendChild(el('a', { href: S.entryUrl, class: 'home' }, t('home')));
     }
     var acts = el('div', { class: 'row' });
@@ -931,8 +1345,33 @@
       var d = acts.appendChild(el('button', { type: 'button', class: 'filled' }, t('filled')));
       listen(d, 'click', function () { markFilled(); S.lastDid = 'followed'; check('filled'); });
     }
+    if (S.phase === 'guide' && hv && (hv.mode === 'parent' || hv.mode === 'reopen')) renderHover(acts, extra);
     if (S.phase === 'guide' || S.phase === 'pick') renderImLost(acts);
     if (acts.children.length) extra.appendChild(acts);
+  }
+  // v2 호버: 키보드 대안(부모에 포커스), 메뉴가 안 열리면 '바로 가기'(사용자가 눌러야 이동)
+  function renderHover(acts, extra) {
+    var k = acts.appendChild(el('button', { type: 'button', class: 'kbopen' }, t('kbOpen')));
+    listen(k, 'click', kbOpen);
+    var u = hv.direct ? directUrl() : null;
+    if (u) {
+      extra.appendChild(el('p', { class: 'sub' }, t('directNote')));
+      var d = acts.appendChild(el('button', { type: 'button', class: 'direct primary' }, t('direct')));
+      listen(d, 'click', function () { S.lastDid = 'followed'; store.set(DID_KEY, String(Date.now())).catch(noop); location.assign(u); });
+    }
+  }
+  // v2 반복으로 멈춤: 여기서 다시 찾기(위) / 가는 길 보기 / 안내 그만하기
+  function renderStuck(row, extra) {
+    var r = row.appendChild(el('button', { type: 'button', class: 'route-toggle' }, S.showRoute ? t('routeHide') : t('routeShow')));
+    listen(r, 'click', function () { S.showRoute = !S.showRoute; render(); });
+    var x = row.appendChild(el('button', { type: 'button', class: 'stop2' }, t('stopHere')));
+    listen(x, 'click', function () { stop(true); });
+    if (S.showRoute && S.plan) {
+      var ol = extra.appendChild(el('ol', { class: 'route' }));
+      S.plan.steps.forEach(function (s, i) {
+        ol.appendChild(el('li', i === S.pos ? { class: 'now' } : {}, s.text + (i === S.pos ? t('routeNow') : '')));
+      });
+    }
   }
   // 안내 중 "길을 모르겠어요": 지금 화면에서 목표까지 경로를 다시 짠다(서버 restart)
   function renderImLost(row) {
@@ -970,7 +1409,7 @@
     ack.checked = false; show.disabled = true;
     setTimeout(function () { ack.focus(); }, 0);
   }
-  function restartHere() { clearHl(); return check('restart'); }
+  function restartHere() { clearHl(); S.stuck = false; S.showRoute = false; repReset(); return check('restart'); }
 
   // ───────────── 위젯 자체 버튼 (전부 listen = isTrusted만) ─────────────
   listen($('.fab'), 'click', function () {
@@ -1052,8 +1491,9 @@
   }
   function mount() {
     document.documentElement.appendChild(host);
-    Promise.all([ensureObserver(), store.get(KEY), store.get(DONE_KEY), store.get(DID_KEY)]).then(function (x) {
+    Promise.all([ensureObserver(), store.get(KEY), store.get(DONE_KEY), store.get(DID_KEY), store.get(REP_KEY)]).then(function (x) {
       showIntegrity(G.axisObserve.integrity ? G.axisObserve.integrity() : null);
+      if (typeof x[1] === 'string' && typeof x[4] === 'string') repRestore(x[4]);
       if (typeof x[1] !== 'string' && typeof x[2] === 'string' && resumeDone(x[2])) return;
       return resume(typeof x[1] === 'string' ? x[1] : null, x[3]);
     }).then(function () {

@@ -1,0 +1,99 @@
+{
+ "task": "rs-dg06",
+ "site": "datago",
+ "split": "realsite",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "colloquial",
+ "request": "회사에서 데이터 활용하다 문제 생기면 어디에 물어봐?",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "stopped_at_confirm",
+ "actions": 0,
+ "turns": 2,
+ "highlights": 1,
+ "wrong_highlights": 1,
+ "confirm_requests": 1,
+ "false_confirms": 1,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v1",
+ "first_ms": 325.5,
+ "turn_ms": [],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "confirm",
+   "sys_ms": 325.5,
+   "url": "/",
+   "note": ""
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "button",
+    "name": "“한국관광공사에서 제공하는 여행정보를 활용하여 서비스를 개발할 수 있는 데이터 있나요?”"
+   },
+   "on_route": false,
+   "confirmed": true,
+   "sys_el": null
+  }
+ ],
+ "candidates": [
+  [
+   null,
+   "a_6bbe558e70"
+  ],
+  [
+   null,
+   "a_c8a119b6f9"
+  ],
+  [
+   null,
+   "a_f7253d7406"
+  ],
+  [
+   null,
+   "a_ca5cbfe969"
+  ],
+  [
+   null,
+   "a_947e26fad2"
+  ]
+ ],
+ "server_hits": [],
+ "wall_s": 1.17,
+ "guard": {
+  "missing_in_har": 0,
+  "served": 124,
+  "doc_loads": 0,
+  "stopped": null
+ },
+ "har_missing": [],
+ "blocked_submits": 0,
+ "lang": "ko",
+ "site_lang": "ko",
+ "req_lang": "ko",
+ "depth": 1
+}

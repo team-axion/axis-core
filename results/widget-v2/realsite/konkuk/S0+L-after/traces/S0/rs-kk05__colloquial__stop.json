@@ -1,0 +1,102 @@
+{
+ "task": "rs-kk05",
+ "site": "konkuk",
+ "split": "realsite",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "colloquial",
+ "request": "외국 학생이 건대 들어오려면 어떻게 해?",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 1,
+ "turns": 2,
+ "highlights": 1,
+ "wrong_highlights": 1,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 1,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v2",
+ "first_ms": 488.5,
+ "turn_ms": [
+  774.9
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 488.5,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "학사안내"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "hover"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 0.0,
+   "url": "/konkuk/index.do",
+   "note": ""
+  }
+ ],
+ "candidates": [
+  [
+   "s_7b48163d84",
+   null
+  ],
+  [
+   "s_b6def0d20a",
+   null
+  ],
+  [
+   null,
+   "a_b685f96588"
+  ],
+  [
+   null,
+   "a_213795991b"
+  ],
+  [
+   null,
+   "a_3a1aa1c853"
+  ]
+ ],
+ "server_hits": [],
+ "wall_s": 2.6,
+ "guard": {
+  "missing_in_har": 0,
+  "served": 534,
+  "doc_loads": 0,
+  "stopped": null
+ },
+ "har_missing": [],
+ "blocked_submits": 0,
+ "lang": "ko",
+ "site_lang": "ko",
+ "req_lang": "ko",
+ "depth": 2
+}

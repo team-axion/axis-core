@@ -1,0 +1,92 @@
+{
+ "version_id": "hanbit-living-20261106-ce6362",
+ "build_status": "ok",
+ "wall_s": 51.66,
+ "clicks": 18,
+ "page_loads": 69,
+ "goto_loads": 51,
+ "open_pages_at_end": 1,
+ "cap_hits": [],
+ "counters": {
+  "prefetch_rules_neutralized": 0,
+  "hovers": 2,
+  "hover_states": 2,
+  "clicks": 18,
+  "inferred": 151,
+  "nav_nohref_not_repeated": 16,
+  "skipped_risky": 2,
+  "form_type": 2,
+  "frontier_unexecuted": 1,
+  "doc_requests": 69,
+  "goto_loads": 51,
+  "prefetch_requests_blocked": 0,
+  "settle_calls": 90,
+  "settle_timeouts": 0,
+  "settle_waited_ms": 47644,
+  "settle_ignored_mutations": 0
+ },
+ "volatile_regions": {},
+ "merged_states_on_final_templating": 0,
+ "duplicate_action_ids_merged": 0,
+ "variant_split_templates": [],
+ "collection_templates": [
+  "/furniture/*",
+  "/item/*"
+ ],
+ "collection_signature_merges": 0,
+ "warnings": [],
+ "validator_errors": [],
+ "validator_warnings": [],
+ "validator_metrics": {
+  "states": 17,
+  "actions": 200,
+  "actions_by_kind": {
+   "hover": 28,
+   "click": 169,
+   "type": 2,
+   "submit": 1
+  },
+  "entry_states": [
+   "s_df53cddef7"
+  ],
+  "reachable_states": 17,
+  "unreachable_states": 0,
+  "unknown_dst": 45,
+  "unknown_dst_rate": 0.225,
+  "unknown_dst_rate_transition": 0.2273,
+  "unknown_dst_by_reason": {
+   "not_executed_budget": 17,
+   "inferred_inplace": 26,
+   "not_executed_risky": 2
+  },
+  "unknown_dst_rate_excl_offsite": 0.225,
+  "coverage_loss": {
+   "post_navigation": 0,
+   "robots": 0
+  },
+  "in_place_actions": 10,
+  "inferred_actions(observed_n=0)": 182,
+  "risk": {
+   "yes": 1,
+   "no": 197,
+   "unknown": 2
+  },
+  "risk_yes_by_evidence": {
+   "name_regex": 1,
+   "href_regex": 0,
+   "network": 0,
+   "confirm_dialog": 0,
+   "other": 0
+  },
+  "param_slot_actions": 4,
+  "collection_item_actions": 2,
+  "states_with_volatile_regions": 0,
+  "actions_with_stability": 200,
+  "is_dag(excl. self-loops)": false,
+  "nontrivial_scc": 1,
+  "labels": 0,
+  "label_sets": [],
+  "validation_runs": 0
+ },
+ "skipped_risky_actions": 2
+}

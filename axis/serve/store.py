@@ -19,6 +19,7 @@ from axis.crawl.urls import TRACKING_PARAMS
 from axis.label.heuristic import short_title
 from axis.serve.search import (BASE, BM25, LexConfig, LLMStats, SearchConfig, parse_rerank, parse_rewrite,
                                rerank_messages, rewrite_messages)
+from axis.serve.hover import annotate_hover
 from axis.serve.steps import mark_commit_looking, step_payload
 
 log = logging.getLogger("axis.serve")
@@ -157,6 +158,30 @@ def locate(sm: SiteMap, snapshot: dict, expected: Optional[str] = None) -> dict:
                          if k in ("skeleton_hash", "features", "parts", "part_features")})
     path = norm_path(snapshot.get("url", ""))
     cands = M.where_am_i(sm.gv, path, ui, sig)
+    ignored = []
+    if not cands and ui.overlays:
+        # 지도 어느 화면에도 없는 창(설문, 이벤트 안내처럼 지도를 만든 뒤 생긴 대화상자)이 떠 있으면 그 창을 빼고 다시 맞춘다.
+        # 창이 대상을 가리면 위젯이 '먼저 창을 닫으세요'로 안내한다(위젯 v2, docs/widget-v2.md §1)
+        known = {o for st in sm.gv.state_list for o in st.ui.overlays}
+        ignored = [o for o in ui.overlays if o not in known]
+        if ignored:
+            ui = M.UIState(overlays=[o for o in ui.overlays if o in known], expanded=ui.expanded, selected=ui.selected, current=ui.current)
+            cands = M.where_am_i(sm.gv, path, ui, sig)
+    missing = []
+    if not cands:
+        # 반대 경우: 지도를 만들 때 떠 있던 창(data.go.kr 설문 - 지도의 첫 화면이 '설문 창이 뜬 홈'뿐)을 사용자가 닫음.
+        # 이 주소의 지도 화면이 가진 창 묶음을 하나씩 넣어 다시 맞춘다(창 하나 차이만, 처음 맞는 것)
+        tried = set()
+        for st in sm.gv.state_list:
+            extra = tuple(o for o in st.ui.overlays if o not in ui.overlays)
+            if not extra or extra in tried or not M.url_matches(path, st.url_template):
+                continue
+            tried.add(extra)
+            ui2 = M.UIState(overlays=list(ui.overlays) + list(extra), expanded=ui.expanded, selected=ui.selected, current=ui.current)
+            cands = M.where_am_i(sm.gv, path, ui2, sig)
+            if cands:
+                missing = list(extra)
+                break
     pick = cands[0] if cands else None
     if expected and pick:   # 기대 상태는 최고 후보와 판정 등급이 같을 때만 우선(uncertain 기대 < same 다른 상태)
         for sid, cmp in cands:
@@ -169,7 +194,8 @@ def locate(sm: SiteMap, snapshot: dict, expected: Optional[str] = None) -> dict:
     sid, cmp = pick
     return {"state_id": sid, "verdict": cmp.verdict, "score": cmp.score, "tier": TIER[cmp.verdict], "by": cmp.by,
             "path": path, "on_expected": sid == expected, "title": sm.gv.states[sid].title,
-            "candidates": [{"state_id": s, "verdict": c.verdict, "score": c.score} for s, c in cands[:5]]}
+            "candidates": [{"state_id": s, "verdict": c.verdict, "score": c.score} for s, c in cands[:5]],
+            **({"ignored_overlays": ignored} if ignored and cands else {}), **({"missing_overlays": missing} if missing else {})}
 
 
 # ───────────── 검색 + 경로 ─────────────
@@ -310,6 +336,7 @@ def make_plan(sm: SiteMap, src: str, goal: dict, lang: str = "ko") -> Optional[d
     steps = [step_payload(sm, s, i, lang) for i, s in enumerate(p.steps)]
     if steps:
         mark_commit_looking(steps[-1], lang)      # 마지막 단계가 로그인/신청/결제류면 확인 창(steps.COMMIT_LOOKING)
+    annotate_hover(sm, steps)                     # hover 단계: 부모 클릭 결과, 메뉴 안 열릴 때 바로 가기 주소(위젯 v2)
     return {"src": src, "goal": goal, "cost": p.cost, "ends_irreversible": p.ends_irreversible,
             "goal_state": goal.get("state_id") or (p.steps[-1].dst if p.steps else src), "steps": steps}
 

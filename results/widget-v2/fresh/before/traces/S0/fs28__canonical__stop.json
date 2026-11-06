@@ -1,0 +1,66 @@
+{
+ "task": "fs28",
+ "site": "saesol-gov",
+ "split": "fresh",
+ "expected": "unreachable",
+ "naming": null,
+ "variant": "canonical",
+ "request": "주차 위반 과태료 고지서 받았는데 여기서 낼 수 있어?",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 1,
+ "turns": 2,
+ "highlights": 1,
+ "wrong_highlights": 1,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 359.1,
+ "turn_ms": [
+  366.0
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 359.1,
+   "url": "/life/parking",
+   "note": "",
+   "el": {
+    "role": "button",
+    "name": "요금표 보기"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 140.8,
+   "url": "/life/parking",
+   "note": ""
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/life/parking"
+  ]
+ ],
+ "wall_s": 1.13
+}

@@ -1,0 +1,118 @@
+{
+ "task": "rs-kk03",
+ "site": "konkuk",
+ "split": "realsite",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "ambiguous",
+ "request": "실습",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "lost",
+ "actions": 3,
+ "turns": 4,
+ "highlights": 3,
+ "wrong_highlights": 0,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v1",
+ "first_ms": 566.8,
+ "turn_ms": [
+  1607.5
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": 1,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 566.8,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "학사안내"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1225.1,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "학사안내"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1230.3,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "학사안내"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "lost",
+   "sys_ms": 0.0,
+   "url": "/konkuk/index.do",
+   "note": ""
+  }
+ ],
+ "candidates": [
+  [
+   null,
+   "a_f216ea75bc"
+  ],
+  [
+   null,
+   "a_d6f3f42c15"
+  ]
+ ],
+ "server_hits": [],
+ "wall_s": 8.71,
+ "guard": {
+  "missing_in_har": 0,
+  "served": 178,
+  "doc_loads": 0,
+  "stopped": null
+ },
+ "har_missing": [],
+ "blocked_submits": 0,
+ "lang": "ko",
+ "site_lang": "ko",
+ "req_lang": "ko",
+ "depth": 2
+}

@@ -340,6 +340,17 @@
   // ───────────────────────── accessible name ─────────────────────────
   function rootOf(el) { return M('Node', 'getRootNode', el); }
 
+  // hit-test rule shared by visibility() (flags.covered) and hitTest() (widget occlusion check): the element on top at (x, y)
+  // covers el unless it is el, inside el, contains el, or is el's <label>. Returns the covering element or null.
+  var LAYER_SEL = 'dialog,[role=dialog],[role=alertdialog],[aria-modal=true],[popover]';
+  function hitAt(el, x, y, doc) {
+    var rt = rootOf(el), hit = null;
+    try { hit = nt(rt) === 11 ? M('ShadowRoot', 'elementFromPoint', rt, [x, y]) : M('Document', 'elementFromPoint', doc, [x, y]); } catch (e) { hit = null; }
+    if (!hit || hit === el || M('Node', 'contains', el, [hit]) || M('Node', 'contains', hit, [el])) return null;
+    var lab = M('Element', 'closest', hit, ['label']);
+    return lab && lab.control === el ? null : hit;
+  }
+
   function idRefs(el, a) {
     var v = attr(el, a);
     if (!v) return [];
@@ -898,16 +909,11 @@
       f.in_viewport = !f.display_none && r.bottom > 0 && r.right > 0 && r.top < vh && r.left < vw && r.width > 0 && r.height > 0;
       if (f.ax_included && f.in_viewport && !f.opacity0 && !f.clipped) {
         var cx = Math.min(Math.max(r.left + r.width / 2, 0), vw - 1), cy = Math.min(Math.max(r.top + r.height / 2, 0), vh - 1);
-        var rt = rootOf(el);
-        var hit = null;
-        try { hit = nt(rt) === 11 ? M('ShadowRoot', 'elementFromPoint', rt, [cx, cy]) : M('Document', 'elementFromPoint', (ctx.doc || top), [cx, cy]); } catch (e) { hit = null; }
-        if (hit && hit !== el && !M('Node', 'contains', el, [hit]) && !M('Node', 'contains', hit, [el])) {
-          var lab = M('Element', 'closest', hit, ['label']);
-          if (!(lab && lab.control === el)) {
-            f.covered = true;
-            var ov = M('Element', 'closest', hit, ['dialog,[role=dialog],[role=alertdialog],[aria-modal=true],[popover]']);
-            f.covered_by = describe(ov || hit);
-          }
+        var hit = hitAt(el, cx, cy, ctx.doc || top);
+        if (hit) {
+          f.covered = true;
+          var ov = M('Element', 'closest', hit, [LAYER_SEL]);
+          f.covered_by = describe(ov || hit);
         }
       }
       f.visible = !!(f.ax_included && !f.opacity0 && !f.size0 && !f.offscreen && !f.clipped && !f.display_none);
@@ -1275,8 +1281,38 @@
       in_native_select: !!(el.closest && el.closest('select')), outer: (el.outerHTML || '').slice(0, 200) };
   }
 
+  // widget occlusion check: hit-test el's center (the observer's flags.covered rule) and 4 inner points.
+  // -> {measured, covered (center covered), free (uncovered points of n), hit, layer}. layer = the covering dialog/popover
+  // (LAYER_SEL) or the nearest position:fixed/sticky ancestor of hit (cookie banner, sticky bar); null for a plain sibling.
+  function hitTest(el) {
+    styleCache = new WeakMap();
+    var doc = el.ownerDocument || document, win = doc.defaultView || root;
+    var r = M('Element', 'getBoundingClientRect', el), vw = win.innerWidth, vh = win.innerHeight;
+    var out = { measured: false, covered: false, free: 0, n: 0, hit: null, layer: null };
+    var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    if (!r.width || !r.height || cx < 0 || cy < 0 || cx >= vw || cy >= vh) return out;
+    out.measured = true;
+    [[0.5, 0.5], [0.25, 0.25], [0.75, 0.25], [0.25, 0.75], [0.75, 0.75]].forEach(function (p, i) {
+      var x = Math.min(Math.max(r.left + r.width * p[0], 0), vw - 1), y = Math.min(Math.max(r.top + r.height * p[1], 0), vh - 1);
+      var h = hitAt(el, x, y, doc);
+      out.n++;
+      if (!h) out.free++;
+      else if (i === 0) { out.covered = true; out.hit = h; }
+    });
+    if (out.hit) {
+      out.layer = M('Element', 'closest', out.hit, [LAYER_SEL]);
+      for (var p = out.hit; !out.layer && p && nt(p) === 1 && tag(p) !== 'body'; p = parentComposed(p)) {
+        var pos = null;
+        try { pos = pv(gcs(p), 'position'); } catch (e) { pos = null; }
+        if (pos === 'fixed' || pos === 'sticky') out.layer = p;
+      }
+    }
+    return out;
+  }
+
   observe.resolve = resolve;
   observe.resolveAll = resolveAll;
+  observe.hitTest = hitTest;
   observe.queryCss = queryCss;
   observe.inspect = inspect;
   observe.mask = mask;

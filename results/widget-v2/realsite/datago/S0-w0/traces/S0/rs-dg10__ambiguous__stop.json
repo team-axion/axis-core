@@ -1,0 +1,115 @@
+{
+ "task": "rs-dg10",
+ "site": "datago",
+ "split": "realsite",
+ "expected": "needs-confirmation",
+ "naming": "direct",
+ "variant": "ambiguous",
+ "request": "신청서",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "stopped_at_confirm",
+ "actions": 1,
+ "turns": 3,
+ "highlights": 2,
+ "wrong_highlights": 2,
+ "confirm_requests": 1,
+ "false_confirms": 1,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 1,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 1,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v1",
+ "first_ms": 320.8,
+ "turn_ms": [
+  210.8
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": 2,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 320.8,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "기업공공데이터 문제해결지원센터"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "confirm",
+   "sys_ms": 0.0,
+   "url": "/problem/main.do",
+   "note": ""
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/problem/main.do",
+   "note": "",
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": true,
+   "sys_el": null
+  }
+ ],
+ "candidates": [
+  [
+   null,
+   "a_6062588f59"
+  ],
+  [
+   null,
+   "a_3aa023810e"
+  ],
+  [
+   null,
+   "a_38c08c17bf"
+  ],
+  [
+   "s_02cdc1d36e",
+   null
+  ],
+  [
+   null,
+   "a_ea62896545"
+  ]
+ ],
+ "server_hits": [],
+ "wall_s": 1.26,
+ "guard": {
+  "missing_in_har": 0,
+  "served": 310,
+  "doc_loads": 0,
+  "stopped": null
+ },
+ "har_missing": [],
+ "blocked_submits": 0,
+ "lang": "ko",
+ "site_lang": "ko",
+ "req_lang": "ko",
+ "depth": 2
+}

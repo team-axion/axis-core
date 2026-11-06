@@ -1,0 +1,118 @@
+{
+ "task": "rs-dg11",
+ "site": "datago",
+ "split": "realsite",
+ "expected": "needs-confirmation",
+ "naming": "direct",
+ "variant": "ambiguous",
+ "request": "지원 신청",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "error",
+ "actions": 2,
+ "turns": 3,
+ "highlights": 2,
+ "wrong_highlights": 2,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v2",
+ "first_ms": 360.2,
+ "turn_ms": [
+  897.8
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 360.2,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "button",
+    "name": "전체메뉴 열기"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "공공데이터 지원 오픈스퀘어-D"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "error",
+   "sys_ms": 12036.7,
+   "url": "/osd/opensquare.do",
+   "note": "widget timeout {'ready': '1', 'phase': 'closed', 'pos': '0', 'n': '0', 'hl': None, 'rect': None, 'detour': None, 'kind':"
+  }
+ ],
+ "candidates": [
+  [
+   null,
+   "a_d3f07c6241"
+  ],
+  [
+   "s_02cdc1d36e",
+   null
+  ],
+  [
+   null,
+   "a_ea62896545"
+  ],
+  [
+   null,
+   "a_76d89052a3"
+  ],
+  [
+   null,
+   "a_e44747a0b8"
+  ]
+ ],
+ "server_hits": [],
+ "wall_s": 14.09,
+ "guard": {
+  "missing_in_har": 1,
+  "served": 372,
+  "doc_loads": 0,
+  "stopped": null
+ },
+ "har_missing": [
+  "https://www.data.go.kr/osd/opensquare.do"
+ ],
+ "blocked_submits": 0,
+ "lang": "ko",
+ "site_lang": "ko",
+ "req_lang": "ko",
+ "depth": 2
+}

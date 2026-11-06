@@ -1,0 +1,110 @@
+{
+ "task": "rs-kk04",
+ "site": "konkuk",
+ "split": "realsite",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "canonical",
+ "request": "받은 증명서가 진짜인지 확인하고 싶어",
+ "system": "S0",
+ "mode": "stop",
+ "success": true,
+ "end": "gold_action_done",
+ "actions": 2,
+ "turns": 2,
+ "highlights": 2,
+ "wrong_highlights": 0,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": true,
+ "gold_confirmed": false,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 1,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v2",
+ "first_ms": 589.2,
+ "turn_ms": [
+  936.1
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": 1,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 589.2,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "학사안내"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "hover"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "증명서 진위여부 확인하기"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  }
+ ],
+ "candidates": [
+  [
+   null,
+   "a_d2d3676b30"
+  ],
+  [
+   null,
+   "a_8cdfe0b294"
+  ],
+  [
+   "s_775ab78813",
+   null
+  ],
+  [
+   null,
+   "a_d646ba0e5e"
+  ],
+  [
+   "s_cc204a7ff3",
+   null
+  ]
+ ],
+ "server_hits": [],
+ "wall_s": 3.53,
+ "guard": {
+  "missing_in_har": 0,
+  "served": 356,
+  "doc_loads": 0,
+  "stopped": null
+ },
+ "har_missing": [],
+ "blocked_submits": 0,
+ "lang": "ko",
+ "site_lang": "ko",
+ "req_lang": "ko",
+ "depth": 2
+}
