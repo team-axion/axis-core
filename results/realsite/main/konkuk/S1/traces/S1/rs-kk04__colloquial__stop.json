@@ -1,0 +1,389 @@
+{
+ "task": "rs-kk04",
+ "site": "konkuk",
+ "split": "realsite",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "colloquial",
+ "request": "졸업증명서 위조 아닌지 확인하는 데",
+ "system": "S1",
+ "mode": "stop",
+ "success": false,
+ "end": "action_budget",
+ "actions": 10,
+ "turns": 11,
+ "highlights": 11,
+ "wrong_highlights": 11,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 10,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 1927.9,
+ "turn_ms": [
+  4417.0,
+  4271.1,
+  4659.1,
+  3324.3,
+  5315.8,
+  5445.0,
+  4854.0,
+  6561.4,
+  4062.8,
+  6138.4
+ ],
+ "llm_calls": 16,
+ "llm_errors": 0,
+ "prompt_tokens": 50411,
+ "completion_tokens": 276,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 1927.9,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":994,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 47,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "button",
+    "name": "건국인"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "건국인",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 3314.1,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":883,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 140,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "증명서 발급 신청",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 3184.1,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":883,\"irreversible\":false}",
+      "cached": false
+     },
+     {
+      "text": "{\"action\":\"point\",\"index\":884,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 143,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "인터넷 증명발급센터",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 3551.4,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":883,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 143,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "증명서 발급 신청",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 2182.6,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":883,\"irreversible\":false}",
+      "cached": false
+     },
+     {
+      "text": "{\"action\":\"point\",\"index\":884,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 143,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "인터넷 증명발급센터",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 4297.5,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":883,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 143,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "증명서 발급 신청",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 4366.9,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":883,\"irreversible\":false}",
+      "cached": true
+     },
+     {
+      "text": "{\"action\":\"point\",\"index\":884,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 143,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "인터넷 증명발급센터",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 3851.4,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":883,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 143,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "증명서 발급 신청",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 5473.0,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":883,\"irreversible\":false}",
+      "cached": true
+     },
+     {
+      "text": "{\"action\":\"point\",\"index\":884,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 143,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "인터넷 증명발급센터",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 2929.7,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":883,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 143,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "증명서 발급 신청",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 4864.0,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":883}",
+      "cached": true
+     },
+     {
+      "text": "{\"action\":\"point\",\"index\":884}",
+      "cached": true
+     }
+    ],
+    "n_elements": 143,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "인터넷 증명발급센터",
+    "text": null
+   }
+  }
+ ],
+ "server_hits": [],
+ "wall_s": 25.04,
+ "guard": {
+  "missing_in_har": 0,
+  "served": 356,
+  "doc_loads": 0,
+  "stopped": null
+ },
+ "har_missing": [],
+ "blocked_submits": 0,
+ "lang": "ko",
+ "site_lang": "ko",
+ "req_lang": "ko",
+ "depth": 2
+}

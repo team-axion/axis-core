@@ -1,0 +1,128 @@
+{
+ "task": "rs-dg07",
+ "site": "datago",
+ "split": "realsite",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "canonical",
+ "request": "원하는 데이터를 공개해 달라고 요청하는 방법 알려줘",
+ "system": "S1",
+ "mode": "stop",
+ "success": false,
+ "end": "not_found",
+ "actions": 2,
+ "turns": 3,
+ "highlights": 2,
+ "wrong_highlights": 2,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 1888.1,
+ "turn_ms": [
+  2545.2,
+  1008.8
+ ],
+ "llm_calls": 3,
+ "llm_errors": 0,
+ "prompt_tokens": 3555,
+ "completion_tokens": 41,
+ "said_not_found": true,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 1888.1,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":29,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 58,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "button",
+    "name": "이용안내"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "이용안내",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1815.7,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":32,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 63,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "link",
+    "name": "이용가이드"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "이용가이드",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "not_found",
+   "sys_ms": 994.6,
+   "url": "/ugs/selectPublicDataUseGuideView.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"not_found\"}",
+      "cached": true
+     }
+    ],
+    "n_elements": 0,
+    "prompt_version": "s1-v3"
+   }
+  }
+ ],
+ "server_hits": [],
+ "wall_s": 1.45,
+ "guard": {
+  "missing_in_har": 1,
+  "served": 248,
+  "doc_loads": 0,
+  "stopped": null
+ },
+ "har_missing": [
+  "https://www.data.go.kr/ugs/selectPublicDataUseGuideView.do"
+ ],
+ "blocked_submits": 0,
+ "lang": "ko",
+ "site_lang": "ko",
+ "req_lang": "ko",
+ "depth": 1
+}

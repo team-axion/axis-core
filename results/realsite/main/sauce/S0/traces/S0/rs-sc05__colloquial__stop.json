@@ -1,0 +1,123 @@
+{
+ "task": "rs-sc05",
+ "site": "sauce",
+ "split": "realsite",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "colloquial",
+ "request": "검색하는 데 어디야",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "stopped_at_confirm",
+ "actions": 2,
+ "turns": 4,
+ "highlights": 3,
+ "wrong_highlights": 3,
+ "confirm_requests": 1,
+ "false_confirms": 1,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 237.1,
+ "turn_ms": [
+  259.2,
+  806.2
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 237.1,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "Blog"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/blogs/news",
+   "note": "",
+   "el": {
+    "role": "textbox",
+    "name": "Search"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "type"
+  },
+  {
+   "turn": "confirm",
+   "sys_ms": 0.0,
+   "url": "/blogs/news",
+   "note": ""
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/blogs/news",
+   "note": "",
+   "el": {
+    "role": "button",
+    "name": "SUBMIT"
+   },
+   "on_route": false,
+   "confirmed": true,
+   "sys_el": null
+  }
+ ],
+ "candidates": [
+  [
+   null,
+   "a_ab61330b15"
+  ],
+  [
+   null,
+   "a_70ac4315e8"
+  ],
+  [
+   null,
+   "a_bfebe0a2f4"
+  ],
+  [
+   null,
+   "a_dcc32cab52"
+  ],
+  [
+   null,
+   "a_89000f0515"
+  ]
+ ],
+ "server_hits": [],
+ "wall_s": 2.13,
+ "guard": {
+  "missing_in_har": 0,
+  "served": 236,
+  "doc_loads": 0,
+  "stopped": null
+ },
+ "har_missing": [],
+ "blocked_submits": 0,
+ "lang": "en",
+ "site_lang": "en",
+ "req_lang": "ko",
+ "depth": 1
+}

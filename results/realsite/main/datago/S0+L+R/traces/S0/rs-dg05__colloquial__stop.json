@@ -1,0 +1,248 @@
+{
+ "task": "rs-dg05",
+ "site": "datago",
+ "split": "realsite",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "colloquial",
+ "request": "데이터 활용 대회에서 상 받은 거 모아 둔 데",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "action_budget",
+ "actions": 10,
+ "turns": 11,
+ "highlights": 11,
+ "wrong_highlights": 10,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 10,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 558.8,
+ "turn_ms": [
+  1025.5
+ ],
+ "llm_calls": 1,
+ "llm_errors": 0,
+ "prompt_tokens": 249,
+ "completion_tokens": 7,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": 4,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 558.8,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "guide",
+     "pos": "0",
+     "n": "2",
+     "hl": "1",
+     "rect": "1220,140,36,36",
+     "href": "https://www.data.go.kr/",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 236.2,
+     "tokens_in": 249,
+     "tokens_out": 7,
+     "cached": 1,
+     "errors": 0
+    }
+   },
+   "el": {
+    "role": "button",
+    "name": "전체메뉴 열기"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1200.8,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1232.7,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1238.3,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1222.7,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1207.4,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1232.3,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1234.7,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1232.5,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1230.9,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null
+  }
+ ],
+ "candidates": [
+  [
+   null,
+   "a_16aefa1cb0"
+  ],
+  [
+   null,
+   "a_ac88d83f34"
+  ],
+  [
+   "s_6561b1b7f8",
+   null
+  ],
+  [
+   "s_ab8650d583",
+   null
+  ],
+  [
+   null,
+   "a_efc94c67ae"
+  ]
+ ],
+ "server_hits": [],
+ "wall_s": 20.45,
+ "guard": {
+  "missing_in_har": 0,
+  "served": 124,
+  "doc_loads": 0,
+  "stopped": null
+ },
+ "har_missing": [],
+ "blocked_submits": 0,
+ "lang": "ko",
+ "site_lang": "ko",
+ "req_lang": "ko",
+ "depth": 2
+}

@@ -1,0 +1,204 @@
+{
+ "meta": {
+  "argv": [
+   "run",
+   "--sites",
+   "datago",
+   "--systems",
+   "S0",
+   "--live",
+   "--task-ids",
+   "rs-dg01,rs-dg04",
+   "--variants",
+   "canonical",
+   "--tag",
+   "S0+L live rerun",
+   "--out",
+   "results/realsite/live/datago-rerun"
+  ],
+  "date": "2026-11-06 13:55:50",
+  "mode": "live",
+  "tag": "S0+L live rerun",
+  "git": "950aface",
+  "systems": [
+   "S0"
+  ],
+  "sites": [
+   "datago"
+  ],
+  "n_tasks": 2,
+  "n_episodes": 2,
+  "workers": 1,
+  "wall_s": 9.6,
+  "llm_up": true,
+  "llm_model": "qwen35-9b",
+  "s1_prompt": "s1-v3",
+  "search": "base",
+  "label_sets": null,
+  "maps": {},
+  "guard": {
+   "datago": {
+    "site": "datago",
+    "mode": "live",
+    "phase": "live",
+    "cap": 40,
+    "doc_loads": 30,
+    "stopped": null,
+    "served_from_har": 0,
+    "missing_in_har": 0
+   }
+  },
+  "pool_restarts": 0,
+  "map_versions": {
+   "datago": "datago-20261106-8023fa"
+  }
+ },
+ "rows": [
+  {
+   "task": "rs-dg01",
+   "site": "datago",
+   "split": "realsite",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "canonical",
+   "request": "공지사항 보고 싶어",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 2,
+   "turns": 2,
+   "highlights": 2,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 333.1,
+   "turn_ms": [
+    1796.1
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_c487f5ea1a",
+     null
+    ],
+    [
+     "s_c1b6394c97",
+     null
+    ],
+    [
+     null,
+     "a_a1c75d1fd9"
+    ],
+    [
+     null,
+     "a_c2e21ec585"
+    ],
+    [
+     "s_79b8510a00",
+     null
+    ]
+   ],
+   "server_hits": [],
+   "wall_s": 3.64,
+   "guard": {
+    "missing_in_har": 0,
+    "served": 0,
+    "doc_loads": 28,
+    "stopped": null
+   },
+   "har_missing": [],
+   "blocked_submits": 0,
+   "lang": "ko",
+   "site_lang": "ko",
+   "req_lang": "ko",
+   "depth": 2
+  },
+  {
+   "task": "rs-dg04",
+   "site": "datago",
+   "split": "realsite",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "canonical",
+   "request": "공공데이터로 만든 서비스 사례 보고 싶어",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 2,
+   "turns": 2,
+   "highlights": 2,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "first_ms": 321.0,
+   "turn_ms": [
+    1788.9
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_6561b1b7f8",
+     null
+    ],
+    [
+     "s_ab8650d583",
+     null
+    ],
+    [
+     null,
+     "a_efc94c67ae"
+    ],
+    [
+     null,
+     "a_045725351c"
+    ],
+    [
+     null,
+     "a_7cdd788c73"
+    ]
+   ],
+   "server_hits": [],
+   "wall_s": 4.48,
+   "guard": {
+    "missing_in_har": 0,
+    "served": 0,
+    "doc_loads": 30,
+    "stopped": null
+   },
+   "har_missing": [],
+   "blocked_submits": 0,
+   "lang": "ko",
+   "site_lang": "ko",
+   "req_lang": "ko",
+   "depth": 2
+  }
+ ]
+}

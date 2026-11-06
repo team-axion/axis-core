@@ -1,0 +1,115 @@
+{
+ "task": "rs-kk05",
+ "site": "konkuk",
+ "split": "realsite",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "colloquial",
+ "request": "외국 학생이 건대 들어오려면 어떻게 해?",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 1,
+ "turns": 2,
+ "highlights": 1,
+ "wrong_highlights": 1,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 1155.6,
+ "turn_ms": [
+  1360.0
+ ],
+ "llm_calls": 1,
+ "llm_errors": 0,
+ "prompt_tokens": 222,
+ "completion_tokens": 7,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 1155.6,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "guide",
+     "pos": "0",
+     "n": "1",
+     "hl": "1",
+     "rect": "954,434,43,31",
+     "href": "https://www.konkuk.ac.kr/konkuk/index.do",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 564.5,
+     "tokens_in": 222,
+     "tokens_out": 7,
+     "cached": 1,
+     "errors": 0
+    }
+   },
+   "el": {
+    "role": "button",
+    "name": "학생"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 0.0,
+   "url": "/konkuk/index.do",
+   "note": ""
+  }
+ ],
+ "candidates": [
+  [
+   null,
+   "a_b685f96588"
+  ],
+  [
+   "s_7b48163d84",
+   null
+  ],
+  [
+   "s_b6def0d20a",
+   null
+  ],
+  [
+   null,
+   "a_213795991b"
+  ],
+  [
+   null,
+   "a_3a1aa1c853"
+  ]
+ ],
+ "server_hits": [],
+ "wall_s": 3.64,
+ "guard": {
+  "missing_in_har": 0,
+  "served": 445,
+  "doc_loads": 0,
+  "stopped": null
+ },
+ "har_missing": [],
+ "blocked_submits": 0,
+ "lang": "ko",
+ "site_lang": "ko",
+ "req_lang": "ko",
+ "depth": 2
+}

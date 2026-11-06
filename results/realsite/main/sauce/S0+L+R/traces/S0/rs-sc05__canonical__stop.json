@@ -1,0 +1,256 @@
+{
+ "task": "rs-sc05",
+ "site": "sauce",
+ "split": "realsite",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "canonical",
+ "request": "상품 검색 페이지 열어줘",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "action_budget",
+ "actions": 10,
+ "turns": 12,
+ "highlights": 11,
+ "wrong_highlights": 11,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 1,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 420.6,
+ "turn_ms": [
+  812.7,
+  293.4
+ ],
+ "llm_calls": 1,
+ "llm_errors": 0,
+ "prompt_tokens": 238,
+ "completion_tokens": 7,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "pick",
+   "sys_ms": 420.6,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "pick",
+     "pos": "0",
+     "n": "2",
+     "hl": null,
+     "rect": null,
+     "href": "https://sauce-demo.myshopify.com/",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 214.3,
+     "tokens_in": 238,
+     "tokens_out": 7,
+     "cached": 1,
+     "errors": 0
+    }
+   },
+   "picked": "Grey jacket Grey jacket £55.00"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "Grey jacket Grey jacket £55.00"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/collections/frontpage/products/grey-jacket",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "select"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1201.8,
+   "url": "/collections/frontpage/products/grey-jacket",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "select"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1220.6,
+   "url": "/collections/frontpage/products/grey-jacket",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "select"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1208.5,
+   "url": "/collections/frontpage/products/grey-jacket",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "select"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1210.8,
+   "url": "/collections/frontpage/products/grey-jacket",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "select"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1211.5,
+   "url": "/collections/frontpage/products/grey-jacket",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "select"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1204.7,
+   "url": "/collections/frontpage/products/grey-jacket",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "select"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1212.9,
+   "url": "/collections/frontpage/products/grey-jacket",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "select"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1228.4,
+   "url": "/collections/frontpage/products/grey-jacket",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null
+  }
+ ],
+ "candidates": [
+  [
+   null,
+   "a_09b978e71b"
+  ],
+  [
+   "s_73a409a3f0",
+   null
+  ],
+  [
+   null,
+   "a_2bd5efe481"
+  ],
+  [
+   null,
+   "a_3c7ad45791"
+  ],
+  [
+   null,
+   "a_b0573dd4d7"
+  ]
+ ],
+ "server_hits": [],
+ "wall_s": 18.29,
+ "guard": {
+  "missing_in_har": 0,
+  "served": 233,
+  "doc_loads": 0,
+  "stopped": null
+ },
+ "har_missing": [],
+ "blocked_submits": 0,
+ "lang": "en",
+ "site_lang": "en",
+ "req_lang": "ko",
+ "depth": 1
+}

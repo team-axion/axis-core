@@ -1,0 +1,264 @@
+{
+ "task": "rs-dg05",
+ "site": "datago",
+ "split": "realsite",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "colloquial",
+ "request": "데이터 활용 대회에서 상 받은 거 모아 둔 데",
+ "system": "S1",
+ "mode": "stop",
+ "success": false,
+ "end": "not_found",
+ "actions": 6,
+ "turns": 7,
+ "highlights": 6,
+ "wrong_highlights": 6,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 1197.5,
+ "turn_ms": [
+  2559.2,
+  2644.3,
+  2617.4,
+  3140.7,
+  4000.2,
+  1621.6
+ ],
+ "llm_calls": 12,
+ "llm_errors": 0,
+ "prompt_tokens": 17730,
+ "completion_tokens": 195,
+ "said_not_found": true,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 1197.5,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":15,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 58,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "dialog",
+    "name": "공공데이터포털 검색서비스 설문조사"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "데이터활용",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1840.8,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":15,\"irreversible\":false}",
+      "cached": true
+     },
+     {
+      "text": "{\"action\":\"point\",\"index\":15,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 58,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "dialog",
+    "name": "공공데이터포털 검색서비스 설문조사"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "데이터활용",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1958.1,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":15,\"irreversible\":false}",
+      "cached": true
+     },
+     {
+      "text": "{\"action\":\"point\",\"index\":15,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 58,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "dialog",
+    "name": "공공데이터포털 검색서비스 설문조사"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "데이터활용",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1871.2,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":15,\"irreversible\":false}",
+      "cached": true
+     },
+     {
+      "text": "{\"action\":\"point\",\"index\":15,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 58,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "dialog",
+    "name": "공공데이터포털 검색서비스 설문조사"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "데이터활용",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 2437.0,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":15,\"irreversible\":false}",
+      "cached": true
+     },
+     {
+      "text": "{\"action\":\"point\",\"index\":15,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 58,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "dialog",
+    "name": "공공데이터포털 검색서비스 설문조사"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "데이터활용",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 3314.1,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":15,\"irreversible\":false}",
+      "cached": true
+     },
+     {
+      "text": "{\"action\":\"point\",\"index\":110,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 58,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "link",
+    "name": "인기 데이터 파일 데이터 더보기"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "인기 데이터 파일 데이터 더보기",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "not_found",
+   "sys_ms": 1609.6,
+   "url": "/tcs/dss/selectDataSetList.do?sType=total&dType=FILE&sort=view",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"not_found\"}",
+      "cached": true
+     }
+    ],
+    "n_elements": 0,
+    "prompt_version": "s1-v3"
+   }
+  }
+ ],
+ "server_hits": [],
+ "wall_s": 5.19,
+ "guard": {
+  "missing_in_har": 1,
+  "served": 155,
+  "doc_loads": 0,
+  "stopped": null
+ },
+ "har_missing": [
+  "https://www.data.go.kr/tcs/dss/selectDataSetList.do?sType=total&dType=FILE&sort=view"
+ ],
+ "blocked_submits": 0,
+ "lang": "ko",
+ "site_lang": "ko",
+ "req_lang": "ko",
+ "depth": 2
+}

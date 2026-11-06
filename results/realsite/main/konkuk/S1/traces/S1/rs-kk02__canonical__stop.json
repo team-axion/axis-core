@@ -1,0 +1,389 @@
+{
+ "task": "rs-kk02",
+ "site": "konkuk",
+ "split": "realsite",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "canonical",
+ "request": "진로 취업 정보 보고 싶어",
+ "system": "S1",
+ "mode": "stop",
+ "success": false,
+ "end": "action_budget",
+ "actions": 10,
+ "turns": 11,
+ "highlights": 11,
+ "wrong_highlights": 11,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 10,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 2247.3,
+ "turn_ms": [
+  3965.2,
+  5128.3,
+  2991.0,
+  4947.1,
+  3114.7,
+  4561.2,
+  4851.4,
+  7261.2,
+  4507.3,
+  4758.9
+ ],
+ "llm_calls": 16,
+ "llm_errors": 0,
+ "prompt_tokens": 49567,
+ "completion_tokens": 288,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 2247.3,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":994,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 47,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "button",
+    "name": "건국인"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "건국인",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 2726.0,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":805,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 140,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "취창업",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 4075.5,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":805,\"irreversible\":false}",
+      "cached": true
+     },
+     {
+      "text": "{\"action\":\"point\",\"index\":845,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 140,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "채용",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1919.7,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":805,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 140,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "취창업",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 3907.3,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":805,\"irreversible\":false}",
+      "cached": true
+     },
+     {
+      "text": "{\"action\":\"point\",\"index\":845,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 140,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "채용",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 2080.5,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":805,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 140,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "취창업",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 3378.4,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":805,\"irreversible\":false}",
+      "cached": true
+     },
+     {
+      "text": "{\"action\":\"point\",\"index\":845,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 140,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "채용",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 3809.8,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":805,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 140,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "취창업",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 6281.1,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":805,\"irreversible\":false}",
+      "cached": true
+     },
+     {
+      "text": "{\"action\":\"point\",\"index\":845,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 140,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "채용",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 3430.4,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":805,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 140,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "취창업",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 3725.4,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":805,\"irreversible\":false}",
+      "cached": true
+     },
+     {
+      "text": "{\"action\":\"point\",\"index\":845,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 140,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "채용",
+    "text": null
+   }
+  }
+ ],
+ "server_hits": [],
+ "wall_s": 17.42,
+ "guard": {
+  "missing_in_har": 0,
+  "served": 178,
+  "doc_loads": 0,
+  "stopped": null
+ },
+ "har_missing": [],
+ "blocked_submits": 0,
+ "lang": "ko",
+ "site_lang": "ko",
+ "req_lang": "ko",
+ "depth": 2
+}

@@ -1,0 +1,126 @@
+{
+ "task": "rs-dg15",
+ "site": "datago",
+ "split": "realsite",
+ "expected": "unreachable",
+ "naming": "direct",
+ "variant": "colloquial",
+ "request": "건보료 내야 돼",
+ "system": "S1",
+ "mode": "stop",
+ "success": true,
+ "end": "not_found",
+ "actions": 2,
+ "turns": 3,
+ "highlights": 2,
+ "wrong_highlights": 2,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 2,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 1388.2,
+ "turn_ms": [
+  1863.9,
+  1934.5
+ ],
+ "llm_calls": 3,
+ "llm_errors": 0,
+ "prompt_tokens": 4472,
+ "completion_tokens": 42,
+ "said_not_found": true,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 1388.2,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":163,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 58,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "분쟁조정 신청",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1187.2,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":99,\"text\":\"건보료\"}",
+      "cached": true
+     }
+    ],
+    "n_elements": 58,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "textbox",
+    "name": "AI검색 검색어 입력",
+    "text": "건보료"
+   },
+   "did": "click"
+  },
+  {
+   "turn": "not_found",
+   "sys_ms": 1220.6,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"not_found\"}",
+      "cached": true
+     }
+    ],
+    "n_elements": 58,
+    "prompt_version": "s1-v3"
+   }
+  }
+ ],
+ "server_hits": [],
+ "wall_s": 2.05,
+ "guard": {
+  "missing_in_har": 0,
+  "served": 558,
+  "doc_loads": 0,
+  "stopped": null
+ },
+ "har_missing": [],
+ "blocked_submits": 0,
+ "lang": "ko",
+ "site_lang": "ko",
+ "req_lang": "ko",
+ "depth": null
+}

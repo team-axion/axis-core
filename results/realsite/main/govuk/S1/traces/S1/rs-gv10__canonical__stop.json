@@ -1,0 +1,111 @@
+{
+ "task": "rs-gv10",
+ "site": "govuk",
+ "split": "realsite",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "canonical",
+ "request": "아이 있는 가정이 받을 수 있는 지원금 찾아줘",
+ "system": "S1",
+ "mode": "stop",
+ "success": true,
+ "end": "gold_action_done",
+ "actions": 2,
+ "turns": 2,
+ "highlights": 2,
+ "wrong_highlights": 0,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": true,
+ "gold_confirmed": false,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 1422.1,
+ "turn_ms": [
+  1504.2
+ ],
+ "llm_calls": 2,
+ "llm_errors": 0,
+ "prompt_tokens": 3247,
+ "completion_tokens": 34,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 1422.1,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":44,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 87,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "link",
+    "name": "Benefits"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "Benefits",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1466.8,
+   "url": "/browse/benefits",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":43,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 55,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "link",
+    "name": "Benefits and financial support for families"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "Benefits and financial support for families",
+    "text": null
+   },
+   "did": "click"
+  }
+ ],
+ "server_hits": [],
+ "wall_s": 0.55,
+ "guard": {
+  "missing_in_har": 1,
+  "served": 216,
+  "doc_loads": 0,
+  "stopped": null
+ },
+ "har_missing": [
+  "https://www.gov.uk/browse/benefits/families"
+ ],
+ "blocked_submits": 0,
+ "lang": "en",
+ "site_lang": "en",
+ "req_lang": "ko",
+ "depth": 2
+}

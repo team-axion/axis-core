@@ -1,0 +1,393 @@
+{
+ "task": "rs-kk06",
+ "site": "konkuk",
+ "split": "realsite",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "canonical",
+ "request": "외국인을 위한 한국어 정규과정 알아보고 싶어",
+ "system": "S1",
+ "mode": "stop",
+ "success": false,
+ "end": "action_budget",
+ "actions": 10,
+ "turns": 11,
+ "highlights": 11,
+ "wrong_highlights": 11,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 6,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 2662.6,
+ "turn_ms": [
+  3070.2,
+  6532.4,
+  3773.5,
+  5568.0,
+  4742.9,
+  4028.3,
+  3304.9,
+  3940.2,
+  2984.8,
+  3127.4
+ ],
+ "llm_calls": 17,
+ "llm_errors": 0,
+ "prompt_tokens": 51164,
+ "completion_tokens": 294,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 2662.6,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":996,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 47,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "button",
+    "name": "일반인"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "일반인",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1837.0,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":815,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 131,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "button",
+    "name": "일반인"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "국제",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 5375.8,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":815,\"irreversible\":false}",
+      "cached": true
+     },
+     {
+      "text": "{\"action\":\"point\",\"index\":862,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 131,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "입학",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 2704.2,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":815,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 131,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "button",
+    "name": "일반인"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "국제",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 4553.3,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":815,\"irreversible\":false}",
+      "cached": true
+     },
+     {
+      "text": "{\"action\":\"point\",\"index\":862,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 131,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "입학",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 3728.6,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":862,\"irreversible\":false}",
+      "cached": true
+     },
+     {
+      "text": "{\"action\":\"point\",\"index\":862,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 131,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "입학",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 2925.2,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":815,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 131,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "button",
+    "name": "일반인"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "국제",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 2270.8,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":815,\"irreversible\":false}",
+      "cached": false
+     },
+     {
+      "text": "{\"action\":\"point\",\"index\":862,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 131,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "입학",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 2946.7,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":866}",
+      "cached": false
+     },
+     {
+      "text": "{\"action\":\"point\",\"index\":862}",
+      "cached": false
+     }
+    ],
+    "n_elements": 131,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "입학",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1960.9,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":815,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 131,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "button",
+    "name": "일반인"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "국제",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 2120.8,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":815,\"irreversible\":false}",
+      "cached": false
+     },
+     {
+      "text": "{\"action\":\"point\",\"index\":862,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 131,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "입학",
+    "text": null
+   }
+  }
+ ],
+ "server_hits": [],
+ "wall_s": 28.42,
+ "guard": {
+  "missing_in_har": 0,
+  "served": 445,
+  "doc_loads": 0,
+  "stopped": null
+ },
+ "har_missing": [],
+ "blocked_submits": 0,
+ "lang": "ko",
+ "site_lang": "ko",
+ "req_lang": "ko",
+ "depth": 2
+}

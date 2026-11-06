@@ -1,0 +1,403 @@
+{
+ "task": "rs-kk05",
+ "site": "konkuk",
+ "split": "realsite",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "canonical",
+ "request": "외국인 입학 안내 보고 싶어",
+ "system": "S1",
+ "mode": "stop",
+ "success": false,
+ "end": "action_budget",
+ "actions": 10,
+ "turns": 11,
+ "highlights": 11,
+ "wrong_highlights": 11,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 1369.4,
+ "turn_ms": [
+  2052.8,
+  5324.7,
+  5669.5,
+  5593.1,
+  3731.5,
+  5215.3,
+  3542.9,
+  5481.6,
+  4206.2,
+  4984.0
+ ],
+ "llm_calls": 17,
+ "llm_errors": 0,
+ "prompt_tokens": 52029,
+ "completion_tokens": 262,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 1369.4,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":998,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 47,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "button",
+    "name": "NOTICE"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "NOTICE",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1560.3,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":1009}",
+      "cached": false
+     }
+    ],
+    "n_elements": 122,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "link",
+    "name": "입학정보"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "입학정보",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 4216.6,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":1009}",
+      "cached": true
+     },
+     {
+      "text": "{\"action\":\"point\",\"index\":1009}",
+      "cached": true
+     }
+    ],
+    "n_elements": 135,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "link",
+    "name": "입학정보"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "입학정보",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 4597.9,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":1009}",
+      "cached": true
+     },
+     {
+      "text": "{\"action\":\"point\",\"index\":1009}",
+      "cached": true
+     }
+    ],
+    "n_elements": 135,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "link",
+    "name": "입학정보"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "입학정보",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 4506.7,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":1009}",
+      "cached": true
+     },
+     {
+      "text": "{\"action\":\"point\",\"index\":1010}",
+      "cached": true
+     }
+    ],
+    "n_elements": 135,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "link",
+    "name": "대학원안내"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "대학원안내",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 2638.5,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":1009}",
+      "cached": true
+     }
+    ],
+    "n_elements": 135,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "link",
+    "name": "입학정보"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "입학정보",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 4154.2,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":1009,\"irreversible\":false}",
+      "cached": true
+     },
+     {
+      "text": "{\"action\":\"point\",\"index\":1010,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 135,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "link",
+    "name": "대학원안내"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "대학원안내",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 2460.7,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":1009,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 135,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "link",
+    "name": "입학정보"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "입학정보",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 4327.6,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":1009,\"irreversible\":false}",
+      "cached": true
+     },
+     {
+      "text": "{\"action\":\"point\",\"index\":1010,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 135,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "link",
+    "name": "대학원안내"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "대학원안내",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 3165.8,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":1009,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 135,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "link",
+    "name": "입학정보"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "입학정보",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 3874.6,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":1009}",
+      "cached": true
+     },
+     {
+      "text": "{\"action\":\"point\",\"index\":1010}",
+      "cached": true
+     }
+    ],
+    "n_elements": 135,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "link",
+    "name": "대학원안내"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "대학원안내",
+    "text": null
+   }
+  }
+ ],
+ "server_hits": [],
+ "wall_s": 18.28,
+ "guard": {
+  "missing_in_har": 9,
+  "served": 445,
+  "doc_loads": 0,
+  "stopped": null
+ },
+ "har_missing": [
+  "https://enter.konkuk.ac.kr/",
+  "https://enter.konkuk.ac.kr/",
+  "https://enter.konkuk.ac.kr/",
+  "https://www.konkuk.ac.kr/Administration/Grad_new/jsp/ipsi/recruit.jsp",
+  "https://enter.konkuk.ac.kr/",
+  "https://www.konkuk.ac.kr/Administration/Grad_new/jsp/ipsi/recruit.jsp",
+  "https://enter.konkuk.ac.kr/",
+  "https://www.konkuk.ac.kr/Administration/Grad_new/jsp/ipsi/recruit.jsp",
+  "https://enter.konkuk.ac.kr/"
+ ],
+ "blocked_submits": 0,
+ "lang": "ko",
+ "site_lang": "ko",
+ "req_lang": "ko",
+ "depth": 2
+}

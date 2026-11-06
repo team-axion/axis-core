@@ -1,0 +1,130 @@
+{
+ "task": "rs-gv07",
+ "site": "govuk",
+ "split": "realsite",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "canonical",
+ "request": "이 사이트 사용법 도움말 보고 싶어",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 2,
+ "turns": 3,
+ "highlights": 2,
+ "wrong_highlights": 2,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 476.9,
+ "turn_ms": [
+  229.8,
+  219.5
+ ],
+ "llm_calls": 1,
+ "llm_errors": 0,
+ "prompt_tokens": 267,
+ "completion_tokens": 7,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 476.9,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "guide",
+     "pos": "0",
+     "n": "2",
+     "hl": "1",
+     "rect": "915,440,183,21",
+     "href": "https://www.gov.uk/",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 231.9,
+     "tokens_in": 267,
+     "tokens_out": 7,
+     "cached": 1,
+     "errors": 0
+    }
+   },
+   "el": {
+    "role": "link",
+    "name": "Get the GOV.UK app"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/guidance/download-the-govuk-app",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "Using the app"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 0.0,
+   "url": "/guidance/download-the-govuk-app",
+   "note": ""
+  }
+ ],
+ "candidates": [
+  [
+   null,
+   "a_36492f19de"
+  ],
+  [
+   null,
+   "a_025f69422f"
+  ],
+  [
+   null,
+   "a_d7bc453635"
+  ],
+  [
+   null,
+   "a_a693cbc33a"
+  ],
+  [
+   null,
+   "a_230a052951"
+  ]
+ ],
+ "server_hits": [],
+ "wall_s": 1.21,
+ "guard": {
+  "missing_in_har": 0,
+  "served": 31,
+  "doc_loads": 0,
+  "stopped": null
+ },
+ "har_missing": [],
+ "blocked_submits": 0,
+ "lang": "en",
+ "site_lang": "en",
+ "req_lang": "ko",
+ "depth": 1
+}

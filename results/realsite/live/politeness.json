@@ -1,0 +1,131 @@
+{
+ "sites": {
+  "govuk": {
+   "build": {
+    "doc_loads": 107,
+    "kinds": {
+     "doc": 107
+    },
+    "stop": null,
+    "min_gap_s": 1.0,
+    "min_gap_doc_s": 1.0,
+    "first": 1793934588.422,
+    "last": 1793934896.408
+   },
+   "live": {
+    "doc_loads": 29,
+    "kinds": {
+     "doc": 29
+    },
+    "stop": null,
+    "min_gap_s": 1.0,
+    "min_gap_doc_s": 1.0,
+    "first": 1793940403.5,
+    "last": 1793940480.201
+   }
+  },
+  "dmv": {
+   "build": {
+    "doc_loads": 29,
+    "kinds": {
+     "doc": 29,
+     "doc_offsite": 15,
+     "stop": 1
+    },
+    "stop": "HTTP 403 https://cdn.dmv.ca.gov/dmv-cdn/prod/isam/json/dosmessage.json",
+    "min_gap_s": 1.0,
+    "min_gap_doc_s": 1.0,
+    "first": 1793934959.088,
+    "last": 1793935025.335
+   }
+  },
+  "datago": {
+   "build": {
+    "doc_loads": 80,
+    "kinds": {
+     "doc": 75,
+     "redirect": 5,
+     "robots": 7
+    },
+    "stop": null,
+    "min_gap_s": 0.01,
+    "min_gap_doc_s": 1.1,
+    "first": 1793935173.315,
+    "last": 1793935500.114
+   },
+   "live": {
+    "doc_loads": 30,
+    "kinds": {
+     "doc": 28,
+     "redirect": 2
+    },
+    "stop": null,
+    "min_gap_s": 0.01,
+    "min_gap_doc_s": 1.0,
+    "first": 1793940540.621,
+    "last": 1793940948.781
+   }
+  },
+  "konkuk": {
+   "build": {
+    "doc_loads": 80,
+    "kinds": {
+     "doc": 71,
+     "redirect": 9,
+     "doc_offsite": 1
+    },
+    "stop": null,
+    "min_gap_s": 0.03,
+    "min_gap_doc_s": 1.31,
+    "first": 1793935562.321,
+    "last": 1793936177.428
+   },
+   "live": {
+    "doc_loads": 41,
+    "kinds": {
+     "doc": 14,
+     "redirect": 27,
+     "doc_offsite": 7
+    },
+    "stop": null,
+    "min_gap_s": 0.03,
+    "min_gap_doc_s": 1.04,
+    "first": 1793940656.32,
+    "last": 1793940757.187
+   }
+  },
+  "sauce": {
+   "build": {
+    "doc_loads": 95,
+    "kinds": {
+     "doc": 95,
+     "robots": 12,
+     "doc_offsite": 10
+    },
+    "stop": null,
+    "min_gap_s": 1.0,
+    "min_gap_doc_s": 1.0,
+    "first": 1793936315.162,
+    "last": 1793936569.769
+   },
+   "live": {
+    "doc_loads": 28,
+    "kinds": {
+     "doc": 28,
+     "robots": 4
+    },
+    "stop": null,
+    "min_gap_s": 1.0,
+    "min_gap_doc_s": 1.0,
+    "first": 1793940817.701,
+    "last": 1793940855.348
+   }
+  }
+ },
+ "total_doc_loads": 519,
+ "caps": {
+  "build": 150,
+  "live": 40,
+  "total": 800
+ }
+}

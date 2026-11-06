@@ -1,0 +1,87 @@
+{
+ "task": "rs-gv09",
+ "site": "govuk",
+ "split": "realsite",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "canonical",
+ "request": "일자리 구하는 동안 받을 수 있는 수당 알아보고 싶어",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "error",
+ "actions": 2,
+ "turns": 3,
+ "highlights": 2,
+ "wrong_highlights": 2,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 234.4,
+ "turn_ms": [
+  1277.8
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 234.4,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "Universal Credit"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/universal-credit",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "certain other benefits at the same time as Universal Credit"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "error",
+   "sys_ms": 12026.0,
+   "url": "/universal-credit/what-youll-get",
+   "note": "widget timeout {'ready': '1', 'phase': 'closed', 'pos': '0', 'n': '0', 'hl': None, 'rect': None, 'href': 'https://www.go"
+  }
+ ],
+ "server_hits": [],
+ "wall_s": 15.43,
+ "guard": {
+  "missing_in_har": 0,
+  "served": 0,
+  "doc_loads": 27,
+  "stopped": null
+ },
+ "har_missing": [],
+ "blocked_submits": 0,
+ "lang": "en",
+ "site_lang": "en",
+ "req_lang": "ko",
+ "depth": 2
+}

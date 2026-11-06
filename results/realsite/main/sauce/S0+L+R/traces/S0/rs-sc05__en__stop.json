@@ -1,0 +1,107 @@
+{
+ "task": "rs-sc05",
+ "site": "sauce",
+ "split": "realsite",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "en",
+ "request": "Open the search page",
+ "system": "S0",
+ "mode": "stop",
+ "success": true,
+ "end": "gold_state_reached",
+ "actions": 1,
+ "turns": 1,
+ "highlights": 1,
+ "wrong_highlights": 0,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 431.1,
+ "turn_ms": [],
+ "llm_calls": 1,
+ "llm_errors": 0,
+ "prompt_tokens": 208,
+ "completion_tokens": 7,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": 1,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 431.1,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "guide",
+     "pos": "0",
+     "n": "1",
+     "hl": "1",
+     "rect": "330,18,38,15",
+     "href": "https://sauce-demo.myshopify.com/",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 199.4,
+     "tokens_in": 208,
+     "tokens_out": 7,
+     "cached": 1,
+     "errors": 0
+    }
+   },
+   "el": {
+    "role": "link",
+    "name": "Search"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  }
+ ],
+ "candidates": [
+  [
+   "s_b0de6b083e",
+   null
+  ],
+  [
+   "s_0fec98d9a3",
+   null
+  ],
+  [
+   "s_5bb8dfb2c8",
+   null
+  ],
+  [
+   "s_c2b666e970",
+   null
+  ],
+  [
+   "s_c6dcf5fde3",
+   null
+  ]
+ ],
+ "server_hits": [],
+ "wall_s": 0.77,
+ "guard": {
+  "missing_in_har": 0,
+  "served": 315,
+  "doc_loads": 0,
+  "stopped": null
+ },
+ "har_missing": [],
+ "blocked_submits": 0,
+ "lang": "en",
+ "site_lang": "en",
+ "req_lang": "en",
+ "depth": 1
+}

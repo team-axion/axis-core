@@ -1,0 +1,161 @@
+{
+ "task": "rs-dg04",
+ "site": "datago",
+ "split": "realsite",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "canonical",
+ "request": "공공데이터로 만든 서비스 사례 보고 싶어",
+ "system": "S1",
+ "mode": "stop",
+ "success": false,
+ "end": "not_found",
+ "actions": 3,
+ "turns": 4,
+ "highlights": 3,
+ "wrong_highlights": 3,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 1,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 1935.8,
+ "turn_ms": [
+  2464.3,
+  2930.3,
+  305.1
+ ],
+ "llm_calls": 5,
+ "llm_errors": 0,
+ "prompt_tokens": 6566,
+ "completion_tokens": 72,
+ "said_not_found": true,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 1935.8,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":15}",
+      "cached": true
+     }
+    ],
+    "n_elements": 58,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "dialog",
+    "name": "공공데이터포털 검색서비스 설문조사"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "데이터활용",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1711.2,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":162,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 58,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "이용가이드",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 2256.2,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":162,\"irreversible\":false}",
+      "cached": true
+     },
+     {
+      "text": "{\"action\":\"point\",\"index\":171,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 58,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "link",
+    "name": "공공데이터포털 소개"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "공공데이터포털 소개",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "not_found",
+   "sys_ms": 292.8,
+   "url": "/ugs/selectPortalInfoView.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"not_found\"}",
+      "cached": true
+     }
+    ],
+    "n_elements": 0,
+    "prompt_version": "s1-v3"
+   }
+  }
+ ],
+ "server_hits": [],
+ "wall_s": 2.5,
+ "guard": {
+  "missing_in_har": 1,
+  "served": 124,
+  "doc_loads": 0,
+  "stopped": null
+ },
+ "har_missing": [
+  "https://www.data.go.kr/ugs/selectPortalInfoView.do"
+ ],
+ "blocked_submits": 0,
+ "lang": "ko",
+ "site_lang": "ko",
+ "req_lang": "ko",
+ "depth": 2
+}

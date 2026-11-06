@@ -1,0 +1,103 @@
+{
+ "task": "rs-gv02",
+ "site": "govuk",
+ "split": "realsite",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "colloquial",
+ "request": "이 차 MOT 기록 좀 볼 수 있어?",
+ "system": "S0",
+ "mode": "stop",
+ "success": true,
+ "end": "gold_state_reached",
+ "actions": 2,
+ "turns": 2,
+ "highlights": 2,
+ "wrong_highlights": 2,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 243.6,
+ "turn_ms": [
+  204.1
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": 2,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 243.6,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "Tax your vehicle"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/vehicle-tax",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "your vehicle’s MOT history"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  }
+ ],
+ "candidates": [
+  [
+   null,
+   "a_09aa642c3f"
+  ],
+  [
+   "s_5a51a2179a",
+   null
+  ],
+  [
+   null,
+   "a_df7bcabd54"
+  ],
+  [
+   null,
+   "a_9137e587bd"
+  ],
+  [
+   null,
+   "a_51d5b8d8dd"
+  ]
+ ],
+ "server_hits": [],
+ "wall_s": 1.01,
+ "guard": {
+  "missing_in_har": 0,
+  "served": 37,
+  "doc_loads": 0,
+  "stopped": null
+ },
+ "har_missing": [],
+ "blocked_submits": 0,
+ "lang": "en",
+ "site_lang": "en",
+ "req_lang": "ko",
+ "depth": 1
+}

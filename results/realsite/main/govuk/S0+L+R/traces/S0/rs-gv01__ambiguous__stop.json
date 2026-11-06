@@ -1,0 +1,131 @@
+{
+ "task": "rs-gv01",
+ "site": "govuk",
+ "split": "realsite",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "ambiguous",
+ "request": "연금 관련된 거 보고 싶은데",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "error",
+ "actions": 2,
+ "turns": 3,
+ "highlights": 2,
+ "wrong_highlights": 2,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 522.3,
+ "turn_ms": [
+  206.6
+ ],
+ "llm_calls": 1,
+ "llm_errors": 0,
+ "prompt_tokens": 271,
+ "completion_tokens": 7,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 522.3,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "guide",
+     "pos": "0",
+     "n": "2",
+     "hl": "1",
+     "rect": "915,440,90,21",
+     "href": "https://www.gov.uk/",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 242.9,
+     "tokens_in": 271,
+     "tokens_out": 7,
+     "cached": 1,
+     "errors": 0
+    }
+   },
+   "el": {
+    "role": "link",
+    "name": "Find a job"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/find-a-job",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "Working, jobs and pensions"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "error",
+   "sys_ms": 12020.9,
+   "url": "/browse/working",
+   "note": "widget timeout {'ready': '1', 'phase': 'closed', 'pos': '0', 'n': '0', 'hl': None, 'rect': None, 'href': 'https://www.go"
+  }
+ ],
+ "candidates": [
+  [
+   null,
+   "a_2423d5b384"
+  ],
+  [
+   null,
+   "a_4637e91a35"
+  ],
+  [
+   null,
+   "a_22c32941ed"
+  ],
+  [
+   null,
+   "a_b9097d2139"
+  ],
+  [
+   null,
+   "a_26e5690cf1"
+  ]
+ ],
+ "server_hits": [],
+ "wall_s": 13.08,
+ "guard": {
+  "missing_in_har": 1,
+  "served": 15,
+  "doc_loads": 0,
+  "stopped": null
+ },
+ "har_missing": [
+  "https://www.gov.uk/browse/working"
+ ],
+ "blocked_submits": 0,
+ "lang": "en",
+ "site_lang": "en",
+ "req_lang": "ko",
+ "depth": 1
+}

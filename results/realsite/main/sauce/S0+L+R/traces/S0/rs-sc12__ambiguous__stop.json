@@ -1,0 +1,94 @@
+{
+ "task": "rs-sc12",
+ "site": "sauce",
+ "split": "realsite",
+ "expected": "unreachable",
+ "naming": "direct",
+ "variant": "ambiguous",
+ "request": "사이즈",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "pick_empty",
+ "actions": 1,
+ "turns": 2,
+ "highlights": 1,
+ "wrong_highlights": 1,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 489.2,
+ "turn_ms": [
+  263.0
+ ],
+ "llm_calls": 1,
+ "llm_errors": 0,
+ "prompt_tokens": 224,
+ "completion_tokens": 7,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 489.2,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "guide",
+     "pos": "0",
+     "n": "2",
+     "hl": "1",
+     "rect": "10,228,220,38",
+     "href": "https://sauce-demo.myshopify.com/",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 262.8,
+     "tokens_in": 224,
+     "tokens_out": 7,
+     "cached": 1,
+     "errors": 0
+    }
+   },
+   "el": {
+    "role": "link",
+    "name": "Catalog"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "pick",
+   "sys_ms": 0.0,
+   "url": "/collections/all",
+   "note": "",
+   "picked": null
+  }
+ ],
+ "server_hits": [],
+ "wall_s": 0.9,
+ "guard": {
+  "missing_in_har": 0,
+  "served": 1293,
+  "doc_loads": 0,
+  "stopped": null
+ },
+ "har_missing": [],
+ "blocked_submits": 0,
+ "lang": "en",
+ "site_lang": "en",
+ "req_lang": "ko",
+ "depth": null
+}

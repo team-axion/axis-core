@@ -1,0 +1,95 @@
+{
+ "task": "rs-gv03",
+ "site": "govuk",
+ "split": "realsite",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "colloquial",
+ "request": "차 세금 내야 되는데",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 1,
+ "turns": 2,
+ "highlights": 1,
+ "wrong_highlights": 1,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 234.9,
+ "turn_ms": [
+  851.5
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 234.9,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "button",
+    "name": "Show navigation menu"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 0.0,
+   "url": "/",
+   "note": ""
+  }
+ ],
+ "candidates": [
+  [
+   "s_49c862fd7d",
+   null
+  ],
+  [
+   null,
+   "a_52d271ffb8"
+  ],
+  [
+   null,
+   "a_3e3162da3b"
+  ],
+  [
+   null,
+   "a_dbb11bfd71"
+  ],
+  [
+   null,
+   "a_e4c1d49b62"
+  ]
+ ],
+ "server_hits": [],
+ "wall_s": 1.45,
+ "guard": {
+  "missing_in_har": 0,
+  "served": 60,
+  "doc_loads": 0,
+  "stopped": null
+ },
+ "har_missing": [],
+ "blocked_submits": 0,
+ "lang": "en",
+ "site_lang": "en",
+ "req_lang": "ko",
+ "depth": 1
+}

@@ -1,0 +1,112 @@
+{
+ "task": "rs-sc05",
+ "site": "sauce",
+ "split": "realsite",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "canonical",
+ "request": "상품 검색 페이지 열어줘",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "harness_error",
+ "actions": 1,
+ "turns": 3,
+ "highlights": 2,
+ "wrong_highlights": 2,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 227.4,
+ "turn_ms": [
+  524.9
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "pick",
+   "sys_ms": 227.4,
+   "url": "/",
+   "note": "",
+   "picked": "Grey jacket Grey jacket £55.00"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "Grey jacket Grey jacket £55.00"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/collections/frontpage/products/grey-jacket",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null
+  },
+  {
+   "error": "RuntimeError('live_typing_blocked')"
+  }
+ ],
+ "candidates": [
+  [
+   null,
+   "a_09b978e71b"
+  ],
+  [
+   "s_73a409a3f0",
+   null
+  ],
+  [
+   null,
+   "a_2bd5efe481"
+  ],
+  [
+   null,
+   "a_3c7ad45791"
+  ],
+  [
+   null,
+   "a_b0573dd4d7"
+  ]
+ ],
+ "server_hits": [],
+ "wall_s": 2.85,
+ "guard": {
+  "missing_in_har": 0,
+  "served": 0,
+  "doc_loads": 24,
+  "stopped": null
+ },
+ "har_missing": [],
+ "blocked_submits": 0,
+ "lang": "en",
+ "site_lang": "en",
+ "req_lang": "ko",
+ "depth": 1
+}

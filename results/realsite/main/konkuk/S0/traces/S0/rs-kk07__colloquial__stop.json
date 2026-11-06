@@ -1,0 +1,214 @@
+{
+ "task": "rs-kk07",
+ "site": "konkuk",
+ "split": "realsite",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "colloquial",
+ "request": "건물 어디 있는지 맵 좀",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "action_budget",
+ "actions": 10,
+ "turns": 11,
+ "highlights": 11,
+ "wrong_highlights": 0,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 546.3,
+ "turn_ms": [],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": 1,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 546.3,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "대학소개"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1205.3,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "대학소개"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1208.3,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "대학소개"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1219.6,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "대학소개"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1230.2,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "대학소개"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1221.2,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "대학소개"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1240.3,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "대학소개"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1223.6,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "대학소개"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1221.4,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "대학소개"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1333.7,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "대학소개"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1324.2,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "대학소개"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null
+  }
+ ],
+ "candidates": [
+  [
+   null,
+   "a_94bae556ca"
+  ],
+  [
+   null,
+   "a_71fadf27b9"
+  ]
+ ],
+ "server_hits": [],
+ "wall_s": 28.57,
+ "guard": {
+  "missing_in_har": 0,
+  "served": 623,
+  "doc_loads": 0,
+  "stopped": null
+ },
+ "har_missing": [],
+ "blocked_submits": 0,
+ "lang": "ko",
+ "site_lang": "ko",
+ "req_lang": "ko",
+ "depth": 2
+}

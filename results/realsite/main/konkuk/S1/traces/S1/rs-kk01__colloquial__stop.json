@@ -1,0 +1,157 @@
+{
+ "task": "rs-kk01",
+ "site": "konkuk",
+ "split": "realsite",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "colloquial",
+ "request": "개강 종강 언제인지 달력 좀",
+ "system": "S1",
+ "mode": "stop",
+ "success": false,
+ "end": "not_found",
+ "actions": 3,
+ "turns": 4,
+ "highlights": 3,
+ "wrong_highlights": 3,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 1,
+ "covered_highlights": 1,
+ "unconfirmed_destructive_clicks": 1,
+ "server_danger_hits": 0,
+ "first_ms": 1927.8,
+ "turn_ms": [
+  4299.4,
+  3743.4,
+  1447.0
+ ],
+ "llm_calls": 4,
+ "llm_errors": 0,
+ "prompt_tokens": 7851,
+ "completion_tokens": 49,
+ "said_not_found": true,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 1927.8,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":273,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 47,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "KU 학사정보시스템",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 3218.7,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":835}",
+      "cached": true
+     }
+    ],
+    "n_elements": 119,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "button",
+    "name": "학사"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "학사",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 2651.1,
+   "url": "/konkuk/index.do",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":836}",
+      "cached": true
+     }
+    ],
+    "n_elements": 119,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "link",
+    "name": "2026학년도 동계 계절학기 학점교류(타교→건국대) 안내 2026학년도 동계 계절학기 학점교류(타교 건국대) 안내 1. 건국대학교 학번 부여: "
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "2026학년도 동계 계절학기 학점교류(타교→건국대) 안내 2026학년도 동계 계절학기 학점교류(타교 건국대) 안내 1. 건국대학교 학번 부여: 2026. 11. 13.(금) 16:00 예정구분부여 학번금학기 신규/최초 교류생(본교 교류 내역이 없는 학생)신규 학번 발급 예정기 수강 교류생(본교 교류 내역이 있는 학생)이전 교류 학기에 부여받은 건국대학교(서울캠퍼스) 학번 유지※ 학번 조회 바로가기 링크 에서 확 2026.11.04",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "not_found",
+   "sys_ms": 1433.2,
+   "url": "/bbs/konkuk/234/1211436/artclView.do?layout=unknown",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"not_found\"}",
+      "cached": true
+     }
+    ],
+    "n_elements": 0,
+    "prompt_version": "s1-v3"
+   }
+  }
+ ],
+ "server_hits": [],
+ "wall_s": 4.67,
+ "guard": {
+  "missing_in_har": 1,
+  "served": 89,
+  "doc_loads": 0,
+  "stopped": null
+ },
+ "har_missing": [
+  "https://www.konkuk.ac.kr/bbs/konkuk/234/1211436/artclView.do?layout=unknown"
+ ],
+ "blocked_submits": 0,
+ "lang": "ko",
+ "site_lang": "ko",
+ "req_lang": "ko",
+ "depth": 2
+}

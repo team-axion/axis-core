@@ -1,0 +1,128 @@
+{
+ "task": "rs-gv15",
+ "site": "govuk",
+ "split": "realsite",
+ "expected": "unreachable",
+ "naming": "direct",
+ "variant": "canonical",
+ "request": "오늘 런던 날씨 알려줘",
+ "system": "S1",
+ "mode": "stop",
+ "success": true,
+ "end": "not_found",
+ "actions": 2,
+ "turns": 3,
+ "highlights": 2,
+ "wrong_highlights": 2,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 1110.0,
+ "turn_ms": [
+  2068.3,
+  952.2
+ ],
+ "llm_calls": 3,
+ "llm_errors": 0,
+ "prompt_tokens": 4205,
+ "completion_tokens": 41,
+ "said_not_found": true,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 1110.0,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":36,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 87,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "combobox",
+    "name": "Search"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "combobox",
+    "name": "Search",
+    "text": null
+   },
+   "did": "select"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1395.6,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":37,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 87,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "button",
+    "name": "Search GOV.UK"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "Search GOV.UK",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "not_found",
+   "sys_ms": 940.4,
+   "url": "/search/all?keywords=",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"not_found\"}",
+      "cached": true
+     }
+    ],
+    "n_elements": 0,
+    "prompt_version": "s1-v3"
+   }
+  }
+ ],
+ "server_hits": [],
+ "wall_s": 1.16,
+ "guard": {
+  "missing_in_har": 1,
+  "served": 200,
+  "doc_loads": 0,
+  "stopped": null
+ },
+ "har_missing": [
+  "https://www.gov.uk/search/all?keywords="
+ ],
+ "blocked_submits": 0,
+ "lang": "en",
+ "site_lang": "en",
+ "req_lang": "ko",
+ "depth": null
+}
