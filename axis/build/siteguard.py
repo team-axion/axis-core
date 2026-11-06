@@ -32,6 +32,7 @@ BOT_TITLE = re.compile(r"captcha|are you a robot|access denied|attention require
 BOT_BODY = (b"/cdn-cgi/challenge-platform/", b"cf-chl-", b"_incapsula_resource", b"perimeterx")
 DROP_HEADERS = {"content-encoding", "content-length", "transfer-encoding"}
 SKIP_TYPES = {"image", "media", "font"}
+NOT_RECORDED = b"<!doctype html><html lang=en><head><title>Not recorded (offline replay)</title></head><body><main><h1>Not recorded</h1></main></body></html>"
 
 
 def same_site(url: str, host: str) -> bool:
@@ -159,6 +160,10 @@ class Guard:
                 return ("fulfill", hit)
             if rtype in ("document", "xhr", "fetch") and same_site(url, self.host):
                 self.missing.append(url[:200])
+            if rtype == "document" and standalone and _top(req):
+                # 크롤에 없던 페이지로 이동: abort하면 chrome-error 페이지에서 위젯/관측기가 페이지를 죽이는 일이 있어서(실측)
+                # 빈 404 페이지를 준다. 평가에서는 '크롤 밖으로 나감'으로 센다(har_missing)
+                return ("fulfill", (404, {"content-type": "text/html; charset=utf-8"}, NOT_RECORDED))
             return ("abort", "not in HAR")
         mine = same_site(url, self.host)
         if self.stopped and mine:
