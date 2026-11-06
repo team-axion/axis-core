@@ -552,8 +552,10 @@ def politeness() -> dict:
             kinds = Counter(x["kind"] for x in rows)
             ts = sorted(x["ts"] for x in rows if x["kind"] in Ledger.COUNTED)
             gaps = [round(b - a_, 2) for a_, b in zip(ts, ts[1:])]
+            td = sorted(x["ts"] for x in rows if x["kind"] == "doc")          # 리다이렉트 hop은 브라우저가 바로 따라가서 못 늦춤
+            gaps_doc = [round(b - a_, 2) for a_, b in zip(td, td[1:])]
             r[ph] = {"doc_loads": Ledger(p).n, "kinds": dict(kinds), "stop": Ledger(p).stop_reason,
-                     "min_gap_s": min(gaps) if gaps else None, "first": ts[0] if ts else None, "last": ts[-1] if ts else None}
+                     "min_gap_s": min(gaps) if gaps else None, "min_gap_doc_s": min(gaps_doc) if gaps_doc else None, "first": ts[0] if ts else None, "last": ts[-1] if ts else None}
             rep["total_doc_loads"] += Ledger(p).n
         rep["sites"][s] = r
     return rep

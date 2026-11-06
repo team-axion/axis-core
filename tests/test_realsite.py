@@ -156,9 +156,27 @@ def test_tasks():
         assert sum(1 for t in ts if (t.get("depth") or 0) >= 2) >= 2, f"{f.stem}: 깊은 과제 2개 미만"
 
 
+def test_commit_confirm():
+    """(f) 서버: 경로 마지막 단계가 로그인/가입류 이름이면 확인 창(steps.COMMIT_LOOKING). 중간 단계와 일반 링크는 그대로."""
+    from axis.label.manual import find_action, find_state
+    from axis.serve.store import load_site, make_plan
+    sm = load_site(ROOT / "maps" / "sauce")
+    home = find_state(sm.gv, "/", "o=;e=;s=")
+    got = {}
+    for name in ("Log In", "Sign up", "About Us"):
+        a = find_action(sm.gv, home.state_id, {"role": "link", "name": name})
+        p = make_plan(sm, home.state_id, {"state_id": None, "action_id": a.action_id})
+        got[name] = p["steps"][-1]["confirm"]
+    blog = find_state(sm.gv, "/blogs/news/*", "o=;e=;s=")
+    p = make_plan(sm, home.state_id, {"state_id": blog.state_id, "action_id": None})
+    print(f"  (f) last-step confirm: {got}, Blog→First Post steps confirm={[s['confirm'] for s in p['steps']]}")
+    assert got == {"Log In": True, "Sign up": True, "About Us": False}, got
+    assert not any(s["confirm"] for s in p["steps"])
+
+
 def main() -> int:
     fails = 0
-    for fn in (test_live_cap_and_offline, test_stop_and_robots, test_tasks):
+    for fn in (test_live_cap_and_offline, test_stop_and_robots, test_tasks, test_commit_confirm):
         try:
             fn()
             print("PASS", fn.__name__)

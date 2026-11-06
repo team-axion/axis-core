@@ -19,7 +19,7 @@ from axis.crawl.urls import TRACKING_PARAMS
 from axis.label.heuristic import short_title
 from axis.serve.search import (BASE, BM25, LexConfig, LLMStats, SearchConfig, parse_rerank, parse_rewrite,
                                rerank_messages, rewrite_messages)
-from axis.serve.steps import step_payload
+from axis.serve.steps import mark_commit_looking, step_payload
 
 log = logging.getLogger("axis.serve")
 
@@ -270,6 +270,8 @@ def make_plan(sm: SiteMap, src: str, goal: dict, lang: str = "ko") -> Optional[d
         return None
     p = plans[0]
     steps = [step_payload(sm, s, i, lang) for i, s in enumerate(p.steps)]
+    if steps:
+        mark_commit_looking(steps[-1], lang)      # 마지막 단계가 로그인/신청/결제류면 확인 창(steps.COMMIT_LOOKING)
     return {"src": src, "goal": goal, "cost": p.cost, "ends_irreversible": p.ends_irreversible,
             "goal_state": goal.get("state_id") or (p.steps[-1].dst if p.steps else src), "steps": steps}
 

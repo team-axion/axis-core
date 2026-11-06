@@ -5,6 +5,7 @@
 """
 from __future__ import annotations
 
+import re
 from typing import TYPE_CHECKING, Optional
 
 from axis.label.heuristic import short_title
@@ -26,8 +27,26 @@ ROLE_EN = {"link": "link", "button": "button", "tab": "tab", "menuitem": "menu i
            "option": "item", "switch": "switch"}
 VALUE_EN = {"search_query": "a search term", "free_text": "the text", "number": "a number", "email": "an email address",
             "date": "a date", "password": "a password", "enum": "a value", "item": "an item"}
+WARN_COMMIT = "로그인·가입·신청·결제처럼 계정이나 제출로 이어지는 단계예요. 원하는 것이 맞는지 확인하고 누르세요."
+# 경로의 마지막 단계 이름이 이렇게 생겼으면 지도 risk와 상관없이 확인 창을 띄운다(실사이트 평가 2026-11-06: 익명 크롤에서는
+# 로그인/신청 링크가 GET 이동이라 risk가 yes가 안 되고, 위젯이 확인 없이 테두리를 그렸다). 중간 단계에는 안 쓴다
+# (예: gov.uk 'HMRC account: sign in or set up'은 안내 페이지로 가는 링크라 막으면 목표에 못 감).
+COMMIT_LOOKING = re.compile(r"\b(sign[\s-]*(?:in|up)|log[\s-]*in|register|apply(?:\s+(?:now|online))?|start\s+now|"
+                            r"start\s+(?:your\s+)?application|check[\s-]*out|pay(?:ment)?|book(?:ing)?|submit|subscribe)\b|"
+                            r"로그인|회원\s*가입|가입하기|신청|제출|결제|납부|접수|발급|구독", re.I)
 WARN_EN = {WARN_IRREVERSIBLE: "This step cannot be undone. It takes effect as soon as you press it, and there may be no way to cancel.",
-           WARN_UNKNOWN: "The map has no record of what this button does. Read the page carefully before pressing it."}
+           WARN_UNKNOWN: "The map has no record of what this button does. Read the page carefully before pressing it.",
+           WARN_COMMIT: "This step leads to signing in, registering, applying or paying. Make sure it is what you want before pressing it."}
+
+
+def mark_commit_looking(step: dict, lang: str = "ko") -> dict:
+    """마지막 단계용: 이름이 로그인/신청/결제류면 confirm=True(이미 confirm이면 그대로). step_payload 결과를 고친다."""
+    name = (step.get("locator") or {}).get("name") or ""
+    if not step["confirm"] and step["kind"] != "navigate" and COMMIT_LOOKING.search(name):
+        step["confirm"] = True
+        step["commit_looking"] = True
+        step["warning"] = step["warning"] or (WARN_EN[WARN_COMMIT] if lang == "en" else WARN_COMMIT)
+    return step
 
 
 def _josa(word: str, a: str, b: str) -> str:
