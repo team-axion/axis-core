@@ -80,9 +80,10 @@ main{{min-height:500px}} footer{{margin-top:40px;border-top:1px solid #ccc;paddi
 <script>
 for (const b of document.querySelectorAll('.mbtn')) {{
   const m = document.getElementById(b.getAttribute('aria-controls'));
+  let hoverAt = 0;   // 마우스를 올려 막 열린 메뉴를 같은 클릭이 바로 닫지 않게(마우스 사용자는 올림 -> 누름 순서)
   const set = (open) => {{ b.setAttribute('aria-expanded', String(open)); m.hidden = !open; }};
-  b.addEventListener('click', () => set(b.getAttribute('aria-expanded') !== 'true'));
-  b.parentElement.addEventListener('mouseenter', () => set(true));
+  b.addEventListener('click', () => set(b.getAttribute('aria-expanded') !== 'true' || Date.now() - hoverAt < 500));
+  b.parentElement.addEventListener('mouseenter', () => {{ hoverAt = Date.now(); set(true); }});
   b.parentElement.addEventListener('mouseleave', () => set(false));
 }}
 </script></body></html>"""
