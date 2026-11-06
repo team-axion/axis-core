@@ -47,12 +47,13 @@
       askLabel: '하고 싶은 일을 적고 Enter를 누르세요', askPh: '예: 주문 취소하고 싶어', voice: '음성', voiceSoon: '준비 중',
       voiceAria: '음성 입력 (준비 중)', find: '찾기', candsH: '이런 일을 찾았어요', previewH: '가는 길 미리보기', start: '안내 시작',
       barAria: 'AXIS 단계 안내', stop: '그만하기', dlgTitle: '되돌릴 수 없는 단계예요', dlgTitleUnk: '결과를 되돌리지 못할 수도 있는 단계예요',
-      ack: '되돌릴 수 없다는 걸 이해했어요', show: '버튼 위치 보기', cancel: '그만두기',
+      ack: '되돌릴 수 없다는 걸 이해했어요', ackUnk: '되돌리지 못할 수도 있다는 걸 이해했어요', show: '버튼 위치 보기', cancel: '그만두기',
       dlgSmall: '위젯은 버튼을 대신 누르지 않아요. 누를지는 직접 정하세요.', dlgNext: ' (다음 단계: {0})',
       timeout: '응답 시간 초과', noServer: '서버와 연결이 안 돼요: {0}', expired: '안내 세션이 끝났어요. 다시 물어봐 주세요.',
       lostNone: '지도에 없는 화면이에요. 여기서 다시 찾거나 시작 화면으로 가세요.',
       lostDiff: '예상한 화면과 많이 달라요. 여기서 다시 찾거나 시작 화면으로 가세요.',
-      noRoute: '여기서 목표로 가는 길이 지도에 없어요.', replanned: '다른 화면으로 오셨네요. 여기서 가는 길을 다시 찾았어요.',
+      noRoute: '여기서 목표로 가는 길이 지도에 없어요.',
+      loop: '같은 곳을 맴돌고 있어요. 사이트가 지도와 달라졌을 수 있어요. 여기서 다시 찾거나 시작 화면으로 가세요.', replanned: '다른 화면으로 오셨네요. 여기서 가는 길을 다시 찾았어요.',
       restarted: '지금 화면에서 가는 길을 다시 찾았어요.',
       restartNoRoute: '이 화면은 지도에 없어서 여기서는 길을 못 찾아요. "시작 화면으로 가기"를 눌러 주세요.',
       back: '앞 단계 화면으로 돌아오셨어요. 여기서 이어서 안내할게요.', onTrack: '잘 가고 있어요.',
@@ -80,13 +81,15 @@
       askPh: 'e.g. I want to cancel my order', voice: 'Voice', voiceSoon: 'Coming soon', voiceAria: 'Voice input (coming soon)',
       find: 'Search', candsH: 'Here is what I found', previewH: 'Route preview', start: 'Start guide',
       barAria: 'AXIS step guide', stop: 'Stop', dlgTitle: 'This step cannot be undone',
-      dlgTitleUnk: 'The result of this step may not be reversible', ack: 'I understand this cannot be undone',
+      dlgTitleUnk: 'The result of this step may not be reversible', ack: 'I understand this cannot be undone', ackUnk: 'I understand this may not be reversible',
       show: 'Show me the button', cancel: 'Cancel',
       dlgSmall: 'The guide never presses buttons for you. You decide whether to press it.', dlgNext: ' (next step: {0})',
       timeout: 'Request timed out', noServer: 'Cannot reach the server: {0}', expired: 'The guide session ended. Please ask again.',
       lostNone: 'This page is not on the map. Search again from here or go to the start page.',
       lostDiff: 'This page looks very different from what was expected. Search again from here or go to the start page.',
-      noRoute: 'The map has no route from here to the goal.', replanned: 'You are on a different page. I found a new route from here.',
+      noRoute: 'The map has no route from here to the goal.',
+      loop: 'We are going in circles. The site may have changed since the map was made. Search again from here or go to the start page.',
+      replanned: 'You are on a different page. I found a new route from here.',
       restarted: 'I found a new route from this page.',
       restartNoRoute: 'This page is not on the map, so I cannot find a route from here. Please use "Go to start page".',
       back: 'You went back to an earlier step. I will continue from here.', onTrack: 'You are on track.',
@@ -331,6 +334,8 @@
     '.preview .start{width:100%;min-height:56px;font-size:19px;font-weight:800;margin-top:12px;border-radius:14px}',
     // 아래 단계 막대: 위쪽 색 띠 = 신호등
     '.bar{--tc:#1d4ed8;position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:2147483646;width:min(760px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;background:#fff;color:#0f172a;border:1px solid #cbd5e1;border-radius:18px;padding:16px 20px 18px;box-shadow:inset 0 5px 0 var(--tc),0 0 0 1px rgba(255,255,255,.35),0 18px 50px rgba(15,23,42,.38);font-size:17px;line-height:1.45}',
+    // 테두리 대상이 아래쪽에 있으면(바닥글, 쪽 번호) 막대를 위로 옮긴다(place → dockBar). 막대가 대상을 가리면 사용자 클릭이 위젯에 떨어진다
+    '.bar[data-dock=top]{top:16px;bottom:auto}',
     '.bar[data-t=green]{--tc:#15803d}.bar[data-t=yellow]{--tc:#a16207}.bar[data-t=red]{--tc:#b91c1c;border-color:#fca5a5}',
     '.bar-top{display:flex;align-items:center;gap:12px;margin-top:2px}',
     '.count{font-weight:800;flex:1;font-size:16px;color:#334155}',
@@ -401,7 +406,7 @@
     '<div class="ring" hidden></div><div class="tip" hidden></div>',
     '<div class="dialog" role="alertdialog" aria-modal="false" aria-labelledby="axis-dlg-t" aria-describedby="axis-dlg-d" hidden>',
     ' <h2 id="axis-dlg-t">' + esc(t('dlgTitle')) + '</h2><p id="axis-dlg-d"></p>',
-    ' <label><input type="checkbox" class="ack"> ' + esc(t('ack')) + '</label>',
+    ' <label><input type="checkbox" class="ack"> <span class="ack-t">' + esc(t('ack')) + '</span></label>',
     ' <div class="row"><button type="button" class="show primary" disabled>' + esc(t('show')) + '</button><button type="button" class="cancel">' + esc(t('cancel')) + '</button></div>',
     ' <p class="small">' + esc(t('dlgSmall')) + '</p>',
     '</div>'
@@ -466,12 +471,16 @@
   function cur() { return S.step; }
   function isHl(tg) { return hl.el && tg && (tg === hl.el || hl.el.contains(tg)); }
   function markFilled() { var st = cur(); if (st) S.filledNow = { pos: S.pos, action_id: st.action_id }; }
+  // 테두리를 누르면 그 클릭이 다른 페이지로 넘어가도 '따라 눌렀음'을 서버에 알리도록 짧게 남긴다(서버 맴돌기 감지가 씀:
+  // 지도대로 눌렀는데 같은 화면으로 돌아옴). 다음 check가 보내면 지운다
+  var DID_KEY = KEY + ':did', DID_TTL_MS = 10000;
   function onPageClick(e) {
     if (!isTrusted(e) || inWidget(e) || S.phase !== 'guide') return;
     var step = cur(), followed = isHl(e.target);
     S.lastDid = followed ? 'followed' : 'other';
+    if (followed) store.set(DID_KEY, String(Date.now())).catch(noop);
     if (followed && step && (step.in_place || (!step.dst && S.pos === S.plan.steps.length - 1))) {
-      if (!step.dst) return finish('action');       // 목표 = 행동 (도착 화면을 지도가 모름): 사용자가 직접 누름
+      if (!step.dst) return finish('action', null, navTarget(e.target));   // 목표 = 행동 (도착 화면을 지도가 모름): 사용자가 직접 누름
       markFilled();
     }
     later('click', 350);
@@ -519,6 +528,7 @@
     showIntegrity(sn.obs.integrity);
     var body = { snapshot: brief(sn.obs), reason: reason, did: S.lastDid || 'none', filled: S.filledNow,
       restart: reason === 'restart' };
+    if (body.did !== 'none') store.remove(DID_KEY).catch(noop);
     var tw = performance.now();
     return sapi('/check', body).then(function (v) {
       if (my !== epoch) return;
@@ -530,13 +540,13 @@
       var note = { plan_step: S.pos, n_steps: S.plan ? S.plan.steps.length : 0, reason: reason, decision: d };
       var lat = { capture_ms: sn.ms, locate_ms: locMs };
       if (d === 'goal') return finish('state', evBody(ev, lat, t0, note, 'goal_reached'));
-      if (d === 'lost' || d === 'noroute' || d === 'restart_noroute') {
+      if (d === 'lost' || d === 'noroute' || d === 'restart_noroute' || d === 'loop') {
         clearHl();
         S.phase = 'lost';
-        setTier('red', d === 'noroute' ? t('noRoute') : d === 'restart_noroute' ? t('restartNoRoute')
+        setTier('red', d === 'noroute' ? t('noRoute') : d === 'restart_noroute' ? t('restartNoRoute') : d === 'loop' ? t('loop')
           : w.verdict === 'none' ? t('lostNone') : t('lostDiff'));
         post(ev, lat, t0, note, 'fallback');
-        render(); drift('unexpected_state', sn, step, w);
+        render(); if (d !== 'loop') drift('unexpected_state', sn, step, w);
         return;
       }
       if (d === 'replan' || d === 'restart') {
@@ -660,7 +670,16 @@
     });
   }
 
-  function finish(how, event) {
+  var DONE_KEY = KEY + ':done', DONE_TTL_MS = 15000;
+  // 누른 요소가 페이지를 옮기면 그 주소(경로만): 링크 href, 제출 버튼이면 폼 action. fetch만 하는 버튼은 null
+  function navTarget(tg) {
+    try {
+      var a = tg.closest('a[href]'), b = !a && tg.closest('button,input[type=submit]');
+      var to = a ? a.href : (b && b.form && b.type === 'submit') ? b.form.action : null;
+      return to ? new URL(to, location.href).pathname : null;
+    } catch (x) { return null; }
+  }
+  function finish(how, event, navTo) {
     bump();
     clearHl();
     var step = cur();
@@ -669,6 +688,9 @@
     if (how === 'action' && step) {
       event = evBody({ action_id: step.action_id, user_did: 'followed', locate_verdict: 'none', tier: 'green' }, {}, performance.now(),
         { plan_step: S.pos, n_steps: S.plan.steps.length, reason: 'click', decision: 'goal_action_clicked' }, 'goal_reached');
+      // 마지막 단계가 링크/제출이면 바로 다음 페이지로 넘어가서 이 '안내 끝' 막대가 사라지고 새 페이지 위젯은 닫힌 채로 뜬다
+      // (토큰은 end()가 지움). 그 도착 경로에서만 끝 막대를 이어 보여 주도록 짧게 사는 표시를 남긴다(시각 + 경로, 15초)
+      if (navTo) store.set(DONE_KEY, Date.now() + ' ' + navTo).catch(noop);
     }
     end(event);
     offAll();
@@ -722,11 +744,23 @@
     $('.ring').hidden = true; $('.tip').hidden = true;
     cancelAnimationFrame(timers.raf);
   }
+  // 단계 막대가 테두리와 겹치면 막대를 반대쪽(위/아래)으로. 양쪽 다 겹치면(아주 큰 요소, 낮은 창) 아래 그대로
+  function dockBar(r) {
+    var bar = $('.bar');
+    if (bar.hidden) return;
+    var m = 16, gap = 12, h = bar.offsetHeight, w = bar.offsetWidth, bl = (innerWidth - w) / 2;
+    var y0 = r.top - gap, y1 = r.bottom + gap;
+    var across = r.right + gap > bl && r.left - gap < bl + w;
+    function hits(top) { return across && y1 > top && y0 < top + h; }
+    var want = !hits(innerHeight - m - h) ? 'bottom' : !hits(m) ? 'top' : 'bottom';
+    if ((bar.getAttribute('data-dock') || 'bottom') !== want) bar.setAttribute('data-dock', want);
+  }
   var lastRect = '';
   function place() {
     if (!hl.el) return;
     if (!hl.el.isConnected) { clearHl(); later('dom', 50); return; }
     var r = hl.el.getBoundingClientRect(), ring = $('.ring'), tip = $('.tip');
+    dockBar(r);
     var key = [r.left, r.top, r.width, r.height].join(',');
     if (key === lastRect && !ring.hidden) return;
     lastRect = key;
@@ -818,6 +852,7 @@
     if (hl.el) host.setAttribute('data-hl', '1'); else { host.removeAttribute('data-hl'); host.removeAttribute('data-hl-rect'); }
     renderPanel();
     if (guiding) renderBar();
+    if (hl.el && guiding) dockBar(hl.el.getBoundingClientRect());
     // 열려 있는 동안 다시 그리면 체크가 풀려서 같은 단계면 안 그림. 다른 확인 단계로 바뀌었으면(rev/pos) 반드시 새로 그림
     if (p === 'confirm' && (dlgWasHidden || dlgKey !== key)) renderDialog();
     dlgKey = p === 'confirm' ? key : null;
@@ -916,6 +951,7 @@
   function renderDialog() {
     var step = cur();
     $('#axis-dlg-t').textContent = step.irreversible === 'yes' ? t('dlgTitle') : t('dlgTitleUnk');
+    $('.ack-t').textContent = step.irreversible === 'yes' ? t('ack') : t('ackUnk');
     $('#axis-dlg-d').textContent = (step.hint ? step.hint + '. ' : '') + (step.warning || '') + t('dlgNext', step.text);
     var ack = $('.ack'), show = $('.show');
     ack.checked = false; show.disabled = true;
@@ -980,21 +1016,33 @@
   G.__axisWidget = { version: VERSION, config: { server: cfg.server, site: cfg.site, client: cfg.client, lang: LANG } };
   if (TEST) { G.__axisWidget.state = function () { return JSON.parse(JSON.stringify(S)); }; G.__axisWidget.natives = N.how; }
   // 저장된 토큰이 있으면 서버에 지금 상태를 물어 이어 간다. 서버가 모르는 토큰(만료/위조)은 조용히 버림
-  function resume(token) {
+  function resume(token, didMark) {
     if (!token) return Promise.resolve(render());
     S.token = token;
     return sapi('/state', {}).then(function (v) {
       if (['guide', 'confirm', 'lost'].indexOf(v.phase) < 0) throw new Error('not guiding');
       S.sid = v.session_id; S.query = v.query; S.result = v.result;
       apply(v);
+      var age = Date.now() - Number(didMark);
+      if (age >= 0 && age < DID_TTL_MS) S.lastDid = 'followed';   // 앞 페이지에서 테두리를 누르고 넘어옴
       render(); attach(); check('load');
     }).catch(function () { S = fresh(); forget(); render(); });
   }
+  function resumeDone(mark) {   // 바로 앞 페이지에서 사용자가 마지막 단계를 직접 누르고 넘어옴: 끝 막대만 다시 보여 줌
+    store.remove(DONE_KEY).catch(noop);
+    var sp = mark.indexOf(' '), age = Date.now() - Number(mark.slice(0, sp));
+    if (!(sp > 0 && age >= 0 && age < DONE_TTL_MS && mark.slice(sp + 1) === location.pathname)) return false;
+    S.phase = 'done';
+    setTier('green', t('doneAction'));
+    render();
+    return true;
+  }
   function mount() {
     document.documentElement.appendChild(host);
-    Promise.all([ensureObserver(), store.get(KEY)]).then(function (x) {
+    Promise.all([ensureObserver(), store.get(KEY), store.get(DONE_KEY), store.get(DID_KEY)]).then(function (x) {
       showIntegrity(G.axisObserve.integrity ? G.axisObserve.integrity() : null);
-      return resume(typeof x[1] === 'string' ? x[1] : null);
+      if (typeof x[1] !== 'string' && typeof x[2] === 'string' && resumeDone(x[2])) return;
+      return resume(typeof x[1] === 'string' ? x[1] : null, x[3]);
     }).then(function () {
       host.setAttribute('data-ready', '1');
     }, function (err) {

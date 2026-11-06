@@ -172,6 +172,8 @@ def router(sites: dict, events, sessions: Sessions, run_plan: Callable, log_even
             loc = locate(sm, req.snapshot.model_dump(), expected)
             locate_ms = ms(tl)
             out = {"expected_state": expected, "where": brief_where(loc)}
+            if g.looped and not req.restart:            # 맴돌다 멈춘 안내는 화면이 바뀌어도 다시 살리지 않는다
+                return {**view(sessions, g), **out, "decision": "loop"}
             if req.restart:
                 tp = time.perf_counter()
                 p, from_entry = replan_from(g, loc, g.plan["goal"])
@@ -180,23 +182,30 @@ def router(sites: dict, events, sessions: Sessions, run_plan: Callable, log_even
                     g.phase = "lost"
                     return {**view(sessions, g), **out, "decision": "restart_noroute"}
                 g.set_plan(p)
+                g.reset_loops()
                 g.phase = "guide"
                 return {**view(sessions, g), **out, "decision": "restart"}
             d = decide(g.plan, g.pos, loc, g.filled)
             kind = d["kind"]
+            sid = loc and loc.get("state_id")
             if kind == "goal":
                 g.phase = "done"
             elif kind == "lost":
                 g.phase = "lost"
             elif kind == "replan":
-                tp = time.perf_counter()
-                p, from_entry = replan_from(g, loc, g.plan["goal"])
-                log_replan(g, loc, p, from_entry, "replan", tp)
-                if not p:
-                    g.phase, kind = "lost", "noroute"
+                if g.loop_after_replan(sid):           # 같은 곳을 돌고 있음: 더 안내하지 않고 '길을 잃었어요'
+                    g.phase, kind, g.looped = "lost", "loop", True
                 else:
-                    g.set_plan(p)
-                    g.phase = "guide"
+                    tp = time.perf_counter()
+                    p, from_entry = replan_from(g, loc, g.plan["goal"])
+                    log_replan(g, loc, p, from_entry, "replan", tp)
+                    if not p:
+                        g.phase, kind = "lost", "noroute"
+                    else:
+                        g.set_plan(p)
+                        g.phase = "guide"
+            elif kind == "stay" and g.loop_after_stay(sid, req.did):
+                g.phase, kind, g.looped = "lost", "loop", True
             else:
                 g.pos, g.phase = d["pos"], "guide"
             return {**view(sessions, g), **out, "decision": kind,
