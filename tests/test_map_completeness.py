@@ -77,6 +77,18 @@ def test_word_wildcard():
     assert c["templates"]["suspect_word_wildcard_states"] == 0     # mini-admin: /orders/* 등 ID 칸뿐
 
 
+def test_entry_overlay_is_page():
+    """첫 화면에 뜨는 대화상자/기본 탭(entry)은 '상호작용 뒤'가 아니다(리뷰). data.go.kr 지도의 entry는 설문 대화상자 상태."""
+    gv = M.load_version(M.resolve_active(ROOT / "maps" / "datago"))
+    entry = next(s for s in gv.state_list if s.entry)
+    assert PC.ui_kind(entry) == "modal" and entry.state_id not in PC.inplace_ids(gv)
+    c = PC.card(gv)
+    assert c["interaction"]["states_by_kind"].get("page", 0) >= 1
+    gv2 = M.load_version(MINI)
+    menu = next(s for s in gv2.state_list if s.ui.overlays and "menu:Account" in s.ui.overlays)
+    assert menu.state_id in PC.inplace_ids(gv2)
+
+
 def test_gold_commit_kind():
     gv = M.load_version(MINI)
     base = CG.completeness_gv(gv, "mini-admin", boot=0)
@@ -214,6 +226,12 @@ def test_fetcher_politeness():
             assert f2.get(base + "/p/3") is None and len(_H.hits) == n
             f3 = CR.Fetcher("local2", cap=8, **kw)
             assert f3.stopped and f3.get(base + "/p/4") is None and len(_H.hits) == n
+            # 캐시 재실행: robots.txt 포함 새 요청 0
+            n = len(_H.hits)
+            f4 = CR.Fetcher("local", cap=8, **kw)
+            f4.load_robots()
+            CR.bfs(f4, budget=50)
+            assert len(_H.hits) == n, "cache replay must not request"
             print(f"  fetcher: server hits {len(_H.hits)} (cap 8 + 1 for the 429 site), min gap {min(gaps):.2f}s, "
                   f"bfs pages {len(crawl['fetched'])}")
     finally:
@@ -233,7 +251,7 @@ def test_saturation_curve():
     assert s["curve"][1]["templates_fetched"] == 2 and s["curve"][2]["templates_fetched"] == 2
 
 
-TESTS = [test_card_counts, test_refined_reason, test_word_wildcard, test_gold_commit_kind, test_gold_goal_and_missing_cause,
+TESTS = [test_card_counts, test_refined_reason, test_word_wildcard, test_entry_overlay_is_page, test_gold_commit_kind, test_gold_goal_and_missing_cause,
          test_pipeline_hook, test_estimators_numbers, test_stability_and_tasks, test_fetcher_politeness, test_saturation_curve]
 
 if __name__ == "__main__":

@@ -80,8 +80,13 @@ class Fetcher:
         self.n = sum(1 for r in old if r.get("counted"))
         # 이미 요청했는데 본문이 없었던 URL(리다이렉트/오류/robots/다른 호스트): 캐시 재실행에서 다시 요청하지 않고 같은 결과(None)
         self.none = {r["url"] for r in old if (r.get("counted") and r.get("status") != 200) or r.get("skipped")}
+        self.final = {r["url"]: r["redirect"] for r in old if r.get("redirect")}
+        rb = [r for r in old if r.get("counted") and r["url"].endswith("/robots.txt")]
+        self.robots_404 = bool(rb) and 400 <= (rb[-1].get("status") or 0) < 500 and rb[-1].get("status") not in (401, 403, 429)
+        ts = [r["at"] for r in old if r.get("at")]
+        self.t_prev = time.mktime(time.strptime(ts[-1], "%Y-%m-%dT%H:%M:%S")) + 1 if ts else 0.0
         self.stopped = next((r["stop"] for r in old if r.get("stop")), None)
-        self.last = 0.0
+        self.last = self.t_prev        # 이전 실행의 마지막 요청(초 단위 기록 + 1 s)부터 간격을 잼
         self.opener = urllib.request.build_opener(_NoRedirect)
         self.rules = None
         self.robots_txt = ""
@@ -94,7 +99,6 @@ class Fetcher:
         return self.dir / (hashlib.sha1(url.encode()).hexdigest()[:16] + ".body")
 
     def load_robots(self) -> None:
-        self.robots_404 = False
         txt = self.get(self.base + "/robots.txt", robots=True)
         if txt is None:
             # RFC 9309: 404 등 4xx는 전부 허용, 못 받음(5xx/연결 실패/상한/정지)은 전부 금지
@@ -102,7 +106,7 @@ class Fetcher:
             return
         self.robots_txt = txt
         g = RB.parse(txt)
-        self.rules = [RB.rules_for(g, ag) for ag in self.agents]
+        self.rules = [RB.rules_for(g, ag) for ag in self.agents + ["AXIS-completeness"]]
 
     def allowed(self, url: str) -> bool:
         if urlparse(url).hostname != self.host:
@@ -115,7 +119,7 @@ class Fetcher:
         p = self.path(url)
         if p.exists():
             return p.read_text(encoding="utf-8", errors="replace")
-        if url in self.none and not robots and not hops:
+        if url in self.none and not hops:
             return None
         if self.offline or self.stopped or self.n >= self.cap or hops > 3:
             return None
@@ -149,6 +153,7 @@ class Fetcher:
                 if urlparse(nxt).hostname != self.host:
                     self._log({"url": nxt, "skipped": "offsite_redirect"})
                     return None
+                self.final[url] = nxt
                 body = self.get(nxt, robots=robots, hops=hops + 1)
                 if body is not None:
                     p.write_text(body, encoding="utf-8")
@@ -204,7 +209,7 @@ def bfs(f: Fetcher, budget: int) -> dict:
                 break
             continue
         fetched.append(u)
-        for v in links_of(u, html, f.host):
+        for v in links_of(_final(f, u), html, f.host):
             if v not in seen:
                 seen.add(v)
                 queue.append(v)
@@ -219,10 +224,19 @@ def _order(fetched, f):
         if u not in seen:
             seen.append(u)
         html = f.get(u) or ""
-        for v in links_of(u, html, f.host):
+        for v in links_of(_final(f, u), html, f.host):
             if v not in seen:
                 seen.append(v)
     return seen
+
+
+def _final(f: Fetcher, u: str) -> str:
+    """리다이렉트 끝 URL(상대 링크는 여기 기준으로 풂, 리뷰)."""
+    seen = set()
+    while u in f.final and u not in seen:
+        seen.add(u)
+        u = f.final[u]
+    return u
 
 
 def pq(u: str) -> str:
@@ -274,10 +288,10 @@ def sitemap_urls(f: Fetcher, rng: random.Random, max_maps: int = MAX_SITEMAPS) -
             kids = [x for x in locs if urlparse(x).hostname == f.host]
             kids = [x.replace("&amp;", "&") for x in kids]
             # 자식이 적으면(Shopify: 종류별 4-6개) 전부, 많으면(gov.uk 36개, 번호 순 묶음) 무작위 max_maps개
-            todo += kids if len(kids) <= 6 else rng.sample(kids, max_maps)
+            todo += kids if len(kids) <= 6 else rng.sample(kids, min(max_maps, len(kids)))
             max_maps = max(max_maps, len(todo))
         else:
-            urls += [x.replace("&amp;", "&") for x in locs if urlparse(x).hostname == f.host]
+            urls += [normalize(x.replace("&amp;", "&")) or x for x in locs if urlparse(x).hostname == f.host]
     info["urls"] = len(urls)
     return urls, info
 
@@ -300,9 +314,8 @@ def broad(t: str) -> bool:
 
 def locate(gv, url: str) -> dict:
     p = pq(url)
-    pages = [s for s in gv.state_list if PC.ui_kind(s) == "page"]
     exact = any(p in s.sample_urls for s in gv.state_list)
-    hits = [s for s in pages if GA.tmpl_match(p, s.url_template)]
+    hits = [s for s in gv.state_list if GA.tmpl_match(p, s.url_template)]   # 대화상자/탭 상태도(첫 화면 설문 등, 리뷰)
     narrow = [s for s in hits if not broad(s.url_template)]
     return {"url": p, "exact": exact, "template": exact or bool(hits), "template_narrow": exact or bool(narrow),
             "word_wildcard": bool(narrow) and all(PC.word_wildcard(s) for s in narrow),

@@ -175,7 +175,9 @@ def completeness_gv(gv, site: str, boot: int = 1000, gold: dict | None = None, t
             inc = [t for t in gold["transitions"] if t["dst"] == g["id"] and t["src"] != g["id"]]
             cs = []
             for t in inc:
-                if t["tid"] in status_of:
+                if t["irreversible"] and acts_by_tid.get(t["tid"]):
+                    cs.append("risky_skipped")          # 들어오는 길이 누르지 않는 비가역 버튼뿐
+                elif t["tid"] in status_of:
                     cs.append(status_of[t["tid"]][1])
                 else:
                     cs.append(transition_status(m, t, acts_by_tid.get(t["tid"], []), gv, max_depth)[1])
@@ -228,7 +230,8 @@ def completeness_gv(gv, site: str, boot: int = 1000, gold: dict | None = None, t
 
 def suspect_check(gv, m) -> dict:
     """카드의 '단어 칸 *' 표시가 정답 과병합(merged)을 얼마나 맞히나(지도 페이지 상태 단위)."""
-    pages = [s for s in gv.state_list if PC.ui_kind(s) == "page" and m.cat.get(s.state_id) in ("pure", "merged")]
+    inp = PC.inplace_ids(gv)
+    pages = [s for s in gv.state_list if s.state_id not in inp and m.cat.get(s.state_id) in ("pure", "merged")]
     tp = sum(PC.word_wildcard(s) and m.cat[s.state_id] == "merged" for s in pages)
     fp = sum(PC.word_wildcard(s) and m.cat[s.state_id] != "merged" for s in pages)
     fn = sum((not PC.word_wildcard(s)) and m.cat[s.state_id] == "merged" for s in pages)

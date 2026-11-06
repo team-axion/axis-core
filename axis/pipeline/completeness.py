@@ -55,6 +55,21 @@ def ui_kind(s) -> str:
     return "page"
 
 
+def inplace_ids(gv) -> set:
+    """상호작용으로만 도달하는 상태: entry가 아니고, 같은 url_template의 다른 상태에서 오는 행동이 있고, URL 이동(다른 템플릿에서
+    오는 행동)으로는 안 오는 상태. 첫 화면에 뜨는 대화상자/기본 선택 탭(data.go.kr 설문, 건국대 탭)처럼 ui만 보고 세면
+    '상호작용 뒤'로 잘못 세는 것을 피한다(리뷰)."""
+    st = gv.states
+    same, other = set(), set()
+    for a in gv.action_list:
+        d = a.dst_state
+        if not d or d == a.src_state or d not in st or a.src_state not in st:
+            continue
+        (same if st[d].url_template == st[a.src_state].url_template else other).add(d)
+    return {s.state_id for s in gv.state_list if not s.entry and s.state_id in same and s.state_id not in other
+            and ui_kind(s) != "page"}
+
+
 def refined_reason(a, src_depth: int | None, max_depth: int | None) -> str | None:
     """빌더 dst_unknown_reason을 조금 더 나눔: not_executed_budget = 깊이 상한 / 예산 / 제자리 몫 / JS 이동 안 반복 / --skip-regex."""
     if a.dst_state is not None:
@@ -133,8 +148,8 @@ def card(gv, metrics: dict | None = None) -> dict:
     }
 
     # ── interaction: 상호작용 뒤에만 보이는 것
-    kinds = Counter(ui_kind(s) for s in gv.state_list)
-    inplace_states = {s.state_id for s in gv.state_list if ui_kind(s) != "page"}
+    inplace_states = inplace_ids(gv)
+    kinds = Counter(ui_kind(s) if s.state_id in inplace_states else "page" for s in gv.state_list)
     in_inplace = [a for a in trans if a.src_state in inplace_states]
     openers = [a for a in trans if (a.dst_state and a.dst_state in inplace_states and a.dst_state != a.src_state
                                     and st[a.dst_state].url_template == st[a.src_state].url_template)
@@ -158,7 +173,7 @@ def card(gv, metrics: dict | None = None) -> dict:
     }
 
     # ── templates: 단어 칸 '*' (형제 화면 과병합 노출)
-    pages = [s for s in gv.state_list if ui_kind(s) == "page"]
+    pages = [s for s in gv.state_list if s.state_id not in inplace_states]
     suspect = sorted({s.url_template for s in pages if word_wildcard(s)})
     templates = {
         "page_states": len(pages), "url_templates": len({s.url_template for s in gv.state_list}),
