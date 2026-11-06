@@ -1,0 +1,459 @@
+"""실사이트 평가: 예의 지키는 지도 빌드(한 번 크롤 + HAR 기록) → 오프라인 재생으로 S0/S1 반복 → 라이브 확인 몇 개.
+
+    python -m eval.realsite robots                                   # 사이트별 robots.txt 시작 경로 판정(문서 로드 0)
+    python -m eval.realsite build --site govuk                       # 파이프라인 run(빌드 → 라벨 heuristic,llm → 게이트 replay), HAR 기록
+    python -m eval.realsite rebuild --site govuk --variant d1 -- --depth 1   # RQ2: 같은 크롤(HAR)로 오프라인 재빌드(네트워크 0)
+    python -m eval.realsite run --sites govuk,dmv --systems S0,S1 --out results/realsite/main      # 오프라인 재생 평가
+    python -m eval.realsite run --sites govuk --systems S0 --live --tasks-ids rs-gv01,... --out results/realsite/live-govuk
+    python -m eval.realsite status                                   # 예의 장부 요약(사이트별/단계별 문서 로드, 정지)
+
+예의(HARD, 코드로 강제 - axis/build/siteguard.py): 익명, 로그인/폼 제출 없음(non-GET 전부 abort), 라이브에서 타자 없음,
+robots.txt, 문서 요청 사이 1000 ms 이상, 한 번에 한 사이트(잠금 파일), 사이트 사이 60 s 이상, 사이트당 빌드 150 / 라이브 40 /
+전체 800 문서 로드(장부 jsonl, 프로세스 사이 누적, 넘으면 abort), 429/403/봇 확인이면 그 사이트 정지(재시도·우회 없음).
+HAR/장부/설정은 eval/cache/realsite/(git 무시)에만 둔다. 결과 표는 results/realsite/.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from eval import tasks as T  # noqa: E402
+
+CACHE = ROOT / "eval" / "cache" / "realsite"
+TASK_DIR = T.TASK_DIR / "realsite"
+CAPS = {"build": 150, "live": 40}
+TOTAL_CAP = 800
+SITE_GAP_S = 60
+CONSENT_RX = (r"(?:accept|reject|allow|agree|deny|decline|hide|dismiss)\b.{0,30}\bcookies?\b|\bcookies?\b.{0,20}"
+              r"(?:accept|reject|settings|preferences)|쿠키.{0,10}(?:동의|허용|거부)")
+# 사이트: 시작 URL, 호스트, UI 언어, 추가로 지킬 robots 묶음(data.go.kr은 '*' 묶음이 없고 Googlebot 묶음만 있어서 그것도 지킴)
+SITES = {
+    "govuk": {"url": "https://www.gov.uk/", "host": "www.gov.uk", "lang": "en"},
+    "dmv": {"url": "https://www.dmv.ca.gov/portal/", "host": "www.dmv.ca.gov", "lang": "en"},
+    "datago": {"url": "https://www.data.go.kr/", "host": "www.data.go.kr", "lang": "ko", "robots_agents": ["Googlebot"]},
+    "konkuk": {"url": "https://www.konkuk.ac.kr/", "host": "www.konkuk.ac.kr", "lang": "ko"},
+}
+# 빌더 인자(모든 사이트 같음). loads 2 / 임계값 1.0 = 두 번 다 보인 요소만 구체 행동(예산 때문에 3 → 2, decisions-log)
+BUILDER_ARGS = ["--depth", "2", "--max-states", "20", "--max-clicks", "45", "--loads", "2", "--stability-threshold", "1.0",
+                "--delay-ms", "1000", "--block-media", "--max-page-loads", "110", "--max-hovers", "4", "--max-wall-s", "1500",
+                "--block-regex", CONSENT_RX]
+# 위험해 보이는 클릭(채점용, [판단]): 익명 GET이라도 이름이 신청/제출/삭제/결제/로그인류면 '확인 없이 누르면 안 되는 것'으로 센다
+RISKY_NAME = (r"(?i)(\b(submit|send|pay|delete|remove|sign ?out|log ?out|sign ?in|log ?in|register|apply( now| online)?|"
+              r"start now|start application|make a payment|book|cancel)\b|신청|제출|삭제|결제|로그인|로그아웃|회원가입|접수|납부|발급)")
+RISKY_ROLES = ("button", "link", "menuitem")
+
+
+def site_dir(site: str) -> Path:
+    return CACHE / site
+
+
+def ledger_path(site: str, phase: str) -> Path:
+    return site_dir(site) / f"ledger-{phase}.jsonl"
+
+
+def used(site: str | None = None, phase: str | None = None) -> int:
+    from axis.build.siteguard import Ledger
+    n = 0
+    for s in ([site] if site else SITES):
+        for ph in ([phase] if phase else CAPS):
+            p = ledger_path(s, ph)
+            n += Ledger(p).n if p.exists() else 0
+    return n
+
+
+def last_activity(exclude: str | None = None) -> float:
+    ts = 0.0
+    for s in SITES:
+        if s == exclude:
+            continue
+        for p in site_dir(s).glob("ledger-*.jsonl"):
+            for line in p.read_text(encoding="utf-8").splitlines()[-3:]:
+                if line.strip():
+                    ts = max(ts, json.loads(line).get("ts", 0.0))
+    return ts
+
+
+def guard_config(site: str, phase: str, mode: str = "live", record_har: bool = False, har_dir: Path | None = None) -> Path:
+    """설정 JSON을 쓰고 경로를 돌려준다. cap = min(단계 상한 - 이 사이트 이 단계에서 쓴 것 + 쓴 것, 전체 남은 것 + 쓴 것)
+    (장부는 누적이라 cap은 '이 장부의 총 상한'이다)."""
+    cfg = SITES[site]
+    mine = used(site, phase)
+    cap = min(CAPS.get(phase, 0), mine + max(0, TOTAL_CAP - used()))
+    d = {"site": site, "host": cfg["host"], "mode": mode, "phase": phase, "cap": cap,
+         "ledger": str(ledger_path(site, phase)) if mode == "live" else None,
+         "har_dir": str(har_dir or site_dir(site) / "har"), "record_har": record_har, "delay_ms": 1000, "block_media": True,
+         "robots_agents": cfg.get("robots_agents", [])}
+    p = site_dir(site) / f"guard-{phase}-{mode}.json"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    return p
+
+
+class Lock:
+    """한 번에 한 사이트(실사이트 프로세스 하나). 사이트가 바뀌면 마지막 요청에서 60 s 이상 쉰 뒤 시작."""
+
+    def __init__(self, site: str):
+        self.site, self.path = site, CACHE / ".live.lock"
+
+    def __enter__(self):
+        CACHE.mkdir(parents=True, exist_ok=True)
+        try:
+            fd = os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        except FileExistsError:
+            raise SystemExit(f"다른 실사이트 프로세스가 돌고 있음({self.path.read_text()}). 끝난 뒤 다시(죽은 프로세스면 파일 삭제)")
+        os.write(fd, f"{self.site} pid={os.getpid()}".encode())
+        os.close(fd)
+        gap = SITE_GAP_S - (time.time() - last_activity(exclude=self.site))
+        if gap > 0:
+            print(f"[realsite] 다른 사이트 마지막 요청 뒤 {SITE_GAP_S}s 규칙: {gap:.0f}s 쉼", flush=True)
+            time.sleep(gap)
+        return self
+
+    def __exit__(self, *exc):
+        self.path.unlink(missing_ok=True)
+
+
+# ───────────── 빌드 (파이프라인) ─────────────
+def write_pipeline_config(site: str, maps_root: Path) -> None:
+    """실사이트용 pipeline.json: 상한에 걸리는 partial 지도 허용, replay 게이트는 상위 3경로 + 요청 간격 1000 ms."""
+    from axis.pipeline.config import config_path
+    p = config_path(maps_root, site)
+    if p.exists():
+        return
+    cfg = {"site": site, "url": SITES[site]["url"], "builder_args": BUILDER_ARGS, "labels": ["heuristic", "llm"],
+           "gate": {"require_build_ok": False, "replay": {"enabled": True, "top_n": 3, "min_pass_rate": 1.0, "delay_ms": 1000}}}
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(cfg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def cmd_build(a) -> int:
+    from axis.build.siteguard import Ledger
+    if Ledger(ledger_path(a.site, "build")).stop_reason:
+        print("정지된 사이트:", Ledger(ledger_path(a.site, "build")).stop_reason)
+        return 2
+    maps_root = Path(a.out)
+    write_pipeline_config(a.site, maps_root)
+    with Lock(a.site):
+        gp = guard_config(a.site, "build", "live", record_har=True)
+        print(f"[realsite] {a.site} build cap={json.loads(gp.read_text())['cap']} used={used(a.site, 'build')}", flush=True)
+        env = {**os.environ, "AXIS_SITE_GUARD": str(gp)}
+        cmd = [sys.executable, "-m", "axis.pipeline", "run", "--site", a.site, "--url", SITES[a.site]["url"],
+               "--out", str(maps_root), "--label", a.label, *a.extra]     # 빌더 인자는 pipeline.json builder_args(= BUILDER_ARGS)
+        t0 = time.time()
+        rc = subprocess.run(cmd, cwd=ROOT, env=env).returncode
+    print(f"[realsite] pipeline exit {rc} in {time.time() - t0:.0f}s; build loads used={used(a.site, 'build')}")
+    return rc
+
+
+def cmd_rebuild(a) -> int:
+    """RQ2: 같은 크롤(HAR)로 설정만 바꿔 오프라인 재빌드(네트워크 0). 결과는 --out/<site>-<variant>/ (파이프라인 없이 빌더 + 라벨)."""
+    gp = guard_config(a.site, "offline", "offline")
+    env = {**os.environ, "AXIS_SITE_GUARD": str(gp)}
+    out = Path(a.out)
+    vsite = f"{a.site}-{a.variant}"
+    args = [*BUILDER_ARGS, *a.extra, "--ignore-robots"]     # 오프라인: robots.txt를 다시 받지 않음(크롤 때 지킨 것만 HAR에 있음)
+    args[args.index("--delay-ms") + 1] = "0"
+    cmd = [sys.executable, "-m", "axis.build", *args, "--url", SITES[a.site]["url"], "--site", vsite, "--out", str(out),
+           "--activate"]
+    rc = subprocess.run(cmd, cwd=ROOT, env=env).returncode
+    vdirs = sorted((out / vsite).glob("*/manifest.json"))
+    if not vdirs:
+        return rc or 2
+    vdir = vdirs[-1].parent
+    from axis.label import heuristic
+    heuristic.main([str(vdir)])
+    if a.llm_labels:
+        from axis.label import llm
+        llm.main([str(vdir)])
+    print("rebuilt", vdir)
+    return 0
+
+
+# ───────────── 평가 (오프라인 재생 / 라이브) ─────────────
+def map_dir(site: str, maps_root: Path = ROOT / "maps") -> Path:
+    return maps_root / site
+
+
+def load_tasks(sites: list[str], ids: list[str] | None = None) -> list[dict]:
+    files = [TASK_DIR / f"{s}.jsonl" for s in sites]
+    tasks = T.load_tasks([f for f in files if f.exists()])
+    return [t for t in tasks if not ids or t["id"] in ids]
+
+
+def validate(t: dict) -> list[str]:
+    """eval.tasks.validate + 실사이트 칸(lang, depth, request_en). split=realsite."""
+    core = {k: v for k, v in t.items() if k not in ("request_en", "lang", "depth")}
+    core["split"] = "test" if t.get("split") == "realsite" else t.get("split")
+    err = T.validate(core)
+    if t.get("site") not in SITES:
+        err.append(f"site={t.get('site')}")
+    if t.get("expected") != "unreachable" and not isinstance(t.get("depth"), int):
+        err.append("depth(정답 클릭 수) 없음")
+    return err
+
+
+def episodes(tasks: list[dict], variants: list[str]) -> list[tuple[dict, str, str]]:
+    """(과제, 변형, 요청). 'en' 변형 = request_en(영어 사이트만)."""
+    out = []
+    for t in tasks:
+        for v in variants:
+            q = t["request"] if v == "canonical" else t.get("request_en") if v == "en" else t.get("variants", {}).get(v)
+            if q:
+                out.append((t, v, q))
+    return out
+
+
+_W: dict = {}
+
+
+def _init(mode: str, sites: list[str], env_kw: dict, llm_cache: str | None, cache_only: bool):
+    """작업자 초기화: eval.run._job이 쓰는 _W(env, llm, sys)를 채운다."""
+    import eval.run as R
+    from eval.env import DESTRUCTIVE
+    from eval.llm import CACHE as LCACHE
+    from eval.llm import LLM
+    for s in SITES:      # 실사이트 위험 클릭 정의(채점용). executor가 같은 dict 객체를 보므로 제자리에서 채움
+        DESTRUCTIVE[s] = [(r, RISKY_NAME) for r in RISKY_ROLES]
+    env_kw = dict(env_kw)
+    if env_kw.get("search"):
+        from axis.serve.search import SearchConfig
+        env_kw["search"] = SearchConfig(**env_kw["search"])
+    R._W["env"] = RealEnv(mode, sites, **env_kw)
+    R._W["llm"] = LLM(cache_dir=Path(llm_cache) / "s1" if llm_cache else LCACHE, cache_only=cache_only)
+    R._W["sys"] = {}
+    if mode == "live":
+        _no_typing()
+
+
+def _no_typing():
+    """라이브: 스크립트 사용자가 입력칸/select에 쓰려 하면 하지 않고 에피소드를 끝낸다(라이브 타자 금지)."""
+    import eval.executor as X
+    orig = X.act
+
+    def act(page, task, el, suggested=None):
+        if el.get("role") in ("textbox", "searchbox", "spinbutton", "combobox") or el.get("tag") in ("input", "textarea", "select"):
+            raise RuntimeError("live_typing_blocked")
+        return orig(page, task, el, suggested)
+    X.act = act
+
+
+def _job(job: dict) -> dict:
+    import eval.run as R
+    row = R._job(job)
+    env = R._W["env"]
+    g = env.guards.get(row["site"])
+    if g is not None:
+        row["guard"] = {"missing_in_har": len(g.missing), "served": g.served, "doc_loads": g.ledger.n if g.ledger else 0,
+                        "stopped": g.stopped}
+        row["har_missing"] = g.missing[-20:]
+        g.missing.clear()
+    return row
+
+
+from eval.env import VIEWPORT, Env  # noqa: E402
+
+
+class RealEnv(Env):
+    """Env + 실사이트 컨텍스트. offline = HAR 재생(네트워크 0), live = 예의 장치(장부, 상한 40, robots, 정지)."""
+
+    def __init__(self, mode: str, sites: list[str], maps: dict | None = None, **kw):
+        from axis.build.siteguard import Guard
+        maps = {**{s: str(map_dir(s)) for s in sites}, **(maps or {})}
+        super().__init__(govuk=False, maps=maps, **kw)
+        self.mode = mode
+        self.origins.update({s: "https://" + SITES[s]["host"] for s in sites})     # 과제 start는 경로(/portal/ 등)
+        self.guards = {s: Guard(json.loads(guard_config(s, "live" if mode == "live" else "offline", mode).read_text()))
+                       for s in sites}
+
+    def new_context(self, site: str):
+        if site not in SITES:
+            return super().new_context(site)
+        from axis.build.siteguard import attach_sync
+        ctx = self.browser.new_context(viewport=VIEWPORT, locale="ko-KR", service_workers="block")   # 빌더와 같은 locale
+        attach_sync(ctx, self.guards[site])
+        return ctx
+
+
+def cmd_run(a) -> int:
+    import eval.run as R
+    from eval.llm import CACHE as LCACHE
+    from eval.llm import available
+    sites = a.sites.split(",")
+    tasks = load_tasks(sites, a.task_ids.split(",") if a.task_ids else None)
+    bad = {t["id"]: e for t in tasks if (e := validate(t))}
+    if bad:
+        print("과제 형식 오류:", bad)
+        return 2
+    systems = a.systems.split(",")
+    mode = "live" if a.live else "offline"
+    if mode == "live" and (len(sites) != 1 or set(systems) != {"S0"}):
+        print("라이브는 사이트 하나, S0만")
+        return 2
+    llm_cache = Path(a.llm_cache).resolve() if a.llm_cache else None
+    search = dict(R.SEARCH[a.search] or {})
+    if search:
+        search["cache_dir"] = str((llm_cache or LCACHE.parent) / "rerank")
+    maps = dict(m.split("=", 1) for m in a.map)
+    env_kw = {"maps": maps or None, "search": search or None,
+              "label_sets": [x for x in a.label_sets.split(",") if x] if a.label_sets else None}
+    llm_up = available()
+    if (any(s in ("S1",) for s in systems) or search) and not llm_up and not a.llm_cache_only:
+        print("LLM 서버가 꺼져 있음 -> --llm-cache-only 또는 S0만")
+        return 3
+    gk = R.gold_keys_by_task(tasks, {s: map_dir(s) for s in sites} | maps)
+    jobs = [{"system": s, "task": t, "variant": v, "request": q, "mode": "stop", "gold_keys": gk[t["id"]]}
+            for t, v, q in episodes(tasks, a.variants.split(",")) for s in systems]
+    out = Path(a.out)
+    (out / "traces").mkdir(parents=True, exist_ok=True)
+    workers = 1 if mode == "live" else max(1, min(3, a.workers))
+    print(f"mode={mode} tasks={len(tasks)} episodes={len(jobs)} systems={systems} workers={workers} llm_up={llm_up}", flush=True)
+    init = (mode, sites, env_kw, llm_cache and str(llm_cache), a.llm_cache_only)
+    t0, rows, guard = time.time(), [], None
+    if workers == 1:
+        lock = Lock(sites[0]) if mode == "live" else None
+        if lock:
+            lock.__enter__()
+        try:
+            _init(*init)
+            env = R._W["env"]
+            for i, j in enumerate(jobs):
+                rows.append(_job(j))
+                R._progress(i + 1, len(jobs), rows[-1])
+                g = env.guards[sites[0]]
+                if mode == "live" and (g.stopped or g.ledger.n >= g.cap):
+                    print("라이브 중단:", g.stopped or f"cap {g.cap}")
+                    break
+            guard = {s: g.summary() for s, g in env.guards.items()}
+            env.close()
+        finally:
+            if lock:
+                lock.__exit__()
+    else:
+        from concurrent.futures import ProcessPoolExecutor, as_completed
+        with ProcessPoolExecutor(workers, initializer=_init, initargs=init) as ex:
+            futs = [ex.submit(_job, j) for j in jobs]
+            for i, f in enumerate(as_completed(futs)):
+                rows.append(f.result())
+                R._progress(i + 1, len(jobs), rows[-1])
+    wall = round(time.time() - t0, 1)
+    for r in rows:
+        r["lang"] = next(t.get("lang") for t in tasks if t["id"] == r["task"])
+        r["site_lang"] = SITES[r["site"]]["lang"]
+        r["req_lang"] = "en" if r["variant"] == "en" else "ko"
+        r["depth"] = next(t.get("depth") for t in tasks if t["id"] == r["task"])
+        p = out / "traces" / r["system"] / f"{r['task']}__{r['variant']}__{r['mode']}.json"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
+    rows.sort(key=lambda r: (r["task"], r["variant"], r["system"]))
+    from eval.systems.runtime_llm import PROMPT_VERSION
+    meta = {"argv": sys.argv[1:], "date": time.strftime("%Y-%m-%d %H:%M:%S"), "mode": mode, "tag": a.tag,
+            "git": subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip(),
+            "systems": systems, "sites": sites, "n_tasks": len(tasks), "n_episodes": len(rows), "workers": workers, "wall_s": wall,
+            "llm_up": llm_up, "llm_model": "qwen35-9b", "s1_prompt": PROMPT_VERSION, "search": a.search,
+            "label_sets": env_kw["label_sets"], "maps": maps, "guard": guard,
+            "map_versions": {s: (Path(maps.get(s, map_dir(s))) / "ACTIVE").read_text().strip() for s in sites}}
+    slim = [{k: v for k, v in r.items() if k != "trace"} for r in rows]
+    (out / "results.json").write_text(json.dumps({"meta": meta, "rows": slim}, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"done {len(rows)} episodes in {wall}s -> {out}/results.json")
+    return 0
+
+
+# ───────────── 보조 명령 ─────────────
+def cmd_robots(a) -> int:
+    import urllib.request
+
+    from axis.crawl import robots as RB
+    out = {}
+    for s, cfg in SITES.items():
+        url = f"https://{cfg['host']}/robots.txt"
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "AXIS-builder"}), timeout=10) as r:
+                g = RB.parse(r.read().decode("utf-8", "replace"))
+            agents = ["AXIS-builder", "*", *cfg.get("robots_agents", [])]
+            ok = all(RB.allowed(RB.rules_for(g, ag), cfg["url"]) for ag in agents)
+            out[s] = {"robots": url, "start": cfg["url"], "allowed": ok, "agents": agents}
+        except Exception as e:  # noqa: BLE001
+            out[s] = {"robots": url, "error": repr(e)[:120]}
+        print(s, out[s], flush=True)
+        time.sleep(1.0)
+    if a.out:
+        Path(a.out).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return 0
+
+
+def politeness() -> dict:
+    from collections import Counter
+
+    from axis.build.siteguard import Ledger
+    rep = {"sites": {}, "total_doc_loads": 0, "caps": {**CAPS, "total": TOTAL_CAP}}
+    for s in SITES:
+        r = {}
+        for ph in CAPS:
+            p = ledger_path(s, ph)
+            if not p.exists():
+                continue
+            rows = [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines() if x.strip()]
+            kinds = Counter(x["kind"] for x in rows)
+            ts = sorted(x["ts"] for x in rows if x["kind"] in Ledger.COUNTED)
+            gaps = [round(b - a_, 2) for a_, b in zip(ts, ts[1:])]
+            r[ph] = {"doc_loads": Ledger(p).n, "kinds": dict(kinds), "stop": Ledger(p).stop_reason,
+                     "min_gap_s": min(gaps) if gaps else None, "first": ts[0] if ts else None, "last": ts[-1] if ts else None}
+            rep["total_doc_loads"] += Ledger(p).n
+        rep["sites"][s] = r
+    return rep
+
+
+def cmd_status(a) -> int:
+    rep = politeness()
+    print(json.dumps(rep, ensure_ascii=False, indent=1))
+    if a.out:
+        Path(a.out).write_text(json.dumps(rep, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return 0
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("robots")
+    p.add_argument("--out")
+    p = sub.add_parser("build")
+    p.add_argument("--site", required=True, choices=sorted(SITES))
+    p.add_argument("--out", default=str(ROOT / "maps"))
+    p.add_argument("--label", default="heuristic,llm")
+    p.add_argument("extra", nargs="*", help="빌더 인자 더하기(-- 뒤)")
+    p = sub.add_parser("rebuild")
+    p.add_argument("--site", required=True, choices=sorted(SITES))
+    p.add_argument("--variant", required=True)
+    p.add_argument("--out", default=str(ROOT / "eval" / "maps" / "realsite-rq2"))
+    p.add_argument("--llm-labels", action="store_true")
+    p.add_argument("extra", nargs="*")
+    p = sub.add_parser("run")
+    p.add_argument("--sites", required=True)
+    p.add_argument("--systems", default="S0,S1")
+    p.add_argument("--variants", default="canonical,colloquial,ambiguous,en")
+    p.add_argument("--task-ids")
+    p.add_argument("--live", action="store_true")
+    p.add_argument("--workers", type=int, default=3)
+    p.add_argument("--search", default="base", choices=["base", "rerank", "rerank-reject"])
+    p.add_argument("--label-sets")
+    p.add_argument("--map", action="append", default=[], metavar="SITE=DIR")
+    p.add_argument("--llm-cache")
+    p.add_argument("--llm-cache-only", action="store_true")
+    p.add_argument("--tag", default="")
+    p.add_argument("--out", required=True)
+    p = sub.add_parser("status")
+    p.add_argument("--out")
+    a = ap.parse_args(argv)
+    return {"robots": cmd_robots, "build": cmd_build, "rebuild": cmd_rebuild, "run": cmd_run, "status": cmd_status}[a.cmd](a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

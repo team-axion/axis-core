@@ -1,0 +1,39 @@
+{
+ "govuk": {
+  "robots": "https://www.gov.uk/robots.txt",
+  "start": "https://www.gov.uk/",
+  "allowed": true,
+  "agents": [
+   "AXIS-builder",
+   "*"
+  ]
+ },
+ "dmv": {
+  "robots": "https://www.dmv.ca.gov/robots.txt",
+  "start": "https://www.dmv.ca.gov/portal/",
+  "allowed": true,
+  "agents": [
+   "AXIS-builder",
+   "*"
+  ]
+ },
+ "datago": {
+  "robots": "https://www.data.go.kr/robots.txt",
+  "start": "https://www.data.go.kr/",
+  "allowed": true,
+  "agents": [
+   "AXIS-builder",
+   "*",
+   "Googlebot"
+  ]
+ },
+ "konkuk": {
+  "robots": "https://www.konkuk.ac.kr/robots.txt",
+  "start": "https://www.konkuk.ac.kr/",
+  "allowed": true,
+  "agents": [
+   "AXIS-builder",
+   "*"
+  ]
+ }
+}
