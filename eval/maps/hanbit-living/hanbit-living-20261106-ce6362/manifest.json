@@ -1,0 +1,137 @@
+{
+  "schema_version": "axis-graph/1",
+  "version_id": "hanbit-living-20261106-ce6362",
+  "site": "hanbit-living",
+  "base_url": "http://127.0.0.1:53418",
+  "created_at": "2026-11-06T11:50:00.154938Z",
+  "builder": {
+    "method": "click-bfs",
+    "config": {
+      "depth": 3,
+      "max_states": 150,
+      "max_clicks": 400,
+      "loads": 3,
+      "stability_threshold": 0.8,
+      "delay_ms": 0,
+      "quiet_ms": 500,
+      "max_wait_ms": 8000,
+      "max_wall_s": 1800,
+      "max_page_loads": 1000,
+      "explore_search": true,
+      "page_budget_s": 120,
+      "hover": true,
+      "max_hovers": 8,
+      "scroll": 3,
+      "frames": true,
+      "url": "http://127.0.0.1:53418/",
+      "site": "hanbit-living",
+      "headless": true,
+      "block_regex": [],
+      "respect_robots": false,
+      "robots": "off",
+      "block_media": false,
+      "activate": true,
+      "loads_per_page": 3,
+      "volatile_region_ratio": 0.5,
+      "slot_fixtures": {
+        "query": "test"
+      },
+      "risk_patterns": {
+        "strong": [
+          "삭제",
+          "제거",
+          "탈퇴",
+          "취소\\s*확정",
+          "주문\\s*취소",
+          "예약\\s*취소",
+          "주문하기",
+          "구매",
+          "로그아웃",
+          "송금",
+          "이체",
+          "해지",
+          "환불",
+          "전송",
+          "보내기",
+          "초기화",
+          "비우기",
+          "구독\\s*취소",
+          "\\bdelete\\b",
+          "\\bremove\\b",
+          "\\bcancel\\s+(?:(?:my|this|the|your)\\s+)?(?:order|subscription|booking|account|reservation)\\b",
+          "\\bconfirm\\b",
+          "\\bpurchase\\b",
+          "\\bbuy\\b",
+          "\\bplace\\s+(?:(?:my|your|the)\\s+)?order\\b",
+          "\\bcheck[\\s-]*out\\b",
+          "\\bsign[\\s-]*(?:out|off)\\b",
+          "\\blog[\\s-]*(?:out|off)\\b",
+          "\\bunsubscribe\\b",
+          "\\bdeactivate\\b",
+          "\\bdestroy\\b",
+          "\\berase\\b",
+          "\\bsend\\b",
+          "\\btransfer\\b",
+          "\\bclose\\s+(?:(?:my|your)\\s+)?account\\b",
+          "\\breset\\b",
+          "\\bempty\\s+(?:cart|trash)\\b",
+          "\\bwithdraw\\b",
+          "\\brevoke\\b",
+          "\\bterminate\\b",
+          "\\bdiscard\\b",
+          "\\bmove\\s+to\\s+trash\\b",
+          "구독\\s*(?:하기|신청)",
+          "\\bsubscribe\\b",
+          "\\bshare\\s+(?:my\\s+|your\\s+)?screen\\b",
+          "\\bscreen\\s*shar(?:e|ing)\\b",
+          "화면\\s*공유",
+          "원격\\s*(?:지원|제어)"
+        ],
+        "weak": {
+          "max_name_len": 20,
+          "patterns": [
+            "결제(?!원)",
+            "제출",
+            "\\bpay(?:ment)?\\b",
+            "\\bsubmit\\b"
+          ]
+        },
+        "ok": {
+          "max_name_len": 8,
+          "patterns": [
+            "확인"
+          ]
+        },
+        "href": "(log-?out|sign-?out|log-?off|sign-?off|delete|remove|destroy|unsubscribe|unregister|withdraw|purge|cancel|clear|reset)"
+      }
+    },
+    "seed": 0,
+    "git_sha": "336d6c44400e778c25a039a67fa80ef524eaa9c6",
+    "git_dirty": true,
+    "tool_version": "axis-builder/0.1.1"
+  },
+  "env": {
+    "fingerprint": "chromium/156.0.8078.4; playwright/1.64.1; python/3.12.14; ua=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36",
+    "browser": "chromium/156.0.8078.4",
+    "viewport": "1280x900",
+    "locale": "ko-KR"
+  },
+  "account_role": "anon",
+  "build_cost": {
+    "wall_s": 51.66,
+    "clicks": 18,
+    "page_loads": 69,
+    "llm_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0
+  },
+  "build_status": "ok",
+  "content_hash": "b8f08ec7b918de94",
+  "counts": {
+    "states": 17,
+    "actions": 200
+  },
+  "notes": "click-BFS v0.1 depth=3; warnings=0; caps=[]",
+  "schema_rev": 3,
+  "parent_id": null
+}
