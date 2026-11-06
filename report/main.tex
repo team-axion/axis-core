@@ -284,12 +284,12 @@ LLM 라벨이 휴리스틱과 수동 라벨 사이 차이의 약 \nm{rq2.labels.
 
 \paragraph{지도는 어디서 지나.}
 TEST에서 S0 실패의 대부분은 지도 그래프 자체가 아니라 \emph{요청 $\to$ 목표} 단계에 있다. 후보 0개(라벨에 없는 표현), 정답이 2위 이하, 없는 기능에 대한 오탐을 합치면 실패 \nm{oldtest.S0.fail}개 중 \nm{oldtest.S0.fail.search}개다.
-어휘 검색과 라벨 범위의 한계이고, LLM 하나를 목표 선택에만 쓰는 rerank-reject가 오탐을 크게 줄인 것도 그래서다\judg.
+이는 어휘 검색과 라벨 범위의 한계이며, LLM 하나를 목표 선택에만 쓰는 rerank-reject가 오탐을 크게 줄인 이유이기도 하다\judg.
 나머지는 지도와 위젯의 버그(상태 합침, 위젯 막대 가림, 위험 unknown 폼)다. held-out에서 S0 실패의 가장 큰 원인은 빌더 출력(형제 화면을 한 템플릿으로 합침, 위험 이름 링크 뒤 화면 없음)이었다(docs/eval.md \S17.5).
 S0+L+R과 S1의 TEST 차이는 reachable(\nm{oldtest.S0+L+R.reach}\% vs \nm{oldtest.S1.reach}\%)과 shop\_site(\nm{oldtest.S0+L+R.shop}\% vs \nm{oldtest.S1.shop}\%)에 몰려 있고, shop\_site는 상태 합침이 있는 지도다.
 
 \paragraph{지도가 앞서는 것.}
-기본 경로가 LLM 0회라 비용이 없고, 지연이 짧고 일정하며(TEST p95 \nm{oldtest.S0.first_p95} ms), 같은 요청에 같은 안내를 준다. 안내 제품은 결정성이 있어야 장애를 재현하고 사용자 신뢰를 얻는다\judg.
+기본 경로가 LLM 0회라 비용이 없고, 지연이 짧고 일정하며(TEST p95 \nm{oldtest.S0.first_p95} ms), 같은 요청에 같은 안내를 준다. 안내 제품에서는 결정성이 장애 재현과 사용자 신뢰에 중요하다\judg.
 위험 표시는 빌드 때 관측한 네트워크 근거에서 오므로 UI 언어나 버튼 이름에 덜 흔들린다. S1의 안전은 프롬프트에 어떤 버튼 이름을 예시로 넣었는지에 크게 좌우됐다(표~\ref{tab:safety}, \ref{tab:ko}).
 
 \paragraph{무엇에 투자할까.}
