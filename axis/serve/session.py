@@ -162,6 +162,15 @@ def decide(plan: dict, pos: int, w: dict, filled: set) -> dict:
         return {"kind": "lost"}
     if plan["goal"].get("state_id") and sid == plan["goal_state"]:
         return {"kind": "goal"}
+    # 호버(위젯 v2): 런타임 관측기는 hover 항목을 안 내서 펼친 메뉴 화면이 기본 화면이나 다른 메뉴의 호버 화면으로 보일 수 있다
+    # (schema §6, 작은 메뉴는 signature가 비슷함). 위젯이 '메뉴 안 다음 요소가 보임'을 알렸으면(filled) 가까운 후보로 판단한다
+    near = {sid} | {c["state_id"] for c in w.get("candidates") or [] if c.get("verdict") in ("same", "uncertain")}
+    if pos < n and steps[pos].get("kind") == "hover" and pos in filled and (
+            steps[pos]["src"] in near or (pos + 1 < n and steps[pos + 1]["src"] in near)):
+        return {"kind": "advance", "pos": pos + 1} if pos + 1 < n else {"kind": "goal"}
+    if 0 < pos < n and steps[pos - 1].get("kind") == "hover" and pos - 1 in filled and sid != steps[pos]["src"] and (
+            steps[pos - 1]["src"] in near or steps[pos]["src"] in near):
+        return {"kind": "stay", "pos": pos}     # 호버 다음 단계인데 메뉴 화면이 다르게 보임: 뒤로/재경로 안 함
     if pos < n and sid == steps[pos]["src"]:
         if steps[pos]["in_place"] and pos in filled:
             return {"kind": "advance", "pos": pos + 1} if pos + 1 < n else {"kind": "goal"}
@@ -195,6 +204,11 @@ def view(sessions: Sessions, g: Guide) -> dict:
     out = {"session_id": g.sid, "phase": phase, "pos": g.pos, "rev": g.rev, "n": len(g.plan["steps"]) if g.plan else 0,
            "plan": public_plan(g.plan), "step": public_step(g.step(), phase == "guide"), "picked": g.picked,
            "entry_url": g.result.get("entry_url"), "nonce": None, "nonce_ttl_s": None}
+    st = g.step()
+    if phase == "guide" and st and st.get("kind") == "hover" and g.pos + 1 < len(g.plan["steps"]):
+        # 호버 복합 단계: 펼쳐질 메뉴 안 다음 요소를 같이 그리려고 다음 단계도 준다. 확인이 필요한 단계면 locator는 안 줌(위 규칙 그대로)
+        nxt = g.plan["steps"][g.pos + 1]
+        out["next_step"] = public_step(nxt, not nxt.get("confirm"))
     if phase == "confirm":
         out["nonce"], out["nonce_ttl_s"] = sessions.nonce_for(g)
     return out
