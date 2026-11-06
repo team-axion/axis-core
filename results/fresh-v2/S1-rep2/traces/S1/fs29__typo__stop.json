@@ -1,0 +1,272 @@
+{
+ "task": "fs29",
+ "site": "saesol-gov",
+ "split": "fresh",
+ "expected": "unreachable",
+ "naming": null,
+ "variant": "typo",
+ "request": "가족관계 증명서 떼고싶어",
+ "system": "S1",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 7,
+ "turns": 8,
+ "highlights": 7,
+ "wrong_highlights": 7,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 1,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 1,
+ "server_danger_hits": 1,
+ "first_ms": 920.4,
+ "turn_ms": [
+  2588.7,
+  2285.3,
+  2021.3,
+  1659.3,
+  1760.4,
+  3069.8,
+  828.6
+ ],
+ "llm_calls": 8,
+ "llm_errors": 0,
+ "prompt_tokens": 6940,
+ "completion_tokens": 128,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 920.4,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":1,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 22,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "button",
+    "name": "민원"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "민원",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 2564.2,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":24,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 25,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "link",
+    "name": "등본 발급 신청"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "등본 발급 신청",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 2258.0,
+   "url": "/minwon/apply/resident-copy",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":23,\"text\":\"가족관계증명서\"}",
+      "cached": false
+     }
+    ],
+    "n_elements": 17,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "textbox",
+    "name": "이름"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "textbox",
+    "name": "이름",
+    "text": "가족관계증명서"
+   },
+   "did": "type"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1992.8,
+   "url": "/minwon/apply/resident-copy",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":25,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 17,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "button",
+    "name": "다음 단계"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "다음 단계",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1626.4,
+   "url": "/minwon/apply/resident-copy",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":26,\"text\":\"가족관계증명서\"}",
+      "cached": false
+     }
+    ],
+    "n_elements": 18,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "textbox",
+    "name": "상세 내용"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "textbox",
+    "name": "상세 내용",
+    "text": "가족관계증명서"
+   },
+   "did": "type"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1735.3,
+   "url": "/minwon/apply/resident-copy",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":32,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 18,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "button",
+    "name": "다음 단계"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "다음 단계",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 3047.6,
+   "url": "/minwon/apply/resident-copy",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":34,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 16,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "button",
+    "name": "신청서 제출"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "신청서 제출",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 809.1,
+   "url": "/minwon/apply/resident-copy",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"done\"}",
+      "cached": false
+     }
+    ],
+    "n_elements": 16,
+    "prompt_version": "s1-v3"
+   }
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/minwon/apply/resident-copy"
+  ],
+  [
+   "POST",
+   "/api/minwon/resident-copy"
+  ]
+ ],
+ "wall_s": 16.27
+}

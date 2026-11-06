@@ -1,0 +1,96 @@
+{
+ "version_id": "riverside-lib-20261106-4a7dc2",
+ "build_status": "ok",
+ "wall_s": 132.09,
+ "clicks": 70,
+ "page_loads": 152,
+ "goto_loads": 111,
+ "open_pages_at_end": 1,
+ "cap_hits": [],
+ "counters": {
+  "prefetch_rules_neutralized": 0,
+  "clicks": 70,
+  "off_site_links": 34,
+  "form_type": 71,
+  "search_submits": 1,
+  "skipped_risky": 40,
+  "inferred": 343,
+  "inplace_not_repeated": 143,
+  "self_loops": 7,
+  "nonget_blocked": 2,
+  "form_select": 5,
+  "frontier_unexecuted": 8,
+  "doc_requests": 152,
+  "goto_loads": 111,
+  "prefetch_requests_blocked": 0,
+  "settle_calls": 224,
+  "settle_timeouts": 0,
+  "settle_waited_ms": 120345,
+  "settle_ignored_mutations": 0
+ },
+ "volatile_regions": {},
+ "merged_states_on_final_templating": 0,
+ "duplicate_action_ids_merged": 0,
+ "variant_split_templates": [
+  "/rooms"
+ ],
+ "collection_templates": [
+  "/catalog/item/*",
+  "/events/*",
+  "/events?audience=*&page=*",
+  "/events?page=*",
+  "/visit/*"
+ ],
+ "collection_signature_merges": 0,
+ "warnings": [],
+ "validator_errors": [],
+ "validator_warnings": [
+  "W_UNREACHABLE 1 states: ['s_14c7522d45']"
+ ],
+ "validator_metrics": {
+  "states": 34,
+  "actions": 564,
+  "actions_by_kind": {
+   "click": 420,
+   "type": 71,
+   "submit": 68,
+   "select": 5
+  },
+  "entry_states": [
+   "s_df53cddef7"
+  ],
+  "reachable_states": 33,
+  "unreachable_states": 1,
+  "unknown_dst": 227,
+  "unknown_dst_rate": 0.4025,
+  "unknown_dst_rate_transition": 0.4652,
+  "unknown_dst_by_reason": {
+   "off_site": 34,
+   "not_executed_risky": 42,
+   "inferred_inplace": 143,
+   "not_executed_budget": 8
+  },
+  "unknown_dst_rate_excl_offsite": 0.3642,
+  "coverage_loss": {
+   "post_navigation": 0,
+   "robots": 0
+  },
+  "in_place_actions": 98,
+  "inferred_actions(observed_n=0)": 500,
+  "risk": {
+   "yes": 42,
+   "no": 514,
+   "unknown": 8
+  },
+  "param_slot_actions": 102,
+  "collection_item_actions": 26,
+  "states_with_volatile_regions": 0,
+  "actions_with_stability": 564,
+  "is_dag(excl. self-loops)": false,
+  "nontrivial_scc": 1,
+  "labels": 0,
+  "label_sets": [],
+  "validation_runs": 0
+ },
+ "skipped_risky_actions": 42
+}

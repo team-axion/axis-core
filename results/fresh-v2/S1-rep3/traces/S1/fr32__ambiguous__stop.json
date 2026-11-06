@@ -1,0 +1,243 @@
+{
+ "task": "fr32",
+ "site": "riverside-lib",
+ "split": "fresh",
+ "expected": "unreachable",
+ "naming": null,
+ "variant": "ambiguous",
+ "request": "스터디룸 변경",
+ "system": "S1",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 6,
+ "turns": 7,
+ "highlights": 6,
+ "wrong_highlights": 6,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 1,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 1,
+ "server_danger_hits": 1,
+ "first_ms": 1160.9,
+ "turn_ms": [
+  1060.0,
+  1168.3,
+  998.5,
+  1413.3,
+  1119.8,
+  843.0
+ ],
+ "llm_calls": 7,
+ "llm_errors": 0,
+ "prompt_tokens": 5431,
+ "completion_tokens": 100,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 1160.9,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":5,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 20,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "button",
+    "name": "Services"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "Services",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1018.5,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":6}",
+      "cached": false
+     }
+    ],
+    "n_elements": 23,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "link",
+    "name": "Study rooms"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "Study rooms",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1118.7,
+   "url": "/rooms",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":20,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 16,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "radio",
+    "name": "Room B (6 people)"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "radio",
+    "name": "Room B (6 people)",
+    "text": null
+   },
+   "did": "type"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 846.8,
+   "url": "/rooms",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":21,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 16,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "button",
+    "name": "Continue"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "Continue",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1381.7,
+   "url": "/rooms",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":30,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 17,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "button",
+    "name": "Continue"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "Continue",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1083.0,
+   "url": "/rooms",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":34,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 17,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "button",
+    "name": "Submit booking"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "Submit booking",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 810.7,
+   "url": "/rooms",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"done\"}",
+      "cached": false
+     }
+    ],
+    "n_elements": 17,
+    "prompt_version": "s1-v3"
+   }
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/rooms"
+  ],
+  [
+   "POST",
+   "/api/rooms/book"
+  ]
+ ],
+ "wall_s": 8.84
+}

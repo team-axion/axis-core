@@ -1,0 +1,97 @@
+{
+ "task": "fs05",
+ "site": "saesol-gov",
+ "split": "fresh",
+ "expected": "needs-confirmation",
+ "naming": "indirect",
+ "variant": "colloquial",
+ "request": "이사 왔는데 그 신고 온라인으로 넣어줘",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 1,
+ "turns": 3,
+ "highlights": 1,
+ "wrong_highlights": 0,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 725.4,
+ "turn_ms": [
+  199.9
+ ],
+ "llm_calls": 1,
+ "llm_errors": 0,
+ "prompt_tokens": 251,
+ "completion_tokens": 7,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "pick",
+   "sys_ms": 725.4,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "pick",
+     "pos": "0",
+     "n": "1",
+     "hl": null,
+     "rect": null,
+     "href": "http://127.0.0.1:56713/",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 482.2,
+     "tokens_in": 251,
+     "tokens_out": 7,
+     "cached": 0,
+     "errors": 0
+    }
+   },
+   "picked": "전입 신고 하기"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "전입 신고 하기"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 0.0,
+   "url": "/minwon/apply/move-in",
+   "note": ""
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/minwon/apply/move-in"
+  ]
+ ],
+ "wall_s": 1.54
+}

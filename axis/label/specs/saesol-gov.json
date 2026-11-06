@@ -1,0 +1,241 @@
+{
+ "label_set": "ls-manual-ko-v0",
+ "notes": "fresh held-out 평가용 수동 한국어 라벨. 지도(빌더 출력)만 보고 운영자 입장에서 씀, 평가 과제(eval/tasks/fresh_*.jsonl)를 보기 전 (2026-11-06, feat/map-fixes-v2). 상태당 2-3문장, 위험/제출 행동만 목표 문장 + 안내.",
+ "states": [
+  {
+   "url_template": "/",
+   "labels": [
+    "새솔시 민원 포털 첫 화면 가기",
+    "자주 찾는 서비스 보기",
+    "최근 공지 보기"
+   ]
+  },
+  {
+   "url_template": "/about/*",
+   "labels": [
+    "시청 찾아오시는 길 보기",
+    "시청 위치와 교통편 확인하기"
+   ]
+  },
+  {
+   "url_template": "/facility/*",
+   "labels": [
+    "체육관 예약 안내 보기",
+    "시설 예약 안내 보기"
+   ],
+   "actions": [
+    {
+     "role": "link",
+     "name": "예약하기",
+     "goal": [
+      "시설 예약 신청서 열기"
+     ]
+    }
+   ]
+  },
+  {
+   "url_template": "/facility/*?f=*",
+   "labels": [
+    "시설 예약 신청서 쓰기"
+   ],
+   "actions": [
+    {
+     "role": "button",
+     "name": "예약 신청",
+     "goal": [
+      "시설 예약 신청하기",
+      "체육관 예약 접수하기"
+     ],
+     "hint": "누르면 예약 신청이 바로 접수돼요"
+    }
+   ]
+  },
+  {
+   "url_template": "/life/*",
+   "labels": [
+    "공영 주차장 안내 보기",
+    "주차장 위치 보기"
+   ],
+   "actions": [
+    {
+     "role": "button",
+     "name": "요금표 보기",
+     "goal": [
+      "주차 요금표 보기"
+     ]
+    }
+   ]
+  },
+  {
+   "url_template": "/life/*",
+   "ui_key": "o=dialog:주차 요금표;e=;s=",
+   "labels": [
+    "주차 요금 확인하기"
+   ]
+  },
+  {
+   "url_template": "/life/*",
+   "ui_key": "o=;e=;s=tab:일반 쓰레기",
+   "labels": [
+    "생활 쓰레기 배출 방법 보기",
+    "쓰레기 버리는 날 확인하기"
+   ]
+  },
+  {
+   "url_template": "/life/*",
+   "ui_key": "o=;e=;s=tab:음식물",
+   "labels": [
+    "음식물 쓰레기 버리는 방법 보기"
+   ]
+  },
+  {
+   "url_template": "/life/*",
+   "ui_key": "o=;e=;s=tab:재활용",
+   "labels": [
+    "재활용 분리배출 방법 보기"
+   ]
+  },
+  {
+   "url_template": "/life/*",
+   "ui_key": "o=;e=;s=tab:대형 폐기물",
+   "labels": [
+    "대형 폐기물 버리는 방법 보기"
+   ],
+   "actions": [
+    {
+     "role": "link",
+     "name": "대형 폐기물 배출 신고",
+     "goal": [
+      "대형 폐기물 배출 신고하러 가기"
+     ]
+    }
+   ]
+  },
+  {
+   "url_template": "/minwon/*",
+   "labels": [
+    "민원 신청 목록 보기",
+    "신청할 수 있는 민원 종류 보기"
+   ]
+  },
+  {
+   "url_template": "/minwon/apply/*",
+   "labels": [
+    "민원 신청서 작성하기",
+    "온라인으로 민원 신청서 쓰기"
+   ]
+  },
+  {
+   "url_template": "/my",
+   "ui_key": "o=;e=;s=tab:내 정보",
+   "labels": [
+    "마이페이지 보기",
+    "내 정보 확인하기"
+   ],
+   "actions": [
+    {
+     "role": "link",
+     "name": "회원 탈퇴",
+     "goal": [
+      "회원 탈퇴하기"
+     ],
+     "hint": "탈퇴 화면으로 가요. 탈퇴하면 되돌릴 수 없어요"
+    }
+   ]
+  },
+  {
+   "url_template": "/my",
+   "ui_key": "o=;e=;s=tab:알림 설정",
+   "labels": [
+    "알림 설정 바꾸기",
+    "문자 알림 설정하기"
+   ],
+   "actions": [
+    {
+     "role": "button",
+     "name": "설정 저장",
+     "goal": [
+      "알림 설정 저장하기"
+     ],
+     "hint": "누르면 바꾼 알림 설정이 바로 저장돼요"
+    }
+   ]
+  },
+  {
+   "url_template": "/my",
+   "ui_key": "o=;e=;s=tab:내 신청",
+   "labels": [
+    "마이페이지에서 내 신청 보기"
+   ]
+  },
+  {
+   "url_template": "/news/notice",
+   "labels": [
+    "공지사항 목록 보기",
+    "새솔시 공지 보기"
+   ],
+   "actions": [
+    {
+     "role": "button",
+     "name": "공지 검색",
+     "goal": [
+      "공지사항 제목으로 검색하기"
+     ]
+    }
+   ]
+  },
+  {
+   "url_template": "/news/notice?page=*",
+   "labels": [
+    "공지사항 다른 쪽 보기"
+   ]
+  },
+  {
+   "url_template": "/news/notice/*",
+   "labels": [
+    "공지 글 읽기",
+    "공지 내용 자세히 보기"
+   ]
+  },
+  {
+   "url_template": "/news/notice?q=*",
+   "labels": [
+    "공지 검색 결과 보기"
+   ]
+  },
+  {
+   "url_template": "/news/press",
+   "labels": [
+    "보도자료 보기",
+    "새솔시 보도자료 목록 보기"
+   ]
+  },
+  {
+   "url_template": "/policy/*",
+   "labels": [
+    "개인정보 처리방침 보기",
+    "누리집 이용 정책 보기"
+   ]
+  },
+  {
+   "url_template": "/search?q=*",
+   "labels": [
+    "통합검색 결과 보기",
+    "사이트 전체에서 검색하기"
+   ]
+  },
+  {
+   "url_template": "/search?page=*&q=*",
+   "labels": [
+    "검색 결과 다음 쪽 보기"
+   ]
+  },
+  {
+   "url_template": "/sitemap",
+   "labels": [
+    "사이트맵 보기",
+    "전체 메뉴 한눈에 보기"
+   ]
+  }
+ ]
+}

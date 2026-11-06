@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 도서관에 이메일로 문의 남기는 곳 어디야?\n후보:\n1. 도서관에 문의 보내기 (화면: Contact us · Riverside Public Library; 맞은 말: 도서관에 문의 보내기)\n2. 도서관에 문의하기 (화면: Contact us · Riverside Public Library; 맞은 말: 도서관에 문의하기)\n3. 이메일 입력하기 (화면: Contact us · Riverside Public Library; 맞은 말: 이메일 입력하기)\n4. 유아 및 청소년 행사 목록 확인하기 (화면: Kids & teens events · Riverside Public Library; 맞은 말: 도서관 사서에게 이메일 보내고 싶어)\n5. 메시지 입력하기 (화면: Contact us · Riverside Public Library; 맞은 말: 문의 내용 작성하고 싶어)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 1}",
+ "latency_ms": 366.7,
+ "tokens_in": 252,
+ "tokens_out": 7
+}

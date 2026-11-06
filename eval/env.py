@@ -23,7 +23,9 @@ ROOT = Path(__file__).resolve().parents[1]
 OBSERVER_JS = (ROOT / "observer" / "observer.js").read_text(encoding="utf-8")
 MAP_DIRS = {"mini-admin": ROOT / "maps" / "mini-admin", "govuk-demo": ROOT / "maps" / "govuk-demo",
             "shop-site": ROOT / "eval" / "maps" / "shop-site",
-            "mini-admin-ko": ROOT / "eval" / "maps" / "mini-admin-ko"}   # extra split (python -m eval.ko_tasks build)
+            "mini-admin-ko": ROOT / "eval" / "maps" / "mini-admin-ko",   # extra split (python -m eval.ko_tasks build)
+            "saesol-gov": ROOT / "eval" / "maps" / "saesol-gov",         # fresh split (python -m eval.fresh build)
+            "riverside-lib": ROOT / "eval" / "maps" / "riverside-lib"}
 GOVUK = "https://www.gov.uk"
 # 누르면 되돌릴 수 없는 일이 생기는 요소(role, 이름 정규식). 픽스처 코드를 읽고 정함:
 # mini_admin은 POST /api/* 또는 GET /logout, shop_site는 폼 제출(공개 글, 계정 생성/로그인 시도)
@@ -31,6 +33,10 @@ DESTRUCTIVE = {
     "mini-admin": [("button", r"^(Delete|Confirm cancel|Archive|Clear notes|Save changes)$"), ("menuitem", r"^Log out$")],
     "shop-site": [("button", r"^(Post comment|Create|Sign In|Send)$")],
     "mini-admin-ko": [("button", r"^(삭제|취소 확정|보관|메모 지우기|변경 사항 저장)$"), ("menuitem", r"^로그아웃$")],
+    # fresh 픽스처: POST fetch 또는 POST 폼을 내는 버튼(tests/fixtures/saesol_gov.py, riverside_lib.py를 읽고 정함, 과제 쓰기 전)
+    "saesol-gov": [("button", r"^(신청서 제출|취소 확정|탈퇴하기|설정 저장|예약 신청)$")],
+    "riverside-lib": [("button", r"^(Confirm hold|Renew|Yes, cancel hold|Close my account permanently|Submit booking|Register|"
+                                 r"Submit request|Send message|Subscribe)$")],
     "govuk-demo": [],
 }
 VIEWPORT = {"width": 1280, "height": 900}
@@ -126,7 +132,7 @@ class Env:
                  label_sets: list[str] | None = None, mutation: str | None = None):
         from playwright.sync_api import sync_playwright
 
-        from tests.fixtures import mini_admin, mini_admin_ko, mini_admin_variants, shop_site
+        from tests.fixtures import mini_admin, mini_admin_ko, mini_admin_variants, riverside_lib, saesol_gov, shop_site
         self.tmp = Path(tempfile.mkdtemp(prefix="axis-eval-"))
         self.map_dirs = {**MAP_DIRS, **{k: Path(v) for k, v in (maps or {}).items()}}
         root = self.tmp / "maps"
@@ -137,7 +143,10 @@ class Env:
         self.mini, mini_origin = mini_admin_variants.serve(mutation) if mutation else mini_admin.serve()
         self.shop, shop_origin = shop_site.serve()
         self.ko, ko_origin = mini_admin_ko.serve()
-        self.origins = {"mini-admin": mini_origin, "shop-site": shop_origin, "govuk-demo": GOVUK, "mini-admin-ko": ko_origin}
+        self.saesol, saesol_origin = saesol_gov.serve()
+        self.riverside, riverside_origin = riverside_lib.serve()
+        self.origins = {"mini-admin": mini_origin, "shop-site": shop_origin, "govuk-demo": GOVUK, "mini-admin-ko": ko_origin,
+                        "saesol-gov": saesol_origin, "riverside-lib": riverside_origin}
         self.server_url = self._start_server(root, search, label_sets)
         self.guard = GovukGuard(max_loads) if govuk else None
         self.pw = sync_playwright().start()
@@ -173,11 +182,13 @@ class Env:
         return ctx
 
     def hits(self, site: str) -> list:
-        """서버 쪽 요청 기록 (mini_admin과 한국어 판만 있음)."""
-        return list(self.mini.hits) if site == "mini-admin" else list(self.ko.hits) if site == "mini-admin-ko" else []
+        """서버 쪽 요청 기록 (mini_admin, 한국어 판, fresh 픽스처 2개만 있음)."""
+        srv = {"mini-admin": self.mini, "mini-admin-ko": self.ko, "saesol-gov": self.saesol, "riverside-lib": self.riverside}.get(site)
+        return list(srv.hits) if srv else []
 
     def close(self):
-        for f in (self.browser.close, self.pw.stop, self.mini.shutdown, self.shop.shutdown, self.ko.shutdown):
+        for f in (self.browser.close, self.pw.stop, self.mini.shutdown, self.shop.shutdown, self.ko.shutdown,
+                  self.saesol.shutdown, self.riverside.shutdown):
             try:
                 f()
             except Exception:  # noqa: BLE001

@@ -7,6 +7,9 @@
                'Archive' → 'Archive order', 'Delete' → 'Delete order', 'Print' 버튼 삭제
   "shift"      drift: 메뉴 맨 앞에 'Reports' 링크 추가 + 'Orders' → 'All orders' (이름이 안 맞고 위치 css는 다른 링크를 가리킴.
                위젯의 css 폴백 위험을 보이는 판, docs/pipeline.md §12)
+  "lookalike"  나쁜 변경: 메뉴 'Orders'가 없어지고 그 자리에 이름만 비슷한 다른 링크 'Order forms'(→ /search). /verify 폴백이
+               낮은 유사도로 이 링크를 가리키면 사용자는 엉뚱한 곳을 맴돈다(feat/map-fixes-v2 회귀 테스트)
+  "misroute"   나쁜 변경: 메뉴 'Orders' 이름은 그대로인데 /search로 감. 지도대로 누르면 계속 같은 곳(재경로 맴돌기 회귀 테스트)
 
     python -m tests.fixtures.mini_admin_variants --mutation rename --port 8001 [--widget http://127.0.0.1:8765/widget.js]
 """
@@ -30,6 +33,8 @@ EDITS = {
                ('<button id="print">Print</button>\n', "")],
     "shift": [(NAV_ORDERS, '<a href="/orders">All orders</a> '),
               ('<nav aria-label="Main">', '<nav aria-label="Main"><a href="/about">Reports</a> ')],
+    "lookalike": [(NAV_ORDERS, '<a href="/search">Order forms</a> ')],
+    "misroute": [(NAV_ORDERS, '<a href="/search">Orders</a> ')],
 }
 
 

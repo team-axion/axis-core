@@ -6,7 +6,9 @@ LLM 안 씀. 점수 = 이름 0.5 + role 0.25 + 위치(within/영역) 0.15 + href
 role: 같으면 1, link/button/menuitem/tab끼리는 0.5, 다르면 0. 위치: 같은 영역 키 1, 랜드마크 role 경로만 같으면 0.5.
 href: 지도에 dst가 있고 후보 href 경로가 dst url_template에 맞으면 1.
 
-판정: 최고 점수 ≥ ACCEPT(0.6)이고 이름 유사도 ≥ 0.5, role 점수 > 0, 2등과 차이 ≥ MARGIN(0.05)이면 alternative, 아니면 lost.
+판정: 최고 점수 ≥ ACCEPT(0.7)이고 이름 유사도 ≥ MIN_NAME(0.75), role 점수 > 0, 2등과 차이 ≥ MARGIN(0.05)이면 alternative, 아니면 lost.
+  (2026-11-06 feat/map-fixes-v2: 0.6/0.5에서 올림. 이름 0.5 + 같은 role/영역이면 총점 0.65로 통과해서 'Orders' → 'Order forms'(0.71)
+  같은 다른 메뉴를 노란 테두리로 가리켰다. 낱말을 품은 개명('Orders' → 'All orders' 0.9, 'Archive' → 'Archive order' 0.9)은 그대로 통과)
 안 내는 경우(lost + 후보만 참고로): 비가역(risk yes) 행동, 빌더가 위험해서 안 누른 행동(not_executed_risky), 슬롯
 (collection_item) 행동, 그리고 고른 후보 자체가 빌더 위험 패턴(axis.build.risk.RiskRules: 이름/href)에 걸리는 경우
 ('Cancel' → 'Cancel order' 같은 위험한 닮은꼴). 입력 크기 상한: 요소 MAX_ELEMENTS개, 이름 MAX_NAME자.
@@ -21,8 +23,9 @@ from urllib.parse import urlparse
 
 from axis.build._paths import models as M
 from axis.build.risk import RiskRules
+from axis.serve.steps import unknown_submit
 
-ACCEPT, MARGIN, MIN_NAME = 0.6, 0.05, 0.5
+ACCEPT, MARGIN, MIN_NAME = 0.7, 0.05, 0.75
 MAX_ELEMENTS, MAX_NAME = 3000, 200
 
 
@@ -106,7 +109,7 @@ def verify(gv: M.GraphVersion, action_id: str, elements: list[dict]) -> dict:
     base = {"action_id": action_id, "candidates": top}
     if a.risk.irreversible == "yes":
         return {**base, "verdict": "lost", "reason": "irreversible action: no fuzzy alternative", "element": None}
-    if a.dst_unknown_reason in ("not_executed_risky", "post_navigation"):     # rev3: POST 이동도 빌더가 막은 행동
+    if a.dst_unknown_reason in ("not_executed_risky", "post_navigation") or unknown_submit(a):   # rev3 POST 이동, 결과 모르는 폼 제출
         return {**base, "verdict": "lost", "reason": "builder skipped this action as risky: no fuzzy alternative",
                 "element": None}
     if a.param_slot and a.param_slot.source == "collection_item":
