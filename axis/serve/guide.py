@@ -9,7 +9,8 @@ POST /session/pick      {token, pos, action_id, name}               -> 목록에
 POST /session/event     {token, step, note?}                        -> StepEvent 한 줄 (예전 /event와 같음)
 POST /session/end       {token, event?: {step, note}}               -> (기록하고) 세션 지움
 view = {session_id, phase(preview|guide|confirm|lost|done), pos, n, rev, plan(locator 없음), step(지금 단계, phase가
-guide일 때만 locator), picked, entry_url, nonce(phase confirm일 때만), nonce_ttl_s}
+guide일 때만 locator), picked, entry_url, nonce(phase confirm일 때만), nonce_ttl_s,
+slot_list(phase confirm이고 묶음 슬롯 단계일 때만: 이름 없는 목록 locator, 항목을 먼저 고르고 확인 창)}
 """
 from __future__ import annotations
 

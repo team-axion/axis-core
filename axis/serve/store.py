@@ -20,7 +20,7 @@ from axis.label.heuristic import short_title
 from axis.serve.search import (BASE, BM25, LexConfig, LLMStats, SearchConfig, parse_rerank, parse_rewrite,
                                rerank_messages, rewrite_messages)
 from axis.serve.hover import annotate_hover
-from axis.serve.steps import mark_commit_looking, step_payload
+from axis.serve.steps import mark_commit_looking, mark_final_risk, step_payload
 
 log = logging.getLogger("axis.serve")
 
@@ -462,19 +462,38 @@ def graph_list(sm: SiteMap, best: dict, n_states: int, cap: int) -> list[dict]:
     return [{**_cand(sm, gs, ga, 0.0, first[(gs, ga)]), "tag": _tag(sm, ga)} for gs, ga in order[:cap]]
 
 
+def lexical_gate(sm: SiteMap, query: str) -> bool:
+    """(c) 어휘 관문(사전 등록, docs/decisions-log.md): 요청의 낱말 토큰(w:, 어미 뗀 단어)이 지도 문서(라벨/제목/행동 이름) 어느 것과도
+    안 겹치면 True. 교차 언어 예외: 요청 글자(한글/라틴)가 지도 문서에 아예 없는 글자면 False(LLM에 맡김).
+    호출하는 쪽은 MIN_SCORE를 넘는 목표가 없을 때만 부른다."""
+    from axis.serve.search import tokenize
+    if "vocab" not in sm.cache:
+        sm.cache["vocab"] = {t for d in sm.docs for t in tokenize(d.text, sm.bm25.lex) if t.startswith("w:")}
+        sm.cache["scripts"] = {("ko" if re.search(r"[가-힣]", d.text) else "en") for d in sm.docs}
+    script = "ko" if re.search(r"[가-힣]", query) else "en"
+    if script not in sm.cache["scripts"]:
+        return False
+    words = {t for t in tokenize(query, sm.bm25.lex) if t.startswith("w:")}
+    return not (words & sm.cache["vocab"])
+
+
 def _graph_pick(sm: SiteMap, query: str, lexical: list[dict], best: dict, k: int, cfg: SearchConfig, st: LLMStats, llm) -> list[dict]:
     """LLM 1회: graph_list(상위 화면 + 나가는 행동 + 이웃)에서 하나(0 = 없음). 어휘 결과가 없으면 지도 전체 목록(태그 포함)을 쓴다."""
     from axis.serve.search import graph_messages
     gl = graph_list(sm, best, cfg.graph_states, cfg.graph_cap)
     if not gl:
+        if cfg.graph_gate and lexical_gate(sm, query):
+            st.gated = True
+            return []                     # (c) 어휘 관문: 지도와 겹치는 낱말이 없음 -> LLM 없이 '없음'
         first = _goal_docs(sm)
         gl = [{**_cand(sm, gs, ga, 0.0, d), "tag": _tag(sm, ga)} for (gs, ga), d in list(first.items())[:cfg.graph_cap]]
     if not gl:
         return lexical[:k]
-    pick = _ask(llm, graph_messages(query, gl), lambda t: parse_rerank(t, len(gl)), st, 20)
+    n = len(gl) + (1 if cfg.graph_none_item else 0)
+    pick = _ask(llm, graph_messages(query, gl, cfg.graph_prompt, cfg.graph_none_item), lambda t: parse_rerank(t, n), st, 20)
     if pick is None:
         return lexical[:k]
-    if pick == 0:
+    if pick == 0 or pick > len(gl):       # 0 또는 [없음] 줄
         return []
     g = {**gl[pick - 1], "graph_pick": True}
     rest = [c for c in lexical if goal_key(c["goal"]) != goal_key(g["goal"])]
@@ -513,6 +532,7 @@ def make_plan(sm: SiteMap, src: str, goal: dict, lang: str = "ko") -> Optional[d
     p = plans[0]
     steps = [step_payload(sm, s, i, lang) for i, s in enumerate(p.steps)]
     if steps:
+        mark_final_risk(steps[-1], lang)          # 마지막 단계 행동 risk가 yes/unknown이면 확인 창(이유 상관없이)
         mark_commit_looking(steps[-1], lang)      # 마지막 단계가 로그인/신청/결제류면 확인 창(steps.COMMIT_LOOKING)
     annotate_hover(sm, steps)                     # hover 단계: 부모 클릭 결과, 메뉴 안 열릴 때 바로 가기 주소(위젯 v2)
     return {"src": src, "goal": goal, "cost": p.cost, "ends_irreversible": p.ends_irreversible,

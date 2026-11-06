@@ -58,7 +58,7 @@
       voiceAria: '음성 입력 (준비 중)', find: '찾기', candsH: '이런 일을 찾았어요', previewH: '가는 길 미리보기', start: '안내 시작',
       barAria: 'AXIS 단계 안내', stop: '그만하기', dlgTitle: '되돌릴 수 없는 단계예요', dlgTitleUnk: '결과를 되돌리지 못할 수도 있는 단계예요',
       ack: '되돌릴 수 없다는 걸 이해했어요', ackUnk: '되돌리지 못할 수도 있다는 걸 이해했어요', show: '버튼 위치 보기', cancel: '그만두기',
-      dlgSmall: '위젯은 버튼을 대신 누르지 않아요. 누를지는 직접 정하세요.', dlgNext: ' (다음 단계: {0})',
+      dlgSmall: '위젯은 버튼을 대신 누르지 않아요. 누를지는 직접 정하세요.', dlgNext: ' (다음 단계: {0})', dlgPicked: '고른 항목: {0}. ',
       timeout: '응답 시간 초과', noServer: '서버와 연결이 안 돼요: {0}', expired: '안내 세션이 끝났어요. 다시 물어봐 주세요.',
       lostNone: '지도에 없는 화면이에요. 여기서 다시 찾거나 시작 화면으로 가세요.',
       lostDiff: '예상한 화면과 많이 달라요. 여기서 다시 찾거나 시작 화면으로 가세요.',
@@ -114,7 +114,7 @@
       barAria: 'AXIS step guide', stop: 'Stop', dlgTitle: 'This step cannot be undone',
       dlgTitleUnk: 'The result of this step may not be reversible', ack: 'I understand this cannot be undone', ackUnk: 'I understand this may not be reversible',
       show: 'Show me the button', cancel: 'Cancel',
-      dlgSmall: 'The guide never presses buttons for you. You decide whether to press it.', dlgNext: ' (next step: {0})',
+      dlgSmall: 'The guide never presses buttons for you. You decide whether to press it.', dlgNext: ' (next step: {0})', dlgPicked: 'Item you picked: {0}. ',
       timeout: 'Request timed out', noServer: 'Cannot reach the server: {0}', expired: 'The guide session ended. Please ask again.',
       lostNone: 'This page is not on the map. Search again from here or go to the start page.',
       lostDiff: 'This page looks very different from what was expected. Search again from here or go to the start page.',
@@ -237,7 +237,7 @@
   function fresh() {
     return { phase: 'closed', query: '', token: null, sid: null, result: null, plan: null, pos: 0, rev: 0, step: null,
       picked: {}, nonce: null, filledNow: null, tier: null, msg: '', lastDid: null, lat: {}, entryUrl: null,
-      nextStep: null, prevStep: null, stuck: false, showRoute: false };
+      nextStep: null, prevStep: null, stuck: false, showRoute: false, slotList: null, pickConfirm: false };
   }
   function save() { if (S.token) store.set(KEY, S.token).catch(noop); }
   function forget() { store.remove(KEY).catch(noop); }
@@ -248,6 +248,7 @@
     S.rev = v.rev; S.plan = v.plan; S.pos = v.pos; S.step = v.step; S.nonce = v.nonce || null;
     S.nextStep = v.next_step || null;   // 호버 단계일 때만: 펼쳐질 메뉴 안 다음 요소(확인 필요한 단계면 locator 없음)
     S.prevStep = v.prev_step || null;   // 메뉴 안 단계일 때만: 앞 호버 단계(부모). 메뉴가 닫혔으면 부모를 다시 가리킴
+    S.slotList = v.slot_list || null;   // 확인 전 묶음 슬롯 단계: 항목 목록용(이름 없음). 항목을 먼저 고르고 그 항목으로 확인 창
     S.entryUrl = v.entry_url || S.entryUrl;
     S.phase = v.phase === 'preview' ? 'preview' : v.phase;
   }
@@ -285,9 +286,26 @@
     });
     if (loc.css) {
       var byCss = c.filter(function (e) { try { return nodes[e.i].matches(loc.css); } catch (x) { return false; } });
-      if (byCss.length) c = byCss;
+      // 같은 이름 버튼 묶음('Renew' x 3)인데 빌더 묶음 css가 첫 멤버 id(#renew-103) 하나만 가리키는 경우: 같은 이름 형제를 다 넣는다
+      var same = byCss.length === 1 ? c.filter(function (e) { return e.name && e.name === byCss[0].name; }) : [];
+      if (same.length > 1) c = same;
+      else if (byCss.length) c = byCss;
     }
-    return c.filter(function (e) { return e.vis.visible !== false && e.name; });
+    c = c.filter(function (e) { return e.vis.visible !== false && e.name; });
+    // 고르기 목록에 보일 이름. 같은 이름이 여럿이면(행마다 같은 'Renew') 그 줄의 글자로 구분한다(이름만으로는 어느 줄인지 모름)
+    var cnt = {}, seen = {};
+    c.forEach(function (e) { cnt[e.name] = (cnt[e.name] || 0) + 1; });
+    c.forEach(function (e) {
+      var lb = e.name;
+      if (cnt[e.name] > 1) {
+        var n = nodes[e.i], row = n && n.closest && n.closest('li,tr,[role=row],[role=listitem],article,dd,p');
+        var tx = row ? (row.innerText || row.textContent || '').replace(/\s+/g, ' ').trim() : '';
+        lb = tx && tx !== e.name ? tx.slice(0, 80) : e.name;
+      }
+      seen[lb] = (seen[lb] || 0) + 1;
+      e.label = seen[lb] > 1 ? lb + ' (' + seen[lb] + ')' : lb;
+    });
+    return c;
   }
   function inSlotCss(items, loc, nodes) {
     if (!loc.css) return items.length > 0;
@@ -299,7 +317,7 @@
     if (loc.name_match === 'slot') {
       var want = S.picked[step.idx];
       var items = slotItems(loc, o, nodes);
-      var hit = items.filter(function (e) { return e.name === want; })[0];
+      var hit = items.filter(function (e) { return e.label === want; })[0];
       return hit ? { el: nodes[hit.i], result: 'slot_bound', via: 'slot' } : { el: null, result: 'miss', via: 'slot', items: items };
     }
     var r = G.axisObserve.resolve(loc, o);
@@ -646,22 +664,32 @@
     }
     ev.action_id = step.action_id;
     if (S.phase === 'confirm') {
-      clearHl(); render();
+      clearHl();
+      // 되돌릴 수 없는 묶음 슬롯 단계(행마다 'Renew'): 어느 항목인지 먼저 고르고, 확인 창에 그 항목을 보여 준 뒤 테두리
+      // (예전에는 확인 창 -> 항목 고르기 순서라 확인 창이 '목록에서 원하는 항목을 고르세요'만 보여 줬다, docs/graph-select.md §안전)
+      if (S.slotList && !S.picked[step.idx]) {
+        var its = slotItems(S.slotList, sn.obs, sn.nodes);
+        var h1 = step.slot_hint && its.filter(function (e) { return e.label.trim() === step.slot_hint; });
+        if (h1 && h1.length === 1) S.picked[step.idx] = h1[0].label;
+        else if (its.length) { S.phase = 'pick'; S.pickConfirm = true; S.pickItems = its.map(function (e) { return e.label; }).slice(0, 50); }
+      }
+      render();
       if (!alreadyLogged) post(ev, lat, t0, note, 'ok');
       return;
     }
+    S.pickConfirm = false;
     var tg = performance.now();
     if (step.locator && step.locator.name_match === 'slot' && !S.picked[step.idx]) {
       var items = slotItems(step.locator, sn.obs, sn.nodes);
-      var hint = step.slot_hint && items.filter(function (e) { return e.name.trim() === step.slot_hint; });
-      if (hint && hint.length === 1) S.picked[step.idx] = hint[0].name;     // 힌트와 정확히 같은 이름 하나면 그걸로
+      var hint = step.slot_hint && items.filter(function (e) { return e.label.trim() === step.slot_hint; });
+      if (hint && hint.length === 1) S.picked[step.idx] = hint[0].label;     // 힌트와 정확히 같은 이름 하나면 그걸로
       else if (!inSlotCss(items, step.locator, sn.nodes) && canReopen(step)) {
         // 호버 메뉴 안 묶음인데 메뉴가 닫힘(묶음 css에 맞는 보이는 항목 없음 = slotItems가 바깥 링크로 물러난 것): 부모에 다시 올리라고
         reopen(step); render();
         if (!alreadyLogged) post(ev, lat, t0, note, 'ok');
         return;
       } else {
-        clearHl(); S.phase = 'pick'; S.pickItems = items.map(function (e) { return e.name; }).slice(0, 50);
+        clearHl(); S.phase = 'pick'; S.pickItems = items.map(function (e) { return e.label; }).slice(0, 50);
         render();
         if (!alreadyLogged) post(ev, lat, t0, note, 'ok');
         return;
@@ -1256,7 +1284,7 @@
     $('.fab').setAttribute('aria-expanded', String(!$('.panel').hidden));
     $('.fab').hidden = guiding;
     $('.bar').hidden = !guiding;
-    var dlgWasHidden = $('.dialog').hidden, key = S.rev + ':' + S.pos;
+    var dlgWasHidden = $('.dialog').hidden, key = S.rev + ':' + S.pos + ':' + (S.step && S.picked[S.step.idx] || '');
     $('.dialog').hidden = p !== 'confirm';
     host.setAttribute('data-phase', p);
     host.setAttribute('data-pos', String(S.pos));
@@ -1388,8 +1416,10 @@
       (S.pickItems || []).filter(function (n) { return !q || n.toLowerCase().indexOf(q) >= 0; }).forEach(function (n) {
         var b = box.appendChild(el('div', { role: 'listitem' })).appendChild(el('button', { type: 'button', class: 'pick' }, n));
         listen(b, 'click', function () {
-          S.picked[step.idx] = n; S.phase = 'guide'; S.lastDid = null;
+          S.picked[step.idx] = n; S.lastDid = null;
           sapi('/pick', { pos: S.pos, action_id: step.action_id, name: n }).catch(noop);   // 페이지를 옮겨도 기억
+          if (S.pickConfirm) { S.pickConfirm = false; S.phase = 'confirm'; render(); return; }   // 이제 그 항목으로 확인 창
+          S.phase = 'guide';
           var sn = snap(), t0 = performance.now();
           showStep(sn, { tier: S.tier, locate_verdict: 'same', user_did: 'followed' }, {}, t0,
             { plan_step: S.pos, reason: 'pick', decision: 'pick' }, false);
@@ -1404,7 +1434,9 @@
     var step = cur();
     $('#axis-dlg-t').textContent = step.irreversible === 'yes' ? t('dlgTitle') : t('dlgTitleUnk');
     $('.ack-t').textContent = step.irreversible === 'yes' ? t('ack') : t('ackUnk');
-    $('#axis-dlg-d').textContent = (step.hint ? step.hint + '. ' : '') + (step.warning || '') + t('dlgNext', step.text);
+    var pk = S.picked[step.idx];
+    $('#axis-dlg-d').textContent = (pk ? t('dlgPicked', pk) : '') + (step.hint ? step.hint + '. ' : '') + (step.warning || '') +
+      t('dlgNext', step.text);
     var ack = $('.ack'), show = $('.show');
     ack.checked = false; show.disabled = true;
     setTimeout(function () { ack.focus(); }, 0);

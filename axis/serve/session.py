@@ -217,4 +217,9 @@ def view(sessions: Sessions, g: Guide) -> dict:
         out["prev_step"] = public_step(prev, not prev.get("confirm"))
     if phase == "confirm":
         out["nonce"], out["nonce_ttl_s"] = sessions.nonce_for(g)
+        loc = (st or {}).get("locator") or {}
+        if loc.get("name_match") == "slot":
+            # 묶음 슬롯 단계(행마다 같은 'Renew' 버튼): 위젯이 확인 창 전에 '어느 항목인지' 고르게 하려고 목록 locator만 준다.
+            # 이름이 없는 묶음 locator라 고른 항목 없이는 요소 하나를 못 가리킨다. step.locator는 여전히 None(확인 전 테두리 금지)
+            out["slot_list"] = loc
     return out
