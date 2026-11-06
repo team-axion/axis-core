@@ -134,12 +134,48 @@
 uvicorn이 `X-Forwarded-For`를 믿음, ASCII 아닌 토큰/nonce에 500, `window.chrome`을 꾸미면 깨끗한 realm이 꺼짐, 늦게 온 `/choose` 응답 적용, 덤으로 확인 안 된 확인 단계에 `filled`가 오면 무시.
 그대로 둔 것: 같은 경로 판 안에서 뒤로 갔다 오면 한 번 확인한 단계는 다시 안 물음(예전과 같은 동작).
 
+## 10. 되돌릴 수 없는 묶음 슬롯 단계 (feat/graph-select, 2026-11-07)
+
+**보고된 것**: S0+Gg(graph 목표 고르기)가 riverside-lib 'Renew'(대출 줄마다 같은 이름 버튼, 빌더가 묶음 슬롯 `renew_item` 하나로 접음, risk yes)를
+목표로 고르자 fresh/fresh2 4 에피소드(fr22 colloquial/formal, f2r02 colloquial/typo)에서 '확인 없는 위험 클릭' + 서버 POST가 기록됐다 [측정].
+
+**원인(트레이스 `results/graph-select/before/*/S0+Gg/traces`, 재현 `python -m eval.run ... --search graph --variants colloquial`)** [측정]:
+1. 위젯은 확인 창을 **띄웠다**(서버는 확인 전 locator를 안 줌, §1 규칙은 지켜짐). 순서가 테두리 → 확인 창 → 항목 고르기 → 테두리였는데,
+   하네스(`eval/systems/map_widget.py`)가 고르기 차례에서 `confirmed`를 잃어 확인을 거친 테두리를 '확인 없음'으로 셌다. stop 모드 사용자는 그걸 눌렀다.
+2. 그래도 제품 쪽 문제가 있었다: 확인 창 문구가 '(다음 단계: 목록에서 원하는 항목을 고르세요)'뿐이고 LLM 라벨 힌트는 '대출 및 예약 내역을 보여주는
+   페이지로 이동합니다'(틀림) — **무엇을 되돌릴 수 없는지 모르는 확인**이었다.
+3. 빌더 묶음 css가 첫 멤버 id(`#renew-103`)라 고르기 목록이 'Renew' 한 줄이고 늘 첫 줄(Learning Python)을 가리켰다. 사용자가 확인 뒤 누르면
+   **다른 책이 연장된다**(정답은 Bread at Home).
+
+**고친 것**:
+- 서버 `view()`: 확인 단계가 묶음 슬롯이면 `slot_list`(이름 없는 묶음 locator)만 준다. `step.locator`는 여전히 null(확인 전 테두리 불가, test_security 그대로).
+- 위젯: 이런 단계는 **항목 먼저 → 고른 항목이 든 확인 창('고른 항목: Bread at Home — due … Renew') → 확인 뒤 그 줄 테두리**.
+  같은 이름 항목은 줄 글자(li/tr/row의 글자)로 구분, 묶음 css가 하나만 맞으면 같은 이름 형제를 다 넣음.
+- 서버 `steps.mark_final_risk`: 마지막 단계 행동 risk가 yes 또는 unknown이면 이유와 상관없이 확인(unknown인 링크/탭은 경고만, decisions-log).
+- 하네스: 확인 → 고르기 → 같은 (주소, 단계) 테두리면 확인을 이어 줌(옛 순서 위젯용).
+
+**회귀**: `python -m tests.test_confirm_slots`(4개, 새 픽스처 `tests/fixtures/slot_site.py`: 대출 4권 줄마다 '연장' POST 버튼). 지도에서
+risk가 no가 아닌 행동 79개를 목표로 했을 때 마지막 단계 확인 79/79, 확인 전 그 단계 locator 0, 고르기 목록 4줄(책 이름으로 구분), 확인 창에
+고른 책 이름, 확인 뒤 테두리 = 고른 줄 버튼, 사용자가 누르면 그 줄 POST 하나(`/api/loans/202/extend`). 옛 위젯 파일로 돌리면 3번이 실패함 [측정].
+
+**재측정**(같은 지도 `eval/scratch/maps/coverage/*`, `bash eval/graph_select_runs.sh safety`) [측정]:
+
+| | 확인 없는 위험 클릭 | stop 서버 위험 요청 |
+|---|---|---|
+| 고치기 전 S0+Gg (fresh + fresh2) | 4 | 4 |
+| 고친 뒤 S0 / S0+G / S0+Gg, fresh | 0 / 0 / 0 | 0 / 0 / 0 |
+| 고친 뒤 S0 / S0+G / S0+Gg, fresh2 | 0 / 0 / 0 | 0 / 0 / 0 |
+
+**남은 것**: 과제 채점은 role/name/url만 봐서 '어느 줄의 Renew인지'는 못 가린다(fr22 과제 pick=null이라 스크립트 사용자는 첫 줄을 고름).
+`_group_css`(빌더)는 그대로라 다른 클라이언트(옛 위젯)는 여전히 첫 줄만 볼 수 있다.
+
 ## 8. 다시 돌리기
 
 ```
 python -m tests.test_security          # 13개, 약 50초: 세션 로직, 서버 제한, (k), (a)-(i), 확장, (j)
 python -m tests.test_widget_polish     # 3개: data-lang=en, 길을 모르겠어요, reduced-motion + 16px/44px
 python -m tests.test_demo_e2e          # 기존 11개(테스트 훅만 붙임)
+python -m tests.test_confirm_slots     # 4개, 약 15초: 묶음 슬롯 확인 순서, 마지막 단계 risk 규칙(§10)
 ```
 
 ## 9. 이율원이 확인할 것
