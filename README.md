@@ -46,6 +46,7 @@ python -m eval.run --systems S0,S1 --split all --final-click --out results/fixtu
 python -m tests.test_eval_smoke                                             # 평가 스모크 5개 (LLM 꺼져 있으면 S1 SKIP)
 bash eval/rq_runs.sh dev|test|rq2|stale|extra && python -m tests.test_rq       # 지도 변형/노이즈/한국어 판 실험 (docs/eval.md §11-14)
 python -m tests.test_review_fixes                                           # 독립 리뷰 1에서 고친 것 회귀 9개, 브라우저 없음 (docs/review-1.md)
+python -m eval.realsite build|run|status ... && python -m tests.test_realsite   # 실사이트 평가(예의 장치 + HAR 오프라인 재생, docs/realsite.md)
 ```
 `observer/test_volatile.py`는 난수 피드를 쓰는 불안정 테스트다(5번 로드 + 임계값 0.8이면 우연히 안정 판정되는 요소가 생김). 임계값/로드 횟수는 빌더에서 실사이트로 정한다.
 
@@ -57,5 +58,6 @@ python -m tests.test_review_fixes                                           # �
 - 있음(2026-11-06): 서버 쪽 안내 세션(되돌릴 수 없는 단계 확인을 서버가 쥠, 확인 전 locator 안 줌), isTrusted, closed shadow root, 요청 제한, ko/en, 엄격한 CSP 대응. 위협 모델/남은 위험 `docs/security.md`
 - 있음(평가, 2026-11-06): 지도 없는 베이스라인(S1) + 평가 하네스. 픽스처 TEST 175 에피소드에서 S0 50% [42, 57] vs S1 74% [67, 80], S0는 LLM 0회·첫 안내 p50 217 ms, S1은 564 ms (`docs/eval.md`)
 - 있음(평가 2차, 2026-11-06): 지도 쪽 개선 변형 — LLM 라벨 + LLM rerank-reject(S0+L+R) TEST 64% [57, 71] vs S1 75% [69, 81](여전히 짐, LLM 라벨 이득 0), RQ2 노이즈(상태 합치기가 가장 해로움, 낡은 지도는 replay 게이트가 3/3 잡음), 3번 반복 결정성(S0·S0+L+R 0, S1 7 에피소드 뒤집힘), 한국어 UI 판 extra split(S1 위험 클릭 1 → 11). `docs/eval.md` §11-15
+- 있음(실사이트, 2026-11-06): 4곳(gov.uk, data.go.kr, 건국대, sauce-demo) 59과제 오프라인 재생 204 에피소드 — S0+L+R 43% vs S1 47%(p = 0.33), 한국어 UI에서는 지도 쪽이 앞섬, 문서 로드 519/800, dmv는 403 정지(`docs/realsite.md`)
 - 없음: 임베딩 검색, 음성 입력
 - 결정 기록: 관측기는 위젯/빌더 공용 JS 하나. 상세는 `schema/schema.md` §9

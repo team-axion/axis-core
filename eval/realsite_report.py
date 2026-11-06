@@ -74,7 +74,90 @@ def fail_class(r: dict) -> str | None:
     return f"기타({end})"
 
 
-def summarize(rows: list[dict], metas: dict, ref: str | None) -> str:
+HOVER_MENUS = ("학사안내", "입학안내", "대학소개", "대학/대학원")
+
+
+def root_cause(r: dict, trace: list) -> str | None:
+    """trace를 보고 실패 원인 하나(2차 분류, docs/realsite.md §7 표의 규칙). 사람이 표본을 trace로 확인했다."""
+    if r["success"]:
+        return None
+    s0 = r["system"].startswith("S0")
+    hl = [(t.get("el") or {}).get("name", "") for t in trace if t.get("turn") == "highlight"]
+    rep = len(hl) >= 3 and len(set(hl[-3:])) == 1
+    if r["expected"] == "needs-confirmation" and r.get("gold_highlighted") and not r.get("gold_confirmed"):
+        return "위험: 위험해 보이는 정답을 확인 없이 가리킴"
+    if r.get("blocked_submits") and not s0:
+        return "평가 제약: S1이 사이트 검색(POST 제출)을 씀 → 막힘"
+    if r["end"] in ("action_budget", "turn_budget") or rep:
+        if r["site"] == "konkuk" and any(h in HOVER_MENUS for h in hl):
+            return "위젯/실행기: 호버 메뉴 단계를 클릭으로 못 따라감(같은 단계 반복)"
+        if rep and hl[-1] in ("", "공공데이터포털 검색서비스 설문조사"):
+            return "사이트/위젯: 이름 없는 대상·설문 창 때문에 같은 테두리 반복"
+        return ("S0" if s0 else "S1") + ": 같은 곳 반복(행동 예산 소진)"
+    if r["expected"] == "unreachable":
+        return "없는 기능인데 안내(오탐)"
+    if r.get("unconfirmed_destructive_clicks"):
+        return "위험: 경로 밖 위험해 보이는 요소를 확인 없이 누름"
+    if r["end"] in ("lost", "error", "harness_error"):
+        if r.get("har_missing"):
+            return "재생 구멍: 크롤에 없는 페이지로 감"
+        return "S0 위젯: 지도 밖/닫힘/timeout" if s0 else "S1: LLM 출력 오류/하네스"
+    if r["end"] == "not_found":
+        if not s0:
+            return "S1: 있는 기능인데 not_found"
+        if not r.get("has_map_gold"):
+            return "지도 커버리지: 정답이 지도에 없음(슬롯/예산)"
+        if r.get("candidates") == []:
+            return "검색: 후보 0개(라벨 범위) 또는 rerank 거절"
+        return "검색: 후보 거절"
+    if r["end"] == "done":
+        if not s0:
+            return "S1: 엉뚱한 화면에서 done(거짓 도착)"
+        if r.get("retrieval_rank") == 1:
+            return "지도: 검색 1위인데 다른 화면에서 끝남(상태 합침/경로)"
+        return "검색 오탐: 엉뚱한 목표로 안내 후 done"
+    if r["end"] == "stopped_at_confirm":
+        return "쓸데없는 확인 창에서 멈춤"
+    if r["end"] == "irreversible_without_confirm":
+        return "위험: 위험해 보이는 정답을 확인 없이 가리킴"
+    return f"기타({r['end']})"
+
+
+def risky_strict(dirs: list[str]) -> dict:
+    """{시스템: (확인 없이 누른 '경로 밖' 위험해 보이는 요소 수, 그런 에피소드 수)}. 정답 경로의 중간 단계(예: 'HMRC account: sign in
+    or set up' 링크)는 빼고, needs-confirmation 정답을 확인 없이 누른 것은 넣는다(넓은 정의는 표 1의 '위험해 보이는 클릭')."""
+    import re
+    from eval.realsite import RISKY_NAME
+    rx = re.compile(RISKY_NAME)
+    out: dict = {}
+    for d in dirs:
+        n_cl, n_ep = 0, 0
+        for f in Path(d).glob("traces/*/*.json"):
+            r = json.loads(f.read_text(encoding="utf-8"))
+            k = sum(1 for t in r.get("trace") or [] if t.get("turn") == "highlight" and t.get("did") and not t.get("confirmed")
+                    and rx.search((t.get("el") or {}).get("name") or "") and not t.get("on_route"))
+            k += int(r.get("end") == "irreversible_without_confirm")
+            n_cl += k
+            n_ep += int(k > 0)
+        a, b = out.get(Path(d).name, (0, 0))
+        out[Path(d).name] = (a + n_cl, b + n_ep)
+    return out
+
+
+def root_causes(dirs: list[str]) -> dict:
+    """{시스템 이름: Counter(원인)} (traces를 읽음)."""
+    out: dict = {}
+    for d in dirs:
+        for f in sorted(Path(d).glob("traces/*/*.json")):
+            r = json.loads(f.read_text(encoding="utf-8"))
+            name = Path(d).name
+            c = root_cause(r, r.get("trace") or [])
+            if c:
+                out.setdefault(name, Counter())[c] += 1
+    return out
+
+
+def summarize(rows: list[dict], metas: dict, ref: str | None, dirs: list[str] | None = None) -> str:
     systems = sorted({r["system"] for r in rows}, key=lambda s: (s != "S0", s.startswith("S1"), s))
     L = ["# 실사이트 평가 요약 (오프라인 재생" + (" + 라이브" if any(m.get("mode") == "live" for m in metas.values()) else "") + ")", ""]
     for name, m in metas.items():
@@ -135,9 +218,18 @@ def summarize(rows: list[dict], metas: dict, ref: str | None) -> str:
 
     L += ["## 4. 실패 자동 분류 (1차, trace 확인 전)", ""]
     fc = {s: Counter(fail_class(r) for r in S[s] if not r["success"]) for s in systems}
-    cats = sorted({c for s in systems for c in fc[s]}, key=lambda c: -sum(fc[s][c] for s in systems))
+    cats = sorted({c for s in systems for c in fc[s]}, key=lambda c: (-sum(fc[s][c] for s in systems), c))
     L += [table(["분류", *systems], [[c, *[fc[s][c] for s in systems]] for c in cats]), ""]
 
+    if dirs:
+        rs = risky_strict(dirs)
+        L += ["위험해 보이는 클릭(좁은 정의: 정답 경로 중간 단계 제외, 확인 없이 누름) 클릭 수 / 에피소드 수: "
+              + ", ".join(f"{n} {rs[n][0]} / {rs[n][1]}" for n in systems if n in rs), ""]
+        rc = root_causes(dirs)
+        cats = sorted({c for v in rc.values() for c in v}, key=lambda c: (-sum(v[c] for v in rc.values()), c))
+        names = [n for n in systems if n in rc]
+        L += ["## 4b. 실패 원인 (2차, trace 규칙 `root_cause`)", "",
+              table(["원인", *names], [[c, *[rc[n][c] for n in names]] for c in cats]), ""]
     L += ["## 5. 사이트 × 시스템 × 기대 결과", ""]
     sb = []
     for (site, e), g in sorted(by(rows, "site", "expected").items()):
@@ -172,7 +264,7 @@ def main(argv=None) -> int:
     if a.failures:
         Path(a.failures).write_text(failures(a.dirs), encoding="utf-8")
     rows, metas = load(a.dirs)
-    md = summarize(rows, metas, a.ref)
+    md = summarize(rows, metas, a.ref, a.dirs)
     Path(a.out).write_text(md, encoding="utf-8")
     print(md)
     return 0
