@@ -674,6 +674,9 @@ class Explorer:
         if node.gate in ("auth", "pay"):
             # v0.2 경계: 로그인/결제 화면은 더 안 펼친다(입력칸/버튼/링크 행동 없음, 자격 증명은 절대 안 다룸)
             self.c["boundary_states_not_expanded"] += 1
+            for e in node.snap.elements:     # 안 펼쳐도 링크 주소는 본 사실 → URL 템플릿 계산에는 넣음(/account/login·register → /account/*)
+                if e.get("href") and node.stab.decision.get(ekey(e), "concrete") == "concrete":
+                    self.tm.add(e["href"])
             self.log(f"  | boundary {node.key[0]} gate={node.gate} ({node.gate_why[:60]}): not expanded")
             return
         if click_ok and self.cfg.hover:     # 호버는 상태 예산의 1/3까지만 (호버 상태 열기가 클릭을 굶기지 않게, konkuk 실측)
