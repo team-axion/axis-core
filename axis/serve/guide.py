@@ -208,6 +208,8 @@ def router(sites: dict, events, sessions: Sessions, run_plan: Callable, log_even
                 g.phase, kind, g.looped = "lost", "loop", True
             else:
                 g.pos, g.phase = d["pos"], "guide"
+            if kind != "stay":                         # '그대로'는 연속일 때만 셈(폼 다시 제출, 느린 이동 뒤 정상 진행)
+                g.stuck.clear()
             return {**view(sessions, g), **out, "decision": kind,
                     "latency_ms": {"locate_ms": locate_ms, "total_ms": ms(t)}, "llm_calls": 0}
 
