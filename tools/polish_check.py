@@ -12,12 +12,18 @@
 - cmd: LaTeX 명령 이름(\\textbf, \\judg, \\infer, \\todo ...),  id: 라틴 문자 토큰(코드 식별자, 영어 이름, 약어)
 - count: 한글 수량 표현(세 가지, 두 번, 한 번 ...)
 build.py는 문자열 상수만 비교하고, 문자열을 지운 AST(코드 구조)가 같아야 한다(배치/좌표/색은 못 바꿈).
+
+일부러 바꾼 토큰(슬라이드에 S0/S1 뜻 풀기, 본문 \\textbf 빼기 등)은 --expect JSON에 적는다:
+    {"base": "<커밋>", "files": {"report/main.tex": {"cmd": {"textbf": -9}, "why": "..."}}}
+값은 (after - before) 개수 차이이고, 실제 차이가 적힌 것과 정확히 같아야 통과한다. base 커밋이 --base와 다르면 안 쓴다.
+num, ph, nm, cite, ref는 --expect로도 못 바꾼다(숫자와 키는 언제나 그대로).
 """
 from __future__ import annotations
 
 import argparse
 import ast
 import difflib
+import json
 import re
 import subprocess
 import sys
@@ -71,7 +77,11 @@ def py_strings(src: str) -> tuple[str, str]:
     return "\n".join(strs), ast.dump(tree, include_attributes=False)
 
 
-def compare(name: str, before: str, after: str) -> list[str]:
+STRICT = ("num", "ph", "nm", "cite", "ref")
+
+
+def compare(name: str, before: str, after: str, expect: dict | None = None) -> list[str]:
+    expect = expect or {}
     problems = []
     if name.endswith(".py"):
         before, code_b = py_strings(before)
@@ -80,9 +90,14 @@ def compare(name: str, before: str, after: str) -> list[str]:
             problems.append("코드 구조(문자열 밖)가 바뀜: build.py는 문자열만 고칠 것")
     tb, ta = tokens(before), tokens(after)
     for kind in ("num", "ph", "nm", "cite", "ref", "cmd", "id", "count"):
-        lost, new = tb[kind] - ta[kind], ta[kind] - tb[kind]
-        if lost or new:
-            problems.append(f"{kind}: 사라짐 {dict(lost)} / 새로 생김 {dict(new)}")
+        delta = {k: ta[kind][k] - tb[kind][k] for k in set(tb[kind]) | set(ta[kind]) if ta[kind][k] != tb[kind][k]}
+        want = {} if kind in STRICT else expect.get(kind, {})
+        if delta != want:
+            lost, new = tb[kind] - ta[kind], ta[kind] - tb[kind]
+            msg = f"{kind}: 사라짐 {dict(lost)} / 새로 생김 {dict(new)}"
+            if want:
+                msg += f" (--expect에 적힌 차이 {want}와 다름)"
+            problems.append(msg)
     # 자리표시 순서: 개수가 같아도 순서가 바뀌면 문장 속 숫자 짝이 바뀌었을 수 있음(같은 줄 안에서만 바꿨는지 확인용)
     for kind, rx in (("ph", PH), ("nm", NM)):
         ob, oa = rx.findall(before), rx.findall(after)
@@ -106,15 +121,24 @@ def main() -> int:
     ap.add_argument("--base", default="main", help="비교 기준 git 리비전 (기본 main)")
     ap.add_argument("--before")
     ap.add_argument("--after")
+    ap.add_argument("--expect", help="일부러 바꾼 토큰 차이 JSON (모듈 설명 참고)")
     ap.add_argument("files", nargs="*", help=f"저장소 기준 경로 (기본 {' '.join(FILES)})")
     a = ap.parse_args()
     if a.before or a.after:
         pairs = [(a.after, Path(a.before).read_text(encoding="utf-8"), Path(a.after).read_text(encoding="utf-8"))]
     else:
         pairs = [(rel, git_show(a.base, rel), (ROOT / rel).read_text(encoding="utf-8")) for rel in (a.files or FILES)]
+    expect = {}
+    if a.expect:
+        spec = json.loads(Path(a.expect).read_text(encoding="utf-8"))
+        rev = lambda r: subprocess.run(["git", "rev-parse", r], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+        if a.before or rev(spec["base"]) == rev(a.base):
+            expect = spec["files"]
+        else:
+            print(f"--expect의 base {spec['base']}가 --base {a.base}와 달라 무시함")
     bad = 0
     for name, before, after in pairs:
-        probs = compare(name, before, after)
+        probs = compare(name, before, after, expect.get(name))
         t = tokens(py_strings(after)[0] if name.endswith(".py") else after)
         counts = " ".join(f"{k}={sum(v.values())}" for k, v in t.items())
         status = "OK  " if not probs else "FAIL"
