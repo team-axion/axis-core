@@ -34,6 +34,7 @@ DROP_HEADERS = {"content-encoding", "content-length", "transfer-encoding"}
 SKIP_TYPES = {"image", "media", "font"}
 BLOCKED_SUBMIT = (b"<!doctype html><html lang=en><head><title>Blocked: form submission (evaluation)</title></head>"
                   b"<body><main><h1>Form submission blocked</h1></main></body></html>")
+BLOCKED_NAV = b"<!doctype html><html lang=en><head><title>Blocked navigation (evaluation)</title></head><body><main><h1>Blocked: {why}</h1></main></body></html>"
 NOT_RECORDED = b"<!doctype html><html lang=en><head><title>Not recorded (offline replay)</title></head><body><main><h1>Not recorded</h1></main></body></html>"
 
 
@@ -300,6 +301,10 @@ def attach_sync(ctx, g: Guard):
     def route(r):
         act, arg = g.decide(r.request, standalone=True)
         if act == "abort":
+            if r.request.resource_type == "document" and _top(r.request):
+                # 막은 최상위 이동(다른 사이트 링크, robots, 상한, 정지)은 로컬 빈 페이지로(사이트에 안 보냄, chrome-error에서 탭이 죽는 것 방지)
+                body = BLOCKED_NAV.replace(b"{why}", str(arg).encode()[:60])
+                return r.fulfill(status=200, headers={"content-type": "text/html; charset=utf-8"}, body=body)
             return r.abort()
         if act == "fulfill":
             st, hd, body = arg

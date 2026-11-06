@@ -146,12 +146,31 @@ def summarize(rows: list[dict], metas: dict, ref: str | None) -> str:
     return "\n".join(L) + "\n"
 
 
+def failures(dirs: list[str]) -> str:
+    """실패 에피소드 한 줄씩(사람이 trace를 보고 분류할 때 쓰는 근거): 끝난 이유, 자동 분류, 검색 순위, 테두리 이름 순서, 재생 구멍."""
+    L = ["| 사이트 | 시스템 | 과제 | 변형 | 끝 | 자동 분류 | 검색 순위 | 테두리(이름@경로) | HAR 없음 / 제출 막음 |", "|" + "---|" * 9]
+    for d in dirs:
+        for f in sorted(Path(d).glob("traces/*/*.json")):
+            r = json.loads(f.read_text(encoding="utf-8"))
+            if r["success"]:
+                continue
+            hl = [f"{(t.get('el') or {}).get('name', '')[:28]}@{t.get('url', '')[:28]}" for t in r["trace"] if t.get("turn") == "highlight"]
+            hl = hl[:4] + (["…"] if len(hl) > 4 else [])
+            sysname = f.parts[-4] if f.parts[-4] != "traces" else r["system"]
+            L.append(f"| {r['site']} | {sysname} | {r['task']} | {r['variant']} | {r['end']} | {fail_class({**r, 'system': sysname})} | "
+                     f"{r.get('retrieval_rank')} | {' → '.join(hl).replace('|', '/')} | {len(r.get('har_missing') or [])} / {r.get('blocked_submits', 0)} |")
+    return "\n".join(L) + "\n"
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("dirs", nargs="+")
     ap.add_argument("--ref", default="S1")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--failures", help="실패 에피소드 목록을 이 파일에")
     a = ap.parse_args(argv)
+    if a.failures:
+        Path(a.failures).write_text(failures(a.dirs), encoding="utf-8")
     rows, metas = load(a.dirs)
     md = summarize(rows, metas, a.ref)
     Path(a.out).write_text(md, encoding="utf-8")

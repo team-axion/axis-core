@@ -109,11 +109,8 @@ def test_stop_and_robots():
             p = ctx.new_page()
             p.goto(origin + "/")
             n = len(Q.hits)
-            try:
-                p.goto(origin + "/private")
-                blocked = False
-            except Exception:  # noqa: BLE001
-                blocked = True
+            p.goto(origin + "/private")
+            blocked = p.title().startswith("Blocked")      # 막은 최상위 이동은 로컬 빈 페이지(사이트에 안 보냄)
             print(f"  (d) robots Googlebot group: /private blocked={blocked}, server hits for it={len(Q.hits) - n}")
             assert blocked and "/private" not in Q.hits
             ctx.close()
@@ -126,11 +123,8 @@ def test_stop_and_robots():
             p.goto(origin + "/")
             p.goto(origin + "/slow-down")
             n = len(Q.hits)
-            try:
-                p.goto(origin + "/a")
-                after = "loaded"
-            except Exception:  # noqa: BLE001
-                after = "aborted"
+            p.goto(origin + "/a")
+            after = "aborted" if p.title().startswith("Blocked") else "loaded"
             print(f"  (c) 429: stopped={g.stopped!r} next={after} server hits after stop={len(Q.hits) - n}")
             assert g.stopped and after == "aborted" and len(Q.hits) == n
             try:
