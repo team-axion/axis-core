@@ -407,6 +407,13 @@ def test_server_parts():
     loc = locate(sm, snap)
     out["locate_ignored"] = loc.get("ignored_overlays")
     assert loc["state_id"] and gv.states[loc["state_id"]].url_template == "/furniture" and out["locate_ignored"] == ["dialog:고객 만족도 설문"], loc
+    # 반대: 지도는 창이 뜬 화면만 아는데(data.go.kr 설문) 사용자가 닫음 -> 그 창을 넣어 맞춤
+    dg = load_site(ROOT / "maps" / "datago")
+    home = next(s for s in dg.gv.state_list if s.ui.overlays and s.url_template == "/")
+    ui_closed = {**home.ui.model_dump(mode="json"), "overlays": []}
+    loc2 = locate(dg, {"url": "/", "ui": ui_closed, "signature": home.signature.model_dump(mode="json")})
+    out["missing"] = loc2.get("missing_overlays")
+    assert loc2["state_id"] == home.state_id and out["missing"] == list(home.ui.overlays), loc2
     # 다음 단계 locator는 확인이 필요 없을 때만
     nxt = {"locator": {"name": "x"}, "confirm": True}
     assert public_step(nxt, not nxt["confirm"])["locator"] is None

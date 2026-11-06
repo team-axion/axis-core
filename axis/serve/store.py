@@ -167,6 +167,21 @@ def locate(sm: SiteMap, snapshot: dict, expected: Optional[str] = None) -> dict:
         if ignored:
             ui = M.UIState(overlays=[o for o in ui.overlays if o in known], expanded=ui.expanded, selected=ui.selected, current=ui.current)
             cands = M.where_am_i(sm.gv, path, ui, sig)
+    missing = []
+    if not cands:
+        # 반대 경우: 지도를 만들 때 떠 있던 창(data.go.kr 설문 - 지도의 첫 화면이 '설문 창이 뜬 홈'뿐)을 사용자가 닫음.
+        # 이 주소의 지도 화면이 가진 창 묶음을 하나씩 넣어 다시 맞춘다(창 하나 차이만, 처음 맞는 것)
+        tried = set()
+        for st in sm.gv.state_list:
+            extra = tuple(o for o in st.ui.overlays if o not in ui.overlays)
+            if not extra or extra in tried or not M.url_matches(path, st.url_template):
+                continue
+            tried.add(extra)
+            ui2 = M.UIState(overlays=list(ui.overlays) + list(extra), expanded=ui.expanded, selected=ui.selected, current=ui.current)
+            cands = M.where_am_i(sm.gv, path, ui2, sig)
+            if cands:
+                missing = list(extra)
+                break
     pick = cands[0] if cands else None
     if expected and pick:   # 기대 상태는 최고 후보와 판정 등급이 같을 때만 우선(uncertain 기대 < same 다른 상태)
         for sid, cmp in cands:
@@ -180,7 +195,7 @@ def locate(sm: SiteMap, snapshot: dict, expected: Optional[str] = None) -> dict:
     return {"state_id": sid, "verdict": cmp.verdict, "score": cmp.score, "tier": TIER[cmp.verdict], "by": cmp.by,
             "path": path, "on_expected": sid == expected, "title": sm.gv.states[sid].title,
             "candidates": [{"state_id": s, "verdict": c.verdict, "score": c.score} for s, c in cands[:5]],
-            **({"ignored_overlays": ignored} if ignored and cands else {})}
+            **({"ignored_overlays": ignored} if ignored and cands else {}), **({"missing_overlays": missing} if missing else {})}
 
 
 # ───────────── 검색 + 경로 ─────────────
