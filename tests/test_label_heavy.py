@@ -115,8 +115,32 @@ def test_heavy_live_one_state():
     print(f"PASS test_heavy_live_one_state (labels {len(labels)})")
 
 
+def test_search_options():
+    """labeler-v1 검색 옵션: 기본값은 예전 그대로, 다필드/negative 거절/rerank-v1 문구가 동작."""
+    from axis.serve.search import SearchConfig, rerank_messages
+    assert SearchConfig().describe() == {"lex": "base", "rewrite": None, "rerank": False, "rerank_reject": False, "llm": False}
+    gv = M.load_version(MINI)
+    lab = [lb for lb in gv.labels if lb.label_set == "ls-manual-ko-v0"]
+    sid = next(s.state_id for s in gv.state_list if s.url_template == "/settings")
+    meta = M.LabelSetMeta(label_set="ls-t", producer="llm", created_at=M.utcnow())
+    extra = [H._lb("ls-t", sid, "이메일 주소 바꾸기", "request"), H._lb("ls-t", sid, "비밀번호 재설정", None, kind="negative")]
+    gv2 = dataclasses.replace(gv, labels=lab + extra, label_sets={**{"ls-manual-ko-v0": gv.label_sets["ls-manual-ko-v0"]}, "ls-t": meta})
+    sm = store.site_from_gv("mini-admin", gv2)
+    assert sm.negs == {sid: ["비밀번호 재설정"]}
+    base = store.search_goals(sm, "이메일 주소 바꾸기")
+    mf = store.search_goals(sm, "이메일 주소 바꾸기", cfg=SearchConfig(fields="mf-sum"))
+    assert base and mf and mf[0]["goal"]["state_id"] == sid
+    assert store.search_goals(sm, "비밀번호 재설정")            # 어휘로는 Settings 쪽 후보가 나옴('설정' bigram)
+    got = store.search_goals(sm, "비밀번호 재설정", cfg=SearchConfig(neg_reject=True))
+    assert all(store._cand_state(sm, c) != sid for c in got), got   # negative가 더 맞으면 그 화면 후보를 뺌
+    msgs = rerank_messages("q", [{"text": "t", "state_title": "S", "matched": "m"}], "rerank-v1", [["비밀번호 재설정"]])
+    assert "이 화면에 없는 것: 비밀번호 재설정" in msgs[1]["content"] and "이 화면에 없는 것" in msgs[0]["content"]
+    print("PASS test_search_options")
+
+
 if __name__ == "__main__":
     test_extract_scrubs()
     test_facts_roundtrip_and_validate()
     test_heavy_fake_llm()
+    test_search_options()
     test_heavy_live_one_state()

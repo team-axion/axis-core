@@ -95,6 +95,7 @@ SEARCHES = {
     "mf-max": SearchConfig(fields="mf-max"),
     "neg": SearchConfig(neg_reject=True),
 }
+DENSE_MINS = {"minilm": (0.5, 0.6, 0.7), "e5-large": (0.8, 0.83, 0.86)}
 LLM_SEARCHES = {
     "rerank-reject": dict(rerank=True, rerank_reject=True),
     "rerank-reject-v1": dict(rerank=True, rerank_reject=True, rerank_prompt="rerank-v1"),
@@ -138,7 +139,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--sets", default="dev,heldout")
     ap.add_argument("--no-llm", action="store_true", help="LLM 검색 설정(rerank/global) 건너뜀")
-    ap.add_argument("--dense", default="minilm", help="임베딩 모델(쉼표, '' = 끔): minilm, e5-large")
+    ap.add_argument("--dense", default="minilm,e5-large", help="임베딩 모델(쉼표, '' = 끔): minilm, e5-large")
     a = ap.parse_args(argv)
     up = available()
     print("LLM 서버:", "켜짐" if up else "꺼짐(캐시만)")
@@ -149,9 +150,10 @@ def main(argv=None) -> int:
     rows_by: dict[tuple, list] = {}
     searches = dict(SEARCHES)
     for dn in [x for x in a.dense.split(",") if x]:
-        searches[f"dense-{dn}"] = SearchConfig(dense=dn)
-        searches[f"hybrid-{dn}"] = SearchConfig(dense=dn, hybrid=True)
-        searches[f"hybrid-{dn}+mf-sum"] = SearchConfig(dense=dn, hybrid=True, fields="mf-sum")
+        for th in DENSE_MINS[dn]:      # 코사인 문턱: dev에서 고름(부정 오탐이 base보다 크지 않은 것 중 top1 최대, decisions-log)
+            searches[f"dense-{dn}@{th}"] = SearchConfig(dense=dn, dense_min=th)
+            searches[f"hybrid-{dn}@{th}"] = SearchConfig(dense=dn, dense_min=th, hybrid=True)
+            searches[f"hybrid-{dn}@{th}+mf-sum"] = SearchConfig(dense=dn, dense_min=th, hybrid=True, fields="mf-sum")
     if not a.no_llm:
         for n, kw in LLM_SEARCHES.items():
             searches[n] = SearchConfig(**kw, cache_dir=str(CACHE / "search"), llm_timeout=60)
@@ -167,7 +169,7 @@ def main(argv=None) -> int:
             qs = load_qs(which, site, gv)
             for n, sm in sms.items():
                 rows_by.setdefault((which, n, "base"), []).extend(r | {"site": site} for r in evaluate(sm, qs, SearchConfig()))
-            for n in ("heur+heavy", "heur+llm-v0", "heavy", "llm-v0", "heur+manual"):
+            for n in ("heur+heavy", "heur+llm-v0", "heur+manual"):
                 if n not in sms:
                     continue
                 for sn, cfg in searches.items():
