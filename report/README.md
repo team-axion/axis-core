@@ -35,7 +35,7 @@ xelatex main && bibtex main && xelatex main && xelatex main          # -> main.p
 - 본문 결과 숫자는 `\nm{키}`로만 쓴다(2026-11-06 feat/wave3b-numbers). 키와 출처는 `results/numbers.json`, `python -m tests.test_numbers`가 초록과 결과~한계 구간(`% numbers:check-begin/end`)에 손으로 적은 숫자가 있으면 실패한다. 헤드라인은 fresh held-out(`fresh.*`), TEST 절은 `oldtest.*`, 실사이트는 `realsite.*`.
 - gov.uk 쇼케이스(eval.md §6.2)는 robots 해석기 사고 전 실행이라 숫자를 안 썼다(본문 [TODO]).
 - 2026-11-06 숫자 감사(feat/numcheck): 본문/표 숫자를 `docs/*`와 `results/`에 다시 맞춤. 표 8개는 `make_tables.py`로 다시 만들어 바이트 단위로 같았다(안전 표 캡션만 고침). 고친 것은 `docs/decisions-log.md` 2026-11-06 feat/numcheck.
-- 주장 태그: 본문의 작은 회색 [판단]/[추론]은 `\showtagsfalse` 한 줄로 끈다.
+- 주장 태그: 본문의 [판단]/[추론](`\judg`/`\infer`)은 제출본에서 꺼져 있다(`\showtagsfalse`, 2026-11-06 feat/polish-v2). 태그가 붙은 문장도 "본다", "추정한다"처럼 확신 정도를 본문 말로 적는다. 초안 검토 때만 `\showtagstrue`로 켠다.
 
 ## 팀이 채울 것 ([TODO], PDF에서 빨간 글자)
 
