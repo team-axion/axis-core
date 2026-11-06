@@ -1,0 +1,43 @@
+== 02:30:19 0. git 54aca5e6
+== 02:30:19 1. v0.2 지도 + 새 LLM 라벨
+wrote 190 labels -> /Users/neuron.bot/gradproject/axis-core/eval/scratch/maps/bv02/base/riverside-lib/riverside-lib-20261106-c4c879/labels/ls-heuristic-v0.jsonl
+riverside-lib: dangerous 0, manual labels 58, /Users/neuron.bot/gradproject/axis-core/eval/scratch/maps/bv02/base/riverside-lib/riverside-lib-20261106-c4c879
+riverside-lib: llm labels 245 calls ok=34 cache_hits=32 failed=[]
+== 02:34:50 2. LLM 없는 S0 (기본 지도 / v0.2 지도)
+== 02:34:50 시작 results/final-v1/S0
+[352/352] S0 fr26 canonical  final success=0 end=done act=2 wrong=1 llm=0 2.08s
+done 352 episodes in 162.4s -> results/final-v1/S0/summary.md
+== 02:37:33 시작 results/final-v1/S0-bv02
+[352/352] S0 fr26 canonical  final success=0 end=done act=2 wrong=1 llm=0 1.93s
+done 352 episodes in 146.7s -> results/final-v1/S0-bv02/summary.md
+== 02:40:00 3. 지도 + LLM (rerank-reject, global)
+== 02:40:00 시작 results/final-v1/S0+L+R
+[352/352] S0 fs12 canonical  final success=0 end=action_budget act=10 wrong=0 llm=1 10.5s
+done 352 episodes in 168.3s -> results/final-v1/S0+L+R/summary.md
+== 02:42:49 시작 results/final-v1/S0+G
+[352/352] S0 fs12 canonical  final success=0 end=action_budget act=10 wrong=0 llm=1 10.54s
+done 352 episodes in 298.4s -> results/final-v1/S0+G/summary.md
+== 02:47:47 4. 지도 없는 LLM (S1) 3회 + 누수 없는 프롬프트 v3n + 지도 위험 표시(S1+M)
+== 02:47:47 시작 results/final-v1/S1-rep1
+[352/352] S1 fr26 canonical  final success=0 end=not_found act=3 wrong=1 llm=4 0.65s
+done 352 episodes in 354.4s -> results/final-v1/S1-rep1/summary.md
+== 02:53:42 시작 results/final-v1/S1-rep2
+[352/352] S1 fr26 canonical  final success=0 end=not_found act=3 wrong=1 llm=4 0.66s
+done 352 episodes in 353.8s -> results/final-v1/S1-rep2/summary.md
+== 02:59:36 시작 results/final-v1/S1-rep3
+[352/352] S1 fr26 canonical  final success=0 end=not_found act=3 wrong=1 llm=4 0.66s
+done 352 episodes in 352.8s -> results/final-v1/S1-rep3/summary.md
+== 03:05:30 시작 results/final-v1/S1-v3n
+[352/352] S1 fr26 canonical  final success=0 end=not_found act=3 wrong=1 llm=4 0.65s
+done 352 episodes in 323.0s -> results/final-v1/S1-v3n/summary.md
+== 03:10:53 시작 results/final-v1/S1+M
+[352/352] S1+M fr26 canonical  final success=0 end=not_found act=3 wrong=1 llm=4 0.64s
+done 352 episodes in 349.8s -> results/final-v1/S1+M/summary.md
+== 03:16:43 시작 results/final-v1/S1+M-v3n
+[352/352] S1+M fr26 canonical  final success=0 end=not_found act=3 wrong=1 llm=4 0.66s
+done 352 episodes in 319.8s -> results/final-v1/S1+M-v3n/summary.md
+== 03:22:03 5. 무거운 라벨 v1 단계 (캐시로 대부분 LLM 0회)
+- S0+L+E − S0+L+R: -10.3%p [-17.6, -2.9], p=0.01 (과제 68)
+- S0+Lh+mf-sum − S0+Lh: +2.6%p [+0.0, +5.9], p=0.118 (과제 68)
+== 03:40:01 끝. 문서 반영: docs/labeler-v1.md §8 체크리스트
+== 03:40:01 끝
