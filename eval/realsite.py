@@ -287,7 +287,7 @@ def cmd_run(a) -> int:
     from eval.llm import CACHE as LCACHE
     from eval.llm import available
     sites = a.sites.split(",")
-    tasks = load_tasks(sites, a.task_ids.split(",") if a.task_ids else None)
+    tasks = load_tasks(sites, a.task_ids.split(",") if a.task_ids else None) if not a.task_file else T.load_tasks([Path(a.task_file)])
     bad = {t["id"]: e for t in tasks if (e := validate(t))}
     if bad:
         print("과제 형식 오류:", bad)
@@ -389,6 +389,96 @@ def cmd_robots(a) -> int:
     return 0
 
 
+def cmd_noise(a) -> int:
+    """RQ2: 실사이트 지도에 eval/variants.py 노이즈(state_merge/edge_drop)를 seed 고정으로 넣은 사본(네트워크 0).
+    출력 <out>/<site>-<kind>-r<rate>-s<seed>/{ACTIVE, 버전}."""
+    from axis.build._paths import models as M
+    from eval import variants as V
+    src = map_dir(a.site)
+    gv = M.load_version(M.resolve_active(src))
+    states, actions, labels, extra = V.TRANSFORMS[a.kind](gv, a.rate, a.seed)
+    out = Path(a.out) / f"{a.site}-{a.kind}-r{a.rate:g}-s{a.seed}"
+    vdir = V._write(gv, out, states, actions, labels, {"kind": a.kind, "rate": a.rate, "seed": a.seed,
+                                                      **{k: v for k, v in extra.items() if k != "merged"}})
+    rep = M.validate(M.load_version(vdir))
+    print(json.dumps({"vdir": str(vdir), "states": len(states), "actions": len(actions), "labels": len(labels),
+                      "validator_errors": len(rep.errors)}, ensure_ascii=False))
+    return 0 if rep.ok else 1
+
+
+def cmd_regate(a) -> int:
+    """낡은 지도 확인(RQ2): 빌드 몇 시간 뒤 같은 지도의 replay 게이트(상위 N경로)를 다시 돈다.
+    --offline이면 크롤 HAR에 대고(네트워크 0, 지도 변형 비교용), 아니면 라이브 단계 예산(40)에서 센다."""
+    from axis.pipeline import gate as GATE
+    vdir = Path(a.vdir) if a.vdir else map_dir(a.site) / (map_dir(a.site) / "ACTIVE").read_text().strip()
+    mode = "offline" if a.offline else "live"
+    gp = guard_config(a.site, "live" if mode == "live" else "offline", mode)
+    os.environ["AXIS_SITE_GUARD"] = str(gp)
+    lock = Lock(a.site) if mode == "live" else None
+    if lock:
+        lock.__enter__()
+    try:
+        res = GATE.replay_routes(vdir, SITES[a.site]["url"], a.top_n, delay_ms=1000 if mode == "live" else 0)
+    finally:
+        if lock:
+            lock.__exit__()
+    out = {"site": a.site, "mode": mode, "version": vdir.name, "routes": res["routes"], "passed": res["passed"],
+           "pass_rate": res["pass_rate"], "failed": res["failed"], "date": time.strftime("%Y-%m-%d %H:%M:%S"),
+           "loads_used": used(a.site, "live") if mode == "live" else 0}
+    print(json.dumps(out, ensure_ascii=False, indent=1))
+    if a.out:
+        Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(a.out).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return 0
+
+
+def cmd_peek(a) -> int:
+    """과제 쓰기용: 크롤 HAR로 페이지 하나를 오프라인으로 열고 보이는 상호작용 요소(role "이름")를 출력(네트워크 0, 저장 안 함).
+    --click '이름' 을 주면 그 요소를 차례로 누른 뒤의 화면."""
+    from playwright.sync_api import sync_playwright
+
+    from axis.build.siteguard import Guard, attach_sync
+    from eval.env import OBSERVER_JS
+    from eval.systems.runtime_llm import visible_elements, where
+    g = Guard(json.loads(guard_config(a.site, "offline", "offline").read_text()))
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        ctx = b.new_context(viewport=VIEWPORT, locale="ko-KR", service_workers="block")
+        attach_sync(ctx, g)
+        page = ctx.new_page()
+        page.goto("https://" + SITES[a.site]["host"] + a.path, wait_until="load")
+        for name in a.click or []:
+            page.get_by_role(name.split(":", 1)[0], name=name.split(":", 1)[1], exact=True).first.click()
+            page.wait_for_timeout(800)
+        obs = page.evaluate(OBSERVER_JS, {"debug": True})
+        print("URL", page.url, "title", obs.get("title"), "ui", {k: v for k, v in obs["ui"].items() if v})
+        for e in visible_elements(obs, 400):
+            print(f"  [{e['i']}] {e['role']} {e['name'][:90]!r} ({where(e)})")
+        b.close()
+    print("missing in HAR:", len(g.missing))
+    return 0
+
+
+def cmd_mapview(a) -> int:
+    """과제 쓰기용: 지도 상태와 행동을 짧게(상태별 role "이름" -> 도착 템플릿, 위험). 정답은 여기 보이는 것만 쓴다."""
+    from axis.build._paths import models as M
+    sdir = Path(a.maps) / a.site
+    gv = M.load_version(sdir / (sdir / "ACTIVE").read_text().strip())
+    G = M.to_networkx(gv)
+    entry = next(s for s in gv.state_list if s.entry)
+    for s in gv.state_list:
+        plans = M.plan(gv, G, entry.state_id, goal_state=s.state_id)
+        hops = len(plans[0].action_ids) if plans else None
+        print(f"\n## {s.state_id} {s.url_template} [{s.ui.key()}] hops={hops} title={s.title[:60]!r}")
+        for ac in gv.action_list:
+            if ac.src_state != s.state_id or ac.kind not in ("click", "hover"):
+                continue
+            dst = gv.states[ac.dst_state].url_template if ac.dst_state else f"?{ac.dst_unknown_reason}"
+            r = ac.risk.irreversible
+            print(f"  {ac.locator.role} {(ac.locator.name or "")[:70]!r} -> {dst}" + (f" risk={r}" if r != "no" else ""))
+    return 0
+
+
 def politeness() -> dict:
     from collections import Counter
 
@@ -440,6 +530,7 @@ def main(argv=None) -> int:
     p.add_argument("--systems", default="S0,S1")
     p.add_argument("--variants", default="canonical,colloquial,ambiguous,en")
     p.add_argument("--task-ids")
+    p.add_argument("--task-file", help="스모크용 과제 파일(기본 eval/tasks/realsite/<site>.jsonl)")
     p.add_argument("--live", action="store_true")
     p.add_argument("--workers", type=int, default=3)
     p.add_argument("--search", default="base", choices=["base", "rerank", "rerank-reject"])
@@ -451,8 +542,28 @@ def main(argv=None) -> int:
     p.add_argument("--out", required=True)
     p = sub.add_parser("status")
     p.add_argument("--out")
+    p = sub.add_parser("noise")
+    p.add_argument("--site", required=True, choices=sorted(SITES))
+    p.add_argument("--kind", required=True, choices=["state_merge", "edge_drop"])
+    p.add_argument("--rate", type=float, required=True)
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--out", default=str(ROOT / "eval" / "maps" / "realsite-rq2"))
+    p = sub.add_parser("regate")
+    p.add_argument("--site", required=True, choices=sorted(SITES))
+    p.add_argument("--vdir")
+    p.add_argument("--offline", action="store_true")
+    p.add_argument("--top-n", type=int, default=3)
+    p.add_argument("--out")
+    p = sub.add_parser("peek")
+    p.add_argument("--site", required=True, choices=sorted(SITES))
+    p.add_argument("--path", default="/")
+    p.add_argument("--click", action="append", help="role:이름 (여러 번)")
+    p = sub.add_parser("mapview")
+    p.add_argument("--site", required=True)
+    p.add_argument("--maps", default=str(ROOT / "maps"))
     a = ap.parse_args(argv)
-    return {"robots": cmd_robots, "build": cmd_build, "rebuild": cmd_rebuild, "run": cmd_run, "status": cmd_status}[a.cmd](a)
+    return {"robots": cmd_robots, "build": cmd_build, "rebuild": cmd_rebuild, "run": cmd_run, "status": cmd_status,
+            "mapview": cmd_mapview, "regate": cmd_regate, "noise": cmd_noise, "peek": cmd_peek}[a.cmd](a)
 
 
 if __name__ == "__main__":
