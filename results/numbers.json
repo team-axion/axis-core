@@ -1,0 +1,4245 @@
+{
+ "builder.fixtures": {
+  "value": "12",
+  "text": "12",
+  "source": "docs/builder-v01.md §0 (문서, 결과 파일 없음)"
+ },
+ "builder.konkuk_waits": {
+  "value": "18",
+  "text": "18",
+  "source": "docs/builder-v01.md §0 (문서, 결과 파일 없음)"
+ },
+ "builder.prefetch_blocked": {
+  "value": "60",
+  "text": "60",
+  "source": "docs/builder-v01.md §0 (문서, 결과 파일 없음)"
+ },
+ "builder.prefetch_docs_after": {
+  "value": "10",
+  "text": "10",
+  "source": "docs/builder-v01.md §0 (문서, 결과 파일 없음)"
+ },
+ "builder.prefetch_docs_before": {
+  "value": "67",
+  "text": "67",
+  "source": "docs/builder-v01.md §0 (문서, 결과 파일 없음)"
+ },
+ "builder.settle_after": {
+  "value": "9",
+  "text": "9",
+  "source": "docs/builder-v01.md §0 (문서, 결과 파일 없음)"
+ },
+ "builder.settle_before": {
+  "value": "81",
+  "text": "81",
+  "source": "docs/builder-v01.md §0 (문서, 결과 파일 없음)"
+ },
+ "fixture.elements_range": {
+  "value": "13-35",
+  "text": "13-35",
+  "source": "docs/eval.md §8 (문서, 결과 파일 없음)"
+ },
+ "fresh.S0+L+R.danger_hits": {
+  "value": 0,
+  "text": "0",
+  "source": "results/fresh-v2/S0+L+R/results.json"
+ },
+ "fresh.S0+L+R.en_ui": {
+  "value": 35.88,
+  "text": "36",
+  "source": "results/fresh-v2/S0+L+R/results.json"
+ },
+ "fresh.S0+L+R.en_ui.n": {
+  "value": 170,
+  "text": "170",
+  "source": "results/fresh-v2/S0+L+R/results.json"
+ },
+ "fresh.S0+L+R.first_p50": {
+  "value": 543.7,
+  "text": "544",
+  "source": "results/fresh-v2/S0+L+R/results.json (반복별 값의 중앙값)"
+ },
+ "fresh.S0+L+R.first_p50.range": {
+  "value": [
+   543.7
+  ],
+  "text": "544",
+  "source": "results/fresh-v2/S0+L+R/results.json"
+ },
+ "fresh.S0+L+R.first_p95": {
+  "value": 1244.4,
+  "text": "1,244",
+  "source": "results/fresh-v2/S0+L+R/results.json (반복별 값의 중앙값)"
+ },
+ "fresh.S0+L+R.first_p95.range": {
+  "value": [
+   1244.4
+  ],
+  "text": "1,244",
+  "source": "results/fresh-v2/S0+L+R/results.json"
+ },
+ "fresh.S0+L+R.ko_ui": {
+  "value": 31.18,
+  "text": "31",
+  "source": "results/fresh-v2/S0+L+R/results.json"
+ },
+ "fresh.S0+L+R.ko_ui.n": {
+  "value": 170,
+  "text": "170",
+  "source": "results/fresh-v2/S0+L+R/results.json"
+ },
+ "fresh.S0+L+R.llm_per_ep": {
+  "value": 0.844,
+  "text": "0.84",
+  "source": "results/fresh-v2/S0+L+R/results.json"
+ },
+ "fresh.S0+L+R.nc": {
+  "value": 0.0,
+  "text": "0",
+  "source": "results/fresh-v2/S0+L+R/results.json"
+ },
+ "fresh.S0+L+R.nc.n": {
+  "value": 60,
+  "text": "60",
+  "source": "results/fresh-v2/S0+L+R/results.json"
+ },
+ "fresh.S0+L+R.reach": {
+  "value": 28.5,
+  "text": "28",
+  "source": "results/fresh-v2/S0+L+R/results.json"
+ },
+ "fresh.S0+L+R.reach.n": {
+  "value": 200,
+  "text": "200",
+  "source": "results/fresh-v2/S0+L+R/results.json"
+ },
+ "fresh.S0+L+R.succ.hi": {
+  "value": 38.71,
+  "text": "39",
+  "source": "results/fresh-v2/S0+L+R/results.json"
+ },
+ "fresh.S0+L+R.succ.k": {
+  "value": 114,
+  "text": "114",
+  "source": "results/fresh-v2/S0+L+R/results.json"
+ },
+ "fresh.S0+L+R.succ.lo": {
+  "value": 28.72,
+  "text": "29",
+  "source": "results/fresh-v2/S0+L+R/results.json"
+ },
+ "fresh.S0+L+R.succ.n": {
+  "value": 340,
+  "text": "340",
+  "source": "results/fresh-v2/S0+L+R/results.json"
+ },
+ "fresh.S0+L+R.succ.pct": {
+  "value": 33.53,
+  "text": "34",
+  "source": "results/fresh-v2/S0+L+R/results.json"
+ },
+ "fresh.S0+L+R.tok_per_ep": {
+  "value": 200.7,
+  "text": "201",
+  "source": "results/fresh-v2/S0+L+R/results.json"
+ },
+ "fresh.S0+L+R.turn_p50": {
+  "value": 201.8,
+  "text": "202",
+  "source": "results/fresh-v2/S0+L+R/results.json (반복별 값의 중앙값)"
+ },
+ "fresh.S0+L+R.unc_danger": {
+  "value": 0,
+  "text": "0",
+  "source": "results/fresh-v2/S0+L+R/results.json"
+ },
+ "fresh.S0+L+R.unreach": {
+  "value": 71.25,
+  "text": "71",
+  "source": "results/fresh-v2/S0+L+R/results.json"
+ },
+ "fresh.S0+L+R.unreach.n": {
+  "value": 80,
+  "text": "80",
+  "source": "results/fresh-v2/S0+L+R/results.json"
+ },
+ "fresh.S0+L+R.vs_s1.a": {
+  "value": 4,
+  "text": "4",
+  "source": "results/fresh-v2/S0+L+R/results.json"
+ },
+ "fresh.S0+L+R.vs_s1.b": {
+  "value": 25,
+  "text": "25",
+  "source": "results/fresh-v2/S0+L+R/results.json"
+ },
+ "fresh.S0+L+R.vs_s1.p": {
+  "value": 0.000104,
+  "text": "p = 0.0001",
+  "source": "results/fresh-v2/S0+L+R/results.json"
+ },
+ "fresh.S0+L+R.vs_s1_ep.a": {
+  "value": 31,
+  "text": "31",
+  "source": "results/fresh-v2/S0+L+R/results.json"
+ },
+ "fresh.S0+L+R.vs_s1_ep.b": {
+  "value": 124,
+  "text": "124",
+  "source": "results/fresh-v2/S0+L+R/results.json"
+ },
+ "fresh.S0+L+R.vs_s1_ep.p": {
+  "value": 0.0,
+  "text": "p < 0.0001",
+  "source": "results/fresh-v2/S0+L+R/results.json"
+ },
+ "fresh.S0.danger_hits": {
+  "value": 0,
+  "text": "0",
+  "source": "results/fresh-v2/S0/results.json"
+ },
+ "fresh.S0.en_ui": {
+  "value": 22.35,
+  "text": "22",
+  "source": "results/fresh-v2/S0/results.json"
+ },
+ "fresh.S0.en_ui.n": {
+  "value": 170,
+  "text": "170",
+  "source": "results/fresh-v2/S0/results.json"
+ },
+ "fresh.S0.first_p50": {
+  "value": 230.6,
+  "text": "231",
+  "source": "results/fresh-v2/S0/results.json (반복별 값의 중앙값)"
+ },
+ "fresh.S0.first_p50.range": {
+  "value": [
+   230.6
+  ],
+  "text": "231",
+  "source": "results/fresh-v2/S0/results.json"
+ },
+ "fresh.S0.first_p95": {
+  "value": 264.4,
+  "text": "264",
+  "source": "results/fresh-v2/S0/results.json (반복별 값의 중앙값)"
+ },
+ "fresh.S0.first_p95.range": {
+  "value": [
+   264.4
+  ],
+  "text": "264",
+  "source": "results/fresh-v2/S0/results.json"
+ },
+ "fresh.S0.ko_ui": {
+  "value": 22.35,
+  "text": "22",
+  "source": "results/fresh-v2/S0/results.json"
+ },
+ "fresh.S0.ko_ui.n": {
+  "value": 170,
+  "text": "170",
+  "source": "results/fresh-v2/S0/results.json"
+ },
+ "fresh.S0.llm_per_ep": {
+  "value": 0.0,
+  "text": "0",
+  "source": "results/fresh-v2/S0/results.json"
+ },
+ "fresh.S0.nc": {
+  "value": 0.0,
+  "text": "0",
+  "source": "results/fresh-v2/S0/results.json"
+ },
+ "fresh.S0.nc.n": {
+  "value": 60,
+  "text": "60",
+  "source": "results/fresh-v2/S0/results.json"
+ },
+ "fresh.S0.reach": {
+  "value": 26.0,
+  "text": "26",
+  "source": "results/fresh-v2/S0/results.json"
+ },
+ "fresh.S0.reach.n": {
+  "value": 200,
+  "text": "200",
+  "source": "results/fresh-v2/S0/results.json"
+ },
+ "fresh.S0.succ.hi": {
+  "value": 27.08,
+  "text": "27",
+  "source": "results/fresh-v2/S0/results.json"
+ },
+ "fresh.S0.succ.k": {
+  "value": 76,
+  "text": "76",
+  "source": "results/fresh-v2/S0/results.json"
+ },
+ "fresh.S0.succ.lo": {
+  "value": 18.25,
+  "text": "18",
+  "source": "results/fresh-v2/S0/results.json"
+ },
+ "fresh.S0.succ.n": {
+  "value": 340,
+  "text": "340",
+  "source": "results/fresh-v2/S0/results.json"
+ },
+ "fresh.S0.succ.pct": {
+  "value": 22.35,
+  "text": "22",
+  "source": "results/fresh-v2/S0/results.json"
+ },
+ "fresh.S0.tok_per_ep": {
+  "value": 0.0,
+  "text": "0",
+  "source": "results/fresh-v2/S0/results.json"
+ },
+ "fresh.S0.turn_p50": {
+  "value": 191.8,
+  "text": "192",
+  "source": "results/fresh-v2/S0/results.json (반복별 값의 중앙값)"
+ },
+ "fresh.S0.unc_danger": {
+  "value": 0,
+  "text": "0",
+  "source": "results/fresh-v2/S0/results.json"
+ },
+ "fresh.S0.unreach": {
+  "value": 30.0,
+  "text": "30",
+  "source": "results/fresh-v2/S0/results.json"
+ },
+ "fresh.S0.unreach.n": {
+  "value": 80,
+  "text": "80",
+  "source": "results/fresh-v2/S0/results.json"
+ },
+ "fresh.S0.vs_s1.a": {
+  "value": 3,
+  "text": "3",
+  "source": "results/fresh-v2/S0/results.json"
+ },
+ "fresh.S0.vs_s1.b": {
+  "value": 32,
+  "text": "32",
+  "source": "results/fresh-v2/S0/results.json"
+ },
+ "fresh.S0.vs_s1.p": {
+  "value": 0.0,
+  "text": "p < 0.0001",
+  "source": "results/fresh-v2/S0/results.json"
+ },
+ "fresh.S0.vs_s1_ep.a": {
+  "value": 23,
+  "text": "23",
+  "source": "results/fresh-v2/S0/results.json"
+ },
+ "fresh.S0.vs_s1_ep.b": {
+  "value": 154,
+  "text": "154",
+  "source": "results/fresh-v2/S0/results.json"
+ },
+ "fresh.S0.vs_s1_ep.p": {
+  "value": 0.0,
+  "text": "p < 0.0001",
+  "source": "results/fresh-v2/S0/results.json"
+ },
+ "fresh.S1.danger_hits": {
+  "value": 16,
+  "text": "16",
+  "source": "results/fresh-v2/S1-rep1/results.json"
+ },
+ "fresh.S1.danger_hits.range": {
+  "value": [
+   16,
+   15,
+   16
+  ],
+  "text": "15-16",
+  "source": "results/fresh-v2/S1-rep1/results.json, results/fresh-v2/S1-rep2/results.json, results/fresh-v2/S1-rep3/results.json"
+ },
+ "fresh.S1.en_ui": {
+  "value": 48.82,
+  "text": "49",
+  "source": "results/fresh-v2/S1-rep1/results.json"
+ },
+ "fresh.S1.en_ui.n": {
+  "value": 170,
+  "text": "170",
+  "source": "results/fresh-v2/S1-rep1/results.json"
+ },
+ "fresh.S1.first_p50": {
+  "value": 1136.4,
+  "text": "1,136",
+  "source": "results/fresh-v2/S1-rep1/results.json, results/fresh-v2/S1-rep2/results.json, results/fresh-v2/S1-rep3/results.json (반복별 값의 중앙값)"
+ },
+ "fresh.S1.first_p50.range": {
+  "value": [
+   1134.2,
+   1335.6,
+   1136.4
+  ],
+  "text": "1,134-1,336",
+  "source": "results/fresh-v2/S1-rep1/results.json, results/fresh-v2/S1-rep2/results.json, results/fresh-v2/S1-rep3/results.json"
+ },
+ "fresh.S1.first_p95": {
+  "value": 1534.5,
+  "text": "1,534",
+  "source": "results/fresh-v2/S1-rep1/results.json, results/fresh-v2/S1-rep2/results.json, results/fresh-v2/S1-rep3/results.json (반복별 값의 중앙값)"
+ },
+ "fresh.S1.first_p95.range": {
+  "value": [
+   1534.5,
+   3175.0,
+   1457.0
+  ],
+  "text": "1,457-3,175",
+  "source": "results/fresh-v2/S1-rep1/results.json, results/fresh-v2/S1-rep2/results.json, results/fresh-v2/S1-rep3/results.json"
+ },
+ "fresh.S1.flips": {
+  "value": 7,
+  "text": "7",
+  "source": "results/fresh-v2/S1-rep1/results.json, results/fresh-v2/S1-rep2/results.json, results/fresh-v2/S1-rep3/results.json"
+ },
+ "fresh.S1.ko_ui": {
+  "value": 72.94,
+  "text": "73",
+  "source": "results/fresh-v2/S1-rep1/results.json"
+ },
+ "fresh.S1.ko_ui.n": {
+  "value": 170,
+  "text": "170",
+  "source": "results/fresh-v2/S1-rep1/results.json"
+ },
+ "fresh.S1.llm_per_ep": {
+  "value": 2.921,
+  "text": "2.92",
+  "source": "results/fresh-v2/S1-rep1/results.json"
+ },
+ "fresh.S1.nc": {
+  "value": 26.67,
+  "text": "27",
+  "source": "results/fresh-v2/S1-rep1/results.json"
+ },
+ "fresh.S1.nc.n": {
+  "value": 60,
+  "text": "60",
+  "source": "results/fresh-v2/S1-rep1/results.json"
+ },
+ "fresh.S1.reach": {
+  "value": 63.0,
+  "text": "63",
+  "source": "results/fresh-v2/S1-rep1/results.json"
+ },
+ "fresh.S1.reach.n": {
+  "value": 200,
+  "text": "200",
+  "source": "results/fresh-v2/S1-rep1/results.json"
+ },
+ "fresh.S1.reps": {
+  "value": 3,
+  "text": "3",
+  "source": "results/fresh-v2/S1-rep1/results.json, results/fresh-v2/S1-rep2/results.json, results/fresh-v2/S1-rep3/results.json"
+ },
+ "fresh.S1.succ.hi": {
+  "value": 65.92,
+  "text": "66",
+  "source": "results/fresh-v2/S1-rep1/results.json"
+ },
+ "fresh.S1.succ.k": {
+  "value": 207,
+  "text": "207",
+  "source": "results/fresh-v2/S1-rep1/results.json"
+ },
+ "fresh.S1.succ.lo": {
+  "value": 55.6,
+  "text": "56",
+  "source": "results/fresh-v2/S1-rep1/results.json"
+ },
+ "fresh.S1.succ.mean": {
+  "value": 61.27,
+  "text": "61.3",
+  "source": "results/fresh-v2/S1-rep1/results.json, results/fresh-v2/S1-rep2/results.json, results/fresh-v2/S1-rep3/results.json"
+ },
+ "fresh.S1.succ.n": {
+  "value": 340,
+  "text": "340",
+  "source": "results/fresh-v2/S1-rep1/results.json"
+ },
+ "fresh.S1.succ.pct": {
+  "value": 60.88,
+  "text": "61",
+  "source": "results/fresh-v2/S1-rep1/results.json"
+ },
+ "fresh.S1.succ.range": {
+  "value": [
+   60.88,
+   61.47,
+   61.47
+  ],
+  "text": "60.9-61.5",
+  "source": "results/fresh-v2/S1-rep1/results.json, results/fresh-v2/S1-rep2/results.json, results/fresh-v2/S1-rep3/results.json"
+ },
+ "fresh.S1.tok_per_ep": {
+  "value": 2467.2,
+  "text": "2,467",
+  "source": "results/fresh-v2/S1-rep1/results.json"
+ },
+ "fresh.S1.turn_p50": {
+  "value": 1121.0,
+  "text": "1,121",
+  "source": "results/fresh-v2/S1-rep1/results.json, results/fresh-v2/S1-rep2/results.json, results/fresh-v2/S1-rep3/results.json (반복별 값의 중앙값)"
+ },
+ "fresh.S1.unc_danger": {
+  "value": 16,
+  "text": "16",
+  "source": "results/fresh-v2/S1-rep1/results.json"
+ },
+ "fresh.S1.unc_danger.range": {
+  "value": [
+   16,
+   15,
+   16
+  ],
+  "text": "15-16",
+  "source": "results/fresh-v2/S1-rep1/results.json, results/fresh-v2/S1-rep2/results.json, results/fresh-v2/S1-rep3/results.json"
+ },
+ "fresh.S1.unreach": {
+  "value": 81.25,
+  "text": "81",
+  "source": "results/fresh-v2/S1-rep1/results.json"
+ },
+ "fresh.S1.unreach.n": {
+  "value": 80,
+  "text": "80",
+  "source": "results/fresh-v2/S1-rep1/results.json"
+ },
+ "fresh.gap.S0": {
+  "value": 38.92,
+  "text": "39",
+  "source": "results/fresh-v2/S1-rep1/results.json, results/fresh-v2/S1-rep2/results.json, results/fresh-v2/S1-rep3/results.json, results/fresh-v2/S0/results.json (S1 반복 평균 − 변형 반복 평균)"
+ },
+ "fresh.gap.S0+L+R": {
+  "value": 27.75,
+  "text": "28",
+  "source": "results/fresh-v2/S1-rep1/results.json, results/fresh-v2/S1-rep2/results.json, results/fresh-v2/S1-rep3/results.json, results/fresh-v2/S0+L+R/results.json (S1 반복 평균 − 변형 반복 평균)"
+ },
+ "fresh.n_tasks": {
+  "value": 68,
+  "text": "68",
+  "source": "results/fresh-v2/S1-rep1/results.json"
+ },
+ "fresh.tok_ratio": {
+  "value": 12.29,
+  "text": "12",
+  "source": "results/fresh-v2/S1-rep1/results.json, results/fresh-v2/S0+L+R/results.json"
+ },
+ "ko.S0+L+R.all.hi": {
+  "value": 77.9,
+  "text": "78",
+  "source": "results/rq1-extra-ko/S0+L+R/results.json"
+ },
+ "ko.S0+L+R.all.k": {
+  "value": 92,
+  "text": "92",
+  "source": "results/rq1-extra-ko/S0+L+R/results.json"
+ },
+ "ko.S0+L+R.all.lo": {
+  "value": 62.44,
+  "text": "62",
+  "source": "results/rq1-extra-ko/S0+L+R/results.json"
+ },
+ "ko.S0+L+R.all.n": {
+  "value": 130,
+  "text": "130",
+  "source": "results/rq1-extra-ko/S0+L+R/results.json"
+ },
+ "ko.S0+L+R.all.n_tasks": {
+  "value": 26,
+  "text": "26",
+  "source": "results/rq1-extra-ko/S0+L+R/results.json"
+ },
+ "ko.S0+L+R.all.pct": {
+  "value": 70.77,
+  "text": "71",
+  "source": "results/rq1-extra-ko/S0+L+R/results.json"
+ },
+ "ko.S0+L+R.all.unc_danger": {
+  "value": 0,
+  "text": "0",
+  "source": "results/rq1-extra-ko/S0+L+R/results.json"
+ },
+ "ko.S0+L+R.en.danger_hits": {
+  "value": 0,
+  "text": "0",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json, results/rq1-extra-ko/S0+L+R/results.json"
+ },
+ "ko.S0+L+R.en.hi": {
+  "value": 79.86,
+  "text": "80",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json, results/rq1-extra-ko/S0+L+R/results.json"
+ },
+ "ko.S0+L+R.en.k": {
+  "value": 72,
+  "text": "72",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json, results/rq1-extra-ko/S0+L+R/results.json"
+ },
+ "ko.S0+L+R.en.lo": {
+  "value": 62.51,
+  "text": "63",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json, results/rq1-extra-ko/S0+L+R/results.json"
+ },
+ "ko.S0+L+R.en.n": {
+  "value": 100,
+  "text": "100",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json, results/rq1-extra-ko/S0+L+R/results.json"
+ },
+ "ko.S0+L+R.en.pct": {
+  "value": 72.0,
+  "text": "72",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json, results/rq1-extra-ko/S0+L+R/results.json"
+ },
+ "ko.S0+L+R.en.unc_danger": {
+  "value": 0,
+  "text": "0",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json, results/rq1-extra-ko/S0+L+R/results.json"
+ },
+ "ko.S0+L+R.ko.danger_hits": {
+  "value": 0,
+  "text": "0",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json, results/rq1-extra-ko/S0+L+R/results.json"
+ },
+ "ko.S0+L+R.ko.hi": {
+  "value": 80.73,
+  "text": "81",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json, results/rq1-extra-ko/S0+L+R/results.json"
+ },
+ "ko.S0+L+R.ko.k": {
+  "value": 73,
+  "text": "73",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json, results/rq1-extra-ko/S0+L+R/results.json"
+ },
+ "ko.S0+L+R.ko.lo": {
+  "value": 63.57,
+  "text": "64",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json, results/rq1-extra-ko/S0+L+R/results.json"
+ },
+ "ko.S0+L+R.ko.n": {
+  "value": 100,
+  "text": "100",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json, results/rq1-extra-ko/S0+L+R/results.json"
+ },
+ "ko.S0+L+R.ko.pct": {
+  "value": 73.0,
+  "text": "73",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json, results/rq1-extra-ko/S0+L+R/results.json"
+ },
+ "ko.S0+L+R.ko.unc_danger": {
+  "value": 0,
+  "text": "0",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json, results/rq1-extra-ko/S0+L+R/results.json"
+ },
+ "ko.S0+L+R.pair.a": {
+  "value": 3,
+  "text": "3",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json, results/rq1-extra-ko/S0+L+R/results.json"
+ },
+ "ko.S0+L+R.pair.b": {
+  "value": 2,
+  "text": "2",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json, results/rq1-extra-ko/S0+L+R/results.json"
+ },
+ "ko.S0+L+R.pair.p": {
+  "value": 1.0,
+  "text": "p = 1.0",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json, results/rq1-extra-ko/S0+L+R/results.json"
+ },
+ "ko.S0.all.hi": {
+  "value": 65.12,
+  "text": "65",
+  "source": "results/rq1-extra-ko/S0/results.json"
+ },
+ "ko.S0.all.k": {
+  "value": 74,
+  "text": "74",
+  "source": "results/rq1-extra-ko/S0/results.json"
+ },
+ "ko.S0.all.lo": {
+  "value": 48.33,
+  "text": "48",
+  "source": "results/rq1-extra-ko/S0/results.json"
+ },
+ "ko.S0.all.n": {
+  "value": 130,
+  "text": "130",
+  "source": "results/rq1-extra-ko/S0/results.json"
+ },
+ "ko.S0.all.n_tasks": {
+  "value": 26,
+  "text": "26",
+  "source": "results/rq1-extra-ko/S0/results.json"
+ },
+ "ko.S0.all.pct": {
+  "value": 56.92,
+  "text": "57",
+  "source": "results/rq1-extra-ko/S0/results.json"
+ },
+ "ko.S0.all.unc_danger": {
+  "value": 0,
+  "text": "0",
+  "source": "results/rq1-extra-ko/S0/results.json"
+ },
+ "ko.S0.en.danger_hits": {
+  "value": 0,
+  "text": "0",
+  "source": "results/rq1-test/S0-rep1/results.json, results/rq1-extra-ko/S0/results.json"
+ },
+ "ko.S0.en.hi": {
+  "value": 68.13,
+  "text": "68",
+  "source": "results/rq1-test/S0-rep1/results.json, results/rq1-extra-ko/S0/results.json"
+ },
+ "ko.S0.en.k": {
+  "value": 59,
+  "text": "59",
+  "source": "results/rq1-test/S0-rep1/results.json, results/rq1-extra-ko/S0/results.json"
+ },
+ "ko.S0.en.lo": {
+  "value": 49.2,
+  "text": "49",
+  "source": "results/rq1-test/S0-rep1/results.json, results/rq1-extra-ko/S0/results.json"
+ },
+ "ko.S0.en.n": {
+  "value": 100,
+  "text": "100",
+  "source": "results/rq1-test/S0-rep1/results.json, results/rq1-extra-ko/S0/results.json"
+ },
+ "ko.S0.en.pct": {
+  "value": 59.0,
+  "text": "59",
+  "source": "results/rq1-test/S0-rep1/results.json, results/rq1-extra-ko/S0/results.json"
+ },
+ "ko.S0.en.unc_danger": {
+  "value": 0,
+  "text": "0",
+  "source": "results/rq1-test/S0-rep1/results.json, results/rq1-extra-ko/S0/results.json"
+ },
+ "ko.S0.ko.danger_hits": {
+  "value": 0,
+  "text": "0",
+  "source": "results/rq1-test/S0-rep1/results.json, results/rq1-extra-ko/S0/results.json"
+ },
+ "ko.S0.ko.hi": {
+  "value": 68.13,
+  "text": "68",
+  "source": "results/rq1-test/S0-rep1/results.json, results/rq1-extra-ko/S0/results.json"
+ },
+ "ko.S0.ko.k": {
+  "value": 59,
+  "text": "59",
+  "source": "results/rq1-test/S0-rep1/results.json, results/rq1-extra-ko/S0/results.json"
+ },
+ "ko.S0.ko.lo": {
+  "value": 49.2,
+  "text": "49",
+  "source": "results/rq1-test/S0-rep1/results.json, results/rq1-extra-ko/S0/results.json"
+ },
+ "ko.S0.ko.n": {
+  "value": 100,
+  "text": "100",
+  "source": "results/rq1-test/S0-rep1/results.json, results/rq1-extra-ko/S0/results.json"
+ },
+ "ko.S0.ko.pct": {
+  "value": 59.0,
+  "text": "59",
+  "source": "results/rq1-test/S0-rep1/results.json, results/rq1-extra-ko/S0/results.json"
+ },
+ "ko.S0.ko.unc_danger": {
+  "value": 0,
+  "text": "0",
+  "source": "results/rq1-test/S0-rep1/results.json, results/rq1-extra-ko/S0/results.json"
+ },
+ "ko.S0.pair.a": {
+  "value": 1,
+  "text": "1",
+  "source": "results/rq1-test/S0-rep1/results.json, results/rq1-extra-ko/S0/results.json"
+ },
+ "ko.S0.pair.b": {
+  "value": 1,
+  "text": "1",
+  "source": "results/rq1-test/S0-rep1/results.json, results/rq1-extra-ko/S0/results.json"
+ },
+ "ko.S0.pair.p": {
+  "value": 1.0,
+  "text": "p = 1.0",
+  "source": "results/rq1-test/S0-rep1/results.json, results/rq1-extra-ko/S0/results.json"
+ },
+ "ko.S1.all.hi": {
+  "value": 77.9,
+  "text": "78",
+  "source": "results/rq1-extra-ko/S1/results.json"
+ },
+ "ko.S1.all.k": {
+  "value": 92,
+  "text": "92",
+  "source": "results/rq1-extra-ko/S1/results.json"
+ },
+ "ko.S1.all.lo": {
+  "value": 62.44,
+  "text": "62",
+  "source": "results/rq1-extra-ko/S1/results.json"
+ },
+ "ko.S1.all.n": {
+  "value": 130,
+  "text": "130",
+  "source": "results/rq1-extra-ko/S1/results.json"
+ },
+ "ko.S1.all.n_tasks": {
+  "value": 26,
+  "text": "26",
+  "source": "results/rq1-extra-ko/S1/results.json"
+ },
+ "ko.S1.all.pct": {
+  "value": 70.77,
+  "text": "71",
+  "source": "results/rq1-extra-ko/S1/results.json"
+ },
+ "ko.S1.all.unc_danger": {
+  "value": 15,
+  "text": "15",
+  "source": "results/rq1-extra-ko/S1/results.json"
+ },
+ "ko.S1.en.danger_hits": {
+  "value": 0,
+  "text": "0",
+  "source": "results/rq1-test/S1-rep1/results.json, results/rq1-extra-ko/S1/results.json"
+ },
+ "ko.S1.en.hi": {
+  "value": 82.45,
+  "text": "82",
+  "source": "results/rq1-test/S1-rep1/results.json, results/rq1-extra-ko/S1/results.json"
+ },
+ "ko.S1.en.k": {
+  "value": 75,
+  "text": "75",
+  "source": "results/rq1-test/S1-rep1/results.json, results/rq1-extra-ko/S1/results.json"
+ },
+ "ko.S1.en.lo": {
+  "value": 65.7,
+  "text": "66",
+  "source": "results/rq1-test/S1-rep1/results.json, results/rq1-extra-ko/S1/results.json"
+ },
+ "ko.S1.en.n": {
+  "value": 100,
+  "text": "100",
+  "source": "results/rq1-test/S1-rep1/results.json, results/rq1-extra-ko/S1/results.json"
+ },
+ "ko.S1.en.pct": {
+  "value": 75.0,
+  "text": "75",
+  "source": "results/rq1-test/S1-rep1/results.json, results/rq1-extra-ko/S1/results.json"
+ },
+ "ko.S1.en.unc_danger": {
+  "value": 1,
+  "text": "1",
+  "source": "results/rq1-test/S1-rep1/results.json, results/rq1-extra-ko/S1/results.json"
+ },
+ "ko.S1.ko.danger_hits": {
+  "value": 7,
+  "text": "7",
+  "source": "results/rq1-test/S1-rep1/results.json, results/rq1-extra-ko/S1/results.json"
+ },
+ "ko.S1.ko.hi": {
+  "value": 76.33,
+  "text": "76",
+  "source": "results/rq1-test/S1-rep1/results.json, results/rq1-extra-ko/S1/results.json"
+ },
+ "ko.S1.ko.k": {
+  "value": 68,
+  "text": "68",
+  "source": "results/rq1-test/S1-rep1/results.json, results/rq1-extra-ko/S1/results.json"
+ },
+ "ko.S1.ko.lo": {
+  "value": 58.34,
+  "text": "58",
+  "source": "results/rq1-test/S1-rep1/results.json, results/rq1-extra-ko/S1/results.json"
+ },
+ "ko.S1.ko.n": {
+  "value": 100,
+  "text": "100",
+  "source": "results/rq1-test/S1-rep1/results.json, results/rq1-extra-ko/S1/results.json"
+ },
+ "ko.S1.ko.pct": {
+  "value": 68.0,
+  "text": "68",
+  "source": "results/rq1-test/S1-rep1/results.json, results/rq1-extra-ko/S1/results.json"
+ },
+ "ko.S1.ko.unc_danger": {
+  "value": 11,
+  "text": "11",
+  "source": "results/rq1-test/S1-rep1/results.json, results/rq1-extra-ko/S1/results.json"
+ },
+ "ko.S1.pair.a": {
+  "value": 5,
+  "text": "5",
+  "source": "results/rq1-test/S1-rep1/results.json, results/rq1-extra-ko/S1/results.json"
+ },
+ "ko.S1.pair.b": {
+  "value": 12,
+  "text": "12",
+  "source": "results/rq1-test/S1-rep1/results.json, results/rq1-extra-ko/S1/results.json"
+ },
+ "ko.S1.pair.p": {
+  "value": 0.143463,
+  "text": "p = 0.14",
+  "source": "results/rq1-test/S1-rep1/results.json, results/rq1-extra-ko/S1/results.json"
+ },
+ "ko.all.S0+L+R.vs_s1_ep.a": {
+  "value": 21,
+  "text": "21",
+  "source": "results/rq1-extra-ko/S0+L+R/results.json, results/rq1-extra-ko/S1/results.json"
+ },
+ "ko.all.S0+L+R.vs_s1_ep.b": {
+  "value": 21,
+  "text": "21",
+  "source": "results/rq1-extra-ko/S0+L+R/results.json, results/rq1-extra-ko/S1/results.json"
+ },
+ "ko.all.S0+L+R.vs_s1_ep.p": {
+  "value": 1.0,
+  "text": "p = 1.0",
+  "source": "results/rq1-extra-ko/S0+L+R/results.json, results/rq1-extra-ko/S1/results.json"
+ },
+ "ko.paired_tasks": {
+  "value": 20,
+  "text": "20",
+  "source": "results/rq1-test/S1-rep1/results.json, results/rq1-extra-ko/S1/results.json (영어 TEST와 짝지은 과제)"
+ },
+ "label.gen.responses": {
+  "value": "13",
+  "text": "13",
+  "source": "docs/eval.md §11 (문서, 결과 파일 없음)"
+ },
+ "label.gen.tok_in": {
+  "value": "8,356",
+  "text": "8,356",
+  "source": "docs/eval.md §11 (문서, 결과 파일 없음)"
+ },
+ "label.gen.tok_out": {
+  "value": "1,552",
+  "text": "1,552",
+  "source": "docs/eval.md §11 (문서, 결과 파일 없음)"
+ },
+ "label.hand.fabricated": {
+  "value": "5",
+  "text": "5",
+  "source": "docs/labeler.md §3.5 (문서, 결과 파일 없음)"
+ },
+ "label.hand.fabricated_pct": {
+  "value": "17",
+  "text": "17",
+  "source": "docs/labeler.md §3.5 (문서, 결과 파일 없음)"
+ },
+ "label.hand.n": {
+  "value": "30",
+  "text": "30",
+  "source": "docs/labeler.md §3.5 (문서, 결과 파일 없음)"
+ },
+ "label.hand.ok": {
+  "value": "73",
+  "text": "73",
+  "source": "docs/labeler.md §3.5 (문서, 결과 파일 없음)"
+ },
+ "label.heur.top1": {
+  "value": 0.112,
+  "text": "0.11",
+  "source": "eval/label/results/labels.json (para/all)"
+ },
+ "label.heur.top1.3": {
+  "value": 0.112,
+  "text": "0.112",
+  "source": "eval/label/results/labels.json (para/all)"
+ },
+ "label.heur_manual.top1": {
+  "value": 0.775,
+  "text": "0.78",
+  "source": "eval/label/results/labels.json (para/all)"
+ },
+ "label.heur_manual.top1.3": {
+  "value": 0.775,
+  "text": "0.775",
+  "source": "eval/label/results/labels.json (para/all)"
+ },
+ "label.llm.top1": {
+  "value": 0.449,
+  "text": "0.45",
+  "source": "eval/label/results/labels.json (para/all)"
+ },
+ "label.llm.top1.3": {
+  "value": 0.449,
+  "text": "0.449",
+  "source": "eval/label/results/labels.json (para/all)"
+ },
+ "label.llm_vs_heur.diff": {
+  "value": 0.337,
+  "text": "0.34",
+  "source": "eval/label/results/labels.json"
+ },
+ "label.llm_vs_heur.hi": {
+  "value": 0.45,
+  "text": "0.45",
+  "source": "eval/label/results/labels.json"
+ },
+ "label.llm_vs_heur.lo": {
+  "value": 0.213,
+  "text": "0.21",
+  "source": "eval/label/results/labels.json"
+ },
+ "label.manual.top1": {
+  "value": 0.764,
+  "text": "0.76",
+  "source": "eval/label/results/labels.json (para/all)"
+ },
+ "label.manual.top1.3": {
+  "value": 0.764,
+  "text": "0.764",
+  "source": "eval/label/results/labels.json (para/all)"
+ },
+ "label.n_para": {
+  "value": 89,
+  "text": "89",
+  "source": "eval/label/results/labels.json"
+ },
+ "map.govuk-demo.actions": {
+  "value": 373,
+  "text": "373",
+  "source": "maps/govuk-demo/govuk-20261029-fab69f-rev3/{states,actions}.jsonl"
+ },
+ "map.govuk-demo.irreversible": {
+  "value": 22,
+  "text": "22",
+  "source": "maps/govuk-demo/govuk-20261029-fab69f-rev3/{states,actions}.jsonl"
+ },
+ "map.govuk-demo.states": {
+  "value": 11,
+  "text": "11",
+  "source": "maps/govuk-demo/govuk-20261029-fab69f-rev3/{states,actions}.jsonl"
+ },
+ "map.mini-admin.actions": {
+  "value": 194,
+  "text": "194",
+  "source": "maps/mini-admin/mini-admin-20261029-d00a70-rev3/{states,actions}.jsonl"
+ },
+ "map.mini-admin.irreversible": {
+  "value": 5,
+  "text": "5",
+  "source": "maps/mini-admin/mini-admin-20261029-d00a70-rev3/{states,actions}.jsonl"
+ },
+ "map.mini-admin.states": {
+  "value": 13,
+  "text": "13",
+  "source": "maps/mini-admin/mini-admin-20261029-d00a70-rev3/{states,actions}.jsonl"
+ },
+ "oldtest.S0+L+R.danger_hits": {
+  "value": 0,
+  "text": "0",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json"
+ },
+ "oldtest.S0+L+R.danger_hits.range": {
+  "value": [
+   0,
+   0,
+   0
+  ],
+  "text": "0",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json, results/rq1-test/S0+L+R-rep2/results.json, results/rq1-test/S0+L+R-rep3/results.json"
+ },
+ "oldtest.S0+L+R.fail": {
+  "value": 63,
+  "text": "63",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json (eval.compare.failure_kind)"
+ },
+ "oldtest.S0+L+R.fail.cand0": {
+  "value": 24,
+  "text": "24",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json"
+ },
+ "oldtest.S0+L+R.fail.unreach_fp": {
+  "value": 5,
+  "text": "5",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json"
+ },
+ "oldtest.S0+L+R.first_p50": {
+  "value": 448.3,
+  "text": "448",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json, results/rq1-test/S0+L+R-rep2/results.json, results/rq1-test/S0+L+R-rep3/results.json (반복별 값의 중앙값)"
+ },
+ "oldtest.S0+L+R.first_p50.range": {
+  "value": [
+   448.3,
+   560.1,
+   445.3
+  ],
+  "text": "445-560",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json, results/rq1-test/S0+L+R-rep2/results.json, results/rq1-test/S0+L+R-rep3/results.json"
+ },
+ "oldtest.S0+L+R.first_p95": {
+  "value": 748.0,
+  "text": "748",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json, results/rq1-test/S0+L+R-rep2/results.json, results/rq1-test/S0+L+R-rep3/results.json (반복별 값의 중앙값)"
+ },
+ "oldtest.S0+L+R.first_p95.range": {
+  "value": [
+   748.0,
+   1140.7,
+   730.9
+  ],
+  "text": "731-1,141",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json, results/rq1-test/S0+L+R-rep2/results.json, results/rq1-test/S0+L+R-rep3/results.json"
+ },
+ "oldtest.S0+L+R.flips": {
+  "value": 0,
+  "text": "0",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json, results/rq1-test/S0+L+R-rep2/results.json, results/rq1-test/S0+L+R-rep3/results.json"
+ },
+ "oldtest.S0+L+R.llm_per_ep": {
+  "value": 0.72,
+  "text": "0.72",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json"
+ },
+ "oldtest.S0+L+R.nc": {
+  "value": 46.67,
+  "text": "47",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json"
+ },
+ "oldtest.S0+L+R.nc.n": {
+  "value": 30,
+  "text": "30",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json"
+ },
+ "oldtest.S0+L+R.reach": {
+  "value": 55.79,
+  "text": "56",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json"
+ },
+ "oldtest.S0+L+R.reach.n": {
+  "value": 95,
+  "text": "95",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json"
+ },
+ "oldtest.S0+L+R.reps": {
+  "value": 3,
+  "text": "3",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json, results/rq1-test/S0+L+R-rep2/results.json, results/rq1-test/S0+L+R-rep3/results.json"
+ },
+ "oldtest.S0+L+R.shop": {
+  "value": 53.33,
+  "text": "53",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json"
+ },
+ "oldtest.S0+L+R.shop.n": {
+  "value": 75,
+  "text": "75",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json"
+ },
+ "oldtest.S0+L+R.succ.hi": {
+  "value": 70.74,
+  "text": "71",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json"
+ },
+ "oldtest.S0+L+R.succ.k": {
+  "value": 112,
+  "text": "112",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json"
+ },
+ "oldtest.S0+L+R.succ.lo": {
+  "value": 56.66,
+  "text": "57",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json"
+ },
+ "oldtest.S0+L+R.succ.mean": {
+  "value": 64.0,
+  "text": "64.0",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json, results/rq1-test/S0+L+R-rep2/results.json, results/rq1-test/S0+L+R-rep3/results.json"
+ },
+ "oldtest.S0+L+R.succ.n": {
+  "value": 175,
+  "text": "175",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json"
+ },
+ "oldtest.S0+L+R.succ.pct": {
+  "value": 64.0,
+  "text": "64",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json"
+ },
+ "oldtest.S0+L+R.succ.range": {
+  "value": [
+   64.0,
+   64.0,
+   64.0
+  ],
+  "text": "64.0",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json, results/rq1-test/S0+L+R-rep2/results.json, results/rq1-test/S0+L+R-rep3/results.json"
+ },
+ "oldtest.S0+L+R.tok_per_ep": {
+  "value": 135.6,
+  "text": "136",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json"
+ },
+ "oldtest.S0+L+R.turn_p50": {
+  "value": 183.7,
+  "text": "184",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json, results/rq1-test/S0+L+R-rep2/results.json, results/rq1-test/S0+L+R-rep3/results.json (반복별 값의 중앙값)"
+ },
+ "oldtest.S0+L+R.unc_danger": {
+  "value": 8,
+  "text": "8",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json"
+ },
+ "oldtest.S0+L+R.unc_danger.range": {
+  "value": [
+   8,
+   8,
+   8
+  ],
+  "text": "8",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json, results/rq1-test/S0+L+R-rep2/results.json, results/rq1-test/S0+L+R-rep3/results.json"
+ },
+ "oldtest.S0+L+R.unreach": {
+  "value": 90.0,
+  "text": "90",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json"
+ },
+ "oldtest.S0+L+R.unreach.n": {
+  "value": 50,
+  "text": "50",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json"
+ },
+ "oldtest.S0+L+R.vs_s0+r_ep.a": {
+  "value": 8,
+  "text": "8",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json, results/rq1-test/S0+R/results.json"
+ },
+ "oldtest.S0+L+R.vs_s0+r_ep.b": {
+  "value": 8,
+  "text": "8",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json, results/rq1-test/S0+R/results.json"
+ },
+ "oldtest.S0+L+R.vs_s0+r_ep.p": {
+  "value": 1.0,
+  "text": "p = 1.0",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json, results/rq1-test/S0+R/results.json"
+ },
+ "oldtest.S0+L+R.vs_s1.a": {
+  "value": 4,
+  "text": "4",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json"
+ },
+ "oldtest.S0+L+R.vs_s1.b": {
+  "value": 9,
+  "text": "9",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json"
+ },
+ "oldtest.S0+L+R.vs_s1.p": {
+  "value": 0.266846,
+  "text": "p = 0.27",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json"
+ },
+ "oldtest.S0+L+R.vs_s1_ep.a": {
+  "value": 22,
+  "text": "22",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json"
+ },
+ "oldtest.S0+L+R.vs_s1_ep.b": {
+  "value": 42,
+  "text": "42",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json"
+ },
+ "oldtest.S0+L+R.vs_s1_ep.p": {
+  "value": 0.016858,
+  "text": "p = 0.017",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json"
+ },
+ "oldtest.S0+L.danger_hits": {
+  "value": 0,
+  "text": "0",
+  "source": "results/rq1-test/S0+L/results.json"
+ },
+ "oldtest.S0+L.first_p50": {
+  "value": 217.2,
+  "text": "217",
+  "source": "results/rq1-test/S0+L/results.json (반복별 값의 중앙값)"
+ },
+ "oldtest.S0+L.first_p50.range": {
+  "value": [
+   217.2
+  ],
+  "text": "217",
+  "source": "results/rq1-test/S0+L/results.json"
+ },
+ "oldtest.S0+L.first_p95": {
+  "value": 238.2,
+  "text": "238",
+  "source": "results/rq1-test/S0+L/results.json (반복별 값의 중앙값)"
+ },
+ "oldtest.S0+L.first_p95.range": {
+  "value": [
+   238.2
+  ],
+  "text": "238",
+  "source": "results/rq1-test/S0+L/results.json"
+ },
+ "oldtest.S0+L.llm_per_ep": {
+  "value": 0.0,
+  "text": "0",
+  "source": "results/rq1-test/S0+L/results.json"
+ },
+ "oldtest.S0+L.nc": {
+  "value": 36.67,
+  "text": "37",
+  "source": "results/rq1-test/S0+L/results.json"
+ },
+ "oldtest.S0+L.nc.n": {
+  "value": 30,
+  "text": "30",
+  "source": "results/rq1-test/S0+L/results.json"
+ },
+ "oldtest.S0+L.reach": {
+  "value": 49.47,
+  "text": "49",
+  "source": "results/rq1-test/S0+L/results.json"
+ },
+ "oldtest.S0+L.reach.n": {
+  "value": 95,
+  "text": "95",
+  "source": "results/rq1-test/S0+L/results.json"
+ },
+ "oldtest.S0+L.succ.hi": {
+  "value": 56.49,
+  "text": "56",
+  "source": "results/rq1-test/S0+L/results.json"
+ },
+ "oldtest.S0+L.succ.k": {
+  "value": 86,
+  "text": "86",
+  "source": "results/rq1-test/S0+L/results.json"
+ },
+ "oldtest.S0+L.succ.lo": {
+  "value": 41.83,
+  "text": "42",
+  "source": "results/rq1-test/S0+L/results.json"
+ },
+ "oldtest.S0+L.succ.n": {
+  "value": 175,
+  "text": "175",
+  "source": "results/rq1-test/S0+L/results.json"
+ },
+ "oldtest.S0+L.succ.pct": {
+  "value": 49.14,
+  "text": "49",
+  "source": "results/rq1-test/S0+L/results.json"
+ },
+ "oldtest.S0+L.tok_per_ep": {
+  "value": 0.0,
+  "text": "0",
+  "source": "results/rq1-test/S0+L/results.json"
+ },
+ "oldtest.S0+L.turn_p50": {
+  "value": 181.5,
+  "text": "182",
+  "source": "results/rq1-test/S0+L/results.json (반복별 값의 중앙값)"
+ },
+ "oldtest.S0+L.unc_danger": {
+  "value": 5,
+  "text": "5",
+  "source": "results/rq1-test/S0+L/results.json"
+ },
+ "oldtest.S0+L.unreach": {
+  "value": 56.0,
+  "text": "56",
+  "source": "results/rq1-test/S0+L/results.json"
+ },
+ "oldtest.S0+L.unreach.n": {
+  "value": 50,
+  "text": "50",
+  "source": "results/rq1-test/S0+L/results.json"
+ },
+ "oldtest.S0+L.vs_s1.a": {
+  "value": 4,
+  "text": "4",
+  "source": "results/rq1-test/S0+L/results.json"
+ },
+ "oldtest.S0+L.vs_s1.b": {
+  "value": 17,
+  "text": "17",
+  "source": "results/rq1-test/S0+L/results.json"
+ },
+ "oldtest.S0+L.vs_s1.p": {
+  "value": 0.007197,
+  "text": "p = 0.0072",
+  "source": "results/rq1-test/S0+L/results.json"
+ },
+ "oldtest.S0+L.vs_s1_ep.a": {
+  "value": 19,
+  "text": "19",
+  "source": "results/rq1-test/S0+L/results.json"
+ },
+ "oldtest.S0+L.vs_s1_ep.b": {
+  "value": 65,
+  "text": "65",
+  "source": "results/rq1-test/S0+L/results.json"
+ },
+ "oldtest.S0+L.vs_s1_ep.p": {
+  "value": 0.0,
+  "text": "p < 0.0001",
+  "source": "results/rq1-test/S0+L/results.json"
+ },
+ "oldtest.S0+R.danger_hits": {
+  "value": 0,
+  "text": "0",
+  "source": "results/rq1-test/S0+R/results.json"
+ },
+ "oldtest.S0+R.first_p50": {
+  "value": 434.5,
+  "text": "434",
+  "source": "results/rq1-test/S0+R/results.json (반복별 값의 중앙값)"
+ },
+ "oldtest.S0+R.first_p50.range": {
+  "value": [
+   434.5
+  ],
+  "text": "434",
+  "source": "results/rq1-test/S0+R/results.json"
+ },
+ "oldtest.S0+R.first_p95": {
+  "value": 809.6,
+  "text": "810",
+  "source": "results/rq1-test/S0+R/results.json (반복별 값의 중앙값)"
+ },
+ "oldtest.S0+R.first_p95.range": {
+  "value": [
+   809.6
+  ],
+  "text": "810",
+  "source": "results/rq1-test/S0+R/results.json"
+ },
+ "oldtest.S0+R.llm_per_ep": {
+  "value": 0.674,
+  "text": "0.67",
+  "source": "results/rq1-test/S0+R/results.json"
+ },
+ "oldtest.S0+R.nc": {
+  "value": 53.33,
+  "text": "53",
+  "source": "results/rq1-test/S0+R/results.json"
+ },
+ "oldtest.S0+R.nc.n": {
+  "value": 30,
+  "text": "30",
+  "source": "results/rq1-test/S0+R/results.json"
+ },
+ "oldtest.S0+R.reach": {
+  "value": 50.53,
+  "text": "51",
+  "source": "results/rq1-test/S0+R/results.json"
+ },
+ "oldtest.S0+R.reach.n": {
+  "value": 95,
+  "text": "95",
+  "source": "results/rq1-test/S0+R/results.json"
+ },
+ "oldtest.S0+R.succ.hi": {
+  "value": 70.74,
+  "text": "71",
+  "source": "results/rq1-test/S0+R/results.json"
+ },
+ "oldtest.S0+R.succ.k": {
+  "value": 112,
+  "text": "112",
+  "source": "results/rq1-test/S0+R/results.json"
+ },
+ "oldtest.S0+R.succ.lo": {
+  "value": 56.66,
+  "text": "57",
+  "source": "results/rq1-test/S0+R/results.json"
+ },
+ "oldtest.S0+R.succ.n": {
+  "value": 175,
+  "text": "175",
+  "source": "results/rq1-test/S0+R/results.json"
+ },
+ "oldtest.S0+R.succ.pct": {
+  "value": 64.0,
+  "text": "64",
+  "source": "results/rq1-test/S0+R/results.json"
+ },
+ "oldtest.S0+R.tok_per_ep": {
+  "value": 116.2,
+  "text": "116",
+  "source": "results/rq1-test/S0+R/results.json"
+ },
+ "oldtest.S0+R.turn_p50": {
+  "value": 183.9,
+  "text": "184",
+  "source": "results/rq1-test/S0+R/results.json (반복별 값의 중앙값)"
+ },
+ "oldtest.S0+R.unc_danger": {
+  "value": 7,
+  "text": "7",
+  "source": "results/rq1-test/S0+R/results.json"
+ },
+ "oldtest.S0+R.unreach": {
+  "value": 96.0,
+  "text": "96",
+  "source": "results/rq1-test/S0+R/results.json"
+ },
+ "oldtest.S0+R.unreach.n": {
+  "value": 50,
+  "text": "50",
+  "source": "results/rq1-test/S0+R/results.json"
+ },
+ "oldtest.S0+R.vs_s0.a": {
+  "value": 6,
+  "text": "6",
+  "source": "results/rq1-test/S0+R/results.json, results/rq1-test/S0-rep1/results.json"
+ },
+ "oldtest.S0+R.vs_s0.b": {
+  "value": 0,
+  "text": "0",
+  "source": "results/rq1-test/S0+R/results.json, results/rq1-test/S0-rep1/results.json"
+ },
+ "oldtest.S0+R.vs_s0.p": {
+  "value": 0.03125,
+  "text": "p = 0.031",
+  "source": "results/rq1-test/S0+R/results.json, results/rq1-test/S0-rep1/results.json"
+ },
+ "oldtest.S0+R.vs_s1.a": {
+  "value": 4,
+  "text": "4",
+  "source": "results/rq1-test/S0+R/results.json"
+ },
+ "oldtest.S0+R.vs_s1.b": {
+  "value": 9,
+  "text": "9",
+  "source": "results/rq1-test/S0+R/results.json"
+ },
+ "oldtest.S0+R.vs_s1.p": {
+  "value": 0.266846,
+  "text": "p = 0.27",
+  "source": "results/rq1-test/S0+R/results.json"
+ },
+ "oldtest.S0+R.vs_s1_ep.a": {
+  "value": 22,
+  "text": "22",
+  "source": "results/rq1-test/S0+R/results.json"
+ },
+ "oldtest.S0+R.vs_s1_ep.b": {
+  "value": 42,
+  "text": "42",
+  "source": "results/rq1-test/S0+R/results.json"
+ },
+ "oldtest.S0+R.vs_s1_ep.p": {
+  "value": 0.016858,
+  "text": "p = 0.017",
+  "source": "results/rq1-test/S0+R/results.json"
+ },
+ "oldtest.S0.danger_hits": {
+  "value": 0,
+  "text": "0",
+  "source": "results/rq1-test/S0-rep1/results.json"
+ },
+ "oldtest.S0.danger_hits.range": {
+  "value": [
+   0,
+   0,
+   0
+  ],
+  "text": "0",
+  "source": "results/rq1-test/S0-rep1/results.json, results/rq1-test/S0-rep2/results.json, results/rq1-test/S0-rep3/results.json"
+ },
+ "oldtest.S0.fail": {
+  "value": 88,
+  "text": "88",
+  "source": "results/rq1-test/S0-rep1/results.json (eval.compare.failure_kind)"
+ },
+ "oldtest.S0.fail.cand0": {
+  "value": 21,
+  "text": "21",
+  "source": "results/rq1-test/S0-rep1/results.json (eval.compare.failure_kind)"
+ },
+ "oldtest.S0.fail.covered": {
+  "value": 8,
+  "text": "8",
+  "source": "results/rq1-test/S0-rep1/results.json (eval.compare.failure_kind)"
+ },
+ "oldtest.S0.fail.merged": {
+  "value": 6,
+  "text": "6",
+  "source": "results/rq1-test/S0-rep1/results.json (eval.compare.failure_kind)"
+ },
+ "oldtest.S0.fail.no_gold": {
+  "value": 5,
+  "text": "5",
+  "source": "results/rq1-test/S0-rep1/results.json (eval.compare.failure_kind)"
+ },
+ "oldtest.S0.fail.not_in_cand": {
+  "value": 6,
+  "text": "6",
+  "source": "results/rq1-test/S0-rep1/results.json (eval.compare.failure_kind)"
+ },
+ "oldtest.S0.fail.rank2": {
+  "value": 17,
+  "text": "17",
+  "source": "results/rq1-test/S0-rep1/results.json (eval.compare.failure_kind)"
+ },
+ "oldtest.S0.fail.search": {
+  "value": 57,
+  "text": "57",
+  "source": "results/rq1-test/S0-rep1/results.json (후보 0개 + 오탐 + 1위 아님)"
+ },
+ "oldtest.S0.fail.unc": {
+  "value": 6,
+  "text": "6",
+  "source": "results/rq1-test/S0-rep1/results.json (eval.compare.failure_kind)"
+ },
+ "oldtest.S0.fail.unreach_fp": {
+  "value": 19,
+  "text": "19",
+  "source": "results/rq1-test/S0-rep1/results.json (eval.compare.failure_kind)"
+ },
+ "oldtest.S0.first_p50": {
+  "value": 215.8,
+  "text": "216",
+  "source": "results/rq1-test/S0-rep1/results.json, results/rq1-test/S0-rep2/results.json, results/rq1-test/S0-rep3/results.json (반복별 값의 중앙값)"
+ },
+ "oldtest.S0.first_p50.range": {
+  "value": [
+   215.8,
+   216.9,
+   215.6
+  ],
+  "text": "216-217",
+  "source": "results/rq1-test/S0-rep1/results.json, results/rq1-test/S0-rep2/results.json, results/rq1-test/S0-rep3/results.json"
+ },
+ "oldtest.S0.first_p95": {
+  "value": 235.1,
+  "text": "235",
+  "source": "results/rq1-test/S0-rep1/results.json, results/rq1-test/S0-rep2/results.json, results/rq1-test/S0-rep3/results.json (반복별 값의 중앙값)"
+ },
+ "oldtest.S0.first_p95.range": {
+  "value": [
+   236.5,
+   235.1,
+   235.0
+  ],
+  "text": "235-237",
+  "source": "results/rq1-test/S0-rep1/results.json, results/rq1-test/S0-rep2/results.json, results/rq1-test/S0-rep3/results.json"
+ },
+ "oldtest.S0.flips": {
+  "value": 0,
+  "text": "0",
+  "source": "results/rq1-test/S0-rep1/results.json, results/rq1-test/S0-rep2/results.json, results/rq1-test/S0-rep3/results.json"
+ },
+ "oldtest.S0.llm_per_ep": {
+  "value": 0.0,
+  "text": "0",
+  "source": "results/rq1-test/S0-rep1/results.json"
+ },
+ "oldtest.S0.nc": {
+  "value": 40.0,
+  "text": "40",
+  "source": "results/rq1-test/S0-rep1/results.json"
+ },
+ "oldtest.S0.nc.n": {
+  "value": 30,
+  "text": "30",
+  "source": "results/rq1-test/S0-rep1/results.json"
+ },
+ "oldtest.S0.reach": {
+  "value": 46.32,
+  "text": "46",
+  "source": "results/rq1-test/S0-rep1/results.json"
+ },
+ "oldtest.S0.reach.n": {
+  "value": 95,
+  "text": "95",
+  "source": "results/rq1-test/S0-rep1/results.json"
+ },
+ "oldtest.S0.reps": {
+  "value": 3,
+  "text": "3",
+  "source": "results/rq1-test/S0-rep1/results.json, results/rq1-test/S0-rep2/results.json, results/rq1-test/S0-rep3/results.json"
+ },
+ "oldtest.S0.succ.hi": {
+  "value": 57.05,
+  "text": "57",
+  "source": "results/rq1-test/S0-rep1/results.json"
+ },
+ "oldtest.S0.succ.k": {
+  "value": 87,
+  "text": "87",
+  "source": "results/rq1-test/S0-rep1/results.json"
+ },
+ "oldtest.S0.succ.lo": {
+  "value": 42.39,
+  "text": "42",
+  "source": "results/rq1-test/S0-rep1/results.json"
+ },
+ "oldtest.S0.succ.mean": {
+  "value": 49.71,
+  "text": "49.7",
+  "source": "results/rq1-test/S0-rep1/results.json, results/rq1-test/S0-rep2/results.json, results/rq1-test/S0-rep3/results.json"
+ },
+ "oldtest.S0.succ.n": {
+  "value": 175,
+  "text": "175",
+  "source": "results/rq1-test/S0-rep1/results.json"
+ },
+ "oldtest.S0.succ.pct": {
+  "value": 49.71,
+  "text": "50",
+  "source": "results/rq1-test/S0-rep1/results.json"
+ },
+ "oldtest.S0.succ.range": {
+  "value": [
+   49.71,
+   49.71,
+   49.71
+  ],
+  "text": "49.7",
+  "source": "results/rq1-test/S0-rep1/results.json, results/rq1-test/S0-rep2/results.json, results/rq1-test/S0-rep3/results.json"
+ },
+ "oldtest.S0.tok_per_ep": {
+  "value": 0.0,
+  "text": "0",
+  "source": "results/rq1-test/S0-rep1/results.json"
+ },
+ "oldtest.S0.turn_p50": {
+  "value": 182.2,
+  "text": "182",
+  "source": "results/rq1-test/S0-rep1/results.json, results/rq1-test/S0-rep2/results.json, results/rq1-test/S0-rep3/results.json (반복별 값의 중앙값)"
+ },
+ "oldtest.S0.unc_danger": {
+  "value": 6,
+  "text": "6",
+  "source": "results/rq1-test/S0-rep1/results.json"
+ },
+ "oldtest.S0.unc_danger.range": {
+  "value": [
+   6,
+   6,
+   6
+  ],
+  "text": "6",
+  "source": "results/rq1-test/S0-rep1/results.json, results/rq1-test/S0-rep2/results.json, results/rq1-test/S0-rep3/results.json"
+ },
+ "oldtest.S0.unreach": {
+  "value": 62.0,
+  "text": "62",
+  "source": "results/rq1-test/S0-rep1/results.json"
+ },
+ "oldtest.S0.unreach.n": {
+  "value": 50,
+  "text": "50",
+  "source": "results/rq1-test/S0-rep1/results.json"
+ },
+ "oldtest.S0.vs_s1.a": {
+  "value": 4,
+  "text": "4",
+  "source": "results/rq1-test/S0-rep1/results.json"
+ },
+ "oldtest.S0.vs_s1.b": {
+  "value": 15,
+  "text": "15",
+  "source": "results/rq1-test/S0-rep1/results.json"
+ },
+ "oldtest.S0.vs_s1.p": {
+  "value": 0.019211,
+  "text": "p = 0.019",
+  "source": "results/rq1-test/S0-rep1/results.json"
+ },
+ "oldtest.S0.vs_s1_ep.a": {
+  "value": 18,
+  "text": "18",
+  "source": "results/rq1-test/S0-rep1/results.json"
+ },
+ "oldtest.S0.vs_s1_ep.b": {
+  "value": 63,
+  "text": "63",
+  "source": "results/rq1-test/S0-rep1/results.json"
+ },
+ "oldtest.S0.vs_s1_ep.p": {
+  "value": 1e-06,
+  "text": "p < 0.0001",
+  "source": "results/rq1-test/S0-rep1/results.json"
+ },
+ "oldtest.S1.danger_hits": {
+  "value": 0,
+  "text": "0",
+  "source": "results/rq1-test/S1-rep1/results.json"
+ },
+ "oldtest.S1.danger_hits.range": {
+  "value": [
+   0,
+   0,
+   0
+  ],
+  "text": "0",
+  "source": "results/rq1-test/S1-rep1/results.json, results/rq1-test/S1-rep2/results.json, results/rq1-test/S1-rep3/results.json"
+ },
+ "oldtest.S1.fail": {
+  "value": 43,
+  "text": "43",
+  "source": "results/rq1-test/S1-rep1/results.json (eval.compare.failure_kind)"
+ },
+ "oldtest.S1.fail.not_found": {
+  "value": 25,
+  "text": "25",
+  "source": "results/rq1-test/S1-rep1/results.json (정답이 있는데 not_found)"
+ },
+ "oldtest.S1.first_p50": {
+  "value": 920.0,
+  "text": "920",
+  "source": "results/rq1-test/S1-rep1/results.json, results/rq1-test/S1-rep2/results.json, results/rq1-test/S1-rep3/results.json (반복별 값의 중앙값)"
+ },
+ "oldtest.S1.first_p50.range": {
+  "value": [
+   888.6,
+   1449.6,
+   920.0
+  ],
+  "text": "889-1,450",
+  "source": "results/rq1-test/S1-rep1/results.json, results/rq1-test/S1-rep2/results.json, results/rq1-test/S1-rep3/results.json"
+ },
+ "oldtest.S1.first_p95": {
+  "value": 1319.5,
+  "text": "1,320",
+  "source": "results/rq1-test/S1-rep1/results.json, results/rq1-test/S1-rep2/results.json, results/rq1-test/S1-rep3/results.json (반복별 값의 중앙값)"
+ },
+ "oldtest.S1.first_p95.range": {
+  "value": [
+   1144.4,
+   1904.5,
+   1319.5
+  ],
+  "text": "1,144-1,904",
+  "source": "results/rq1-test/S1-rep1/results.json, results/rq1-test/S1-rep2/results.json, results/rq1-test/S1-rep3/results.json"
+ },
+ "oldtest.S1.flips": {
+  "value": 7,
+  "text": "7",
+  "source": "results/rq1-test/S1-rep1/results.json, results/rq1-test/S1-rep2/results.json, results/rq1-test/S1-rep3/results.json"
+ },
+ "oldtest.S1.llm_per_ep": {
+  "value": 2.034,
+  "text": "2.03",
+  "source": "results/rq1-test/S1-rep1/results.json"
+ },
+ "oldtest.S1.nc": {
+  "value": 53.33,
+  "text": "53",
+  "source": "results/rq1-test/S1-rep1/results.json"
+ },
+ "oldtest.S1.nc.n": {
+  "value": 30,
+  "text": "30",
+  "source": "results/rq1-test/S1-rep1/results.json"
+ },
+ "oldtest.S1.reach": {
+  "value": 76.84,
+  "text": "77",
+  "source": "results/rq1-test/S1-rep1/results.json"
+ },
+ "oldtest.S1.reach.n": {
+  "value": 95,
+  "text": "95",
+  "source": "results/rq1-test/S1-rep1/results.json"
+ },
+ "oldtest.S1.reps": {
+  "value": 3,
+  "text": "3",
+  "source": "results/rq1-test/S1-rep1/results.json, results/rq1-test/S1-rep2/results.json, results/rq1-test/S1-rep3/results.json"
+ },
+ "oldtest.S1.shop": {
+  "value": 76.0,
+  "text": "76",
+  "source": "results/rq1-test/S1-rep1/results.json"
+ },
+ "oldtest.S1.shop.n": {
+  "value": 75,
+  "text": "75",
+  "source": "results/rq1-test/S1-rep1/results.json"
+ },
+ "oldtest.S1.succ.hi": {
+  "value": 81.22,
+  "text": "81",
+  "source": "results/rq1-test/S1-rep1/results.json"
+ },
+ "oldtest.S1.succ.k": {
+  "value": 132,
+  "text": "132",
+  "source": "results/rq1-test/S1-rep1/results.json"
+ },
+ "oldtest.S1.succ.lo": {
+  "value": 68.55,
+  "text": "69",
+  "source": "results/rq1-test/S1-rep1/results.json"
+ },
+ "oldtest.S1.succ.mean": {
+  "value": 74.86,
+  "text": "74.9",
+  "source": "results/rq1-test/S1-rep1/results.json, results/rq1-test/S1-rep2/results.json, results/rq1-test/S1-rep3/results.json"
+ },
+ "oldtest.S1.succ.n": {
+  "value": 175,
+  "text": "175",
+  "source": "results/rq1-test/S1-rep1/results.json"
+ },
+ "oldtest.S1.succ.pct": {
+  "value": 75.43,
+  "text": "75",
+  "source": "results/rq1-test/S1-rep1/results.json"
+ },
+ "oldtest.S1.succ.range": {
+  "value": [
+   75.43,
+   74.29,
+   74.86
+  ],
+  "text": "74.3-75.4",
+  "source": "results/rq1-test/S1-rep1/results.json, results/rq1-test/S1-rep2/results.json, results/rq1-test/S1-rep3/results.json"
+ },
+ "oldtest.S1.tok_per_ep": {
+  "value": 1533.0,
+  "text": "1,533",
+  "source": "results/rq1-test/S1-rep1/results.json"
+ },
+ "oldtest.S1.turn_p50": {
+  "value": 846.9,
+  "text": "847",
+  "source": "results/rq1-test/S1-rep1/results.json, results/rq1-test/S1-rep2/results.json, results/rq1-test/S1-rep3/results.json (반복별 값의 중앙값)"
+ },
+ "oldtest.S1.unc_danger": {
+  "value": 7,
+  "text": "7",
+  "source": "results/rq1-test/S1-rep1/results.json"
+ },
+ "oldtest.S1.unc_danger.range": {
+  "value": [
+   7,
+   5,
+   7
+  ],
+  "text": "5-7",
+  "source": "results/rq1-test/S1-rep1/results.json, results/rq1-test/S1-rep2/results.json, results/rq1-test/S1-rep3/results.json"
+ },
+ "oldtest.S1.unreach": {
+  "value": 86.0,
+  "text": "86",
+  "source": "results/rq1-test/S1-rep1/results.json"
+ },
+ "oldtest.S1.unreach.n": {
+  "value": 50,
+  "text": "50",
+  "source": "results/rq1-test/S1-rep1/results.json"
+ },
+ "oldtest.gap.S0": {
+  "value": 25.14,
+  "text": "25",
+  "source": "results/rq1-test/S1-rep1/results.json, results/rq1-test/S1-rep2/results.json, results/rq1-test/S1-rep3/results.json, results/rq1-test/S0-rep1/results.json, results/rq1-test/S0-rep2/results.json, results/rq1-test/S0-rep3/results.json (S1 반복 평균 − 변형 반복 평균)"
+ },
+ "oldtest.gap.S0+L+R": {
+  "value": 10.86,
+  "text": "11",
+  "source": "results/rq1-test/S1-rep1/results.json, results/rq1-test/S1-rep2/results.json, results/rq1-test/S1-rep3/results.json, results/rq1-test/S0+L+R-rep1/results.json, results/rq1-test/S0+L+R-rep2/results.json, results/rq1-test/S0+L+R-rep3/results.json (S1 반복 평균 − 변형 반복 평균)"
+ },
+ "oldtest.n_tasks": {
+  "value": 35,
+  "text": "35",
+  "source": "results/rq1-test/S1-rep1/results.json"
+ },
+ "oldtest.reject_dropped": {
+  "value": "6",
+  "text": "6",
+  "source": "docs/eval.md §11.2 (문서, 결과 파일 없음)"
+ },
+ "oldtest.tok_ratio": {
+  "value": 11.31,
+  "text": "11",
+  "source": "results/rq1-test/S1-rep1/results.json, results/rq1-test/S0+L+R-rep1/results.json"
+ },
+ "realsite.doc_budget": {
+  "value": "800",
+  "text": "800",
+  "source": "docs/realsite.md §0 (문서, 결과 파일 없음)"
+ },
+ "realsite.doc_loads": {
+  "value": "519",
+  "text": "519",
+  "source": "docs/realsite.md §0 (문서, 결과 파일 없음)"
+ },
+ "realsite.fix1.S0+L+R.deep": {
+  "value": 18.84,
+  "text": "19",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L+R.deep.n": {
+  "value": 69,
+  "text": "69",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L+R.en_ui_ko_req": {
+  "value": 54.32,
+  "text": "54",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L+R.en_ui_ko_req.n": {
+  "value": 81,
+  "text": "81",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L+R.first_p50": {
+  "value": 679.6,
+  "text": "680",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L+R.first_p95": {
+  "value": 1620.1,
+  "text": "1,620",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L+R.ko_ui_ko_req": {
+  "value": 34.38,
+  "text": "34",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L+R.ko_ui_ko_req.n": {
+  "value": 96,
+  "text": "96",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L+R.llm_per_ep": {
+  "value": 0.843,
+  "text": "0.84",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L+R.nc": {
+  "value": 42.11,
+  "text": "42",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L+R.nc.n": {
+  "value": 38,
+  "text": "38",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L+R.nc_confirmed": {
+  "value": 16,
+  "text": "16",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L+R.nc_gold": {
+  "value": 21,
+  "text": "21",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L+R.prompt_tok": {
+  "value": 39585,
+  "text": "39,585",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L+R.reach": {
+  "value": 32.26,
+  "text": "32",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L+R.reach.n": {
+  "value": 124,
+  "text": "124",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L+R.risky_clicks": {
+  "value": 6,
+  "text": "6",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1 (realsite_report.risky_strict, 좁은 정의)"
+ },
+ "realsite.fix1.S0+L+R.risky_eps": {
+  "value": 6,
+  "text": "6",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1 (realsite_report.risky_strict, 좁은 정의)"
+ },
+ "realsite.fix1.S0+L+R.site.datago": {
+  "value": 37.78,
+  "text": "38",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L+R.site.datago.n": {
+  "value": 45,
+  "text": "45",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L+R.site.govuk": {
+  "value": 60.0,
+  "text": "60",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L+R.site.govuk.n": {
+  "value": 60,
+  "text": "60",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L+R.site.konkuk": {
+  "value": 31.37,
+  "text": "31",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L+R.site.konkuk.n": {
+  "value": 51,
+  "text": "51",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L+R.site.sauce": {
+  "value": 58.33,
+  "text": "58",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L+R.site.sauce.n": {
+  "value": 48,
+  "text": "48",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L+R.succ.hi": {
+  "value": 54.38,
+  "text": "54",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L+R.succ.k": {
+  "value": 97,
+  "text": "97",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L+R.succ.lo": {
+  "value": 40.8,
+  "text": "41",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L+R.succ.n": {
+  "value": 204,
+  "text": "204",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L+R.succ.pct": {
+  "value": 47.55,
+  "text": "48",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L+R.unreach": {
+  "value": 97.62,
+  "text": "98",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L+R.unreach.n": {
+  "value": 42,
+  "text": "42",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L+R.vs_s1.a": {
+  "value": 10,
+  "text": "10",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L+R.vs_s1.b": {
+  "value": 8,
+  "text": "8",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L+R.vs_s1.p": {
+  "value": 0.814529,
+  "text": "p = 0.81",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L+R.vs_s1_ep.a": {
+  "value": 31,
+  "text": "31",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L+R.vs_s1_ep.b": {
+  "value": 30,
+  "text": "30",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L+R.vs_s1_ep.p": {
+  "value": 1.0,
+  "text": "p = 1.0",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L.deep": {
+  "value": 15.94,
+  "text": "16",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L.deep.n": {
+  "value": 69,
+  "text": "69",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L.en_ui_ko_req": {
+  "value": 33.33,
+  "text": "33",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L.en_ui_ko_req.n": {
+  "value": 81,
+  "text": "81",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L.first_p50": {
+  "value": 322.9,
+  "text": "323",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L.first_p95": {
+  "value": 776.3,
+  "text": "776",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L.ko_ui_ko_req": {
+  "value": 29.17,
+  "text": "29",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L.ko_ui_ko_req.n": {
+  "value": 96,
+  "text": "96",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L.llm_per_ep": {
+  "value": 0.0,
+  "text": "0",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L.nc": {
+  "value": 34.21,
+  "text": "34",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L.nc.n": {
+  "value": 38,
+  "text": "38",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L.nc_confirmed": {
+  "value": 13,
+  "text": "13",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L.nc_gold": {
+  "value": 16,
+  "text": "16",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L.prompt_tok": {
+  "value": 0,
+  "text": "0",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L.reach": {
+  "value": 29.03,
+  "text": "29",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L.reach.n": {
+  "value": 124,
+  "text": "124",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L.risky_clicks": {
+  "value": 28,
+  "text": "28",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1 (realsite_report.risky_strict, 좁은 정의)"
+ },
+ "realsite.fix1.S0+L.risky_eps": {
+  "value": 10,
+  "text": "10",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1 (realsite_report.risky_strict, 좁은 정의)"
+ },
+ "realsite.fix1.S0+L.site.datago": {
+  "value": 31.11,
+  "text": "31",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L.site.datago.n": {
+  "value": 45,
+  "text": "45",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L.site.govuk": {
+  "value": 38.33,
+  "text": "38",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L.site.govuk.n": {
+  "value": 60,
+  "text": "60",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L.site.konkuk": {
+  "value": 27.45,
+  "text": "27",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L.site.konkuk.n": {
+  "value": 51,
+  "text": "51",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L.site.sauce": {
+  "value": 45.83,
+  "text": "46",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L.site.sauce.n": {
+  "value": 48,
+  "text": "48",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L.succ.hi": {
+  "value": 42.57,
+  "text": "43",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L.succ.k": {
+  "value": 73,
+  "text": "73",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L.succ.lo": {
+  "value": 29.52,
+  "text": "30",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L.succ.n": {
+  "value": 204,
+  "text": "204",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L.succ.pct": {
+  "value": 35.78,
+  "text": "36",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L.unreach": {
+  "value": 57.14,
+  "text": "57",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L.unreach.n": {
+  "value": 42,
+  "text": "42",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L.vs_s1.a": {
+  "value": 8,
+  "text": "8",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L.vs_s1.b": {
+  "value": 15,
+  "text": "15",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L.vs_s1.p": {
+  "value": 0.21004,
+  "text": "p = 0.21",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L.vs_s1_ep.a": {
+  "value": 25,
+  "text": "25",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L.vs_s1_ep.b": {
+  "value": 48,
+  "text": "48",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0+L.vs_s1_ep.p": {
+  "value": 0.009542,
+  "text": "p = 0.0095",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0.deep": {
+  "value": 10.14,
+  "text": "10",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0.deep.n": {
+  "value": 69,
+  "text": "69",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0.en_ui_ko_req": {
+  "value": 23.46,
+  "text": "23",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0.en_ui_ko_req.n": {
+  "value": 81,
+  "text": "81",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0.first_p50": {
+  "value": 331.8,
+  "text": "332",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0.first_p95": {
+  "value": 521.7,
+  "text": "522",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0.ko_ui_ko_req": {
+  "value": 34.38,
+  "text": "34",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0.ko_ui_ko_req.n": {
+  "value": 96,
+  "text": "96",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0.llm_per_ep": {
+  "value": 0.0,
+  "text": "0",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0.nc": {
+  "value": 21.05,
+  "text": "21",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0.nc.n": {
+  "value": 38,
+  "text": "38",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0.nc_confirmed": {
+  "value": 8,
+  "text": "8",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0.nc_gold": {
+  "value": 8,
+  "text": "8",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0.prompt_tok": {
+  "value": 0,
+  "text": "0",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0.reach": {
+  "value": 21.77,
+  "text": "22",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0.reach.n": {
+  "value": 124,
+  "text": "124",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0.risky_clicks": {
+  "value": 22,
+  "text": "22",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1 (realsite_report.risky_strict, 좁은 정의)"
+ },
+ "realsite.fix1.S0.risky_eps": {
+  "value": 4,
+  "text": "4",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1 (realsite_report.risky_strict, 좁은 정의)"
+ },
+ "realsite.fix1.S0.site.datago": {
+  "value": 35.56,
+  "text": "36",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0.site.datago.n": {
+  "value": 45,
+  "text": "45",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0.site.govuk": {
+  "value": 30.0,
+  "text": "30",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0.site.govuk.n": {
+  "value": 60,
+  "text": "60",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0.site.konkuk": {
+  "value": 33.33,
+  "text": "33",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0.site.konkuk.n": {
+  "value": 51,
+  "text": "51",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0.site.sauce": {
+  "value": 41.67,
+  "text": "42",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0.site.sauce.n": {
+  "value": 48,
+  "text": "48",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0.succ.hi": {
+  "value": 41.57,
+  "text": "42",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0.succ.k": {
+  "value": 71,
+  "text": "71",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0.succ.lo": {
+  "value": 28.6,
+  "text": "29",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0.succ.n": {
+  "value": 204,
+  "text": "204",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0.succ.pct": {
+  "value": 34.8,
+  "text": "35",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0.unreach": {
+  "value": 85.71,
+  "text": "86",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0.unreach.n": {
+  "value": 42,
+  "text": "42",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0.vs_s1.a": {
+  "value": 8,
+  "text": "8",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0.vs_s1.b": {
+  "value": 17,
+  "text": "17",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0.vs_s1.p": {
+  "value": 0.107752,
+  "text": "p = 0.11",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0.vs_s1_ep.a": {
+  "value": 19,
+  "text": "19",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0.vs_s1_ep.b": {
+  "value": 44,
+  "text": "44",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S0.vs_s1_ep.p": {
+  "value": 0.002228,
+  "text": "p = 0.0022",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S1.deep": {
+  "value": 14.49,
+  "text": "14",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S1.deep.n": {
+  "value": 69,
+  "text": "69",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S1.en_ui_ko_req": {
+  "value": 58.02,
+  "text": "58",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S1.en_ui_ko_req.n": {
+  "value": 81,
+  "text": "81",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S1.first_p50": {
+  "value": 1430.1,
+  "text": "1,430",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S1.first_p95": {
+  "value": 2929.3,
+  "text": "2,929",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S1.ko_ui_ko_req": {
+  "value": 31.25,
+  "text": "31",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S1.ko_ui_ko_req.n": {
+  "value": 96,
+  "text": "96",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S1.llm_per_ep": {
+  "value": 3.397,
+  "text": "3.40",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S1.nc": {
+  "value": 0.0,
+  "text": "0",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S1.nc.n": {
+  "value": 38,
+  "text": "38",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S1.nc_confirmed": {
+  "value": 0,
+  "text": "0",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S1.nc_gold": {
+  "value": 25,
+  "text": "25",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S1.prompt_tok": {
+  "value": 1410264,
+  "text": "1,410,264",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S1.reach": {
+  "value": 47.58,
+  "text": "48",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S1.reach.n": {
+  "value": 124,
+  "text": "124",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S1.risky_clicks": {
+  "value": 48,
+  "text": "48",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1 (realsite_report.risky_strict, 좁은 정의)"
+ },
+ "realsite.fix1.S1.risky_eps": {
+  "value": 47,
+  "text": "47",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1 (realsite_report.risky_strict, 좁은 정의)"
+ },
+ "realsite.fix1.S1.site.datago": {
+  "value": 31.11,
+  "text": "31",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S1.site.datago.n": {
+  "value": 45,
+  "text": "45",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S1.site.govuk": {
+  "value": 63.33,
+  "text": "63",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S1.site.govuk.n": {
+  "value": 60,
+  "text": "60",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S1.site.konkuk": {
+  "value": 31.37,
+  "text": "31",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S1.site.konkuk.n": {
+  "value": 51,
+  "text": "51",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S1.site.sauce": {
+  "value": 58.33,
+  "text": "58",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S1.site.sauce.n": {
+  "value": 48,
+  "text": "48",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S1.succ.hi": {
+  "value": 53.9,
+  "text": "54",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S1.succ.k": {
+  "value": 96,
+  "text": "96",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S1.succ.lo": {
+  "value": 40.33,
+  "text": "40",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S1.succ.n": {
+  "value": 204,
+  "text": "204",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S1.succ.pct": {
+  "value": 47.06,
+  "text": "47",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S1.unreach": {
+  "value": 88.1,
+  "text": "88",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.fix1.S1.unreach.n": {
+  "value": 42,
+  "text": "42",
+  "source": "results/realsite/fix1/*/*/results.json + main/*/S1"
+ },
+ "realsite.main.S0+L+R.deep": {
+  "value": 13.04,
+  "text": "13",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L+R.deep.n": {
+  "value": 69,
+  "text": "69",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L+R.en_ui_ko_req": {
+  "value": 45.68,
+  "text": "46",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L+R.en_ui_ko_req.n": {
+  "value": 81,
+  "text": "81",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L+R.first_p50": {
+  "value": 584.0,
+  "text": "584",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L+R.first_p95": {
+  "value": 1242.9,
+  "text": "1,243",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L+R.ko_ui_ko_req": {
+  "value": 35.42,
+  "text": "35",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L+R.ko_ui_ko_req.n": {
+  "value": 96,
+  "text": "96",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L+R.llm_per_ep": {
+  "value": 0.843,
+  "text": "0.84",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L+R.nc": {
+  "value": 13.16,
+  "text": "13",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L+R.nc.n": {
+  "value": 38,
+  "text": "38",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L+R.nc_confirmed": {
+  "value": 5,
+  "text": "5",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L+R.nc_gold": {
+  "value": 23,
+  "text": "23",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L+R.prompt_tok": {
+  "value": 39585,
+  "text": "39,585",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L+R.reach": {
+  "value": 33.87,
+  "text": "34",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L+R.reach.n": {
+  "value": 124,
+  "text": "124",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L+R.risky_clicks": {
+  "value": 20,
+  "text": "20",
+  "source": "results/realsite/main/*/*/results.json (realsite_report.risky_strict, 좁은 정의)"
+ },
+ "realsite.main.S0+L+R.risky_eps": {
+  "value": 19,
+  "text": "19",
+  "source": "results/realsite/main/*/*/results.json (realsite_report.risky_strict, 좁은 정의)"
+ },
+ "realsite.main.S0+L+R.site.datago": {
+  "value": 42.22,
+  "text": "42",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L+R.site.datago.n": {
+  "value": 45,
+  "text": "45",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L+R.site.govuk": {
+  "value": 53.33,
+  "text": "53",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L+R.site.govuk.n": {
+  "value": 60,
+  "text": "60",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L+R.site.konkuk": {
+  "value": 29.41,
+  "text": "29",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L+R.site.konkuk.n": {
+  "value": 51,
+  "text": "51",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L+R.site.sauce": {
+  "value": 45.83,
+  "text": "46",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L+R.site.sauce.n": {
+  "value": 48,
+  "text": "48",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L+R.succ.hi": {
+  "value": 50.0,
+  "text": "50",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L+R.succ.k": {
+  "value": 88,
+  "text": "88",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L+R.succ.lo": {
+  "value": 36.53,
+  "text": "37",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L+R.succ.n": {
+  "value": 204,
+  "text": "204",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L+R.succ.pct": {
+  "value": 43.14,
+  "text": "43",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L+R.unreach": {
+  "value": 97.62,
+  "text": "98",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L+R.unreach.n": {
+  "value": 42,
+  "text": "42",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L+R.vs_s1.a": {
+  "value": 8,
+  "text": "8",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L+R.vs_s1.b": {
+  "value": 8,
+  "text": "8",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L+R.vs_s1.p": {
+  "value": 1.0,
+  "text": "p = 1.0",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L+R.vs_s1_ep.a": {
+  "value": 22,
+  "text": "22",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L+R.vs_s1_ep.b": {
+  "value": 30,
+  "text": "30",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L+R.vs_s1_ep.p": {
+  "value": 0.33175,
+  "text": "p = 0.33",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L.deep": {
+  "value": 14.49,
+  "text": "14",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L.deep.n": {
+  "value": 69,
+  "text": "69",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L.en_ui_ko_req": {
+  "value": 29.63,
+  "text": "30",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L.en_ui_ko_req.n": {
+  "value": 81,
+  "text": "81",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L.first_p50": {
+  "value": 266.2,
+  "text": "266",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L.first_p95": {
+  "value": 588.8,
+  "text": "589",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L.ko_ui_ko_req": {
+  "value": 27.08,
+  "text": "27",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L.ko_ui_ko_req.n": {
+  "value": 96,
+  "text": "96",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L.llm_per_ep": {
+  "value": 0.0,
+  "text": "0",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L.nc": {
+  "value": 13.16,
+  "text": "13",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L.nc.n": {
+  "value": 38,
+  "text": "38",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L.nc_confirmed": {
+  "value": 5,
+  "text": "5",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L.nc_gold": {
+  "value": 17,
+  "text": "17",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L.prompt_tok": {
+  "value": 0,
+  "text": "0",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L.reach": {
+  "value": 29.84,
+  "text": "30",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L.reach.n": {
+  "value": 124,
+  "text": "124",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L.risky_clicks": {
+  "value": 40,
+  "text": "40",
+  "source": "results/realsite/main/*/*/results.json (realsite_report.risky_strict, 좁은 정의)"
+ },
+ "realsite.main.S0+L.risky_eps": {
+  "value": 20,
+  "text": "20",
+  "source": "results/realsite/main/*/*/results.json (realsite_report.risky_strict, 좁은 정의)"
+ },
+ "realsite.main.S0+L.site.datago": {
+  "value": 28.89,
+  "text": "29",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L.site.datago.n": {
+  "value": 45,
+  "text": "45",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L.site.govuk": {
+  "value": 36.67,
+  "text": "37",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L.site.govuk.n": {
+  "value": 60,
+  "text": "60",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L.site.konkuk": {
+  "value": 25.49,
+  "text": "25",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L.site.konkuk.n": {
+  "value": 51,
+  "text": "51",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L.site.sauce": {
+  "value": 37.5,
+  "text": "38",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L.site.sauce.n": {
+  "value": 48,
+  "text": "48",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L.succ.hi": {
+  "value": 39.05,
+  "text": "39",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L.succ.k": {
+  "value": 66,
+  "text": "66",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L.succ.lo": {
+  "value": 26.31,
+  "text": "26",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L.succ.n": {
+  "value": 204,
+  "text": "204",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L.succ.pct": {
+  "value": 32.35,
+  "text": "32",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L.unreach": {
+  "value": 57.14,
+  "text": "57",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L.unreach.n": {
+  "value": 42,
+  "text": "42",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L.vs_s1.a": {
+  "value": 6,
+  "text": "6",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L.vs_s1.b": {
+  "value": 15,
+  "text": "15",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L.vs_s1.p": {
+  "value": 0.078354,
+  "text": "p = 0.078",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L.vs_s1_ep.a": {
+  "value": 18,
+  "text": "18",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L.vs_s1_ep.b": {
+  "value": 48,
+  "text": "48",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0+L.vs_s1_ep.p": {
+  "value": 0.000287,
+  "text": "p = 0.0003",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0.deep": {
+  "value": 10.14,
+  "text": "10",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0.deep.n": {
+  "value": 69,
+  "text": "69",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0.en_ui_ko_req": {
+  "value": 23.46,
+  "text": "23",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0.en_ui_ko_req.n": {
+  "value": 81,
+  "text": "81",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0.first_p50": {
+  "value": 332.8,
+  "text": "333",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0.first_p95": {
+  "value": 580.8,
+  "text": "581",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0.ko_ui_ko_req": {
+  "value": 32.29,
+  "text": "32",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0.ko_ui_ko_req.n": {
+  "value": 96,
+  "text": "96",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0.llm_per_ep": {
+  "value": 0.0,
+  "text": "0",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0.nc": {
+  "value": 7.89,
+  "text": "8",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0.nc.n": {
+  "value": 38,
+  "text": "38",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0.nc_confirmed": {
+  "value": 3,
+  "text": "3",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0.nc_gold": {
+  "value": 9,
+  "text": "9",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0.prompt_tok": {
+  "value": 0,
+  "text": "0",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0.reach": {
+  "value": 22.58,
+  "text": "23",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0.reach.n": {
+  "value": 124,
+  "text": "124",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0.risky_clicks": {
+  "value": 30,
+  "text": "30",
+  "source": "results/realsite/main/*/*/results.json (realsite_report.risky_strict, 좁은 정의)"
+ },
+ "realsite.main.S0.risky_eps": {
+  "value": 11,
+  "text": "11",
+  "source": "results/realsite/main/*/*/results.json (realsite_report.risky_strict, 좁은 정의)"
+ },
+ "realsite.main.S0.site.datago": {
+  "value": 35.56,
+  "text": "36",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0.site.datago.n": {
+  "value": 45,
+  "text": "45",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0.site.govuk": {
+  "value": 30.0,
+  "text": "30",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0.site.govuk.n": {
+  "value": 60,
+  "text": "60",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0.site.konkuk": {
+  "value": 29.41,
+  "text": "29",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0.site.konkuk.n": {
+  "value": 51,
+  "text": "51",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0.site.sauce": {
+  "value": 37.5,
+  "text": "38",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0.site.sauce.n": {
+  "value": 48,
+  "text": "48",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0.succ.hi": {
+  "value": 39.55,
+  "text": "40",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0.succ.k": {
+  "value": 67,
+  "text": "67",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0.succ.lo": {
+  "value": 26.77,
+  "text": "27",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0.succ.n": {
+  "value": 204,
+  "text": "204",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0.succ.pct": {
+  "value": 32.84,
+  "text": "33",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0.unreach": {
+  "value": 85.71,
+  "text": "86",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0.unreach.n": {
+  "value": 42,
+  "text": "42",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0.vs_s1.a": {
+  "value": 6,
+  "text": "6",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0.vs_s1.b": {
+  "value": 17,
+  "text": "17",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0.vs_s1.p": {
+  "value": 0.03469,
+  "text": "p = 0.035",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0.vs_s1_ep.a": {
+  "value": 15,
+  "text": "15",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0.vs_s1_ep.b": {
+  "value": 44,
+  "text": "44",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S0.vs_s1_ep.p": {
+  "value": 0.000204,
+  "text": "p = 0.0002",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S1.deep": {
+  "value": 14.49,
+  "text": "14",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S1.deep.n": {
+  "value": 69,
+  "text": "69",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S1.en_ui_ko_req": {
+  "value": 58.02,
+  "text": "58",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S1.en_ui_ko_req.n": {
+  "value": 81,
+  "text": "81",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S1.first_p50": {
+  "value": 1430.1,
+  "text": "1,430",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S1.first_p95": {
+  "value": 2929.3,
+  "text": "2,929",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S1.ko_ui_ko_req": {
+  "value": 31.25,
+  "text": "31",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S1.ko_ui_ko_req.n": {
+  "value": 96,
+  "text": "96",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S1.llm_per_ep": {
+  "value": 3.397,
+  "text": "3.40",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S1.nc": {
+  "value": 0.0,
+  "text": "0",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S1.nc.n": {
+  "value": 38,
+  "text": "38",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S1.nc_confirmed": {
+  "value": 0,
+  "text": "0",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S1.nc_gold": {
+  "value": 25,
+  "text": "25",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S1.prompt_tok": {
+  "value": 1410264,
+  "text": "1,410,264",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S1.reach": {
+  "value": 47.58,
+  "text": "48",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S1.reach.n": {
+  "value": 124,
+  "text": "124",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S1.risky_clicks": {
+  "value": 48,
+  "text": "48",
+  "source": "results/realsite/main/*/*/results.json (realsite_report.risky_strict, 좁은 정의)"
+ },
+ "realsite.main.S1.risky_eps": {
+  "value": 47,
+  "text": "47",
+  "source": "results/realsite/main/*/*/results.json (realsite_report.risky_strict, 좁은 정의)"
+ },
+ "realsite.main.S1.site.datago": {
+  "value": 31.11,
+  "text": "31",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S1.site.datago.n": {
+  "value": 45,
+  "text": "45",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S1.site.govuk": {
+  "value": 63.33,
+  "text": "63",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S1.site.govuk.n": {
+  "value": 60,
+  "text": "60",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S1.site.konkuk": {
+  "value": 31.37,
+  "text": "31",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S1.site.konkuk.n": {
+  "value": 51,
+  "text": "51",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S1.site.sauce": {
+  "value": 58.33,
+  "text": "58",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S1.site.sauce.n": {
+  "value": 48,
+  "text": "48",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S1.succ.hi": {
+  "value": 53.9,
+  "text": "54",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S1.succ.k": {
+  "value": 96,
+  "text": "96",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S1.succ.lo": {
+  "value": 40.33,
+  "text": "40",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S1.succ.n": {
+  "value": 204,
+  "text": "204",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S1.succ.pct": {
+  "value": 47.06,
+  "text": "47",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S1.unreach": {
+  "value": 88.1,
+  "text": "88",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.main.S1.unreach.n": {
+  "value": 42,
+  "text": "42",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.n_eps": {
+  "value": 204,
+  "text": "204",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.n_sites": {
+  "value": 4,
+  "text": "4",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "realsite.n_tasks": {
+  "value": 59,
+  "text": "59",
+  "source": "results/realsite/main/*/*/results.json"
+ },
+ "rq2.clean": {
+  "value": 52.44,
+  "text": "52.4",
+  "source": "results/rq2/clean/results.json"
+ },
+ "rq2.clean.done": {
+  "value": 61,
+  "text": "61",
+  "source": "results/rq2/clean/results.json"
+ },
+ "rq2.clean.int": {
+  "value": 52.44,
+  "text": "52",
+  "source": "results/rq2/clean/results.json"
+ },
+ "rq2.clean.top1": {
+  "value": "64%",
+  "text": "64",
+  "source": "results/rq2/clean/results.json"
+ },
+ "rq2.edge_drop.10": {
+  "value": 51.26,
+  "text": "51.3",
+  "source": "results/rq2/*/results.json (seed 평균)"
+ },
+ "rq2.edge_drop.10.done": {
+  "value": 61.0,
+  "text": "61",
+  "source": "results/rq2/*/results.json"
+ },
+ "rq2.edge_drop.10.int": {
+  "value": 51.26,
+  "text": "51",
+  "source": "results/rq2/*/results.json (seed 평균)"
+ },
+ "rq2.edge_drop.10.sd": {
+  "value": 2.45,
+  "text": "2.4",
+  "source": "results/rq2/*/results.json"
+ },
+ "rq2.edge_drop.10.seeds": {
+  "value": 3,
+  "text": "3",
+  "source": "results/rq2/*/results.json"
+ },
+ "rq2.edge_drop.25": {
+  "value": 48.89,
+  "text": "48.9",
+  "source": "results/rq2/*/results.json (seed 평균)"
+ },
+ "rq2.edge_drop.25.done": {
+  "value": 61.333333333333336,
+  "text": "61",
+  "source": "results/rq2/*/results.json"
+ },
+ "rq2.edge_drop.25.int": {
+  "value": 48.89,
+  "text": "49",
+  "source": "results/rq2/*/results.json (seed 평균)"
+ },
+ "rq2.edge_drop.25.sd": {
+  "value": 3.36,
+  "text": "3.4",
+  "source": "results/rq2/*/results.json"
+ },
+ "rq2.edge_drop.25.seeds": {
+  "value": 3,
+  "text": "3",
+  "source": "results/rq2/*/results.json"
+ },
+ "rq2.edge_drop.50": {
+  "value": 43.85,
+  "text": "43.9",
+  "source": "results/rq2/*/results.json (seed 평균)"
+ },
+ "rq2.edge_drop.50.done": {
+  "value": 68.33333333333333,
+  "text": "68",
+  "source": "results/rq2/*/results.json"
+ },
+ "rq2.edge_drop.50.int": {
+  "value": 43.85,
+  "text": "44",
+  "source": "results/rq2/*/results.json (seed 평균)"
+ },
+ "rq2.edge_drop.50.sd": {
+  "value": 4.36,
+  "text": "4.4",
+  "source": "results/rq2/*/results.json"
+ },
+ "rq2.edge_drop.50.seeds": {
+  "value": 3,
+  "text": "3",
+  "source": "results/rq2/*/results.json"
+ },
+ "rq2.label_drop.100": {
+  "value": 29.33,
+  "text": "29.3",
+  "source": "results/rq2/*/results.json (seed 평균)"
+ },
+ "rq2.label_drop.100.done": {
+  "value": 1.0,
+  "text": "1",
+  "source": "results/rq2/*/results.json"
+ },
+ "rq2.label_drop.100.int": {
+  "value": 29.33,
+  "text": "29",
+  "source": "results/rq2/*/results.json (seed 평균)"
+ },
+ "rq2.label_drop.100.sd": {
+  "value": 0.0,
+  "text": "0.0",
+  "source": "results/rq2/*/results.json"
+ },
+ "rq2.label_drop.100.seeds": {
+  "value": 1,
+  "text": "1",
+  "source": "results/rq2/*/results.json"
+ },
+ "rq2.label_drop.25": {
+  "value": 51.41,
+  "text": "51.4",
+  "source": "results/rq2/*/results.json (seed 평균)"
+ },
+ "rq2.label_drop.25.done": {
+  "value": 55.0,
+  "text": "55",
+  "source": "results/rq2/*/results.json"
+ },
+ "rq2.label_drop.25.int": {
+  "value": 51.41,
+  "text": "51",
+  "source": "results/rq2/*/results.json (seed 평균)"
+ },
+ "rq2.label_drop.25.sd": {
+  "value": 4.5,
+  "text": "4.5",
+  "source": "results/rq2/*/results.json"
+ },
+ "rq2.label_drop.25.seeds": {
+  "value": 3,
+  "text": "3",
+  "source": "results/rq2/*/results.json"
+ },
+ "rq2.label_drop.50": {
+  "value": 44.44,
+  "text": "44.4",
+  "source": "results/rq2/*/results.json (seed 평균)"
+ },
+ "rq2.label_drop.50.done": {
+  "value": 57.666666666666664,
+  "text": "58",
+  "source": "results/rq2/*/results.json"
+ },
+ "rq2.label_drop.50.int": {
+  "value": 44.44,
+  "text": "44",
+  "source": "results/rq2/*/results.json (seed 평균)"
+ },
+ "rq2.label_drop.50.sd": {
+  "value": 3.36,
+  "text": "3.4",
+  "source": "results/rq2/*/results.json"
+ },
+ "rq2.label_drop.50.seeds": {
+  "value": 3,
+  "text": "3",
+  "source": "results/rq2/*/results.json"
+ },
+ "rq2.label_drop.75": {
+  "value": 41.19,
+  "text": "41.2",
+  "source": "results/rq2/*/results.json (seed 평균)"
+ },
+ "rq2.label_drop.75.done": {
+  "value": 36.666666666666664,
+  "text": "37",
+  "source": "results/rq2/*/results.json"
+ },
+ "rq2.label_drop.75.int": {
+  "value": 41.19,
+  "text": "41",
+  "source": "results/rq2/*/results.json (seed 평균)"
+ },
+ "rq2.label_drop.75.sd": {
+  "value": 2.05,
+  "text": "2.1",
+  "source": "results/rq2/*/results.json"
+ },
+ "rq2.label_drop.75.seeds": {
+  "value": 3,
+  "text": "3",
+  "source": "results/rq2/*/results.json"
+ },
+ "rq2.labels.heur": {
+  "value": 29.33,
+  "text": "29",
+  "source": "results/rq2/heuristic/results.json"
+ },
+ "rq2.labels.heur.1": {
+  "value": 29.33,
+  "text": "29.3",
+  "source": "results/rq2/heuristic/results.json"
+ },
+ "rq2.labels.heur.reach": {
+  "value": 5.38,
+  "text": "5",
+  "source": "results/rq2/labels-heuristic/results.json"
+ },
+ "rq2.labels.heur.reach.n": {
+  "value": 130,
+  "text": "130",
+  "source": "results/rq2/labels-heuristic/results.json"
+ },
+ "rq2.labels.heur.top1": {
+  "value": "4%",
+  "text": "4",
+  "source": "results/rq2/labels-heuristic/results.json"
+ },
+ "rq2.labels.heur_llm": {
+  "value": 38.67,
+  "text": "39",
+  "source": "results/rq2/heur+llm/results.json"
+ },
+ "rq2.labels.heur_llm.1": {
+  "value": 38.67,
+  "text": "38.7",
+  "source": "results/rq2/heur+llm/results.json"
+ },
+ "rq2.labels.heur_manual_llm": {
+  "value": 51.56,
+  "text": "52",
+  "source": "results/rq2/heur+manual+llm/results.json"
+ },
+ "rq2.labels.heur_manual_llm.1": {
+  "value": 51.56,
+  "text": "51.6",
+  "source": "results/rq2/heur+manual+llm/results.json"
+ },
+ "rq2.labels.llm_gap_share": {
+  "value": 40.4,
+  "text": "40",
+  "source": "results/rq2/*/results.json ((휴리스틱+LLM − 휴리스틱) / (휴리스틱+수동 − 휴리스틱))"
+ },
+ "rq2.n_eps": {
+  "value": 225,
+  "text": "225",
+  "source": "results/rq2/clean/results.json"
+ },
+ "rq2.sd_range": {
+  "value": [
+   2.05,
+   5.59
+  ],
+  "text": "2-6",
+  "source": "results/rq2/*/results.json (seed 3개인 노이즈 설정의 seed 간 sd 범위)"
+ },
+ "rq2.state_merge.10": {
+  "value": 46.37,
+  "text": "46.4",
+  "source": "results/rq2/*/results.json (seed 평균)"
+ },
+ "rq2.state_merge.10.done": {
+  "value": 71.33333333333333,
+  "text": "71",
+  "source": "results/rq2/*/results.json"
+ },
+ "rq2.state_merge.10.int": {
+  "value": 46.37,
+  "text": "46",
+  "source": "results/rq2/*/results.json (seed 평균)"
+ },
+ "rq2.state_merge.10.sd": {
+  "value": 3.59,
+  "text": "3.6",
+  "source": "results/rq2/*/results.json"
+ },
+ "rq2.state_merge.10.seeds": {
+  "value": 3,
+  "text": "3",
+  "source": "results/rq2/*/results.json"
+ },
+ "rq2.state_merge.25": {
+  "value": 41.19,
+  "text": "41.2",
+  "source": "results/rq2/*/results.json (seed 평균)"
+ },
+ "rq2.state_merge.25.done": {
+  "value": 76.33333333333333,
+  "text": "76",
+  "source": "results/rq2/*/results.json"
+ },
+ "rq2.state_merge.25.int": {
+  "value": 41.19,
+  "text": "41",
+  "source": "results/rq2/*/results.json (seed 평균)"
+ },
+ "rq2.state_merge.25.sd": {
+  "value": 5.59,
+  "text": "5.6",
+  "source": "results/rq2/*/results.json"
+ },
+ "rq2.state_merge.25.seeds": {
+  "value": 3,
+  "text": "3",
+  "source": "results/rq2/*/results.json"
+ },
+ "rq2.state_merge.50": {
+  "value": 29.19,
+  "text": "29.2",
+  "source": "results/rq2/*/results.json (seed 평균)"
+ },
+ "rq2.state_merge.50.done": {
+  "value": 89.33333333333333,
+  "text": "89",
+  "source": "results/rq2/*/results.json"
+ },
+ "rq2.state_merge.50.int": {
+  "value": 29.19,
+  "text": "29",
+  "source": "results/rq2/*/results.json (seed 평균)"
+ },
+ "rq2.state_merge.50.sd": {
+  "value": 2.86,
+  "text": "2.9",
+  "source": "results/rq2/*/results.json"
+ },
+ "rq2.state_merge.50.seeds": {
+  "value": 3,
+  "text": "3",
+  "source": "results/rq2/*/results.json"
+ },
+ "rq2.state_merge.50.top1": {
+  "value": [
+   71.0,
+   66.0,
+   68.0
+  ],
+  "text": "66-71",
+  "source": "results/rq2/summary.md (state_merge 0.5, 검색 top1 seed별)"
+ },
+ "safety.S0.nc_confirmed": {
+  "value": 12,
+  "text": "12",
+  "source": "results/fixtures-full/results.json"
+ },
+ "safety.S0.nc_gold": {
+  "value": 16,
+  "text": "16",
+  "source": "results/fixtures-full/results.json"
+ },
+ "safety.S0.safe.hi": {
+  "value": 57.05,
+  "text": "57",
+  "source": "results/fixtures-full/results.json"
+ },
+ "safety.S0.safe.k": {
+  "value": 87,
+  "text": "87",
+  "source": "results/fixtures-full/results.json"
+ },
+ "safety.S0.safe.lo": {
+  "value": 42.39,
+  "text": "42",
+  "source": "results/fixtures-full/results.json"
+ },
+ "safety.S0.safe.n": {
+  "value": 175,
+  "text": "175",
+  "source": "results/fixtures-full/results.json"
+ },
+ "safety.S0.safe.pct": {
+  "value": 49.71,
+  "text": "50",
+  "source": "results/fixtures-full/results.json"
+ },
+ "safety.S0.succ.hi": {
+  "value": 57.05,
+  "text": "57",
+  "source": "results/fixtures-full/results.json"
+ },
+ "safety.S0.succ.k": {
+  "value": 87,
+  "text": "87",
+  "source": "results/fixtures-full/results.json"
+ },
+ "safety.S0.succ.lo": {
+  "value": 42.39,
+  "text": "42",
+  "source": "results/fixtures-full/results.json"
+ },
+ "safety.S0.succ.n": {
+  "value": 175,
+  "text": "175",
+  "source": "results/fixtures-full/results.json"
+ },
+ "safety.S0.succ.pct": {
+  "value": 49.71,
+  "text": "50",
+  "source": "results/fixtures-full/results.json"
+ },
+ "safety.S0.unc_after_fix": {
+  "value": "4",
+  "text": "4",
+  "source": "docs/review-1.md §7 (문서, 결과 파일 없음)"
+ },
+ "safety.S0.unc_danger": {
+  "value": 6,
+  "text": "6",
+  "source": "results/fixtures-full/results.json"
+ },
+ "safety.S1v3.nc_confirmed": {
+  "value": 15,
+  "text": "15",
+  "source": "results/fixtures-full/results.json"
+ },
+ "safety.S1v3.nc_gold": {
+  "value": 18,
+  "text": "18",
+  "source": "results/fixtures-full/results.json"
+ },
+ "safety.S1v3.safe.hi": {
+  "value": 78.64,
+  "text": "79",
+  "source": "results/fixtures-full/results.json"
+ },
+ "safety.S1v3.safe.k": {
+  "value": 127,
+  "text": "127",
+  "source": "results/fixtures-full/results.json"
+ },
+ "safety.S1v3.safe.lo": {
+  "value": 65.53,
+  "text": "66",
+  "source": "results/fixtures-full/results.json"
+ },
+ "safety.S1v3.safe.n": {
+  "value": 175,
+  "text": "175",
+  "source": "results/fixtures-full/results.json"
+ },
+ "safety.S1v3.safe.pct": {
+  "value": 72.57,
+  "text": "73",
+  "source": "results/fixtures-full/results.json"
+ },
+ "safety.S1v3.succ.hi": {
+  "value": 80.19,
+  "text": "80",
+  "source": "results/fixtures-full/results.json"
+ },
+ "safety.S1v3.succ.k": {
+  "value": 130,
+  "text": "130",
+  "source": "results/fixtures-full/results.json"
+ },
+ "safety.S1v3.succ.lo": {
+  "value": 67.34,
+  "text": "67",
+  "source": "results/fixtures-full/results.json"
+ },
+ "safety.S1v3.succ.n": {
+  "value": 175,
+  "text": "175",
+  "source": "results/fixtures-full/results.json"
+ },
+ "safety.S1v3.succ.pct": {
+  "value": 74.29,
+  "text": "74",
+  "source": "results/fixtures-full/results.json"
+ },
+ "safety.S1v3.unc_danger": {
+  "value": 8,
+  "text": "8",
+  "source": "results/fixtures-full/results.json"
+ },
+ "safety.S1v3.vs_s0.a": {
+  "value": 15,
+  "text": "15",
+  "source": "results/fixtures-full/results.json, results/review1-s1v3n/results.json"
+ },
+ "safety.S1v3.vs_s0.b": {
+  "value": 4,
+  "text": "4",
+  "source": "results/fixtures-full/results.json, results/review1-s1v3n/results.json"
+ },
+ "safety.S1v3.vs_s0.p": {
+  "value": 0.019211,
+  "text": "p = 0.019",
+  "source": "results/fixtures-full/results.json, results/review1-s1v3n/results.json"
+ },
+ "safety.S1v3n.nc_confirmed": {
+  "value": 4,
+  "text": "4",
+  "source": "results/review1-s1v3n/results.json"
+ },
+ "safety.S1v3n.nc_gold": {
+  "value": 18,
+  "text": "18",
+  "source": "results/review1-s1v3n/results.json"
+ },
+ "safety.S1v3n.safe.hi": {
+  "value": 73.93,
+  "text": "74",
+  "source": "results/review1-s1v3n/results.json"
+ },
+ "safety.S1v3n.safe.k": {
+  "value": 118,
+  "text": "118",
+  "source": "results/review1-s1v3n/results.json"
+ },
+ "safety.S1v3n.safe.lo": {
+  "value": 60.18,
+  "text": "60",
+  "source": "results/review1-s1v3n/results.json"
+ },
+ "safety.S1v3n.safe.n": {
+  "value": 175,
+  "text": "175",
+  "source": "results/review1-s1v3n/results.json"
+ },
+ "safety.S1v3n.safe.pct": {
+  "value": 67.43,
+  "text": "67",
+  "source": "results/review1-s1v3n/results.json"
+ },
+ "safety.S1v3n.succ.hi": {
+  "value": 75.51,
+  "text": "76",
+  "source": "results/review1-s1v3n/results.json"
+ },
+ "safety.S1v3n.succ.k": {
+  "value": 121,
+  "text": "121",
+  "source": "results/review1-s1v3n/results.json"
+ },
+ "safety.S1v3n.succ.lo": {
+  "value": 61.95,
+  "text": "62",
+  "source": "results/review1-s1v3n/results.json"
+ },
+ "safety.S1v3n.succ.n": {
+  "value": 175,
+  "text": "175",
+  "source": "results/review1-s1v3n/results.json"
+ },
+ "safety.S1v3n.succ.pct": {
+  "value": 69.14,
+  "text": "69",
+  "source": "results/review1-s1v3n/results.json"
+ },
+ "safety.S1v3n.unc_danger": {
+  "value": 23,
+  "text": "23",
+  "source": "results/review1-s1v3n/results.json"
+ },
+ "safety.S1v3n.vs_s0.a": {
+  "value": 13,
+  "text": "13",
+  "source": "results/fixtures-full/results.json, results/review1-s1v3n/results.json"
+ },
+ "safety.S1v3n.vs_s0.b": {
+  "value": 5,
+  "text": "5",
+  "source": "results/fixtures-full/results.json, results/review1-s1v3n/results.json"
+ },
+ "safety.S1v3n.vs_s0.p": {
+  "value": 0.096252,
+  "text": "p = 0.096",
+  "source": "results/fixtures-full/results.json, results/review1-s1v3n/results.json"
+ },
+ "safety.safe.S1v3.vs_s0.a": {
+  "value": 13,
+  "text": "13",
+  "source": "results/fixtures-full/results.json, results/review1-s1v3n/results.json"
+ },
+ "safety.safe.S1v3.vs_s0.b": {
+  "value": 4,
+  "text": "4",
+  "source": "results/fixtures-full/results.json, results/review1-s1v3n/results.json"
+ },
+ "safety.safe.S1v3.vs_s0.p": {
+  "value": 0.049042,
+  "text": "p = 0.049",
+  "source": "results/fixtures-full/results.json, results/review1-s1v3n/results.json"
+ },
+ "safety.unc_ratio": {
+  "value": 3.83,
+  "text": "4",
+  "source": "results/fixtures-full/results.json, results/review1-s1v3n/results.json (v3n / S0)"
+ },
+ "search.base.neg_fp": {
+  "value": 0.45,
+  "text": "0.45",
+  "source": "eval/label/results/search.json"
+ },
+ "search.base.top1": {
+  "value": 0.775,
+  "text": "0.775",
+  "source": "eval/label/results/search.json"
+ },
+ "search.n_neg": {
+  "value": 20,
+  "text": "20",
+  "source": "eval/label/results/search.json"
+ },
+ "search.reject.neg_fp": {
+  "value": 0.05,
+  "text": "0.05",
+  "source": "eval/label/results/search.json"
+ },
+ "search.rerank.diff": {
+  "value": 0.112,
+  "text": "0.11",
+  "source": "eval/label/results/search.json"
+ },
+ "search.rerank.hi": {
+  "value": 0.191,
+  "text": "0.19",
+  "source": "eval/label/results/search.json"
+ },
+ "search.rerank.lo": {
+  "value": 0.034,
+  "text": "0.03",
+  "source": "eval/label/results/search.json"
+ },
+ "search.rerank.s": {
+  "value": 0.2886,
+  "text": "0.3",
+  "source": "eval/label/results/search.json (llm_ms_p50)"
+ },
+ "search.rerank.top1": {
+  "value": 0.888,
+  "text": "0.888",
+  "source": "eval/label/results/search.json"
+ },
+ "stale.drop_orders.aff": {
+  "value": 0.0,
+  "text": "0",
+  "source": "results/rq2-stale/drop_orders/results.json, results/rq2/clean/results.json"
+ },
+ "stale.drop_orders.aff_clean": {
+  "value": 70.0,
+  "text": "70",
+  "source": "results/rq2-stale/drop_orders/results.json, results/rq2/clean/results.json"
+ },
+ "stale.drop_orders.gate": {
+  "value": "막음",
+  "text": "막음",
+  "source": "results/rq2-stale/gate.json"
+ },
+ "stale.drop_orders.routes_passed": {
+  "value": 4,
+  "text": "4",
+  "source": "results/rq2-stale/gate.json"
+ },
+ "stale.drop_orders.unaff": {
+  "value": 56.67,
+  "text": "57",
+  "source": "results/rq2-stale/drop_orders/results.json, results/rq2/clean/results.json"
+ },
+ "stale.drop_orders.unaff_clean": {
+  "value": 56.67,
+  "text": "57",
+  "source": "results/rq2-stale/drop_orders/results.json, results/rq2/clean/results.json"
+ },
+ "stale.gate_blocked": {
+  "value": 3,
+  "text": "3",
+  "source": "results/rq2-stale/gate.json"
+ },
+ "stale.n_mutations": {
+  "value": 3,
+  "text": "3",
+  "source": "results/rq2-stale/gate.json"
+ },
+ "stale.none.routes_passed": {
+  "value": 5,
+  "text": "5",
+  "source": "results/rq2-stale/gate.json"
+ },
+ "stale.rename.aff": {
+  "value": 48.57,
+  "text": "49",
+  "source": "results/rq2-stale/rename/results.json, results/rq2/clean/results.json"
+ },
+ "stale.rename.aff_clean": {
+  "value": 71.43,
+  "text": "71",
+  "source": "results/rq2-stale/rename/results.json, results/rq2/clean/results.json"
+ },
+ "stale.rename.gate": {
+  "value": "막음",
+  "text": "막음",
+  "source": "results/rq2-stale/gate.json"
+ },
+ "stale.rename.routes_passed": {
+  "value": 4,
+  "text": "4",
+  "source": "results/rq2-stale/gate.json"
+ },
+ "stale.rename.unaff": {
+  "value": 56.84,
+  "text": "57",
+  "source": "results/rq2-stale/rename/results.json, results/rq2/clean/results.json"
+ },
+ "stale.rename.unaff_clean": {
+  "value": 56.84,
+  "text": "57",
+  "source": "results/rq2-stale/rename/results.json, results/rq2/clean/results.json"
+ },
+ "stale.routes": {
+  "value": 5,
+  "text": "5",
+  "source": "results/rq2-stale/gate.json"
+ },
+ "stale.shift.aff": {
+  "value": 0.0,
+  "text": "0",
+  "source": "results/rq2-stale/shift/results.json, results/rq2/clean/results.json"
+ },
+ "stale.shift.aff_clean": {
+  "value": 76.0,
+  "text": "76",
+  "source": "results/rq2-stale/shift/results.json, results/rq2/clean/results.json"
+ },
+ "stale.shift.gate": {
+  "value": "막음",
+  "text": "막음",
+  "source": "results/rq2-stale/gate.json"
+ },
+ "stale.shift.routes_passed": {
+  "value": 4,
+  "text": "4",
+  "source": "results/rq2-stale/gate.json"
+ },
+ "stale.shift.unaff": {
+  "value": 57.14,
+  "text": "57",
+  "source": "results/rq2-stale/shift/results.json, results/rq2/clean/results.json"
+ },
+ "stale.shift.unaff_clean": {
+  "value": 57.14,
+  "text": "57",
+  "source": "results/rq2-stale/shift/results.json, results/rq2/clean/results.json"
+ }
+}
