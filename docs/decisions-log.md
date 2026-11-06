@@ -236,3 +236,10 @@
 14. **고친 것 1(서버 `steps.mark_commit_looking`)**: 경로 마지막 단계 이름이 로그인/가입/신청/결제/Start now류면 지도 risk와 상관없이 확인 창. 중간 단계에는 안 씀(gov.uk 'HMRC account: sign in or set up'처럼 안내 페이지로 가는 링크를 막으면 목표에 못 감). 서버 공용 코드지만 위젯은 안 건드리고 한 함수 + 호출 한 줄. 패턴이 평가의 '위험해 보이는 이름' 정의와 같은 생각에서 나와서 이득이 과대평가일 수 있다 → docs/realsite.md §8에 적음. 'Payment history' 같은 이름도 마지막 단계면 확인 창이 뜬다(오탐 쪽으로 보수적).
 15. **dmv 부분 지도 커밋**: 정지 전까지 크롤한 지도(상태 5)를 `maps/dmv/`에 candidate로 남겼다(ACTIVE 없음, 게시 안 함). 평가에는 안 씀. 403이 평소 응답인지 확인하는 것은 이율원 판단.
 16. **독립 리뷰(예의 장치) 반영**: 정지는 사이트 단위(어느 단계 장부든), 오프라인은 다른 출처 iframe도 네트워크로 안 넘김, 평가 컨텍스트 웹소켓 차단, robots 401/403 = 전부 금지. 오프라인 iframe 경로가 실제 실행에서 요청을 보냈는지는 기록이 없어 확인 못 함(로컬 재현에서는 0) → docs/realsite.md §9.1에 그대로 적음. HEAD/OPTIONS 통과는 빌더 기존 동작이라 안 바꿈.
+
+## 2026-11-06 feat/wave3e-font (보고서 한글 글꼴)
+
+1. **한글 본문 = KoPubWorld 바탕체 Medium/Bold, 라틴은 TeX Gyre Termes 그대로**: `report/main.tex` 서문의 `\setmainhangulfont`만 바꿈. 글꼴 파일은 저장소에 안 넣고 시스템 설치본(`~/Library/Fonts`)을 이름(`KoPubWorldBatang Medium`, `KoPubWorldBatang Bold`)으로 부른다. 굵기는 Light/Medium/Bold 중 Medium: Termes 본문과 획 굵기가 비슷해 섞어 쓴 줄이 덜 들쑥날쑥함 [판단]. 기울임은 전처럼 FakeSlant 0.15(KoPub에 이탤릭 없음).
+2. **글꼴이 없으면 은바탕으로 빌드(`\IfFontExistsTF`)**: 팀원 기계나 CI에 KoPub이 없어도 PDF가 나오게. 대신 어느 글꼴로 빌드됐는지는 `pdffonts main.pdf`로 확인해야 함. 산돋움/고정폭 한글(`\setsanshangulfont`, `\setmonohangulfont`)은 과제 범위 밖이라 은돋움 그대로.
+3. **확인 결과 [측정]**: xelatex+bibtex+xelatex×2 성공, `Missing character` 0줄(바꾸기 전도 0), A4 8쪽(바꾸기 전도 8쪽), `pdffonts`에 KoPubWorldBatangMedium/Bold 임베드·UnBatang 0개, 2단 ACL 배치 그대로(1쪽·8쪽 렌더 확인). 일부러 없는 글꼴 이름으로 바꿔 빌드하면 UnBatang으로 8쪽이 나옴(대체 경로 확인).
+   - 이율원 확인: Medium이 너무 진하면 서문 한 줄에서 `Medium`→`Light`로 바꾸면 된다. 설치본에 `KoPubWorldBatang_Pro`(OTF)도 있지만 `gradproject/fonts/kopub`에는 TTF만 있어서 TTF 쪽 이름을 썼다.
