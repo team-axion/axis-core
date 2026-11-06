@@ -1,0 +1,118 @@
+{
+ "task": "rs-dg03",
+ "site": "datago",
+ "split": "realsite",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "ambiguous",
+ "request": "데이터 지도",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "error",
+ "actions": 2,
+ "turns": 3,
+ "highlights": 2,
+ "wrong_highlights": 1,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v1",
+ "first_ms": 321.9,
+ "turn_ms": [
+  847.6
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 321.9,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "button",
+    "name": "전체메뉴 열기"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "국민참여지도"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "error",
+   "sys_ms": 12023.4,
+   "url": "/tcs/lms/mpm/memberMapList.do",
+   "note": "widget timeout {'ready': '1', 'phase': 'closed', 'pos': '0', 'n': '0', 'hl': None, 'rect': None, 'detour': None, 'kind':"
+  }
+ ],
+ "candidates": [
+  [
+   null,
+   "a_44cd4e3bb3"
+  ],
+  [
+   null,
+   "a_7ad23a658d"
+  ],
+  [
+   null,
+   "a_fce83f3d12"
+  ],
+  [
+   null,
+   "a_a2c334489a"
+  ],
+  [
+   null,
+   "a_45f809d426"
+  ]
+ ],
+ "server_hits": [],
+ "wall_s": 13.84,
+ "guard": {
+  "missing_in_har": 1,
+  "served": 62,
+  "doc_loads": 0,
+  "stopped": null
+ },
+ "har_missing": [
+  "https://www.data.go.kr/tcs/lms/mpm/memberMapList.do"
+ ],
+ "blocked_submits": 0,
+ "lang": "ko",
+ "site_lang": "ko",
+ "req_lang": "ko",
+ "depth": 2
+}

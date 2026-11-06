@@ -1,0 +1,228 @@
+{
+ "task": "rs-dg08",
+ "site": "datago",
+ "split": "realsite",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "canonical",
+ "request": "데이터 제공 거부당했을 때 분쟁조정 신청하는 곳",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "action_budget",
+ "actions": 10,
+ "turns": 11,
+ "highlights": 11,
+ "wrong_highlights": 11,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 1,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 329.8,
+ "turn_ms": [
+  840.9
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": 3,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 329.8,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "dialog",
+    "name": "공공데이터포털 검색서비스 설문조사"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1214.8,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "dialog",
+    "name": "공공데이터포털 검색서비스 설문조사"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1204.3,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "dialog",
+    "name": "공공데이터포털 검색서비스 설문조사"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1207.2,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "dialog",
+    "name": "공공데이터포털 검색서비스 설문조사"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1209.3,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "dialog",
+    "name": "공공데이터포털 검색서비스 설문조사"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1221.4,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "dialog",
+    "name": "공공데이터포털 검색서비스 설문조사"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1217.4,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "dialog",
+    "name": "공공데이터포털 검색서비스 설문조사"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1208.6,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "dialog",
+    "name": "공공데이터포털 검색서비스 설문조사"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1207.3,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "dialog",
+    "name": "공공데이터포털 검색서비스 설문조사"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1236.9,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "dialog",
+    "name": "공공데이터포털 검색서비스 설문조사"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null
+  }
+ ],
+ "candidates": [
+  [
+   null,
+   "a_ff15f37481"
+  ],
+  [
+   null,
+   "a_3b3ca35c96"
+  ],
+  [
+   "s_02cdc1d36e",
+   null
+  ],
+  [
+   null,
+   "a_ea62896545"
+  ],
+  [
+   null,
+   "a_76d89052a3"
+  ]
+ ],
+ "server_hits": [],
+ "wall_s": 20.18,
+ "guard": {
+  "missing_in_har": 0,
+  "served": 372,
+  "doc_loads": 0,
+  "stopped": null
+ },
+ "har_missing": [],
+ "blocked_submits": 0,
+ "lang": "ko",
+ "site_lang": "ko",
+ "req_lang": "ko",
+ "depth": 1
+}
