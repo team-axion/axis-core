@@ -19,6 +19,7 @@ import json
 import os
 import re
 import time
+import urllib.error
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -82,6 +83,15 @@ def har_key(url: str) -> str:
     return SESSION_ID.sub("", url.split("#")[0])
 
 
+def site_stopped(site_dir: Path) -> str | None:
+    """사이트의 어느 단계 장부(ledger-*.jsonl)에든 stop이 있으면 그 이유. 빌드에서 정지된 사이트를 라이브/게이트가 다시 열지 않게(리뷰 지적)."""
+    for p in sorted(Path(site_dir).glob("ledger-*.jsonl")):
+        r = Ledger(p).stop_reason
+        if r:
+            return r
+    return None
+
+
 class HarStore:
     """HAR(zip 또는 .har) 여러 개에서 GET URL -> (status, headers, body). 같은 URL이면 처음 기록된 성공 응답(2xx가 3xx보다 우선).
     본문 없이 기록된 응답(HAR가 본문을 못 받은 것, konkuk 문서 10개 실측)은 못 쓴다 -> 재생에서 '크롤에 없음'."""
@@ -131,9 +141,11 @@ class Guard:
         self.missing: list[str] = []          # offline: HAR에 없어서 abort한 URL(같은 사이트 문서/xhr만 셈)
         self.served = 0
         self.blocked_submits: list[str] = []  # 평가: 사용자가 폼을 제출하려 해서 로컬로 막은 이동
+        self.xorigin_frames: list[str] = []   # offline: 다른 출처 iframe 이동(HAR로 답하거나 abort, 네트워크로 안 넘김)
         if self.mode == "live":
-            if self.ledger.stop_reason:
-                raise PermissionError(f"{self.site}: 이미 정지된 사이트 ({self.ledger.stop_reason}) - 다시 시도하지 않음")
+            other = site_stopped(Path(cfg["ledger"]).parent)
+            if other:
+                raise PermissionError(f"{self.site}: 이미 정지된 사이트 ({other}) - 다시 시도하지 않음")
             self.robots = self._robots(cfg.get("robots_url") or f"https://{self.host}/robots.txt", cfg.get("robots_agents") or [])
 
     @classmethod
@@ -148,6 +160,10 @@ class Guard:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "AXIS-builder"}), timeout=10) as r:
                 g = RB.parse(r.read().decode("utf-8", "replace"))
             return [RB.rules_for(g, ag) for ag in ("AXIS-builder", "*", *extra_agents)]
+        except urllib.error.HTTPError as e:
+            if e.code in (401, 403):        # 빌더 Robots와 같은 해석: 접근 거부면 전부 금지
+                return [[(False, 1, RB._compile("/"))]]
+            return None
         except Exception:  # noqa: BLE001 - 빌더 Robots와 같은 해석(못 읽으면 허용)
             return None
 
@@ -175,7 +191,7 @@ class Guard:
             return ("fulfill", (200, {"content-type": "text/html; charset=utf-8"}, BLOCKED_SUBMIT))
         if self.mode == "offline":
             if method != "GET":
-                return ("abort", "non-GET")
+                return ("abort", "non-GET")      # HEAD/OPTIONS 포함: 오프라인은 네트워크 0
             hit = self.har.get(url)
             if hit:
                 self.served += 1
@@ -263,10 +279,14 @@ async def attach_async(br) -> "Guard | None":
 
     async def route(r):
         req = r.request
-        # offline: 빌더 route가 막고 기록하는 요청(non-GET = 위험 근거, prefetch, 다른 출처 이동)은 빌더에 넘긴다(빌더는 전부 abort)
-        if g.mode == "offline" and (req.method not in ("GET", "HEAD", "OPTIONS") or PF.is_prefetch(req.headers) or
-                                    (br.origin and req.is_navigation_request() and origin_of(req.url) != br.origin)):
+        # offline: 빌더 route가 막고 기록하는 요청(non-GET = 위험 근거, prefetch, 다른 출처 '최상위' 이동)만 빌더에 넘긴다(빌더는 전부 abort).
+        # 다른 출처 iframe 이동은 넘기면 빌더가 continue_()로 네트워크에 보낸다(리뷰 지적, konkuk 망 안내 iframe) -> 여기서 HAR/abort
+        xorigin = bool(br.origin and req.is_navigation_request() and origin_of(req.url) != br.origin)
+        if g.mode == "offline" and (req.method not in ("GET", "HEAD", "OPTIONS") or PF.is_prefetch(req.headers)
+                                    or (xorigin and _top(req))):
             return await r.fallback()
+        if g.mode == "offline" and xorigin:
+            g.xorigin_frames.append(req.url[:200])
         act, arg = g.decide(req, standalone=False)
         if act == "abort":
             return await r.abort()
@@ -324,6 +344,7 @@ def attach_sync(ctx, g: Guard):
         g.check_response(resp.status, resp.headers, req.resource_type, resp.url, body)
 
     ctx.route("**/*", route)
+    ctx.route_web_socket("**", lambda ws: None)     # 웹소켓은 사이트에 연결 안 함(route는 웹소켓을 못 잡음, 빌더와 같게)
     ctx.on("request", g.on_redirect)
     if g.mode == "live":
         ctx.on("response", on_resp)

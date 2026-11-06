@@ -174,9 +174,72 @@ def test_commit_confirm():
     assert not any(s["confirm"] for s in p["steps"])
 
 
+def test_stop_any_phase():
+    """(g) 빌드 장부에 stop이 있으면 라이브 단계 Guard도 시작을 거부(리뷰 지적: 단계마다 장부가 따로라 정지가 안 이어졌음)."""
+    d = TMP / "phase"
+    d.mkdir(exist_ok=True)
+    SG.Ledger(d / "ledger-build.jsonl").add(phase="build", kind="stop", reason="HTTP 403 test")
+    cfgd = {"site": "t", "host": "127.0.0.1", "mode": "live", "phase": "live", "cap": 5, "ledger": str(d / "ledger-live.jsonl"),
+            "robots_url": "http://127.0.0.1:9/robots.txt"}
+    try:
+        SG.Guard(cfgd)
+        refused = False
+    except PermissionError:
+        refused = True
+    print(f"  (g) build-phase stop blocks live guard: {refused}")
+    assert refused
+
+
+class FrameHost(http.server.BaseHTTPRequestHandler):
+    hits: list = []
+    frame_url = ""
+
+    def do_GET(self):
+        self.hits.append(self.path)
+        if self.path == "/frame":
+            body = b"<title>frame</title><a href='/x'>x</a>"
+        elif self.path == "/a":
+            body = b"<title>A</title><a href='/'>home</a>"
+        else:
+            body = (f"<title>home</title><a href='/a'>Alpha</a><iframe src='{self.frame_url}'></iframe>").encode()
+        self.send_response(200)
+        self.send_header("content-type", "text/html")
+        self.send_header("content-length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, *a):
+        pass
+
+
+def test_offline_iframe_no_network():
+    """(h) 오프라인 재빌드에서 다른 출처 iframe 이동이 네트워크로 안 나감(리뷰 지적: 빌더 route가 continue_()로 보냈음)."""
+    hb = type("B", (FrameHost,), {"hits": []})
+    srv_b = http.server.ThreadingHTTPServer(("127.0.0.1", 0), hb)
+    ha = type("A", (FrameHost,), {"hits": [], "frame_url": f"http://127.0.0.1:{srv_b.server_address[1]}/frame"})
+    srv_a = http.server.ThreadingHTTPServer(("127.0.0.1", 0), ha)
+    for sv in (srv_a, srv_b):
+        threading.Thread(target=sv.serve_forever, daemon=True).start()
+    origin = f"http://127.0.0.1:{srv_a.server_address[1]}"
+    global TMP
+    keep, TMP = TMP, TMP / "iframe"
+    TMP.mkdir(exist_ok=True)
+    try:
+        build(origin, cfg(origin, "live", 20), TMP / "maps-live")
+        nb, na = len(hb.hits), len(ha.hits)
+        build(origin, cfg(origin, "offline"), TMP / "maps-off")
+        print(f"  (h) live iframe hits={nb}; offline: new iframe-server hits={len(hb.hits) - nb}, new site hits={len(ha.hits) - na}")
+        assert nb >= 1 and len(hb.hits) == nb and len(ha.hits) == na
+    finally:
+        TMP = keep
+        srv_a.shutdown()
+        srv_b.shutdown()
+
+
 def main() -> int:
     fails = 0
-    for fn in (test_live_cap_and_offline, test_stop_and_robots, test_tasks, test_commit_confirm):
+    for fn in (test_live_cap_and_offline, test_stop_and_robots, test_tasks, test_commit_confirm, test_stop_any_phase,
+               test_offline_iframe_no_network):
         try:
             fn()
             print("PASS", fn.__name__)

@@ -95,7 +95,9 @@ def guard_config(site: str, phase: str, mode: str = "live", record_har: bool = F
          "robots_agents": cfg.get("robots_agents", [])}
     p = site_dir(site) / f"guard-{phase}-{mode}.json"
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    tmp = p.with_suffix(f".{os.getpid()}.tmp")      # 작업자 여러 개가 같은 파일을 써도 읽는 쪽이 반쪽 JSON을 안 보게
+    tmp.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    os.replace(tmp, p)
     return p
 
 
@@ -137,9 +139,9 @@ def write_pipeline_config(site: str, maps_root: Path) -> None:
 
 
 def cmd_build(a) -> int:
-    from axis.build.siteguard import Ledger
-    if Ledger(ledger_path(a.site, "build")).stop_reason:
-        print("정지된 사이트:", Ledger(ledger_path(a.site, "build")).stop_reason)
+    from axis.build.siteguard import site_stopped
+    if site_stopped(site_dir(a.site)):
+        print("정지된 사이트:", site_stopped(site_dir(a.site)))
         return 2
     maps_root = Path(a.out)
     write_pipeline_config(a.site, maps_root)
@@ -470,12 +472,12 @@ def cmd_regate(a) -> int:
     from axis.pipeline import gate as GATE
     vdir = Path(a.vdir) if a.vdir else map_dir(a.site) / (map_dir(a.site) / "ACTIVE").read_text().strip()
     mode = "offline" if a.offline else "live"
-    gp = guard_config(a.site, "live" if mode == "live" else "offline", mode)
-    os.environ["AXIS_SITE_GUARD"] = str(gp)
     lock = Lock(a.site) if mode == "live" else None
     if lock:
         lock.__enter__()
     try:
+        gp = guard_config(a.site, "live" if mode == "live" else "offline", mode)    # 잠금 뒤에(남은 전체 예산이 최신)
+        os.environ["AXIS_SITE_GUARD"] = str(gp)
         res = GATE.replay_routes(vdir, SITES[a.site]["url"], a.top_n, delay_ms=1000 if mode == "live" else 0)
     finally:
         if lock:
