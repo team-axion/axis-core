@@ -206,6 +206,8 @@ def fetch_live(base: str, paths: list[str], max_loads: int, delay: float) -> tup
         rtxt = ""
     groups = robots.parse(rtxt)
     rules = robots.rules_for(groups, "axis-builder") + robots.rules_for(groups, "*")
+    import http.cookiejar
+    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))  # 세션 쿠키 뒤 302(건국대)
     loads = 1
     for u in paths:
         if loads >= max_loads:
@@ -217,7 +219,7 @@ def fetch_live(base: str, paths: list[str], max_loads: int, delay: float) -> tup
         time.sleep(delay)
         loads += 1
         try:
-            with urllib.request.urlopen(urllib.request.Request(base + u, headers={"User-Agent": UA,
+            with opener.open(urllib.request.Request(base + u, headers={"User-Agent": UA,
                                                                                    "Accept-Language": "ko-KR,ko;q=0.9,en;q=0.5"}),
                                         timeout=25) as r:
                 html = r.read(3_000_000).decode(r.headers.get_content_charset() or "utf-8", "replace")
