@@ -1,0 +1,354 @@
+{
+ "site": "datago",
+ "kind": "realsite",
+ "map_card": {
+  "format": "axis-completeness/1",
+  "site": "datago",
+  "version_id": "datago-20261106-8023fa",
+  "builder": {
+   "depth": 2,
+   "max_states": 20,
+   "max_clicks": 45,
+   "max_page_loads": 110,
+   "loads": 2,
+   "safe_forms": null,
+   "tool_version": "axis-builder/0.1.1"
+  },
+  "frontier": {
+   "transitions": 695,
+   "unknown": 620,
+   "unknown_rate": 0.8921,
+   "unknown_rate_excl_offsite": 0.8718,
+   "by_reason": {
+    "budget": 183,
+    "depth_limit": 158,
+    "off_site": 110,
+    "inferred_inplace": 73,
+    "js_nav_not_repeated": 41,
+    "post_navigation": 28,
+    "click_failed": 15,
+    "error": 8,
+    "not_executed_risky": 4
+   },
+   "by_group": {
+    "unvisited_budget": 341,
+    "off_site": 110,
+    "interaction_not_copied": 73,
+    "dynamic_js": 64,
+    "risky_skipped": 32
+   },
+   "budget_frontier_share": 0.5829,
+   "by_depth": {
+    "0": {
+     "states": 1,
+     "transitions": 47,
+     "unknown": 27,
+     "by_reason": {
+      "budget": 14,
+      "off_site": 8,
+      "post_navigation": 4,
+      "click_failed": 1
+     }
+    },
+    "1": {
+     "states": 10,
+     "transitions": 394,
+     "unknown": 351,
+     "by_reason": {
+      "budget": 169,
+      "off_site": 68,
+      "inferred_inplace": 49,
+      "js_nav_not_repeated": 27,
+      "post_navigation": 20,
+      "error": 8,
+      "click_failed": 8,
+      "not_executed_risky": 2
+     }
+    },
+    "2": {
+     "states": 7,
+     "transitions": 254,
+     "unknown": 242,
+     "by_reason": {
+      "depth_limit": 158,
+      "off_site": 34,
+      "inferred_inplace": 24,
+      "js_nav_not_repeated": 14,
+      "click_failed": 6,
+      "post_navigation": 4,
+      "not_executed_risky": 2
+     }
+    }
+   }
+  },
+  "interaction": {
+   "states_by_kind": {
+    "modal": 9,
+    "page": 9
+   },
+   "inplace_state_share": 0.5,
+   "transitions_only_after_interaction": 393,
+   "transitions_only_after_interaction_share": 0.5655,
+   "opener_actions": 83,
+   "opener_unresolved": 73,
+   "opener_unresolved_share": 0.8795,
+   "opener_elements": 10,
+   "opener_elements_unresolved": 0,
+   "interaction_unresolved_share": 0.0,
+   "builder_counters": {
+    "inplace_not_repeated": 73,
+    "inplace_budget_skipped": 0,
+    "scroll_appended": 0,
+    "occluded_candidates": 0
+   }
+  },
+  "templates": {
+   "page_states": 9,
+   "url_templates": 11,
+   "wildcard_states": 1,
+   "suspect_word_wildcard_states": 0,
+   "suspect_template_share": 0.0,
+   "suspect_templates": [],
+   "collection_item_actions": 29
+  },
+  "reach": {
+   "states": 18,
+   "reachable_from_entry": 18,
+   "reachable_share": 1.0,
+   "cap_hits": [
+    "max_clicks",
+    "page_budget"
+   ],
+   "build_status": "partial",
+   "doc_loads": 74,
+   "clicks": 45
+  },
+  "risk": {
+   "yes": 32,
+   "unknown": 364,
+   "risky_skipped": 32
+  },
+  "validator_unknown_dst_rate": 0.8745,
+  "gate_proposal": {
+   "enforced": false,
+   "checks": [
+    {
+     "check": "unknown_rate_excl_offsite",
+     "value": 0.8718,
+     "op": "<=",
+     "threshold": 0.6,
+     "ok": false
+    },
+    {
+     "check": "budget_frontier_share",
+     "value": 0.5829,
+     "op": "<=",
+     "threshold": 0.15,
+     "ok": false
+    },
+    {
+     "check": "suspect_template_share",
+     "value": 0.0,
+     "op": "<=",
+     "threshold": 0.25,
+     "ok": true
+    },
+    {
+     "check": "interaction_unresolved_share",
+     "value": 0.0,
+     "op": "<=",
+     "threshold": 0.5,
+     "ok": true
+    },
+    {
+     "check": "reachable_share",
+     "value": 1.0,
+     "op": ">=",
+     "threshold": 0.9,
+     "ok": true
+    }
+   ],
+   "would_pass": false
+  }
+ },
+ "estimators": {
+  "fetch": {
+   "loads": 60,
+   "cap": 60,
+   "stopped": null,
+   "sitemap": {
+    "declared": [
+     "https://www.data.go.kr/sitemap.xml"
+    ],
+    "fetched": [
+     {
+      "url": "https://www.data.go.kr/sitemap.xml",
+      "ok": false
+     }
+    ],
+    "children": 0,
+    "urls": 0
+   }
+  },
+  "saturation_html_bfs": {
+   "pages": 57,
+   "tail_new_templates_per_page": 0.818,
+   "tail_new_discovered_templates_per_page": 0.0,
+   "tail_new_urls_per_page": 0.182,
+   "curve_points": 57
+  },
+  "sample_sitemap": null,
+  "sample_links": {
+   "n": 60,
+   "exact": {
+    "k": 4,
+    "rate": 0.0667,
+    "ci95": [
+     0.0262,
+     0.1593
+    ]
+   },
+   "template": {
+    "k": 4,
+    "rate": 0.0667,
+    "ci95": [
+     0.0262,
+     0.1593
+    ]
+   },
+   "template_narrow": {
+    "k": 4,
+    "rate": 0.0667,
+    "ci95": [
+     0.0262,
+     0.1593
+    ]
+   },
+   "template_narrow_not_word_wildcard": 4,
+   "examples_missing": [
+    "/IrosPersonalInfoProtectionPrevious6.jsp",
+    "/IrosPersonalInfoProtectionPrevious23.jsp",
+    "/en/data/22640/linkedData.do",
+    "/IrosPersonalInfoProtectionPrevious22.jsp",
+    "/en/data/15166042/fileData.do",
+    "/en/data/15164376/openapi.do",
+    "/en/data/15164442/openapi.do",
+    "/en/tcs/eds/ctm/selectContestDataList.do"
+   ],
+   "examples_hit": [
+    [
+     "/index.do",
+     []
+    ],
+    [
+     "/tcs/eds/ctm/selectContestDataList.do",
+     [
+      "/tcs/eds/ctm/selectContestDataList.do"
+     ]
+    ],
+    [
+     "/llm/sch/curation/curationList.do",
+     [
+      "/llm/sch/curation/curationList.do"
+     ]
+    ],
+    [
+     "/",
+     []
+    ]
+   ]
+  },
+  "capture_recapture_sitemap": null,
+  "capture_recapture_links": {
+   "n1": 11,
+   "n2": 42,
+   "m": 4,
+   "unstable": false,
+   "N_hat": 102.2,
+   "ci95": [
+    49,
+    161.5
+   ],
+   "map_share": 0.1076,
+   "map_share_ci95": [
+    0.0681,
+    0.2245
+   ]
+  }
+ },
+ "tasks": {
+  "tasks": 12,
+  "where": {
+   "state": 9,
+   "action": 3
+  },
+  "in_map_and_plan": 12,
+  "s0": {
+   "fix1": {
+    "episodes": 36,
+    "by_where": {
+     "in_map/fail": 26,
+     "in_map/success": 10
+    },
+    "fail_ends": {
+     "in_map/not_found": 3,
+     "in_map/done": 8,
+     "in_map/error": 4,
+     "in_map/action_budget": 6,
+     "in_map/stopped_at_confirm": 5
+    }
+   },
+   "main": {
+    "episodes": 36,
+    "by_where": {
+     "in_map/fail": 26,
+     "in_map/success": 10
+    },
+    "fail_ends": {
+     "in_map/not_found": 3,
+     "in_map/done": 9,
+     "in_map/error": 5,
+     "in_map/action_budget": 6,
+     "in_map/stopped_at_confirm": 1,
+     "in_map/irreversible_without_confirm": 2
+    }
+   }
+  }
+ },
+ "stability": [
+  {
+   "site": "datago",
+   "a": "datago-20261106-8023fa",
+   "b": "datago-d1-20261106-676de7",
+   "note": "같은 크롤 HAR, 빌더 depth 2 vs 1(오프라인 재빌드)",
+   "states": [
+    18,
+    16
+   ],
+   "actions": [
+    702,
+    728
+   ],
+   "state_key_jaccard": 0.5455,
+   "action_key_jaccard": 0.5766,
+   "dst_agreement_known": 0.9844,
+   "dst_known_shared": 64,
+   "id_state_jaccard": 0.5455,
+   "id_action_jaccard": 0.577,
+   "states_only_a": [
+    "/llm/sch/curation/curationList.do [o=;e=;s=]",
+    "/tcs/eds/ctm/selectContestDataList.do [o=;e=;s=]",
+    "/tcs/opd/ndm/view.do [o=;e=;s=]",
+    "/tcs/puc/selectPublicUseCaseListView.do [o=;e=;s=]",
+    "/uim/login/login.do?acrValues=*&endPoint=*&tx=* [o=;e=;s=]",
+    "/uim/login/login.do?acrValues=*&endPoint=*&tx=* [o=dialog:;e=;s=]"
+   ],
+   "states_only_b": [
+    "/ [o=;e=;s=tab:공지사항 선택됨,tab:인기 데이터 파일 데이터,tab:최신 데이터 파일 데이터]",
+    "/ [o=dialog:공공데이터포털 검색서비스 설문조사;e=button:관련기관;s=tab:공지사항 선택됨,tab:인기 데이터 파일 데이터,tab:최신 데이터 파일 데이터]",
+    "/ [o=dialog:공공데이터포털 검색서비스 설문조사;e=button:분야별 데이터포털;s=tab:공지사항 선택됨,tab:인기 데이터 파일 데이터,tab:최신 데이터 파일 데이터]",
+    "/ [o=dialog:공공데이터포털 검색서비스 설문조사;e=button:지역별 데이터포털;s=tab:공지사항 선택됨,tab:인기 데이터 파일 데이터,tab:최신 데이터 파일 데이터]"
+   ]
+  }
+ ]
+}

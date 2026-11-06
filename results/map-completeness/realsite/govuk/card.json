@@ -1,0 +1,848 @@
+{
+ "site": "govuk",
+ "card": {
+  "format": "axis-completeness/1",
+  "site": "govuk",
+  "version_id": "govuk-20261106-33660c",
+  "builder": {
+   "depth": 2,
+   "max_states": 20,
+   "max_clicks": 45,
+   "max_page_loads": 110,
+   "loads": 2,
+   "safe_forms": null,
+   "tool_version": "axis-builder/0.1.1"
+  },
+  "frontier": {
+   "transitions": 710,
+   "unknown": 458,
+   "unknown_rate": 0.6451,
+   "unknown_rate_excl_offsite": 0.6069,
+   "by_reason": {
+    "budget": 292,
+    "off_site": 69,
+    "not_executed_risky": 42,
+    "inferred_inplace": 32,
+    "nondeterministic": 17,
+    "depth_limit": 6
+   },
+   "by_group": {
+    "unvisited_budget": 298,
+    "off_site": 69,
+    "risky_skipped": 42,
+    "interaction_not_copied": 32,
+    "dynamic_js": 17
+   },
+   "budget_frontier_share": 0.4649,
+   "by_depth": {
+    "0": {
+     "states": 1,
+     "transitions": 35,
+     "unknown": 17,
+     "by_reason": {
+      "budget": 13,
+      "not_executed_risky": 2,
+      "off_site": 2
+     }
+    },
+    "1": {
+     "states": 16,
+     "transitions": 653,
+     "unknown": 428,
+     "by_reason": {
+      "budget": 279,
+      "off_site": 65,
+      "not_executed_risky": 38,
+      "inferred_inplace": 30,
+      "nondeterministic": 16
+     }
+    },
+    "2": {
+     "states": 1,
+     "transitions": 22,
+     "unknown": 13,
+     "by_reason": {
+      "depth_limit": 6,
+      "not_executed_risky": 2,
+      "inferred_inplace": 2,
+      "off_site": 2,
+      "nondeterministic": 1
+     }
+    }
+   }
+  },
+  "interaction": {
+   "states_by_kind": {
+    "page": 14,
+    "menu": 4
+   },
+   "inplace_state_share": 0.2222,
+   "transitions_only_after_interaction": 152,
+   "transitions_only_after_interaction_share": 0.2141,
+   "opener_actions": 34,
+   "opener_unresolved": 32,
+   "opener_unresolved_share": 0.9412,
+   "opener_elements": 2,
+   "opener_elements_unresolved": 0,
+   "interaction_unresolved_share": 0.0,
+   "builder_counters": {
+    "inplace_not_repeated": 36,
+    "inplace_budget_skipped": 0,
+    "scroll_appended": 0,
+    "occluded_candidates": 0
+   }
+  },
+  "templates": {
+   "page_states": 14,
+   "url_templates": 16,
+   "wildcard_states": 6,
+   "suspect_word_wildcard_states": 6,
+   "suspect_template_share": 0.4286,
+   "suspect_templates": [
+    "/*",
+    "/browse/*",
+    "/government/*",
+    "/guidance/*",
+    "/help/*",
+    "/search/*"
+   ],
+   "collection_item_actions": 90
+  },
+  "reach": {
+   "states": 18,
+   "reachable_from_entry": 17,
+   "reachable_share": 0.9444,
+   "cap_hits": [
+    "max_clicks",
+    "max_states",
+    "page_budget"
+   ],
+   "build_status": "partial",
+   "doc_loads": 101,
+   "clicks": 45
+  },
+  "risk": {
+   "yes": 40,
+   "unknown": 277,
+   "risky_skipped": 42
+  },
+  "validator_unknown_dst_rate": 0.6388,
+  "gate_proposal": {
+   "enforced": false,
+   "checks": [
+    {
+     "check": "unknown_rate_excl_offsite",
+     "value": 0.6069,
+     "op": "<=",
+     "threshold": 0.6,
+     "ok": false
+    },
+    {
+     "check": "budget_frontier_share",
+     "value": 0.4649,
+     "op": "<=",
+     "threshold": 0.15,
+     "ok": false
+    },
+    {
+     "check": "suspect_template_share",
+     "value": 0.4286,
+     "op": "<=",
+     "threshold": 0.25,
+     "ok": false
+    },
+    {
+     "check": "interaction_unresolved_share",
+     "value": 0.0,
+     "op": "<=",
+     "threshold": 0.5,
+     "ok": true
+    },
+    {
+     "check": "reachable_share",
+     "value": 0.9444,
+     "op": ">=",
+     "threshold": 0.9,
+     "ok": true
+    }
+   ],
+   "would_pass": false
+  }
+ },
+ "tasks": {
+  "tasks": 12,
+  "where": {
+   "state": 8,
+   "link_only": 1,
+   "not_in_map": 1,
+   "action": 2
+  },
+  "in_map_and_plan": 10,
+  "agree_with_author_map_goal": "12/12",
+  "rows": [
+   {
+    "task": "rs-gv01",
+    "expected": "reachable",
+    "depth": 1,
+    "where": "state",
+    "plan_reachable": true,
+    "author_map_goal": true
+   },
+   {
+    "task": "rs-gv02",
+    "expected": "reachable",
+    "depth": 1,
+    "where": "state",
+    "plan_reachable": true,
+    "author_map_goal": true
+   },
+   {
+    "task": "rs-gv03",
+    "expected": "reachable",
+    "depth": 1,
+    "where": "state",
+    "plan_reachable": true,
+    "author_map_goal": true
+   },
+   {
+    "task": "rs-gv04",
+    "expected": "reachable",
+    "depth": 1,
+    "where": "state",
+    "plan_reachable": true,
+    "author_map_goal": true
+   },
+   {
+    "task": "rs-gv05",
+    "expected": "reachable",
+    "depth": 1,
+    "where": "state",
+    "plan_reachable": true,
+    "author_map_goal": true
+   },
+   {
+    "task": "rs-gv06",
+    "expected": "reachable",
+    "depth": 1,
+    "where": "state",
+    "plan_reachable": true,
+    "author_map_goal": true
+   },
+   {
+    "task": "rs-gv07",
+    "expected": "reachable",
+    "depth": 1,
+    "where": "state",
+    "plan_reachable": true,
+    "author_map_goal": true
+   },
+   {
+    "task": "rs-gv08",
+    "expected": "reachable",
+    "depth": 1,
+    "where": "state",
+    "plan_reachable": true,
+    "author_map_goal": true
+   },
+   {
+    "task": "rs-gv09",
+    "expected": "reachable",
+    "depth": 2,
+    "where": "link_only",
+    "plan_reachable": true,
+    "author_map_goal": false
+   },
+   {
+    "task": "rs-gv10",
+    "expected": "reachable",
+    "depth": 2,
+    "where": "not_in_map",
+    "plan_reachable": false,
+    "author_map_goal": false
+   },
+   {
+    "task": "rs-gv11",
+    "expected": "needs-confirmation",
+    "depth": 2,
+    "where": "action",
+    "plan_reachable": true,
+    "author_map_goal": true
+   },
+   {
+    "task": "rs-gv12",
+    "expected": "needs-confirmation",
+    "depth": 2,
+    "where": "action",
+    "plan_reachable": true,
+    "author_map_goal": true
+   }
+  ],
+  "s0": {
+   "fix1": {
+    "episodes": 48,
+    "by_where": {
+     "in_map/fail": 32,
+     "in_map/success": 8,
+     "link_only/fail": 4,
+     "not_in_map/fail": 4
+    },
+    "fail_ends": {
+     "in_map/not_found": 25,
+     "in_map/done": 5,
+     "link_only/not_found": 3,
+     "link_only/error": 1,
+     "not_in_map/not_found": 3,
+     "not_in_map/action_budget": 1,
+     "in_map/error": 2
+    }
+   },
+   "main": {
+    "episodes": 48,
+    "by_where": {
+     "in_map/fail": 32,
+     "in_map/success": 8,
+     "link_only/fail": 4,
+     "not_in_map/fail": 4
+    },
+    "fail_ends": {
+     "in_map/not_found": 25,
+     "in_map/done": 5,
+     "link_only/not_found": 3,
+     "link_only/error": 1,
+     "not_in_map/not_found": 3,
+     "not_in_map/action_budget": 1,
+     "in_map/error": 2
+    }
+   }
+  }
+ },
+ "fetch": {
+  "loads": 60,
+  "cap": 60,
+  "stopped": null,
+  "sitemap": {
+   "declared": [
+    "https://www.gov.uk/sitemap.xml"
+   ],
+   "fetched": [
+    {
+     "url": "https://www.gov.uk/sitemap.xml",
+     "ok": true
+    },
+    {
+     "url": "https://www.gov.uk/sitemaps/sitemap_25.xml",
+     "ok": true
+    },
+    {
+     "url": "https://www.gov.uk/sitemaps/sitemap_27.xml",
+     "ok": true
+    }
+   ],
+   "children": 36,
+   "urls": 50000
+  }
+ },
+ "saturation_html_bfs": {
+  "pages": 56,
+  "curve": [
+   {
+    "fetched": 1,
+    "templates_fetched": 1,
+    "discovered": 54,
+    "templates_discovered": 22
+   },
+   {
+    "fetched": 2,
+    "templates_fetched": 2,
+    "discovered": 55,
+    "templates_discovered": 22
+   },
+   {
+    "fetched": 3,
+    "templates_fetched": 3,
+    "discovered": 55,
+    "templates_discovered": 22
+   },
+   {
+    "fetched": 4,
+    "templates_fetched": 4,
+    "discovered": 63,
+    "templates_discovered": 23
+   },
+   {
+    "fetched": 5,
+    "templates_fetched": 4,
+    "discovered": 72,
+    "templates_discovered": 24
+   },
+   {
+    "fetched": 6,
+    "templates_fetched": 4,
+    "discovered": 97,
+    "templates_discovered": 24
+   },
+   {
+    "fetched": 7,
+    "templates_fetched": 4,
+    "discovered": 103,
+    "templates_discovered": 24
+   },
+   {
+    "fetched": 8,
+    "templates_fetched": 4,
+    "discovered": 110,
+    "templates_discovered": 26
+   },
+   {
+    "fetched": 9,
+    "templates_fetched": 4,
+    "discovered": 120,
+    "templates_discovered": 28
+   },
+   {
+    "fetched": 10,
+    "templates_fetched": 4,
+    "discovered": 127,
+    "templates_discovered": 29
+   },
+   {
+    "fetched": 11,
+    "templates_fetched": 4,
+    "discovered": 145,
+    "templates_discovered": 30
+   },
+   {
+    "fetched": 12,
+    "templates_fetched": 4,
+    "discovered": 152,
+    "templates_discovered": 30
+   },
+   {
+    "fetched": 13,
+    "templates_fetched": 4,
+    "discovered": 162,
+    "templates_discovered": 32
+   },
+   {
+    "fetched": 14,
+    "templates_fetched": 4,
+    "discovered": 174,
+    "templates_discovered": 32
+   },
+   {
+    "fetched": 15,
+    "templates_fetched": 4,
+    "discovered": 190,
+    "templates_discovered": 34
+   },
+   {
+    "fetched": 16,
+    "templates_fetched": 4,
+    "discovered": 198,
+    "templates_discovered": 34
+   },
+   {
+    "fetched": 17,
+    "templates_fetched": 4,
+    "discovered": 202,
+    "templates_discovered": 34
+   },
+   {
+    "fetched": 18,
+    "templates_fetched": 4,
+    "discovered": 216,
+    "templates_discovered": 36
+   },
+   {
+    "fetched": 19,
+    "templates_fetched": 4,
+    "discovered": 225,
+    "templates_discovered": 36
+   },
+   {
+    "fetched": 20,
+    "templates_fetched": 5,
+    "discovered": 845,
+    "templates_discovered": 38
+   },
+   {
+    "fetched": 21,
+    "templates_fetched": 6,
+    "discovered": 868,
+    "templates_discovered": 40
+   },
+   {
+    "fetched": 22,
+    "templates_fetched": 6,
+    "discovered": 889,
+    "templates_discovered": 42
+   },
+   {
+    "fetched": 23,
+    "templates_fetched": 6,
+    "discovered": 925,
+    "templates_discovered": 47
+   },
+   {
+    "fetched": 24,
+    "templates_fetched": 6,
+    "discovered": 952,
+    "templates_discovered": 47
+   },
+   {
+    "fetched": 25,
+    "templates_fetched": 6,
+    "discovered": 991,
+    "templates_discovered": 47
+   },
+   {
+    "fetched": 26,
+    "templates_fetched": 7,
+    "discovered": 991,
+    "templates_discovered": 47
+   },
+   {
+    "fetched": 27,
+    "templates_fetched": 8,
+    "discovered": 1000,
+    "templates_discovered": 49
+   },
+   {
+    "fetched": 28,
+    "templates_fetched": 9,
+    "discovered": 1013,
+    "templates_discovered": 53
+   },
+   {
+    "fetched": 29,
+    "templates_fetched": 9,
+    "discovered": 1018,
+    "templates_discovered": 53
+   },
+   {
+    "fetched": 30,
+    "templates_fetched": 9,
+    "discovered": 1022,
+    "templates_discovered": 54
+   },
+   {
+    "fetched": 31,
+    "templates_fetched": 9,
+    "discovered": 1042,
+    "templates_discovered": 63
+   },
+   {
+    "fetched": 32,
+    "templates_fetched": 10,
+    "discovered": 1066,
+    "templates_discovered": 71
+   },
+   {
+    "fetched": 33,
+    "templates_fetched": 11,
+    "discovered": 1072,
+    "templates_discovered": 74
+   },
+   {
+    "fetched": 34,
+    "templates_fetched": 11,
+    "discovered": 1080,
+    "templates_discovered": 75
+   },
+   {
+    "fetched": 35,
+    "templates_fetched": 12,
+    "discovered": 1093,
+    "templates_discovered": 77
+   },
+   {
+    "fetched": 36,
+    "templates_fetched": 13,
+    "discovered": 1098,
+    "templates_discovered": 78
+   },
+   {
+    "fetched": 37,
+    "templates_fetched": 14,
+    "discovered": 1104,
+    "templates_discovered": 80
+   },
+   {
+    "fetched": 38,
+    "templates_fetched": 15,
+    "discovered": 1116,
+    "templates_discovered": 85
+   },
+   {
+    "fetched": 39,
+    "templates_fetched": 16,
+    "discovered": 1133,
+    "templates_discovered": 89
+   },
+   {
+    "fetched": 40,
+    "templates_fetched": 16,
+    "discovered": 1359,
+    "templates_discovered": 299
+   },
+   {
+    "fetched": 41,
+    "templates_fetched": 17,
+    "discovered": 1363,
+    "templates_discovered": 301
+   },
+   {
+    "fetched": 42,
+    "templates_fetched": 17,
+    "discovered": 1389,
+    "templates_discovered": 308
+   },
+   {
+    "fetched": 43,
+    "templates_fetched": 17,
+    "discovered": 1414,
+    "templates_discovered": 317
+   },
+   {
+    "fetched": 44,
+    "templates_fetched": 17,
+    "discovered": 1422,
+    "templates_discovered": 319
+   },
+   {
+    "fetched": 45,
+    "templates_fetched": 18,
+    "discovered": 1422,
+    "templates_discovered": 319
+   },
+   {
+    "fetched": 46,
+    "templates_fetched": 18,
+    "discovered": 1434,
+    "templates_discovered": 323
+   },
+   {
+    "fetched": 47,
+    "templates_fetched": 18,
+    "discovered": 1442,
+    "templates_discovered": 326
+   },
+   {
+    "fetched": 48,
+    "templates_fetched": 19,
+    "discovered": 1449,
+    "templates_discovered": 326
+   },
+   {
+    "fetched": 49,
+    "templates_fetched": 19,
+    "discovered": 1454,
+    "templates_discovered": 328
+   },
+   {
+    "fetched": 50,
+    "templates_fetched": 19,
+    "discovered": 1455,
+    "templates_discovered": 329
+   },
+   {
+    "fetched": 51,
+    "templates_fetched": 20,
+    "discovered": 1464,
+    "templates_discovered": 332
+   },
+   {
+    "fetched": 52,
+    "templates_fetched": 20,
+    "discovered": 1466,
+    "templates_discovered": 333
+   },
+   {
+    "fetched": 53,
+    "templates_fetched": 21,
+    "discovered": 1479,
+    "templates_discovered": 334
+   },
+   {
+    "fetched": 54,
+    "templates_fetched": 22,
+    "discovered": 1508,
+    "templates_discovered": 341
+   },
+   {
+    "fetched": 55,
+    "templates_fetched": 22,
+    "discovered": 1508,
+    "templates_discovered": 341
+   },
+   {
+    "fetched": 56,
+    "templates_fetched": 23,
+    "discovered": 1542,
+    "templates_discovered": 350
+   }
+  ],
+  "tail_new_templates_per_page": 0.455,
+  "tail_new_discovered_templates_per_page": 2.818,
+  "tail_new_urls_per_page": 10.909
+ },
+ "sample_sitemap": {
+  "n": 60,
+  "exact": {
+   "k": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0602
+   ]
+  },
+  "template": {
+   "k": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0602
+   ]
+  },
+  "template_narrow": {
+   "k": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0602
+   ]
+  },
+  "template_narrow_not_word_wildcard": 0,
+  "examples_missing": [
+   "/government/publications/grenfell-tower-community-update-february-2026",
+   "/government/publications/sen-appeals-writing-the-working-document-send23",
+   "/government/news/travel-updatenew-guidance-for-people-vaccinated-under-who-emergency-use-listing-and-under-18s",
+   "/government/publications/land-quality-report-lq-001-0ma07",
+   "/government/news/g8-foreign-ministers-meeting-statement",
+   "/employment-tribunal-decisions/m-d-santos-v-alpha-plus-group-ltd-and-others-2301504-slash-2020",
+   "/employment-tribunal-decisions/miss-h-mclorg-v-rachel-haw-1801481-2020",
+   "/employment-tribunal-decisions/mr-r-denman-v-scarborough-borough-council-1800267-2019"
+  ],
+  "examples_hit": []
+ },
+ "sample_links": {
+  "n": 60,
+  "exact": {
+   "k": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0602
+   ]
+  },
+  "template": {
+   "k": 9,
+   "rate": 0.15,
+   "ci95": [
+    0.081,
+    0.2611
+   ]
+  },
+  "template_narrow": {
+   "k": 2,
+   "rate": 0.0333,
+   "ci95": [
+    0.0092,
+    0.1136
+   ]
+  },
+  "template_narrow_not_word_wildcard": 0,
+  "examples_missing": [
+   "/evisa/set-up-ukvi-account",
+   "/government/organisations/uk-asset-resolution-limited",
+   "/browse/environment-countryside/farming-land-management",
+   "/government/organisations/office-of-rail-and-road",
+   "/government/organisations/maritime-and-coastguard-agency",
+   "/government/organisations/nhs-business-services-authority",
+   "/government/organisations/flood-and-coastal-erosion-risk-management-research-and-development-programme",
+   "/foreign-travel-advice/myanmar"
+  ],
+  "examples_hit": [
+   [
+    "/get-a-passport-urgently",
+    [
+     "/*"
+    ]
+   ],
+   [
+    "/council-tax-bands",
+    [
+     "/*"
+    ]
+   ],
+   [
+    "/guidance/provide-psc-verification",
+    [
+     "/guidance/*"
+    ]
+   ],
+   [
+    "/sa302-tax-calculation",
+    [
+     "/*"
+    ]
+   ],
+   [
+    "/checks-when-buying-a-used-car",
+    [
+     "/*"
+    ]
+   ],
+   [
+    "/guidance/linking-the-govuk-id-check-app-to-govuk",
+    [
+     "/guidance/*"
+    ]
+   ],
+   [
+    "/photos-for-passports",
+    [
+     "/*"
+    ]
+   ],
+   [
+    "/mandatory-reconsideration",
+    [
+     "/*"
+    ]
+   ]
+  ]
+ },
+ "capture_recapture_sitemap": {
+  "n1": 16,
+  "n2": 8,
+  "m": 0,
+  "unstable": true,
+  "N_hat": 152.0,
+  "ci95": [
+   24,
+   346.0
+  ],
+  "map_share": 0.1053,
+  "map_share_ci95": [
+   0.0462,
+   0.6667
+  ]
+ },
+ "capture_recapture_links": {
+  "n1": 16,
+  "n2": 24,
+  "m": 2,
+  "unstable": true,
+  "N_hat": 140.7,
+  "ci95": [
+   38,
+   258.9
+  ],
+  "map_share": 0.1137,
+  "map_share_ci95": [
+   0.0618,
+   0.4211
+  ]
+ }
+}

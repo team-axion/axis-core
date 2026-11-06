@@ -1,0 +1,183 @@
+{
+ "site": "mini-admin",
+ "kind": "fixture",
+ "map_card": {
+  "format": "axis-completeness/1",
+  "site": "mini-admin",
+  "version_id": "mini-admin-20261106-f31999",
+  "builder": {
+   "depth": 2,
+   "max_states": 150,
+   "max_clicks": 400,
+   "max_page_loads": 1000,
+   "loads": 3,
+   "safe_forms": false,
+   "tool_version": "axis-builder/0.2.0"
+  },
+  "frontier": {
+   "transitions": 177,
+   "unknown": 48,
+   "unknown_rate": 0.2712,
+   "unknown_rate_excl_offsite": 0.1457,
+   "by_reason": {
+    "inferred_inplace": 16,
+    "off_site": 13,
+    "new_tab": 13,
+    "not_executed_risky": 6
+   },
+   "by_group": {
+    "off_site": 26,
+    "interaction_not_copied": 16,
+    "risky_skipped": 6
+   },
+   "budget_frontier_share": 0.0,
+   "by_depth": {
+    "0": {
+     "states": 1,
+     "transitions": 16,
+     "unknown": 2,
+     "by_reason": {
+      "off_site": 1,
+      "new_tab": 1
+     }
+    },
+    "1": {
+     "states": 10,
+     "transitions": 137,
+     "unknown": 40,
+     "by_reason": {
+      "inferred_inplace": 14,
+      "off_site": 10,
+      "new_tab": 10,
+      "not_executed_risky": 6
+     }
+    },
+    "2": {
+     "states": 2,
+     "transitions": 24,
+     "unknown": 6,
+     "by_reason": {
+      "inferred_inplace": 2,
+      "off_site": 2,
+      "new_tab": 2
+     }
+    }
+   }
+  },
+  "interaction": {
+   "states_by_kind": {
+    "page": 9,
+    "tab": 2,
+    "modal": 2
+   },
+   "inplace_state_share": 0.3077,
+   "transitions_only_after_interaction": 66,
+   "transitions_only_after_interaction_share": 0.3729,
+   "opener_actions": 28,
+   "opener_unresolved": 16,
+   "opener_unresolved_share": 0.5714,
+   "opener_elements": 7,
+   "opener_elements_unresolved": 0,
+   "interaction_unresolved_share": 0.0,
+   "builder_counters": {
+    "inplace_not_repeated": 16,
+    "inplace_budget_skipped": 0,
+    "scroll_appended": 0,
+    "occluded_candidates": 0
+   }
+  },
+  "templates": {
+   "page_states": 9,
+   "url_templates": 10,
+   "wildcard_states": 3,
+   "suspect_word_wildcard_states": 0,
+   "suspect_template_share": 0.0,
+   "suspect_templates": [],
+   "collection_item_actions": 9
+  },
+  "reach": {
+   "states": 13,
+   "reachable_from_entry": 13,
+   "reachable_share": 1.0,
+   "cap_hits": [],
+   "build_status": "ok",
+   "doc_loads": 59,
+   "clicks": 22
+  },
+  "risk": {
+   "yes": 5,
+   "unknown": 1,
+   "risky_skipped": 6
+  },
+  "validator_unknown_dst_rate": 0.2474,
+  "gate_proposal": {
+   "enforced": false,
+   "checks": [
+    {
+     "check": "unknown_rate_excl_offsite",
+     "value": 0.1457,
+     "op": "<=",
+     "threshold": 0.6,
+     "ok": true
+    },
+    {
+     "check": "budget_frontier_share",
+     "value": 0.0,
+     "op": "<=",
+     "threshold": 0.15,
+     "ok": true
+    },
+    {
+     "check": "suspect_template_share",
+     "value": 0.0,
+     "op": "<=",
+     "threshold": 0.25,
+     "ok": true
+    },
+    {
+     "check": "interaction_unresolved_share",
+     "value": 0.0,
+     "op": "<=",
+     "threshold": 0.5,
+     "ok": true
+    },
+    {
+     "check": "reachable_share",
+     "value": 1.0,
+     "op": ">=",
+     "threshold": 0.9,
+     "ok": true
+    }
+   ],
+   "would_pass": true
+  }
+ },
+ "gold": {
+  "variant": "base",
+  "loads": 59,
+  "states": 13,
+  "stateR": 0.9167,
+  "merge": 0.0,
+  "edgeR": 0.8333,
+  "link": 1.0,
+  "nav": 0.8077,
+  "form_step": null,
+  "modal_opener": 0.1818,
+  "inplace_ui": 1.0,
+  "collection_item": 1.0,
+  "commit": 1.0,
+  "commit_n": 5,
+  "goal_in": 1.0,
+  "goal_reach": 1.0,
+  "path_valid": 1.0,
+  "nc_goal": 1.0,
+  "missing_core_states": {
+   "off_site": 1
+  },
+  "missing_transitions": {
+   "off_site": 11,
+   "upstream_missing": 10,
+   "interaction_not_copied": 9
+  }
+ }
+}

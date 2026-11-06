@@ -428,3 +428,16 @@
 10. **깨끗한 확인 과제(fresh2)는 별도 에이전트가 픽스처 코드 + 과제 형식만 보고 씀**(기존 fresh와 같은 절차, 같은 (화면, 버튼) 인스턴스는 피하라고만 알려 줌), 실행 전에 커밋(eced5ed3). `eval/fresh_gold.py`의 split 검사만 'fresh2'를 받게 고침.
 11. **before 기준**: 지시대로 final-v1/S0(= `eval/maps` ACTIVE 지도)를 before로 두고, 같은 하네스로 다시 돌려 같은 81/340을 확인. 빌더 버전 차이를 빼려고 main 코드(54aca5e6) v0.2 대조 지도(final-v1 `S0-bv02`가 쓴 지도의 base 판, main 작업 공간 `eval/scratch/maps/bv02/base` 읽기만 하고 복사)로도 돌림.
 12. **push 안 함**: 공통 규칙("NEVER push")과 과제 문장("push the branch")이 충돌 → 더 엄격한 공통 규칙을 따름. 감독자가 로컬 브랜치를 가져가면 됨.
+
+## 2026-11-07 feat/map-completeness (지도 완전성 분석, `docs/map-completeness.md`)
+
+1. **실사이트 HAR가 없어서 HTML만 조금 새로 받음**: 공통 규칙대로 익명 GET, robots(AXIS-builder + `*`, data.go.kr은 Googlebot 묶음도, RFC 9309 와일드카드), 2 s 간격, 사이트당 상한 60(robots.txt·사이트맵·리다이렉트 hop 포함), 정지 조건(403/429/503/Retry-After/cf-mitigated/봇 확인 제목) 장부 유지. 다른 호스트 리다이렉트는 안 따라감(건국대 SSO, data.go.kr 가입 SSO). 실제 요청 gov.uk 60, data.go.kr 60, 건국대 4, sauce 36. DMV는 빌드 때 403 정지 사이트라 0. 브라우저 크롤(빌더) 대신 HTML을 고른 이유: 로드당 비용이 작고 JS/폼이 없어 위험 요청 가능성이 0.
+2. **카드 코드는 `axis/pipeline/completeness.py`**(eval이 아니라): 파이프라인이 eval을 import하지 않게. 파이프라인은 버전 디렉터리에 `completeness.json`만 추가(build_metrics.json처럼 content_hash 밖), 실패는 로그만. 게이트/게시/보고서 동작은 그대로(test_pipeline 9/9).
+3. **게이트 문턱은 제안만**(`GATE_PROPOSAL`, enforced=false): 실사이트 지도는 지금 예산으로 전부 미달이라 차단하면 아무것도 게시 안 됨. '부분 지도' 표시로 쓰자고 제안. 문턱은 이 데이터를 보고 정한 사후 값.
+4. **'여는 요소 결과 못 봄'은 요소(role + 마스킹 이름) 단위**: 행동 단위로 세면 빌더가 일부러 제자리 결과를 복사 안 한 것까지 세서 정답이 좋은 픽스처도 0.9가 나와 변별력이 없음.
+5. **정답 전이 종류 정의와 원인 우선순위는 규칙**(내 판단): 종류는 commit > off_site > collection > form_step(STEP_RX) > modal_opener > inplace_ui > nav(core 상태 절반 이상에서 나가는 (role, 이름)) > link > other, 출발이 core인 전이만. 원인 우선순위 risky > form_step > over_merge > budget > 나머지, 부모가 빠진 상태는 부모 원인을 물려받음.
+6. **실사이트 링크 표본은 받은 쪽도 포함**: 처음엔 받은 쪽을 뺐는데, 그러면 지도가 본 쪽이 빠져 커버리지가 아래로 치우침 → 포함으로 고침. '템플릿' 커버리지는 정확(방문한 URL) 포함. 첫 칸 `*` 템플릿(`/*`)은 '좁게'에서 뺌.
+7. **capture-recapture는 겹침 m < 3이면 불안정 표시**: gov.uk 사이트맵 표본은 m = 0이라 숫자 대신 '거의 안 겹침'만 씀.
+8. **사이트맵 자식은 6개 이하면 전부, 많으면 무작위 2개**: 첫 실행은 무조건 2개라 sauce(종류별 6개)에서 치우침 → 고치고 sauce만 4개 더 받음(36/60). 캐시 재실행이 라이브와 같게, 본문 없이 끝난 URL(리다이렉트/오류)은 장부에서 읽어 다시 요청 안 함.
+9. **빌더는 안 바꿈**: 발견 기록은 `eval/completeness_build.py`가 `Explorer.arrive/candidates/run`을 감싸서(graphacc_build의 monkeypatch와 같은 방식). test_builder는 안 돌림(axis/build, observer, schema 안 건드림).
+10. **push 안 함**: 공통 규칙(push 금지)과 과제 문장(push)이 충돌 → 공통 규칙(builder-coverage 12와 같음).

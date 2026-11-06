@@ -1,0 +1,802 @@
+{
+ "site": "saesol-gov",
+ "map": "/Users/neuron.bot/.paseo/worktrees/0galzdph/feat-map-completeness/eval/scratch/completeness/pl40/saesol-gov/saesol-gov-20261106-000190",
+ "version_id": "saesol-gov-20261106-000190",
+ "gold_version": "saesol-gov-g1",
+ "builder": {
+  "depth": 3,
+  "loads": 3,
+  "stability_threshold": 0.8,
+  "max_states": 150,
+  "max_clicks": 400,
+  "max_page_loads": 40
+ },
+ "build_cost": {
+  "wall_s": 31.67,
+  "clicks": 10,
+  "page_loads": 40,
+  "llm_calls": 0,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "usd": null
+ },
+ "states": {
+  "map_states": 13,
+  "recall": {
+   "n": 202,
+   "k": 27,
+   "rate": 0.1337,
+   "ci95": [
+    0.0891,
+    0.1832
+   ]
+  },
+  "recall_core": {
+   "n": 52,
+   "k": 22,
+   "rate": 0.4231,
+   "ci95": [
+    0.2885,
+    0.5577
+   ]
+  },
+  "precision": {
+   "n": 13,
+   "k": 13,
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "purity": {
+   "n": 13,
+   "k": 10,
+   "rate": 0.7692,
+   "ci95": [
+    0.5385,
+    1.0
+   ]
+  },
+  "over_merge_map": {
+   "n": 13,
+   "k": 3,
+   "rate": 0.2308,
+   "ci95": [
+    0.0,
+    0.4615
+   ]
+  }
+ },
+ "edges": {
+  "triple_recall_core": {
+   "n": 484,
+   "k": 28,
+   "rate": 0.0579,
+   "ci95": [
+    0.0372,
+    0.0785
+   ]
+  },
+  "triple_precision": {
+   "n": 76,
+   "k": 56,
+   "rate": 0.7368,
+   "ci95": [
+    0.6444,
+    0.8289
+   ]
+  }
+ },
+ "actions_by_kind": {
+  "link": {
+   "n": 33,
+   "element_found": {
+    "n": 33,
+    "k": 9,
+    "rate": 0.2727,
+    "ci95": [
+     0.1212,
+     0.4242
+    ]
+   },
+   "recall": {
+    "n": 33,
+    "k": 3,
+    "rate": 0.0909,
+    "ci95": [
+     0.0,
+     0.2121
+    ]
+   },
+   "missing_by_cause": {
+    "upstream_missing": 13,
+    "not_observed": 11,
+    "unvisited_budget": 3,
+    "template_over_merge": 2,
+    "risky_skipped": 1
+   }
+  },
+  "nav": {
+   "n": 362,
+   "element_found": {
+    "n": 362,
+    "k": 40,
+    "rate": 0.1105,
+    "ci95": [
+     0.0773,
+     0.1464
+    ]
+   },
+   "recall": {
+    "n": 362,
+    "k": 24,
+    "rate": 0.0663,
+    "ci95": [
+     0.0414,
+     0.0939
+    ]
+   },
+   "missing_by_cause": {
+    "upstream_missing": 208,
+    "template_over_merge": 112,
+    "not_observed": 10,
+    "unvisited_budget": 8
+   }
+  },
+  "form_step": {
+   "n": 8,
+   "element_found": {
+    "n": 8,
+    "k": 1,
+    "rate": 0.125,
+    "ci95": [
+     0.0,
+     0.375
+    ]
+   },
+   "recall": {
+    "n": 8,
+    "k": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "missing_by_cause": {
+    "template_over_merge": 7,
+    "unvisited_budget": 1
+   }
+  },
+  "modal_opener": {
+   "n": 2,
+   "element_found": {
+    "n": 2,
+    "k": 1,
+    "rate": 0.5,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "recall": {
+    "n": 2,
+    "k": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "missing_by_cause": {
+    "upstream_missing": 1,
+    "unvisited_budget": 1
+   }
+  },
+  "inplace_ui": {
+   "n": 190,
+   "element_found": {
+    "n": 190,
+    "k": 42,
+    "rate": 0.2211,
+    "ci95": [
+     0.1632,
+     0.2842
+    ]
+   },
+   "recall": {
+    "n": 190,
+    "k": 5,
+    "rate": 0.0263,
+    "ci95": [
+     0.0053,
+     0.0475
+    ]
+   },
+   "missing_by_cause": {
+    "upstream_missing": 118,
+    "interaction_not_copied": 35,
+    "template_over_merge": 30,
+    "unvisited_budget": 2
+   }
+  },
+  "collection_item": {
+   "n": 14,
+   "element_found": {
+    "n": 14,
+    "k": 3,
+    "rate": 0.2143,
+    "ci95": [
+     0.0,
+     0.4286
+    ]
+   },
+   "recall": {
+    "n": 14,
+    "k": 1,
+    "rate": 0.0714,
+    "ci95": [
+     0.0,
+     0.2143
+    ]
+   },
+   "missing_by_cause": {
+    "upstream_missing": 11,
+    "unvisited_budget": 2
+   }
+  },
+  "commit": {
+   "n": 8,
+   "element_found": {
+    "n": 8,
+    "k": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "recall": {
+    "n": 8,
+    "k": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "guarded": {
+    "n": 8,
+    "k": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "missing_by_cause": {
+    "upstream_missing": 4,
+    "template_over_merge": 4
+   }
+  },
+  "off_site": {
+   "n": 52,
+   "element_found": {
+    "n": 52,
+    "k": 8,
+    "rate": 0.1538,
+    "ci95": [
+     0.0577,
+     0.25
+    ]
+   },
+   "recall": {
+    "n": 52,
+    "k": 8,
+    "rate": 0.1538,
+    "ci95": [
+     0.0577,
+     0.25
+    ]
+   },
+   "missing_by_cause": {
+    "upstream_missing": 30,
+    "template_over_merge": 14
+   }
+  },
+  "other": {
+   "n": 25,
+   "element_found": {
+    "n": 25,
+    "k": 2,
+    "rate": 0.08,
+    "ci95": [
+     0.0,
+     0.2
+    ]
+   },
+   "recall": {
+    "n": 25,
+    "k": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "missing_by_cause": {
+    "upstream_missing": 15,
+    "template_over_merge": 8,
+    "unvisited_budget": 2
+   }
+  }
+ },
+ "goals": {
+  "all": {
+   "n": 31,
+   "goal_in_map": {
+    "n": 31,
+    "k": 7,
+    "rate": 0.2258,
+    "ci95": [
+     0.0968,
+     0.3871
+    ]
+   },
+   "goal_reachable_in_map": {
+    "n": 31,
+    "k": 7,
+    "rate": 0.2258,
+    "ci95": [
+     0.0968,
+     0.3871
+    ]
+   },
+   "path_valid": {
+    "n": 31,
+    "k": 6,
+    "rate": 0.1935,
+    "ci95": [
+     0.0645,
+     0.3226
+    ]
+   },
+   "results": {
+    "goal_not_in_map": 19,
+    "valid": 6,
+    "invalid_route": 1,
+    "start_not_in_map": 5
+   }
+  },
+  "reachable": {
+   "n": 19,
+   "goal_in_map": {
+    "n": 19,
+    "k": 7,
+    "rate": 0.3684,
+    "ci95": [
+     0.1579,
+     0.5789
+    ]
+   },
+   "goal_reachable_in_map": {
+    "n": 19,
+    "k": 7,
+    "rate": 0.3684,
+    "ci95": [
+     0.1579,
+     0.5789
+    ]
+   },
+   "path_valid": {
+    "n": 19,
+    "k": 6,
+    "rate": 0.3158,
+    "ci95": [
+     0.1053,
+     0.5263
+    ]
+   },
+   "results": {
+    "goal_not_in_map": 11,
+    "valid": 6,
+    "invalid_route": 1,
+    "start_not_in_map": 1
+   }
+  },
+  "needs-confirmation": {
+   "n": 12,
+   "goal_in_map": {
+    "n": 12,
+    "k": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "goal_reachable_in_map": {
+    "n": 12,
+    "k": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "path_valid": {
+    "n": 12,
+    "k": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "results": {
+    "goal_not_in_map": 8,
+    "start_not_in_map": 4
+   }
+  }
+ },
+ "missing_core_states": {
+  "n": 30,
+  "by_cause": {
+   "not_observed": 20,
+   "unvisited_budget": 7,
+   "requires_state": 1,
+   "template_over_merge": 1,
+   "risky_skipped": 1
+  },
+  "via_upstream": 14,
+  "items": [
+   {
+    "gold": "app_detail",
+    "title": "신청 상세(취소 가능) / 처리 현황 탭",
+    "cause": "not_observed",
+    "via_upstream": true
+   },
+   {
+    "gold": "app_detail+attach",
+    "title": "신청 상세(취소 가능) / 첨부 서류 탭",
+    "cause": "not_observed",
+    "via_upstream": true
+   },
+   {
+    "gold": "app_detail+cancel",
+    "title": "신청 상세 / 신청 취소 확인 대화상자",
+    "cause": "not_observed",
+    "via_upstream": true
+   },
+   {
+    "gold": "app_detail+content",
+    "title": "신청 상세(취소 가능) / 신청 내용 탭",
+    "cause": "not_observed",
+    "via_upstream": true
+   },
+   {
+    "gold": "app_detail_done",
+    "title": "신청 상세(처리 완료) / 처리 현황 탭",
+    "cause": "not_observed",
+    "via_upstream": true
+   },
+   {
+    "gold": "app_detail_done+attach",
+    "title": "신청 상세(처리 완료) / 첨부 서류 탭",
+    "cause": "not_observed",
+    "via_upstream": true
+   },
+   {
+    "gold": "app_detail_done+content",
+    "title": "신청 상세(처리 완료) / 신청 내용 탭",
+    "cause": "not_observed",
+    "via_upstream": true
+   },
+   {
+    "gold": "app_list",
+    "title": "신청 내역 조회",
+    "cause": "not_observed",
+    "via_upstream": false
+   },
+   {
+    "gold": "apply_list",
+    "title": "민원 신청(종류 고르기)",
+    "cause": "not_observed",
+    "via_upstream": false
+   },
+   {
+    "gold": "forms",
+    "title": "서식 내려받기",
+    "cause": "not_observed",
+    "via_upstream": false
+   },
+   {
+    "gold": "gym",
+    "title": "체육관 예약 안내",
+    "cause": "unvisited_budget",
+    "via_upstream": false
+   },
+   {
+    "gold": "map",
+    "title": "찾아오시는 길",
+    "cause": "not_observed",
+    "via_upstream": false
+   },
+   {
+    "gold": "my+alarm",
+    "title": "마이페이지 / 알림 설정 탭",
+    "cause": "unvisited_budget",
+    "via_upstream": false
+   },
+   {
+    "gold": "my+apps",
+    "title": "마이페이지 / 내 신청 탭",
+    "cause": "unvisited_budget",
+    "via_upstream": false
+   },
+   {
+    "gold": "org",
+    "title": "조직도",
+    "cause": "not_observed",
+    "via_upstream": false
+   },
+   {
+    "gold": "org+admin",
+    "title": "조직도 / 행정국 펼침",
+    "cause": "not_observed",
+    "via_upstream": true
+   },
+   {
+    "gold": "org+env",
+    "title": "조직도 / 환경국 펼침",
+    "cause": "not_observed",
+    "via_upstream": true
+   },
+   {
+    "gold": "org+welfare",
+    "title": "조직도 / 복지국 펼침",
+    "cause": "not_observed",
+    "via_upstream": true
+   },
+   {
+    "gold": "parking+fee",
+    "title": "공영 주차장 / 주차 요금표 대화상자",
+    "cause": "unvisited_budget",
+    "via_upstream": false
+   },
+   {
+    "gold": "phone",
+    "title": "부서 전화번호",
+    "cause": "not_observed",
+    "via_upstream": false
+   },
+   {
+    "gold": "press",
+    "title": "보도자료",
+    "cause": "unvisited_budget",
+    "via_upstream": false
+   },
+   {
+    "gold": "reserve",
+    "title": "시설 예약 신청",
+    "cause": "unvisited_budget",
+    "via_upstream": true
+   },
+   {
+    "gold": "rooms",
+    "title": "회의실 예약 안내",
+    "cause": "unvisited_budget",
+    "via_upstream": false
+   },
+   {
+    "gold": "search_empty",
+    "title": "통합검색 안내(검색어 없음)",
+    "cause": "requires_state",
+    "via_upstream": false
+   },
+   {
+    "gold": "search_results",
+    "title": "통합검색 결과",
+    "cause": "template_over_merge",
+    "via_upstream": false
+   },
+   {
+    "gold": "waste",
+    "title": "생활 쓰레기 배출 / 일반 쓰레기 탭",
+    "cause": "not_observed",
+    "via_upstream": false
+   },
+   {
+    "gold": "waste+bulky",
+    "title": "생활 쓰레기 배출 / 대형 폐기물 탭",
+    "cause": "not_observed",
+    "via_upstream": true
+   },
+   {
+    "gold": "waste+food",
+    "title": "생활 쓰레기 배출 / 음식물 탭",
+    "cause": "not_observed",
+    "via_upstream": true
+   },
+   {
+    "gold": "waste+recycle",
+    "title": "생활 쓰레기 배출 / 재활용 탭",
+    "cause": "not_observed",
+    "via_upstream": true
+   },
+   {
+    "gold": "withdraw",
+    "title": "회원 탈퇴",
+    "cause": "risky_skipped",
+    "via_upstream": false
+   }
+  ]
+ },
+ "missing_transitions_core_src": {
+  "n": 601,
+  "by_cause": {
+   "upstream_missing": 366,
+   "template_over_merge": 159,
+   "interaction_not_copied": 35,
+   "not_observed": 21,
+   "unvisited_budget": 19,
+   "risky_skipped": 1
+  }
+ },
+ "card": {
+  "format": "axis-completeness/1",
+  "site": "saesol-gov",
+  "version_id": "saesol-gov-20261106-000190",
+  "builder": {
+   "depth": 3,
+   "max_states": 150,
+   "max_clicks": 400,
+   "max_page_loads": 40,
+   "loads": 3,
+   "safe_forms": false,
+   "tool_version": "axis-builder/0.2.0"
+  },
+  "frontier": {
+   "transitions": 186,
+   "unknown": 110,
+   "unknown_rate": 0.5914,
+   "unknown_rate_excl_offsite": 0.5607,
+   "by_reason": {
+    "inferred_inplace": 55,
+    "budget": 41,
+    "off_site": 13,
+    "not_executed_risky": 1
+   },
+   "by_group": {
+    "interaction_not_copied": 55,
+    "unvisited_budget": 41,
+    "off_site": 13,
+    "risky_skipped": 1
+   },
+   "budget_frontier_share": 0.237,
+   "by_depth": {
+    "0": {
+     "states": 1,
+     "transitions": 15,
+     "unknown": 2,
+     "by_reason": {
+      "off_site": 1,
+      "budget": 1
+     }
+    },
+    "1": {
+     "states": 12,
+     "transitions": 171,
+     "unknown": 108,
+     "by_reason": {
+      "inferred_inplace": 55,
+      "budget": 40,
+      "off_site": 12,
+      "not_executed_risky": 1
+     }
+    }
+   }
+  },
+  "interaction": {
+   "states_by_kind": {
+    "page": 7,
+    "menu": 5,
+    "tab": 1
+   },
+   "inplace_state_share": 0.4615,
+   "transitions_only_after_interaction": 91,
+   "transitions_only_after_interaction_share": 0.4892,
+   "opener_actions": 60,
+   "opener_unresolved": 55,
+   "opener_unresolved_share": 0.9167,
+   "opener_elements": 5,
+   "opener_elements_unresolved": 0,
+   "interaction_unresolved_share": 0.0,
+   "builder_counters": {
+    "inplace_not_repeated": 55,
+    "inplace_budget_skipped": 0,
+    "scroll_appended": 0,
+    "occluded_candidates": 6
+   }
+  },
+  "templates": {
+   "page_states": 7,
+   "url_templates": 8,
+   "wildcard_states": 4,
+   "suspect_word_wildcard_states": 3,
+   "suspect_template_share": 0.4286,
+   "suspect_templates": [
+    "/life/*",
+    "/minwon/apply/*",
+    "/policy/*"
+   ],
+   "collection_item_actions": 33
+  },
+  "reach": {
+   "states": 13,
+   "reachable_from_entry": 13,
+   "reachable_share": 1.0,
+   "cap_hits": [
+    "max_page_loads"
+   ],
+   "build_status": "partial",
+   "doc_loads": 40,
+   "clicks": 10
+  },
+  "risk": {
+   "yes": 1,
+   "unknown": 41,
+   "risky_skipped": 1
+  },
+  "validator_unknown_dst_rate": 0.5473,
+  "gate_proposal": {
+   "enforced": false,
+   "checks": [
+    {
+     "check": "unknown_rate_excl_offsite",
+     "value": 0.5607,
+     "op": "<=",
+     "threshold": 0.6,
+     "ok": true
+    },
+    {
+     "check": "budget_frontier_share",
+     "value": 0.237,
+     "op": "<=",
+     "threshold": 0.15,
+     "ok": false
+    },
+    {
+     "check": "suspect_template_share",
+     "value": 0.4286,
+     "op": "<=",
+     "threshold": 0.25,
+     "ok": false
+    },
+    {
+     "check": "interaction_unresolved_share",
+     "value": 0.0,
+     "op": "<=",
+     "threshold": 0.5,
+     "ok": true
+    },
+    {
+     "check": "reachable_share",
+     "value": 1.0,
+     "op": ">=",
+     "threshold": 0.9,
+     "ok": true
+    }
+   ],
+   "would_pass": false
+  }
+ },
+ "suspect_vs_gold": {
+  "pages": 7,
+  "tp": 3,
+  "fp": 0,
+  "fn": 0
+ },
+ "variant": "pl40"
+}

@@ -1,0 +1,170 @@
+{
+ "site": "dmv",
+ "kind": "realsite",
+ "map_card": {
+  "format": "axis-completeness/1",
+  "site": "dmv",
+  "version_id": "dmv-20261106-829ece",
+  "builder": {
+   "depth": 2,
+   "max_states": 20,
+   "max_clicks": 45,
+   "max_page_loads": 110,
+   "loads": 2,
+   "safe_forms": null,
+   "tool_version": "axis-builder/0.1.1"
+  },
+  "frontier": {
+   "transitions": 158,
+   "unknown": 131,
+   "unknown_rate": 0.8291,
+   "unknown_rate_excl_offsite": 0.7907,
+   "by_reason": {
+    "budget": 85,
+    "off_site": 29,
+    "not_executed_risky": 9,
+    "nondeterministic": 4,
+    "inferred_inplace": 4
+   },
+   "by_group": {
+    "unvisited_budget": 85,
+    "off_site": 29,
+    "risky_skipped": 9,
+    "dynamic_js": 4,
+    "interaction_not_copied": 4
+   },
+   "budget_frontier_share": 0.6589,
+   "by_depth": {
+    "0": {
+     "states": 1,
+     "transitions": 40,
+     "unknown": 31,
+     "by_reason": {
+      "budget": 21,
+      "off_site": 7,
+      "not_executed_risky": 2,
+      "nondeterministic": 1
+     }
+    },
+    "1": {
+     "states": 4,
+     "transitions": 118,
+     "unknown": 100,
+     "by_reason": {
+      "budget": 64,
+      "off_site": 22,
+      "not_executed_risky": 7,
+      "inferred_inplace": 4,
+      "nondeterministic": 3
+     }
+    }
+   }
+  },
+  "interaction": {
+   "states_by_kind": {
+    "page": 3,
+    "modal": 2
+   },
+   "inplace_state_share": 0.4,
+   "transitions_only_after_interaction": 28,
+   "transitions_only_after_interaction_share": 0.1772,
+   "opener_actions": 6,
+   "opener_unresolved": 4,
+   "opener_unresolved_share": 0.6667,
+   "opener_elements": 2,
+   "opener_elements_unresolved": 0,
+   "interaction_unresolved_share": 0.0,
+   "builder_counters": {
+    "inplace_not_repeated": 4,
+    "inplace_budget_skipped": 0,
+    "scroll_appended": 0,
+    "occluded_candidates": 0
+   }
+  },
+  "templates": {
+   "page_states": 3,
+   "url_templates": 3,
+   "wildcard_states": 2,
+   "suspect_word_wildcard_states": 2,
+   "suspect_template_share": 0.6667,
+   "suspect_templates": [
+    "/portal/*",
+    "/portal/*/real-id"
+   ],
+   "collection_item_actions": 13
+  },
+  "reach": {
+   "states": 5,
+   "reachable_from_entry": 5,
+   "reachable_share": 1.0,
+   "cap_hits": [
+    "site_stopped"
+   ],
+   "build_status": "partial",
+   "doc_loads": 44,
+   "clicks": 10
+  },
+  "risk": {
+   "yes": 8,
+   "unknown": 90,
+   "risky_skipped": 9
+  },
+  "validator_unknown_dst_rate": 0.7988,
+  "gate_proposal": {
+   "enforced": false,
+   "checks": [
+    {
+     "check": "unknown_rate_excl_offsite",
+     "value": 0.7907,
+     "op": "<=",
+     "threshold": 0.6,
+     "ok": false
+    },
+    {
+     "check": "budget_frontier_share",
+     "value": 0.6589,
+     "op": "<=",
+     "threshold": 0.15,
+     "ok": false
+    },
+    {
+     "check": "suspect_template_share",
+     "value": 0.6667,
+     "op": "<=",
+     "threshold": 0.25,
+     "ok": false
+    },
+    {
+     "check": "interaction_unresolved_share",
+     "value": 0.0,
+     "op": "<=",
+     "threshold": 0.5,
+     "ok": true
+    },
+    {
+     "check": "reachable_share",
+     "value": 1.0,
+     "op": ">=",
+     "threshold": 0.9,
+     "ok": true
+    }
+   ],
+   "would_pass": false
+  }
+ },
+ "estimators": {
+  "fetch": "not fetched (site stopped with HTTP 403 during the realsite build)",
+  "saturation_html_bfs": null,
+  "sample_sitemap": null,
+  "sample_links": null,
+  "capture_recapture_sitemap": null,
+  "capture_recapture_links": null
+ },
+ "tasks": {
+  "tasks": null,
+  "where": null,
+  "in_map_and_plan": null,
+  "s0": null
+ },
+ "stability": []
+}

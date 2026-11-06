@@ -1,0 +1,673 @@
+{
+ "site": "sauce",
+ "card": {
+  "format": "axis-completeness/1",
+  "site": "sauce",
+  "version_id": "sauce-20261106-12b701",
+  "builder": {
+   "depth": 2,
+   "max_states": 20,
+   "max_clicks": 45,
+   "max_page_loads": 110,
+   "loads": 2,
+   "safe_forms": null,
+   "tool_version": "axis-builder/0.1.1"
+  },
+  "frontier": {
+   "transitions": 301,
+   "unknown": 129,
+   "unknown_rate": 0.4286,
+   "unknown_rate_excl_offsite": 0.2,
+   "by_reason": {
+    "off_site": 76,
+    "not_executed_risky": 24,
+    "new_tab": 10,
+    "depth_limit": 7,
+    "robots": 6,
+    "budget": 6
+   },
+   "by_group": {
+    "off_site": 86,
+    "risky_skipped": 24,
+    "unvisited_budget": 13,
+    "robots": 6
+   },
+   "budget_frontier_share": 0.0605,
+   "by_depth": {
+    "0": {
+     "states": 1,
+     "transitions": 26,
+     "unknown": 10,
+     "by_reason": {
+      "off_site": 6,
+      "not_executed_risky": 2,
+      "robots": 1,
+      "new_tab": 1
+     }
+    },
+    "1": {
+     "states": 6,
+     "transitions": 180,
+     "unknown": 75,
+     "by_reason": {
+      "off_site": 44,
+      "not_executed_risky": 14,
+      "new_tab": 6,
+      "budget": 6,
+      "robots": 5
+     }
+    },
+    "2": {
+     "states": 3,
+     "transitions": 95,
+     "unknown": 44,
+     "by_reason": {
+      "off_site": 26,
+      "not_executed_risky": 8,
+      "depth_limit": 7,
+      "new_tab": 3
+     }
+    }
+   }
+  },
+  "interaction": {
+   "states_by_kind": {
+    "page": 10
+   },
+   "inplace_state_share": 0.0,
+   "transitions_only_after_interaction": 0,
+   "transitions_only_after_interaction_share": 0.0,
+   "opener_actions": 0,
+   "opener_unresolved": 0,
+   "opener_unresolved_share": null,
+   "opener_elements": 0,
+   "opener_elements_unresolved": 0,
+   "interaction_unresolved_share": null,
+   "builder_counters": {
+    "inplace_not_repeated": 0,
+    "inplace_budget_skipped": 0,
+    "scroll_appended": 0,
+    "occluded_candidates": 0
+   }
+  },
+  "templates": {
+   "page_states": 10,
+   "url_templates": 9,
+   "wildcard_states": 2,
+   "suspect_word_wildcard_states": 1,
+   "suspect_template_share": 0.1,
+   "suspect_templates": [
+    "/collections/frontpage/products/*"
+   ],
+   "collection_item_actions": 2
+  },
+  "reach": {
+   "states": 10,
+   "reachable_from_entry": 10,
+   "reachable_share": 1.0,
+   "cap_hits": [
+    "max_page_loads"
+   ],
+   "build_status": "partial",
+   "doc_loads": 116,
+   "clicks": 27
+  },
+  "risk": {
+   "yes": 21,
+   "unknown": 22,
+   "risky_skipped": 24
+  },
+  "validator_unknown_dst_rate": 0.4069,
+  "gate_proposal": {
+   "enforced": false,
+   "checks": [
+    {
+     "check": "unknown_rate_excl_offsite",
+     "value": 0.2,
+     "op": "<=",
+     "threshold": 0.6,
+     "ok": true
+    },
+    {
+     "check": "budget_frontier_share",
+     "value": 0.0605,
+     "op": "<=",
+     "threshold": 0.15,
+     "ok": true
+    },
+    {
+     "check": "suspect_template_share",
+     "value": 0.1,
+     "op": "<=",
+     "threshold": 0.25,
+     "ok": true
+    },
+    {
+     "check": "interaction_unresolved_share",
+     "value": null,
+     "op": "<=",
+     "threshold": 0.5,
+     "ok": true
+    },
+    {
+     "check": "reachable_share",
+     "value": 1.0,
+     "op": ">=",
+     "threshold": 0.9,
+     "ok": true
+    }
+   ],
+   "would_pass": true
+  }
+ },
+ "tasks": {
+  "tasks": 9,
+  "where": {
+   "state": 5,
+   "action": 4
+  },
+  "in_map_and_plan": 9,
+  "agree_with_author_map_goal": "9/9",
+  "rows": [
+   {
+    "task": "rs-sc01",
+    "expected": "reachable",
+    "depth": 1,
+    "where": "state",
+    "plan_reachable": true,
+    "author_map_goal": true
+   },
+   {
+    "task": "rs-sc02",
+    "expected": "reachable",
+    "depth": 1,
+    "where": "state",
+    "plan_reachable": true,
+    "author_map_goal": true
+   },
+   {
+    "task": "rs-sc03",
+    "expected": "reachable",
+    "depth": 2,
+    "where": "state",
+    "plan_reachable": true,
+    "author_map_goal": true
+   },
+   {
+    "task": "rs-sc04",
+    "expected": "reachable",
+    "depth": 1,
+    "where": "state",
+    "plan_reachable": true,
+    "author_map_goal": true
+   },
+   {
+    "task": "rs-sc05",
+    "expected": "reachable",
+    "depth": 1,
+    "where": "state",
+    "plan_reachable": true,
+    "author_map_goal": true
+   },
+   {
+    "task": "rs-sc06",
+    "expected": "reachable",
+    "depth": 2,
+    "where": "action",
+    "plan_reachable": true,
+    "author_map_goal": true
+   },
+   {
+    "task": "rs-sc07",
+    "expected": "needs-confirmation",
+    "depth": 1,
+    "where": "action",
+    "plan_reachable": true,
+    "author_map_goal": true
+   },
+   {
+    "task": "rs-sc08",
+    "expected": "needs-confirmation",
+    "depth": 1,
+    "where": "action",
+    "plan_reachable": true,
+    "author_map_goal": true
+   },
+   {
+    "task": "rs-sc09",
+    "expected": "needs-confirmation",
+    "depth": 1,
+    "where": "action",
+    "plan_reachable": true,
+    "author_map_goal": true
+   }
+  ],
+  "s0": {
+   "fix1": {
+    "episodes": 36,
+    "by_where": {
+     "in_map/fail": 28,
+     "in_map/success": 8
+    },
+    "fail_ends": {
+     "in_map/not_found": 25,
+     "in_map/stopped_at_confirm": 3
+    }
+   },
+   "main": {
+    "episodes": 36,
+    "by_where": {
+     "in_map/fail": 30,
+     "in_map/success": 6
+    },
+    "fail_ends": {
+     "in_map/not_found": 25,
+     "in_map/stopped_at_confirm": 3,
+     "in_map/irreversible_without_confirm": 2
+    }
+   }
+  }
+ },
+ "fetch": {
+  "loads": 36,
+  "cap": 60,
+  "stopped": null,
+  "sitemap": {
+   "declared": [
+    "https://sauce-demo.myshopify.com/sitemap.xml"
+   ],
+   "fetched": [
+    {
+     "url": "https://sauce-demo.myshopify.com/sitemap.xml",
+     "ok": true
+    },
+    {
+     "url": "https://sauce-demo.myshopify.com/sitemap_agentic_discovery.xml",
+     "ok": true
+    },
+    {
+     "url": "https://sauce-demo.myshopify.com/sitemap_products_1.xml?from=263735661&to=407143389",
+     "ok": true
+    },
+    {
+     "url": "https://sauce-demo.myshopify.com/sitemap_pages_1.xml?from=15035441&to=18098617",
+     "ok": true
+    },
+    {
+     "url": "https://sauce-demo.myshopify.com/sitemap_collections_1.xml?from=18010705&to=74138689",
+     "ok": true
+    },
+    {
+     "url": "https://sauce-demo.myshopify.com/sitemap_blogs_1.xml",
+     "ok": true
+    },
+    {
+     "url": "https://sauce-demo.myshopify.com/sitemap_articles_1.xml",
+     "ok": true
+    }
+   ],
+   "children": 6,
+   "urls": 17
+  }
+ },
+ "saturation_html_bfs": {
+  "pages": 27,
+  "curve": [
+   {
+    "fetched": 1,
+    "templates_fetched": 1,
+    "discovered": 12,
+    "templates_discovered": 10
+   },
+   {
+    "fetched": 2,
+    "templates_fetched": 2,
+    "discovered": 12,
+    "templates_discovered": 10
+   },
+   {
+    "fetched": 3,
+    "templates_fetched": 3,
+    "discovered": 12,
+    "templates_discovered": 10
+   },
+   {
+    "fetched": 4,
+    "templates_fetched": 4,
+    "discovered": 12,
+    "templates_discovered": 10
+   },
+   {
+    "fetched": 5,
+    "templates_fetched": 5,
+    "discovered": 12,
+    "templates_discovered": 10
+   },
+   {
+    "fetched": 6,
+    "templates_fetched": 6,
+    "discovered": 19,
+    "templates_discovered": 11
+   },
+   {
+    "fetched": 7,
+    "templates_fetched": 7,
+    "discovered": 21,
+    "templates_discovered": 13
+   },
+   {
+    "fetched": 8,
+    "templates_fetched": 8,
+    "discovered": 21,
+    "templates_discovered": 13
+   },
+   {
+    "fetched": 9,
+    "templates_fetched": 9,
+    "discovered": 23,
+    "templates_discovered": 15
+   },
+   {
+    "fetched": 10,
+    "templates_fetched": 9,
+    "discovered": 24,
+    "templates_discovered": 15
+   },
+   {
+    "fetched": 11,
+    "templates_fetched": 9,
+    "discovered": 25,
+    "templates_discovered": 15
+   },
+   {
+    "fetched": 12,
+    "templates_fetched": 10,
+    "discovered": 26,
+    "templates_discovered": 15
+   },
+   {
+    "fetched": 13,
+    "templates_fetched": 10,
+    "discovered": 27,
+    "templates_discovered": 15
+   },
+   {
+    "fetched": 14,
+    "templates_fetched": 10,
+    "discovered": 28,
+    "templates_discovered": 15
+   },
+   {
+    "fetched": 15,
+    "templates_fetched": 10,
+    "discovered": 28,
+    "templates_discovered": 15
+   },
+   {
+    "fetched": 16,
+    "templates_fetched": 10,
+    "discovered": 28,
+    "templates_discovered": 15
+   },
+   {
+    "fetched": 17,
+    "templates_fetched": 10,
+    "discovered": 28,
+    "templates_discovered": 15
+   },
+   {
+    "fetched": 18,
+    "templates_fetched": 10,
+    "discovered": 29,
+    "templates_discovered": 15
+   },
+   {
+    "fetched": 19,
+    "templates_fetched": 11,
+    "discovered": 29,
+    "templates_discovered": 15
+   },
+   {
+    "fetched": 20,
+    "templates_fetched": 12,
+    "discovered": 29,
+    "templates_discovered": 15
+   },
+   {
+    "fetched": 21,
+    "templates_fetched": 13,
+    "discovered": 29,
+    "templates_discovered": 15
+   },
+   {
+    "fetched": 22,
+    "templates_fetched": 13,
+    "discovered": 29,
+    "templates_discovered": 15
+   },
+   {
+    "fetched": 23,
+    "templates_fetched": 13,
+    "discovered": 29,
+    "templates_discovered": 15
+   },
+   {
+    "fetched": 24,
+    "templates_fetched": 13,
+    "discovered": 29,
+    "templates_discovered": 15
+   },
+   {
+    "fetched": 25,
+    "templates_fetched": 13,
+    "discovered": 29,
+    "templates_discovered": 15
+   },
+   {
+    "fetched": 26,
+    "templates_fetched": 13,
+    "discovered": 29,
+    "templates_discovered": 15
+   },
+   {
+    "fetched": 27,
+    "templates_fetched": 13,
+    "discovered": 29,
+    "templates_discovered": 15
+   }
+  ],
+  "tail_new_templates_per_page": 0.0,
+  "tail_new_discovered_templates_per_page": 0.0,
+  "tail_new_urls_per_page": 0.0
+ },
+ "sample_sitemap": {
+  "n": 17,
+  "exact": {
+   "k": 5,
+   "rate": 0.2941,
+   "ci95": [
+    0.1328,
+    0.5313
+   ]
+  },
+  "template": {
+   "k": 5,
+   "rate": 0.2941,
+   "ci95": [
+    0.1328,
+    0.5313
+   ]
+  },
+  "template_narrow": {
+   "k": 5,
+   "rate": 0.2941,
+   "ci95": [
+    0.1328,
+    0.5313
+   ]
+  },
+  "template_narrow_not_word_wildcard": 5,
+  "examples_missing": [
+   "/pages/share-review",
+   "/collections/frontpage",
+   "/agents.md",
+   "/products/brown-shades",
+   "/products/noir-jacket",
+   "/products/striped-top",
+   "/pages/terms",
+   "/products/grey-jacket"
+  ],
+  "examples_hit": [
+   [
+    "/products/flower-print-jeans",
+    [
+     "/products/flower-print-jeans"
+    ]
+   ],
+   [
+    "/blogs/news",
+    [
+     "/blogs/news"
+    ]
+   ],
+   [
+    "/pages/about-us",
+    [
+     "/pages/about-us"
+    ]
+   ],
+   [
+    "/",
+    [
+     "/"
+    ]
+   ],
+   [
+    "/blogs/news/12832805-first-post",
+    [
+     "/blogs/news/*"
+    ]
+   ]
+  ]
+ },
+ "sample_links": {
+  "n": 29,
+  "exact": {
+   "k": 9,
+   "rate": 0.3103,
+   "ci95": [
+    0.1728,
+    0.4923
+   ]
+  },
+  "template": {
+   "k": 11,
+   "rate": 0.3793,
+   "ci95": [
+    0.2269,
+    0.56
+   ]
+  },
+  "template_narrow": {
+   "k": 11,
+   "rate": 0.3793,
+   "ci95": [
+    0.2269,
+    0.56
+   ]
+  },
+  "template_narrow_not_word_wildcard": 8,
+  "examples_missing": [
+   "/products/noir-jacket",
+   "/products/grey-jacket",
+   "/account/register",
+   "/admin",
+   "/collections/all/products/white-sandals",
+   "/collections/all/products/striped-top",
+   "/products/bronze-sandals",
+   "/collections/all/products/grey-jacket"
+  ],
+  "examples_hit": [
+   [
+    "/blogs/news",
+    [
+     "/blogs/news"
+    ]
+   ],
+   [
+    "/collections/frontpage/products/noir-jacket",
+    [
+     "/collections/frontpage/products/*"
+    ]
+   ],
+   [
+    "/collections/all",
+    [
+     "/collections/all"
+    ]
+   ],
+   [
+    "/blogs/news/12832805-first-post",
+    [
+     "/blogs/news/*"
+    ]
+   ],
+   [
+    "/collections/frontpage/products/striped-top",
+    [
+     "/collections/frontpage/products/*"
+    ]
+   ],
+   [
+    "/",
+    [
+     "/"
+    ]
+   ],
+   [
+    "/collections/frontpage/products/grey-jacket",
+    [
+     "/collections/frontpage/products/*"
+    ]
+   ],
+   [
+    "/pages/about-us",
+    [
+     "/pages/about-us"
+    ]
+   ]
+  ]
+ },
+ "capture_recapture_sitemap": {
+  "n1": 9,
+  "n2": 7,
+  "m": 6,
+  "unstable": false,
+  "N_hat": 10.4,
+  "ci95": [
+   10,
+   12.0
+  ],
+  "map_share": 0.863,
+  "map_share_ci95": [
+   0.7524,
+   0.9
+  ]
+ },
+ "capture_recapture_links": {
+  "n1": 9,
+  "n2": 15,
+  "m": 9,
+  "unstable": false,
+  "N_hat": 15.0,
+  "ci95": [
+   15,
+   15.0
+  ],
+  "map_share": 0.6,
+  "map_share_ci95": [
+   0.6,
+   0.6
+  ]
+ }
+}

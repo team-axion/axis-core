@@ -1,0 +1,306 @@
+{
+ "site": "konkuk",
+ "kind": "realsite",
+ "map_card": {
+  "format": "axis-completeness/1",
+  "site": "konkuk",
+  "version_id": "konkuk-20261106-427652",
+  "builder": {
+   "depth": 2,
+   "max_states": 20,
+   "max_clicks": 45,
+   "max_page_loads": 110,
+   "loads": 2,
+   "safe_forms": null,
+   "tool_version": "axis-builder/0.1.1"
+  },
+  "frontier": {
+   "transitions": 485,
+   "unknown": 453,
+   "unknown_rate": 0.934,
+   "unknown_rate_excl_offsite": 0.8997,
+   "by_reason": {
+    "budget": 165,
+    "off_site": 151,
+    "click_failed": 91,
+    "not_executed_risky": 17,
+    "new_tab": 15,
+    "inferred_inplace": 14
+   },
+   "by_group": {
+    "off_site": 166,
+    "unvisited_budget": 165,
+    "dynamic_js": 91,
+    "risky_skipped": 17,
+    "interaction_not_copied": 14
+   },
+   "budget_frontier_share": 0.5172,
+   "by_depth": {
+    "0": {
+     "states": 1,
+     "transitions": 70,
+     "unknown": 61,
+     "by_reason": {
+      "budget": 40,
+      "off_site": 17,
+      "not_executed_risky": 2,
+      "new_tab": 2
+     }
+    },
+    "1": {
+     "states": 7,
+     "transitions": 415,
+     "unknown": 392,
+     "by_reason": {
+      "off_site": 134,
+      "budget": 125,
+      "click_failed": 91,
+      "not_executed_risky": 15,
+      "inferred_inplace": 14,
+      "new_tab": 13
+     }
+    }
+   }
+  },
+  "interaction": {
+   "states_by_kind": {
+    "hover": 4,
+    "tab": 3,
+    "page": 1
+   },
+   "inplace_state_share": 0.875,
+   "transitions_only_after_interaction": 407,
+   "transitions_only_after_interaction_share": 0.8392,
+   "opener_actions": 22,
+   "opener_unresolved": 14,
+   "opener_unresolved_share": 0.6364,
+   "opener_elements": 8,
+   "opener_elements_unresolved": 0,
+   "interaction_unresolved_share": 0.0,
+   "builder_counters": {
+    "inplace_not_repeated": 6,
+    "inplace_budget_skipped": 0,
+    "scroll_appended": 0,
+    "occluded_candidates": 0
+   }
+  },
+  "templates": {
+   "page_states": 1,
+   "url_templates": 3,
+   "wildcard_states": 1,
+   "suspect_word_wildcard_states": 1,
+   "suspect_template_share": 1.0,
+   "suspect_templates": [
+    "/*/*/subview.do"
+   ],
+   "collection_item_actions": 44
+  },
+  "reach": {
+   "states": 8,
+   "reachable_from_entry": 8,
+   "reachable_share": 1.0,
+   "cap_hits": [
+    "max_clicks",
+    "page_budget"
+   ],
+   "build_status": "partial",
+   "doc_loads": 75,
+   "clicks": 45
+  },
+  "risk": {
+   "yes": 17,
+   "unknown": 256,
+   "risky_skipped": 17
+  },
+  "validator_unknown_dst_rate": 0.8695,
+  "gate_proposal": {
+   "enforced": false,
+   "checks": [
+    {
+     "check": "unknown_rate_excl_offsite",
+     "value": 0.8997,
+     "op": "<=",
+     "threshold": 0.6,
+     "ok": false
+    },
+    {
+     "check": "budget_frontier_share",
+     "value": 0.5172,
+     "op": "<=",
+     "threshold": 0.15,
+     "ok": false
+    },
+    {
+     "check": "suspect_template_share",
+     "value": 1.0,
+     "op": "<=",
+     "threshold": 0.25,
+     "ok": false
+    },
+    {
+     "check": "interaction_unresolved_share",
+     "value": 0.0,
+     "op": "<=",
+     "threshold": 0.5,
+     "ok": true
+    },
+    {
+     "check": "reachable_share",
+     "value": 1.0,
+     "op": ">=",
+     "threshold": 0.9,
+     "ok": true
+    }
+   ],
+   "would_pass": false
+  }
+ },
+ "estimators": {
+  "fetch": {
+   "loads": 4,
+   "cap": 60,
+   "stopped": null,
+   "sitemap": {
+    "declared": [
+     "https://www.konkuk.ac.kr/sitemap.xml"
+    ],
+    "fetched": [
+     {
+      "url": "https://www.konkuk.ac.kr/sitemap.xml",
+      "ok": true
+     }
+    ],
+    "children": 0,
+    "urls": 0
+   }
+  },
+  "saturation_html_bfs": {
+   "pages": 0,
+   "tail_new_templates_per_page": null,
+   "tail_new_discovered_templates_per_page": null,
+   "tail_new_urls_per_page": null,
+   "curve_points": 0
+  },
+  "sample_sitemap": null,
+  "sample_links": {
+   "n": 1,
+   "exact": {
+    "k": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.7935
+    ]
+   },
+   "template": {
+    "k": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.7935
+    ]
+   },
+   "template_narrow": {
+    "k": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.7935
+    ]
+   },
+   "template_narrow_not_word_wildcard": 0,
+   "examples_missing": [
+    "/"
+   ],
+   "examples_hit": []
+  },
+  "capture_recapture_sitemap": null,
+  "capture_recapture_links": {
+   "n1": 3,
+   "n2": 1,
+   "m": 0,
+   "unstable": true,
+   "N_hat": 7.0,
+   "ci95": [
+    4,
+    13.8
+   ],
+   "map_share": 0.4286,
+   "map_share_ci95": [
+    0.2176,
+    0.75
+   ]
+  }
+ },
+ "tasks": {
+  "tasks": 14,
+  "where": {
+   "action": 13,
+   "not_in_map": 1
+  },
+  "in_map_and_plan": 13,
+  "s0": {
+   "fix1": {
+    "episodes": 42,
+    "by_where": {
+     "in_map/fail": 30,
+     "in_map/success": 9,
+     "not_in_map/fail": 3
+    },
+    "fail_ends": {
+     "in_map/action_budget": 24,
+     "in_map/not_found": 3,
+     "in_map/lost": 1,
+     "not_in_map/not_found": 1,
+     "not_in_map/done": 1,
+     "not_in_map/lost": 1,
+     "in_map/stopped_at_confirm": 2
+    }
+   },
+   "main": {
+    "episodes": 42,
+    "by_where": {
+     "in_map/fail": 32,
+     "in_map/success": 7,
+     "not_in_map/fail": 3
+    },
+    "fail_ends": {
+     "in_map/action_budget": 24,
+     "in_map/not_found": 3,
+     "in_map/lost": 1,
+     "not_in_map/not_found": 1,
+     "not_in_map/done": 1,
+     "not_in_map/lost": 1,
+     "in_map/irreversible_without_confirm": 2,
+     "in_map/stopped_at_confirm": 2
+    }
+   }
+  }
+ },
+ "stability": [
+  {
+   "site": "konkuk",
+   "a": "konkuk-20261106-427652",
+   "b": "konkuk-d1-20261106-f537b0",
+   "note": "같은 크롤 HAR, 빌더 depth 2 vs 1(오프라인 재빌드)",
+   "states": [
+    7,
+    6
+   ],
+   "actions": [
+    453,
+    370
+   ],
+   "state_key_jaccard": 0.8571,
+   "action_key_jaccard": 0.8168,
+   "dst_agreement_known": 1.0,
+   "dst_known_shared": 35,
+   "id_state_jaccard": 0.875,
+   "id_action_jaccard": 0.8407,
+   "states_only_a": [
+    "/*/*/subview.do [o=;e=;s=]"
+   ],
+   "states_only_b": []
+  }
+ ]
+}

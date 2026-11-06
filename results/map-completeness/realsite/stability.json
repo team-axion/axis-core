@@ -1,0 +1,133 @@
+[
+ {
+  "site": "govuk",
+  "a": "govuk-20261106-33660c",
+  "b": "govuk-d1-20261106-d346b4",
+  "note": "같은 크롤 HAR, 빌더 depth 2 vs 1(오프라인 재빌드)",
+  "states": [
+   18,
+   18
+  ],
+  "actions": [
+   696,
+   696
+  ],
+  "state_key_jaccard": 1.0,
+  "action_key_jaccard": 1.0,
+  "dst_agreement_known": 1.0,
+  "dst_known_shared": 218,
+  "id_state_jaccard": 1.0,
+  "id_action_jaccard": 1.0,
+  "states_only_a": [],
+  "states_only_b": []
+ },
+ {
+  "site": "datago",
+  "a": "datago-20261106-8023fa",
+  "b": "datago-d1-20261106-676de7",
+  "note": "같은 크롤 HAR, 빌더 depth 2 vs 1(오프라인 재빌드)",
+  "states": [
+   18,
+   16
+  ],
+  "actions": [
+   702,
+   728
+  ],
+  "state_key_jaccard": 0.5455,
+  "action_key_jaccard": 0.5766,
+  "dst_agreement_known": 0.9844,
+  "dst_known_shared": 64,
+  "id_state_jaccard": 0.5455,
+  "id_action_jaccard": 0.577,
+  "states_only_a": [
+   "/llm/sch/curation/curationList.do [o=;e=;s=]",
+   "/tcs/eds/ctm/selectContestDataList.do [o=;e=;s=]",
+   "/tcs/opd/ndm/view.do [o=;e=;s=]",
+   "/tcs/puc/selectPublicUseCaseListView.do [o=;e=;s=]",
+   "/uim/login/login.do?acrValues=*&endPoint=*&tx=* [o=;e=;s=]",
+   "/uim/login/login.do?acrValues=*&endPoint=*&tx=* [o=dialog:;e=;s=]"
+  ],
+  "states_only_b": [
+   "/ [o=;e=;s=tab:공지사항 선택됨,tab:인기 데이터 파일 데이터,tab:최신 데이터 파일 데이터]",
+   "/ [o=dialog:공공데이터포털 검색서비스 설문조사;e=button:관련기관;s=tab:공지사항 선택됨,tab:인기 데이터 파일 데이터,tab:최신 데이터 파일 데이터]",
+   "/ [o=dialog:공공데이터포털 검색서비스 설문조사;e=button:분야별 데이터포털;s=tab:공지사항 선택됨,tab:인기 데이터 파일 데이터,tab:최신 데이터 파일 데이터]",
+   "/ [o=dialog:공공데이터포털 검색서비스 설문조사;e=button:지역별 데이터포털;s=tab:공지사항 선택됨,tab:인기 데이터 파일 데이터,tab:최신 데이터 파일 데이터]"
+  ]
+ },
+ {
+  "site": "konkuk",
+  "a": "konkuk-20261106-427652",
+  "b": "konkuk-d1-20261106-f537b0",
+  "note": "같은 크롤 HAR, 빌더 depth 2 vs 1(오프라인 재빌드)",
+  "states": [
+   7,
+   6
+  ],
+  "actions": [
+   453,
+   370
+  ],
+  "state_key_jaccard": 0.8571,
+  "action_key_jaccard": 0.8168,
+  "dst_agreement_known": 1.0,
+  "dst_known_shared": 35,
+  "id_state_jaccard": 0.875,
+  "id_action_jaccard": 0.8407,
+  "states_only_a": [
+   "/*/*/subview.do [o=;e=;s=]"
+  ],
+  "states_only_b": []
+ },
+ {
+  "site": "sauce",
+  "a": "sauce-20261106-12b701",
+  "b": "sauce-d1-20261106-231fd2",
+  "note": "같은 크롤 HAR, 빌더 depth 2 vs 1(오프라인 재빌드)",
+  "states": [
+   9,
+   7
+  ],
+  "actions": [
+   197,
+   144
+  ],
+  "state_key_jaccard": 0.7778,
+  "action_key_jaccard": 0.731,
+  "dst_agreement_known": 1.0,
+  "dst_known_shared": 75,
+  "id_state_jaccard": 0.5455,
+  "id_action_jaccard": 0.5272,
+  "states_only_a": [
+   "/blogs/news/* [o=;e=;s=]",
+   "/products/flower-print-jeans [o=;e=;s=]"
+  ],
+  "states_only_b": []
+ },
+ {
+  "site": "govuk-demo",
+  "a": "govuk-20261029-fab69f",
+  "b": "govuk-demo-20261106-69bd4a",
+  "note": "같은 설정(depth 1, 상태 12, 클릭 30, 문서 44), 2026-10-29 vs 11-06 라이브, 빌더 0.1 vs 0.1.1",
+  "states": [
+   11,
+   11
+  ],
+  "actions": [
+   363,
+   377
+  ],
+  "state_key_jaccard": 0.8333,
+  "action_key_jaccard": 0.8317,
+  "dst_agreement_known": 1.0,
+  "dst_known_shared": 45,
+  "id_state_jaccard": 0.8333,
+  "id_action_jaccard": 0.8357,
+  "states_only_a": [
+   "/government/*/* [o=;e=;s=]"
+  ],
+  "states_only_b": [
+   "/cost-of-living [o=;e=;s=]"
+  ]
+ }
+]
