@@ -108,12 +108,14 @@ class MapWidget:
         page.locator("axis-help #axis-q").fill(request)
         t0 = time.perf_counter()               # 첫 안내 지연 = Enter부터(시작 버튼 클릭 포함)
         page.locator("axis-help #axis-q").press("Enter")
+        # 후보는 있는데 전부 갈 수 없음(경로 없음)이면 위젯은 비활성 후보 목록만 보이고 상태 글은 빈칸 -> 그것도 응답으로 봄(not_found)
         page.wait_for_function(f"""() => {{ const h = {W}; const s = h.shadowRoot.querySelector('.status').textContent;
-            return h.getAttribute('data-phase') === 'preview' || (s && s !== '찾는 중…'); }}""", timeout=15000)
+            const c = h.shadowRoot.querySelector('.cands');
+            return h.getAttribute('data-phase') === 'preview' || (s && s !== '찾는 중…') || (c && !c.hidden); }}""", timeout=15000)
         st = self._state(page)
         self.result = page.evaluate("() => globalThis.__axisWidget && __axisWidget.state ? __axisWidget.state() : null")
         if st["phase"] != "preview":
-            turn = Turn("not_found", note=st.get("status", ""), ms=(time.perf_counter() - t0) * 1000, raw=st)
+            turn = Turn("not_found", note=st.get("status", "") or "candidates without route", ms=(time.perf_counter() - t0) * 1000, raw=st)
         else:
             page.locator("axis-help .start").click()
             turn = self._settle(page, None)
