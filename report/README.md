@@ -11,8 +11,9 @@ xelatex main && bibtex main && xelatex main && xelatex main          # -> main.p
 ```
 
 - 필요: TeX Live의 `xelatex`, `kotex`(xetexko), `fontspec`, `adjustbox`, `booktabs`, `natbib`. 2026-11-06 이 맥(TeX Live 2026)에서 확인.
-- 글꼴: 라틴 TeX Gyre Termes, 한글 은바탕/은돋움, 고정폭 Inconsolata. 전부 TeX Live 안 파일 이름으로 불러서 시스템 글꼴 설치가 필요 없다.
-  나눔명조 등으로 바꾸려면 `main.tex`의 `\setmainhangulfont` 두 줄만 바꾼다.
+- 글꼴: 라틴 TeX Gyre Termes, 한글 본문 KoPubWorld 바탕체(Medium/Bold), 한글 산/고정폭 은돋움, 고정폭 Inconsolata.
+  KoPubWorld 바탕체만 시스템 설치가 필요하다(저장소에 안 넣음, 이 맥은 `~/Library/Fonts`). 없으면 `\IfFontExistsTF`로 은바탕으로 빌드되니 `pdffonts main.pdf`로 어느 쪽인지 확인.
+  다른 글꼴로 바꾸려면 `main.tex`의 `\setmainhangulfont` 부분만 바꾼다.
 - `acl.sty`, `acl_natbib.bst`: 공식 [acl-org/acl-style-files](https://github.com/acl-org/acl-style-files) 커밋 `d5adc82`에서 그대로 복사(수정 없음).
   ACL 공식 템플릿 `acl_lualatex.tex`도 "LuaLaTeX와 XeLaTeX 둘 다 된다"고 적혀 있다. 지금은 `[preprint]`(이름 표시 + 쪽 번호). 제출 규칙에 맞게 `[final]`로 바꿀 것.
 - 산출물(`main.pdf`, `*.aux`, `*.log` …)은 git에 안 넣는다(`report/.gitignore`).
