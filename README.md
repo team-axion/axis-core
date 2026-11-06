@@ -49,10 +49,14 @@ python -m tests.test_review_fixes                                           # �
 python -m tests.test_map_fixes                                              # 지도 쪽(S0) 버그 고친 것 회귀 10개, 약 1분 (docs/eval.md §16)
 bash eval/rq_runs.sh fixes|fresh && python -m eval.fresh_report             # 고친 뒤 옛 TEST 재측정 + fresh held-out (docs/eval.md §16-17)
 python -m eval.realsite build|run|status ... && python -m tests.test_realsite   # 실사이트 평가(예의 장치 + HAR 오프라인 재생, docs/realsite.md)
+python tools/make_numbers.py && python tools/render_numbers.py && python -m tests.test_numbers   # 헤드라인 숫자 results/ -> results/numbers.json -> 대본/보고서/README·docs 블록, 검사 8개
 ```
 `observer/test_volatile.py`는 난수 피드를 쓰는 불안정 테스트다(5번 로드 + 임계값 0.8이면 우연히 안정 판정되는 요소가 생김). 임계값/로드 횟수는 빌더에서 실사이트로 정한다.
 
-## 상태 (2026-10-29)
+## 상태 (2026-10-29, 헤드라인은 2026-11-06)
+<!-- numbers:readme-status (tools/render_numbers.py가 tools/numbers_blocks/readme-status.md로 채움, 블록 안은 손으로 고치지 말 것) -->
+- 지금 헤드라인(2026-11-06, `results/numbers.json`에서 생성): fresh held-out 새 과제 68개(340 에피소드/시스템, 결과 전 고정 d5e460e) S0 22% [18, 27], S0+L+R 34% [29, 39], S1 61% [56, 66], 확인 없는 위험 클릭 0 / 0 / 15-16, 첫 안내 p50 231 / 544 / 1,136 ms(S1은 3번 반복의 중앙값). 실사이트 4곳 59과제 오프라인 재생 204 에피소드: S0+L+R 43% vs S1 47%(p = 0.33). `docs/eval.md` §17, `docs/realsite.md` §0
+<!-- /numbers -->
 - 있음: 스키마, 예제 지도, 관측기(CDP 대비 요소 재현율 99.7%, 정밀도 100%, 50페이지 측정), 안정성 헬퍼
 - 있음(v0): 빌더 `axis/build` — 로컬 픽스처 3개에서 검증 오류 0, 위험/POST 엔드포인트 hit 0, 같은 픽스처 재빌드 state/action ID Jaccard 1.0, replay 30/30. 실사이트는 sauce-demo 스모크 1회(depth 1, 상태 8, 검증 오류 0, 문서 로드 37)뿐(`docs/builder.md` §7-10에 스키마 구멍, 한계, 정할 것)
 - 있음(데모 v0, 2026-10-29): 서버 + BM25 검색(LLM 0회) + 위젯(운영자 `<script>`/확장 둘 다) + 휴리스틱·수동 한국어 라벨. mini_admin에서 "주문 취소하고 싶어" → 미리보기(되돌릴 수 없음 경고) → 단계별 테두리 → 재경로, 위젯이 누른 위험 요청 0, Enter→첫 테두리 p50 27 ms / p95 33 ms(로컬). gov.uk 쇼케이스는 확장으로 통과(`docs/demo.md` §4)
