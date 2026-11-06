@@ -78,6 +78,11 @@ def gold_keys_by_task(tasks: list[dict], maps: dict | None = None) -> dict:
 SEARCH = {"base": None, "rerank": {"rerank": True}, "rerank-reject": {"rerank": True, "rerank_reject": True},
           "global": {"global_pick": True},
           "graph": {"graph_pick": True},   # S0+Gg: 그래프 두 단계 + 종류 태그(graph-v0)   # global = S0+G: 지도 목표 전체 목록에서 LLM 1회(wave 3a)
+          # graph-select 2단계 '없음' 보정 후보(사전 등록, docs/decisions-log.md): (a) [없음] 줄 + graph-v1, (b) 다른 사이트 대조 예시 2개,
+          # (c) 어휘 관문(지도와 낱말이 하나도 안 겹치면 LLM 없이 없음) + graph-v0
+          "graph-v1": {"graph_pick": True, "graph_prompt": "graph-v1", "graph_none_item": True},
+          "graph-fs": {"graph_pick": True, "graph_prompt": "graph-v0fs"},
+          "graph-gate": {"graph_pick": True, "graph_gate": True},
           # (labeler-v1) LLM 0회 다필드 BM25 / LLM 1회 rerank-reject에 negative 라벨을 보여 주는 판
           "mf-sum": {"fields": "mf-sum"}, "mf-req": {"fields": "mf-req"}, "mf-max": {"fields": "mf-max"},
           "neg": {"neg_reject": True}, "rerank-reject-v1": {"rerank": True, "rerank_reject": True, "rerank_prompt": "rerank-v1"}}

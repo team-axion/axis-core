@@ -1,0 +1,246 @@
+{
+ "task": "fs14",
+ "site": "saesol-gov",
+ "split": "fresh",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "ambiguous",
+ "request": "회의실 대관",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "action_budget",
+ "actions": 10,
+ "turns": 11,
+ "highlights": 11,
+ "wrong_highlights": 10,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v2",
+ "first_ms": 1564.0,
+ "turn_ms": [
+  195.1,
+  197.5,
+  178.6,
+  208.7
+ ],
+ "llm_calls": 1,
+ "llm_errors": 0,
+ "prompt_tokens": 1198,
+ "completion_tokens": 8,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 1564.0,
+   "url": "/news/notice/19",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "guide",
+     "pos": "0",
+     "n": "7",
+     "hl": "1",
+     "rect": "81,103,55,19",
+     "detour": null,
+     "kind": "click",
+     "stuck": null,
+     "direct": null,
+     "tip": "'사이트맵' 링크를 누르세요",
+     "href": "http://127.0.0.1:60618/news/notice/19",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 1223.3,
+     "tokens_in": 1198,
+     "tokens_out": 8,
+     "cached": 0,
+     "errors": 0
+    }
+   },
+   "el": {
+    "role": "link",
+    "name": "사이트맵"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/sitemap",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "체육관"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/facility/gym",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "예약하기"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/facility/reserve?f=gym-a",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": "이용 날짜"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "select"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/facility/reserve?f=gym-a",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": "이용 시간"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "select"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1220.6,
+   "url": "/facility/reserve?f=gym-a",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": "이용 시간"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "select"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1223.2,
+   "url": "/facility/reserve?f=gym-a",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": "이용 시간"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "select"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1211.3,
+   "url": "/facility/reserve?f=gym-a",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": "이용 시간"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "select"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1230.6,
+   "url": "/facility/reserve?f=gym-a",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": "이용 시간"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "select"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1213.3,
+   "url": "/facility/reserve?f=gym-a",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": "이용 시간"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "select"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1220.9,
+   "url": "/facility/reserve?f=gym-a",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": "이용 시간"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/news/notice/19"
+  ],
+  [
+   "GET",
+   "/sitemap"
+  ],
+  [
+   "GET",
+   "/facility/gym"
+  ],
+  [
+   "GET",
+   "/facility/reserve?f=gym-a"
+  ]
+ ],
+ "wall_s": 11.71
+}

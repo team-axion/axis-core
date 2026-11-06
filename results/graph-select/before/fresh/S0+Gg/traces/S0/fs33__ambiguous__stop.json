@@ -1,0 +1,98 @@
+{
+ "task": "fs33",
+ "site": "saesol-gov",
+ "split": "fresh",
+ "expected": "unreachable",
+ "naming": null,
+ "variant": "ambiguous",
+ "request": "세금 납부",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 1,
+ "turns": 2,
+ "highlights": 1,
+ "wrong_highlights": 1,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v2",
+ "first_ms": 1384.7,
+ "turn_ms": [
+  386.4
+ ],
+ "llm_calls": 1,
+ "llm_errors": 0,
+ "prompt_tokens": 1559,
+ "completion_tokens": 8,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 1384.7,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "guide",
+     "pos": "0",
+     "n": "1",
+     "hl": "1",
+     "rect": "48,43,39,22",
+     "detour": null,
+     "kind": "click",
+     "stuck": null,
+     "direct": null,
+     "tip": "'민원' 버튼을 누르세요",
+     "href": "http://127.0.0.1:60610/",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 912.4,
+     "tokens_in": 1559,
+     "tokens_out": 8,
+     "cached": 0,
+     "errors": 0
+    }
+   },
+   "el": {
+    "role": "button",
+    "name": "민원"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 176.7,
+   "url": "/",
+   "note": ""
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ]
+ ],
+ "wall_s": 2.28
+}
