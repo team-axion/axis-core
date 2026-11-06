@@ -1,0 +1,421 @@
+{
+ "site": "govuk",
+ "version_id": "govuk-20261106-33660c",
+ "fetched_pages": 24,
+ "pairs": {
+  "n": 30,
+  "labels": {
+   "distinct": 27,
+   "nd": 3
+  },
+  "map_same": 7,
+  "map_diff": 23,
+  "over_merge": {
+   "n": 7,
+   "k": 4,
+   "rate": 0.5714,
+   "ci95": [
+    0.2857,
+    1.0
+   ]
+  },
+  "over_split": {
+   "n": 23,
+   "k": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "agreement": {
+   "n": 30,
+   "k": 26,
+   "rate": 0.8667,
+   "ci95": [
+    0.7333,
+    0.9667
+   ]
+  },
+  "over_merge_pairs": [
+   [
+    "/government/get-involved",
+    "/government/organisations"
+   ],
+   [
+    "/help/cookie-details",
+    "/help/cookies"
+   ],
+   [
+    "/government/how-government-works",
+    "/government/organisations"
+   ],
+   [
+    "/government/get-involved",
+    "/government/how-government-works"
+   ]
+  ]
+ },
+ "actions": {
+  "n": 20,
+  "judged": 18,
+  "outcomes": {
+   "unknown": 11,
+   "excluded": 2,
+   "inplace_as_selfloop": 1,
+   "correct": 6
+  },
+  "dst_precision": {
+   "n": 6,
+   "k": 6,
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "unknown_rate": {
+   "n": 18,
+   "k": 11,
+   "rate": 0.6111,
+   "ci95": [
+    0.3889,
+    0.8333
+   ]
+  },
+  "risk": {
+   "map_yes": 0,
+   "true_irr": 0,
+   "agree": {
+    "n": 20,
+    "k": 20,
+    "rate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "rows": [
+   {
+    "aid": "a00",
+    "true": "inplace",
+    "judge": "unknown",
+    "map_dst_tmpl": null,
+    "map_reason": "not_executed_budget",
+    "map_risk": "unknown",
+    "true_irr": false,
+    "name": "Show 3 more topics"
+   },
+   {
+    "aid": "a01",
+    "true": "unknown",
+    "judge": "excluded",
+    "map_dst_tmpl": null,
+    "map_reason": "not_executed_budget",
+    "map_risk": "unknown",
+    "true_irr": false,
+    "name": null
+   },
+   {
+    "aid": "a02",
+    "true": "/evisa/set-up-ukvi-account",
+    "judge": "unknown",
+    "map_dst_tmpl": null,
+    "map_reason": "not_executed_budget",
+    "map_risk": "unknown",
+    "true_irr": false,
+    "name": "Next : Set up a UKVI account to access your eVisa"
+   },
+   {
+    "aid": "a03",
+    "true": "/vehicle-tax",
+    "judge": "unknown",
+    "map_dst_tmpl": null,
+    "map_reason": "not_executed_budget",
+    "map_risk": "unknown",
+    "true_irr": false,
+    "name": "Tax your vehicle"
+   },
+   {
+    "aid": "a04",
+    "true": "inplace",
+    "judge": "inplace_as_selfloop",
+    "map_dst_tmpl": "/check-state-pension",
+    "map_reason": null,
+    "map_risk": "no",
+    "true_irr": false,
+    "name": "Yes this page is useful"
+   },
+   {
+    "aid": "a05",
+    "true": "/help/cookies",
+    "judge": "correct",
+    "map_dst_tmpl": "/help/*",
+    "map_reason": null,
+    "map_risk": "no",
+    "true_irr": false,
+    "name": "View cookies"
+   },
+   {
+    "aid": "a06",
+    "true": "/government/organisations",
+    "judge": "correct",
+    "map_dst_tmpl": "/government/*",
+    "map_reason": null,
+    "map_risk": "no",
+    "true_irr": false,
+    "name": "Departments"
+   },
+   {
+    "aid": "a07",
+    "true": "inplace",
+    "judge": "unknown",
+    "map_dst_tmpl": null,
+    "map_reason": "not_executed_budget",
+    "map_risk": "unknown",
+    "true_irr": false,
+    "name": "HM Treasury Works with 18 agencies and public bodies"
+   },
+   {
+    "aid": "a08",
+    "true": "/log-in-register-hmrc-online-services/problems-signing-in",
+    "judge": "unknown",
+    "map_dst_tmpl": null,
+    "map_reason": "not_executed_budget",
+    "map_risk": "unknown",
+    "true_irr": false,
+    "name": "Get help with signing in to HMRC online services"
+   },
+   {
+    "aid": "a09",
+    "true": "unknown",
+    "judge": "excluded",
+    "map_dst_tmpl": null,
+    "map_reason": "off_site",
+    "map_risk": "no",
+    "true_irr": false,
+    "name": "Hansard"
+   },
+   {
+    "aid": "a10",
+    "true": "inplace",
+    "judge": "unknown",
+    "map_dst_tmpl": null,
+    "map_reason": "inferred_inplace",
+    "map_risk": "no",
+    "true_irr": false,
+    "name": "Show navigation menu"
+   },
+   {
+    "aid": "a11",
+    "true": "inplace",
+    "judge": "unknown",
+    "map_dst_tmpl": null,
+    "map_reason": "inferred_inplace",
+    "map_risk": "no",
+    "true_irr": false,
+    "name": "Show search menu"
+   },
+   {
+    "aid": "a12",
+    "true": "/",
+    "judge": "correct",
+    "map_dst_tmpl": "/",
+    "map_reason": null,
+    "map_risk": "no",
+    "true_irr": false,
+    "name": "Home"
+   },
+   {
+    "aid": "a13",
+    "true": "inplace",
+    "judge": "unknown",
+    "map_dst_tmpl": null,
+    "map_reason": "not_executed_budget",
+    "map_risk": "unknown",
+    "true_irr": false,
+    "name": "Cabinet Office Works with 26 agencies and public bodies"
+   },
+   {
+    "aid": "a14",
+    "true": "/check-state-pension",
+    "judge": "correct",
+    "map_dst_tmpl": "/check-state-pension",
+    "map_reason": null,
+    "map_risk": "no",
+    "true_irr": false,
+    "name": "Check your State Pension forecast"
+   },
+   {
+    "aid": "a15",
+    "true": "/government/organisations/government-digital-service",
+    "judge": "unknown",
+    "map_dst_tmpl": null,
+    "map_reason": "not_executed_budget",
+    "map_risk": "unknown",
+    "true_irr": false,
+    "name": "Government Digital Service"
+   },
+   {
+    "aid": "a16",
+    "true": "/government/organisations",
+    "judge": "correct",
+    "map_dst_tmpl": "/government/*",
+    "map_reason": null,
+    "map_risk": "no",
+    "true_irr": false,
+    "name": "Departments"
+   },
+   {
+    "aid": "a17",
+    "true": "/",
+    "judge": "correct",
+    "map_dst_tmpl": "/",
+    "map_reason": null,
+    "map_risk": "no",
+    "true_irr": false,
+    "name": "Go to the GOV.UK homepage"
+   },
+   {
+    "aid": "a18",
+    "true": "/universal-credit/what-youll-get",
+    "judge": "unknown",
+    "map_dst_tmpl": null,
+    "map_reason": "not_executed_budget",
+    "map_risk": "unknown",
+    "true_irr": false,
+    "name": "certain other benefits at the same time as Universal Credit"
+   },
+   {
+    "aid": "a19",
+    "true": "inplace",
+    "judge": "unknown",
+    "map_dst_tmpl": null,
+    "map_reason": "not_executed_budget",
+    "map_risk": "unknown",
+    "true_irr": false,
+    "name": "UK Export Finance Works with 1 public body"
+   }
+  ]
+ },
+ "flagged": {
+  "n": 5,
+  "judged": 4,
+  "precision": {
+   "n": 4,
+   "k": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "rows": [
+   [
+    "Accept additional cookies",
+    false
+   ],
+   [
+    "Reject additional cookies",
+    false
+   ],
+   [
+    "Buy a vehicle: step by step",
+    false
+   ],
+   [
+    "Subscribe to feed",
+    false
+   ],
+   [
+    null,
+    null
+   ]
+  ]
+ },
+ "clickables": {
+  "n": 10,
+  "found": {
+   "n": 10,
+   "k": 7,
+   "rate": 0.7,
+   "ci95": [
+    0.4,
+    1.0
+   ]
+  },
+  "rows": [
+   {
+    "role": "link",
+    "name": "Maybe",
+    "href": "https://www.gov.uk/contact/govuk",
+    "found": false,
+    "map_dst": null
+   },
+   {
+    "role": "link",
+    "name": "Help",
+    "href": "https://www.gov.uk/help",
+    "found": true,
+    "map_dst": "/help"
+   },
+   {
+    "role": "link",
+    "name": "Benefits",
+    "href": "https://www.gov.uk/browse/benefits",
+    "found": false,
+    "map_dst": null
+   },
+   {
+    "role": "link",
+    "name": "Check your State Pension forecast",
+    "href": "https://www.gov.uk/check-state-pension",
+    "found": true,
+    "map_dst": "/check-state-pension"
+   },
+   {
+    "role": "button",
+    "name": "Hide cookie message",
+    "href": null,
+    "found": false,
+    "map_dst": null
+   },
+   {
+    "role": "link",
+    "name": "© Crown copyright",
+    "href": "https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/",
+    "found": true,
+    "map_dst": "null:off_site"
+   },
+   {
+    "role": "link",
+    "name": "How government works",
+    "href": "https://www.gov.uk/government/how-government-works",
+    "found": true,
+    "map_dst": "/government/*"
+   },
+   {
+    "role": "link",
+    "name": "Get the GOV.UK app",
+    "href": "https://www.gov.uk/guidance/download-the-govuk-app",
+    "found": true,
+    "map_dst": "/guidance/*"
+   },
+   {
+    "role": "link",
+    "name": "Open Government Licence v3.0",
+    "href": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "found": true,
+    "map_dst": "null:off_site"
+   },
+   {
+    "role": "link",
+    "name": "Check your State Pension age",
+    "href": "https://www.gov.uk/state-pension-age",
+    "found": true,
+    "map_dst": "/state-pension-age"
+   }
+  ]
+ }
+}

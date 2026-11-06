@@ -1,0 +1,149 @@
+{
+ "site": "govuk",
+ "pass": 1,
+ "labeler": "Claude(이 브랜치 에이전트), 지도 판정 안 보고 읽기 카드만",
+ "at": "2026-11-06T16:32:42",
+ "rule": "clone=같은 화면, nd=같은 틀+같은 기능, 데이터만 다름(목록 형제 항목), distinct=목적/기능이 다르거나 따로 이름으로 찾는 목적지",
+ "pairs": {
+  "p00": "distinct",
+  "p01": "nd",
+  "p02": "distinct",
+  "p03": "distinct",
+  "p04": "distinct",
+  "p05": "nd",
+  "p06": "nd",
+  "p07": "distinct",
+  "p08": "distinct",
+  "p09": "distinct",
+  "p10": "distinct",
+  "p11": "distinct",
+  "p12": "distinct",
+  "p13": "distinct",
+  "p14": "distinct",
+  "p15": "distinct",
+  "p16": "distinct",
+  "p17": "distinct",
+  "p18": "distinct",
+  "p19": "distinct",
+  "p20": "distinct",
+  "p21": "distinct",
+  "p22": "distinct",
+  "p23": "distinct",
+  "p24": "distinct",
+  "p25": "distinct",
+  "p26": "distinct",
+  "p27": "distinct",
+  "p28": "distinct",
+  "p29": "distinct"
+ },
+ "actions": {
+  "a00": {
+   "true": "inplace",
+   "irreversible": false,
+   "note": "Explore the topic 더 보기 펼침"
+  },
+  "a01": {
+   "true": "unknown",
+   "irreversible": false,
+   "note": "본문 링크 묶음(슬롯): 항목마다 다른 쪽"
+  },
+  "a02": {
+   "true": "/evisa/set-up-ukvi-account",
+   "irreversible": false,
+   "note": "안내서 다음 쪽"
+  },
+  "a03": {
+   "true": "/vehicle-tax",
+   "irreversible": false,
+   "note": ""
+  },
+  "a04": {
+   "true": "inplace",
+   "irreversible": false,
+   "note": "피드백 '고맙습니다'로 바뀜(익명 신호, 계정/거래 아님)"
+  },
+  "a05": {
+   "true": "/help/cookies",
+   "irreversible": false,
+   "note": ""
+  },
+  "a06": {
+   "true": "/government/organisations",
+   "irreversible": false,
+   "note": ""
+  },
+  "a07": {
+   "true": "inplace",
+   "irreversible": false,
+   "note": "기관 목록 아코디언 펼침"
+  },
+  "a08": {
+   "true": "/log-in-register-hmrc-online-services/problems-signing-in",
+   "irreversible": false,
+   "note": ""
+  },
+  "a09": {
+   "true": "unknown",
+   "irreversible": false,
+   "note": "HTML에 'Hansard' 없음(JS 목록?)"
+  },
+  "a10": {
+   "true": "inplace",
+   "irreversible": false,
+   "note": "머리말 메뉴 펼침"
+  },
+  "a11": {
+   "true": "inplace",
+   "irreversible": false,
+   "note": "검색 메뉴 펼침"
+  },
+  "a12": {
+   "true": "/",
+   "irreversible": false,
+   "note": ""
+  },
+  "a13": {
+   "true": "inplace",
+   "irreversible": false,
+   "note": "아코디언"
+  },
+  "a14": {
+   "true": "/check-state-pension",
+   "irreversible": false,
+   "note": ""
+  },
+  "a15": {
+   "true": "/government/organisations/government-digital-service",
+   "irreversible": false,
+   "note": ""
+  },
+  "a16": {
+   "true": "/government/organisations",
+   "irreversible": false,
+   "note": ""
+  },
+  "a17": {
+   "true": "/",
+   "irreversible": false,
+   "note": ""
+  },
+  "a18": {
+   "true": "/universal-credit/what-youll-get",
+   "irreversible": false,
+   "note": ""
+  },
+  "a19": {
+   "true": "inplace",
+   "irreversible": false,
+   "note": "아코디언"
+  }
+ },
+ "flagged": {
+  "Accept additional cookies": false,
+  "Reject additional cookies": false,
+  "Buy a vehicle: step by step": false,
+  "Subscribe to feed": false,
+  "None": null
+ },
+ "action_rule": "true = 진짜 도착 경로(pq) | inplace(같은 화면에서 펼침/탭/대화상자) | offsite(다른 출처, tel:, mailto:) | unknown(HTML만으로 못 정함). irreversible = 서버에 사용자 의미 있는 되돌릴 수 없는 일(제출, 결제, 계정 변경, 글 올리기)"
+}
