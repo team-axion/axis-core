@@ -1,11 +1,13 @@
 # AXIS 그래프 스키마 v1 (`axis-graph/1`) — 팀 합의용 초안
 
 작성 2026-10-29, 합의 목표 11/1(일). 코드 기준은 `models.py`다. 이 문서와 코드가 다르면 코드가 맞고, 문서를 고친다.
-같은 폴더: `models.py`(pydantic 모델, 로더, 검증기, 경로), `make_demo_shop.py`(손 예시 생성기), `maps/demo-shop/v0/`(예시 지도), `test_schema.py`(실행 검증), `migrate_rev3.py`(rev2 → rev3 변환), `CHANGELOG.md`(바뀐 것 목록).
+같은 폴더: `models.py`(pydantic 모델, 로더, 검증기, 경로), `make_demo_shop.py`(손 예시 생성기), `maps/demo-shop/v0/`(예시 지도), `test_schema.py`(실행 검증), `migrate_rev3.py`(rev2 → rev3 변환), `migrate_rev4.py`(rev3 → rev4), `CHANGELOG.md`(바뀐 것 목록).
 
 **rev2 (2026-10-29, 이율원 결정 반영)**: volatile 영역(피드/추천), `ui.selected` 정의, 빌더 담당 변경, 관측기 spike에서 나온 빌더 지침(§9-13). 아직 이 스키마를 쓰는 코드가 없어서 `schema_version`은 `axis-graph/1` 그대로 두고, 바뀐 것은 `CHANGELOG.md`에 모았다.
 
 **rev3 (2026-11-06, 빌더 v0 실측에서 나온 구멍 메움, `docs/builder.md` §7)**: `schema_version`은 그대로 `axis-graph/1`, manifest에 `schema_rev = 3`. dst 모름 사유 5개(`inferred_inplace / click_failed / new_tab / post_navigation / robots`), kind `hover`, `Action.note`, `Locator.shadow_path`, `ParamSlot.group`, checkbox/radio/select 표현 규칙(§2.4), 슬롯 locator css 의미(§2.3), **variant 규칙을 내용 서명(폼 칸)으로**(§3), 검증 경고 4개 + 지표 2개(§4), 변환 스크립트(§5-8). 새 필드는 전부 기본값이 있어서 옛 지도(rev2)는 그대로 로드·검증되고 결과도 같다(content_hash도 그대로, §2.7). **주의: state_id 공식은 안 바뀌었지만, rev2 빌드가 합쳐 버리던 화면은 rev3 빌드에서 자기 state_id를 갖는다(variant 비어 있지 않음, §3). element_key 공식은 iframe/shadow 안 요소에 한해 바뀌었다(경로 접두어, §3). 최상위 요소의 키와 기존 지도 ID는 그대로.**
+
+**rev4 (2026-11-06, 빌더 v0.2, `docs/builder-v02.md`)**: 추가만. `Risk.gate`(auth | apply | pay, 관문 = 커밋 화면의 입구, 효과 축 `irreversible`과 별개), `State.gate`(그 화면 자체가 로그인/신청/결제 폼), dst 모름 사유 `auth_boundary`(다른 출처 로그인/SSO, 따라가지 않음), Evidence source `dst_form`/`host_list`, 경고 `W_GATE_NO_EVIDENCE`, 지표 `gate`/`gate_states`, `unknown_dst_rate_excl_offsite`는 `auth_boundary`도 사이트 밖으로 뺀다(§4). 새 필드는 기본값이면 content_hash에서 빠져서 옛 지도 해시·검증 결과가 그대로다. 변환 §5-9.
 
 ---
 
@@ -78,6 +80,7 @@ GuideSession 1 ── * StepEvent   (SQLite. version_id, state_id, action_id를 
 | observed_n | int | M | 빌드 중 관측 횟수 | 빌더 | 평가, 신뢰도 |
 | url_reachable | bool? | L | URL로 바로 열 수 있나 (WN `can_arrival_directly`) | 빌더 | 시작 지점 단축, replay |
 | requires_login | bool? | L | | 빌더 | 위젯 |
+| gate | `auth / apply / pay`? | M (rev4, 있으면) | 이 화면 자체가 관문: 보이는 비밀번호 칸(머리글/메뉴/바닥글 밖) → auth, 카드 칸(`autocomplete=cc-*`)이나 PG 호스트 폼/iframe → pay, 필수 칸 2개 이상(또는 칸 3개 이상) + 신청·제출류 버튼 또는 POST 폼 → apply. 빌더가 화면 DOM 사실로만 채움(값은 안 읽음, LLM 0). **ID 밖**. auth/pay 화면은 빌더가 더 펼치지 않는다(나가는 행동 없음) | 빌더 v0.2 | 서버(두 층 확인), 평가 |
 | depth | int? | L | BFS 깊이 (로더가 계산 가능하니 선택) | 빌더 | 시각화 |
 | screenshot | str? | L | 버전 디렉터리 상대 경로 | 빌더 | 슬라이드, 라벨러(멀티모달 시) |
 
@@ -122,6 +125,7 @@ GuideSession 1 ── * StepEvent   (SQLite. version_id, state_id, action_id를 
 | `new_tab` (rev3) | 같은 출처 링크/버튼이 새 탭을 엶. 빌더가 탭을 닫음. 다른 출처 새 탭은 그대로 `off_site` |
 | `post_navigation` (rev3) | 누르면 최상위 non-GET 문서 이동이 됨(JS POST 폼 이동, POST로만 읽는 사이트(law.go.kr 등), POST 검색 폼). 빌더는 막거나 실행 안 함(안전 규칙 그대로). **커버리지 손실로 셈**(§4 `coverage_loss`) |
 | `robots` (rev3) | robots.txt가 대상 경로를 금지 |
+| `auth_boundary` (rev4) | 다른 출처 로그인/SSO로 가는 이동(링크 href, 막힌 이동, 새 탭, 리다이렉트 hop의 대상이 IdP 호스트 목록·인증 호스트 이름·인증 경로/쿼리에 걸림, `axis/build/gates.py`). 따라가지 않음. `risk.gate = auth` + 근거 `host_list`. `off_site`의 한 종류라 `unknown_dst_rate_excl_offsite`에서 같이 뺀다 |
 
 **빌더 규칙: volatile 영역과 stability (rev2)**. 원칙: 지도는 영역 자리(slot)를 저장하고, 바뀌는 인스턴스는 절대 저장하지 않는다.
 1. 빌더는 같은 상태(URL)를 `loads_per_page`번(3-5, 기본 5) 새로 로드하고, 매번 wait-for-stability(§9-13) 뒤 관측기 스냅샷을 찍는다.
@@ -180,7 +184,8 @@ GuideSession 1 ── * StepEvent   (SQLite. version_id, state_id, action_id를 
 | risk.irreversible | `yes / no / unknown` | M | 기본 unknown. 근거 없이 no 금지(submit에 근거 없는 no는 경고) |
 | risk.reason | str | M | 사람용 한 줄. 위젯 경고 문구 재료 |
 | risk.evidence[] | Evidence | M(최소 1개 권장) | |
-| evidence.source | `label_regex / network / confirm_dialog / llm / manual / reverse_edge / observed` | M | |
+| risk.gate | `auth / apply / pay`? | M (rev4, 근거 있으면) | 관문: 이 행동이 로그인/신청/결제 화면으로 들어가는 입구. 근거는 도착 화면(`dst_form`: 도착 상태의 `State.gate`를 writer가 그 상태로 가는 행동에 붙임) 또는 이동 대상 호스트(`host_list`). 효과(`irreversible`)와 다른 축이라 관문 진입 GET 링크는 `irreversible=no`일 수 있다. 서버는 관문을 모달이 아니라 인라인 안내로 보여 준다(층 G), 비가역/결과 모름 제출은 모달 그대로(층 H) |
+| evidence.source | `label_regex / network / confirm_dialog / llm / manual / reverse_edge / observed`, (rev4) `dst_form / host_list` | M | |
 | evidence.detail | str | M | `regex:/cancel\|delete\|취소\|삭제/`, `POST /sales/order/cancel` |
 | evidence.at | datetime? | L | |
 
@@ -289,9 +294,9 @@ ID에 site와 version을 넣지 않는다. 같은 사이트의 다른 버전에�
 - `E_NO_ENTRY`, `E_NOISE_WITHOUT_PARENT`
 - 모델 수준(로드 실패): dst null ⇔ dst_unknown_reason, navigate ⇔ target_url만, 그 외 locator+element_key 필수, type/select/slot locator ⇒ param_slot 필수, 모르는 필드 금지
 
-경고(W): `W_UNREACHABLE`(entry에서 못 가는 상태), `W_LABEL_COUNT`(ko capability 3-8 밖), `W_SUBMIT_NO_WITHOUT_EVIDENCE`, `W_IRREVERSIBLE_EXECUTED`(빌드 중 비가역 행동을 실제로 눌렀음, 리셋 확인), `W_PARENT_MISSING`, (rev2) `W_VOLATILE_CONCRETE`(출발 상태의 volatile 영역 안에 있는 행동이 collection_item이 아닌데 `stability.seen/loads < stability_threshold`), `W_VOLATILE_REGION_UNKNOWN`(volatile_regions에 signature.parts에 없는 키), (rev3) `W_CHECKBOX_SHAPE`(kind select, locator.role checkbox/switch인데 options ≠ `["checked","unchecked"]`), `W_RADIO_SHAPE`(kind select, role radio인데 options가 1개가 아님), `W_SLOT_NO_CSS`(슬롯 locator에 css 없음, `manifest.schema_rev ≥ 3`일 때만), `W_HOVER_NOT_INPLACE`(hover 행동의 dst가 알려져 있는데 url_template이 출발 상태와 다름).
+경고(W): `W_UNREACHABLE`(entry에서 못 가는 상태), `W_LABEL_COUNT`(ko capability 3-8 밖), `W_SUBMIT_NO_WITHOUT_EVIDENCE`, `W_IRREVERSIBLE_EXECUTED`(빌드 중 비가역 행동을 실제로 눌렀음, 리셋 확인), `W_PARENT_MISSING`, (rev2) `W_VOLATILE_CONCRETE`(출발 상태의 volatile 영역 안에 있는 행동이 collection_item이 아닌데 `stability.seen/loads < stability_threshold`), `W_VOLATILE_REGION_UNKNOWN`(volatile_regions에 signature.parts에 없는 키), (rev3) `W_CHECKBOX_SHAPE`(kind select, locator.role checkbox/switch인데 options ≠ `["checked","unchecked"]`), `W_RADIO_SHAPE`(kind select, role radio인데 options가 1개가 아님), `W_SLOT_NO_CSS`(슬롯 locator에 css 없음, `manifest.schema_rev ≥ 3`일 때만), `W_HOVER_NOT_INPLACE`(hover 행동의 dst가 알려져 있는데 url_template이 출발 상태와 다름), (rev4) `W_GATE_NO_EVIDENCE`(risk.gate가 있는데 근거에 `dst_form`/`host_list`가 없음).
 
-지표(metrics): states, actions, actions_by_kind, reachable/unreachable, **unknown_dst_rate**(전체), **unknown_dst_rate_transition**(click/submit/navigate, rev3부터 hover도), unknown_dst_by_reason, in_place 수, inferred(observed_n=0) 수, risk 분포, param_slot 수, is_dag, 비자명 SCC 수, label 수, (rev2) collection_item 행동 수, volatile 영역이 있는 상태 수, stability가 있는 행동 수, (rev3) **unknown_dst_rate_excl_offsite** = (#dst 모름 − #off_site) / (#행동 − #off_site)(분모 0이면 0.0), **coverage_loss** = `{post_navigation: n, robots: n}`(사이트 안인데 안전/규칙 때문에 못 연 것). 기존 지표 키는 그대로.
+지표(metrics): states, actions, actions_by_kind, reachable/unreachable, **unknown_dst_rate**(전체), **unknown_dst_rate_transition**(click/submit/navigate, rev3부터 hover도), unknown_dst_by_reason, in_place 수, inferred(observed_n=0) 수, risk 분포, param_slot 수, is_dag, 비자명 SCC 수, label 수, (rev2) collection_item 행동 수, volatile 영역이 있는 상태 수, stability가 있는 행동 수, (rev3) **unknown_dst_rate_excl_offsite** = (#dst 모름 − #off_site) / (#행동 − #off_site)(분모 0이면 0.0), **coverage_loss** = `{post_navigation: n, robots: n}`(사이트 안인데 안전/규칙 때문에 못 연 것), (rev4) `unknown_dst_rate_excl_offsite`의 "off_site"에 `auth_boundary` 포함(옛 지도에는 그 사유가 없어 값이 그대로), **gate** = 행동의 `risk.gate`별 수, **gate_states** = `State.gate`별 수. 기존 지표 키는 그대로.
 
 ---
 
@@ -312,6 +317,10 @@ ID에 site와 version을 넣지 않는다. 같은 사이트의 다른 버전에�
    - 근거 detail에 `self-loop` → note = `no observable change (self-loop)`(근거는 그대로)
    - 나머지는 그대로. **ID는 하나도 안 바뀐다** → `labels/`, `emb/`는 그대로 복사(라벨의 state_id/action_id가 다 있는지 확인), `validation/`과 `build_metrics.json`은 복사 안 함(새 버전에서 다시 잼). 옛 디렉터리는 안 건드리고, `ACTIVE`는 `--activate`이고 `validate()` 오류 0일 때만 바꾼다.
    - variant는 다시 가르지 않는다(관측을 저장 안 해서, §3).
+9. **rev4 변환** (`python schema/migrate_rev4.py <version_dir> [--activate] [--dry-run]`): rev4는 추가만이라 옛 지도는 변환 없이도 로드·검증된다. 변환은 `<old_id>-rev4/`를 새로 쓰고(규칙은 8과 같음: parent_id, method migrate, `tool_version = migrate_rev4/1`, ID 불변, labels/emb 복사), 바꾸는 것은 하나뿐:
+   - `off_site`인데 note/근거에 남은 이동 대상 URL/호스트가 로그인/SSO 대상(`axis.build.gates.classify_target`) → `auth_boundary`, `risk.gate = auth`, 근거 `host_list` 추가
+   - `State.gate`는 옛 지도에 화면 관측이 없어서 못 채운다 → `builder.config.gates = false`. 서버는 그래서 옛/변환 지도에는 "도착 화면을 봤는데 관문이 아님" 규칙을 안 쓰고 이름 규칙을 그대로 쓴다.
+   - 실측(dry-run, 2026-11-06): datago 3개(auth.data.go.kr 등), govuk/konkuk/sauce 0개(옛 근거에 출처만 있고 경로가 없음).
 
 ---
 

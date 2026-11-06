@@ -1,0 +1,49 @@
+{
+ "fresh-v2/S0": {
+  "episodes": 340,
+  "failed": 264,
+  "classes": {
+   "graph_weak(유효지만 합쳐진 상태/접힌 슬롯 경유)": 40,
+   "not_graph(경로 유효: 검색/위젯/실행)": 88,
+   "graph": 75,
+   "unreachable_task(그래프 판정 밖)": 56,
+   "unscored(gold_unmapped)": 5
+  },
+  "graph_detail": {
+   "goal_not_in_map": 60,
+   "no_path_in_map": 5,
+   "invalid_route": 10
+  },
+  "graph_share_of_reachable_failures": 0.3606,
+  "graph_share_upper": 0.5529
+ },
+ "fixes-v2/S0-after": {
+  "episodes": 175,
+  "failed": 80,
+  "classes": {
+   "retrieval(경로는 유효, 검색 1위 아님)": 17,
+   "not_graph(경로 유효: 검색/위젯/실행)": 14,
+   "unreachable_task(그래프 판정 밖)": 19,
+   "graph": 20,
+   "graph_weak(유효지만 합쳐진 상태/접힌 슬롯 경유)": 5,
+   "unscored(goal_out_of_scope)": 5
+  },
+  "graph_detail": {
+   "invalid_route": 20
+  },
+  "graph_share_of_reachable_failures": 0.3279,
+  "graph_share_upper": 0.4098
+ },
+ "rq1-extra-ko/S0": {
+  "episodes": 130,
+  "failed": 56,
+  "classes": {
+   "retrieval(경로는 유효, 검색 1위 아님)": 17,
+   "not_graph(경로 유효: 검색/위젯/실행)": 23,
+   "unreachable_task(그래프 판정 밖)": 16
+  },
+  "graph_detail": {},
+  "graph_share_of_reachable_failures": 0.0,
+  "graph_share_upper": 0.0
+ }
+}

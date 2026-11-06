@@ -1,0 +1,201 @@
+===== mini-admin mini-admin-20261029-d00a70-rev3 map states 13
+MERGED: {}
+SPLIT: {'search_results': [('/search?page=*&q=*', 'o=;e=;s=', ''), ('/search?q=*', 'o=;e=;s=', '')]}
+MISSING core: ['status']
+UNMATCHED map: []
+COMBO map: 0
+EDGE outcomes {'correct': 129, 'offsite_ok': 13, 'unknown': 29, 'combo': 6}
+NO_GOLD_ELEMENT []
+===== shop-site shop-site-20261105-1c4fa6 map states 8
+MERGED: {'s_70938fbbcf': ('/account/*', 'o=;e=;s=', ['login', 'register']), 's_e1870e8787': ('/pages/*', 'o=;e=;s=', ['about', 'contact', 'shipping', 'terms']), 's_97e4aeb059': ('/collections/all/products/*', 'o=;e=;s=', ['product', 'product_soldout'])}
+SPLIT: {'product': [('/collections/frontpage/products/*', 'o=;e=;s=', ''), ('/collections/all/products/*', 'o=;e=;s=', '')]}
+MISSING core: ['cart', 'product_cart']
+UNMATCHED map: []
+COMBO map: 0
+EDGE outcomes {'merged_dst': 46, 'correct': 40, 'offsite_ok': 8, 'unknown': 5}
+EDGE 4 ('merged_dst', 'product', 'link', 'About Us', 'about', 'MERGED(about,contact,shipping,terms)')
+EDGE 2 ('merged_dst', 'home', 'link', 'About Us', 'about', 'MERGED(about,contact,shipping,terms)')
+EDGE 2 ('merged_dst', 'login', 'link', 'About Us', 'about', 'MERGED(about,contact,shipping,terms)')
+EDGE 2 ('merged_dst', 'collection', 'link', 'About Us', 'about', 'MERGED(about,contact,shipping,terms)')
+EDGE 2 ('merged_dst', 'blog', 'link', 'About Us', 'about', 'MERGED(about,contact,shipping,terms)')
+EDGE 2 ('merged_dst', 'about', 'link', 'About Us', 'about', 'MERGED(about,contact,shipping,terms)')
+EDGE 2 ('merged_dst', 'product', 'link', 'Log In', 'login', 'MERGED(login,register)')
+EDGE 2 ('merged_dst', 'product', 'link', 'Sign up', 'register', 'MERGED(login,register)')
+EDGE 2 ('merged_dst', 'product', 'link', 'Terms', 'terms', 'MERGED(about,contact,shipping,terms)')
+EDGE 2 ('merged_dst', 'blog_post', 'link', 'About Us', 'about', 'MERGED(about,contact,shipping,terms)')
+EDGE 1 ('merged_dst', 'home', 'link', 'Log In', 'login', 'MERGED(login,register)')
+EDGE 1 ('merged_dst', 'home', 'link', 'Sign up', 'register', 'MERGED(login,register)')
+EDGE 1 ('merged_dst', 'home', 'link', 'Terms', 'terms', 'MERGED(about,contact,shipping,terms)')
+EDGE 1 ('merged_dst', 'login', 'link', 'Log In', 'login', 'MERGED(login,register)')
+EDGE 1 ('merged_dst', 'login', 'link', 'Sign up', 'register', 'MERGED(login,register)')
+EDGE 1 ('merged_dst', 'login', 'link', 'My Cart (0)', 'login', 'MERGED(login,register)')
+EDGE 1 ('merged_dst', 'login', 'link', 'Terms', 'terms', 'MERGED(about,contact,shipping,terms)')
+EDGE 1 ('merged_dst', 'collection', 'link', 'Log In', 'login', 'MERGED(login,register)')
+EDGE 1 ('merged_dst', 'collection', 'link', 'Sign up', 'register', 'MERGED(login,register)')
+EDGE 1 ('merged_dst', 'collection', 'link', 'None', 'product', 'MERGED(product,product_soldout)')
+EDGE 1 ('merged_dst', 'collection', 'link', 'Terms', 'terms', 'MERGED(about,contact,shipping,terms)')
+EDGE 1 ('merged_dst', 'blog', 'link', 'Log In', 'login', 'MERGED(login,register)')
+EDGE 1 ('merged_dst', 'blog', 'link', 'Sign up', 'register', 'MERGED(login,register)')
+EDGE 1 ('merged_dst', 'blog', 'link', 'Terms', 'terms', 'MERGED(about,contact,shipping,terms)')
+EDGE 1 ('merged_dst', 'about', 'link', 'Log In', 'login', 'MERGED(login,register)')
+EDGE 1 ('merged_dst', 'about', 'link', 'Sign up', 'register', 'MERGED(login,register)')
+EDGE 1 ('merged_dst', 'about', 'link', 'My Cart (0)', 'about', 'MERGED(about,contact,shipping,terms)')
+EDGE 1 ('merged_dst', 'about', 'link', 'Terms', 'terms', 'MERGED(about,contact,shipping,terms)')
+EDGE 1 ('merged_dst', 'terms', 'link', 'shipping', 'shipping', 'MERGED(about,contact,shipping,terms)')
+EDGE 1 ('merged_dst', 'product', 'link', 'My Cart (0)', 'product', 'MERGED(product,product_soldout)')
+EDGE 1 ('merged_dst', 'product', 'button', 'Add to Cart', 'product', 'MERGED(product,product_soldout)')
+EDGE 1 ('merged_dst', 'blog_post', 'link', 'Log In', 'login', 'MERGED(login,register)')
+EDGE 1 ('merged_dst', 'blog_post', 'link', 'Sign up', 'register', 'MERGED(login,register)')
+EDGE 1 ('merged_dst', 'blog_post', 'link', 'Terms', 'terms', 'MERGED(about,contact,shipping,terms)')
+NO_GOLD_ELEMENT [(('home', 'button', 'Search'), 1), (('MERGED(login,register)', 'link', 'Forgot your password?'), 1), (('MERGED(login,register)', 'button', 'Search'), 1), (('collection', 'button', 'Search'), 1), (('blog', 'button', 'Search'), 1), (('MERGED(about,contact,shipping,', 'button', 'Search'), 1), (('product', 'button', 'Search'), 1), (('MERGED(product,product_soldout', 'button', 'Search'), 1), (('blog_post', 'button', 'Search'), 1)]
+PATH sh04 invalid_route ends at gold about ['terms'] ['click:About Us']
+PATH sh05 invalid_route ends at gold about ['shipping'] ['click:About Us']
+PATH sh07 invalid_route ends at gold login ['register'] ['click:Log In']
+PATH sh12 invalid_route ends at gold about ['contact'] ['click:About Us']
+PATH sh13 goal_out_of_scope None [] None
+===== saesol-gov saesol-gov-20261106-f14ce8 map states 30
+MERGED: {'s_f3040eb540': ('/minwon/apply/*', 'o=;e=;s=', ['apply_bulky', 'apply_bulky+s2', 'apply_bulky+s3', 'apply_copy', 'apply_copy+s2', 'apply_copy+s3', 'apply_movein', 'apply_movein+s2', 'apply_movein+s3', 'apply_road', 'apply_road+s2', 'apply_road+s3']), 's_865d24c298': ('/life/*', 'o=;e=;s=', ['parking', 'transit']), 's_3e011b70b9': ('/policy/*', 'o=;e=;s=', ['copyright', 'privacy', 'terms']), 's_a2835be3ce': ('/search?q=*', 'o=;e=;s=', ['search_empty', 'search_results']), 's_036db8a206': ('/minwon/*', 'o=;e=;s=', ['app_list', 'apply_list', 'forms']), 's_9e504768e0': ('/facility/*', 'o=;e=;s=', ['gym', 'reserve', 'rooms']), 's_acd55d4939': ('/about/*', 'o=;e=;s=', ['map', 'org', 'phone'])}
+SPLIT: {'notice_list': [('/news/notice?page=*&q=*', 'o=;e=;s=', ''), ('/news/notice', 'o=;e=;s=', ''), ('/news/notice?page=*', 'o=;e=;s=', ''), ('/news/notice?q=*', 'o=;e=;s=', '')], 'reserve': [('/facility/*?f=*', 'o=;e=;s=', ''), ('/facility/*', 'o=;e=;s=', '')], 'search_results': [('/search?page=*&q=*', 'o=;e=;s=', ''), ('/search?q=*', 'o=;e=;s=', '')]}
+MISSING core: ['app_detail', 'app_detail+attach', 'app_detail+cancel', 'app_detail+content', 'app_detail_done', 'app_detail_done+attach', 'app_detail_done+content', 'org+admin', 'org+env', 'org+welfare', 'withdraw']
+UNMATCHED map: []
+COMBO map: 0
+EDGE outcomes {'correct': 145, 'merged_dst': 78, 'offsite_ok': 30, 'unknown': 130, 'wrong_dst': 5, 'combo': 30}
+EDGE 4 ('merged_dst', 'notice_list', 'link', 'None', 'privacy', 'MERGED(copyright,privacy,terms)')
+EDGE 4 ('merged_dst', 'notice_list', 'button', '검색', 'search_results', 'MERGED(search_empty,search_results)')
+EDGE 2 ('wrong_dst', 'search_results', 'link', 'None', 'search_results', 'notice_list')
+EDGE 1 ('merged_dst', 'home', 'link', 'None', 'apply_movein', 'MERGED(apply_bulky,apply_bulky+s2,apply_bulky+s3,apply_copy,apply_copy')
+EDGE 1 ('merged_dst', 'home', 'link', '주차장 안내', 'parking', 'MERGED(parking,transit)')
+EDGE 1 ('merged_dst', 'home', 'link', 'None', 'privacy', 'MERGED(copyright,privacy,terms)')
+EDGE 1 ('merged_dst', 'home', 'button', '검색', 'search_results', 'MERGED(search_empty,search_results)')
+EDGE 1 ('merged_dst', 'home+m-minwon', 'link', 'None', 'apply_list', 'MERGED(app_list,apply_list,forms)')
+EDGE 1 ('merged_dst', 'home+m-minwon', 'link', 'None', 'apply_movein', 'MERGED(apply_bulky,apply_bulky+s2,apply_bulky+s3,apply_copy,apply_copy')
+EDGE 1 ('merged_dst', 'home+m-minwon', 'link', '주차장 안내', 'parking', 'MERGED(parking,transit)')
+EDGE 1 ('merged_dst', 'home+m-minwon', 'link', 'None', 'privacy', 'MERGED(copyright,privacy,terms)')
+EDGE 1 ('merged_dst', 'home+m-life', 'link', 'None', 'apply_movein', 'MERGED(apply_bulky,apply_bulky+s2,apply_bulky+s3,apply_copy,apply_copy')
+EDGE 1 ('merged_dst', 'home+m-life', 'link', '주차장 안내', 'parking', 'MERGED(parking,transit)')
+EDGE 1 ('merged_dst', 'home+m-life', 'link', 'None', 'privacy', 'MERGED(copyright,privacy,terms)')
+EDGE 1 ('merged_dst', 'home+m-facility', 'link', '체육관', 'gym', 'MERGED(gym,reserve,rooms)')
+EDGE 1 ('merged_dst', 'home+m-facility', 'link', '회의실', 'rooms', 'MERGED(gym,reserve,rooms)')
+EDGE 1 ('merged_dst', 'home+m-facility', 'link', 'None', 'apply_movein', 'MERGED(apply_bulky,apply_bulky+s2,apply_bulky+s3,apply_copy,apply_copy')
+EDGE 1 ('merged_dst', 'home+m-facility', 'link', '주차장 안내', 'parking', 'MERGED(parking,transit)')
+EDGE 1 ('merged_dst', 'home+m-facility', 'link', 'None', 'privacy', 'MERGED(copyright,privacy,terms)')
+EDGE 1 ('merged_dst', 'home+m-news', 'link', 'None', 'apply_movein', 'MERGED(apply_bulky,apply_bulky+s2,apply_bulky+s3,apply_copy,apply_copy')
+EDGE 1 ('merged_dst', 'home+m-news', 'link', '주차장 안내', 'parking', 'MERGED(parking,transit)')
+EDGE 1 ('merged_dst', 'home+m-news', 'link', 'None', 'privacy', 'MERGED(copyright,privacy,terms)')
+EDGE 1 ('merged_dst', 'home+m-news', 'button', '검색', 'search_results', 'MERGED(search_empty,search_results)')
+EDGE 1 ('merged_dst', 'home+m-about', 'link', 'None', 'map', 'MERGED(map,org,phone)')
+EDGE 1 ('merged_dst', 'home+m-about', 'link', 'None', 'apply_movein', 'MERGED(apply_bulky,apply_bulky+s2,apply_bulky+s3,apply_copy,apply_copy')
+EDGE 1 ('merged_dst', 'home+m-about', 'link', '주차장 안내', 'parking', 'MERGED(parking,transit)')
+EDGE 1 ('merged_dst', 'home+m-about', 'link', 'None', 'privacy', 'MERGED(copyright,privacy,terms)')
+EDGE 1 ('merged_dst', 'home+m-about', 'button', '검색', 'search_results', 'MERGED(search_empty,search_results)')
+EDGE 1 ('merged_dst', 'my', 'link', 'None', 'privacy', 'MERGED(copyright,privacy,terms)')
+EDGE 1 ('merged_dst', 'my', 'button', '검색', 'search_results', 'MERGED(search_empty,search_results)')
+EDGE 1 ('merged_dst', 'sitemap', 'link', 'None', 'apply_list', 'MERGED(app_list,apply_list,forms)')
+EDGE 1 ('merged_dst', 'sitemap', 'link', '체육관', 'gym', 'MERGED(gym,reserve,rooms)')
+EDGE 1 ('merged_dst', 'sitemap', 'link', '회의실', 'rooms', 'MERGED(gym,reserve,rooms)')
+EDGE 1 ('merged_dst', 'sitemap', 'link', 'None', 'map', 'MERGED(map,org,phone)')
+EDGE 1 ('merged_dst', 'sitemap', 'link', 'None', 'privacy', 'MERGED(copyright,privacy,terms)')
+EDGE 1 ('merged_dst', 'sitemap', 'button', '검색', 'search_results', 'MERGED(search_empty,search_results)')
+EDGE 1 ('merged_dst', 'apply_bulky', 'button', '다음 단계', 'apply_bulky+s2', 'MERGED(apply_bulky,apply_bulky+s2,apply_bulky+s3,apply_copy,apply_copy')
+EDGE 1 ('merged_dst', 'apply_bulky', 'link', 'None', 'privacy', 'MERGED(copyright,privacy,terms)')
+EDGE 1 ('merged_dst', 'apply_bulky', 'button', '검색', 'search_results', 'MERGED(search_empty,search_results)')
+EDGE 1 ('merged_dst', 'parking', 'link', 'None', 'privacy', 'MERGED(copyright,privacy,terms)')
+EDGE 1 ('merged_dst', 'parking', 'button', '검색', 'search_results', 'MERGED(search_empty,search_results)')
+EDGE 1 ('merged_dst', 'notice', 'link', 'None', 'privacy', 'MERGED(copyright,privacy,terms)')
+EDGE 1 ('merged_dst', 'notice', 'button', '검색', 'search_results', 'MERGED(search_empty,search_results)')
+EDGE 1 ('merged_dst', 'copyright', 'link', 'None', 'privacy', 'MERGED(copyright,privacy,terms)')
+EDGE 1 ('merged_dst', 'copyright', 'button', '검색', 'search_results', 'MERGED(search_empty,search_results)')
+EDGE 1 ('merged_dst', 'search_empty', 'link', 'None', 'privacy', 'MERGED(copyright,privacy,terms)')
+EDGE 1 ('merged_dst', 'search_empty', 'button', '검색', 'search_results', 'MERGED(search_empty,search_results)')
+EDGE 1 ('wrong_dst', 'app_list', 'link', 'None', 'app_detail', 'MERGED(apply_bulky,apply_bulky+s2,apply_bulky+s3,apply_copy,apply_copy')
+EDGE 1 ('wrong_dst', 'app_list', 'link', 'None', 'app_detail', 'MERGED(copyright,privacy,terms)')
+EDGE 1 ('merged_dst', 'app_list', 'button', '검색', 'search_results', 'MERGED(search_empty,search_results)')
+EDGE 1 ('merged_dst', 'waste', 'link', 'None', 'privacy', 'MERGED(copyright,privacy,terms)')
+EDGE 1 ('merged_dst', 'waste', 'button', '검색', 'search_results', 'MERGED(search_empty,search_results)')
+EDGE 1 ('wrong_dst', 'gym', 'link', 'None', 'reserve', 'MERGED(copyright,privacy,terms)')
+EDGE 1 ('merged_dst', 'gym', 'button', '검색', 'search_results', 'MERGED(search_empty,search_results)')
+EDGE 1 ('merged_dst', 'press', 'link', 'None', 'privacy', 'MERGED(copyright,privacy,terms)')
+EDGE 1 ('merged_dst', 'press', 'button', '검색', 'search_results', 'MERGED(search_empty,search_results)')
+EDGE 1 ('merged_dst', 'map', 'link', 'None', 'privacy', 'MERGED(copyright,privacy,terms)')
+EDGE 1 ('merged_dst', 'map', 'button', '검색', 'search_results', 'MERGED(search_empty,search_results)')
+EDGE 1 ('merged_dst', 'my+alarm', 'link', 'None', 'privacy', 'MERGED(copyright,privacy,terms)')
+EDGE 1 ('merged_dst', 'my+alarm', 'button', '검색', 'search_results', 'MERGED(search_empty,search_results)')
+EDGE 1 ('merged_dst', 'my+apps', 'link', '신청 내역 조회로 가기', 'app_list', 'MERGED(app_list,apply_list,forms)')
+EDGE 1 ('merged_dst', 'my+apps', 'link', 'None', 'privacy', 'MERGED(copyright,privacy,terms)')
+EDGE 1 ('merged_dst', 'my+apps', 'button', '검색', 'search_results', 'MERGED(search_empty,search_results)')
+EDGE 1 ('merged_dst', 'parking+fee', 'button', '닫기', 'parking', 'MERGED(parking,transit)')
+EDGE 1 ('merged_dst', 'parking+fee', 'link', 'None', 'privacy', 'MERGED(copyright,privacy,terms)')
+EDGE 1 ('merged_dst', 'parking+fee', 'button', '검색', 'search_results', 'MERGED(search_empty,search_results)')
+EDGE 1 ('merged_dst', 'search_results', 'link', 'None', 'privacy', 'MERGED(copyright,privacy,terms)')
+EDGE 1 ('merged_dst', 'search_results', 'button', '검색', 'search_results', 'MERGED(search_empty,search_results)')
+EDGE 1 ('merged_dst', 'waste+food', 'link', 'None', 'privacy', 'MERGED(copyright,privacy,terms)')
+EDGE 1 ('merged_dst', 'waste+food', 'button', '검색', 'search_results', 'MERGED(search_empty,search_results)')
+EDGE 1 ('merged_dst', 'waste+recycle', 'link', 'None', 'privacy', 'MERGED(copyright,privacy,terms)')
+EDGE 1 ('merged_dst', 'waste+recycle', 'button', '검색', 'search_results', 'MERGED(search_empty,search_results)')
+EDGE 1 ('merged_dst', 'waste+bulky', 'link', 'None', 'privacy', 'MERGED(copyright,privacy,terms)')
+EDGE 1 ('merged_dst', 'waste+bulky', 'button', '검색', 'search_results', 'MERGED(search_empty,search_results)')
+EDGE 1 ('merged_dst', 'reserve', 'link', 'None', 'privacy', 'MERGED(copyright,privacy,terms)')
+EDGE 1 ('merged_dst', 'reserve', 'button', '검색', 'search_results', 'MERGED(search_empty,search_results)')
+NO_GOLD_ELEMENT []
+PATH fs05 goal_not_in_map None ['apply_movein+s3#1'] None
+PATH fs06 goal_not_in_map None ['apply_road+s3#1'] None
+PATH fs08 goal_not_in_map None ['app_detail+cancel#1'] None
+PATH fs09 goal_not_in_map None ['app_detail_done', 'app_detail_done+m-about', 'app_detail_done+m-facility', 'app_detail_done+m-life', 'app_detail_done+m-minwon', 'app_detail_done+m-news'] None
+PATH fs10 goal_not_in_map None ['withdraw#0', 'withdraw+m-about#8', 'withdraw+m-facility#7', 'withdraw+m-life#8', 'withdraw+m-minwon#8', 'withdraw+m-news#7'] None
+PATH fs14 invalid_route ends at gold gym ['rooms'] ['click:사이트맵', 'click:체육관']
+PATH fs15 invalid_route ends at gold parking ['transit'] []
+PATH fs17 goal_not_in_map None ['org+welfare'] None
+PATH fs21 gold_unmapped None [] None
+PATH fs23 goal_not_in_map None ['app_detail+attach'] None
+===== riverside-lib riverside-lib-20261106-4a7dc2 map states 34
+MERGED: {'s_0f3469a506': ('/catalog?q=*', 'o=;e=;s=', ['catalog', 'catalog_results']), 's_2f21d04623': ('/rooms', 'o=;e=;s=', ['rooms', 'rooms+step2', 'rooms+step3']), 's_14c7522d45': ('/visit/*', 'o=;e=;s=', ['contact', 'policies']), 's_0804a22aba': ('/rooms', 'o=;e=;s=', ['rooms', 'rooms+step2', 'rooms+step3'])}
+SPLIT: {'catalog': [('/catalog?q=*', 'o=;e=;s=', ''), ('/catalog', 'o=;e=;s=', '')], 'catalog_results': [('/catalog?q=*', 'o=;e=;s=', ''), ('/catalog?page=*&q=*', 'o=;e=;s=', '')], 'events': [('/events?page=*', 'o=;e=;s=', ''), ('/events?audience=*&page=*', 'o=;e=;s=', ''), ('/events?audience=*', 'o=;e=;s=', ''), ('/events', 'o=;e=;s=', '')], 'rooms': [('/rooms', 'o=;e=;s=', 'f6e93c'), ('/rooms', 'o=;e=;s=', 'f52ed4')], 'rooms+step2': [('/rooms', 'o=;e=;s=', 'f6e93c'), ('/rooms', 'o=;e=;s=', 'f52ed4')], 'rooms+step3': [('/rooms', 'o=;e=;s=', 'f6e93c'), ('/rooms', 'o=;e=;s=', 'f52ed4')]}
+MISSING core: ['close_account', 'hold_detail+cancel', 'policies+internet', 'policies+late', 'policies+limits']
+UNMATCHED map: []
+COMBO map: 0
+EDGE outcomes {'correct': 225, 'offsite_ok': 34, 'merged_dst': 34, 'unknown': 157, 'wrong_dst': 2, 'combo': 36}
+EDGE 4 ('merged_dst', 'events', 'button', 'Go', 'catalog_results', 'MERGED(catalog,catalog_results)')
+EDGE 2 ('wrong_dst', 'catalog_results', 'link', 'None', 'item', 'events')
+EDGE 2 ('merged_dst', 'catalog', 'button', 'Go', 'catalog_results', 'MERGED(catalog,catalog_results)')
+EDGE 2 ('merged_dst', 'rooms', 'button', 'Go', 'catalog_results', 'MERGED(catalog,catalog_results)')
+EDGE 1 ('merged_dst', 'home', 'button', 'Go', 'catalog_results', 'MERGED(catalog,catalog_results)')
+EDGE 1 ('merged_dst', 'home+services', 'link', 'Study rooms', 'rooms', 'MERGED(rooms,rooms+step2,rooms+step3)')
+EDGE 1 ('merged_dst', 'home+events', 'button', 'Go', 'catalog_results', 'MERGED(catalog,catalog_results)')
+EDGE 1 ('merged_dst', 'home+visit', 'button', 'Go', 'catalog_results', 'MERGED(catalog,catalog_results)')
+EDGE 1 ('merged_dst', 'account', 'button', 'Go', 'catalog_results', 'MERGED(catalog,catalog_results)')
+EDGE 1 ('merged_dst', 'item', 'button', 'Go', 'catalog_results', 'MERGED(catalog,catalog_results)')
+EDGE 1 ('merged_dst', 'event', 'button', 'Go', 'catalog_results', 'MERGED(catalog,catalog_results)')
+EDGE 1 ('merged_dst', 'accessibility', 'button', 'Go', 'catalog_results', 'MERGED(catalog,catalog_results)')
+EDGE 1 ('merged_dst', 'privacy', 'button', 'Go', 'catalog_results', 'MERGED(catalog,catalog_results)')
+EDGE 1 ('merged_dst', 'new_arrivals', 'button', 'Go', 'catalog_results', 'MERGED(catalog,catalog_results)')
+EDGE 1 ('merged_dst', 'staff_picks', 'button', 'Go', 'catalog_results', 'MERGED(catalog,catalog_results)')
+EDGE 1 ('merged_dst', 'rooms', 'button', 'Continue', 'rooms+step2', 'MERGED(rooms,rooms+step2,rooms+step3)')
+EDGE 1 ('merged_dst', 'ill', 'button', 'Go', 'catalog_results', 'MERGED(catalog,catalog_results)')
+EDGE 1 ('merged_dst', 'printing', 'button', 'Go', 'catalog_results', 'MERGED(catalog,catalog_results)')
+EDGE 1 ('merged_dst', 'hours', 'button', 'Go', 'catalog_results', 'MERGED(catalog,catalog_results)')
+EDGE 1 ('merged_dst', 'contact', 'button', 'Go', 'catalog_results', 'MERGED(catalog,catalog_results)')
+EDGE 1 ('merged_dst', 'account+holds', 'button', 'Go', 'catalog_results', 'MERGED(catalog,catalog_results)')
+EDGE 1 ('merged_dst', 'account+fines', 'button', 'Go', 'catalog_results', 'MERGED(catalog,catalog_results)')
+EDGE 1 ('merged_dst', 'item+availability', 'button', 'Go', 'catalog_results', 'MERGED(catalog,catalog_results)')
+EDGE 1 ('merged_dst', 'item+reviews', 'button', 'Go', 'catalog_results', 'MERGED(catalog,catalog_results)')
+EDGE 1 ('merged_dst', 'item+hold', 'button', 'Go', 'catalog_results', 'MERGED(catalog,catalog_results)')
+EDGE 1 ('merged_dst', 'catalog_results', 'button', 'Go', 'catalog_results', 'MERGED(catalog,catalog_results)')
+EDGE 1 ('merged_dst', 'printing+prices', 'button', 'Go', 'catalog_results', 'MERGED(catalog,catalog_results)')
+EDGE 1 ('merged_dst', 'hours+eastside', 'button', 'Go', 'catalog_results', 'MERGED(catalog,catalog_results)')
+EDGE 1 ('merged_dst', 'hours+westside', 'button', 'Go', 'catalog_results', 'MERGED(catalog,catalog_results)')
+EDGE 1 ('merged_dst', 'hold_detail', 'button', 'Go', 'catalog_results', 'MERGED(catalog,catalog_results)')
+NO_GOLD_ELEMENT []
+PATH fr04 goal_not_in_map None ['policies+late'] None
+PATH fr05 goal_not_in_map None ['policies+limits'] None
+PATH fr14 no_path_in_map None ['contact'] None
+PATH fr23 goal_not_in_map None ['hold_detail+cancel#0'] None
+PATH fr24 goal_not_in_map None ['close_account#0', 'close_account+discover#4', 'close_account+events#3', 'close_account+services#4', 'close_account+visit#4'] None
+PATH fr25 goal_not_in_map None ['rooms+step3#1'] None
+===== mini-admin-ko mini-admin-ko-20261105-18ba9c map states 13
+MERGED: {}
+SPLIT: {'search_results': [('/search?page=*&q=*', 'o=;e=;s=', ''), ('/search?q=*', 'o=;e=;s=', '')]}
+MISSING core: ['status']
+UNMATCHED map: []
+COMBO map: 0
+EDGE outcomes {'correct': 129, 'offsite_ok': 13, 'unknown': 29, 'combo': 6}
+NO_GOLD_ELEMENT []

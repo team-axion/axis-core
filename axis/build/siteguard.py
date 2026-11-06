@@ -19,8 +19,6 @@ import json
 import os
 import re
 import time
-import urllib.error
-import urllib.request
 import zipfile
 from pathlib import Path
 from urllib.parse import urlparse
@@ -155,17 +153,12 @@ class Guard:
 
     @staticmethod
     def _robots(url: str, extra_agents: list[str]):
-        """AXIS-builder 묶음(없으면 '*'), '*' 묶음, 그리고 설정의 추가 묶음(예: '*' 없이 Googlebot만 있는 사이트)을 모두 지킨다."""
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "AXIS-builder"}), timeout=10) as r:
-                g = RB.parse(r.read().decode("utf-8", "replace"))
-            return [RB.rules_for(g, ag) for ag in ("AXIS-builder", "*", *extra_agents)]
-        except urllib.error.HTTPError as e:
-            if e.code in (401, 403):        # 빌더 Robots와 같은 해석: 접근 거부면 전부 금지
-                return [[(False, 1, RB._compile("/"))]]
-            return None
-        except Exception:  # noqa: BLE001 - 빌더 Robots와 같은 해석(못 읽으면 허용)
-            return None
+        """AXIS-builder 묶음(없으면 '*'), '*' 묶음, 그리고 설정의 추가 묶음(예: '*' 없이 Googlebot만 있는 사이트)을 모두 지킨다.
+        받기 규칙은 빌더 Robots와 같다(robotsfetch: 5xx/연결 실패면 전부 금지, 401/403 전부 금지, 404는 허용)."""
+        from . import robotsfetch as RF
+        rules, status = RF.fetch(url, ["AXIS-builder", "*", *extra_agents])
+        print(f"  [siteguard robots] {status}", flush=True)
+        return rules
 
     @property
     def stopped(self) -> str | None:

@@ -43,6 +43,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--max-hovers", type=int, default=8, help="hover probes per state")
     ap.add_argument("--scroll", type=int, default=3, help="infinite scroll: max scrolls per new state (0 = off)")
     ap.add_argument("--no-frames", dest="frames", action="store_false", help="do not click inside same-origin iframes")
+    # v0.2 (끄는 옵션은 v0.1 동작과 비교하는 측정용)
+    ap.add_argument("--no-href-first", dest="href_first", action="store_false", help="click same-origin links instead of opening the href")
+    ap.add_argument("--no-prioritize", dest="prioritize", action="store_false", help="candidates in DOM order")
+    ap.add_argument("--no-split-budget", dest="split_budget", action="store_false", help="in-place states share max_states/page loads")
+    ap.add_argument("--max-inplace-states", type=int, default=0, help="cap for in-place (menu/dialog/hover) states (0 = max_states//2)")
+    ap.add_argument("--inplace-load-share", type=float, default=0.35, help="share of --max-page-loads in-place exploration may use")
+    ap.add_argument("--no-infer-href", dest="infer_href", action="store_false", help="leave budget-skipped GET links as unknown")
+    ap.add_argument("--no-hide-banners", dest="hide_banners", action="store_false", help="do not detect/hide cookie banners")
+    ap.add_argument("--no-gates", dest="gates", action="store_false", help="no gate/boundary detection")
     ap.add_argument("--quiet", action="store_true", help="less progress output")
     a = ap.parse_args(argv)
     res = build_graph(a.url, a.site, a.out, depth=a.depth, max_states=a.max_states, max_clicks=a.max_clicks,
@@ -51,7 +60,10 @@ def main(argv: list[str] | None = None) -> int:
                       explore_search=a.explore_search, activate=a.activate, block_media=a.block_media,
                       max_wall_s=a.max_wall_s, max_page_loads=a.max_page_loads, quiet_ms=a.quiet_ms, max_wait_ms=a.max_wait_ms,
                       account_role=a.account_role, page_budget_s=a.page_budget_s, hover=a.hover,
-                      max_hovers=a.max_hovers, scroll=a.scroll, frames=a.frames, log=(lambda *_: None) if a.quiet else print)
+                      max_hovers=a.max_hovers, scroll=a.scroll, frames=a.frames, href_first=a.href_first,
+                      prioritize=a.prioritize, split_budget=a.split_budget, max_inplace_states=a.max_inplace_states,
+                      inplace_load_share=a.inplace_load_share, infer_href=a.infer_href, hide_banners=a.hide_banners,
+                      gates=a.gates, log=(lambda *_: None) if a.quiet else print)
     print(summary(res))
     for e in res.metrics["validator_errors"]:
         print("ERROR", e)

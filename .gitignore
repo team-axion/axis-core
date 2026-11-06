@@ -20,8 +20,9 @@ results/rq2-stale/*/traces/
 .pipeline.lock
 .ACTIVE.*.tmp
 
-# 슬라이드 렌더링 결과 (slides/render.sh)
+# 슬라이드 렌더링 결과 (slides/export.py의 PNG), Hallmark sloplint 스크린샷/로그
 slides/render/
+slides/deck/.hallmark/
 
 # 실사이트 평가 (docs/realsite.md): RQ2 trace와 노이즈 지도는 같은 명령으로 다시 나옴(노이즈는 seed 고정), 건국대 no-hover 재빌드는 실패본
 results/realsite/rq2/*/traces/
@@ -32,3 +33,5 @@ eval/maps/realsite-rq2/konkuk-nohover/
 # wave 3a: 이미 커밋된 캐시의 그대로 사본(eval/wave3a_runs.sh가 다시 복사함)
 results/wave3a/S1+M/cache/
 results/wave3a/S0+L+R/cache/
+# 빌더 v0.2 측정: rerank 캐시 사본(원본 results/fresh-v2/S0+L+R/cache와 같음)
+results/builder-v02/fresh/*/cache/

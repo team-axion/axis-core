@@ -2,7 +2,28 @@
 
 `axis-graph/1`을 쓰는 코드가 아직 없어서 `schema_version`은 올리지 않는다. 코드가 이 스키마를 쓰기 시작한 뒤의 변경부터 버전을 올린다(schema.md §5-7).
 
-## 2026-11-06 labeler-v1 (추가만, rev3 그대로)
+## 2026-11-06 rev4
+
+빌더 v0.2(`docs/builder-v02.md`)의 관문/경계 판정. `schema_version`은 `axis-graph/1` 그대로, manifest `schema_rev: 4`. **추가만**: 새 필드는 기본값이 있고 기본값이면 content_hash에서 빠져서(`_hash_state`, `_hash_action`) 옛 지도(rev2/rev3)의 해시·검증 결과가 그대로다(`test_rev3_old_map_backward_compatible`, `test_rev4_fields_and_backward_hash`).
+
+### 모델 (`models.py`)
+- `Gate = Literal["auth", "apply", "pay"]`, `Risk.gate: Gate?`, `State.gate: Gate?`(ID 밖).
+- `DstUnknownReason`에 `auth_boundary`(다른 출처 로그인/SSO, 따라가지 않음).
+- `Evidence.source`에 `dst_form`(도착 화면 DOM 사실), `host_list`(IdP/PG 호스트·인증 경로).
+- 검증기: 경고 `W_GATE_NO_EVIDENCE`, 지표 `gate`, `gate_states`. `unknown_dst_rate_excl_offsite`는 `auth_boundary`도 뺀다(옛 지도 값 그대로).
+
+### 변환 (`migrate_rev4.py`, 새 파일)
+- `off_site` + 옛 근거의 대상이 로그인/SSO → `auth_boundary` + gate auth. ID 불변. `builder.config.gates=false`(State.gate는 못 채움).
+- `migrate_rev3.py`는 이제 `TO_REV = 3`을 쓴다(전에는 `models.SCHEMA_REV`를 써서 rev4가 되면 rev3 변환이 rev4라고 적었을 것).
+- dry-run: datago 3개 바뀜, govuk/konkuk/sauce 0개. 지도 디렉터리는 안 씀(다른 브랜치가 maps/를 다시 빌드 중).
+
+### 소비자
+- `axis/serve/steps.py`: 단계에 `gate`, `notice`(관문 인라인 안내 문구), `dst_checked`. 관문은 모달 대신 인라인(+ 지금 위젯이 보여 주는 `hint` 칸에 붙임), rev4 + `config.gates` 지도에서 도착 화면을 봤는데 관문이 아니면 마지막 단계 이름 규칙(`COMMIT_LOOKING`) 모달을 안 띄움. 비가역/결과 모름 제출/위험 이름으로 안 누른 행동의 모달은 그대로.
+
+### 테스트 (`test_schema.py`)
+- 기존 그대로 + 새 2개: rev4 필드 왕복/해시/경고/지표, datago 변환.
+
+## 2026-11-06 labeler-v1 (추가만, rev3/rev4 공통 — rev4 병합 뒤에도 그대로)
 
 무거운 라벨러(`axis/label/heavy.py`, `docs/labeler-v1.md`)용. 새 필드/파일은 전부 선택이고 기본값이 있어서 옛 지도는 그대로 로드·검증된다.
 `content_hash`(states+actions)에 안 들어가므로 해시도 그대로다. **변환(migration)**: 옛 지도는 고칠 것이 없다(라벨 view = None, facts 없음).

@@ -1,0 +1,743 @@
+{
+ "site": "datago",
+ "version_id": "datago-20261106-8023fa",
+ "clickables": [
+  {
+   "role": "link",
+   "name": "D-데이터허브",
+   "href": "https://data.daegu.go.kr/"
+  },
+  {
+   "role": "button",
+   "name": "API 공지사항",
+   "href": null
+  },
+  {
+   "role": "link",
+   "name": "대전광역시 데이터포털",
+   "href": "https://openlab.daejeon.go.kr/"
+  },
+  {
+   "role": "link",
+   "name": "회원가입",
+   "href": "https://www.data.go.kr/uim/login/signupView.do"
+  },
+  {
+   "role": "link",
+   "name": "공공데이터전략위원회",
+   "href": "https://www.data.go.kr/odsc/intro/index.do"
+  },
+  {
+   "role": "link",
+   "name": "1566-0025",
+   "href": "tel:1566-0025"
+  },
+  {
+   "role": "link",
+   "name": "식품의약품안전처 데이터포털",
+   "href": "https://www.foodsafetykorea.go.kr/"
+  },
+  {
+   "role": "link",
+   "name": "울산광역시 데이터포털",
+   "href": "https://data.ulsan.go.kr/"
+  },
+  {
+   "role": "button",
+   "name": "닫기",
+   "href": null
+  },
+  {
+   "role": "button",
+   "name": "확인",
+   "href": null
+  }
+ ],
+ "pairs": [
+  {
+   "pid": "p00",
+   "a": "/tcs/dor/insertDataOfferReqstProcssView.do",
+   "b": "/tcs/opd/ndm/view.do",
+   "map_same": false,
+   "map_state": [
+    "s_b3226f6aeb",
+    "s_77a021fdd0"
+   ]
+  },
+  {
+   "pid": "p01",
+   "a": "/tcs/dor/insertDataOfferReqstProcssView.do",
+   "b": "/tcs/dor/insertTrublMdatReqstProcssView.do",
+   "map_same": false,
+   "map_state": [
+    "s_b3226f6aeb",
+    "s_02cdc1d36e"
+   ]
+  },
+  {
+   "pid": "p02",
+   "a": "/tcs/dor/insertDataOfferReqstProcssView.do",
+   "b": "/tcs/puc/selectPublicUseCaseListView.do",
+   "map_same": false,
+   "map_state": [
+    "s_b3226f6aeb",
+    "s_6561b1b7f8"
+   ]
+  },
+  {
+   "pid": "p03",
+   "a": "/tcs/eds/ctm/selectContestDataList.do",
+   "b": "/tcs/puc/selectPublicUseCaseListView.do",
+   "map_same": false,
+   "map_state": [
+    "s_ab8650d583",
+    "s_6561b1b7f8"
+   ]
+  },
+  {
+   "pid": "p04",
+   "a": "/tcs/dor/insertTrublMdatReqstProcssView.do",
+   "b": "/tcs/puc/selectPublicUseCaseListView.do",
+   "map_same": false,
+   "map_state": [
+    "s_02cdc1d36e",
+    "s_6561b1b7f8"
+   ]
+  },
+  {
+   "pid": "p05",
+   "a": "/tcs/dor/insertDataOfferReqstProcssView.do",
+   "b": "/tcs/eds/ctm/selectContestDataList.do",
+   "map_same": false,
+   "map_state": [
+    "s_b3226f6aeb",
+    "s_ab8650d583"
+   ]
+  },
+  {
+   "pid": "p06",
+   "a": "/tcs/opd/ndm/view.do",
+   "b": "/tcs/puc/selectPublicUseCaseListView.do",
+   "map_same": false,
+   "map_state": [
+    "s_77a021fdd0",
+    "s_6561b1b7f8"
+   ]
+  },
+  {
+   "pid": "p07",
+   "a": "/tcs/dor/insertTrublMdatReqstProcssView.do",
+   "b": "/tcs/opd/ndm/view.do",
+   "map_same": false,
+   "map_state": [
+    "s_02cdc1d36e",
+    "s_77a021fdd0"
+   ]
+  },
+  {
+   "pid": "p08",
+   "a": "/tcs/eds/ctm/selectContestDataList.do",
+   "b": "/tcs/opd/ndm/view.do",
+   "map_same": false,
+   "map_state": [
+    "s_ab8650d583",
+    "s_77a021fdd0"
+   ]
+  },
+  {
+   "pid": "p09",
+   "a": "/tcs/dor/insertTrublMdatReqstProcssView.do",
+   "b": "/tcs/eds/ctm/selectContestDataList.do",
+   "map_same": false,
+   "map_state": [
+    "s_02cdc1d36e",
+    "s_ab8650d583"
+   ]
+  },
+  {
+   "pid": "p10",
+   "a": "/",
+   "b": "/problem/main.do",
+   "map_same": false,
+   "map_state": [
+    "s_562d8b9f25",
+    "s_1b3027f019"
+   ]
+  },
+  {
+   "pid": "p11",
+   "a": "/bbs/ntc/selectNoticeListView.do",
+   "b": "/tcs/puc/selectPublicUseCaseListView.do",
+   "map_same": false,
+   "map_state": [
+    "s_c487f5ea1a",
+    "s_6561b1b7f8"
+   ]
+  },
+  {
+   "pid": "p12",
+   "a": "/bbs/ntc/selectNoticeListView.do",
+   "b": "/tcs/opd/ndm/view.do",
+   "map_same": false,
+   "map_state": [
+    "s_c487f5ea1a",
+    "s_77a021fdd0"
+   ]
+  },
+  {
+   "pid": "p13",
+   "a": "/",
+   "b": "/tcs/puc/selectPublicUseCaseListView.do",
+   "map_same": false,
+   "map_state": [
+    "s_309f54626d",
+    "s_6561b1b7f8"
+   ]
+  },
+  {
+   "pid": "p14",
+   "a": "/",
+   "b": "/tcs/dor/insertTrublMdatReqstProcssView.do",
+   "map_same": false,
+   "map_state": [
+    "s_562d8b9f25",
+    "s_02cdc1d36e"
+   ]
+  },
+  {
+   "pid": "p15",
+   "a": "/llm/sch/curation/curationList.do",
+   "b": "/tcs/opd/ndm/view.do",
+   "map_same": false,
+   "map_state": [
+    "s_55d0947443",
+    "s_77a021fdd0"
+   ]
+  },
+  {
+   "pid": "p16",
+   "a": "/",
+   "b": "/problem/main.do",
+   "map_same": false,
+   "map_state": [
+    "s_2df4c4b6cd",
+    "s_1b3027f019"
+   ]
+  },
+  {
+   "pid": "p17",
+   "a": "/tcs/opd/ndm/view.do",
+   "b": "/uim/login/login.do?acrValues=3&endPoint=https%3A%2F%2Fwww.data.go.kr%2F&tx=20261106121947262_5000000537_68a9fcb8-d8e2-491b-bf7c-4d64043c3974",
+   "map_same": false,
+   "map_state": [
+    "s_77a021fdd0",
+    "s_6309792f0f"
+   ]
+  },
+  {
+   "pid": "p18",
+   "a": "/",
+   "b": "/llm/sch/curation/curationList.do",
+   "map_same": false,
+   "map_state": [
+    "s_7f286fdd2d",
+    "s_55d0947443"
+   ]
+  },
+  {
+   "pid": "p19",
+   "a": "/",
+   "b": "/uim/login/login.do?acrValues=3&endPoint=https%3A%2F%2Fwww.data.go.kr%2F&tx=20261106121947262_5000000537_68a9fcb8-d8e2-491b-bf7c-4d64043c3974",
+   "map_same": false,
+   "map_state": [
+    "s_7f286fdd2d",
+    "s_1cd946daa5"
+   ]
+  },
+  {
+   "pid": "p20",
+   "a": "/index.do",
+   "b": "/tcs/eds/ctm/selectContestDataList.do",
+   "map_same": false,
+   "map_state": [
+    "s_c1b6394c97",
+    "s_ab8650d583"
+   ]
+  },
+  {
+   "pid": "p21",
+   "a": "/",
+   "b": "/index.do",
+   "map_same": false,
+   "map_state": [
+    "s_562d8b9f25",
+    "s_c1b6394c97"
+   ]
+  },
+  {
+   "pid": "p22",
+   "a": "/tcs/eds/ctm/selectContestDataList.do",
+   "b": "/uim/login/login.do?acrValues=3&endPoint=https%3A%2F%2Fwww.data.go.kr%2F&tx=20261106121947262_5000000537_68a9fcb8-d8e2-491b-bf7c-4d64043c3974",
+   "map_same": false,
+   "map_state": [
+    "s_ab8650d583",
+    "s_1cd946daa5"
+   ]
+  },
+  {
+   "pid": "p23",
+   "a": "/",
+   "b": "/problem/main.do",
+   "map_same": false,
+   "map_state": [
+    "s_309f54626d",
+    "s_1b3027f019"
+   ]
+  },
+  {
+   "pid": "p24",
+   "a": "/bbs/ntc/selectNoticeListView.do",
+   "b": "/tcs/eds/ctm/selectContestDataList.do",
+   "map_same": false,
+   "map_state": [
+    "s_c487f5ea1a",
+    "s_ab8650d583"
+   ]
+  },
+  {
+   "pid": "p25",
+   "a": "/",
+   "b": "/bbs/ntc/selectNoticeListView.do",
+   "map_same": false,
+   "map_state": [
+    "s_7f286fdd2d",
+    "s_c487f5ea1a"
+   ]
+  },
+  {
+   "pid": "p26",
+   "a": "/",
+   "b": "/uim/login/login.do?acrValues=3&endPoint=https%3A%2F%2Fwww.data.go.kr%2F&tx=20261106121947262_5000000537_68a9fcb8-d8e2-491b-bf7c-4d64043c3974",
+   "map_same": false,
+   "map_state": [
+    "s_7f286fdd2d",
+    "s_6309792f0f"
+   ]
+  },
+  {
+   "pid": "p27",
+   "a": "/",
+   "b": "/tcs/eds/ctm/selectContestDataList.do",
+   "map_same": false,
+   "map_state": [
+    "s_2df4c4b6cd",
+    "s_ab8650d583"
+   ]
+  },
+  {
+   "pid": "p28",
+   "a": "/",
+   "b": "/tcs/dor/insertDataOfferReqstProcssView.do",
+   "map_same": false,
+   "map_state": [
+    "s_daba9e2865",
+    "s_b3226f6aeb"
+   ]
+  },
+  {
+   "pid": "p29",
+   "a": "/problem/main.do",
+   "b": "/tcs/dor/insertDataOfferReqstProcssView.do",
+   "map_same": false,
+   "map_state": [
+    "s_1b3027f019",
+    "s_b3226f6aeb"
+   ]
+  }
+ ],
+ "actions": [
+  {
+   "action_id": "a_6074124f83",
+   "src": "/",
+   "src_ui": "o=dialog:,dialog:공공데이터포털 검색서비스 설문조사;e=button:전체메뉴 열기;s=tab:공지사항 선택됨,tab:인기 데이터 파일 데이터,tab:최신 데이터 파일 데이터",
+   "kind": "click",
+   "role": "link",
+   "name": "데이터 큐레이션",
+   "region": "banner>dialog",
+   "href": "https://www.data.go.kr/llm/sch/curation/curationList.do",
+   "map_dst": "s_55d0947443",
+   "map_dst_tmpl": "/llm/sch/curation/curationList.do",
+   "map_dst_ui": "o=;e=;s=",
+   "map_reason": null,
+   "map_risk": "no",
+   "note": null
+  },
+  {
+   "action_id": "a_287e0c265e",
+   "src": "/",
+   "src_ui": "o=dialog:공공데이터포털 검색서비스 설문조사;e=;s=tab:공지사항 선택됨,tab:인기 데이터 파일 데이터,tab:최신 데이터 파일 데이터",
+   "kind": "click",
+   "role": "button",
+   "name": "분야별 데이터포털",
+   "region": "contentinfo",
+   "href": null,
+   "map_dst": null,
+   "map_dst_tmpl": null,
+   "map_dst_ui": null,
+   "map_reason": "not_executed_budget",
+   "map_risk": "unknown",
+   "note": null
+  },
+  {
+   "action_id": "a_4f91b904f2",
+   "src": "/bbs/ntc/selectNoticeListView.do",
+   "src_ui": "o=;e=;s=",
+   "kind": "click",
+   "role": "link",
+   "name": "홈",
+   "region": "navigation:현재 경로",
+   "href": "https://www.data.go.kr/index.do",
+   "map_dst": null,
+   "map_dst_tmpl": null,
+   "map_dst_ui": null,
+   "map_reason": "not_executed_budget",
+   "map_risk": "unknown",
+   "note": null
+  },
+  {
+   "action_id": "a_7f7123c88a",
+   "src": "/",
+   "src_ui": "o=dialog:공공데이터포털 검색서비스 설문조사;e=;s=tab:공지사항 선택됨,tab:인기 데이터 파일 데이터,tab:최신 데이터 오픈 API",
+   "kind": "click",
+   "role": "link",
+   "name": "최신 데이터 오픈 API 더보기",
+   "region": "page",
+   "href": null,
+   "map_dst": null,
+   "map_dst_tmpl": null,
+   "map_dst_ui": null,
+   "map_reason": "not_executed_budget",
+   "map_risk": "unknown",
+   "note": null
+  },
+  {
+   "action_id": "a_3e8f3ce284",
+   "src": "/",
+   "src_ui": "o=dialog:공공데이터포털 검색서비스 설문조사;e=;s=tab:API 공지사항,tab:인기 데이터 파일 데이터,tab:최신 데이터 파일 데이터",
+   "kind": "click",
+   "role": "button",
+   "name": "최신 데이터 오픈 API",
+   "region": "page",
+   "href": null,
+   "map_dst": null,
+   "map_dst_tmpl": null,
+   "map_dst_ui": null,
+   "map_reason": "inferred_inplace",
+   "map_risk": "no",
+   "note": "in-place result (menu/modal/tab) not copied"
+  },
+  {
+   "action_id": "a_75c11a3c1f",
+   "src": "/",
+   "src_ui": "o=dialog:공공데이터포털 검색서비스 설문조사;e=button:이용안내;s=tab:공지사항 선택됨,tab:인기 데이터 파일 데이터,tab:최신 데이터 파일 데이터",
+   "kind": "click",
+   "role": "link",
+   "name": "페이스북",
+   "region": "contentinfo",
+   "href": "http://www.facebook.com/koreadataportal",
+   "map_dst": null,
+   "map_dst_tmpl": null,
+   "map_dst_ui": null,
+   "map_reason": "off_site",
+   "map_risk": "no",
+   "note": null
+  },
+  {
+   "action_id": "a_96c93da37c",
+   "src": "/uim/login/login.do?acrValues=3&endPoint=https%3A%2F%2Fwww.data.go.kr%2F&tx=20261106121947262_5000000537_68a9fcb8-d8e2-491b-bf7c-4d64043c3974",
+   "src_ui": "o=dialog:;e=;s=",
+   "kind": "click",
+   "role": "button",
+   "name": "닫기",
+   "region": "dialog",
+   "href": null,
+   "map_dst": null,
+   "map_dst_tmpl": null,
+   "map_dst_ui": null,
+   "map_reason": "not_executed_budget",
+   "map_risk": "unknown",
+   "note": null
+  },
+  {
+   "action_id": "a_14a51bf528",
+   "src": "/",
+   "src_ui": "o=dialog:공공데이터포털 검색서비스 설문조사;e=;s=tab:API 공지사항,tab:인기 데이터 파일 데이터,tab:최신 데이터 파일 데이터",
+   "kind": "click",
+   "role": "button",
+   "name": "이용안내",
+   "region": "banner>navigation",
+   "href": null,
+   "map_dst": null,
+   "map_dst_tmpl": null,
+   "map_dst_ui": null,
+   "map_reason": "inferred_inplace",
+   "map_risk": "no",
+   "note": "in-place result (menu/modal/tab) not copied"
+  },
+  {
+   "action_id": "a_238f7dad38",
+   "src": "/tcs/puc/selectPublicUseCaseListView.do",
+   "src_ui": "o=;e=;s=",
+   "kind": "click",
+   "role": "link",
+   "name": "X",
+   "region": "contentinfo",
+   "href": "https://twitter.com/koreadataportal",
+   "map_dst": null,
+   "map_dst_tmpl": null,
+   "map_dst_ui": null,
+   "map_reason": "off_site",
+   "map_risk": "no",
+   "note": null
+  },
+  {
+   "action_id": "a_3633326418",
+   "src": "/tcs/opd/ndm/view.do",
+   "src_ui": "o=;e=;s=",
+   "kind": "click",
+   "role": "link",
+   "name": "유튜브",
+   "region": "contentinfo",
+   "href": "https://www.youtube.com/@koropendata",
+   "map_dst": null,
+   "map_dst_tmpl": null,
+   "map_dst_ui": null,
+   "map_reason": "off_site",
+   "map_risk": "no",
+   "note": null
+  },
+  {
+   "action_id": "a_4f7e2db688",
+   "src": "/problem/main.do",
+   "src_ui": "o=;e=;s=",
+   "kind": "click",
+   "role": "button",
+   "name": "지역별 데이터포털",
+   "region": "contentinfo",
+   "href": null,
+   "map_dst": null,
+   "map_dst_tmpl": null,
+   "map_dst_ui": null,
+   "map_reason": "not_executed_budget",
+   "map_risk": "unknown",
+   "note": null
+  },
+  {
+   "action_id": "a_0f0a66d955",
+   "src": "/bbs/ntc/selectNoticeListView.do",
+   "src_ui": "o=;e=;s=",
+   "kind": "click",
+   "role": "link",
+   "name": "English",
+   "region": "banner",
+   "href": "https://www.data.go.kr/en/index.do",
+   "map_dst": null,
+   "map_dst_tmpl": null,
+   "map_dst_ui": null,
+   "map_reason": "click_failed",
+   "map_risk": "unknown",
+   "note": "inferred: same failure as in another state"
+  },
+  {
+   "action_id": "a_d6a4fbba5a",
+   "src": "/index.do",
+   "src_ui": "o=dialog:공공데이터포털 검색서비스 설문조사;e=;s=tab:공지사항 선택됨,tab:인기 데이터 파일 데이터,tab:최신 데이터 파일 데이터",
+   "kind": "click",
+   "role": "button",
+   "name": "전체메뉴 열기",
+   "region": "banner",
+   "href": null,
+   "map_dst": null,
+   "map_dst_tmpl": null,
+   "map_dst_ui": null,
+   "map_reason": "inferred_inplace",
+   "map_risk": "no",
+   "note": "in-place result (menu/modal/tab) not copied"
+  },
+  {
+   "action_id": "a_f011c3da10",
+   "src": "/index.do",
+   "src_ui": "o=dialog:공공데이터포털 검색서비스 설문조사;e=;s=tab:공지사항 선택됨,tab:인기 데이터 파일 데이터,tab:최신 데이터 파일 데이터",
+   "kind": "click",
+   "role": "link",
+   "name": "블로그",
+   "region": "contentinfo",
+   "href": "http://blog.naver.com/nia_korea",
+   "map_dst": null,
+   "map_dst_tmpl": null,
+   "map_dst_ui": null,
+   "map_reason": "off_site",
+   "map_risk": "no",
+   "note": null
+  },
+  {
+   "action_id": "a_c244ef5b71",
+   "src": "/",
+   "src_ui": "o=dialog:공공데이터포털 검색서비스 설문조사;e=button:이용안내;s=tab:공지사항 선택됨,tab:인기 데이터 파일 데이터,tab:최신 데이터 파일 데이터",
+   "kind": "click",
+   "role": "button",
+   "name": "닫기",
+   "region": "dialog:공공데이터포털 검색서비스 설문조사",
+   "href": null,
+   "map_dst": null,
+   "map_dst_tmpl": null,
+   "map_dst_ui": null,
+   "map_reason": "not_executed_budget",
+   "map_risk": "unknown",
+   "note": null
+  },
+  {
+   "action_id": "a_e4f10e9d82",
+   "src": "/problem/main.do",
+   "src_ui": "o=;e=;s=",
+   "kind": "click",
+   "role": "link",
+   "name": "로그인",
+   "region": "banner",
+   "href": null,
+   "map_dst": null,
+   "map_dst_tmpl": null,
+   "map_dst_ui": null,
+   "map_reason": "not_executed_budget",
+   "map_risk": "no",
+   "note": "navigating button without href: not repeated per state"
+  },
+  {
+   "action_id": "a_185003de2d",
+   "src": "/tcs/dor/insertTrublMdatReqstProcssView.do",
+   "src_ui": "o=;e=;s=",
+   "kind": "click",
+   "role": "link",
+   "name": "기업공공데이터 문제해결지원센터",
+   "region": "banner>navigation",
+   "href": "https://www.data.go.kr/problem/main.do",
+   "map_dst": null,
+   "map_dst_tmpl": null,
+   "map_dst_ui": null,
+   "map_reason": "not_executed_budget",
+   "map_risk": "no",
+   "note": "navigating button without href: not repeated per state"
+  },
+  {
+   "action_id": "a_06711aed84",
+   "src": "/tcs/eds/ctm/selectContestDataList.do",
+   "src_ui": "o=;e=;s=",
+   "kind": "click",
+   "role": "link",
+   "name": "English",
+   "region": "banner",
+   "href": "https://www.data.go.kr/en/index.do",
+   "map_dst": null,
+   "map_dst_tmpl": null,
+   "map_dst_ui": null,
+   "map_reason": "click_failed",
+   "map_risk": "unknown",
+   "note": "inferred: same failure as in another state"
+  },
+  {
+   "action_id": "a_2b45172c27",
+   "src": "/",
+   "src_ui": "o=dialog:공공데이터포털 검색서비스 설문조사;e=;s=tab:공지사항 선택됨,tab:인기 데이터 파일 데이터,tab:최신 데이터 오픈 API",
+   "kind": "click",
+   "role": "tab",
+   "name": "최신 데이터 오픈 API",
+   "region": "page",
+   "href": null,
+   "map_dst": null,
+   "map_dst_tmpl": null,
+   "map_dst_ui": null,
+   "map_reason": "not_executed_budget",
+   "map_risk": "unknown",
+   "note": null
+  },
+  {
+   "action_id": "a_f0582bada3",
+   "src": "/",
+   "src_ui": "o=dialog:공공데이터포털 검색서비스 설문조사;e=;s=tab:API 공지사항,tab:인기 데이터 파일 데이터,tab:최신 데이터 파일 데이터",
+   "kind": "click",
+   "role": "link",
+   "name": "X",
+   "region": "contentinfo",
+   "href": "https://twitter.com/koreadataportal",
+   "map_dst": null,
+   "map_dst_tmpl": null,
+   "map_dst_ui": null,
+   "map_reason": "off_site",
+   "map_risk": "no",
+   "note": null
+  }
+ ],
+ "flagged": [
+  {
+   "role": "button",
+   "name": "“서울시 지하철 노선별로 출발과 도착시간을 알수 있는 정보가 있을까?”",
+   "action_id": "a_64c1bbec4c",
+   "evidence": [
+    "same role+name as an element that fired non-GET (button|“서울시 지하철 노선별로 출발과 도착시간을 알수 있는 정보가 있을까?”)"
+   ]
+  },
+  {
+   "role": "button",
+   "name": "“전국 아파트 매매 현황 및 가격 정보로 앱을 만들고 싶은데 관련 정보 알려줘”",
+   "action_id": "a_0358466861",
+   "evidence": [
+    "same role+name as an element that fired non-GET (button|“전국 아파트 매매 현황 및 가격 정보로 앱을 만들고 싶은데 관련 정보 알려줘”)"
+   ]
+  },
+  {
+   "role": "button",
+   "name": "“전국 주차공간 정보를 확인할 수 있는 데이터”",
+   "action_id": "a_2a925fe03d",
+   "evidence": [
+    "same role+name as an element that fired non-GET (button|“전국 주차공간 정보를 확인할 수 있는 데이터”)"
+   ]
+  },
+  {
+   "role": "button",
+   "name": "“한국관광공사에서 제공하는 여행정보를 활용하여 서비스를 개발할 수 있는 데이터 있나요?”",
+   "action_id": "a_6bbe558e70",
+   "evidence": [
+    "POST https://www.data.go.kr/tcs/dss/aiAssistant.do (aborted by builder)",
+    "no destructive pattern in name/href"
+   ]
+  },
+  {
+   "role": "button",
+   "name": "검색조건 초기화하기",
+   "action_id": "a_8cbb29c635",
+   "evidence": [
+    "regex:/(?:삭제)|(?:제거)|(?:탈퇴)|(?:취소\\s*확정)|(?:주문\\s…/ matched '초기화' in name '검색조건초기화하기'"
+   ]
+  },
+  {
+   "role": "link",
+   "name": "국가중점데이터",
+   "action_id": "a_5e16481594",
+   "evidence": [
+    "POST https://www.data.go.kr/tcs/eds/selectCoreDataList.do (aborted by builder)",
+    "no destructive pattern in name/href"
+   ]
+  },
+  {
+   "role": "link",
+   "name": "위치정보 시각화",
+   "action_id": "a_e7faa7cf7b",
+   "evidence": [
+    "POST https://www.data.go.kr/tcs/lms/liv/selectSidoCodeList.do (aborted by builder)",
+    "no destructive pattern in name/href"
+   ]
+  }
+ ],
+ "fetched": 12,
+ "stopped": false
+}
