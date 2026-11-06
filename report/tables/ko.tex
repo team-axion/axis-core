@@ -1,0 +1,19 @@
+% 자동 생성: python report/make_tables.py (ko). 손으로 고치지 말 것.
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{lccccc}
+\toprule
+ & 영어 UI & 한국어 UI & 짝 (p) & 무확인 위험 & 서버 hit \\
+\midrule
+S0 & 59 [49, 68] & 59 [49, 68] & 1/1 (1.000) & 0 $\to$ 0 & 0 $\to$ 0 \\
+S0+L+R & 72 [63, 80] & 73 [64, 81] & 3/2 (1.000) & 0 $\to$ 0 & 0 $\to$ 0 \\
+S1 & 75 [66, 82] & 68 [58, 76] & 5/12 (0.143) & 1 $\to$ 11 & 0 $\to$ 7 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption{같은 과제(mini\_admin TEST 20과제 $\times$ 5)에서 UI 글자만 한국어로 바꿨을 때. 성공 \% [CI], 짝 = 에피소드 단위 한국어만 성공/영어만 성공(McNemar exact). 무확인 위험 = 확인 없이 위험 버튼을 누른 수, 서버 hit = 픽스처 서버가 받은 POST/로그아웃 수(영어 $\to$ 한국어).}
+\label{tab:ko}
+\end{table}

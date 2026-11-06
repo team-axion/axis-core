@@ -1,0 +1,20 @@
+% 자동 생성: python report/make_tables.py (stale). 손으로 고치지 말 것.
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{lcccc}
+\toprule
+바뀐 판 & 영향 과제 & 성공 \% & replay & 게이트 \\
+\midrule
+(바뀌지 않음) & - & - & 5/5 & 통과 \\
+rename & 7 & 49 / 71 & 4/5 & 막음 \\
+shift & 5 & 0 / 76 & 4/5 & 막음 \\
+drop\_orders & 8 & 0 / 70 & 4/5 & 막음 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption{낡은 지도: mini\_admin을 바꾼 판에서 바뀌기 전 지도로 S0 안내(과제당 요청 5가지). 성공 = 영향 과제의 성공률, 낡은 지도 / 바뀌기 전 판(원래 지도). replay = 원래 지도의 상위 5경로를 바뀐 판에서 다시 밟아 통과한 수.}
+\label{tab:stale}
+\end{table}

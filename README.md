@@ -15,6 +15,7 @@
 - `eval/` 평가 하네스(RQ1): 과제 50개(`eval/tasks`), S0 지도 안내 vs S1 지도 없는 LLM 안내, 스크립트 사용자, Wilson/McNemar 요약 -> `results/`. 설명 `docs/eval.md`
 - `eval/label/` 라벨/검색 평가(손으로 쓴 질의 109개, 결과 `results/`). 설명 `docs/labeler.md`. 작업 중 결정 `docs/decisions-log.md`
 - `tools/viz_map.py` 지도 시각화(슬라이드 그림 SVG/PNG, 탐색 순서, 경로 미리보기, `docs/figures/viewer.html` 뷰어). 설명 `docs/viz.md`
+- `report/` 최종 보고서 초안(ACL 형식 LaTeX, xelatex + kotex, 표는 `report/make_tables.py`가 `results/`에서 생성). 빌드와 [TODO] 목록 `report/README.md`
 
 ## 준비
 ```

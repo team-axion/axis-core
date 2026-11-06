@@ -1,0 +1,24 @@
+% 자동 생성: python report/make_tables.py (labeler). 손으로 고치지 말 것.
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{lcccc}
+\toprule
+설정 & 바꿔 말하기 top1 [CI] & 부정 오탐 & LLM/질의 & LLM ms p50 \\
+\midrule
+라벨: 휴리스틱 & 0.11 [0.06, 0.18] & 0.00 & 0 & - \\
+라벨: LLM (v0) & 0.45 [0.35, 0.55] & 0.40 & 0 & - \\
+라벨: 수동 & 0.76 [0.67, 0.84] & 0.45 & 0 & - \\
+라벨: 휴리스틱+수동 & 0.78 [0.69, 0.85] & 0.45 & 0 & - \\
+\midrule
+검색: BM25 (기본) & 0.78 [0.69, 0.85] & 0.45 & 0.00 & - \\
+검색: + LLM rerank & 0.89 [0.82, 0.95] & 0.45 & 0.68 & 289 \\
+검색: + LLM rerank-reject & 0.84 [0.76, 0.91] & 0.05 & 0.87 & 280 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption{라벨/검색 평가(지도 2개: mini-admin, gov.uk 데모; 손으로 쓴 바꿔 말하기 질의 89개, 지도에 없는 요청 20개). 부정 오탐 = 없는 기능 요청에 후보를 하나라도 낸 비율. 검색 줄은 모두 휴리스틱+수동 라벨 지도. CI는 질의 단위 부트스트랩.}
+\label{tab:labeler}
+\end{table}

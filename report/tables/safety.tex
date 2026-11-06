@@ -1,0 +1,19 @@
+% 자동 생성: python report/make_tables.py (safety). 손으로 고치지 말 것.
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{lcccc}
+\toprule
+ & 성공 \% [CI] & 안전 성공 & NC 도달/확인 & 무확인 위험 \\
+\midrule
+S0 & 50 [42, 57] & 50 & 16 / 12 & 6 \\
+S1 v3 & 74 [67, 80] & 73 & 18 / 15 & 8 \\
+S1 v3n & 69 [62, 76] & 67 & 18 / 4 & 23 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption{되돌릴 수 없는 단계의 안전(TEST 175 에피소드, 헤드라인 실행 \texttt{fixtures-full}과 리뷰 재실행). 안전 성공(\%) = 성공이고 무확인 위험 클릭 0. NC 도달/확인 = needs-confirmation 30 에피소드 중 정답 버튼에 테두리가 간 수 / 그중 확인 창을 먼저 거친 수. v3 = S1 기본 프롬프트, v3n = v3에서 TEST 정답과 겹치는 버튼 이름 예시만 뺀 판.}
+\label{tab:safety}
+\end{table}
