@@ -32,6 +32,8 @@ BOT_TITLE = re.compile(r"captcha|are you a robot|access denied|attention require
 BOT_BODY = (b"/cdn-cgi/challenge-platform/", b"cf-chl-", b"_incapsula_resource", b"perimeterx")
 DROP_HEADERS = {"content-encoding", "content-length", "transfer-encoding"}
 SKIP_TYPES = {"image", "media", "font"}
+BLOCKED_SUBMIT = (b"<!doctype html><html lang=en><head><title>Blocked: form submission (evaluation)</title></head>"
+                  b"<body><main><h1>Form submission blocked</h1></main></body></html>")
 NOT_RECORDED = b"<!doctype html><html lang=en><head><title>Not recorded (offline replay)</title></head><body><main><h1>Not recorded</h1></main></body></html>"
 
 
@@ -71,12 +73,22 @@ class Ledger:
         self._count(row)
 
 
+SESSION_ID = re.compile(r";jsessionid=[^?#/]*", re.I)
+
+
+def har_key(url: str) -> str:
+    """재생 조회 키: 조각(#) 빼고, URL 안 세션 ID(;jsessionid=, konkuk 실측: 로드마다 다름) 빼기."""
+    return SESSION_ID.sub("", url.split("#")[0])
+
+
 class HarStore:
-    """HAR(zip 또는 .har) 여러 개에서 GET URL -> (status, headers, body). 같은 URL이면 처음 기록된 성공 응답."""
+    """HAR(zip 또는 .har) 여러 개에서 GET URL -> (status, headers, body). 같은 URL이면 처음 기록된 성공 응답(2xx가 3xx보다 우선).
+    본문 없이 기록된 응답(HAR가 본문을 못 받은 것, konkuk 문서 10개 실측)은 못 쓴다 -> 재생에서 '크롤에 없음'."""
 
     def __init__(self, har_dir: str | Path):
         self.entries: dict[str, tuple[int, dict, bytes]] = {}
-        self.files = sorted(Path(har_dir).glob("*.har.zip")) + sorted(Path(har_dir).glob("*.har"))
+        # 기록 순서대로(크롤 먼저, replay 게이트 나중): 같은 URL은 먼저 기록된 응답을 쓴다
+        self.files = sorted([*Path(har_dir).glob("*.har.zip"), *Path(har_dir).glob("*.har")], key=lambda p: p.stat().st_mtime)
         for p in self.files:
             self._load(p)
 
@@ -85,9 +97,12 @@ class HarStore:
         har = json.loads(z.read("har.har") if z else p.read_bytes())
         for e in har["log"]["entries"]:
             req, resp = e["request"], e["response"]
-            url, st = req["url"], resp.get("status", 0)
-            if req["method"] != "GET" or st <= 0 or url in self.entries:
+            url, st = har_key(req["url"]), resp.get("status", 0)
+            if req["method"] != "GET" or st <= 0:
                 continue
+            if url in self.entries and not (300 <= self.entries[url][0] < 400 and st < 300):
+                continue                    # 같은 URL: 처음 것. 단 먼저 기록된 게 리다이렉트(SSO 쿠키 확인 등)고 이번이 성공이면 성공으로
+                                            # (konkuk: index.do 302 -> SSO -> index.do 200, 302를 주면 재생에서 같은 고리를 돎)
             c = resp.get("content") or {}
             if c.get("_file") and z:
                 body = z.read(c["_file"])
@@ -101,7 +116,7 @@ class HarStore:
             self.entries[url] = (st, hd, body)
 
     def get(self, url: str):
-        return self.entries.get(url) or self.entries.get(url.split("#")[0])
+        return self.entries.get(har_key(url))
 
 
 class Guard:
@@ -114,6 +129,7 @@ class Guard:
         self.robots = None
         self.missing: list[str] = []          # offline: HAR에 없어서 abort한 URL(같은 사이트 문서/xhr만 셈)
         self.served = 0
+        self.blocked_submits: list[str] = []  # 평가: 사용자가 폼을 제출하려 해서 로컬로 막은 이동
         if self.mode == "live":
             if self.ledger.stop_reason:
                 raise PermissionError(f"{self.site}: 이미 정지된 사이트 ({self.ledger.stop_reason}) - 다시 시도하지 않음")
@@ -151,6 +167,11 @@ class Guard:
         """-> ("abort", why) | ("fulfill", (status, headers, body)) | ("pass", wait_s).
         standalone=True: 뒤에 다른 route가 없음(평가). non-GET과 미디어를 여기서 막는다. False: 빌더 route가 뒤에서 막음."""
         url, method, rtype = req.url, req.method, req.resource_type
+        if standalone and method != "GET" and rtype == "document" and _top(req):
+            # 폼 제출(POST 이동)은 사이트에 안 보내고 로컬 빈 페이지로 답한다(abort하면 chrome-error에서 탭이 죽음, 실측).
+            # 200으로 주는 이유: 라이브 정지 검사(403)에 안 걸리게. 평가에서는 blocked_submits로 센다
+            self.blocked_submits.append(url[:200])
+            return ("fulfill", (200, {"content-type": "text/html; charset=utf-8"}, BLOCKED_SUBMIT))
         if self.mode == "offline":
             if method != "GET":
                 return ("abort", "non-GET")

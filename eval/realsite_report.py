@@ -25,7 +25,7 @@ def load(dirs: list[str]) -> tuple[list[dict], dict]:
             continue
         j = json.loads(p.read_text(encoding="utf-8"))
         name = j["meta"].get("tag") or ",".join(j["meta"]["systems"])
-        metas[name] = j["meta"]
+        metas[f"{name} @ {','.join(j['meta'].get('sites') or [])}"] = j["meta"]
         for r in j["rows"]:
             rows.append({**r, "system": name if len(j["meta"]["systems"]) == 1 else r["system"]})
     return rows, metas
