@@ -10,7 +10,7 @@
    설계 상수(요청 5가지, seed 3개, 상위 5개, 날짜, 발표 시간 …)로 ALLOW에 적힌 것만 허용한다.
    구간 = 대본 템플릿 '## 1.' 이후 전체, README/docs 블록 템플릿 전체, main.tex의 '% numbers:check-begin' ~ '-end',
    slides/build.py의 결과 슬라이드 함수(RESULT_SLIDES) 안 문자열과 차트 값 목록.
-5. slides/midterm.pptx가 지금 numbers.json으로 빌드됐다(core.xml 설명의 sha256).
+5. slides/midterm.pptx(core.xml 설명)와 slides/deck/index.html(meta)이 지금 numbers.json으로 빌드됐다(sha256).
 새 숫자를 쓰려면 tools/make_numbers.py에 키를 더하고 자리표시로 쓴다. 설계 상수라면 ALLOW에 이유와 함께 더한다.
 """
 from __future__ import annotations
@@ -101,9 +101,9 @@ def _build_strings() -> list[tuple[str, str]]:
     return out
 
 
-def _chart_literals() -> list[str]:
-    """결과 슬라이드에서 bars(...)의 값 목록이나 add_series(...)에 숫자를 손으로 적은 곳."""
-    tree = ast.parse((ROOT / "slides" / "build.py").read_text(encoding="utf-8"))
+def _chart_literals(src: str | None = None) -> list[str]:
+    """결과 슬라이드에서 차트 값(bars/add_series 값 목록, hbars 행, line_chart 계열)에 숫자를 손으로 적은 곳."""
+    tree = ast.parse(src if src is not None else (ROOT / "slides" / "build.py").read_text(encoding="utf-8"))
     bad = []
     for fn in tree.body:
         if not (isinstance(fn, ast.FunctionDef) and fn.name in RESULT_SLIDES):
@@ -112,7 +112,9 @@ def _chart_literals() -> list[str]:
             if not isinstance(node, ast.Call):
                 continue
             name = getattr(node.func, "id", None) or getattr(node.func, "attr", None)
-            vals = node.args[6:7] if name == "bars" else node.args[1:2] if name == "add_series" else []
+            # 옛 python-pptx bars(slide, x, y, w, h, cats, vals, ...)/add_series(name, vals), 지금 HTML hbars(rows, ...)/line_chart(cats, series, ...)
+            vals = (node.args[6:7] if name == "bars" else node.args[1:2] if name in ("add_series", "line_chart")
+                    else node.args[0:1] if name == "hbars" else [])
             for v in vals:
                 for c in ast.walk(v):
                     if isinstance(c, ast.Constant) and isinstance(c.value, (int, float)) and not isinstance(c.value, bool):
@@ -189,12 +191,29 @@ def test_no_untraceable_numbers():
 
 
 def test_pptx_built_from_current_numbers():
-    """slides/midterm.pptx가 지금 numbers.json으로 빌드됐는지(build.py가 core.xml 설명에 sha256을 적음)."""
+    """slides/midterm.pptx가 지금 numbers.json으로 빌드됐는지(make_pptx.py가 core.xml 설명에 sha256을 적음)."""
     import hashlib
     import zipfile
     want = hashlib.sha256((ROOT / "results" / "numbers.json").read_bytes()).hexdigest()
     core = zipfile.ZipFile(ROOT / "slides" / "midterm.pptx").read("docProps/core.xml").decode("utf-8")
-    assert want in core, "midterm.pptx가 낡음: slides/.venv/bin/python slides/build.py 로 다시 빌드"
+    assert want in core, "midterm.pptx가 낡음: slides/build.py -> slides/export.py -> slides/make_pptx.py 로 다시 빌드"
+
+
+def test_deck_built_from_current_numbers():
+    """slides/deck/index.html이 지금 numbers.json으로 빌드됐는지(build.py가 meta에 sha256을 적음)."""
+    import hashlib
+    want = hashlib.sha256((ROOT / "results" / "numbers.json").read_bytes()).hexdigest()
+    deck = (ROOT / "slides" / "deck" / "index.html").read_text(encoding="utf-8")
+    assert f'name="numbers-sha256" content="{want}"' in deck, "slides/deck/index.html이 낡음: python slides/build.py 로 다시 빌드"
+
+
+def test_chart_checker_catches_literal():
+    """검사기 자체 확인: hbars/line_chart 값 자리에 손으로 적은 숫자는 잡히고, 지금 build.py에는 없다."""
+    src = ('def s12_rq1():\n    hbars([("S0", 22, "k-ink")], vmax=100)\n'
+           '    line_chart(["0%"], [("a", [52.4], "s-ink", None)], vmax=60, aria="x")\n')
+    hits = _chart_literals(src)
+    assert len(hits) == 2 and "22" in hits[0] and "52.4" in hits[1], hits
+    assert not _chart_literals()
 
 
 def test_checker_catches_hand_written_number():
