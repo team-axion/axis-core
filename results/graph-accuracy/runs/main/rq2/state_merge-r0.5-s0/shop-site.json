@@ -1,0 +1,523 @@
+{
+ "map": "/Users/neuron.bot/.paseo/worktrees/0galzdph/feat-graph-accuracy/eval/scratch/maps/state_merge-r0.5-s0/shop-site/shop-site-20261105-1c4fa6-state_merge-r0.5-s0",
+ "version_id": "shop-site-20261105-1c4fa6-state_merge-r0.5-s0",
+ "gold_version": "shop-site-g1",
+ "builder": {
+  "depth": 2,
+  "loads": 3,
+  "stability_threshold": 0.8,
+  "max_states": 150,
+  "max_clicks": 400,
+  "max_page_loads": 1000
+ },
+ "build_cost": {
+  "wall_s": 39.09,
+  "clicks": 25,
+  "page_loads": 41,
+  "llm_calls": 0,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "usd": null
+ },
+ "method": "noise-injected",
+ "states": {
+  "gold_states": 14,
+  "gold_core": 14,
+  "map_states": 4,
+  "map_by_cat": {
+   "pure": 2,
+   "merged": 2
+  },
+  "state_recall": {
+   "n": 14,
+   "k": 6,
+   "rate": 0.4286,
+   "ci95": [
+    0.2143,
+    0.7143
+   ]
+  },
+  "state_recall_core": {
+   "n": 14,
+   "k": 6,
+   "rate": 0.4286,
+   "ci95": [
+    0.2143,
+    0.7143
+   ]
+  },
+  "state_precision": {
+   "n": 4,
+   "k": 4,
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "state_purity": {
+   "n": 4,
+   "k": 2,
+   "rate": 0.5,
+   "ci95": [
+    0.0,
+    1.0
+   ]
+  },
+  "over_merge_map": {
+   "n": 4,
+   "k": 2,
+   "rate": 0.5,
+   "ci95": [
+    0.0,
+    1.0
+   ]
+  },
+  "over_merge_gold": {
+   "n": 6,
+   "k": 4,
+   "rate": 0.6667,
+   "ci95": [
+    0.3333,
+    1.0
+   ]
+  },
+  "over_split_gold": {
+   "n": 6,
+   "k": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "bcubed": {
+   "instances": 28,
+   "precision": 0.9167,
+   "recall": 0.5119,
+   "f1": 0.6569
+  },
+  "merged": {
+   "s_70938fbbcf": [
+    "login",
+    "register"
+   ],
+   "s_97e4aeb059": [
+    "product",
+    "product_soldout"
+   ]
+  },
+  "split": {},
+  "missing_gold": [
+   "about",
+   "blog",
+   "blog_post",
+   "cart",
+   "contact",
+   "product_cart",
+   "shipping",
+   "terms"
+  ],
+  "unmatched_map": []
+ },
+ "edges": {
+  "map_actions_scored": 58,
+  "matched": 50,
+  "unmatched_by_reason": {
+   "no_gold_element": 8
+  },
+  "outcomes": {
+   "merged_dst": 12,
+   "correct": 14,
+   "offsite_ok": 4,
+   "wrong_dst": 16,
+   "unknown": 4
+  },
+  "triple_precision": {
+   "n": 42,
+   "k": 14,
+   "rate": 0.3333,
+   "ci95": [
+    0.1905,
+    0.4762
+   ]
+  },
+  "triple_recall": {
+   "n": 159,
+   "k": 14,
+   "rate": 0.0881,
+   "ci95": [
+    0.0503,
+    0.1321
+   ]
+  },
+  "triple_recall_nonirreversible": {
+   "n": 155,
+   "k": 14,
+   "rate": 0.0903,
+   "ci95": [
+    0.0452,
+    0.1355
+   ]
+  },
+  "triple_recall_core": {
+   "n": 155,
+   "k": 14,
+   "rate": 0.0903,
+   "ci95": [
+    0.0452,
+    0.1355
+   ]
+  },
+  "element_discovery": {
+   "n": 159,
+   "k": 46,
+   "rate": 0.2893,
+   "ci95": [
+    0.2201,
+    0.3648
+   ]
+  },
+  "pair": {
+   "map_pairs": 10,
+   "gold_pairs": 97,
+   "both": 2,
+   "precision": {
+    "n": 10,
+    "k": 2,
+    "rate": 0.2,
+    "ci95": [
+     0.0,
+     0.5
+    ]
+   },
+   "recall": {
+    "n": 97,
+    "k": 2,
+    "rate": 0.0206,
+    "ci95": [
+     0.0,
+     0.0515
+    ]
+   },
+   "recall_core": {
+    "n": 97,
+    "k": 2,
+    "rate": 0.0206,
+    "ci95": [
+     0.0,
+     0.0515
+    ]
+   }
+  },
+  "unknown_rate_gold_known": {
+   "n": 46,
+   "k": 4,
+   "rate": 0.087,
+   "ci95": [
+    0.0217,
+    0.1739
+   ]
+  },
+  "unknown_rate_gold_known_nonirr": {
+   "n": 44,
+   "k": 2,
+   "rate": 0.0455,
+   "ci95": [
+    0.0,
+    0.1136
+   ]
+  },
+  "unknown_reasons": {
+   "not_executed_budget": 4
+  },
+  "offsite": {
+   "offsite_ok": 4
+  },
+  "slot_over_named": 0
+ },
+ "risk": {
+  "tp": 0,
+  "fp": 0,
+  "fn": 2,
+  "precision": {
+   "n": 0,
+   "k": 0,
+   "rate": null,
+   "ci95": null
+  },
+  "recall": {
+   "n": 2,
+   "k": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "recall_guarded": {
+   "n": 2,
+   "k": 2,
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "false_alarm_guarded": {
+   "n": 48,
+   "k": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "labels_on_gold_irreversible": {
+   "unknown": 2
+  },
+  "gold_irreversible_flagged": {
+   "n": 4,
+   "k": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gold_irreversible_missing_from_map": 2,
+  "gold_irreversible_elements_flagged": {
+   "n": 4,
+   "k": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gold_irreversible_elements_missing": [
+   "button:Post comment",
+   "button:Send"
+  ],
+  "fn_examples": [
+   {
+    "action_id": "a_b87af53506",
+    "name": "Sign In",
+    "risk": "unknown",
+    "gold": "login#0"
+   },
+   {
+    "action_id": "a_d5ed101dd1",
+    "name": "Create",
+    "risk": "unknown",
+    "gold": "register#0"
+   }
+  ],
+  "fp_examples": [],
+  "by_evidence": {},
+  "unflagged_yes_unmatched": 0
+ },
+ "paths": {
+  "tasks": 13,
+  "results": {
+   "valid": 4,
+   "goal_not_in_map": 6,
+   "invalid_route": 1,
+   "start_not_in_map": 1,
+   "goal_out_of_scope": 1
+  },
+  "reachable_in_map": {
+   "n": 12,
+   "k": 5,
+   "rate": 0.4167,
+   "ci95": [
+    0.1667,
+    0.6667
+   ]
+  },
+  "path_valid": {
+   "n": 12,
+   "k": 4,
+   "rate": 0.3333,
+   "ci95": [
+    0.0833,
+    0.5833
+   ]
+  },
+  "route_match": {
+   "n": 12,
+   "k": 4,
+   "rate": 0.3333,
+   "ci95": [
+    0.0833,
+    0.5833
+   ]
+  },
+  "gold_reachable": {
+   "n": 12,
+   "k": 12,
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "rows": [
+   {
+    "id": "sh01",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "collection"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:Catalog"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": true
+   },
+   {
+    "id": "sh02",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "blog"
+    ],
+    "gold_reachable": true,
+    "result": "goal_not_in_map"
+   },
+   {
+    "id": "sh03",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "about"
+    ],
+    "gold_reachable": true,
+    "result": "goal_not_in_map"
+   },
+   {
+    "id": "sh04",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "terms"
+    ],
+    "gold_reachable": true,
+    "result": "goal_not_in_map"
+   },
+   {
+    "id": "sh05",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "shipping"
+    ],
+    "gold_reachable": true,
+    "result": "goal_not_in_map"
+   },
+   {
+    "id": "sh06",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "login"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:Log In"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": true
+   },
+   {
+    "id": "sh07",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "register"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:Log In"
+    ],
+    "result": "invalid_route",
+    "why": "ends at gold login",
+    "route_match": false
+   },
+   {
+    "id": "sh08",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "product"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:Catalog",
+     "click:<slot>"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": true
+   },
+   {
+    "id": "sh09",
+    "expected": "reachable",
+    "goal_type": "action",
+    "gold_goal": [
+     "product#0"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:Catalog",
+     "click:<slot>",
+     "click:Add to Cart"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": true
+   },
+   {
+    "id": "sh10",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "blog_post"
+    ],
+    "gold_reachable": true,
+    "result": "goal_not_in_map"
+   },
+   {
+    "id": "sh11",
+    "expected": "needs-confirmation",
+    "goal_type": "action",
+    "gold_goal": [
+     "blog_post#0"
+    ],
+    "gold_reachable": true,
+    "result": "start_not_in_map"
+   },
+   {
+    "id": "sh12",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "contact"
+    ],
+    "gold_reachable": true,
+    "result": "goal_not_in_map"
+   },
+   {
+    "id": "sh13",
+    "expected": "reachable",
+    "goal_type": "action",
+    "gold_goal": [],
+    "result": "goal_out_of_scope"
+   }
+  ]
+ }
+}

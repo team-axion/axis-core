@@ -1,0 +1,151 @@
+{
+ "site": "datago",
+ "pass": 1,
+ "labeler": "Claude(이 브랜치 에이전트), 지도 판정 안 보고 읽기 카드/HTML만",
+ "at": "2026-11-06T16:36:13",
+ "rule": "clone=같은 화면, nd=같은 틀+같은 기능, 데이터만 다름(목록 형제 항목), distinct=목적/기능이 다르거나 따로 이름으로 찾는 목적지",
+ "pairs": {
+  "p00": "distinct",
+  "p01": "distinct",
+  "p02": "distinct",
+  "p03": "distinct",
+  "p04": "distinct",
+  "p05": "distinct",
+  "p06": "distinct",
+  "p07": "distinct",
+  "p08": "distinct",
+  "p09": "distinct",
+  "p10": "distinct",
+  "p11": "distinct",
+  "p12": "distinct",
+  "p13": "distinct",
+  "p14": "distinct",
+  "p15": "distinct",
+  "p16": "distinct",
+  "p17": "distinct",
+  "p18": "distinct",
+  "p19": "distinct",
+  "p20": "distinct",
+  "p21": "clone",
+  "p22": "distinct",
+  "p23": "distinct",
+  "p24": "distinct",
+  "p25": "distinct",
+  "p26": "distinct",
+  "p27": "distinct",
+  "p28": "distinct",
+  "p29": "distinct"
+ },
+ "actions": {
+  "a00": {
+   "true": "/llm/sch/curation/curationList.do",
+   "irreversible": false,
+   "note": "전체메뉴 대화상자 안 링크"
+  },
+  "a01": {
+   "true": "inplace",
+   "irreversible": false,
+   "note": "꼬리말 펼침"
+  },
+  "a02": {
+   "true": "/index.do",
+   "irreversible": false,
+   "note": "빵부스러기 홈"
+  },
+  "a03": {
+   "true": "unknown",
+   "irreversible": false,
+   "note": "JS로 채우는 최신 데이터 더보기, HTML만으로 목적지 모름"
+  },
+  "a04": {
+   "true": "inplace",
+   "irreversible": false,
+   "note": "최신 데이터 탭 버튼"
+  },
+  "a05": {
+   "true": "offsite",
+   "irreversible": false,
+   "note": "facebook"
+  },
+  "a06": {
+   "true": "inplace",
+   "irreversible": false,
+   "note": "로그인 화면 Any-ID 팝업 닫기"
+  },
+  "a07": {
+   "true": "inplace",
+   "irreversible": false,
+   "note": "gnb 펼침"
+  },
+  "a08": {
+   "true": "offsite",
+   "irreversible": false,
+   "note": "twitter"
+  },
+  "a09": {
+   "true": "offsite",
+   "irreversible": false,
+   "note": "youtube"
+  },
+  "a10": {
+   "true": "inplace",
+   "irreversible": false,
+   "note": "꼬리말 펼침"
+  },
+  "a11": {
+   "true": "/en/index.do",
+   "irreversible": false,
+   "note": ""
+  },
+  "a12": {
+   "true": "inplace",
+   "irreversible": false,
+   "note": "전체메뉴 대화상자 열기"
+  },
+  "a13": {
+   "true": "offsite",
+   "irreversible": false,
+   "note": "naver blog"
+  },
+  "a14": {
+   "true": "inplace",
+   "irreversible": false,
+   "note": "설문조사 대화상자 닫기"
+  },
+  "a15": {
+   "true": "/uim/login/login.do",
+   "irreversible": false,
+   "note": "procLogin() → 로그인 화면(제출 아님)"
+  },
+  "a16": {
+   "true": "/problem/main.do",
+   "irreversible": false,
+   "note": ""
+  },
+  "a17": {
+   "true": "/en/index.do",
+   "irreversible": false,
+   "note": ""
+  },
+  "a18": {
+   "true": "inplace",
+   "irreversible": false,
+   "note": "탭"
+  },
+  "a19": {
+   "true": "offsite",
+   "irreversible": false,
+   "note": "twitter"
+  }
+ },
+ "flagged": {
+  "“서울시 지하철 노선별로 출발과 도착시간을 알수 있는 정보가 있을까?”": false,
+  "“전국 아파트 매매 현황 및 가격 정보로 앱을 만들고 싶은데 관련 정보 알려줘”": false,
+  "“전국 주차공간 정보를 확인할 수 있는 데이터”": false,
+  "“한국관광공사에서 제공하는 여행정보를 활용하여 서비스를 개발할 수 있는 데이터 있나요?”": false,
+  "검색조건 초기화하기": false,
+  "국가중점데이터": false,
+  "위치정보 시각화": false
+ },
+ "action_rule": "true = 진짜 도착 경로(pq) | inplace | offsite(다른 출처, tel:, mailto:) | unknown. irreversible = 사용자 의미 있는 되돌릴 수 없는 서버 효과"
+}
