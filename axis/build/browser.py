@@ -67,11 +67,73 @@ EXTRAS_JS = """() => {
     if (ty === 'radio' && t === 'input') group = el.getAttribute('name') || null;
     else if (el.getAttribute && el.getAttribute('role') === 'radio') {
       const g = el.closest('[role=radiogroup]'); group = g ? (g.getAttribute('aria-label') || g.id || 'radiogroup') : null; }
-    return { form: f ? forms.indexOf(f) : -1, submit, group, hover: hoverHint(el) };
+    // v0.2: js = 링크인데 동작이 JS에 달린 표시(onclick 속성, target이 새 창/다른 프레임) → href 먼저(주소로 열기) 대상에서 뺌.
+    // consent = 쿠키/동의 배너 안(BANNER_JS가 표시) → 절대 안 누름
+    const tg = (el.getAttribute && (el.getAttribute('target') || '').toLowerCase()) || '';
+    const js = !!(el.hasAttribute && (el.hasAttribute('onclick') || (tg && tg !== '_self' && tg !== '_top')));
+    const consent = !!(el.closest && el.closest('[data-axis-consent]'));
+    return { form: f ? forms.indexOf(f) : -1, submit, group, hover: hoverHint(el), js, consent };
   });
   const fs = forms.map((f) => ({ method: (f.getAttribute('method') || 'get').toLowerCase(), action: Object.getOwnPropertyDescriptor(HTMLFormElement.prototype, 'action').get.call(f),
                                  search: f.getAttribute('role') === 'search' || !!f.querySelector('input[type=search]') }));
-  return { info, forms: fs };
+  // v0.2 관문(gate) 근거: 화면 DOM 사실만(값은 안 읽음). 보이는 비밀번호 칸(머리글/메뉴/바닥글/옆 칸 밖), 카드 autocomplete,
+  // 폼 action·iframe 주소(PG/SSO 호스트 판정용), 폼마다 보이는 칸 수/필수 칸 수/제출 버튼 이름
+  const vis = (e) => { if (!e.getClientRects().length) return false; const c = getComputedStyle(e); return c.visibility !== 'hidden' && c.display !== 'none'; };
+  const chrome = 'header,nav,footer,aside,[role=banner],[role=navigation],[role=contentinfo],[role=complementary]';
+  const fieldSel = 'input:not([type=hidden]):not([type=submit]):not([type=button]):not([type=image]):not([type=reset]),select,textarea';
+  const page = {
+    password: Array.from(document.querySelectorAll('input[type=password]')).filter((e) => vis(e) && !e.closest(chrome)).length,
+    cc: Array.from(document.querySelectorAll('input[autocomplete*="cc-"]')).filter(vis).map((e) => e.getAttribute('autocomplete')).slice(0, 3),
+    targets: [...fs.map((f) => f.action), ...Array.from(document.querySelectorAll('iframe[src]')).map((e) => e.src)].filter((u) => /^https?:/.test(u || '')).slice(0, 20),
+    forms: forms.map((f, k) => { const fl = Array.from(f.querySelectorAll(fieldSel)).filter(vis);
+      const b = f.querySelector('button:not([type=button]):not([type=reset]),input[type=submit],input[type=image]');
+      return { method: fs[k].method, search: fs[k].search, fields: fl.length, required: fl.filter((e) => e.required || e.getAttribute('aria-required') === 'true').length,
+               submit: b ? ((b.innerText || b.value || b.getAttribute('aria-label') || '') + '').trim().slice(0, 40) : '' }; }).slice(0, 10),
+  };
+  return { info, forms: fs, page };
+}"""
+# v0.2 쿠키/동의 배너 (BannerClick 식 결정 규칙, 클릭 0): 동의 단어가 있는 글자 → 위로 올라가며 position fixed/sticky 조상
+# 또는 id/class/aria-label이 cookie|consent류인 조상을 찾는다(글자 1,500자 이하, main을 품지 않음). 찾은 배너는 data-axis-consent로
+# 표시(빌더가 그 안 버튼을 안 누름). fixed/sticky면 화면을 가리는 배너라 CSS로 숨긴다(display:none, 요청/서버 상태 0).
+# 페이지 흐름 안의 배너(gov.uk 머리 배너)는 아무것도 안 가리니 숨기지 않고 표시만 한다.
+BANNER_JS = """(hide) => {
+  const WORDS = /cookie|쿠키|consent|gdpr|개인정보\\s*(?:수집|처리)[^.]{0,30}동의|이용\\s*동의/i;
+  const NAMEY = /cookie|consent|cmp|gdpr|onetrust|cookiebot|didomi|usercentrics|qc-cmp|cc-window|cc-banner/i;
+  const out = { detected: 0, fixed: 0, hidden: 0, texts: [] };
+  if (!document.body) return out;
+  const seen = new Set();
+  const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n = 0;
+  for (let t = tw.nextNode(); t && n < 400; t = tw.nextNode()) {
+    if (!WORDS.test(t.nodeValue || '')) continue;
+    n++;
+    let best = null, fixed = false;
+    for (let e = t.parentElement, d = 0; e && e !== document.body && d < 12; e = e.parentElement, d++) {
+      const cs = getComputedStyle(e), txt = (e.innerText || '').length;
+      // 배너가 아님: 너무 김, 본문/메뉴를 품음, 링크가 많음(sticky 머리글 안 'Cookies' 링크로 메뉴 전체를 숨기지 않게)
+      if (txt > 1500 || e.matches('header,nav,[role=banner],[role=navigation]') || e.querySelector('main,[role=main],nav,[role=navigation]')
+          || e.querySelectorAll('a[href]').length > 10) break;
+      const named = NAMEY.test((e.id || '') + ' ' + (typeof e.className === 'string' ? e.className : '') + ' ' + (e.getAttribute('aria-label') || ''));
+      if (cs.position === 'fixed' || cs.position === 'sticky') { best = e; fixed = true; }
+      else if (named && !fixed) best = e;
+    }
+    if (!best || seen.has(best)) continue;
+    seen.add(best);
+    if (best.hasAttribute('data-axis-consent')) continue;
+    best.setAttribute('data-axis-consent', fixed ? 'fixed' : 'inflow');
+    out.detected++;
+    out.texts.push(((best.innerText || '').replace(/\\s+/g, ' ').trim()).slice(0, 60));
+    if (fixed) out.fixed++;
+  }
+  if (hide && !document.getElementById('axis-consent-hide')) {
+    out.hidden = document.querySelectorAll('[data-axis-consent=fixed]').length;
+    if (out.hidden) {
+      const st = document.createElement('style'); st.id = 'axis-consent-hide';
+      st.textContent = '[data-axis-consent=fixed]{display:none !important}';
+      (document.head || document.documentElement).appendChild(st);
+    }
+  }
+  return out;
 }"""
 # 해석 결과에 실제로 고른 요소의 role/name/href를 붙인다 → 누르기 직전에 위험/출처/robots를 다시 검사
 PICKED = "r.el = r.index == null ? null : (({role, name, href}) => ({role, name, href: href || null}))(o.elements[r.index]); return r;"
@@ -104,10 +166,12 @@ class Tracker:
     popups: list = field(default_factory=list)      # 열렸다 닫힌 새 탭 URL
     dialogs: list = field(default_factory=list)     # (type, message) - 전부 dismiss
     main_status: int | None = None
+    main_retry_after: str | None = None             # v0.2: 최상위 문서 응답의 Retry-After (429/503 감속)
+    redirects: list = field(default_factory=list)   # v0.2: 이번 행동 중 문서 리다이렉트 hop URL (SSO 경계 판정)
 
     def reset(self):
         self.nonget, self.nonget_nav, self.nonget_other, self.offsite_nav, self.websockets = [], [], [], [], []
-        self.popups, self.dialogs, self.main_status = [], [], None
+        self.popups, self.dialogs, self.main_status, self.main_retry_after, self.redirects = [], [], None, None, []
 
 
 class Browser:
@@ -173,6 +237,7 @@ class Browser:
         """리다이렉트 hop은 route를 안 거친다(실측) → 여기서 센다. 다른 출처로 가는 hop은 막을 수 없어서 기록만."""
         if r.redirected_from is not None and r.resource_type == "document" and r.method == "GET":
             self.doc_requests += 1
+            self.t.redirects.append(r.url[:300])
             if self.origin and origin_of(r.url) != self.origin:
                 self.offsite_redirects.append(r.url[:200])
 
@@ -208,6 +273,7 @@ class Browser:
     def _on_response(self, resp):
         if resp.request.is_navigation_request() and resp.frame == self.page.main_frame:
             self.t.main_status = resp.status
+            self.t.main_retry_after = resp.headers.get("retry-after")
 
     async def _on_dialog(self, d):
         self.t.dialogs.append((d.type, d.message[:200]))
@@ -306,7 +372,7 @@ class Browser:
         return {"waited_ms": max_ms, "mutations": None, "timed_out": True}
 
     async def goto(self, url: str, quiet_ms: int, max_ms: int) -> int | None:
-        self.t.main_status = None
+        self.t.main_status, self.t.main_retry_after = None, None
         self.t.inflight.clear()
         self.page_loads += 1
         before = len(self.t.nonget)
@@ -324,6 +390,14 @@ class Browser:
         return resp.status if resp else self.t.main_status
 
     # ── 관측 ──
+    async def hide_banners(self, hide: bool) -> dict:
+        """쿠키/동의 배너 감지·표시(새로 찾은 것만 셈), hide=True면 가리는(fixed/sticky) 배너를 CSS로 숨김. 누르지 않는다.
+        결과 {detected, fixed, hidden, texts}."""
+        try:
+            return await self.call(BANNER_JS, hide) or {}
+        except Exception:  # noqa: BLE001 - 이동 중 컨텍스트 파괴 등: 이번 관측은 숨김 없이
+            return {}
+
     async def observe(self) -> tuple[dict, dict]:
         obs = await self.call(OBSERVER_JS, {"debug": True})
         extras = await self.call(EXTRAS_JS)

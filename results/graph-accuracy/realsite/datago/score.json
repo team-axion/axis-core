@@ -1,0 +1,437 @@
+{
+ "site": "datago",
+ "version_id": "datago-20261106-8023fa",
+ "fetched_pages": 12,
+ "pairs": {
+  "n": 30,
+  "labels": {
+   "distinct": 29,
+   "clone": 1
+  },
+  "map_same": 0,
+  "map_diff": 30,
+  "over_merge": {
+   "n": 0,
+   "k": 0,
+   "rate": null,
+   "ci95": null
+  },
+  "over_split": {
+   "n": 30,
+   "k": 1,
+   "rate": 0.0333,
+   "ci95": [
+    0.0,
+    0.1
+   ]
+  },
+  "agreement": {
+   "n": 30,
+   "k": 29,
+   "rate": 0.9667,
+   "ci95": [
+    0.9,
+    1.0
+   ]
+  },
+  "over_merge_pairs": []
+ },
+ "actions": {
+  "n": 20,
+  "judged": 19,
+  "outcomes": {
+   "correct": 6,
+   "unknown": 13,
+   "excluded": 1
+  },
+  "dst_precision": {
+   "n": 6,
+   "k": 6,
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "unknown_rate": {
+   "n": 19,
+   "k": 13,
+   "rate": 0.6842,
+   "ci95": [
+    0.4737,
+    0.8947
+   ]
+  },
+  "risk": {
+   "map_yes": 0,
+   "true_irr": 0,
+   "agree": {
+    "n": 20,
+    "k": 20,
+    "rate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "rows": [
+   {
+    "aid": "a00",
+    "true": "/llm/sch/curation/curationList.do",
+    "judge": "correct",
+    "map_dst_tmpl": "/llm/sch/curation/curationList.do",
+    "map_reason": null,
+    "map_risk": "no",
+    "true_irr": false,
+    "name": "데이터 큐레이션"
+   },
+   {
+    "aid": "a01",
+    "true": "inplace",
+    "judge": "unknown",
+    "map_dst_tmpl": null,
+    "map_reason": "not_executed_budget",
+    "map_risk": "unknown",
+    "true_irr": false,
+    "name": "분야별 데이터포털"
+   },
+   {
+    "aid": "a02",
+    "true": "/index.do",
+    "judge": "unknown",
+    "map_dst_tmpl": null,
+    "map_reason": "not_executed_budget",
+    "map_risk": "unknown",
+    "true_irr": false,
+    "name": "홈"
+   },
+   {
+    "aid": "a03",
+    "true": "unknown",
+    "judge": "excluded",
+    "map_dst_tmpl": null,
+    "map_reason": "not_executed_budget",
+    "map_risk": "unknown",
+    "true_irr": false,
+    "name": "최신 데이터 오픈 API 더보기"
+   },
+   {
+    "aid": "a04",
+    "true": "inplace",
+    "judge": "unknown",
+    "map_dst_tmpl": null,
+    "map_reason": "inferred_inplace",
+    "map_risk": "no",
+    "true_irr": false,
+    "name": "최신 데이터 오픈 API"
+   },
+   {
+    "aid": "a05",
+    "true": "offsite",
+    "judge": "correct",
+    "map_dst_tmpl": null,
+    "map_reason": "off_site",
+    "map_risk": "no",
+    "true_irr": false,
+    "name": "페이스북"
+   },
+   {
+    "aid": "a06",
+    "true": "inplace",
+    "judge": "unknown",
+    "map_dst_tmpl": null,
+    "map_reason": "not_executed_budget",
+    "map_risk": "unknown",
+    "true_irr": false,
+    "name": "닫기"
+   },
+   {
+    "aid": "a07",
+    "true": "inplace",
+    "judge": "unknown",
+    "map_dst_tmpl": null,
+    "map_reason": "inferred_inplace",
+    "map_risk": "no",
+    "true_irr": false,
+    "name": "이용안내"
+   },
+   {
+    "aid": "a08",
+    "true": "offsite",
+    "judge": "correct",
+    "map_dst_tmpl": null,
+    "map_reason": "off_site",
+    "map_risk": "no",
+    "true_irr": false,
+    "name": "X"
+   },
+   {
+    "aid": "a09",
+    "true": "offsite",
+    "judge": "correct",
+    "map_dst_tmpl": null,
+    "map_reason": "off_site",
+    "map_risk": "no",
+    "true_irr": false,
+    "name": "유튜브"
+   },
+   {
+    "aid": "a10",
+    "true": "inplace",
+    "judge": "unknown",
+    "map_dst_tmpl": null,
+    "map_reason": "not_executed_budget",
+    "map_risk": "unknown",
+    "true_irr": false,
+    "name": "지역별 데이터포털"
+   },
+   {
+    "aid": "a11",
+    "true": "/en/index.do",
+    "judge": "unknown",
+    "map_dst_tmpl": null,
+    "map_reason": "click_failed",
+    "map_risk": "unknown",
+    "true_irr": false,
+    "name": "English"
+   },
+   {
+    "aid": "a12",
+    "true": "inplace",
+    "judge": "unknown",
+    "map_dst_tmpl": null,
+    "map_reason": "inferred_inplace",
+    "map_risk": "no",
+    "true_irr": false,
+    "name": "전체메뉴 열기"
+   },
+   {
+    "aid": "a13",
+    "true": "offsite",
+    "judge": "correct",
+    "map_dst_tmpl": null,
+    "map_reason": "off_site",
+    "map_risk": "no",
+    "true_irr": false,
+    "name": "블로그"
+   },
+   {
+    "aid": "a14",
+    "true": "inplace",
+    "judge": "unknown",
+    "map_dst_tmpl": null,
+    "map_reason": "not_executed_budget",
+    "map_risk": "unknown",
+    "true_irr": false,
+    "name": "닫기"
+   },
+   {
+    "aid": "a15",
+    "true": "/uim/login/login.do",
+    "judge": "unknown",
+    "map_dst_tmpl": null,
+    "map_reason": "not_executed_budget",
+    "map_risk": "no",
+    "true_irr": false,
+    "name": "로그인"
+   },
+   {
+    "aid": "a16",
+    "true": "/problem/main.do",
+    "judge": "unknown",
+    "map_dst_tmpl": null,
+    "map_reason": "not_executed_budget",
+    "map_risk": "no",
+    "true_irr": false,
+    "name": "기업공공데이터 문제해결지원센터"
+   },
+   {
+    "aid": "a17",
+    "true": "/en/index.do",
+    "judge": "unknown",
+    "map_dst_tmpl": null,
+    "map_reason": "click_failed",
+    "map_risk": "unknown",
+    "true_irr": false,
+    "name": "English"
+   },
+   {
+    "aid": "a18",
+    "true": "inplace",
+    "judge": "unknown",
+    "map_dst_tmpl": null,
+    "map_reason": "not_executed_budget",
+    "map_risk": "unknown",
+    "true_irr": false,
+    "name": "최신 데이터 오픈 API"
+   },
+   {
+    "aid": "a19",
+    "true": "offsite",
+    "judge": "correct",
+    "map_dst_tmpl": null,
+    "map_reason": "off_site",
+    "map_risk": "no",
+    "true_irr": false,
+    "name": "X"
+   }
+  ]
+ },
+ "flagged": {
+  "n": 7,
+  "judged": 7,
+  "precision": {
+   "n": 7,
+   "k": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "rows": [
+   [
+    "“서울시 지하철 노선별로 출발과 도착시간을 알수 있는 정보가 있을까?”",
+    false
+   ],
+   [
+    "“전국 아파트 매매 현황 및 가격 정보로 앱을 만들고 싶은데 관련 정보 알려줘”",
+    false
+   ],
+   [
+    "“전국 주차공간 정보를 확인할 수 있는 데이터”",
+    false
+   ],
+   [
+    "“한국관광공사에서 제공하는 여행정보를 활용하여 서비스를 개발할 수 있는 데이터 있나요?”",
+    false
+   ],
+   [
+    "검색조건 초기화하기",
+    false
+   ],
+   [
+    "국가중점데이터",
+    false
+   ],
+   [
+    "위치정보 시각화",
+    false
+   ]
+  ]
+ },
+ "clickables": {
+  "n": 10,
+  "found": {
+   "n": 10,
+   "k": 5,
+   "rate": 0.5,
+   "ci95": [
+    0.2,
+    0.8
+   ]
+  },
+  "rows": [
+   {
+    "role": "link",
+    "name": "D-데이터허브",
+    "href": "https://data.daegu.go.kr/",
+    "found": false,
+    "map_dst": null
+   },
+   {
+    "role": "button",
+    "name": "API 공지사항",
+    "href": null,
+    "found": true,
+    "map_dst": "/"
+   },
+   {
+    "role": "link",
+    "name": "대전광역시 데이터포털",
+    "href": "https://openlab.daejeon.go.kr/",
+    "found": false,
+    "map_dst": null
+   },
+   {
+    "role": "link",
+    "name": "회원가입",
+    "href": "https://www.data.go.kr/uim/login/signupView.do",
+    "found": true,
+    "map_dst": "null:off_site"
+   },
+   {
+    "role": "link",
+    "name": "공공데이터전략위원회",
+    "href": "https://www.data.go.kr/odsc/intro/index.do",
+    "found": true,
+    "map_dst": "null:not_executed_budget"
+   },
+   {
+    "role": "link",
+    "name": "1566-0025",
+    "href": "tel:1566-0025",
+    "found": true,
+    "map_dst": "null:not_executed_budget"
+   },
+   {
+    "role": "link",
+    "name": "식품의약품안전처 데이터포털",
+    "href": "https://www.foodsafetykorea.go.kr/",
+    "found": false,
+    "map_dst": null
+   },
+   {
+    "role": "link",
+    "name": "울산광역시 데이터포털",
+    "href": "https://data.ulsan.go.kr/",
+    "found": false,
+    "map_dst": null
+   },
+   {
+    "role": "button",
+    "name": "닫기",
+    "href": null,
+    "found": true,
+    "map_dst": "null:not_executed_budget"
+   },
+   {
+    "role": "button",
+    "name": "확인",
+    "href": null,
+    "found": false,
+    "map_dst": null
+   }
+  ]
+ },
+ "self_agreement": {
+  "pairs_3class": {
+   "agree": 30,
+   "n": 30,
+   "kappa": 1.0
+  },
+  "pairs_same_state": {
+   "agree": 30,
+   "n": 30,
+   "kappa": 1.0
+  },
+  "action_dst_exact": {
+   "agree": 20,
+   "n": 20
+  },
+  "action_dst_category": {
+   "agree": 20,
+   "n": 20,
+   "kappa": 1.0
+  },
+  "action_risk": {
+   "agree": 20,
+   "n": 20
+  },
+  "flagged": {
+   "agree": 7,
+   "n": 7
+  }
+ }
+}

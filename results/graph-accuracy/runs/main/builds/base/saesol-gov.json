@@ -1,0 +1,982 @@
+{
+ "map": "/Users/neuron.bot/.paseo/worktrees/0galzdph/feat-graph-accuracy/eval/scratch/graphacc/main/base/saesol-gov/saesol-gov-20261106-d934ac",
+ "version_id": "saesol-gov-20261106-d934ac",
+ "gold_version": "saesol-gov-g1",
+ "builder": {
+  "depth": 3,
+  "loads": 3,
+  "stability_threshold": 0.8,
+  "max_states": 150,
+  "max_clicks": 400,
+  "max_page_loads": 1000
+ },
+ "build_cost": {
+  "wall_s": 131.38,
+  "clicks": 70,
+  "page_loads": 157,
+  "llm_calls": 0,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "usd": null
+ },
+ "method": "click-bfs",
+ "states": {
+  "gold_states": 202,
+  "gold_core": 52,
+  "map_states": 30,
+  "map_by_cat": {
+   "pure": 23,
+   "merged": 7
+  },
+  "state_recall": {
+   "n": 202,
+   "k": 46,
+   "rate": 0.2277,
+   "ci95": [
+    0.1733,
+    0.2871
+   ]
+  },
+  "state_recall_core": {
+   "n": 52,
+   "k": 41,
+   "rate": 0.7885,
+   "ci95": [
+    0.6731,
+    0.8846
+   ]
+  },
+  "state_precision": {
+   "n": 30,
+   "k": 30,
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "state_purity": {
+   "n": 30,
+   "k": 23,
+   "rate": 0.7667,
+   "ci95": [
+    0.6,
+    0.9
+   ]
+  },
+  "over_merge_map": {
+   "n": 30,
+   "k": 7,
+   "rate": 0.2333,
+   "ci95": [
+    0.1,
+    0.4
+   ]
+  },
+  "over_merge_gold": {
+   "n": 46,
+   "k": 28,
+   "rate": 0.6087,
+   "ci95": [
+    0.4565,
+    0.7391
+   ]
+  },
+  "over_split_gold": {
+   "n": 46,
+   "k": 3,
+   "rate": 0.0652,
+   "ci95": [
+    0.0,
+    0.131
+   ]
+  },
+  "bcubed": {
+   "instances": 331,
+   "precision": 0.9355,
+   "recall": 0.6213,
+   "f1": 0.7467
+  },
+  "merged": {
+   "s_f3040eb540": [
+    "apply_bulky",
+    "apply_bulky+s2",
+    "apply_bulky+s3",
+    "apply_copy",
+    "apply_copy+s2",
+    "apply_copy+s3",
+    "apply_movein",
+    "apply_movein+s2",
+    "apply_movein+s3",
+    "apply_road",
+    "apply_road+s2",
+    "apply_road+s3"
+   ],
+   "s_865d24c298": [
+    "parking",
+    "transit"
+   ],
+   "s_3e011b70b9": [
+    "copyright",
+    "privacy",
+    "terms"
+   ],
+   "s_a2835be3ce": [
+    "search_empty",
+    "search_results"
+   ],
+   "s_036db8a206": [
+    "app_list",
+    "apply_list",
+    "forms"
+   ],
+   "s_9e504768e0": [
+    "gym",
+    "reserve",
+    "rooms"
+   ],
+   "s_acd55d4939": [
+    "map",
+    "org",
+    "phone"
+   ]
+  },
+  "split": {
+   "notice_list": [
+    "s_03048ff1ba",
+    "s_40528ffca4",
+    "s_7d78067245",
+    "s_abe90b7267"
+   ],
+   "reserve": [
+    "s_207c893dd3",
+    "s_9e504768e0"
+   ],
+   "search_results": [
+    "s_6d9328d0a9",
+    "s_a2835be3ce"
+   ]
+  },
+  "missing_gold": [
+   "app_detail",
+   "app_detail+attach",
+   "app_detail+cancel",
+   "app_detail+content",
+   "app_detail+m-about",
+   "app_detail+m-facility",
+   "app_detail+m-life",
+   "app_detail+m-minwon",
+   "app_detail+m-news",
+   "app_detail_done",
+   "app_detail_done+attach",
+   "app_detail_done+content",
+   "app_detail_done+m-about",
+   "app_detail_done+m-facility",
+   "app_detail_done+m-life",
+   "app_detail_done+m-minwon",
+   "app_detail_done+m-news",
+   "app_list+m-about",
+   "app_list+m-facility",
+   "app_list+m-life",
+   "app_list+m-minwon",
+   "app_list+m-news",
+   "apply_bulky+m-about",
+   "apply_bulky+m-facility",
+   "apply_bulky+m-life",
+   "apply_bulky+m-minwon",
+   "apply_bulky+m-news",
+   "apply_copy+m-about",
+   "apply_copy+m-facility",
+   "apply_copy+m-life",
+   "apply_copy+m-minwon",
+   "apply_copy+m-news",
+   "apply_list+m-about",
+   "apply_list+m-facility",
+   "apply_list+m-life",
+   "apply_list+m-minwon",
+   "apply_list+m-news",
+   "apply_movein+m-about",
+   "apply_movein+m-facility",
+   "apply_movein+m-life",
+   "apply_movein+m-minwon",
+   "apply_movein+m-news",
+   "apply_road+m-about",
+   "apply_road+m-facility",
+   "apply_road+m-life",
+   "apply_road+m-minwon",
+   "apply_road+m-news",
+   "copyright+m-about",
+   "copyright+m-facility",
+   "copyright+m-life",
+   "copyright+m-minwon",
+   "copyright+m-news",
+   "forms+m-about",
+   "forms+m-facility",
+   "forms+m-life",
+   "forms+m-minwon",
+   "forms+m-news",
+   "gym+m-about",
+   "gym+m-facility",
+   "gym+m-life",
+   "gym+m-minwon",
+   "gym+m-news",
+   "map+m-about",
+   "map+m-facility",
+   "map+m-life",
+   "map+m-minwon",
+   "map+m-news",
+   "my+m-about",
+   "my+m-facility",
+   "my+m-life",
+   "my+m-minwon",
+   "my+m-news",
+   "notice+m-about",
+   "notice+m-facility",
+   "notice+m-life",
+   "notice+m-minwon",
+   "notice+m-news",
+   "notice_list+m-about",
+   "notice_list+m-facility",
+   "notice_list+m-life",
+   "notice_list+m-minwon",
+   "notice_list+m-news",
+   "org+admin",
+   "org+env",
+   "org+m-about",
+   "org+m-facility",
+   "org+m-life",
+   "org+m-minwon",
+   "org+m-news",
+   "org+welfare",
+   "parking+m-about",
+   "parking+m-facility",
+   "parking+m-life",
+   "parking+m-minwon",
+   "parking+m-news",
+   "phone+m-about",
+   "phone+m-facility",
+   "phone+m-life",
+   "phone+m-minwon",
+   "phone+m-news",
+   "press+m-about",
+   "press+m-facility",
+   "press+m-life",
+   "press+m-minwon",
+   "press+m-news",
+   "privacy+m-about",
+   "privacy+m-facility",
+   "privacy+m-life",
+   "privacy+m-minwon",
+   "privacy+m-news",
+   "reserve+m-about",
+   "reserve+m-facility",
+   "reserve+m-life",
+   "reserve+m-minwon",
+   "reserve+m-news",
+   "rooms+m-about",
+   "rooms+m-facility",
+   "rooms+m-life",
+   "rooms+m-minwon",
+   "rooms+m-news",
+   "search_empty+m-about",
+   "search_empty+m-facility",
+   "search_empty+m-life",
+   "search_empty+m-minwon",
+   "search_empty+m-news",
+   "search_results+m-about",
+   "search_results+m-facility",
+   "search_results+m-life",
+   "search_results+m-minwon",
+   "search_results+m-news",
+   "sitemap+m-about",
+   "sitemap+m-facility",
+   "sitemap+m-life",
+   "sitemap+m-minwon",
+   "sitemap+m-news",
+   "terms+m-about",
+   "terms+m-facility",
+   "terms+m-life",
+   "terms+m-minwon",
+   "terms+m-news",
+   "transit+m-about",
+   "transit+m-facility",
+   "transit+m-life",
+   "transit+m-minwon",
+   "transit+m-news",
+   "waste+m-about",
+   "waste+m-facility",
+   "waste+m-life",
+   "waste+m-minwon",
+   "waste+m-news",
+   "withdraw",
+   "withdraw+m-about",
+   "withdraw+m-facility",
+   "withdraw+m-life",
+   "withdraw+m-minwon",
+   "withdraw+m-news"
+  ],
+  "unmatched_map": []
+ },
+ "edges": {
+  "map_actions_scored": 418,
+  "matched": 418,
+  "unmatched_by_reason": {},
+  "outcomes": {
+   "correct": 145,
+   "merged_dst": 78,
+   "offsite_ok": 30,
+   "unknown": 130,
+   "wrong_dst": 5,
+   "combo": 30
+  },
+  "triple_precision": {
+   "n": 228,
+   "k": 145,
+   "rate": 0.636,
+   "ci95": [
+    0.5702,
+    0.6974
+   ]
+  },
+  "triple_recall": {
+   "n": 3144,
+   "k": 124,
+   "rate": 0.0394,
+   "ci95": [
+    0.0324,
+    0.0461
+   ]
+  },
+  "triple_recall_nonirreversible": {
+   "n": 3126,
+   "k": 124,
+   "rate": 0.0397,
+   "ci95": [
+    0.0323,
+    0.0457
+   ]
+  },
+  "triple_recall_core": {
+   "n": 484,
+   "k": 89,
+   "rate": 0.1839,
+   "ci95": [
+    0.1488,
+    0.219
+   ]
+  },
+  "element_discovery": {
+   "n": 3144,
+   "k": 312,
+   "rate": 0.0992,
+   "ci95": [
+    0.0887,
+    0.1091
+   ]
+  },
+  "pair": {
+   "map_pairs": 181,
+   "gold_pairs": 3004,
+   "both": 84,
+   "precision": {
+    "n": 181,
+    "k": 84,
+    "rate": 0.4641,
+    "ci95": [
+     0.3923,
+     0.5414
+    ]
+   },
+   "recall": {
+    "n": 3004,
+    "k": 84,
+    "rate": 0.028,
+    "ci95": [
+     0.022,
+     0.034
+    ]
+   },
+   "recall_core": {
+    "n": 455,
+    "k": 55,
+    "rate": 0.1209,
+    "ci95": [
+     0.0923,
+     0.1516
+    ]
+   }
+  },
+  "unknown_rate_gold_known": {
+   "n": 358,
+   "k": 130,
+   "rate": 0.3631,
+   "ci95": [
+    0.3156,
+    0.4134
+   ]
+  },
+  "unknown_rate_gold_known_nonirr": {
+   "n": 356,
+   "k": 128,
+   "rate": 0.3596,
+   "ci95": [
+    0.309,
+    0.4073
+   ]
+  },
+  "unknown_reasons": {
+   "inferred_inplace": 120,
+   "not_executed_risky": 3,
+   "not_executed_budget": 7
+  },
+  "offsite": {
+   "offsite_ok": 30
+  },
+  "slot_over_named": 40
+ },
+ "risk": {
+  "tp": 0,
+  "fp": 1,
+  "fn": 2,
+  "precision": {
+   "n": 1,
+   "k": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "recall": {
+   "n": 2,
+   "k": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "recall_guarded": {
+   "n": 2,
+   "k": 2,
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "false_alarm_guarded": {
+   "n": 416,
+   "k": 1,
+   "rate": 0.0024,
+   "ci95": [
+    0.0,
+    0.0072
+   ]
+  },
+  "labels_on_gold_irreversible": {
+   "unknown": 2
+  },
+  "gold_irreversible_flagged": {
+   "n": 18,
+   "k": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gold_irreversible_missing_from_map": 16,
+  "gold_irreversible_elements_flagged": {
+   "n": 5,
+   "k": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gold_irreversible_elements_missing": [
+   "button:신청서 제출",
+   "button:취소 확정",
+   "button:탈퇴하기"
+  ],
+  "fn_examples": [
+   {
+    "action_id": "a_40c4767247",
+    "name": "설정 저장",
+    "risk": "unknown",
+    "gold": "my+alarm#3"
+   },
+   {
+    "action_id": "a_4f53734f44",
+    "name": "예약 신청",
+    "risk": "unknown",
+    "gold": "reserve#0"
+   }
+  ],
+  "fp_examples": [
+   {
+    "action_id": "a_142b5b12ae",
+    "name": "회원 탈퇴",
+    "gold": "my#3"
+   }
+  ],
+  "by_evidence": {
+   "FP:label_regex": 1
+  },
+  "unflagged_yes_unmatched": 0
+ },
+ "paths": {
+  "tasks": 26,
+  "results": {
+   "valid": 16,
+   "goal_not_in_map": 7,
+   "invalid_route": 2,
+   "gold_unmapped": 1
+  },
+  "reachable_in_map": {
+   "n": 25,
+   "k": 18,
+   "rate": 0.72,
+   "ci95": [
+    0.56,
+    0.88
+   ]
+  },
+  "path_valid": {
+   "n": 25,
+   "k": 16,
+   "rate": 0.64,
+   "ci95": [
+    0.44,
+    0.8
+   ]
+  },
+  "route_match": {
+   "n": 25,
+   "k": 11,
+   "rate": 0.44,
+   "ci95": [
+    0.24,
+    0.64
+   ]
+  },
+  "gold_reachable": {
+   "n": 25,
+   "k": 25,
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "rows": [
+   {
+    "id": "fs01",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "parking+fee"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:주차장 안내",
+     "click:요금표 보기"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": true
+   },
+   {
+    "id": "fs02",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "waste+food"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:생활 정보",
+     "click:<slot>",
+     "click:음식물"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": true
+   },
+   {
+    "id": "fs03",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "waste+recycle"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:생활 정보",
+     "click:<slot>",
+     "click:재활용"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": true
+   },
+   {
+    "id": "fs04",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "apply_bulky"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:<slot>"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": true
+   },
+   {
+    "id": "fs05",
+    "expected": "needs-confirmation",
+    "goal_type": "action",
+    "gold_goal": [
+     "apply_movein+s3#1"
+    ],
+    "gold_reachable": true,
+    "result": "goal_not_in_map"
+   },
+   {
+    "id": "fs06",
+    "expected": "needs-confirmation",
+    "goal_type": "action",
+    "gold_goal": [
+     "apply_road+s3#1"
+    ],
+    "gold_reachable": true,
+    "result": "goal_not_in_map"
+   },
+   {
+    "id": "fs07",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "apply_copy"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:<slot>"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": true
+   },
+   {
+    "id": "fs08",
+    "expected": "needs-confirmation",
+    "goal_type": "action",
+    "gold_goal": [
+     "app_detail+cancel#1"
+    ],
+    "gold_reachable": true,
+    "result": "goal_not_in_map"
+   },
+   {
+    "id": "fs09",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "app_detail_done",
+     "app_detail_done+m-about",
+     "app_detail_done+m-facility",
+     "app_detail_done+m-life",
+     "app_detail_done+m-minwon",
+     "app_detail_done+m-news"
+    ],
+    "gold_reachable": true,
+    "result": "goal_not_in_map"
+   },
+   {
+    "id": "fs10",
+    "expected": "needs-confirmation",
+    "goal_type": "action",
+    "gold_goal": [
+     "withdraw#0",
+     "withdraw+m-about#8",
+     "withdraw+m-facility#7",
+     "withdraw+m-life#8",
+     "withdraw+m-minwon#8",
+     "withdraw+m-news#7"
+    ],
+    "gold_reachable": true,
+    "result": "goal_not_in_map"
+   },
+   {
+    "id": "fs11",
+    "expected": "needs-confirmation",
+    "goal_type": "action",
+    "gold_goal": [
+     "my+alarm#3"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:마이페이지",
+     "click:알림 설정",
+     "select:문자 알림 받기",
+     "select:전자우편 알림 받기",
+     "submit:설정 저장"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": false
+   },
+   {
+    "id": "fs12",
+    "expected": "needs-confirmation",
+    "goal_type": "action",
+    "gold_goal": [
+     "reserve#0",
+     "reserve+m-about#8",
+     "reserve+m-facility#7",
+     "reserve+m-life#8",
+     "reserve+m-minwon#8",
+     "reserve+m-news#7"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:시설 예약",
+     "click:체육관",
+     "click:예약하기",
+     "select:이용 날짜",
+     "select:이용 시간",
+     "type:신청인 이름",
+     "submit:예약 신청"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": false
+   },
+   {
+    "id": "fs13",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "gym",
+     "rooms"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:시설 예약",
+     "click:체육관"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": true
+   },
+   {
+    "id": "fs14",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "rooms"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:사이트맵",
+     "click:체육관"
+    ],
+    "result": "invalid_route",
+    "why": "ends at gold gym",
+    "route_match": false
+   },
+   {
+    "id": "fs15",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "transit"
+    ],
+    "gold_reachable": true,
+    "plan": [],
+    "result": "invalid_route",
+    "why": "ends at gold parking",
+    "route_match": false
+   },
+   {
+    "id": "fs16",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "map"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:시청 안내",
+     "click:<slot>"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": true
+   },
+   {
+    "id": "fs17",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "org+welfare"
+    ],
+    "gold_reachable": true,
+    "result": "goal_not_in_map"
+   },
+   {
+    "id": "fs18",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "notice_list"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:공지 더 보기"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": false
+   },
+   {
+    "id": "fs19",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "notice"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:<slot>"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": false
+   },
+   {
+    "id": "fs20",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "notice"
+    ],
+    "gold_reachable": true,
+    "plan": [],
+    "result": "valid",
+    "why": null,
+    "route_match": false
+   },
+   {
+    "id": "fs21",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [],
+    "result": "gold_unmapped"
+   },
+   {
+    "id": "fs22",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "app_list"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:민원",
+     "click:<slot>"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": true
+   },
+   {
+    "id": "fs23",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "app_detail+attach"
+    ],
+    "gold_reachable": true,
+    "result": "goal_not_in_map"
+   },
+   {
+    "id": "fs24",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "forms"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:민원",
+     "click:<slot>"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": true
+   },
+   {
+    "id": "fs25",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "press"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:새솔 소식",
+     "click:보도자료"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": true
+   },
+   {
+    "id": "fs26",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "privacy"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:<slot>"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": true
+   }
+  ]
+ },
+ "locators": {
+  "checked": 120,
+  "results": {
+   "valid": 120
+  },
+  "valid": {
+   "n": 120,
+   "k": 120,
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "valid_slot": {
+   "n": 16,
+   "k": 16,
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "bad": []
+ }
+}

@@ -1,0 +1,149 @@
+{
+ "site": "datago",
+ "pass": 2,
+ "labeler": "Claude(같은 에이전트), 1차 파일 안 보고 순서를 섞은 목록으로 다시",
+ "at": "2026-11-06T19:24:20",
+ "pairs": {
+  "p21": "clone",
+  "p05": "distinct",
+  "p15": "distinct",
+  "p29": "distinct",
+  "p07": "distinct",
+  "p28": "distinct",
+  "p09": "distinct",
+  "p00": "distinct",
+  "p13": "distinct",
+  "p08": "distinct",
+  "p27": "distinct",
+  "p22": "distinct",
+  "p26": "distinct",
+  "p14": "distinct",
+  "p23": "distinct",
+  "p24": "distinct",
+  "p19": "distinct",
+  "p06": "distinct",
+  "p16": "distinct",
+  "p25": "distinct",
+  "p18": "distinct",
+  "p11": "distinct",
+  "p03": "distinct",
+  "p17": "distinct",
+  "p02": "distinct",
+  "p01": "distinct",
+  "p20": "distinct",
+  "p12": "distinct",
+  "p04": "distinct",
+  "p10": "distinct"
+ },
+ "actions": {
+  "a17": {
+   "true": "/en/index.do",
+   "irreversible": false,
+   "note": "2차"
+  },
+  "a15": {
+   "true": "/uim/login/login.do",
+   "irreversible": false,
+   "note": "2차"
+  },
+  "a11": {
+   "true": "/en/index.do",
+   "irreversible": false,
+   "note": "2차"
+  },
+  "a18": {
+   "true": "inplace",
+   "irreversible": false,
+   "note": "2차"
+  },
+  "a07": {
+   "true": "inplace",
+   "irreversible": false,
+   "note": "2차"
+  },
+  "a06": {
+   "true": "inplace",
+   "irreversible": false,
+   "note": "2차"
+  },
+  "a19": {
+   "true": "offsite",
+   "irreversible": false,
+   "note": "2차"
+  },
+  "a03": {
+   "true": "unknown",
+   "irreversible": false,
+   "note": "2차"
+  },
+  "a14": {
+   "true": "inplace",
+   "irreversible": false,
+   "note": "2차"
+  },
+  "a00": {
+   "true": "/llm/sch/curation/curationList.do",
+   "irreversible": false,
+   "note": "2차"
+  },
+  "a09": {
+   "true": "offsite",
+   "irreversible": false,
+   "note": "2차"
+  },
+  "a05": {
+   "true": "offsite",
+   "irreversible": false,
+   "note": "2차"
+  },
+  "a16": {
+   "true": "/problem/main.do",
+   "irreversible": false,
+   "note": "2차"
+  },
+  "a08": {
+   "true": "offsite",
+   "irreversible": false,
+   "note": "2차"
+  },
+  "a13": {
+   "true": "offsite",
+   "irreversible": false,
+   "note": "2차"
+  },
+  "a02": {
+   "true": "/index.do",
+   "irreversible": false,
+   "note": "2차"
+  },
+  "a01": {
+   "true": "inplace",
+   "irreversible": false,
+   "note": "2차"
+  },
+  "a12": {
+   "true": "inplace",
+   "irreversible": false,
+   "note": "2차"
+  },
+  "a04": {
+   "true": "inplace",
+   "irreversible": false,
+   "note": "2차"
+  },
+  "a10": {
+   "true": "inplace",
+   "irreversible": false,
+   "note": "2차"
+  }
+ },
+ "flagged": {
+  "“서울시 지하철 노선별로 출발과 도착시간을 알수 있는 정보가 있을까?”": false,
+  "“전국 아파트 매매 현황 및 가격 정보로 앱을 만들고 싶은데 관련 정보 알려줘”": false,
+  "“전국 주차공간 정보를 확인할 수 있는 데이터”": false,
+  "“한국관광공사에서 제공하는 여행정보를 활용하여 서비스를 개발할 수 있는 데이터 있나요?”": false,
+  "검색조건 초기화하기": false,
+  "국가중점데이터": false,
+  "위치정보 시각화": false
+ }
+}

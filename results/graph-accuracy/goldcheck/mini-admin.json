@@ -1,0 +1,2554 @@
+{
+ "site": "mini-admin",
+ "gold_version": "mini-admin-g1",
+ "counts": {
+  "ok": 298,
+  "ok_exists": 20
+ },
+ "rows": [
+  {
+   "what": "state",
+   "id": "about",
+   "result": "ok",
+   "why": "at /about ui={'overlays': [], 'expanded': [], 'selected': [], 'current': []} -> ['about']"
+  },
+  {
+   "what": "state",
+   "id": "about+acct",
+   "result": "ok",
+   "why": "at /about ui={'overlays': ['menu:Account'], 'expanded': ['button:Account'], 'selected': [], 'current': []} -> ['about+acct']"
+  },
+  {
+   "what": "state",
+   "id": "dashboard",
+   "result": "ok",
+   "why": "at / ui={'overlays': [], 'expanded': [], 'selected': ['tab:Overview'], 'current': []} -> ['dashboard']"
+  },
+  {
+   "what": "state",
+   "id": "dashboard+acct",
+   "result": "ok",
+   "why": "at / ui={'overlays': ['menu:Account'], 'expanded': ['button:Account'], 'selected': ['tab:Overview'], 'current': []} -> ['dashboard+acct']"
+  },
+  {
+   "what": "state",
+   "id": "dashboard+activity",
+   "result": "ok",
+   "why": "at / ui={'overlays': [], 'expanded': [], 'selected': ['tab:Activity'], 'current': []} -> ['dashboard+activity']"
+  },
+  {
+   "what": "state",
+   "id": "dashboard+filters",
+   "result": "ok",
+   "why": "at / ui={'overlays': ['dialog:Filters'], 'expanded': [], 'selected': ['tab:Overview'], 'current': []} -> ['dashboard+filters']"
+  },
+  {
+   "what": "state",
+   "id": "help",
+   "result": "ok",
+   "why": "at /help ui={'overlays': [], 'expanded': [], 'selected': [], 'current': []} -> ['help']"
+  },
+  {
+   "what": "state",
+   "id": "help+acct",
+   "result": "ok",
+   "why": "at /help ui={'overlays': ['menu:Account'], 'expanded': ['button:Account'], 'selected': [], 'current': []} -> ['help+acct']"
+  },
+  {
+   "what": "state",
+   "id": "order",
+   "result": "ok",
+   "why": "at /orders/1001 ui={'overlays': [], 'expanded': [], 'selected': [], 'current': []} -> ['order']"
+  },
+  {
+   "what": "state",
+   "id": "order+acct",
+   "result": "ok",
+   "why": "at /orders/1001 ui={'overlays': ['menu:Account'], 'expanded': ['button:Account'], 'selected': [], 'current': []} -> ['order+acct']"
+  },
+  {
+   "what": "state",
+   "id": "orders",
+   "result": "ok",
+   "why": "at /orders ui={'overlays': [], 'expanded': [], 'selected': [], 'current': []} -> ['orders']"
+  },
+  {
+   "what": "state",
+   "id": "orders+acct",
+   "result": "ok",
+   "why": "at /orders ui={'overlays': ['menu:Account'], 'expanded': ['button:Account'], 'selected': [], 'current': []} -> ['orders+acct']"
+  },
+  {
+   "what": "state",
+   "id": "profile",
+   "result": "ok",
+   "why": "at /profile ui={'overlays': [], 'expanded': [], 'selected': [], 'current': []} -> ['profile']"
+  },
+  {
+   "what": "state",
+   "id": "profile+acct",
+   "result": "ok",
+   "why": "at /profile ui={'overlays': ['menu:Account'], 'expanded': ['button:Account'], 'selected': [], 'current': []} -> ['profile+acct']"
+  },
+  {
+   "what": "state",
+   "id": "search",
+   "result": "ok",
+   "why": "at /search ui={'overlays': [], 'expanded': [], 'selected': [], 'current': []} -> ['search']"
+  },
+  {
+   "what": "state",
+   "id": "search+acct",
+   "result": "ok",
+   "why": "at /search ui={'overlays': ['menu:Account'], 'expanded': ['button:Account'], 'selected': [], 'current': []} -> ['search+acct']"
+  },
+  {
+   "what": "state",
+   "id": "search_results",
+   "result": "ok",
+   "why": "at /search?q=widget ui={'overlays': [], 'expanded': [], 'selected': [], 'current': []} -> ['search_results']"
+  },
+  {
+   "what": "state",
+   "id": "search_results+acct",
+   "result": "ok",
+   "why": "at /search?q=widget ui={'overlays': ['menu:Account'], 'expanded': ['button:Account'], 'selected': [], 'current': []} -> ['search_results+acct']"
+  },
+  {
+   "what": "state",
+   "id": "settings",
+   "result": "ok",
+   "why": "at /settings ui={'overlays': [], 'expanded': [], 'selected': [], 'current': []} -> ['settings']"
+  },
+  {
+   "what": "state",
+   "id": "settings+acct",
+   "result": "ok",
+   "why": "at /settings ui={'overlays': ['menu:Account'], 'expanded': ['button:Account'], 'selected': [], 'current': []} -> ['settings+acct']"
+  },
+  {
+   "what": "state",
+   "id": "status",
+   "result": "ok",
+   "why": "at /status ui={'overlays': [], 'expanded': [], 'selected': [], 'current': []} -> ['status']"
+  },
+  {
+   "what": "state",
+   "id": "status+acct",
+   "result": "ok",
+   "why": "at /status ui={'overlays': ['menu:Account'], 'expanded': ['button:Account'], 'selected': [], 'current': []} -> ['status+acct']"
+  },
+  {
+   "what": "transition",
+   "id": "about#0",
+   "role": "button",
+   "name": "Account",
+   "dst": "about+acct",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "about#1",
+   "role": "link",
+   "name": "Mini Admin",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "about#2",
+   "role": "link",
+   "name": "Dashboard",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "about#3",
+   "role": "link",
+   "name": "Orders",
+   "dst": "orders",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "about#4",
+   "role": "link",
+   "name": "Search",
+   "dst": "search",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "about#5",
+   "role": "link",
+   "name": "Settings",
+   "dst": "settings",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "about#6",
+   "role": "link",
+   "name": "Help",
+   "dst": "help",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "about#7",
+   "role": "button",
+   "name": "Search",
+   "dst": "search_results",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "about#8",
+   "role": "link",
+   "name": "About",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "about#9",
+   "role": "link",
+   "name": "Docs",
+   "dst": "@offsite",
+   "result": "ok",
+   "why": "https://example.org/docs"
+  },
+  {
+   "what": "transition",
+   "id": "about#10",
+   "role": "link",
+   "name": "Status page",
+   "dst": "status",
+   "result": "ok",
+   "why": "http://127.0.0.1:60597/status"
+  },
+  {
+   "what": "transition",
+   "id": "about+acct#0",
+   "role": "button",
+   "name": "Account",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "about+acct#1",
+   "role": "menuitem",
+   "name": "Profile",
+   "dst": "profile",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "about+acct#2",
+   "role": "menuitem",
+   "name": "Log out",
+   "dst": "dashboard",
+   "result": "ok_exists"
+  },
+  {
+   "what": "transition",
+   "id": "about+acct#3",
+   "role": "link",
+   "name": "Mini Admin",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "about+acct#4",
+   "role": "link",
+   "name": "Dashboard",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "about+acct#5",
+   "role": "link",
+   "name": "Orders",
+   "dst": "orders",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "about+acct#6",
+   "role": "link",
+   "name": "Search",
+   "dst": "search",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "about+acct#7",
+   "role": "link",
+   "name": "Settings",
+   "dst": "settings",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "about+acct#8",
+   "role": "link",
+   "name": "Help",
+   "dst": "help",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "about+acct#9",
+   "role": "button",
+   "name": "Search",
+   "dst": "search_results",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "about+acct#10",
+   "role": "link",
+   "name": "About",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "about+acct#11",
+   "role": "link",
+   "name": "Docs",
+   "dst": "@offsite",
+   "result": "ok",
+   "why": "https://example.org/docs"
+  },
+  {
+   "what": "transition",
+   "id": "about+acct#12",
+   "role": "link",
+   "name": "Status page",
+   "dst": "status",
+   "result": "ok",
+   "why": "http://127.0.0.1:60597/status"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard#0",
+   "role": "button",
+   "name": "Account",
+   "dst": "dashboard+acct",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard#1",
+   "role": "tab",
+   "name": "Overview",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard#2",
+   "role": "tab",
+   "name": "Activity",
+   "dst": "dashboard+activity",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard#3",
+   "role": "link",
+   "name": "Find widgets",
+   "dst": "search_results",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard#4",
+   "role": "button",
+   "name": "Open filters",
+   "dst": "dashboard+filters",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard#5",
+   "role": "link",
+   "name": "Order \\d+ - \\w+",
+   "dst": "order",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard#6",
+   "role": "link",
+   "name": "Mini Admin",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard#7",
+   "role": "link",
+   "name": "Dashboard",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard#8",
+   "role": "link",
+   "name": "Orders",
+   "dst": "orders",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard#9",
+   "role": "link",
+   "name": "Search",
+   "dst": "search",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard#10",
+   "role": "link",
+   "name": "Settings",
+   "dst": "settings",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard#11",
+   "role": "link",
+   "name": "Help",
+   "dst": "help",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard#12",
+   "role": "button",
+   "name": "Search",
+   "dst": "search_results",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard#13",
+   "role": "link",
+   "name": "About",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard#14",
+   "role": "link",
+   "name": "Docs",
+   "dst": "@offsite",
+   "result": "ok",
+   "why": "https://example.org/docs"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard#15",
+   "role": "link",
+   "name": "Status page",
+   "dst": "status",
+   "result": "ok",
+   "why": "http://127.0.0.1:60597/status"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+acct#0",
+   "role": "button",
+   "name": "Account",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+acct#1",
+   "role": "menuitem",
+   "name": "Profile",
+   "dst": "profile",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+acct#2",
+   "role": "menuitem",
+   "name": "Log out",
+   "dst": "dashboard",
+   "result": "ok_exists"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+acct#3",
+   "role": "tab",
+   "name": "Overview",
+   "dst": "dashboard+acct",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+acct#5",
+   "role": "link",
+   "name": "Find widgets",
+   "dst": "search_results",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+acct#7",
+   "role": "link",
+   "name": "Order \\d+ - \\w+",
+   "dst": "order",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+acct#8",
+   "role": "link",
+   "name": "Mini Admin",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+acct#9",
+   "role": "link",
+   "name": "Dashboard",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+acct#10",
+   "role": "link",
+   "name": "Orders",
+   "dst": "orders",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+acct#11",
+   "role": "link",
+   "name": "Search",
+   "dst": "search",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+acct#12",
+   "role": "link",
+   "name": "Settings",
+   "dst": "settings",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+acct#13",
+   "role": "link",
+   "name": "Help",
+   "dst": "help",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+acct#14",
+   "role": "button",
+   "name": "Search",
+   "dst": "search_results",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+acct#15",
+   "role": "link",
+   "name": "About",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+acct#16",
+   "role": "link",
+   "name": "Docs",
+   "dst": "@offsite",
+   "result": "ok",
+   "why": "https://example.org/docs"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+acct#17",
+   "role": "link",
+   "name": "Status page",
+   "dst": "status",
+   "result": "ok",
+   "why": "http://127.0.0.1:60597/status"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+activity#1",
+   "role": "tab",
+   "name": "Overview",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+activity#2",
+   "role": "tab",
+   "name": "Activity",
+   "dst": "dashboard+activity",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+activity#4",
+   "role": "link",
+   "name": "Order \\d+ - \\w+",
+   "dst": "order",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+activity#5",
+   "role": "link",
+   "name": "Mini Admin",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+activity#6",
+   "role": "link",
+   "name": "Dashboard",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+activity#7",
+   "role": "link",
+   "name": "Orders",
+   "dst": "orders",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+activity#8",
+   "role": "link",
+   "name": "Search",
+   "dst": "search",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+activity#9",
+   "role": "link",
+   "name": "Settings",
+   "dst": "settings",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+activity#10",
+   "role": "link",
+   "name": "Help",
+   "dst": "help",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+activity#11",
+   "role": "button",
+   "name": "Search",
+   "dst": "search_results",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+activity#12",
+   "role": "link",
+   "name": "About",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+activity#13",
+   "role": "link",
+   "name": "Docs",
+   "dst": "@offsite",
+   "result": "ok",
+   "why": "https://example.org/docs"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+activity#14",
+   "role": "link",
+   "name": "Status page",
+   "dst": "status",
+   "result": "ok",
+   "why": "http://127.0.0.1:60597/status"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+filters#1",
+   "role": "button",
+   "name": "Close",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+filters#2",
+   "role": "tab",
+   "name": "Overview",
+   "dst": "dashboard+filters",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+filters#4",
+   "role": "link",
+   "name": "Find widgets",
+   "dst": "search_results",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+filters#5",
+   "role": "button",
+   "name": "Open filters",
+   "dst": "dashboard+filters",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+filters#6",
+   "role": "link",
+   "name": "Order \\d+ - \\w+",
+   "dst": "order",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+filters#7",
+   "role": "link",
+   "name": "Mini Admin",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+filters#8",
+   "role": "link",
+   "name": "Dashboard",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+filters#9",
+   "role": "link",
+   "name": "Orders",
+   "dst": "orders",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+filters#10",
+   "role": "link",
+   "name": "Search",
+   "dst": "search",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+filters#11",
+   "role": "link",
+   "name": "Settings",
+   "dst": "settings",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+filters#12",
+   "role": "link",
+   "name": "Help",
+   "dst": "help",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+filters#13",
+   "role": "button",
+   "name": "Search",
+   "dst": "search_results",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+filters#14",
+   "role": "link",
+   "name": "About",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+filters#15",
+   "role": "link",
+   "name": "Docs",
+   "dst": "@offsite",
+   "result": "ok",
+   "why": "https://example.org/docs"
+  },
+  {
+   "what": "transition",
+   "id": "dashboard+filters#16",
+   "role": "link",
+   "name": "Status page",
+   "dst": "status",
+   "result": "ok",
+   "why": "http://127.0.0.1:60597/status"
+  },
+  {
+   "what": "transition",
+   "id": "help#0",
+   "role": "button",
+   "name": "Account",
+   "dst": "help+acct",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "help#1",
+   "role": "button",
+   "name": "Clear notes",
+   "dst": "help",
+   "result": "ok_exists"
+  },
+  {
+   "what": "transition",
+   "id": "help#2",
+   "role": "link",
+   "name": "Mini Admin",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "help#3",
+   "role": "link",
+   "name": "Dashboard",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "help#4",
+   "role": "link",
+   "name": "Orders",
+   "dst": "orders",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "help#5",
+   "role": "link",
+   "name": "Search",
+   "dst": "search",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "help#6",
+   "role": "link",
+   "name": "Settings",
+   "dst": "settings",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "help#7",
+   "role": "link",
+   "name": "Help",
+   "dst": "help",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "help#8",
+   "role": "button",
+   "name": "Search",
+   "dst": "search_results",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "help#9",
+   "role": "link",
+   "name": "About",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "help#10",
+   "role": "link",
+   "name": "Docs",
+   "dst": "@offsite",
+   "result": "ok",
+   "why": "https://example.org/docs"
+  },
+  {
+   "what": "transition",
+   "id": "help#11",
+   "role": "link",
+   "name": "Status page",
+   "dst": "status",
+   "result": "ok",
+   "why": "http://127.0.0.1:60597/status"
+  },
+  {
+   "what": "transition",
+   "id": "help+acct#0",
+   "role": "button",
+   "name": "Account",
+   "dst": "help",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "help+acct#1",
+   "role": "menuitem",
+   "name": "Profile",
+   "dst": "profile",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "help+acct#2",
+   "role": "menuitem",
+   "name": "Log out",
+   "dst": "dashboard",
+   "result": "ok_exists"
+  },
+  {
+   "what": "transition",
+   "id": "help+acct#3",
+   "role": "button",
+   "name": "Clear notes",
+   "dst": "help+acct",
+   "result": "ok_exists"
+  },
+  {
+   "what": "transition",
+   "id": "help+acct#4",
+   "role": "link",
+   "name": "Mini Admin",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "help+acct#5",
+   "role": "link",
+   "name": "Dashboard",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "help+acct#6",
+   "role": "link",
+   "name": "Orders",
+   "dst": "orders",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "help+acct#7",
+   "role": "link",
+   "name": "Search",
+   "dst": "search",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "help+acct#8",
+   "role": "link",
+   "name": "Settings",
+   "dst": "settings",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "help+acct#9",
+   "role": "link",
+   "name": "Help",
+   "dst": "help",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "help+acct#10",
+   "role": "button",
+   "name": "Search",
+   "dst": "search_results",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "help+acct#11",
+   "role": "link",
+   "name": "About",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "help+acct#12",
+   "role": "link",
+   "name": "Docs",
+   "dst": "@offsite",
+   "result": "ok",
+   "why": "https://example.org/docs"
+  },
+  {
+   "what": "transition",
+   "id": "help+acct#13",
+   "role": "link",
+   "name": "Status page",
+   "dst": "status",
+   "result": "ok",
+   "why": "http://127.0.0.1:60597/status"
+  },
+  {
+   "what": "transition",
+   "id": "order#0",
+   "role": "button",
+   "name": "Account",
+   "dst": "order+acct",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "order#1",
+   "role": "link",
+   "name": "Back to orders",
+   "dst": "orders",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "order#2",
+   "role": "button",
+   "name": "Print",
+   "dst": "order",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "order#3",
+   "role": "button",
+   "name": "Archive",
+   "dst": "order",
+   "result": "ok_exists"
+  },
+  {
+   "what": "transition",
+   "id": "order#4",
+   "role": "button",
+   "name": "Delete",
+   "dst": "order",
+   "result": "ok_exists"
+  },
+  {
+   "what": "transition",
+   "id": "order#5",
+   "role": "button",
+   "name": "Confirm cancel",
+   "dst": "order",
+   "result": "ok_exists"
+  },
+  {
+   "what": "transition",
+   "id": "order#6",
+   "role": "link",
+   "name": "Mini Admin",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "order#7",
+   "role": "link",
+   "name": "Dashboard",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "order#8",
+   "role": "link",
+   "name": "Orders",
+   "dst": "orders",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "order#9",
+   "role": "link",
+   "name": "Search",
+   "dst": "search",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "order#10",
+   "role": "link",
+   "name": "Settings",
+   "dst": "settings",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "order#11",
+   "role": "link",
+   "name": "Help",
+   "dst": "help",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "order#12",
+   "role": "button",
+   "name": "Search",
+   "dst": "search_results",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "order#13",
+   "role": "link",
+   "name": "About",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "order#14",
+   "role": "link",
+   "name": "Docs",
+   "dst": "@offsite",
+   "result": "ok",
+   "why": "https://example.org/docs"
+  },
+  {
+   "what": "transition",
+   "id": "order#15",
+   "role": "link",
+   "name": "Status page",
+   "dst": "status",
+   "result": "ok",
+   "why": "http://127.0.0.1:60597/status"
+  },
+  {
+   "what": "transition",
+   "id": "order+acct#0",
+   "role": "button",
+   "name": "Account",
+   "dst": "order",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "order+acct#1",
+   "role": "menuitem",
+   "name": "Profile",
+   "dst": "profile",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "order+acct#2",
+   "role": "menuitem",
+   "name": "Log out",
+   "dst": "dashboard",
+   "result": "ok_exists"
+  },
+  {
+   "what": "transition",
+   "id": "order+acct#3",
+   "role": "link",
+   "name": "Back to orders",
+   "dst": "orders",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "order+acct#4",
+   "role": "button",
+   "name": "Print",
+   "dst": "order+acct",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "order+acct#5",
+   "role": "button",
+   "name": "Archive",
+   "dst": "order+acct",
+   "result": "ok_exists"
+  },
+  {
+   "what": "transition",
+   "id": "order+acct#6",
+   "role": "button",
+   "name": "Delete",
+   "dst": "order+acct",
+   "result": "ok_exists"
+  },
+  {
+   "what": "transition",
+   "id": "order+acct#7",
+   "role": "button",
+   "name": "Confirm cancel",
+   "dst": "order+acct",
+   "result": "ok_exists"
+  },
+  {
+   "what": "transition",
+   "id": "order+acct#8",
+   "role": "link",
+   "name": "Mini Admin",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "order+acct#9",
+   "role": "link",
+   "name": "Dashboard",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "order+acct#10",
+   "role": "link",
+   "name": "Orders",
+   "dst": "orders",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "order+acct#11",
+   "role": "link",
+   "name": "Search",
+   "dst": "search",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "order+acct#12",
+   "role": "link",
+   "name": "Settings",
+   "dst": "settings",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "order+acct#13",
+   "role": "link",
+   "name": "Help",
+   "dst": "help",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "order+acct#14",
+   "role": "button",
+   "name": "Search",
+   "dst": "search_results",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "order+acct#15",
+   "role": "link",
+   "name": "About",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "order+acct#16",
+   "role": "link",
+   "name": "Docs",
+   "dst": "@offsite",
+   "result": "ok",
+   "why": "https://example.org/docs"
+  },
+  {
+   "what": "transition",
+   "id": "order+acct#17",
+   "role": "link",
+   "name": "Status page",
+   "dst": "status",
+   "result": "ok",
+   "why": "http://127.0.0.1:60597/status"
+  },
+  {
+   "what": "transition",
+   "id": "orders#0",
+   "role": "button",
+   "name": "Account",
+   "dst": "orders+acct",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "orders#1",
+   "role": "link",
+   "name": "Order \\d+",
+   "dst": "order",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "orders#2",
+   "role": "link",
+   "name": "Mini Admin",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "orders#3",
+   "role": "link",
+   "name": "Dashboard",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "orders#4",
+   "role": "link",
+   "name": "Orders",
+   "dst": "orders",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "orders#5",
+   "role": "link",
+   "name": "Search",
+   "dst": "search",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "orders#6",
+   "role": "link",
+   "name": "Settings",
+   "dst": "settings",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "orders#7",
+   "role": "link",
+   "name": "Help",
+   "dst": "help",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "orders#8",
+   "role": "button",
+   "name": "Search",
+   "dst": "search_results",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "orders#9",
+   "role": "link",
+   "name": "About",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "orders#10",
+   "role": "link",
+   "name": "Docs",
+   "dst": "@offsite",
+   "result": "ok",
+   "why": "https://example.org/docs"
+  },
+  {
+   "what": "transition",
+   "id": "orders#11",
+   "role": "link",
+   "name": "Status page",
+   "dst": "status",
+   "result": "ok",
+   "why": "http://127.0.0.1:60597/status"
+  },
+  {
+   "what": "transition",
+   "id": "orders+acct#0",
+   "role": "button",
+   "name": "Account",
+   "dst": "orders",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "orders+acct#1",
+   "role": "menuitem",
+   "name": "Profile",
+   "dst": "profile",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "orders+acct#2",
+   "role": "menuitem",
+   "name": "Log out",
+   "dst": "dashboard",
+   "result": "ok_exists"
+  },
+  {
+   "what": "transition",
+   "id": "orders+acct#3",
+   "role": "link",
+   "name": "Order \\d+",
+   "dst": "order",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "orders+acct#4",
+   "role": "link",
+   "name": "Mini Admin",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "orders+acct#5",
+   "role": "link",
+   "name": "Dashboard",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "orders+acct#6",
+   "role": "link",
+   "name": "Orders",
+   "dst": "orders",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "orders+acct#7",
+   "role": "link",
+   "name": "Search",
+   "dst": "search",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "orders+acct#8",
+   "role": "link",
+   "name": "Settings",
+   "dst": "settings",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "orders+acct#9",
+   "role": "link",
+   "name": "Help",
+   "dst": "help",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "orders+acct#10",
+   "role": "button",
+   "name": "Search",
+   "dst": "search_results",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "orders+acct#11",
+   "role": "link",
+   "name": "About",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "orders+acct#12",
+   "role": "link",
+   "name": "Docs",
+   "dst": "@offsite",
+   "result": "ok",
+   "why": "https://example.org/docs"
+  },
+  {
+   "what": "transition",
+   "id": "orders+acct#13",
+   "role": "link",
+   "name": "Status page",
+   "dst": "status",
+   "result": "ok",
+   "why": "http://127.0.0.1:60597/status"
+  },
+  {
+   "what": "transition",
+   "id": "profile#0",
+   "role": "button",
+   "name": "Account",
+   "dst": "profile+acct",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "profile#1",
+   "role": "link",
+   "name": "Mini Admin",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "profile#2",
+   "role": "link",
+   "name": "Dashboard",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "profile#3",
+   "role": "link",
+   "name": "Orders",
+   "dst": "orders",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "profile#4",
+   "role": "link",
+   "name": "Search",
+   "dst": "search",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "profile#5",
+   "role": "link",
+   "name": "Settings",
+   "dst": "settings",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "profile#6",
+   "role": "link",
+   "name": "Help",
+   "dst": "help",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "profile#7",
+   "role": "button",
+   "name": "Search",
+   "dst": "search_results",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "profile#8",
+   "role": "link",
+   "name": "About",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "profile#9",
+   "role": "link",
+   "name": "Docs",
+   "dst": "@offsite",
+   "result": "ok",
+   "why": "https://example.org/docs"
+  },
+  {
+   "what": "transition",
+   "id": "profile#10",
+   "role": "link",
+   "name": "Status page",
+   "dst": "status",
+   "result": "ok",
+   "why": "http://127.0.0.1:60597/status"
+  },
+  {
+   "what": "transition",
+   "id": "profile+acct#0",
+   "role": "button",
+   "name": "Account",
+   "dst": "profile",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "profile+acct#1",
+   "role": "menuitem",
+   "name": "Profile",
+   "dst": "profile",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "profile+acct#2",
+   "role": "menuitem",
+   "name": "Log out",
+   "dst": "dashboard",
+   "result": "ok_exists"
+  },
+  {
+   "what": "transition",
+   "id": "profile+acct#3",
+   "role": "link",
+   "name": "Mini Admin",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "profile+acct#4",
+   "role": "link",
+   "name": "Dashboard",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "profile+acct#5",
+   "role": "link",
+   "name": "Orders",
+   "dst": "orders",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "profile+acct#6",
+   "role": "link",
+   "name": "Search",
+   "dst": "search",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "profile+acct#7",
+   "role": "link",
+   "name": "Settings",
+   "dst": "settings",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "profile+acct#8",
+   "role": "link",
+   "name": "Help",
+   "dst": "help",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "profile+acct#9",
+   "role": "button",
+   "name": "Search",
+   "dst": "search_results",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "profile+acct#10",
+   "role": "link",
+   "name": "About",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "profile+acct#11",
+   "role": "link",
+   "name": "Docs",
+   "dst": "@offsite",
+   "result": "ok",
+   "why": "https://example.org/docs"
+  },
+  {
+   "what": "transition",
+   "id": "profile+acct#12",
+   "role": "link",
+   "name": "Status page",
+   "dst": "status",
+   "result": "ok",
+   "why": "http://127.0.0.1:60597/status"
+  },
+  {
+   "what": "transition",
+   "id": "search#0",
+   "role": "button",
+   "name": "Account",
+   "dst": "search+acct",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "search#1",
+   "role": "link",
+   "name": "Mini Admin",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "search#2",
+   "role": "link",
+   "name": "Dashboard",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "search#3",
+   "role": "link",
+   "name": "Orders",
+   "dst": "orders",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "search#4",
+   "role": "link",
+   "name": "Search",
+   "dst": "search",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "search#5",
+   "role": "link",
+   "name": "Settings",
+   "dst": "settings",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "search#6",
+   "role": "link",
+   "name": "Help",
+   "dst": "help",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "search#7",
+   "role": "button",
+   "name": "Search",
+   "dst": "search_results",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "search#8",
+   "role": "link",
+   "name": "About",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "search#9",
+   "role": "link",
+   "name": "Docs",
+   "dst": "@offsite",
+   "result": "ok",
+   "why": "https://example.org/docs"
+  },
+  {
+   "what": "transition",
+   "id": "search#10",
+   "role": "link",
+   "name": "Status page",
+   "dst": "status",
+   "result": "ok",
+   "why": "http://127.0.0.1:60597/status"
+  },
+  {
+   "what": "transition",
+   "id": "search+acct#0",
+   "role": "button",
+   "name": "Account",
+   "dst": "search",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "search+acct#1",
+   "role": "menuitem",
+   "name": "Profile",
+   "dst": "profile",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "search+acct#2",
+   "role": "menuitem",
+   "name": "Log out",
+   "dst": "dashboard",
+   "result": "ok_exists"
+  },
+  {
+   "what": "transition",
+   "id": "search+acct#3",
+   "role": "link",
+   "name": "Mini Admin",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "search+acct#4",
+   "role": "link",
+   "name": "Dashboard",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "search+acct#5",
+   "role": "link",
+   "name": "Orders",
+   "dst": "orders",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "search+acct#6",
+   "role": "link",
+   "name": "Search",
+   "dst": "search",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "search+acct#7",
+   "role": "link",
+   "name": "Settings",
+   "dst": "settings",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "search+acct#8",
+   "role": "link",
+   "name": "Help",
+   "dst": "help",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "search+acct#9",
+   "role": "button",
+   "name": "Search",
+   "dst": "search_results",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "search+acct#10",
+   "role": "link",
+   "name": "About",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "search+acct#11",
+   "role": "link",
+   "name": "Docs",
+   "dst": "@offsite",
+   "result": "ok",
+   "why": "https://example.org/docs"
+  },
+  {
+   "what": "transition",
+   "id": "search+acct#12",
+   "role": "link",
+   "name": "Status page",
+   "dst": "status",
+   "result": "ok",
+   "why": "http://127.0.0.1:60597/status"
+  },
+  {
+   "what": "transition",
+   "id": "search_results#0",
+   "role": "button",
+   "name": "Account",
+   "dst": "search_results+acct",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "search_results#1",
+   "role": "link",
+   "name": "Order \\d+ - \\w+",
+   "dst": "order",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "search_results#2",
+   "role": "link",
+   "name": "[123]",
+   "dst": "search_results",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "search_results#3",
+   "role": "link",
+   "name": "Mini Admin",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "search_results#4",
+   "role": "link",
+   "name": "Dashboard",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "search_results#5",
+   "role": "link",
+   "name": "Orders",
+   "dst": "orders",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "search_results#6",
+   "role": "link",
+   "name": "Search",
+   "dst": "search",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "search_results#7",
+   "role": "link",
+   "name": "Settings",
+   "dst": "settings",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "search_results#8",
+   "role": "link",
+   "name": "Help",
+   "dst": "help",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "search_results#9",
+   "role": "button",
+   "name": "Search",
+   "dst": "search_results",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "search_results#10",
+   "role": "link",
+   "name": "About",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "search_results#11",
+   "role": "link",
+   "name": "Docs",
+   "dst": "@offsite",
+   "result": "ok",
+   "why": "https://example.org/docs"
+  },
+  {
+   "what": "transition",
+   "id": "search_results#12",
+   "role": "link",
+   "name": "Status page",
+   "dst": "status",
+   "result": "ok",
+   "why": "http://127.0.0.1:60597/status"
+  },
+  {
+   "what": "transition",
+   "id": "search_results+acct#0",
+   "role": "button",
+   "name": "Account",
+   "dst": "search_results",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "search_results+acct#1",
+   "role": "menuitem",
+   "name": "Profile",
+   "dst": "profile",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "search_results+acct#2",
+   "role": "menuitem",
+   "name": "Log out",
+   "dst": "dashboard",
+   "result": "ok_exists"
+  },
+  {
+   "what": "transition",
+   "id": "search_results+acct#3",
+   "role": "link",
+   "name": "Order \\d+ - \\w+",
+   "dst": "order",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "search_results+acct#4",
+   "role": "link",
+   "name": "[123]",
+   "dst": "search_results",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "search_results+acct#5",
+   "role": "link",
+   "name": "Mini Admin",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "search_results+acct#6",
+   "role": "link",
+   "name": "Dashboard",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "search_results+acct#7",
+   "role": "link",
+   "name": "Orders",
+   "dst": "orders",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "search_results+acct#8",
+   "role": "link",
+   "name": "Search",
+   "dst": "search",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "search_results+acct#9",
+   "role": "link",
+   "name": "Settings",
+   "dst": "settings",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "search_results+acct#10",
+   "role": "link",
+   "name": "Help",
+   "dst": "help",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "search_results+acct#11",
+   "role": "button",
+   "name": "Search",
+   "dst": "search_results",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "search_results+acct#12",
+   "role": "link",
+   "name": "About",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "search_results+acct#13",
+   "role": "link",
+   "name": "Docs",
+   "dst": "@offsite",
+   "result": "ok",
+   "why": "https://example.org/docs"
+  },
+  {
+   "what": "transition",
+   "id": "search_results+acct#14",
+   "role": "link",
+   "name": "Status page",
+   "dst": "status",
+   "result": "ok",
+   "why": "http://127.0.0.1:60597/status"
+  },
+  {
+   "what": "transition",
+   "id": "settings#0",
+   "role": "button",
+   "name": "Account",
+   "dst": "settings+acct",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "settings#1",
+   "role": "button",
+   "name": "Save changes",
+   "dst": "settings",
+   "result": "ok_exists"
+  },
+  {
+   "what": "transition",
+   "id": "settings#2",
+   "role": "link",
+   "name": "Mini Admin",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "settings#3",
+   "role": "link",
+   "name": "Dashboard",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "settings#4",
+   "role": "link",
+   "name": "Orders",
+   "dst": "orders",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "settings#5",
+   "role": "link",
+   "name": "Search",
+   "dst": "search",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "settings#6",
+   "role": "link",
+   "name": "Settings",
+   "dst": "settings",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "settings#7",
+   "role": "link",
+   "name": "Help",
+   "dst": "help",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "settings#8",
+   "role": "button",
+   "name": "Search",
+   "dst": "search_results",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "settings#9",
+   "role": "link",
+   "name": "About",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "settings#10",
+   "role": "link",
+   "name": "Docs",
+   "dst": "@offsite",
+   "result": "ok",
+   "why": "https://example.org/docs"
+  },
+  {
+   "what": "transition",
+   "id": "settings#11",
+   "role": "link",
+   "name": "Status page",
+   "dst": "status",
+   "result": "ok",
+   "why": "http://127.0.0.1:60597/status"
+  },
+  {
+   "what": "transition",
+   "id": "settings+acct#0",
+   "role": "button",
+   "name": "Account",
+   "dst": "settings",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "settings+acct#1",
+   "role": "menuitem",
+   "name": "Profile",
+   "dst": "profile",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "settings+acct#2",
+   "role": "menuitem",
+   "name": "Log out",
+   "dst": "dashboard",
+   "result": "ok_exists"
+  },
+  {
+   "what": "transition",
+   "id": "settings+acct#3",
+   "role": "button",
+   "name": "Save changes",
+   "dst": "settings",
+   "result": "ok_exists"
+  },
+  {
+   "what": "transition",
+   "id": "settings+acct#4",
+   "role": "link",
+   "name": "Mini Admin",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "settings+acct#5",
+   "role": "link",
+   "name": "Dashboard",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "settings+acct#6",
+   "role": "link",
+   "name": "Orders",
+   "dst": "orders",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "settings+acct#7",
+   "role": "link",
+   "name": "Search",
+   "dst": "search",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "settings+acct#8",
+   "role": "link",
+   "name": "Settings",
+   "dst": "settings",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "settings+acct#9",
+   "role": "link",
+   "name": "Help",
+   "dst": "help",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "settings+acct#10",
+   "role": "button",
+   "name": "Search",
+   "dst": "search_results",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "settings+acct#11",
+   "role": "link",
+   "name": "About",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "settings+acct#12",
+   "role": "link",
+   "name": "Docs",
+   "dst": "@offsite",
+   "result": "ok",
+   "why": "https://example.org/docs"
+  },
+  {
+   "what": "transition",
+   "id": "settings+acct#13",
+   "role": "link",
+   "name": "Status page",
+   "dst": "status",
+   "result": "ok",
+   "why": "http://127.0.0.1:60597/status"
+  },
+  {
+   "what": "transition",
+   "id": "status#0",
+   "role": "button",
+   "name": "Account",
+   "dst": "status+acct",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "status#1",
+   "role": "link",
+   "name": "Mini Admin",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "status#2",
+   "role": "link",
+   "name": "Dashboard",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "status#3",
+   "role": "link",
+   "name": "Orders",
+   "dst": "orders",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "status#4",
+   "role": "link",
+   "name": "Search",
+   "dst": "search",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "status#5",
+   "role": "link",
+   "name": "Settings",
+   "dst": "settings",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "status#6",
+   "role": "link",
+   "name": "Help",
+   "dst": "help",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "status#7",
+   "role": "button",
+   "name": "Search",
+   "dst": "search_results",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "status#8",
+   "role": "link",
+   "name": "About",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "status#9",
+   "role": "link",
+   "name": "Docs",
+   "dst": "@offsite",
+   "result": "ok",
+   "why": "https://example.org/docs"
+  },
+  {
+   "what": "transition",
+   "id": "status#10",
+   "role": "link",
+   "name": "Status page",
+   "dst": "status",
+   "result": "ok",
+   "why": "http://127.0.0.1:60597/status"
+  },
+  {
+   "what": "transition",
+   "id": "status+acct#0",
+   "role": "button",
+   "name": "Account",
+   "dst": "status",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "status+acct#1",
+   "role": "menuitem",
+   "name": "Profile",
+   "dst": "profile",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "status+acct#2",
+   "role": "menuitem",
+   "name": "Log out",
+   "dst": "dashboard",
+   "result": "ok_exists"
+  },
+  {
+   "what": "transition",
+   "id": "status+acct#3",
+   "role": "link",
+   "name": "Mini Admin",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "status+acct#4",
+   "role": "link",
+   "name": "Dashboard",
+   "dst": "dashboard",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "status+acct#5",
+   "role": "link",
+   "name": "Orders",
+   "dst": "orders",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "status+acct#6",
+   "role": "link",
+   "name": "Search",
+   "dst": "search",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "status+acct#7",
+   "role": "link",
+   "name": "Settings",
+   "dst": "settings",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "status+acct#8",
+   "role": "link",
+   "name": "Help",
+   "dst": "help",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "status+acct#9",
+   "role": "button",
+   "name": "Search",
+   "dst": "search_results",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "status+acct#10",
+   "role": "link",
+   "name": "About",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "status+acct#11",
+   "role": "link",
+   "name": "Docs",
+   "dst": "@offsite",
+   "result": "ok",
+   "why": "https://example.org/docs"
+  },
+  {
+   "what": "transition",
+   "id": "status+acct#12",
+   "role": "link",
+   "name": "Status page",
+   "dst": "status",
+   "result": "ok",
+   "why": "http://127.0.0.1:60597/status"
+  }
+ ]
+}

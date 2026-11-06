@@ -41,9 +41,33 @@ WARN_EN = {WARN_IRREVERSIBLE: "This step cannot be undone. It takes effect as so
            WARN_SUBMIT: "This button sends what you typed to the site. The map has no record of what happens next, so it may not be possible to undo."}
 
 
+# rev4 관문(gate) 안내: 모달이 아니라 단계 문구 옆 한 줄(층 G, site-tech D T6). 관문 진입은 GET 이동이라 되돌릴 수 있다
+NOTICE_GATE = {"auth": "누르면 로그인 화면으로 가요. 아이디·비밀번호는 직접 입력하세요(안내는 여기서 멈춰요).",
+               "apply": "누르면 신청서 화면으로 가요. 내용을 보내기 전에는 아무 일도 일어나지 않아요.",
+               "pay": "누르면 결제 화면으로 가요. 결제 정보는 직접 입력하세요."}
+NOTICE_GATE_EN = {"auth": "This opens a sign-in page. Type your ID and password yourself (guidance stops there).",
+                  "apply": "This opens an application form. Nothing is sent until you submit it.",
+                  "pay": "This opens a payment page. Enter payment details yourself."}
+
+
+def gate_info(sm: "SiteMap", a) -> tuple[Optional[str], bool]:
+    """(관문, 도착 근거 확인됨). 관문 = 행동의 risk.gate(도착 화면 DOM 또는 이동 호스트 근거, 빌더 v0.2).
+    도착 근거 확인됨 = 관문을 판정하는 빌더(rev4, config.gates)가 도착 화면을 봤는데 관문이 아니었음 → 이름 규칙을 안 씀."""
+    if a.risk.gate:
+        return a.risk.gate, True
+    m = sm.gv.manifest
+    checked = ((m.schema_rev or 0) >= 4 and bool(m.builder.config.get("gates")) and a.dst_state is not None
+               and a.dst_state != a.src_state and sm.gv.states[a.dst_state].gate is None)
+    return None, checked
+
+
 def mark_commit_looking(step: dict, lang: str = "ko") -> dict:
-    """마지막 단계용: 이름이 로그인/신청/결제류면 confirm=True(이미 confirm이면 그대로). step_payload 결과를 고친다."""
+    """마지막 단계용: 이름이 로그인/신청/결제류면 confirm=True(이미 confirm이면 그대로). step_payload 결과를 고친다.
+    v0.2(rev4 지도): 관문 근거가 있으면 모달 대신 인라인 안내(step_payload가 notice를 이미 넣음), 도착 화면을 봤는데
+    관문이 아니면(안내 페이지, 'Payment history' 같은 조회 링크) 이름만으로는 확인 창을 안 띄운다(rs-dg08 오탐)."""
     name = (step.get("locator") or {}).get("name") or ""
+    if step.get("gate") or step.get("dst_checked"):
+        return step
     if not step["confirm"] and step["kind"] != "navigate" and COMMIT_LOOKING.search(name):
         step["confirm"] = True
         step["commit_looking"] = True
@@ -137,6 +161,9 @@ def step_payload(sm: "SiteMap", s, i: int, lang: str = "ko") -> dict:
     if lang == "en" and warn:
         warn = WARN_EN[warn]
     confirm = s.irreversible == "yes" or confirm_reason(a) is not None
+    gate, dst_checked = gate_info(sm, a)
+    notice = (NOTICE_GATE_EN if lang == "en" else NOTICE_GATE)[gate] if gate and not confirm else None
+    hint = sm.hints.get(a.action_id)
     return {
         "idx": i, "action_id": a.action_id, "kind": a.kind, "src": s.src, "dst": s.dst,
         "irreversible": s.irreversible, "confirm": confirm, "prereq": s.prereq, "in_place": a.in_place,
@@ -144,7 +171,9 @@ def step_payload(sm: "SiteMap", s, i: int, lang: str = "ko") -> dict:
         "slot": ps.model_dump(mode="json", exclude_none=True) if ps else None,
         "slot_hint": slot_hint,
         "text": step_text(a, slot_hint, lang),
-        "hint": sm.hints.get(a.action_id),
+        # 관문 안내는 지금 위젯이 단계 문구 옆에 보여 주는 hint 칸에도 붙인다(위젯이 notice를 그리게 되면 빼도 됨)
+        "hint": " · ".join(x for x in (hint, notice) if x) or None,
+        "gate": gate, "notice": notice, "dst_checked": dst_checked,
         "warning": warn,
         "risk_reason": a.risk.reason or None,
         "src_title": short_title(sm.gv.states[s.src].title),

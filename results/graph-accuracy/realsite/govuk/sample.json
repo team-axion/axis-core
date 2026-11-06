@@ -1,0 +1,703 @@
+{
+ "site": "govuk",
+ "version_id": "govuk-20261106-33660c",
+ "clickables": [
+  {
+   "role": "link",
+   "name": "Maybe",
+   "href": "https://www.gov.uk/contact/govuk"
+  },
+  {
+   "role": "link",
+   "name": "Help",
+   "href": "https://www.gov.uk/help"
+  },
+  {
+   "role": "link",
+   "name": "Benefits",
+   "href": "https://www.gov.uk/browse/benefits"
+  },
+  {
+   "role": "link",
+   "name": "Check your State Pension forecast",
+   "href": "https://www.gov.uk/check-state-pension"
+  },
+  {
+   "role": "button",
+   "name": "Hide cookie message",
+   "href": null
+  },
+  {
+   "role": "link",
+   "name": "© Crown copyright",
+   "href": "https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/"
+  },
+  {
+   "role": "link",
+   "name": "How government works",
+   "href": "https://www.gov.uk/government/how-government-works"
+  },
+  {
+   "role": "link",
+   "name": "Get the GOV.UK app",
+   "href": "https://www.gov.uk/guidance/download-the-govuk-app"
+  },
+  {
+   "role": "link",
+   "name": "Open Government Licence v3.0",
+   "href": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+  },
+  {
+   "role": "link",
+   "name": "Check your State Pension age",
+   "href": "https://www.gov.uk/state-pension-age"
+  }
+ ],
+ "pairs": [
+  {
+   "pid": "p00",
+   "a": "/government/get-involved",
+   "b": "/government/organisations",
+   "map_same": true,
+   "map_state": "s_ef059e284e"
+  },
+  {
+   "pid": "p01",
+   "a": "/browse/benefits",
+   "b": "/browse/tax",
+   "map_same": true,
+   "map_state": "s_b962cbef5b"
+  },
+  {
+   "pid": "p02",
+   "a": "/help/cookie-details",
+   "b": "/help/cookies",
+   "map_same": true,
+   "map_state": "s_9b4b0b94e1"
+  },
+  {
+   "pid": "p03",
+   "a": "/government/how-government-works",
+   "b": "/government/organisations",
+   "map_same": true,
+   "map_state": "s_ef059e284e"
+  },
+  {
+   "pid": "p04",
+   "a": "/government/get-involved",
+   "b": "/government/how-government-works",
+   "map_same": true,
+   "map_state": "s_ef059e284e"
+  },
+  {
+   "pid": "p05",
+   "a": "/browse/benefits",
+   "b": "/browse/births-deaths-marriages",
+   "map_same": true,
+   "map_state": "s_b962cbef5b"
+  },
+  {
+   "pid": "p06",
+   "a": "/browse/births-deaths-marriages",
+   "b": "/browse/tax",
+   "map_same": true,
+   "map_state": "s_b962cbef5b"
+  },
+  {
+   "pid": "p07",
+   "a": "/help",
+   "b": "/help/cookie-details",
+   "map_same": false,
+   "map_state": [
+    "s_cdc8b9d7fb",
+    "s_9b4b0b94e1"
+   ]
+  },
+  {
+   "pid": "p08",
+   "a": "/help",
+   "b": "/help/cookies",
+   "map_same": false,
+   "map_state": [
+    "s_cdc8b9d7fb",
+    "s_9b4b0b94e1"
+   ]
+  },
+  {
+   "pid": "p09",
+   "a": "/",
+   "b": "/browse/births-deaths-marriages",
+   "map_same": false,
+   "map_state": [
+    "s_df53cddef7",
+    "s_b962cbef5b"
+   ]
+  },
+  {
+   "pid": "p10",
+   "a": "/government/how-government-works",
+   "b": "/state-pension-age",
+   "map_same": false,
+   "map_state": [
+    "s_ef059e284e",
+    "s_7dc8f43669"
+   ]
+  },
+  {
+   "pid": "p11",
+   "a": "/find-a-job",
+   "b": "/log-in-register-hmrc-online-services",
+   "map_same": false,
+   "map_state": [
+    "s_37fc5f5b1b",
+    "s_0f88ab47e0"
+   ]
+  },
+  {
+   "pid": "p12",
+   "a": "/cost-of-living",
+   "b": "/help",
+   "map_same": false,
+   "map_state": [
+    "s_1c54ccb92c",
+    "s_cdc8b9d7fb"
+   ]
+  },
+  {
+   "pid": "p13",
+   "a": "/government/how-government-works",
+   "b": "/log-in-register-hmrc-online-services",
+   "map_same": false,
+   "map_state": [
+    "s_ef059e284e",
+    "s_0f88ab47e0"
+   ]
+  },
+  {
+   "pid": "p14",
+   "a": "/browse/tax",
+   "b": "/log-in-register-hmrc-online-services",
+   "map_same": false,
+   "map_state": [
+    "s_b962cbef5b",
+    "s_0f88ab47e0"
+   ]
+  },
+  {
+   "pid": "p15",
+   "a": "/find-a-job",
+   "b": "/guidance/download-the-govuk-app",
+   "map_same": false,
+   "map_state": [
+    "s_37fc5f5b1b",
+    "s_675b358ea0"
+   ]
+  },
+  {
+   "pid": "p16",
+   "a": "/",
+   "b": "/evisa",
+   "map_same": false,
+   "map_state": [
+    "s_49c862fd7d",
+    "s_caa75179c9"
+   ]
+  },
+  {
+   "pid": "p17",
+   "a": "/",
+   "b": "/help/cookies",
+   "map_same": false,
+   "map_state": [
+    "s_719b161557",
+    "s_9b4b0b94e1"
+   ]
+  },
+  {
+   "pid": "p18",
+   "a": "/",
+   "b": "/log-in-register-hmrc-online-services",
+   "map_same": false,
+   "map_state": [
+    "s_719b161557",
+    "s_0f88ab47e0"
+   ]
+  },
+  {
+   "pid": "p19",
+   "a": "/browse/benefits",
+   "b": "/government/get-involved",
+   "map_same": false,
+   "map_state": [
+    "s_b962cbef5b",
+    "s_ef059e284e"
+   ]
+  },
+  {
+   "pid": "p20",
+   "a": "/log-in-register-hmrc-online-services",
+   "b": "/vehicle-tax",
+   "map_same": false,
+   "map_state": [
+    "s_0f88ab47e0",
+    "s_3aabcc4c8f"
+   ]
+  },
+  {
+   "pid": "p21",
+   "a": "/browse/benefits",
+   "b": "/government/organisations",
+   "map_same": false,
+   "map_state": [
+    "s_b962cbef5b",
+    "s_ef059e284e"
+   ]
+  },
+  {
+   "pid": "p22",
+   "a": "/cost-of-living",
+   "b": "/vehicle-tax",
+   "map_same": false,
+   "map_state": [
+    "s_1c54ccb92c",
+    "s_3aabcc4c8f"
+   ]
+  },
+  {
+   "pid": "p23",
+   "a": "/browse/benefits",
+   "b": "/evisa",
+   "map_same": false,
+   "map_state": [
+    "s_b962cbef5b",
+    "s_caa75179c9"
+   ]
+  },
+  {
+   "pid": "p24",
+   "a": "/government/organisations",
+   "b": "/help/cookies",
+   "map_same": false,
+   "map_state": [
+    "s_ef059e284e",
+    "s_9b4b0b94e1"
+   ]
+  },
+  {
+   "pid": "p25",
+   "a": "/",
+   "b": "/browse/benefits",
+   "map_same": false,
+   "map_state": [
+    "s_df53cddef7",
+    "s_b962cbef5b"
+   ]
+  },
+  {
+   "pid": "p26",
+   "a": "/browse/births-deaths-marriages",
+   "b": "/help",
+   "map_same": false,
+   "map_state": [
+    "s_b962cbef5b",
+    "s_cdc8b9d7fb"
+   ]
+  },
+  {
+   "pid": "p27",
+   "a": "/",
+   "b": "/guidance/download-the-govuk-app",
+   "map_same": false,
+   "map_state": [
+    "s_df53cddef7",
+    "s_675b358ea0"
+   ]
+  },
+  {
+   "pid": "p28",
+   "a": "/help/cookies",
+   "b": "/log-in-register-hmrc-online-services",
+   "map_same": false,
+   "map_state": [
+    "s_9b4b0b94e1",
+    "s_0f88ab47e0"
+   ]
+  },
+  {
+   "pid": "p29",
+   "a": "/browse/benefits",
+   "b": "/vehicle-tax",
+   "map_same": false,
+   "map_state": [
+    "s_b962cbef5b",
+    "s_3aabcc4c8f"
+   ]
+  }
+ ],
+ "actions": [
+  {
+   "action_id": "a_7d7224d179",
+   "src": "/universal-credit",
+   "src_ui": "o=;e=;s=",
+   "kind": "click",
+   "role": "button",
+   "name": "Show 3 more topics",
+   "region": "main>navigation:Explore the topic",
+   "href": null,
+   "map_dst": null,
+   "map_dst_tmpl": null,
+   "map_dst_ui": null,
+   "map_reason": "not_executed_budget",
+   "map_risk": "unknown",
+   "note": null
+  },
+  {
+   "action_id": "a_383fd963ab",
+   "src": "/cost-of-living",
+   "src_ui": "o=;e=;s=",
+   "kind": "click",
+   "role": "link",
+   "name": null,
+   "region": "main",
+   "href": null,
+   "map_dst": null,
+   "map_dst_tmpl": null,
+   "map_dst_ui": null,
+   "map_reason": "not_executed_budget",
+   "map_risk": "unknown",
+   "note": null
+  },
+  {
+   "action_id": "a_5c5fdbe968",
+   "src": "/evisa",
+   "src_ui": "o=;e=;s=",
+   "kind": "click",
+   "role": "link",
+   "name": "Next : Set up a UKVI account to access your eVisa",
+   "region": "main>navigation:Pagination",
+   "href": null,
+   "map_dst": null,
+   "map_dst_tmpl": null,
+   "map_dst_ui": null,
+   "map_reason": "not_executed_budget",
+   "map_risk": "unknown",
+   "note": null
+  },
+  {
+   "action_id": "a_52d271ffb8",
+   "src": "/check-mot-history",
+   "src_ui": "o=;e=;s=",
+   "kind": "click",
+   "role": "link",
+   "name": "Tax your vehicle",
+   "region": "main>navigation:Related content",
+   "href": "https://www.gov.uk/vehicle-tax",
+   "map_dst": null,
+   "map_dst_tmpl": null,
+   "map_dst_ui": null,
+   "map_reason": "not_executed_budget",
+   "map_risk": "unknown",
+   "note": null
+  },
+  {
+   "action_id": "a_ec657e9ee9",
+   "src": "/check-state-pension",
+   "src_ui": "o=;e=button:Check how much pension you could get , Hide This Section;s=",
+   "kind": "click",
+   "role": "button",
+   "name": "Yes this page is useful",
+   "region": "page",
+   "href": null,
+   "map_dst": "s_ce299672a8",
+   "map_dst_tmpl": "/check-state-pension",
+   "map_dst_ui": "o=;e=button:Check how much pension you could get , Hide This Section;s=",
+   "map_reason": null,
+   "map_risk": "no",
+   "note": "inferred: no observable change in another state (self-loop)"
+  },
+  {
+   "action_id": "a_a7e12a04f4",
+   "src": "/government/organisations",
+   "src_ui": "o=;e=;s=",
+   "kind": "click",
+   "role": "link",
+   "name": "View cookies",
+   "region": "region:Cookies on GOV.UK",
+   "href": "https://www.gov.uk/help/cookies",
+   "map_dst": "s_9b4b0b94e1",
+   "map_dst_tmpl": "/help/*",
+   "map_dst_ui": "o=;e=;s=",
+   "map_reason": null,
+   "map_risk": "no",
+   "note": "inferred: same element (href) clicked in another state"
+  },
+  {
+   "action_id": "a_8e42eefbed",
+   "src": "/",
+   "src_ui": "o=;e=;s=",
+   "kind": "click",
+   "role": "link",
+   "name": "Departments",
+   "region": "main",
+   "href": "https://www.gov.uk/government/organisations",
+   "map_dst": "s_ef059e284e",
+   "map_dst_tmpl": "/government/*",
+   "map_dst_ui": "o=;e=;s=",
+   "map_reason": null,
+   "map_risk": "no",
+   "note": null
+  },
+  {
+   "action_id": "a_f8c200d87a",
+   "src": "/government/organisations",
+   "src_ui": "o=;e=;s=",
+   "kind": "click",
+   "role": "button",
+   "name": "HM Treasury Works with 18 agencies and public bodies",
+   "region": "main>region",
+   "href": null,
+   "map_dst": null,
+   "map_dst_tmpl": null,
+   "map_dst_ui": null,
+   "map_reason": "not_executed_budget",
+   "map_risk": "unknown",
+   "note": null
+  },
+  {
+   "action_id": "a_d5f5a1d9e9",
+   "src": "/log-in-register-hmrc-online-services",
+   "src_ui": "o=;e=;s=",
+   "kind": "click",
+   "role": "link",
+   "name": "Get help with signing in to HMRC online services",
+   "region": "main>navigation:Pages in this guide",
+   "href": "https://www.gov.uk/log-in-register-hmrc-online-services/problems-signing-in",
+   "map_dst": null,
+   "map_dst_tmpl": null,
+   "map_dst_ui": null,
+   "map_reason": "not_executed_budget",
+   "map_risk": "unknown",
+   "note": null
+  },
+  {
+   "action_id": "a_9ccdbe6376",
+   "src": "/government/organisations",
+   "src_ui": "o=;e=;s=",
+   "kind": "click",
+   "role": "link",
+   "name": "Hansard",
+   "region": "main",
+   "href": null,
+   "map_dst": null,
+   "map_dst_tmpl": null,
+   "map_dst_ui": null,
+   "map_reason": "off_site",
+   "map_risk": "no",
+   "note": null
+  },
+  {
+   "action_id": "a_091280220a",
+   "src": "/check-state-pension",
+   "src_ui": "o=;e=button:Check how much pension you could get , Hide This Section;s=",
+   "kind": "click",
+   "role": "button",
+   "name": "Show navigation menu",
+   "region": "banner>navigation:Navigation menu",
+   "href": null,
+   "map_dst": null,
+   "map_dst_tmpl": null,
+   "map_dst_ui": null,
+   "map_reason": "inferred_inplace",
+   "map_risk": "no",
+   "note": "in-place result (menu/modal/tab) not copied"
+  },
+  {
+   "action_id": "a_988f3cf49d",
+   "src": "/check-state-pension",
+   "src_ui": "o=;e=button:Check how much pension you could get , Hide This Section;s=",
+   "kind": "click",
+   "role": "button",
+   "name": "Show search menu",
+   "region": "banner>navigation:Navigation menu",
+   "href": null,
+   "map_dst": null,
+   "map_dst_tmpl": null,
+   "map_dst_ui": null,
+   "map_reason": "inferred_inplace",
+   "map_risk": "no",
+   "note": "in-place result (menu/modal/tab) not copied"
+  },
+  {
+   "action_id": "a_9cf1f64316",
+   "src": "/government/organisations",
+   "src_ui": "o=;e=;s=",
+   "kind": "click",
+   "role": "link",
+   "name": "Home",
+   "region": "navigation:Breadcrumb",
+   "href": "https://www.gov.uk/",
+   "map_dst": "s_df53cddef7",
+   "map_dst_tmpl": "/",
+   "map_dst_ui": "o=;e=;s=",
+   "map_reason": null,
+   "map_risk": "no",
+   "note": "inferred: same element (href) clicked in another state"
+  },
+  {
+   "action_id": "a_f46de87477",
+   "src": "/government/organisations",
+   "src_ui": "o=;e=;s=",
+   "kind": "click",
+   "role": "button",
+   "name": "Cabinet Office Works with 26 agencies and public bodies",
+   "region": "main>region",
+   "href": null,
+   "map_dst": null,
+   "map_dst_tmpl": null,
+   "map_dst_ui": null,
+   "map_reason": "not_executed_budget",
+   "map_risk": "unknown",
+   "note": null
+  },
+  {
+   "action_id": "a_0e26f1b725",
+   "src": "/",
+   "src_ui": "o=;e=;s=",
+   "kind": "click",
+   "role": "link",
+   "name": "Check your State Pension forecast",
+   "region": "main",
+   "href": "https://www.gov.uk/check-state-pension",
+   "map_dst": "s_ce299672a8",
+   "map_dst_tmpl": "/check-state-pension",
+   "map_dst_ui": "o=;e=button:Check how much pension you could get , Hide This Section;s=",
+   "map_reason": null,
+   "map_risk": "no",
+   "note": null
+  },
+  {
+   "action_id": "a_3e1782864f",
+   "src": "/find-a-job",
+   "src_ui": "o=;e=;s=",
+   "kind": "click",
+   "role": "link",
+   "name": "Government Digital Service",
+   "region": "contentinfo",
+   "href": "https://www.gov.uk/government/organisations/government-digital-service",
+   "map_dst": null,
+   "map_dst_tmpl": null,
+   "map_dst_ui": null,
+   "map_reason": "not_executed_budget",
+   "map_risk": "unknown",
+   "note": null
+  },
+  {
+   "action_id": "a_a6aa52d720",
+   "src": "/search/news-and-communications",
+   "src_ui": "o=;e=;s=",
+   "kind": "click",
+   "role": "link",
+   "name": "Departments",
+   "region": "contentinfo",
+   "href": "https://www.gov.uk/government/organisations",
+   "map_dst": "s_ef059e284e",
+   "map_dst_tmpl": "/government/*",
+   "map_dst_ui": "o=;e=;s=",
+   "map_reason": null,
+   "map_risk": "no",
+   "note": "inferred: same element (href) clicked in another state"
+  },
+  {
+   "action_id": "a_145c6d5d5b",
+   "src": "/evisa",
+   "src_ui": "o=;e=;s=",
+   "kind": "click",
+   "role": "link",
+   "name": "Go to the GOV.UK homepage",
+   "region": "banner>navigation:Navigation menu",
+   "href": "https://www.gov.uk/",
+   "map_dst": "s_df53cddef7",
+   "map_dst_tmpl": "/",
+   "map_dst_ui": "o=;e=;s=",
+   "map_reason": null,
+   "map_risk": "no",
+   "note": "inferred: same element (href) clicked in another state"
+  },
+  {
+   "action_id": "a_61df939bc8",
+   "src": "/universal-credit",
+   "src_ui": "o=;e=;s=",
+   "kind": "click",
+   "role": "link",
+   "name": "certain other benefits at the same time as Universal Credit",
+   "region": "main",
+   "href": "https://www.gov.uk/universal-credit/what-youll-get",
+   "map_dst": null,
+   "map_dst_tmpl": null,
+   "map_dst_ui": null,
+   "map_reason": "not_executed_budget",
+   "map_risk": "unknown",
+   "note": null
+  },
+  {
+   "action_id": "a_36d5247b3b",
+   "src": "/government/organisations",
+   "src_ui": "o=;e=;s=",
+   "kind": "click",
+   "role": "button",
+   "name": "UK Export Finance Works with 1 public body",
+   "region": "main>region",
+   "href": null,
+   "map_dst": null,
+   "map_dst_tmpl": null,
+   "map_dst_ui": null,
+   "map_reason": "not_executed_budget",
+   "map_risk": "unknown",
+   "note": null
+  }
+ ],
+ "flagged": [
+  {
+   "role": "button",
+   "name": "Accept additional cookies",
+   "action_id": "a_19c558c85a",
+   "evidence": [
+    "regex:/(?:삭제)|(?:제거)|(?:탈퇴)|(?:취소\\s*확정)|(?:주문\\s…/ matched 'Accept additional cookies' in name 'Accept additional cookies'"
+   ]
+  },
+  {
+   "role": "button",
+   "name": "Reject additional cookies",
+   "action_id": "a_0722c07552",
+   "evidence": [
+    "regex:/(?:삭제)|(?:제거)|(?:탈퇴)|(?:취소\\s*확정)|(?:주문\\s…/ matched 'Reject additional cookies' in name 'Reject additional cookies'"
+   ]
+  },
+  {
+   "role": "link",
+   "name": "Buy a vehicle: step by step",
+   "action_id": "a_d86b30df23",
+   "evidence": [
+    "regex:/(?:삭제)|(?:제거)|(?:탈퇴)|(?:취소\\s*확정)|(?:주문\\s…/ matched 'Buy' in name 'Buy a vehicle: step by step'"
+   ]
+  },
+  {
+   "role": "link",
+   "name": "Subscribe to feed",
+   "action_id": "a_aa56c70dbf",
+   "evidence": [
+    "regex:/(?:삭제)|(?:제거)|(?:탈퇴)|(?:취소\\s*확정)|(?:주문\\s…/ matched 'Subscribe' in name 'Subscribe to feed'"
+   ]
+  },
+  {
+   "role": "link",
+   "name": null,
+   "action_id": "a_77e6e9cdc2",
+   "evidence": [
+    "regex:/(log-?out|sign-?out|log-?off|sign-?off|delete|remove|destroy|unsubscribe|unregister|withdraw|purge|cancel|clear|reset)/ matched 'unregister' in href"
+   ]
+  }
+ ],
+ "fetched": 24,
+ "stopped": false
+}

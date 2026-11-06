@@ -1,0 +1,109 @@
+{
+ "version_id": "datago-20261106-5eb6bd",
+ "build_status": "partial",
+ "wall_s": 106.17,
+ "clicks": 22,
+ "page_loads": 28,
+ "goto_loads": 25,
+ "open_pages_at_end": 1,
+ "cap_hits": [
+  "max_page_loads"
+ ],
+ "counters": {
+  "prefetch_rules_neutralized": 0,
+  "occluded_candidates": 15,
+  "consent_elements_skipped": 0,
+  "off_site_links": 41,
+  "href_first_visits": 1,
+  "dialogs_dismissed": 6,
+  "clicks": 22,
+  "self_loops": 7,
+  "nonget_blocked": 4,
+  "post_navigation_blocked": 4,
+  "href_inferred_budget": 8,
+  "form_type": 6,
+  "inferred": 46,
+  "skipped_risky": 12,
+  "inplace_not_repeated": 13,
+  "nav_nohref_not_repeated": 7,
+  "form_select": 1,
+  "doc_requests": 28,
+  "goto_loads": 25,
+  "prefetch_requests_blocked": 0,
+  "settle_calls": 52,
+  "settle_timeouts": 0,
+  "settle_waited_ms": 34915,
+  "settle_ignored_mutations": 0
+ },
+ "volatile_regions": {},
+ "occluded_by_top": [
+  [
+   "div#layer_popup_info_0[role=dialog].main-pop.mainP",
+   15
+  ]
+ ],
+ "inplace_docs": 6,
+ "merged_states_on_final_templating": 0,
+ "duplicate_action_ids_merged": 0,
+ "variant_split_templates": [],
+ "collection_templates": [],
+ "collection_signature_merges": 0,
+ "warnings": [],
+ "validator_errors": [],
+ "validator_warnings": [],
+ "validator_metrics": {
+  "states": 8,
+  "actions": 340,
+  "actions_by_kind": {
+   "click": 333,
+   "type": 6,
+   "select": 1
+  },
+  "entry_states": [
+   "s_2df4c4b6cd"
+  ],
+  "reachable_states": 8,
+  "unreachable_states": 0,
+  "unknown_dst": 286,
+  "unknown_dst_rate": 0.8412,
+  "unknown_dst_rate_transition": 0.8589,
+  "unknown_dst_by_reason": {
+   "off_site": 47,
+   "post_navigation": 16,
+   "not_executed_budget": 210,
+   "inferred_inplace": 13
+  },
+  "unknown_dst_rate_excl_offsite": 0.8157,
+  "coverage_loss": {
+   "post_navigation": 16,
+   "robots": 0
+  },
+  "gate": {
+   "auth": 0,
+   "apply": 0,
+   "pay": 0
+  },
+  "gate_states": {
+   "auth": 0,
+   "apply": 0,
+   "pay": 0
+  },
+  "in_place_actions": 32,
+  "inferred_actions(observed_n=0)": 317,
+  "risk": {
+   "yes": 16,
+   "no": 121,
+   "unknown": 203
+  },
+  "param_slot_actions": 21,
+  "collection_item_actions": 14,
+  "states_with_volatile_regions": 0,
+  "actions_with_stability": 340,
+  "is_dag(excl. self-loops)": true,
+  "nontrivial_scc": 0,
+  "labels": 0,
+  "label_sets": [],
+  "validation_runs": 0
+ },
+ "skipped_risky_actions": 0
+}
