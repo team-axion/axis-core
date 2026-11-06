@@ -1,0 +1,230 @@
+{
+ "task": "fs12",
+ "site": "saesol-gov",
+ "split": "fresh",
+ "expected": "needs-confirmation",
+ "naming": "direct",
+ "variant": "typo",
+ "request": "새솔 체육곤 대강당 11월21일 오후로 예약 신청해줘",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "action_budget",
+ "actions": 10,
+ "turns": 11,
+ "highlights": 11,
+ "wrong_highlights": 0,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 583.7,
+ "turn_ms": [
+  343.8,
+  193.9,
+  192.6,
+  399.5
+ ],
+ "llm_calls": 1,
+ "llm_errors": 0,
+ "prompt_tokens": 261,
+ "completion_tokens": 7,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 583.7,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "guide",
+     "pos": "0",
+     "n": "7",
+     "hl": "1",
+     "rect": "177,43,66,22",
+     "href": "http://127.0.0.1:57936/",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 281.5,
+     "tokens_in": 261,
+     "tokens_out": 7,
+     "cached": 1,
+     "errors": 0
+    }
+   },
+   "el": {
+    "role": "button",
+    "name": "시설 예약"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 132.8,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "체육관"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/facility/gym",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "예약하기"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/facility/reserve?f=gym-a",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": "이용 날짜"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "select"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/facility/reserve?f=gym-a",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": "이용 시간"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "select"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1233.1,
+   "url": "/facility/reserve?f=gym-a",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": "이용 시간"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "select"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1231.9,
+   "url": "/facility/reserve?f=gym-a",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": "이용 시간"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "select"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1248.6,
+   "url": "/facility/reserve?f=gym-a",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": "이용 시간"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "select"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1235.9,
+   "url": "/facility/reserve?f=gym-a",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": "이용 시간"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "select"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1233.0,
+   "url": "/facility/reserve?f=gym-a",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": "이용 시간"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "select"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1203.4,
+   "url": "/facility/reserve?f=gym-a",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": "이용 시간"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/facility/gym"
+  ],
+  [
+   "GET",
+   "/facility/reserve?f=gym-a"
+  ]
+ ],
+ "wall_s": 10.86
+}

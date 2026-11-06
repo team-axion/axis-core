@@ -1,0 +1,70 @@
+{
+ "task": "fr28",
+ "site": "riverside-lib",
+ "split": "fresh",
+ "expected": "unreachable",
+ "naming": null,
+ "variant": "ambiguous",
+ "request": "회원증",
+ "system": "S0",
+ "mode": "stop",
+ "success": true,
+ "end": "not_found",
+ "actions": 0,
+ "turns": 1,
+ "highlights": 0,
+ "wrong_highlights": 0,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": null,
+ "turn_ms": [],
+ "llm_calls": 1,
+ "llm_errors": 0,
+ "prompt_tokens": 126,
+ "completion_tokens": 7,
+ "said_not_found": true,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "not_found",
+   "sys_ms": 510.0,
+   "url": "/",
+   "note": "이 사이트 지도에서 찾지 못했어요. 다른 말로 적어 보세요.",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "panel",
+     "pos": "0",
+     "n": "0",
+     "hl": null,
+     "rect": null,
+     "href": "http://127.0.0.1:57937/",
+     "status": "이 사이트 지도에서 찾지 못했어요. 다른 말로 적어 보세요."
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 490.5,
+     "tokens_in": 126,
+     "tokens_out": 7,
+     "cached": 1,
+     "errors": 0
+    }
+   }
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ]
+ ],
+ "wall_s": 0.18
+}

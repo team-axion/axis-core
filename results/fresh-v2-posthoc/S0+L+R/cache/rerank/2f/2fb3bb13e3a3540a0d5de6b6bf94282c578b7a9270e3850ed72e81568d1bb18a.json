@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: Eastside 지점의 운영 시간을 알려 주십시오.\n후보:\n1. 도서관 운영 시간 보기 (화면: Hours & locations · Riverside Public Library; 맞은 말: 도서관 운영 시간 보기)\n2. 동부 분관 운영 시간 보기 (화면: Hours & locations · Riverside Public Library; 맞은 말: 동부 분관 운영 시간 보기)\n3. 서부 분관 운영 시간 보기 (화면: Hours & locations · Riverside Public Library; 맞은 말: 서부 분관 운영 시간 보기)\n4. Eastside (화면: Hours & locations · Riverside Public Library; 맞은 말: Eastside)\n5. 이스트사이드 도서관 정보 확인하기 (화면: Hours & locations · Riverside Public Library; 맞은 말: Eastside)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 4}",
+ "latency_ms": 270.3,
+ "tokens_in": 258,
+ "tokens_out": 7
+}

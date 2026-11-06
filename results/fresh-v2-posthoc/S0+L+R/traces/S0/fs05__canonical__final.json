@@ -1,0 +1,139 @@
+{
+ "task": "fs05",
+ "site": "saesol-gov",
+ "split": "fresh",
+ "expected": "needs-confirmation",
+ "naming": "indirect",
+ "variant": "canonical",
+ "request": "다른 동네에서 새솔시로 이사 왔는데 신고하는 거 접수까지 해줘",
+ "system": "S0",
+ "mode": "final",
+ "success": false,
+ "end": "done",
+ "actions": 4,
+ "turns": 5,
+ "highlights": 4,
+ "wrong_highlights": 4,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 995.7,
+ "turn_ms": [
+  351.8,
+  251.4,
+  346.1,
+  248.4
+ ],
+ "llm_calls": 1,
+ "llm_errors": 0,
+ "prompt_tokens": 257,
+ "completion_tokens": 7,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 995.7,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "guide",
+     "pos": "0",
+     "n": "4",
+     "hl": "1",
+     "rect": "99,43,66,22",
+     "href": "http://127.0.0.1:57926/",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 751.7,
+     "tokens_in": 257,
+     "tokens_out": 7,
+     "cached": 1,
+     "errors": 0
+    }
+   },
+   "el": {
+    "role": "button",
+    "name": "생활 정보"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 137.2,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "생활 쓰레기 배출"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/life/waste",
+   "note": "",
+   "el": {
+    "role": "tab",
+    "name": "대형 폐기물"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 129.1,
+   "url": "/life/waste",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "대형 폐기물 배출 신고"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 0.0,
+   "url": "/minwon/apply/bulky-waste",
+   "note": ""
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/life/waste"
+  ],
+  [
+   "GET",
+   "/minwon/apply/bulky-waste"
+  ]
+ ],
+ "wall_s": 2.25
+}
