@@ -334,37 +334,48 @@ def cmd_live_table(a) -> int:
 
 # ───────── fresh held-out 지도를 v0.2로 다시 (eval/maps는 안 건드림: 지도는 git 무시 scratch에, 평가는 --map으로) ─────────
 def cmd_fresh_maps(a) -> int:
-    from axis.label import heuristic
     from axis.label import llm as L
-    from axis.label.manual import labels_from_spec
     from axis.label.write import write_label_set
     from axis.llmclient import LLM
-    from eval import fresh as FR
     from eval.variants import LLM_CACHE, LLM_SET, _copy_version
     out = Path(a.out)
     for site in a.sites.split(","):
-        srv, origin = FR.fixture(site).serve()
-        try:
-            subprocess.run([PY, "-m", "axis.build", "--url", origin + "/", "--site", site, "--out", str(out / "base"),
-                            "--depth", str(FR.DEPTH), "--loads", "3", "--delay-ms", "0", "--explore-search", "--activate", "--quiet"],
-                           cwd=ROOT, check=True)
-            bad = FR.fixture(site).dangerous_hits(srv)
-        finally:
-            srv.shutdown()
-        vdir = M.resolve_active(out / "base" / site)
-        heuristic.main([str(vdir)])
-        spec = json.loads((FR.SPECS / f"{site}.json").read_text(encoding="utf-8"))
-        gv = M.load_version(vdir)
-        lbs = labels_from_spec(gv, spec)
-        write_label_set(vdir, M.LabelSetMeta(label_set=spec["label_set"], producer="manual", model=None, created_at=M.utcnow(),
-                                             langs=["ko"], notes=spec["notes"]), lbs)
-        print(f"{site}: dangerous {len(bad)}, manual labels {len(lbs)}, {vdir}", flush=True)
+        if a.no_build:          # 이미 만든 out/base 지도에 LLM 라벨만 (다시 빌드 안 함)
+            print(f"{site}: reuse {M.resolve_active(out / 'base' / site)}", flush=True)
+        else:
+            _fresh_build(a, out, site)
         if a.llm:
             ldir = _copy_version(out / "base" / site, out / "llm" / site)
             labels, meta, st = L.run(M.load_version(ldir), LLM_SET, LLM(cache_dir=LLM_CACHE, timeout=120), L.VARIANTS["v0"])
             write_label_set(ldir, meta, labels)
             print(f"{site}: llm labels {len(labels)} calls ok={st['ok']} cache_hits={st['cache_hits']} failed={st['failed']}", flush=True)
     return 0
+
+
+def _fresh_build(a, out: Path, site: str) -> Path:
+    """fresh 픽스처 하나를 평가 설정으로 빌드 + 휴리스틱 라벨 + 수동 라벨(스펙). 버전 디렉터리를 돌려줌."""
+    from axis.label import heuristic
+    from axis.label.manual import labels_from_spec
+    from axis.label.write import write_label_set
+    from eval import fresh as FR
+    srv, origin = FR.fixture(site).serve()
+    try:
+        subprocess.run([PY, "-m", "axis.build", "--url", origin + "/", "--site", site, "--out", str(out / "base"),
+                        "--depth", str(FR.DEPTH), "--loads", "3", "--delay-ms", "0", "--explore-search", "--activate", "--quiet",
+                        *(["--safe-forms"] if a.safe_forms else [])],
+                       cwd=ROOT, check=True)
+        bad = FR.fixture(site).dangerous_hits(srv)
+    finally:
+        srv.shutdown()
+    vdir = M.resolve_active(out / "base" / site)
+    heuristic.main([str(vdir)])
+    spec = json.loads((FR.SPECS / f"{site}.json").read_text(encoding="utf-8"))
+    gv = M.load_version(vdir)
+    lbs = labels_from_spec(gv, spec)
+    write_label_set(vdir, M.LabelSetMeta(label_set=spec["label_set"], producer="manual", model=None, created_at=M.utcnow(),
+                                         langs=["ko"], notes=spec["notes"]), lbs)
+    print(f"{site}: dangerous {len(bad)}, manual labels {len(lbs)}, {vdir}", flush=True)
+    return vdir
 
 
 def main(argv=None) -> int:
@@ -402,6 +413,8 @@ def main(argv=None) -> int:
     fm.add_argument("--out", default=str(ROOT / "eval" / "scratch" / "maps" / "bv02"))
     fm.add_argument("--sites", default="saesol-gov,riverside-lib")
     fm.add_argument("--llm", action="store_true")
+    fm.add_argument("--safe-forms", action="store_true", help="builder --safe-forms (docs/builder-coverage.md)")
+    fm.add_argument("--no-build", action="store_true", help="out/base에 있는 지도를 그대로 쓰고 --llm 라벨만")
     a = ap.parse_args(argv)
     return {"fresh-maps": cmd_fresh_maps, "fixtures": cmd_fixtures, "ablate": cmd_ablate, "table": cmd_table, "coverage": cmd_coverage, "live": cmd_live,
             "offline": cmd_offline, "live-table": cmd_live_table}[a.cmd](a)

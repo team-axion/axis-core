@@ -52,8 +52,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--no-infer-href", dest="infer_href", action="store_false", help="leave budget-skipped GET links as unknown")
     ap.add_argument("--no-hide-banners", dest="hide_banners", action="store_false", help="do not detect/hide cookie banners")
     ap.add_argument("--no-gates", dest="gates", action="store_false", help="no gate/boundary detection")
+    ap.add_argument("--safe-forms", action="store_true",
+                    help="LOCAL test sites only (loopback host, refused otherwise): fill multi-step forms with fixed dummy "
+                         "values, advance next/continue steps and confirm-dialog openers past the depth limit, record final "
+                         "buttons as irreversible without pressing them (docs/builder-coverage.md)")
+    ap.add_argument("--form-steps", type=int, default=4, help="safe-forms: max chain of form steps / dialog openers")
     ap.add_argument("--quiet", action="store_true", help="less progress output")
     a = ap.parse_args(argv)
+    if a.form_steps < 0:
+        ap.error("--form-steps must be >= 0")
     res = build_graph(a.url, a.site, a.out, depth=a.depth, max_states=a.max_states, max_clicks=a.max_clicks,
                       loads=a.loads, stability_threshold=a.stability_threshold, delay_ms=a.delay_ms,
                       headless=a.headless, block_regex=a.block_regex, skip_regex=a.skip_regex, seed=a.seed, respect_robots=a.robots,
@@ -63,7 +70,8 @@ def main(argv: list[str] | None = None) -> int:
                       max_hovers=a.max_hovers, scroll=a.scroll, frames=a.frames, href_first=a.href_first,
                       prioritize=a.prioritize, split_budget=a.split_budget, max_inplace_states=a.max_inplace_states,
                       inplace_load_share=a.inplace_load_share, infer_href=a.infer_href, hide_banners=a.hide_banners,
-                      gates=a.gates, log=(lambda *_: None) if a.quiet else print)
+                      gates=a.gates, safe_forms=a.safe_forms, form_steps=a.form_steps,
+                      log=(lambda *_: None) if a.quiet else print)
     print(summary(res))
     for e in res.metrics["validator_errors"]:
         print("ERROR", e)

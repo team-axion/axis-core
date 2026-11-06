@@ -3,7 +3,8 @@
 1. 템플릿 다시 계산: 탐색 중 템플릿은 그때까지 본 URL 기준이라, 끝에서 전체 URL로 다시 계산하고 같은
    (url_template, ui_key, variant)가 된 상태를 합친다(먼저 본 상태가 대표).
    variant(rev3 §3): 같은 (url_template, ui_key)에 내용 서명(폼 칸)이 2개 이상이면 군집마다 variant = 서명, 아니면 "".
-   컬렉션 항목 템플릿(묶음/슬롯 클릭으로 온 URL의 템플릿)은 서명과 상관없이 하나(variant "").
+   컬렉션 항목 템플릿(묶음/슬롯 클릭으로 온 URL의 템플릿)은 서명과 상관없이 하나(variant ""). 단 safe-forms 폼 단계
+   상태(Node.step)는 서명으로 가른다.
 2. ID는 전부 models.py 공식(state_id_of / element_key_of / action_id_of)으로. 같은 action_id가 두 번 나오면
    실제로 실행한 쪽(observed_n 큰 쪽)을 남긴다.
 3. in-place 쌍(A→B, B→A, 같은 url_template)은 reverse_action_id로 잇는다.
@@ -25,11 +26,11 @@ def to_models(ex: Explorer) -> tuple[list, list, dict]:
     sigs: dict = {}
     for n in nodes:
         t = ex.tm.template(n.url)
-        sigs.setdefault((t, n.key[1]), set()).add("" if t in coll else n.csig)
+        sigs.setdefault((t, n.key[1]), set()).add("" if t in coll and not n.step else n.csig)
     final: dict = {}
-    for n in nodes:
+    for n in nodes:     # safe-forms 폼 단계 상태(step)는 컬렉션 템플릿이어도 서명으로 가른다(1/2/3단계는 다른 화면)
         t = ex.tm.template(n.url)
-        final[n.key] = (t, n.key[1], n.csig if t not in coll and len(sigs[(t, n.key[1])]) > 1 else "")
+        final[n.key] = (t, n.key[1], n.csig if (t not in coll or n.step) and len(sigs[(t, n.key[1])]) > 1 else "")
     groups: dict = {}
     for n in nodes:
         groups.setdefault(final[n.key], []).append(n)

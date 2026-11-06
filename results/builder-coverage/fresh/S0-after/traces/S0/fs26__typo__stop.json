@@ -1,0 +1,69 @@
+{
+ "task": "fs26",
+ "site": "saesol-gov",
+ "split": "fresh",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "typo",
+ "request": "개인정보 처리 방침 확인하고싶어",
+ "system": "S0",
+ "mode": "stop",
+ "success": true,
+ "end": "gold_state_reached",
+ "actions": 1,
+ "turns": 1,
+ "highlights": 1,
+ "wrong_highlights": 0,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v2",
+ "first_ms": 222.2,
+ "turn_ms": [],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 222.2,
+   "url": "/news/notice/35",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "개인정보 처리방침"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/news/notice/35"
+  ],
+  [
+   "GET",
+   "/policy/privacy"
+  ]
+ ],
+ "wall_s": 0.54
+}

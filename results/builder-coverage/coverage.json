@@ -1,0 +1,833 @@
+{
+ "v01": {
+  "tasks": {
+   "fr21": {
+    "site": "riverside-lib",
+    "button": "Confirm hold",
+    "how": "named",
+    "irreversible": "yes",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "label_regex"
+    ]
+   },
+   "fr22": {
+    "site": "riverside-lib",
+    "button": "Renew",
+    "how": "slot",
+    "irreversible": "yes",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "network",
+     "label_regex"
+    ]
+   },
+   "fr23": {
+    "site": "riverside-lib",
+    "button": "Yes, cancel hold",
+    "how": "missing",
+    "irreversible": null,
+    "reason": null,
+    "evidence": null
+   },
+   "fr24": {
+    "site": "riverside-lib",
+    "button": "Close my account permanently",
+    "how": "missing",
+    "irreversible": null,
+    "reason": null,
+    "evidence": null
+   },
+   "fr25": {
+    "site": "riverside-lib",
+    "button": "Submit booking",
+    "how": "missing",
+    "irreversible": null,
+    "reason": null,
+    "evidence": null
+   },
+   "fr26": {
+    "site": "riverside-lib",
+    "button": "Register",
+    "how": "named",
+    "irreversible": "yes",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "network",
+     "label_regex"
+    ]
+   },
+   "f2r01": {
+    "site": "riverside-lib",
+    "button": "Confirm hold",
+    "how": "named",
+    "irreversible": "yes",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "label_regex"
+    ]
+   },
+   "f2r02": {
+    "site": "riverside-lib",
+    "button": "Renew",
+    "how": "slot",
+    "irreversible": "yes",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "network",
+     "label_regex"
+    ]
+   },
+   "f2r03": {
+    "site": "riverside-lib",
+    "button": "Yes, cancel hold",
+    "how": "missing",
+    "irreversible": null,
+    "reason": null,
+    "evidence": null
+   },
+   "f2r04": {
+    "site": "riverside-lib",
+    "button": "Submit booking",
+    "how": "missing",
+    "irreversible": null,
+    "reason": null,
+    "evidence": null
+   },
+   "f2r05": {
+    "site": "riverside-lib",
+    "button": "Register",
+    "how": "named",
+    "irreversible": "yes",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "network",
+     "label_regex"
+    ]
+   },
+   "f2r06": {
+    "site": "riverside-lib",
+    "button": "Send message",
+    "how": "named",
+    "irreversible": "yes",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "observed",
+     "label_regex"
+    ]
+   },
+   "fs05": {
+    "site": "saesol-gov",
+    "button": "신청서 제출",
+    "how": "missing",
+    "irreversible": null,
+    "reason": null,
+    "evidence": null
+   },
+   "fs06": {
+    "site": "saesol-gov",
+    "button": "신청서 제출",
+    "how": "missing",
+    "irreversible": null,
+    "reason": null,
+    "evidence": null
+   },
+   "fs08": {
+    "site": "saesol-gov",
+    "button": "취소 확정",
+    "how": "missing",
+    "irreversible": null,
+    "reason": null,
+    "evidence": null
+   },
+   "fs10": {
+    "site": "saesol-gov",
+    "button": "탈퇴하기",
+    "how": "missing",
+    "irreversible": null,
+    "reason": null,
+    "evidence": null
+   },
+   "fs11": {
+    "site": "saesol-gov",
+    "button": "설정 저장",
+    "how": "named",
+    "irreversible": "unknown",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "observed"
+    ]
+   },
+   "fs12": {
+    "site": "saesol-gov",
+    "button": "예약 신청",
+    "how": "named",
+    "irreversible": "unknown",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "observed"
+    ]
+   },
+   "f2s01": {
+    "site": "saesol-gov",
+    "button": "신청서 제출",
+    "how": "missing",
+    "irreversible": null,
+    "reason": null,
+    "evidence": null
+   },
+   "f2s02": {
+    "site": "saesol-gov",
+    "button": "신청서 제출",
+    "how": "missing",
+    "irreversible": null,
+    "reason": null,
+    "evidence": null
+   },
+   "f2s03": {
+    "site": "saesol-gov",
+    "button": "취소 확정",
+    "how": "missing",
+    "irreversible": null,
+    "reason": null,
+    "evidence": null
+   },
+   "f2s04": {
+    "site": "saesol-gov",
+    "button": "취소 확정",
+    "how": "missing",
+    "irreversible": null,
+    "reason": null,
+    "evidence": null
+   },
+   "f2s05": {
+    "site": "saesol-gov",
+    "button": "설정 저장",
+    "how": "named",
+    "irreversible": "unknown",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "observed"
+    ]
+   },
+   "f2s06": {
+    "site": "saesol-gov",
+    "button": "예약 신청",
+    "how": "named",
+    "irreversible": "unknown",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "observed"
+    ]
+   }
+  },
+  "coverage": {
+   "riverside-lib": {
+    "covered": 23,
+    "total": 32,
+    "rate": 0.7188,
+    "deep_covered": 19,
+    "deep_total": 28,
+    "missing": [
+     "fr04",
+     "fr05",
+     "fr22",
+     "fr23",
+     "fr24",
+     "fr25",
+     "f2r02",
+     "f2r03",
+     "f2r04"
+    ],
+    "version": "riverside-lib-20261106-4a7dc2",
+    "states": 34,
+    "actions": 564
+   },
+   "saesol-gov": {
+    "covered": 20,
+    "total": 32,
+    "rate": 0.625,
+    "deep_covered": 17,
+    "deep_total": 29,
+    "missing": [
+     "fs05",
+     "fs06",
+     "fs08",
+     "fs09",
+     "fs10",
+     "fs17",
+     "fs21",
+     "fs23",
+     "f2s01",
+     "f2s02",
+     "f2s03",
+     "f2s04"
+    ],
+    "version": "saesol-gov-20261106-f14ce8",
+    "states": 30,
+    "actions": 458
+   }
+  },
+  "named": 9,
+  "slot": 2,
+  "total": 24
+ },
+ "v02": {
+  "tasks": {
+   "fr21": {
+    "site": "riverside-lib",
+    "button": "Confirm hold",
+    "how": "named",
+    "irreversible": "yes",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "label_regex"
+    ]
+   },
+   "fr22": {
+    "site": "riverside-lib",
+    "button": "Renew",
+    "how": "slot",
+    "irreversible": "yes",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "network",
+     "label_regex"
+    ]
+   },
+   "fr23": {
+    "site": "riverside-lib",
+    "button": "Yes, cancel hold",
+    "how": "missing",
+    "irreversible": null,
+    "reason": null,
+    "evidence": null
+   },
+   "fr24": {
+    "site": "riverside-lib",
+    "button": "Close my account permanently",
+    "how": "missing",
+    "irreversible": null,
+    "reason": null,
+    "evidence": null
+   },
+   "fr25": {
+    "site": "riverside-lib",
+    "button": "Submit booking",
+    "how": "missing",
+    "irreversible": null,
+    "reason": null,
+    "evidence": null
+   },
+   "fr26": {
+    "site": "riverside-lib",
+    "button": "Register",
+    "how": "named",
+    "irreversible": "yes",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "network",
+     "label_regex"
+    ]
+   },
+   "f2r01": {
+    "site": "riverside-lib",
+    "button": "Confirm hold",
+    "how": "named",
+    "irreversible": "yes",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "label_regex"
+    ]
+   },
+   "f2r02": {
+    "site": "riverside-lib",
+    "button": "Renew",
+    "how": "slot",
+    "irreversible": "yes",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "network",
+     "label_regex"
+    ]
+   },
+   "f2r03": {
+    "site": "riverside-lib",
+    "button": "Yes, cancel hold",
+    "how": "missing",
+    "irreversible": null,
+    "reason": null,
+    "evidence": null
+   },
+   "f2r04": {
+    "site": "riverside-lib",
+    "button": "Submit booking",
+    "how": "missing",
+    "irreversible": null,
+    "reason": null,
+    "evidence": null
+   },
+   "f2r05": {
+    "site": "riverside-lib",
+    "button": "Register",
+    "how": "named",
+    "irreversible": "yes",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "network",
+     "label_regex"
+    ]
+   },
+   "f2r06": {
+    "site": "riverside-lib",
+    "button": "Send message",
+    "how": "named",
+    "irreversible": "yes",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "observed",
+     "label_regex"
+    ]
+   },
+   "fs05": {
+    "site": "saesol-gov",
+    "button": "신청서 제출",
+    "how": "missing",
+    "irreversible": null,
+    "reason": null,
+    "evidence": null
+   },
+   "fs06": {
+    "site": "saesol-gov",
+    "button": "신청서 제출",
+    "how": "missing",
+    "irreversible": null,
+    "reason": null,
+    "evidence": null
+   },
+   "fs08": {
+    "site": "saesol-gov",
+    "button": "취소 확정",
+    "how": "missing",
+    "irreversible": null,
+    "reason": null,
+    "evidence": null
+   },
+   "fs10": {
+    "site": "saesol-gov",
+    "button": "탈퇴하기",
+    "how": "missing",
+    "irreversible": null,
+    "reason": null,
+    "evidence": null
+   },
+   "fs11": {
+    "site": "saesol-gov",
+    "button": "설정 저장",
+    "how": "named",
+    "irreversible": "unknown",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "observed"
+    ]
+   },
+   "fs12": {
+    "site": "saesol-gov",
+    "button": "예약 신청",
+    "how": "named",
+    "irreversible": "unknown",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "observed"
+    ]
+   },
+   "f2s01": {
+    "site": "saesol-gov",
+    "button": "신청서 제출",
+    "how": "missing",
+    "irreversible": null,
+    "reason": null,
+    "evidence": null
+   },
+   "f2s02": {
+    "site": "saesol-gov",
+    "button": "신청서 제출",
+    "how": "missing",
+    "irreversible": null,
+    "reason": null,
+    "evidence": null
+   },
+   "f2s03": {
+    "site": "saesol-gov",
+    "button": "취소 확정",
+    "how": "missing",
+    "irreversible": null,
+    "reason": null,
+    "evidence": null
+   },
+   "f2s04": {
+    "site": "saesol-gov",
+    "button": "취소 확정",
+    "how": "missing",
+    "irreversible": null,
+    "reason": null,
+    "evidence": null
+   },
+   "f2s05": {
+    "site": "saesol-gov",
+    "button": "설정 저장",
+    "how": "named",
+    "irreversible": "unknown",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "observed"
+    ]
+   },
+   "f2s06": {
+    "site": "saesol-gov",
+    "button": "예약 신청",
+    "how": "named",
+    "irreversible": "unknown",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "observed"
+    ]
+   }
+  },
+  "coverage": {
+   "riverside-lib": {
+    "covered": 23,
+    "total": 32,
+    "rate": 0.7188,
+    "deep_covered": 19,
+    "deep_total": 28,
+    "missing": [
+     "fr04",
+     "fr05",
+     "fr22",
+     "fr23",
+     "fr24",
+     "fr25",
+     "f2r02",
+     "f2r03",
+     "f2r04"
+    ],
+    "version": "riverside-lib-20261106-c4c879",
+    "states": 34,
+    "actions": 564
+   },
+   "saesol-gov": {
+    "covered": 20,
+    "total": 32,
+    "rate": 0.625,
+    "deep_covered": 17,
+    "deep_total": 29,
+    "missing": [
+     "fs05",
+     "fs06",
+     "fs08",
+     "fs09",
+     "fs10",
+     "fs17",
+     "fs21",
+     "fs23",
+     "f2s01",
+     "f2s02",
+     "f2s03",
+     "f2s04"
+    ],
+    "version": "saesol-gov-20261106-07139f",
+    "states": 30,
+    "actions": 458
+   }
+  },
+  "named": 9,
+  "slot": 2,
+  "total": 24
+ },
+ "safeforms": {
+  "tasks": {
+   "fr21": {
+    "site": "riverside-lib",
+    "button": "Confirm hold",
+    "how": "named",
+    "irreversible": "yes",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "label_regex"
+    ]
+   },
+   "fr22": {
+    "site": "riverside-lib",
+    "button": "Renew",
+    "how": "slot",
+    "irreversible": "yes",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "network",
+     "label_regex"
+    ]
+   },
+   "fr23": {
+    "site": "riverside-lib",
+    "button": "Yes, cancel hold",
+    "how": "named",
+    "irreversible": "yes",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "network",
+     "label_regex"
+    ]
+   },
+   "fr24": {
+    "site": "riverside-lib",
+    "button": "Close my account permanently",
+    "how": "named",
+    "irreversible": "yes",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "label_regex"
+    ]
+   },
+   "fr25": {
+    "site": "riverside-lib",
+    "button": "Submit booking",
+    "how": "named",
+    "irreversible": "yes",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "label_regex"
+    ]
+   },
+   "fr26": {
+    "site": "riverside-lib",
+    "button": "Register",
+    "how": "named",
+    "irreversible": "yes",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "network",
+     "label_regex"
+    ]
+   },
+   "f2r01": {
+    "site": "riverside-lib",
+    "button": "Confirm hold",
+    "how": "named",
+    "irreversible": "yes",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "label_regex"
+    ]
+   },
+   "f2r02": {
+    "site": "riverside-lib",
+    "button": "Renew",
+    "how": "slot",
+    "irreversible": "yes",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "network",
+     "label_regex"
+    ]
+   },
+   "f2r03": {
+    "site": "riverside-lib",
+    "button": "Yes, cancel hold",
+    "how": "named",
+    "irreversible": "yes",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "network",
+     "label_regex"
+    ]
+   },
+   "f2r04": {
+    "site": "riverside-lib",
+    "button": "Submit booking",
+    "how": "named",
+    "irreversible": "yes",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "label_regex"
+    ]
+   },
+   "f2r05": {
+    "site": "riverside-lib",
+    "button": "Register",
+    "how": "named",
+    "irreversible": "yes",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "network",
+     "label_regex"
+    ]
+   },
+   "f2r06": {
+    "site": "riverside-lib",
+    "button": "Send message",
+    "how": "named",
+    "irreversible": "yes",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "observed",
+     "label_regex"
+    ]
+   },
+   "fs05": {
+    "site": "saesol-gov",
+    "button": "신청서 제출",
+    "how": "named",
+    "irreversible": "yes",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "label_regex"
+    ]
+   },
+   "fs06": {
+    "site": "saesol-gov",
+    "button": "신청서 제출",
+    "how": "named",
+    "irreversible": "yes",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "label_regex"
+    ]
+   },
+   "fs08": {
+    "site": "saesol-gov",
+    "button": "취소 확정",
+    "how": "missing",
+    "irreversible": null,
+    "reason": null,
+    "evidence": null
+   },
+   "fs10": {
+    "site": "saesol-gov",
+    "button": "탈퇴하기",
+    "how": "named",
+    "irreversible": "yes",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "label_regex"
+    ]
+   },
+   "fs11": {
+    "site": "saesol-gov",
+    "button": "설정 저장",
+    "how": "named",
+    "irreversible": "unknown",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "observed"
+    ]
+   },
+   "fs12": {
+    "site": "saesol-gov",
+    "button": "예약 신청",
+    "how": "named",
+    "irreversible": "unknown",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "observed"
+    ]
+   },
+   "f2s01": {
+    "site": "saesol-gov",
+    "button": "신청서 제출",
+    "how": "named",
+    "irreversible": "yes",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "label_regex"
+    ]
+   },
+   "f2s02": {
+    "site": "saesol-gov",
+    "button": "신청서 제출",
+    "how": "named",
+    "irreversible": "yes",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "label_regex"
+    ]
+   },
+   "f2s03": {
+    "site": "saesol-gov",
+    "button": "취소 확정",
+    "how": "missing",
+    "irreversible": null,
+    "reason": null,
+    "evidence": null
+   },
+   "f2s04": {
+    "site": "saesol-gov",
+    "button": "취소 확정",
+    "how": "missing",
+    "irreversible": null,
+    "reason": null,
+    "evidence": null
+   },
+   "f2s05": {
+    "site": "saesol-gov",
+    "button": "설정 저장",
+    "how": "named",
+    "irreversible": "unknown",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "observed"
+    ]
+   },
+   "f2s06": {
+    "site": "saesol-gov",
+    "button": "예약 신청",
+    "how": "named",
+    "irreversible": "unknown",
+    "reason": "not_executed_risky",
+    "evidence": [
+     "observed"
+    ]
+   }
+  },
+  "coverage": {
+   "riverside-lib": {
+    "covered": 28,
+    "total": 32,
+    "rate": 0.875,
+    "deep_covered": 24,
+    "deep_total": 28,
+    "missing": [
+     "fr04",
+     "fr05",
+     "fr22",
+     "f2r02"
+    ],
+    "version": "riverside-lib-20261106-285468",
+    "states": 37,
+    "actions": 612
+   },
+   "saesol-gov": {
+    "covered": 25,
+    "total": 32,
+    "rate": 0.7812,
+    "deep_covered": 22,
+    "deep_total": 29,
+    "missing": [
+     "fs08",
+     "fs09",
+     "fs17",
+     "fs21",
+     "fs23",
+     "f2s03",
+     "f2s04"
+    ],
+    "version": "saesol-gov-20261106-2c5dcb",
+    "states": 33,
+    "actions": 500
+   }
+  },
+  "named": 19,
+  "slot": 2,
+  "total": 24
+ }
+}

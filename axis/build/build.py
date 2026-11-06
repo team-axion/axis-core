@@ -16,6 +16,7 @@ from urllib.parse import urlparse
 from . import forms as F
 from ..crawl import robots as RB
 from . import robotsfetch as RF
+from . import safeforms as SF
 from ._paths import ROOT, models
 from .browser import Browser
 from .explore import Config, Explorer
@@ -74,8 +75,12 @@ async def abuild_graph(url: str, site: str, out: str | Path, *, depth: int = 2, 
                        href_first: bool = True, prioritize: bool = True, split_budget: bool = True,
                        max_inplace_states: int = 0, inplace_load_share: float = 0.35, infer_href: bool = True,
                        hide_banners: bool = True, gates: bool = True, polite: bool | None = None,
+                       safe_forms: bool = False, form_steps: int = 4,
                        log=print) -> BuildResult:
     from playwright.async_api import async_playwright
+
+    if safe_forms:          # 브라우저를 띄우기 전에 거절: 외부 사이트에서는 폼 입력 금지(docs/builder-coverage.md)
+        SF.local_only(url)
 
     t0 = time.monotonic()
     respect_robots = default_robots(url) if respect_robots is None else respect_robots
@@ -86,7 +91,7 @@ async def abuild_graph(url: str, site: str, out: str | Path, *, depth: int = 2, 
                  explore_search=explore_search, page_budget_s=page_budget_s, hover=hover, max_hovers=max_hovers,
                  scroll=scroll, frames=frames, href_first=href_first, prioritize=prioritize, split_budget=split_budget,
                  max_inplace_states=max_inplace_states, inplace_load_share=inplace_load_share, infer_href=infer_href,
-                 hide_banners=hide_banners, gates=gates, polite=polite)
+                 hide_banners=hide_banners, gates=gates, polite=polite, safe_forms=safe_forms, form_steps=form_steps)
     rules = RiskRules(block_regex or [], skip_regex or [])
     robots = Robots(url, respect_robots, log)
     if not robots.allowed(url):
@@ -129,6 +134,12 @@ async def abuild_graph(url: str, site: str, out: str | Path, *, depth: int = 2, 
               "activate": activate, "loads_per_page": loads, "stability_threshold": stability_threshold,
               "volatile_region_ratio": M.VOLATILE_REGION_RATIO, "slot_fixtures": {"query": F.SEARCH_FIXTURE},
               "risk_patterns": rules.patterns,
+              # safe-forms(opt-in, 로컬 사이트만): 쓴 규칙과 고정 더미 값. 꺼져 있으면 enabled False만
+              "safe_forms_rules": ({"enabled": True, "form_steps": form_steps, "dummy_values": SF.DUMMY,
+                                    "step_rx": SF.STEP_RX.pattern, "back_rx": SF.BACK_RX.pattern, "session_rx": SF.SESSION_RX.pattern,
+                                    "steps": ex.c["safe_form_steps"], "get_steps": ex.c["safe_form_get_steps"],
+                                    "probes": ex.c["safe_form_probes"], "precommit_links": ex.c["safe_form_precommit_links"],
+                                    "commits_not_pressed": ex.c["safe_form_commits"]} if safe_forms else {"enabled": False}),
               # v0.2: 쿠키/동의 배너는 감지·숨김만(누르지 않음). 문서 수 = 배너를 본 문서 로드 수
               "consent_banners": {"rule": "BannerClick-style words + fixed/sticky or cookie-named ancestor; never clicked",
                                   "docs_detected": ex.c["consent_banner_docs"], "docs_hidden": ex.c["consent_banner_hidden_docs"],
@@ -148,6 +159,7 @@ async def abuild_graph(url: str, site: str, out: str | Path, *, depth: int = 2, 
                   build_cost=M.BuildCost(wall_s=wall, clicks=ex.c["clicks"], page_loads=ex.c["doc_requests"], llm_calls=0),
                   build_status=status,
                   notes=(f"click-BFS v0.2 depth={depth}; warnings={len(ex.warnings)}; caps={sorted(ex.cap_hits)}"
+                         + ("; safe-forms (local site: form steps dummy-filled, final buttons not pressed)" if safe_forms else "")
                          + (f"; consent banner detected on {ex.c['consent_banner_docs']} doc(s), hidden (CSS) on "
                             f"{ex.c['consent_banner_hidden_docs']}, never clicked" if ex.c["consent_banner_docs"] else "")),
                   schema_rev=M.SCHEMA_REV)
