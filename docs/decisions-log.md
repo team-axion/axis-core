@@ -183,3 +183,21 @@
 7. **독립 검증 1회(verifier, 읽기 전용) 반영**: 숫자 틀림 0. 고친 것: 초록의 과제 수(RQ1은 TEST 35과제/175, 45과제는 RQ2), "상태 합침이 가장 해로움"을 "같은 50% 비율에서"로(라벨 100% 삭제 29.3%도 같은 수준), S0+L+R vs S1 과제 단위 비유의 문장 추가, 분석의 56%/53%를 S0+L+R 값으로 명시, 비용 1/11을 S0+L+R 값으로 명시, 윤리 절의 서버 전송 항목(role, 이름, 랜드마크, href 쿼리 포함 가능).
    - 남긴 것: 표 4의 S0 "NC 도달 16"과 표 2의 S0+L 짝 비교(4/17, p = 0.007)·S0+R 지연은 허용 문서 표에는 없고 결과 파일(`results/*/results.json`, `results/rq1-test/compare_test.md`)에서 계산한 값이다(16/12는 eval.md §6.1에도 있음). 표는 결과 파일 생성이 원칙이라 그대로 둠.
    - 참고 문헌 제목은 `acl.sty`가 "References"를 박아 둬서 영어로 둠(공식 스타일 파일을 안 고치려고).
+
+## 2026-11-06 feat/numcheck (slides/ + report/ 숫자 독립 감사)
+
+방법: `report/main.tex`, `report/tables/*.tex`, `slides/build.py`, `slides/script.md`의 숫자/주장을 `docs/eval.md`, `docs/review-1.md`, `docs/labeler.md`, `docs/pipeline.md`, `docs/builder-v01.md`, `docs/viz.md`, `docs/demo.md`, `docs/security.md`와 `results/*`(compare_test.md, failures_test.md, fixtures-full/results.json), `docs/measure/*.json`, `maps/*/ACTIVE` 지도, 코드 상수(`schema/models.py` 경로 비용, `axis/serve/store.py` MIN_SCORE, `eval/systems/runtime_llm.py` 150개)에 하나씩 맞췄다.
+`report/make_tables.py`를 다시 돌려 표 8개가 커밋된 것과 바이트 단위로 같음을 먼저 확인했다(표 숫자 = results 파일).
+
+1. **빌더 prefetch는 원자료(`docs/measure/builder-v01-*.json`)를 정답으로**: dyn-spec `server_doc_gets` 67 → 10, `server_prefetch` 60 → 0. 보고서의 "prefetch로 생긴 서버 문서 요청 67 → 0"을 고치고, 원인인 builder-v01 §0의 "prefetch hit 67 → 0"도 60 → 0으로 고침(슬라이드 7은 이미 맞았음). feat/midterm-slides 8에서 남긴 "이율원 확인 필요"를 원자료로 닫음.
+2. **파이프라인 순서**: 보고서의 `build → validate → label → diff`를 pipeline.md §1 그대로 `build → validate → diff → label`로.
+3. **"LLM 라벨이 차이의 약 1/3을 메움"은 산수가 틀림**: (38.7 − 29.3) / (52.4 − 29.3) = 0.41 → "약 40%"로. 보고서와 eval.md §13 둘 다 고침(슬라이드에는 이 말이 없음).
+4. **과장/모호 표현**: 결론의 "완전한 결정성"을 "3번 반복에서 결과가 하나도 안 바뀜"으로, "UI 언어와 상관없는 위험 표시"에 위험 unknown 폼 제출을 놓친 것(6, 수정 뒤 4)을 같이 적음. 낡은 지도 shift 판은 "메뉴 순서 이동"이 아니라 "메뉴 맨 앞에 항목 끼우기", rename 판은 "이름만"이 아니라 Print도 없어짐. BM25 최저 점수는 "넘는"이 아니라 "이상, 최대 5개"(`score < 2.0`이면 버림).
+5. **윤리 절에 robots 사고를 적음**: "robots.txt 준수"만 쓰면 gov.uk 쇼케이스에서 막힌 주소 2번 로드(eval.md §6.2)를 숨기는 셈이라 한 문장 추가.
+6. **같은 S1인데 74%/75%**: 안전 표(fixtures-full, 74%)와 RQ1 표(rq1-test rep1, 75%)는 다른 실행이다. 본문과 표 캡션(`make_tables.py`)에 다른 실행이라고 적음. 숫자는 그대로.
+7. **토큰 "약 135" → 보고서만 "약 136"**: 보고서 표 3이 136(= 23,732 / 175)이라 본문을 표에 맞춤. 슬라이드/대본/eval.md의 "약 135"는 근사로 맞는 값이라 안 바꿈.
+8. **모델 [TODO] 일부 채움**: 2026-11-06 `curl localhost:18001/v1/models`의 `root = cyankiwi/Qwen3.5-9B-AWQ-4bit`, vLLM, `max_model_len 8192`를 각주로. 실험 결과 파일/캐시에는 서빙 이름 `qwen35-9b`만 있어서 **실험 때도 같은 가중치였는지는 확인 못 함 → 이율원 확인**. Qwen3.5 논문/모델 카드 인용은 확인할 수 없어서 [TODO]로 남김.
+9. **실사이트 [TODO]는 안 채움**: 고친 robots 해석기로 다시 돌린 실사이트 결과가 없다. 새 실사이트 실행은 이번 감사 범위(있는 데이터로 채우기) 밖이라 안 함.
+10. **대본 2곳**: 슬라이드 6의 before_after 왼쪽은 옛 크롤러 결과가 아니라 옛 모델 규칙을 같은 데이터에 적용한 개념도(viz.md §3)라고 바로잡음. 슬라이드 15 대본의 v3n 문장을 "8개에서 23개로"로 분명히 함.
+11. **xelatex 글꼴 경고 0으로**: 한글 `\emph`가 바탕체 이탤릭이 없어 그냥 똑바로 나오던 것을 `FakeSlant=0.15`로, 굵은 고정폭(Inconsolata Bold, 은돋움 Bold)을 지정. 모두 TeX Live 안 파일.
+12. **슬라이드 검사 venv는 레포 밖** `~/.hermes/cache/scratch/slides-venv`(python-pptx==1.0.2 = `slides/requirements.txt`, 새 의존성 없음).
