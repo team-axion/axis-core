@@ -1,5 +1,7 @@
 # 빌더 v0 → v0.1 (클릭 BFS → axis-graph/1 지도)
 
+> v0.2(2026-11-06): href 먼저, 후보 점수, 예산 분리, robots RFC 9309, 관문/경계(스키마 rev4), 쿠키 배너 → `docs/builder-v02.md`.
+
 **v0.1 (2026-11-06)**: 보정 backlog(settle, prefetch, 호버 메뉴, POST 이동, 무한 스크롤, iframe, shadow)와 스키마 rev3. 바뀐 것과 측정은 `docs/builder-v01.md`, 숫자 표는 아래 §11. 이 문서의 §1-§10은 v0 설명이고, v0.1에서 달라진 곳에는 *(v0.1)* 표시를 했다.
 
 작성 2026-10-29. 코드: `axis/build/`, 테스트: `tests/test_builder.py`, 픽스처: `tests/fixtures/mini_admin.py`.

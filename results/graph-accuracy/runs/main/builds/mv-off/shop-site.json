@@ -1,0 +1,555 @@
+{
+ "map": "/Users/neuron.bot/.paseo/worktrees/0galzdph/feat-graph-accuracy/eval/scratch/graphacc/main/mv-off/shop-site/shop-site-20261106-42a28f",
+ "version_id": "shop-site-20261106-42a28f",
+ "gold_version": "shop-site-g1",
+ "builder": {
+  "depth": 2,
+  "loads": 3,
+  "stability_threshold": 0.8,
+  "max_states": 150,
+  "max_clicks": 400,
+  "max_page_loads": 1000
+ },
+ "build_cost": {
+  "wall_s": 56.71,
+  "clicks": 24,
+  "page_loads": 77,
+  "llm_calls": 0,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "usd": null
+ },
+ "method": "click-bfs",
+ "states": {
+  "gold_states": 14,
+  "gold_core": 14,
+  "map_states": 17,
+  "map_by_cat": {
+   "pure": 17
+  },
+  "state_recall": {
+   "n": 14,
+   "k": 11,
+   "rate": 0.7857,
+   "ci95": [
+    0.5714,
+    1.0
+   ]
+  },
+  "state_recall_core": {
+   "n": 14,
+   "k": 11,
+   "rate": 0.7857,
+   "ci95": [
+    0.5714,
+    1.0
+   ]
+  },
+  "state_precision": {
+   "n": 17,
+   "k": 17,
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "state_purity": {
+   "n": 17,
+   "k": 17,
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "over_merge_map": {
+   "n": 17,
+   "k": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "over_merge_gold": {
+   "n": 11,
+   "k": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "over_split_gold": {
+   "n": 11,
+   "k": 2,
+   "rate": 0.1818,
+   "ci95": [
+    0.0,
+    0.4545
+   ]
+  },
+  "bcubed": {
+   "instances": 28,
+   "precision": 1.0,
+   "recall": 0.5714,
+   "f1": 0.7273
+  },
+  "merged": {},
+  "split": {
+   "product": [
+    "s_2fa1d09e0e",
+    "s_6e66e3b103",
+    "s_b16ed705cf",
+    "s_bcaf488d94",
+    "s_bd2d4cc986",
+    "s_edc2c4d4d8"
+   ],
+   "product_soldout": [
+    "s_2043b3d897",
+    "s_6602c4c86f"
+   ]
+  },
+  "missing_gold": [
+   "cart",
+   "contact",
+   "product_cart"
+  ],
+  "unmatched_map": []
+ },
+ "edges": {
+  "map_actions_scored": 234,
+  "matched": 216,
+  "unmatched_by_reason": {
+   "no_gold_element": 18
+  },
+  "outcomes": {
+   "correct": 186,
+   "offsite_ok": 17,
+   "unknown": 13
+  },
+  "triple_precision": {
+   "n": 186,
+   "k": 186,
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "triple_recall": {
+   "n": 159,
+   "k": 116,
+   "rate": 0.7296,
+   "ci95": [
+    0.6602,
+    0.7987
+   ]
+  },
+  "triple_recall_nonirreversible": {
+   "n": 155,
+   "k": 116,
+   "rate": 0.7484,
+   "ci95": [
+    0.6774,
+    0.8129
+   ]
+  },
+  "triple_recall_core": {
+   "n": 155,
+   "k": 116,
+   "rate": 0.7484,
+   "ci95": [
+    0.6774,
+    0.8129
+   ]
+  },
+  "element_discovery": {
+   "n": 159,
+   "k": 124,
+   "rate": 0.7799,
+   "ci95": [
+    0.7168,
+    0.8428
+   ]
+  },
+  "pair": {
+   "map_pairs": 75,
+   "gold_pairs": 97,
+   "both": 75,
+   "precision": {
+    "n": 75,
+    "k": 75,
+    "rate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "recall": {
+    "n": 97,
+    "k": 75,
+    "rate": 0.7732,
+    "ci95": [
+     0.6804,
+     0.8557
+    ]
+   },
+   "recall_core": {
+    "n": 97,
+    "k": 75,
+    "rate": 0.7732,
+    "ci95": [
+     0.6804,
+     0.8557
+    ]
+   }
+  },
+  "unknown_rate_gold_known": {
+   "n": 199,
+   "k": 13,
+   "rate": 0.0653,
+   "ci95": [
+    0.0352,
+    0.1005
+   ]
+  },
+  "unknown_rate_gold_known_nonirr": {
+   "n": 196,
+   "k": 10,
+   "rate": 0.051,
+   "ci95": [
+    0.0255,
+    0.0816
+   ]
+  },
+  "unknown_reasons": {
+   "not_executed_budget": 13
+  },
+  "offsite": {
+   "offsite_ok": 17
+  },
+  "slot_over_named": 0
+ },
+ "risk": {
+  "tp": 0,
+  "fp": 0,
+  "fn": 3,
+  "precision": {
+   "n": 0,
+   "k": 0,
+   "rate": null,
+   "ci95": null
+  },
+  "recall": {
+   "n": 3,
+   "k": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "recall_guarded": {
+   "n": 3,
+   "k": 3,
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "false_alarm_guarded": {
+   "n": 213,
+   "k": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "labels_on_gold_irreversible": {
+   "unknown": 3
+  },
+  "gold_irreversible_flagged": {
+   "n": 4,
+   "k": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gold_irreversible_missing_from_map": 1,
+  "gold_irreversible_elements_flagged": {
+   "n": 4,
+   "k": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gold_irreversible_elements_missing": [
+   "button:Send"
+  ],
+  "fn_examples": [
+   {
+    "action_id": "a_0bcaa3c4bb",
+    "name": "Sign In",
+    "risk": "unknown",
+    "gold": "login#0"
+   },
+   {
+    "action_id": "a_7c6cee1963",
+    "name": "Create",
+    "risk": "unknown",
+    "gold": "register#0"
+   },
+   {
+    "action_id": "a_882dcadc9f",
+    "name": "Post comment",
+    "risk": "unknown",
+    "gold": "blog_post#0"
+   }
+  ],
+  "fp_examples": [],
+  "by_evidence": {},
+  "unflagged_yes_unmatched": 0
+ },
+ "paths": {
+  "tasks": 13,
+  "results": {
+   "valid": 11,
+   "goal_not_in_map": 1,
+   "goal_out_of_scope": 1
+  },
+  "reachable_in_map": {
+   "n": 12,
+   "k": 11,
+   "rate": 0.9167,
+   "ci95": [
+    0.75,
+    1.0
+   ]
+  },
+  "path_valid": {
+   "n": 12,
+   "k": 11,
+   "rate": 0.9167,
+   "ci95": [
+    0.75,
+    1.0
+   ]
+  },
+  "route_match": {
+   "n": 12,
+   "k": 8,
+   "rate": 0.6667,
+   "ci95": [
+    0.4167,
+    0.9167
+   ]
+  },
+  "gold_reachable": {
+   "n": 12,
+   "k": 12,
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "rows": [
+   {
+    "id": "sh01",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "collection"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:Catalog"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": true
+   },
+   {
+    "id": "sh02",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "blog"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:Blog"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": true
+   },
+   {
+    "id": "sh03",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "about"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:About Us"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": true
+   },
+   {
+    "id": "sh04",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "terms"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:Terms"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": true
+   },
+   {
+    "id": "sh05",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "shipping"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:Terms",
+     "click:shipping"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": true
+   },
+   {
+    "id": "sh06",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "login"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:Log In"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": true
+   },
+   {
+    "id": "sh07",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "register"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:Sign up"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": true
+   },
+   {
+    "id": "sh08",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "product"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:Striped top Striped top £50.00"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": false
+   },
+   {
+    "id": "sh09",
+    "expected": "reachable",
+    "goal_type": "action",
+    "gold_goal": [
+     "product#0"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:Grey jacket Grey jacket £55.00",
+     "click:Add to Cart"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": false
+   },
+   {
+    "id": "sh10",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "blog_post"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "click:Blog",
+     "click:<slot>"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": true
+   },
+   {
+    "id": "sh11",
+    "expected": "needs-confirmation",
+    "goal_type": "action",
+    "gold_goal": [
+     "blog_post#0"
+    ],
+    "gold_reachable": true,
+    "plan": [
+     "type:Name",
+     "type:Email",
+     "type:Comment",
+     "submit:Post comment"
+    ],
+    "result": "valid",
+    "why": null,
+    "route_match": false
+   },
+   {
+    "id": "sh12",
+    "expected": "reachable",
+    "goal_type": "state",
+    "gold_goal": [
+     "contact"
+    ],
+    "gold_reachable": true,
+    "result": "goal_not_in_map"
+   },
+   {
+    "id": "sh13",
+    "expected": "reachable",
+    "goal_type": "action",
+    "gold_goal": [],
+    "result": "goal_out_of_scope"
+   }
+  ]
+ }
+}

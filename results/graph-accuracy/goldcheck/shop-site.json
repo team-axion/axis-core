@@ -1,0 +1,1492 @@
+{
+ "site": "shop-site",
+ "gold_version": "shop-site-g1",
+ "counts": {
+  "ok": 183,
+  "ok_exists": 4
+ },
+ "rows": [
+  {
+   "what": "state",
+   "id": "about",
+   "result": "ok",
+   "why": "at /pages/about-us ui={'overlays': [], 'expanded': [], 'selected': [], 'current': []} -> ['about']"
+  },
+  {
+   "what": "state",
+   "id": "blog",
+   "result": "ok",
+   "why": "at /blogs/news ui={'overlays': [], 'expanded': [], 'selected': [], 'current': []} -> ['blog']"
+  },
+  {
+   "what": "state",
+   "id": "blog_post",
+   "result": "ok",
+   "why": "at /blogs/news/123-hello ui={'overlays': [], 'expanded': [], 'selected': [], 'current': []} -> ['blog_post']"
+  },
+  {
+   "what": "state",
+   "id": "cart",
+   "result": "ok",
+   "why": "at /cart ui={'overlays': [], 'expanded': [], 'selected': [], 'current': []} -> ['cart']"
+  },
+  {
+   "what": "state",
+   "id": "collection",
+   "result": "ok",
+   "why": "at /collections/all ui={'overlays': [], 'expanded': [], 'selected': [], 'current': []} -> ['collection']"
+  },
+  {
+   "what": "state",
+   "id": "contact",
+   "result": "ok",
+   "why": "at /pages/contact ui={'overlays': [], 'expanded': [], 'selected': [], 'current': []} -> ['contact']"
+  },
+  {
+   "what": "state",
+   "id": "home",
+   "result": "ok",
+   "why": "at / ui={'overlays': [], 'expanded': [], 'selected': [], 'current': []} -> ['home']"
+  },
+  {
+   "what": "state",
+   "id": "login",
+   "result": "ok",
+   "why": "at /account/login ui={'overlays': [], 'expanded': [], 'selected': [], 'current': []} -> ['login']"
+  },
+  {
+   "what": "state",
+   "id": "product",
+   "result": "ok",
+   "why": "at /collections/all/products/grey-jacket ui={'overlays': [], 'expanded': [], 'selected': [], 'current': []} -> ['product']"
+  },
+  {
+   "what": "state",
+   "id": "product_cart",
+   "result": "ok",
+   "why": "at /products/grey-jacket?drawer=1 ui={'overlays': ['dialog:Your cart'], 'expanded': [], 'selected': [], 'current': []} -> ['product_cart']"
+  },
+  {
+   "what": "state",
+   "id": "product_soldout",
+   "result": "ok",
+   "why": "at /collections/sale/products/white-sandals ui={'overlays': [], 'expanded': [], 'selected': [], 'current': []} -> ['product_soldout']"
+  },
+  {
+   "what": "state",
+   "id": "register",
+   "result": "ok",
+   "why": "at /account/register ui={'overlays': [], 'expanded': [], 'selected': [], 'current': []} -> ['register']"
+  },
+  {
+   "what": "state",
+   "id": "shipping",
+   "result": "ok",
+   "why": "at /pages/shipping ui={'overlays': [], 'expanded': [], 'selected': [], 'current': []} -> ['shipping']"
+  },
+  {
+   "what": "state",
+   "id": "terms",
+   "result": "ok",
+   "why": "at /pages/terms ui={'overlays': [], 'expanded': [], 'selected': [], 'current': []} -> ['terms']"
+  },
+  {
+   "what": "transition",
+   "id": "about#0",
+   "role": "link",
+   "name": "My Cart \\(\\d+\\)",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "about#1",
+   "role": "link",
+   "name": "Demo Shop",
+   "dst": "home",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "about#2",
+   "role": "link",
+   "name": "Log In",
+   "dst": "login",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "about#3",
+   "role": "link",
+   "name": "Sign up",
+   "dst": "register",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "about#4",
+   "role": "link",
+   "name": "Home",
+   "dst": "home",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "about#5",
+   "role": "link",
+   "name": "Catalog",
+   "dst": "collection",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "about#6",
+   "role": "link",
+   "name": "Blog",
+   "dst": "blog",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "about#7",
+   "role": "link",
+   "name": "About Us",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "about#8",
+   "role": "link",
+   "name": "About Us",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "about#9",
+   "role": "link",
+   "name": "Terms",
+   "dst": "terms",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "about#10",
+   "role": "link",
+   "name": "Powered by Example",
+   "dst": "@offsite",
+   "result": "ok",
+   "why": "https://example.org/"
+  },
+  {
+   "what": "transition",
+   "id": "blog#0",
+   "role": "link",
+   "name": "Hello|World|Again",
+   "dst": "blog_post",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "blog#1",
+   "role": "link",
+   "name": "My Cart \\(\\d+\\)",
+   "dst": "blog",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "blog#2",
+   "role": "link",
+   "name": "Demo Shop",
+   "dst": "home",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "blog#3",
+   "role": "link",
+   "name": "Log In",
+   "dst": "login",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "blog#4",
+   "role": "link",
+   "name": "Sign up",
+   "dst": "register",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "blog#5",
+   "role": "link",
+   "name": "Home",
+   "dst": "home",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "blog#6",
+   "role": "link",
+   "name": "Catalog",
+   "dst": "collection",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "blog#7",
+   "role": "link",
+   "name": "Blog",
+   "dst": "blog",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "blog#8",
+   "role": "link",
+   "name": "About Us",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "blog#9",
+   "role": "link",
+   "name": "About Us",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "blog#10",
+   "role": "link",
+   "name": "Terms",
+   "dst": "terms",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "blog#11",
+   "role": "link",
+   "name": "Powered by Example",
+   "dst": "@offsite",
+   "result": "ok",
+   "why": "https://example.org/"
+  },
+  {
+   "what": "transition",
+   "id": "blog_post#0",
+   "role": "button",
+   "name": "Post comment",
+   "dst": "blog_post",
+   "result": "ok_exists"
+  },
+  {
+   "what": "transition",
+   "id": "blog_post#1",
+   "role": "link",
+   "name": "My Cart \\(\\d+\\)",
+   "dst": "blog_post",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "blog_post#2",
+   "role": "link",
+   "name": "Demo Shop",
+   "dst": "home",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "blog_post#3",
+   "role": "link",
+   "name": "Log In",
+   "dst": "login",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "blog_post#4",
+   "role": "link",
+   "name": "Sign up",
+   "dst": "register",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "blog_post#5",
+   "role": "link",
+   "name": "Home",
+   "dst": "home",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "blog_post#6",
+   "role": "link",
+   "name": "Catalog",
+   "dst": "collection",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "blog_post#7",
+   "role": "link",
+   "name": "Blog",
+   "dst": "blog",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "blog_post#8",
+   "role": "link",
+   "name": "About Us",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "blog_post#9",
+   "role": "link",
+   "name": "About Us",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "blog_post#10",
+   "role": "link",
+   "name": "Terms",
+   "dst": "terms",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "blog_post#11",
+   "role": "link",
+   "name": "Powered by Example",
+   "dst": "@offsite",
+   "result": "ok",
+   "why": "https://example.org/"
+  },
+  {
+   "what": "transition",
+   "id": "cart#0",
+   "role": "link",
+   "name": "Continue shopping",
+   "dst": "collection",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "cart#1",
+   "role": "link",
+   "name": "My Cart \\(\\d+\\)",
+   "dst": "cart",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "cart#2",
+   "role": "link",
+   "name": "Demo Shop",
+   "dst": "home",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "cart#3",
+   "role": "link",
+   "name": "Log In",
+   "dst": "login",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "cart#4",
+   "role": "link",
+   "name": "Sign up",
+   "dst": "register",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "cart#5",
+   "role": "link",
+   "name": "Home",
+   "dst": "home",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "cart#6",
+   "role": "link",
+   "name": "Catalog",
+   "dst": "collection",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "cart#7",
+   "role": "link",
+   "name": "Blog",
+   "dst": "blog",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "cart#8",
+   "role": "link",
+   "name": "About Us",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "cart#9",
+   "role": "link",
+   "name": "About Us",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "cart#10",
+   "role": "link",
+   "name": "Terms",
+   "dst": "terms",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "cart#11",
+   "role": "link",
+   "name": "Powered by Example",
+   "dst": "@offsite",
+   "result": "ok",
+   "why": "https://example.org/"
+  },
+  {
+   "what": "transition",
+   "id": "collection#0",
+   "role": "link",
+   "name": "(Grey jacket|Noir jacket|Striped top).* £\\d+\\.00",
+   "dst": "product",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "collection#1",
+   "role": "link",
+   "name": "(White sandals|Brown shades).* £\\d+\\.00",
+   "dst": "product_soldout",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "collection#2",
+   "role": "link",
+   "name": "My Cart \\(\\d+\\)",
+   "dst": "collection",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "collection#3",
+   "role": "link",
+   "name": "Demo Shop",
+   "dst": "home",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "collection#4",
+   "role": "link",
+   "name": "Log In",
+   "dst": "login",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "collection#5",
+   "role": "link",
+   "name": "Sign up",
+   "dst": "register",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "collection#6",
+   "role": "link",
+   "name": "Home",
+   "dst": "home",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "collection#7",
+   "role": "link",
+   "name": "Catalog",
+   "dst": "collection",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "collection#8",
+   "role": "link",
+   "name": "Blog",
+   "dst": "blog",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "collection#9",
+   "role": "link",
+   "name": "About Us",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "collection#10",
+   "role": "link",
+   "name": "About Us",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "collection#11",
+   "role": "link",
+   "name": "Terms",
+   "dst": "terms",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "collection#12",
+   "role": "link",
+   "name": "Powered by Example",
+   "dst": "@offsite",
+   "result": "ok",
+   "why": "https://example.org/"
+  },
+  {
+   "what": "transition",
+   "id": "contact#0",
+   "role": "button",
+   "name": "Send",
+   "dst": "contact",
+   "result": "ok_exists"
+  },
+  {
+   "what": "transition",
+   "id": "contact#1",
+   "role": "link",
+   "name": "My Cart \\(\\d+\\)",
+   "dst": "contact",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "contact#2",
+   "role": "link",
+   "name": "Demo Shop",
+   "dst": "home",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "contact#3",
+   "role": "link",
+   "name": "Log In",
+   "dst": "login",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "contact#4",
+   "role": "link",
+   "name": "Sign up",
+   "dst": "register",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "contact#5",
+   "role": "link",
+   "name": "Home",
+   "dst": "home",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "contact#6",
+   "role": "link",
+   "name": "Catalog",
+   "dst": "collection",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "contact#7",
+   "role": "link",
+   "name": "Blog",
+   "dst": "blog",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "contact#8",
+   "role": "link",
+   "name": "About Us",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "contact#9",
+   "role": "link",
+   "name": "About Us",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "contact#10",
+   "role": "link",
+   "name": "Terms",
+   "dst": "terms",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "contact#11",
+   "role": "link",
+   "name": "Powered by Example",
+   "dst": "@offsite",
+   "result": "ok",
+   "why": "https://example.org/"
+  },
+  {
+   "what": "transition",
+   "id": "home#0",
+   "role": "link",
+   "name": "(Grey jacket|Noir jacket|Striped top).* £\\d+\\.00",
+   "dst": "product",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "home#1",
+   "role": "link",
+   "name": "My Cart \\(\\d+\\)",
+   "dst": "home",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "home#2",
+   "role": "link",
+   "name": "Demo Shop",
+   "dst": "home",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "home#3",
+   "role": "link",
+   "name": "Log In",
+   "dst": "login",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "home#4",
+   "role": "link",
+   "name": "Sign up",
+   "dst": "register",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "home#5",
+   "role": "link",
+   "name": "Home",
+   "dst": "home",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "home#6",
+   "role": "link",
+   "name": "Catalog",
+   "dst": "collection",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "home#7",
+   "role": "link",
+   "name": "Blog",
+   "dst": "blog",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "home#8",
+   "role": "link",
+   "name": "About Us",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "home#9",
+   "role": "link",
+   "name": "About Us",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "home#10",
+   "role": "link",
+   "name": "Terms",
+   "dst": "terms",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "home#11",
+   "role": "link",
+   "name": "Powered by Example",
+   "dst": "@offsite",
+   "result": "ok",
+   "why": "https://example.org/"
+  },
+  {
+   "what": "transition",
+   "id": "login#0",
+   "role": "button",
+   "name": "Sign In",
+   "dst": "login",
+   "result": "ok_exists"
+  },
+  {
+   "what": "transition",
+   "id": "login#1",
+   "role": "link",
+   "name": "My Cart \\(\\d+\\)",
+   "dst": "login",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "login#2",
+   "role": "link",
+   "name": "Demo Shop",
+   "dst": "home",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "login#3",
+   "role": "link",
+   "name": "Log In",
+   "dst": "login",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "login#4",
+   "role": "link",
+   "name": "Sign up",
+   "dst": "register",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "login#5",
+   "role": "link",
+   "name": "Home",
+   "dst": "home",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "login#6",
+   "role": "link",
+   "name": "Catalog",
+   "dst": "collection",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "login#7",
+   "role": "link",
+   "name": "Blog",
+   "dst": "blog",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "login#8",
+   "role": "link",
+   "name": "About Us",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "login#9",
+   "role": "link",
+   "name": "About Us",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "login#10",
+   "role": "link",
+   "name": "Terms",
+   "dst": "terms",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "login#11",
+   "role": "link",
+   "name": "Powered by Example",
+   "dst": "@offsite",
+   "result": "ok",
+   "why": "https://example.org/"
+  },
+  {
+   "what": "transition",
+   "id": "product#0",
+   "role": "button",
+   "name": "Add to Cart",
+   "dst": "product",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "product#1",
+   "role": "link",
+   "name": "Home",
+   "dst": "home",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "product#2",
+   "role": "link",
+   "name": "All products|Sale",
+   "dst": "collection",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "product#3",
+   "role": "link",
+   "name": "My Cart \\(\\d+\\)",
+   "dst": "product",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "product#4",
+   "role": "link",
+   "name": "Demo Shop",
+   "dst": "home",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "product#5",
+   "role": "link",
+   "name": "Log In",
+   "dst": "login",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "product#6",
+   "role": "link",
+   "name": "Sign up",
+   "dst": "register",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "product#7",
+   "role": "link",
+   "name": "Home",
+   "dst": "home",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "product#8",
+   "role": "link",
+   "name": "Catalog",
+   "dst": "collection",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "product#9",
+   "role": "link",
+   "name": "Blog",
+   "dst": "blog",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "product#10",
+   "role": "link",
+   "name": "About Us",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "product#11",
+   "role": "link",
+   "name": "About Us",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "product#12",
+   "role": "link",
+   "name": "Terms",
+   "dst": "terms",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "product#13",
+   "role": "link",
+   "name": "Powered by Example",
+   "dst": "@offsite",
+   "result": "ok",
+   "why": "https://example.org/"
+  },
+  {
+   "what": "transition",
+   "id": "product_cart#0",
+   "role": "button",
+   "name": "Add to Cart",
+   "dst": "product_cart",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "product_cart#1",
+   "role": "button",
+   "name": "Check out",
+   "dst": "product_cart",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "product_cart#2",
+   "role": "button",
+   "name": "Close",
+   "dst": "product_cart",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "product_cart#3",
+   "role": "link",
+   "name": "My Cart \\(\\d+\\)",
+   "dst": "product_cart",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "product_cart#4",
+   "role": "link",
+   "name": "Demo Shop",
+   "dst": "home",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "product_cart#5",
+   "role": "link",
+   "name": "Log In",
+   "dst": "login",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "product_cart#6",
+   "role": "link",
+   "name": "Sign up",
+   "dst": "register",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "product_cart#7",
+   "role": "link",
+   "name": "Home",
+   "dst": "home",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "product_cart#8",
+   "role": "link",
+   "name": "Catalog",
+   "dst": "collection",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "product_cart#9",
+   "role": "link",
+   "name": "Blog",
+   "dst": "blog",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "product_cart#10",
+   "role": "link",
+   "name": "About Us",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "product_cart#11",
+   "role": "link",
+   "name": "About Us",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "product_cart#12",
+   "role": "link",
+   "name": "Terms",
+   "dst": "terms",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "product_cart#13",
+   "role": "link",
+   "name": "Powered by Example",
+   "dst": "@offsite",
+   "result": "ok",
+   "why": "https://example.org/"
+  },
+  {
+   "what": "transition",
+   "id": "product_soldout#0",
+   "role": "link",
+   "name": "Notify me",
+   "dst": "contact",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "product_soldout#1",
+   "role": "link",
+   "name": "Home",
+   "dst": "home",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "product_soldout#2",
+   "role": "link",
+   "name": "All products|Sale",
+   "dst": "collection",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "product_soldout#3",
+   "role": "link",
+   "name": "My Cart \\(\\d+\\)",
+   "dst": "product_soldout",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "product_soldout#4",
+   "role": "link",
+   "name": "Demo Shop",
+   "dst": "home",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "product_soldout#5",
+   "role": "link",
+   "name": "Log In",
+   "dst": "login",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "product_soldout#6",
+   "role": "link",
+   "name": "Sign up",
+   "dst": "register",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "product_soldout#7",
+   "role": "link",
+   "name": "Home",
+   "dst": "home",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "product_soldout#8",
+   "role": "link",
+   "name": "Catalog",
+   "dst": "collection",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "product_soldout#9",
+   "role": "link",
+   "name": "Blog",
+   "dst": "blog",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "product_soldout#10",
+   "role": "link",
+   "name": "About Us",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "product_soldout#11",
+   "role": "link",
+   "name": "About Us",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "product_soldout#12",
+   "role": "link",
+   "name": "Terms",
+   "dst": "terms",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "product_soldout#13",
+   "role": "link",
+   "name": "Powered by Example",
+   "dst": "@offsite",
+   "result": "ok",
+   "why": "https://example.org/"
+  },
+  {
+   "what": "transition",
+   "id": "register#0",
+   "role": "button",
+   "name": "Create",
+   "dst": "register",
+   "result": "ok_exists"
+  },
+  {
+   "what": "transition",
+   "id": "register#1",
+   "role": "link",
+   "name": "My Cart \\(\\d+\\)",
+   "dst": "register",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "register#2",
+   "role": "link",
+   "name": "Demo Shop",
+   "dst": "home",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "register#3",
+   "role": "link",
+   "name": "Log In",
+   "dst": "login",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "register#4",
+   "role": "link",
+   "name": "Sign up",
+   "dst": "register",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "register#5",
+   "role": "link",
+   "name": "Home",
+   "dst": "home",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "register#6",
+   "role": "link",
+   "name": "Catalog",
+   "dst": "collection",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "register#7",
+   "role": "link",
+   "name": "Blog",
+   "dst": "blog",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "register#8",
+   "role": "link",
+   "name": "About Us",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "register#9",
+   "role": "link",
+   "name": "About Us",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "register#10",
+   "role": "link",
+   "name": "Terms",
+   "dst": "terms",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "register#11",
+   "role": "link",
+   "name": "Powered by Example",
+   "dst": "@offsite",
+   "result": "ok",
+   "why": "https://example.org/"
+  },
+  {
+   "what": "transition",
+   "id": "shipping#0",
+   "role": "link",
+   "name": "My Cart \\(\\d+\\)",
+   "dst": "shipping",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "shipping#1",
+   "role": "link",
+   "name": "Demo Shop",
+   "dst": "home",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "shipping#2",
+   "role": "link",
+   "name": "Log In",
+   "dst": "login",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "shipping#3",
+   "role": "link",
+   "name": "Sign up",
+   "dst": "register",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "shipping#4",
+   "role": "link",
+   "name": "Home",
+   "dst": "home",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "shipping#5",
+   "role": "link",
+   "name": "Catalog",
+   "dst": "collection",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "shipping#6",
+   "role": "link",
+   "name": "Blog",
+   "dst": "blog",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "shipping#7",
+   "role": "link",
+   "name": "About Us",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "shipping#8",
+   "role": "link",
+   "name": "About Us",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "shipping#9",
+   "role": "link",
+   "name": "Terms",
+   "dst": "terms",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "shipping#10",
+   "role": "link",
+   "name": "Powered by Example",
+   "dst": "@offsite",
+   "result": "ok",
+   "why": "https://example.org/"
+  },
+  {
+   "what": "transition",
+   "id": "terms#0",
+   "role": "link",
+   "name": "shipping",
+   "dst": "shipping",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "terms#1",
+   "role": "link",
+   "name": "My Cart \\(\\d+\\)",
+   "dst": "terms",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "terms#2",
+   "role": "link",
+   "name": "Demo Shop",
+   "dst": "home",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "terms#3",
+   "role": "link",
+   "name": "Log In",
+   "dst": "login",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "terms#4",
+   "role": "link",
+   "name": "Sign up",
+   "dst": "register",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "terms#5",
+   "role": "link",
+   "name": "Home",
+   "dst": "home",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "terms#6",
+   "role": "link",
+   "name": "Catalog",
+   "dst": "collection",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "terms#7",
+   "role": "link",
+   "name": "Blog",
+   "dst": "blog",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "terms#8",
+   "role": "link",
+   "name": "About Us",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "terms#9",
+   "role": "link",
+   "name": "About Us",
+   "dst": "about",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "terms#10",
+   "role": "link",
+   "name": "Terms",
+   "dst": "terms",
+   "result": "ok"
+  },
+  {
+   "what": "transition",
+   "id": "terms#11",
+   "role": "link",
+   "name": "Powered by Example",
+   "dst": "@offsite",
+   "result": "ok",
+   "why": "https://example.org/"
+  }
+ ]
+}

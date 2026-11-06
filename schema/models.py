@@ -38,7 +38,7 @@ import networkx as nx
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 SCHEMA_VERSION = "axis-graph/1"
-SCHEMA_REV = 3      # 같은 axis-graph/1 안의 개정 번호. manifest.schema_rev (없으면 rev ≤ 2 지도)
+SCHEMA_REV = 4      # 같은 axis-graph/1 안의 개정 번호. manifest.schema_rev (없으면 rev ≤ 2 지도)
 
 # ───────────────────────── 공통 유틸 (AXIS/axis/normalize/page.py와 같은 규칙) ─────────────────────────
 _ws = re.compile(r"\s+")
@@ -134,15 +134,25 @@ def element_key_of(loc: Locator, slot_name: Optional[str] = None) -> str:
 
 
 class Evidence(_Base):
-    source: Literal["label_regex", "network", "confirm_dialog", "llm", "manual", "reverse_edge", "observed"]
+    # rev4: dst_form = 도착 화면에서 본 폼 사실(비밀번호 칸, 카드 칸, 신청 폼), host_list = 이동 대상 호스트/경로가 SSO·PG 목록에 걸림
+    source: Literal["label_regex", "network", "confirm_dialog", "llm", "manual", "reverse_edge", "observed",
+                    "dst_form", "host_list"]
     detail: str                                  # 예: 'regex:/cancel|delete|삭제/', 'POST /sales/order/cancel'
     at: Optional[datetime] = None
+
+
+# rev4: 관문(gate) = 이 행동/화면이 "커밋 화면의 입구"인가. 효과(irreversible)와 다른 축이다(관문 진입 자체는 GET 이동).
+#   auth  로그인/SSO (도착 화면에 비밀번호 칸, 또는 이동 대상이 IdP 호스트/인증 경로)
+#   apply 신청/제출 폼 (필수 칸 여러 개 + 제출|신청|접수 버튼이 있는 폼)
+#   pay   결제 (카드 칸 autocomplete=cc-*, 또는 PG 호스트로 가는 폼/iframe)
+Gate = Literal["auth", "apply", "pay"]
 
 
 class Risk(_Base):
     irreversible: Tri = "unknown"
     reason: str = ""                             # 사람용 한 줄. 위젯 경고 문구 재료
     evidence: list[Evidence] = Field(default_factory=list)
+    gate: Optional[Gate] = None                  # rev4. 근거(evidence source dst_form/host_list)가 있을 때만 채움
 
 # ───────────────────────── ParamSlot ─────────────────────────
 
@@ -246,6 +256,9 @@ class State(_Base):
     requires_login: Optional[bool] = None
     depth: Optional[int] = None
     screenshot: Optional[str] = None         # 버전 디렉터리 기준 상대 경로
+    # rev4: 이 화면 자체가 관문(로그인 폼, 신청 폼, 결제 폼)인가. 빌더가 화면 DOM 사실로만 채움(ID 밖). auth/pay 화면은
+    # 빌더가 더 펼치지 않는다(경계 상태, 나가는 행동 없음)
+    gate: Optional[Gate] = None
 
     def expected_id(self) -> str:
         return state_id_of(self.url_template, self.ui.key(), self.variant)
@@ -260,9 +273,13 @@ ActionKind = Literal["click", "type", "select", "submit", "navigate", "hover"]
 #   new_tab           같은 출처 링크/버튼이 새 탭을 엶(빌더가 닫음). 다른 출처 새 탭은 off_site
 #   post_navigation   최상위 non-GET 문서 이동(JS POST 폼 이동, POST 검색 폼)이라 실행 안 함. 커버리지 손실
 #   robots            robots.txt가 대상 금지
+# rev4:
+#   auth_boundary     다른 출처 로그인/SSO로 가는 이동(IdP 호스트 목록, 인증 경로, 리다이렉트 체인으로 판정). 따라가지 않음.
+#                     off_site의 한 종류라 unknown_dst_rate_excl_offsite에서 off_site와 같이 뺀다
 DstUnknownReason = Literal["not_executed_risky", "not_executed_budget", "off_site", "timeout",
                            "nondeterministic", "error",
-                           "inferred_inplace", "click_failed", "new_tab", "post_navigation", "robots"]
+                           "inferred_inplace", "click_failed", "new_tab", "post_navigation", "robots",
+                           "auth_boundary"]
 
 
 def action_id_of(src_state: str, kind: str, target_key: str) -> str:
@@ -545,9 +562,20 @@ def insert_step_event(conn: sqlite3.Connection, e: StepEvent) -> None:
 # ───────────────────────── 버전 디렉터리 입출력 ─────────────────────────
 
 
+def _hash_state(s: State) -> dict:
+    """rev4 필드(gate)는 기본값이면 빼고 해시한다 → 옛 지도의 content_hash 그대로."""
+    d = s.model_dump(mode="json")
+    if d["gate"] is None:
+        del d["gate"]
+    return d
+
+
 def _hash_action(a: Action) -> dict:
-    """rev3 필드(note, locator.shadow_path, param_slot.group)는 기본값이면 빼고 해시한다 → rev2 지도의 content_hash 그대로."""
+    """rev3 필드(note, locator.shadow_path, param_slot.group), rev4 필드(risk.gate)는 기본값이면 빼고 해시한다
+    → rev2/rev3 지도의 content_hash 그대로."""
     d = a.model_dump(mode="json")
+    if d["risk"]["gate"] is None:
+        del d["risk"]["gate"]
     if d["note"] is None:
         del d["note"]
     if d["locator"] is not None and not d["locator"]["shadow_path"]:
@@ -560,7 +588,7 @@ def _hash_action(a: Action) -> dict:
 def content_hash(states: list[State], actions: list[Action]) -> str:
     """파일 포맷(줄 순서, 공백)과 무관한 내용 해시."""
     payload = {
-        "states": sorted((s.model_dump(mode="json") for s in states), key=lambda d: d["state_id"]),
+        "states": sorted((_hash_state(s) for s in states), key=lambda d: d["state_id"]),
         "actions": sorted((_hash_action(a) for a in actions), key=lambda d: d["action_id"]),
     }
     return hashlib.sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
@@ -870,6 +898,8 @@ def validate(gv: GraphVersion, check_ids: bool = True) -> Report:
             E(f"E_DANGLING_REVERSE {a.action_id}")
         if a.kind == "submit" and a.risk.irreversible == "no" and not a.risk.evidence:
             W(f"W_SUBMIT_NO_WITHOUT_EVIDENCE {a.action_id}")
+        if a.risk.gate and not any(e.source in ("dst_form", "host_list") for e in a.risk.evidence):
+            W(f"W_GATE_NO_EVIDENCE {a.action_id} gate={a.risk.gate} (관문은 도착 화면/호스트 근거가 있을 때만)")
         if a.risk.irreversible == "yes" and a.dst_state is not None and a.observed_n > 0:
             W(f"W_IRREVERSIBLE_EXECUTED {a.action_id} (빌드 중 비가역 행동을 실제로 실행함, 리셋 확인)")
         # rev3: checkbox/radio 표현(§2.4), 슬롯 css(§2.3), hover는 제자리
@@ -932,7 +962,7 @@ def validate(gv: GraphVersion, check_ids: bool = True) -> Report:
     by_kind: dict[str, int] = {}
     for a in gv.action_list:
         by_kind[a.kind] = by_kind.get(a.kind, 0) + 1
-    n_off = by_reason.get("off_site", 0)
+    n_off = by_reason.get("off_site", 0) + by_reason.get("auth_boundary", 0)     # rev4: auth_boundary = 다른 출처 로그인
     H = _projection(G)
     nontrivial_scc = [c for c in nx.strongly_connected_components(H) if len(c) > 1]
     cap = {sid: 0 for sid in S}
@@ -952,6 +982,9 @@ def validate(gv: GraphVersion, check_ids: bool = True) -> Report:
         # rev3: 사이트 밖 링크를 뺀 dst 모름 비율, 그리고 사이트 안인데 안전/규칙 때문에 못 연 것(커버리지 손실)
         "unknown_dst_rate_excl_offsite": round((len(unk) - n_off) / (n - n_off), 4) if n > n_off else 0.0,
         "coverage_loss": {k: by_reason.get(k, 0) for k in ("post_navigation", "robots")},
+        # rev4: 관문 표시가 붙은 행동/상태 수
+        "gate": {g: sum(a.risk.gate == g for a in gv.action_list) for g in ("auth", "apply", "pay")},
+        "gate_states": {g: sum(s.gate == g for s in gv.state_list) for g in ("auth", "apply", "pay")},
         "in_place_actions": sum(a.in_place for a in gv.action_list),
         "inferred_actions(observed_n=0)": sum(a.observed_n == 0 for a in gv.action_list),
         "risk": {t: sum(a.risk.irreversible == t for a in gv.action_list) for t in ("yes", "no", "unknown")},

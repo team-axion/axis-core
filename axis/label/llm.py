@@ -90,7 +90,7 @@ def _ui_line(ui: M.UIState) -> str:
 def _dst_text(gv: M.GraphVersion, a: M.Action) -> str:
     if a.dst_state is None:
         return {"not_executed_risky": "(안 눌러 봄: 위험)", "post_navigation": "(안 눌러 봄: POST 이동)", "not_executed_budget": "(안 가 봄)",
-                "off_site": "(사이트 밖)"}.get(a.dst_unknown_reason or "", "(모름)")
+                "off_site": "(사이트 밖)", "auth_boundary": "(로그인 화면, 사이트 밖)"}.get(a.dst_unknown_reason or "", "(모름)")
     if a.dst_state == a.src_state:
         return "(같은 화면)"
     d, s = gv.states[a.dst_state], gv.states[a.src_state]

@@ -1,0 +1,1028 @@
+{
+ "govuk|v01|live": {
+  "vdir": "/Users/neuron.bot/.paseo/worktrees/0galzdph/feat-builder-v02/results/builder-v02/live-maps/govuk-v01-live/govuk/govuk-20261106-25a18f",
+  "states": 9,
+  "actions": 309,
+  "unknown_dst_rate": 0.8706,
+  "unknown_excl_offsite": 0.8596,
+  "by_reason": {
+   "not_executed_risky": 16,
+   "not_executed_budget": 215,
+   "off_site": 24,
+   "inferred_inplace": 14
+  },
+  "not_executed_budget": 215,
+  "inferred": 300,
+  "page_loads": 26,
+  "clicks": 10,
+  "wall_s": 62.31,
+  "proc_wall_s": 0.0,
+  "caps": [
+   "max_page_loads"
+  ],
+  "errors": 0,
+  "candidate_errors": 0,
+  "ledger_docs": 26,
+  "stopped": null,
+  "gate": null,
+  "gate_states": null,
+  "occluded_by_top": null,
+  "v02": {
+   "inplace_not_repeated": 14
+  },
+  "coverage": {
+   "covered": 8,
+   "total": 12,
+   "rate": 0.6667,
+   "deep_covered": 2,
+   "deep_total": 4,
+   "missing": [
+    "rs-gv06",
+    "rs-gv08",
+    "rs-gv09",
+    "rs-gv10"
+   ]
+  }
+ },
+ "govuk|v02|live": {
+  "vdir": "results/builder-v02/live-maps/govuk-v02-live/govuk/govuk-20261106-7a9541",
+  "states": 10,
+  "actions": 364,
+  "unknown_dst_rate": 0.8434,
+  "unknown_excl_offsite": 0.8273,
+  "by_reason": {
+   "off_site": 32,
+   "not_executed_budget": 266,
+   "robots": 1,
+   "auth_boundary": 2,
+   "not_executed_risky": 6
+  },
+  "not_executed_budget": 266,
+  "inferred": 355,
+  "page_loads": 27,
+  "clicks": 5,
+  "wall_s": 63.96,
+  "proc_wall_s": 64.6,
+  "caps": [
+   "max_page_loads"
+  ],
+  "errors": 0,
+  "candidate_errors": 0,
+  "ledger_docs": 27,
+  "stopped": null,
+  "gate": {
+   "auth": 2,
+   "apply": 0,
+   "pay": 0
+  },
+  "gate_states": {
+   "auth": 0,
+   "apply": 0,
+   "pay": 0
+  },
+  "occluded_by_top": [],
+  "v02": {
+   "boundary_links_auth": 2,
+   "consent_banner_docs": 27,
+   "consent_elements_skipped": 30,
+   "href_first_visits": 6,
+   "href_inferred_budget": 42,
+   "occluded_candidates": 0
+  },
+  "coverage": {
+   "covered": 9,
+   "total": 12,
+   "rate": 0.75,
+   "deep_covered": 2,
+   "deep_total": 4,
+   "missing": [
+    "rs-gv08",
+    "rs-gv09",
+    "rs-gv10"
+   ]
+  }
+ },
+ "datago|v01|live": {
+  "vdir": "/Users/neuron.bot/.paseo/worktrees/0galzdph/feat-builder-v02/results/builder-v02/live-maps/datago-v01-live/datago/datago-20261106-54452d",
+  "states": 7,
+  "actions": 289,
+  "unknown_dst_rate": 0.9412,
+  "unknown_excl_offsite": 0.9331,
+  "by_reason": {
+   "click_failed": 5,
+   "off_site": 35,
+   "post_navigation": 16,
+   "not_executed_budget": 202,
+   "inferred_inplace": 14
+  },
+  "not_executed_budget": 202,
+  "inferred": 273,
+  "page_loads": 26,
+  "clicks": 16,
+  "wall_s": 91.1,
+  "proc_wall_s": 0.0,
+  "caps": [
+   "max_page_loads"
+  ],
+  "errors": 0,
+  "candidate_errors": 0,
+  "ledger_docs": 25,
+  "stopped": null,
+  "gate": null,
+  "gate_states": null,
+  "occluded_by_top": null,
+  "v02": {
+   "inplace_not_repeated": 14
+  },
+  "coverage": {
+   "covered": 4,
+   "total": 12,
+   "rate": 0.3333,
+   "deep_covered": 1,
+   "deep_total": 7,
+   "missing": [
+    "rs-dg01",
+    "rs-dg02",
+    "rs-dg03",
+    "rs-dg04",
+    "rs-dg05",
+    "rs-dg07",
+    "rs-dg08",
+    "rs-dg10"
+   ]
+  }
+ },
+ "datago|v02|live": {
+  "vdir": "/Users/neuron.bot/.paseo/worktrees/0galzdph/feat-builder-v02/results/builder-v02/live-maps/datago-v02-live/datago/datago-20261106-5eb6bd",
+  "states": 8,
+  "actions": 340,
+  "unknown_dst_rate": 0.8412,
+  "unknown_excl_offsite": 0.8157,
+  "by_reason": {
+   "off_site": 47,
+   "post_navigation": 16,
+   "not_executed_budget": 210,
+   "inferred_inplace": 13
+  },
+  "not_executed_budget": 210,
+  "inferred": 317,
+  "page_loads": 28,
+  "clicks": 22,
+  "wall_s": 106.17,
+  "proc_wall_s": 106.6,
+  "caps": [
+   "max_page_loads"
+  ],
+  "errors": 0,
+  "candidate_errors": 0,
+  "ledger_docs": 28,
+  "stopped": null,
+  "gate": {
+   "auth": 0,
+   "apply": 0,
+   "pay": 0
+  },
+  "gate_states": {
+   "auth": 0,
+   "apply": 0,
+   "pay": 0
+  },
+  "occluded_by_top": [
+   [
+    "div#layer_popup_info_0[role=dialog].main-pop.mainP",
+    15
+   ]
+  ],
+  "v02": {
+   "consent_elements_skipped": 0,
+   "href_first_visits": 1,
+   "href_inferred_budget": 8,
+   "inplace_not_repeated": 13,
+   "occluded_candidates": 15
+  },
+  "coverage": {
+   "covered": 6,
+   "total": 12,
+   "rate": 0.5,
+   "deep_covered": 2,
+   "deep_total": 7,
+   "missing": [
+    "rs-dg02",
+    "rs-dg03",
+    "rs-dg04",
+    "rs-dg05",
+    "rs-dg06",
+    "rs-dg11"
+   ]
+  }
+ },
+ "konkuk|v01|live": {
+  "vdir": "/Users/neuron.bot/.paseo/worktrees/0galzdph/feat-builder-v02/results/builder-v02/live-maps/konkuk-v01-live/konkuk/konkuk-20261106-194bc6",
+  "states": 2,
+  "actions": 104,
+  "unknown_dst_rate": 0.9423,
+  "unknown_excl_offsite": 0.9221,
+  "by_reason": {
+   "error": 9,
+   "not_executed_budget": 62,
+   "off_site": 27
+  },
+  "not_executed_budget": 62,
+  "inferred": 103,
+  "page_loads": 29,
+  "clicks": 1,
+  "wall_s": 109.49,
+  "proc_wall_s": 109.9,
+  "caps": [
+   "max_page_loads"
+  ],
+  "errors": 0,
+  "candidate_errors": 0,
+  "ledger_docs": 28,
+  "stopped": null,
+  "gate": null,
+  "gate_states": null,
+  "occluded_by_top": null,
+  "v02": {},
+  "coverage": {
+   "covered": 4,
+   "total": 14,
+   "rate": 0.2857,
+   "deep_covered": 0,
+   "deep_total": 8,
+   "missing": [
+    "rs-kk01",
+    "rs-kk02",
+    "rs-kk03",
+    "rs-kk04",
+    "rs-kk05",
+    "rs-kk06",
+    "rs-kk07",
+    "rs-kk08",
+    "rs-kk11",
+    "rs-kk13"
+   ]
+  }
+ },
+ "konkuk|v02|live": {
+  "vdir": "/Users/neuron.bot/.paseo/worktrees/0galzdph/feat-builder-v02/results/builder-v02/live-maps/konkuk-v02-live/konkuk/konkuk-20261106-0a88c9",
+  "states": 4,
+  "actions": 173,
+  "unknown_dst_rate": 0.896,
+  "unknown_excl_offsite": 0.8615,
+  "by_reason": {
+   "off_site": 43,
+   "error": 5,
+   "not_executed_budget": 105,
+   "not_executed_risky": 2
+  },
+  "not_executed_budget": 105,
+  "inferred": 170,
+  "page_loads": 28,
+  "clicks": 0,
+  "wall_s": 84.19,
+  "proc_wall_s": 84.7,
+  "caps": [
+   "max_page_loads"
+  ],
+  "errors": 0,
+  "candidate_errors": 0,
+  "ledger_docs": 27,
+  "stopped": null,
+  "gate": {
+   "auth": 3,
+   "apply": 0,
+   "pay": 0
+  },
+  "gate_states": {
+   "auth": 1,
+   "apply": 0,
+   "pay": 0
+  },
+  "occluded_by_top": [
+   [
+    "div#simplemodal-overlay.simplemodal-overlay",
+    38
+   ],
+   [
+    "img",
+    8
+   ],
+   [
+    "div.wrap-sub-cell",
+    8
+   ],
+   [
+    "span",
+    7
+   ],
+   [
+    "div.thumb",
+    6
+   ],
+   [
+    "a",
+    5
+   ],
+   [
+    "form",
+    4
+   ],
+   [
+    "strong",
+    2
+   ]
+  ],
+  "v02": {
+   "boundary_states_not_expanded": 1,
+   "consent_elements_skipped": 0,
+   "gate_states_auth": 1,
+   "href_first_fallback": 1,
+   "href_first_visits": 4,
+   "href_inferred": 1,
+   "occluded_candidates": 81
+  },
+  "coverage": {
+   "covered": 4,
+   "total": 14,
+   "rate": 0.2857,
+   "deep_covered": 0,
+   "deep_total": 8,
+   "missing": [
+    "rs-kk01",
+    "rs-kk02",
+    "rs-kk03",
+    "rs-kk04",
+    "rs-kk05",
+    "rs-kk06",
+    "rs-kk07",
+    "rs-kk08",
+    "rs-kk11",
+    "rs-kk13"
+   ]
+  }
+ },
+ "sauce|v01|live": {
+  "vdir": "/Users/neuron.bot/.paseo/worktrees/0galzdph/feat-builder-v02/results/builder-v02/live-maps/sauce-v01-live/sauce/sauce-20261106-df641f",
+  "states": 4,
+  "actions": 117,
+  "unknown_dst_rate": 0.7436,
+  "unknown_excl_offsite": 0.6739,
+  "by_reason": {
+   "robots": 1,
+   "not_executed_risky": 9,
+   "not_executed_budget": 52,
+   "off_site": 25
+  },
+  "not_executed_budget": 52,
+  "inferred": 111,
+  "page_loads": 26,
+  "clicks": 6,
+  "wall_s": 50.93,
+  "proc_wall_s": 51.4,
+  "caps": [
+   "max_page_loads"
+  ],
+  "errors": 0,
+  "candidate_errors": 0,
+  "ledger_docs": 23,
+  "stopped": null,
+  "gate": null,
+  "gate_states": null,
+  "occluded_by_top": null,
+  "v02": {},
+  "coverage": {
+   "covered": 5,
+   "total": 9,
+   "rate": 0.5556,
+   "deep_covered": 0,
+   "deep_total": 2,
+   "missing": [
+    "rs-sc02",
+    "rs-sc03",
+    "rs-sc04",
+    "rs-sc06"
+   ]
+  }
+ },
+ "sauce|v02|live": {
+  "vdir": "/Users/neuron.bot/.paseo/worktrees/0galzdph/feat-builder-v02/results/builder-v02/live-maps/sauce-v02-live/sauce/sauce-20261106-7ce120",
+  "states": 5,
+  "actions": 155,
+  "unknown_dst_rate": 0.6516,
+  "unknown_excl_offsite": 0.5385,
+  "by_reason": {
+   "off_site": 38,
+   "new_tab": 5,
+   "not_executed_budget": 41,
+   "robots": 6,
+   "not_executed_risky": 11
+  },
+  "not_executed_budget": 41,
+  "inferred": 150,
+  "page_loads": 26,
+  "clicks": 2,
+  "wall_s": 54.48,
+  "proc_wall_s": 54.9,
+  "caps": [
+   "max_page_loads"
+  ],
+  "errors": 0,
+  "candidate_errors": 0,
+  "ledger_docs": 26,
+  "stopped": null,
+  "gate": {
+   "auth": 0,
+   "apply": 0,
+   "pay": 0
+  },
+  "gate_states": {
+   "auth": 0,
+   "apply": 0,
+   "pay": 0
+  },
+  "occluded_by_top": [],
+  "v02": {
+   "consent_elements_skipped": 0,
+   "href_first_visits": 3,
+   "href_inferred_budget": 32,
+   "occluded_candidates": 0
+  },
+  "coverage": {
+   "covered": 7,
+   "total": 9,
+   "rate": 0.7778,
+   "deep_covered": 1,
+   "deep_total": 2,
+   "missing": [
+    "rs-sc03",
+    "rs-sc05"
+   ]
+  }
+ },
+ "govuk|v01|offline": {
+  "vdir": "/Users/neuron.bot/.paseo/worktrees/0galzdph/feat-builder-v02/eval/scratch/bv02-offline/govuk-v01-offline/govuk/govuk-20261106-018a8b",
+  "states": 9,
+  "actions": 309,
+  "unknown_dst_rate": 0.8706,
+  "unknown_excl_offsite": 0.8596,
+  "by_reason": {
+   "not_executed_risky": 16,
+   "not_executed_budget": 215,
+   "off_site": 24,
+   "inferred_inplace": 14
+  },
+  "not_executed_budget": 215,
+  "inferred": 300,
+  "page_loads": 26,
+  "clicks": 10,
+  "wall_s": 50.55,
+  "proc_wall_s": 50.8,
+  "caps": [
+   "max_page_loads"
+  ],
+  "errors": 0,
+  "candidate_errors": 0,
+  "ledger_docs": null,
+  "stopped": null,
+  "gate": null,
+  "gate_states": null,
+  "occluded_by_top": null,
+  "v02": {
+   "inplace_not_repeated": 14
+  },
+  "coverage": {
+   "covered": 8,
+   "total": 12,
+   "rate": 0.6667,
+   "deep_covered": 2,
+   "deep_total": 4,
+   "missing": [
+    "rs-gv06",
+    "rs-gv08",
+    "rs-gv09",
+    "rs-gv10"
+   ]
+  },
+  "jaccard_vs_live": {
+   "state_jaccard": 1.0,
+   "action_jaccard": 1.0,
+   "shared_actions": 309,
+   "dst_agreement": 1.0,
+   "states": {
+    "added": 0,
+    "removed": 0
+   },
+   "actions_added_by_kind": {},
+   "actions_removed_by_kind": {}
+  }
+ },
+ "govuk|v02|offline": {
+  "vdir": "/Users/neuron.bot/.paseo/worktrees/0galzdph/feat-builder-v02/eval/scratch/bv02-offline/govuk-v02-offline/govuk/govuk-20261106-2e01be",
+  "states": 10,
+  "actions": 364,
+  "unknown_dst_rate": 0.8819,
+  "unknown_excl_offsite": 0.8697,
+  "by_reason": {
+   "off_site": 32,
+   "not_executed_budget": 280,
+   "robots": 1,
+   "auth_boundary": 2,
+   "not_executed_risky": 6
+  },
+  "not_executed_budget": 280,
+  "inferred": 355,
+  "page_loads": 27,
+  "clicks": 5,
+  "wall_s": 53.22,
+  "proc_wall_s": 53.7,
+  "caps": [
+   "max_page_loads"
+  ],
+  "errors": 0,
+  "candidate_errors": 0,
+  "ledger_docs": null,
+  "stopped": null,
+  "gate": {
+   "auth": 2,
+   "apply": 0,
+   "pay": 0
+  },
+  "gate_states": {
+   "auth": 0,
+   "apply": 0,
+   "pay": 0
+  },
+  "occluded_by_top": [],
+  "v02": {
+   "boundary_links_auth": 2,
+   "consent_banner_docs": 27,
+   "consent_elements_skipped": 30,
+   "href_first_visits": 6,
+   "href_inferred_budget": 28,
+   "occluded_candidates": 0
+  },
+  "coverage": {
+   "covered": 9,
+   "total": 12,
+   "rate": 0.75,
+   "deep_covered": 2,
+   "deep_total": 4,
+   "missing": [
+    "rs-gv08",
+    "rs-gv09",
+    "rs-gv10"
+   ]
+  },
+  "jaccard_vs_live": {
+   "state_jaccard": 1.0,
+   "action_jaccard": 1.0,
+   "shared_actions": 364,
+   "dst_agreement": 0.9615,
+   "states": {
+    "added": 0,
+    "removed": 0
+   },
+   "actions_added_by_kind": {},
+   "actions_removed_by_kind": {}
+  }
+ },
+ "datago|v01|offline": {
+  "vdir": "/Users/neuron.bot/.paseo/worktrees/0galzdph/feat-builder-v02/eval/scratch/bv02-offline/datago-v01-offline/datago/datago-20261106-5bafd8",
+  "states": 6,
+  "actions": 278,
+  "unknown_dst_rate": 0.9245,
+  "unknown_excl_offsite": 0.9129,
+  "by_reason": {
+   "click_failed": 5,
+   "off_site": 37,
+   "post_navigation": 16,
+   "not_executed_budget": 185,
+   "inferred_inplace": 14
+  },
+  "not_executed_budget": 185,
+  "inferred": 261,
+  "page_loads": 26,
+  "clicks": 17,
+  "wall_s": 76.59,
+  "proc_wall_s": 77.0,
+  "caps": [
+   "max_page_loads"
+  ],
+  "errors": 0,
+  "candidate_errors": 0,
+  "ledger_docs": null,
+  "stopped": null,
+  "gate": null,
+  "gate_states": null,
+  "occluded_by_top": null,
+  "v02": {
+   "inplace_not_repeated": 14
+  },
+  "coverage": {
+   "covered": 4,
+   "total": 12,
+   "rate": 0.3333,
+   "deep_covered": 1,
+   "deep_total": 7,
+   "missing": [
+    "rs-dg01",
+    "rs-dg02",
+    "rs-dg03",
+    "rs-dg04",
+    "rs-dg05",
+    "rs-dg07",
+    "rs-dg08",
+    "rs-dg10"
+   ]
+  },
+  "jaccard_vs_live": {
+   "state_jaccard": 0.8571,
+   "action_jaccard": 0.9619,
+   "shared_actions": 278,
+   "dst_agreement": 0.982,
+   "states": {
+    "added": 0,
+    "removed": 1
+   },
+   "actions_added_by_kind": {},
+   "actions_removed_by_kind": {
+    "click": 11
+   }
+  }
+ },
+ "datago|v02|offline": {
+  "vdir": "/Users/neuron.bot/.paseo/worktrees/0galzdph/feat-builder-v02/eval/scratch/bv02-offline/datago-v02-offline/datago/datago-20261106-62fb90",
+  "states": 8,
+  "actions": 340,
+  "unknown_dst_rate": 0.8412,
+  "unknown_excl_offsite": 0.8157,
+  "by_reason": {
+   "off_site": 47,
+   "post_navigation": 16,
+   "not_executed_budget": 210,
+   "inferred_inplace": 13
+  },
+  "not_executed_budget": 210,
+  "inferred": 317,
+  "page_loads": 28,
+  "clicks": 22,
+  "wall_s": 93.95,
+  "proc_wall_s": 94.4,
+  "caps": [
+   "max_page_loads"
+  ],
+  "errors": 0,
+  "candidate_errors": 0,
+  "ledger_docs": null,
+  "stopped": null,
+  "gate": {
+   "auth": 0,
+   "apply": 0,
+   "pay": 0
+  },
+  "gate_states": {
+   "auth": 0,
+   "apply": 0,
+   "pay": 0
+  },
+  "occluded_by_top": [
+   [
+    "div#layer_popup_info_0[role=dialog].main-pop.mainP",
+    15
+   ]
+  ],
+  "v02": {
+   "consent_elements_skipped": 0,
+   "href_first_visits": 1,
+   "href_inferred_budget": 8,
+   "inplace_not_repeated": 13,
+   "occluded_candidates": 15
+  },
+  "coverage": {
+   "covered": 6,
+   "total": 12,
+   "rate": 0.5,
+   "deep_covered": 2,
+   "deep_total": 7,
+   "missing": [
+    "rs-dg02",
+    "rs-dg03",
+    "rs-dg04",
+    "rs-dg05",
+    "rs-dg06",
+    "rs-dg11"
+   ]
+  },
+  "jaccard_vs_live": {
+   "state_jaccard": 1.0,
+   "action_jaccard": 1.0,
+   "shared_actions": 340,
+   "dst_agreement": 1.0,
+   "states": {
+    "added": 0,
+    "removed": 0
+   },
+   "actions_added_by_kind": {},
+   "actions_removed_by_kind": {}
+  }
+ },
+ "konkuk|v01|offline": {
+  "vdir": "/Users/neuron.bot/.paseo/worktrees/0galzdph/feat-builder-v02/eval/scratch/bv02-offline/konkuk-v01-offline/konkuk/konkuk-20261106-887174",
+  "states": 1,
+  "actions": 0,
+  "unknown_dst_rate": 0.0,
+  "unknown_excl_offsite": 0.0,
+  "by_reason": {},
+  "not_executed_budget": 0,
+  "inferred": 0,
+  "page_loads": 7,
+  "clicks": 0,
+  "wall_s": 4.65,
+  "proc_wall_s": 4.9,
+  "caps": [],
+  "errors": 0,
+  "candidate_errors": 0,
+  "ledger_docs": null,
+  "stopped": null,
+  "gate": null,
+  "gate_states": null,
+  "occluded_by_top": null,
+  "v02": {},
+  "coverage": {
+   "covered": 0,
+   "total": 14,
+   "rate": 0.0,
+   "deep_covered": 0,
+   "deep_total": 8,
+   "missing": [
+    "rs-kk01",
+    "rs-kk02",
+    "rs-kk03",
+    "rs-kk04",
+    "rs-kk05",
+    "rs-kk06",
+    "rs-kk07",
+    "rs-kk08",
+    "rs-kk09",
+    "rs-kk10",
+    "rs-kk11",
+    "rs-kk12",
+    "rs-kk13",
+    "rs-kk14"
+   ]
+  },
+  "jaccard_vs_live": {
+   "state_jaccard": 0.0,
+   "action_jaccard": 0.0,
+   "shared_actions": 0,
+   "dst_agreement": null,
+   "states": {
+    "added": 1,
+    "removed": 2
+   },
+   "actions_added_by_kind": {},
+   "actions_removed_by_kind": {
+    "click": 99,
+    "select": 5
+   }
+  }
+ },
+ "konkuk|v02|offline": {
+  "vdir": "/Users/neuron.bot/.paseo/worktrees/0galzdph/feat-builder-v02/eval/scratch/bv02-offline/konkuk-v02-offline/konkuk/konkuk-20261106-90acda",
+  "states": 7,
+  "actions": 356,
+  "unknown_dst_rate": 0.8539,
+  "unknown_excl_offsite": 0.7984,
+  "by_reason": {
+   "off_site": 98,
+   "click_failed": 5,
+   "not_executed_budget": 189,
+   "not_executed_risky": 6,
+   "inferred_inplace": 6
+  },
+  "not_executed_budget": 189,
+  "inferred": 344,
+  "page_loads": 26,
+  "clicks": 8,
+  "wall_s": 122.17,
+  "proc_wall_s": 122.7,
+  "caps": [
+   "max_page_loads"
+  ],
+  "errors": 0,
+  "candidate_errors": 0,
+  "ledger_docs": null,
+  "stopped": null,
+  "gate": {
+   "auth": 6,
+   "apply": 0,
+   "pay": 0
+  },
+  "gate_states": {
+   "auth": 1,
+   "apply": 0,
+   "pay": 0
+  },
+  "occluded_by_top": [
+   [
+    "div#simplemodal-overlay.simplemodal-overlay",
+    38
+   ],
+   [
+    "ul.top_k2wiz_GNB_ul_2050._wizOdr",
+    35
+   ],
+   [
+    "ul.top_k2wiz_GNB_ul_2048._wizOdr",
+    20
+   ],
+   [
+    "ul.top_k2wiz_GNB_ul_2049._wizOdr",
+    18
+   ],
+   [
+    "span",
+    17
+   ],
+   [
+    "form",
+    17
+   ],
+   [
+    "div.black-bg.on",
+    13
+   ],
+   [
+    "div.thumb",
+    12
+   ]
+  ],
+  "v02": {
+   "boundary_states_not_expanded": 1,
+   "consent_elements_skipped": 0,
+   "gate_states_auth": 1,
+   "href_first_fallback": 2,
+   "href_first_visits": 5,
+   "href_inferred": 1,
+   "occluded_candidates": 227
+  },
+  "coverage": {
+   "covered": 9,
+   "total": 14,
+   "rate": 0.6429,
+   "deep_covered": 4,
+   "deep_total": 8,
+   "missing": [
+    "rs-kk01",
+    "rs-kk02",
+    "rs-kk03",
+    "rs-kk04",
+    "rs-kk11"
+   ]
+  },
+  "jaccard_vs_live": {
+   "state_jaccard": 0.375,
+   "action_jaccard": 0.2331,
+   "shared_actions": 100,
+   "dst_agreement": 0.95,
+   "states": {
+    "added": 4,
+    "removed": 1
+   },
+   "actions_added_by_kind": {
+    "click": 227,
+    "select": 15,
+    "type": 5,
+    "hover": 9
+   },
+   "actions_removed_by_kind": {
+    "click": 68,
+    "select": 4,
+    "type": 1
+   }
+  }
+ },
+ "sauce|v01|offline": {
+  "vdir": "/Users/neuron.bot/.paseo/worktrees/0galzdph/feat-builder-v02/eval/scratch/bv02-offline/sauce-v01-offline/sauce/sauce-20261106-3cc09d",
+  "states": 4,
+  "actions": 117,
+  "unknown_dst_rate": 0.7436,
+  "unknown_excl_offsite": 0.6739,
+  "by_reason": {
+   "robots": 1,
+   "not_executed_risky": 9,
+   "not_executed_budget": 52,
+   "off_site": 25
+  },
+  "not_executed_budget": 52,
+  "inferred": 111,
+  "page_loads": 26,
+  "clicks": 6,
+  "wall_s": 32.64,
+  "proc_wall_s": 32.9,
+  "caps": [
+   "max_page_loads"
+  ],
+  "errors": 0,
+  "candidate_errors": 0,
+  "ledger_docs": null,
+  "stopped": null,
+  "gate": null,
+  "gate_states": null,
+  "occluded_by_top": null,
+  "v02": {},
+  "coverage": {
+   "covered": 5,
+   "total": 9,
+   "rate": 0.5556,
+   "deep_covered": 0,
+   "deep_total": 2,
+   "missing": [
+    "rs-sc02",
+    "rs-sc03",
+    "rs-sc04",
+    "rs-sc06"
+   ]
+  },
+  "jaccard_vs_live": {
+   "state_jaccard": 1.0,
+   "action_jaccard": 1.0,
+   "shared_actions": 117,
+   "dst_agreement": 1.0,
+   "states": {
+    "added": 0,
+    "removed": 0
+   },
+   "actions_added_by_kind": {},
+   "actions_removed_by_kind": {}
+  }
+ },
+ "sauce|v02|offline": {
+  "vdir": "/Users/neuron.bot/.paseo/worktrees/0galzdph/feat-builder-v02/eval/scratch/bv02-offline/sauce-v02-offline/sauce/sauce-20261106-f0a12f",
+  "states": 5,
+  "actions": 155,
+  "unknown_dst_rate": 0.6516,
+  "unknown_excl_offsite": 0.5385,
+  "by_reason": {
+   "off_site": 38,
+   "new_tab": 5,
+   "not_executed_budget": 41,
+   "robots": 6,
+   "not_executed_risky": 11
+  },
+  "not_executed_budget": 41,
+  "inferred": 150,
+  "page_loads": 26,
+  "clicks": 2,
+  "wall_s": 33.06,
+  "proc_wall_s": 33.4,
+  "caps": [
+   "max_page_loads"
+  ],
+  "errors": 0,
+  "candidate_errors": 0,
+  "ledger_docs": null,
+  "stopped": null,
+  "gate": {
+   "auth": 0,
+   "apply": 0,
+   "pay": 0
+  },
+  "gate_states": {
+   "auth": 0,
+   "apply": 0,
+   "pay": 0
+  },
+  "occluded_by_top": [],
+  "v02": {
+   "consent_elements_skipped": 0,
+   "href_first_visits": 3,
+   "href_inferred_budget": 32,
+   "occluded_candidates": 0
+  },
+  "coverage": {
+   "covered": 7,
+   "total": 9,
+   "rate": 0.7778,
+   "deep_covered": 1,
+   "deep_total": 2,
+   "missing": [
+    "rs-sc03",
+    "rs-sc05"
+   ]
+  },
+  "jaccard_vs_live": {
+   "state_jaccard": 1.0,
+   "action_jaccard": 1.0,
+   "shared_actions": 155,
+   "dst_agreement": 1.0,
+   "states": {
+    "added": 0,
+    "removed": 0
+   },
+   "actions_added_by_kind": {},
+   "actions_removed_by_kind": {}
+  }
+ }
+}
