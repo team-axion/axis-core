@@ -106,13 +106,20 @@ base = main 코드 전부(별도 체크아웃 336d6c44, 픽스처·과제·지�
 - **이름 없는 대상**: 위치/영역/아이콘 설명만. gov.uk 펼침 목표처럼 대상의 가운데가 누를 수 없는 빈 영역인 경우는 안 다룸.
 - **층이 없는 겹침**(position fixed/sticky도 dialog도 아닌 형제 요소가 덮음)은 우회하지 않는다. 닫을 것 없는 고정 메뉴가 끝까지 가리면 테두리 + '일부 가려져 있어요' 안내만(건국대 S0+L에 가려진 테두리 10이 남음).
 - **호버**: 메뉴 열림 판정은 DOM만 본다(페이지 스크립트가 메뉴를 열어도 '호버 마침'). 다음 단계가 확인 대상이면 locator가 없어서 '메뉴 안 링크가 새로 보임'으로만 판정한다. 터치 기기는 안 봄(바로 가기와 키보드 버튼만).
-- **관문(gate) 안내는 응답에 gate를 붙인 시험만**: main에는 아직 rev4 지도가 없다. feat/builder-v02 병합 뒤 실제 지도로 다시 볼 것.
+- **관문(gate) 안내는 두 반쪽으로만 확인**: 서버가 rev4 관문 지도에서 `gate`/`notice`/`confirm=false`를 내는 것은 `test_builder_v02` 5번(빌더 v0.2로 gate_site를 만든 임시 지도), 위젯이 그 모양의 응답(notice가 hint에도 붙음)을 모달 없이 한 줄로 그리는 것은 `test_gate_inline`. 둘을 한 번에 잇는 e2e(실제 rev4 지도 + 위젯)는 안 돌렸다. 커밋된 지도(maps/, eval/maps/)는 아직 전부 rev3라 평가 숫자에는 관문 안내가 한 번도 안 나온다.
 - **새 위젯 + 옛 서버**: 서버가 prev_step/next_step과 호버 filled 규칙을 모르면 호버 단계에서 filled를 되풀이해 보낼 수 있다. 확장 배포 때 서버와 같이 올릴 것.
 - 반복 셈이 운영자 모드 sessionStorage에 남는다(`시각 횟수 rev|pos|action_id`, 2분). docs/security.md의 '토큰 하나만' 원칙에서 벗어난다. 페이지가 이 값을 바꾸면 안내를 일찍 멈추게 할 수 있다.
 - 첫 안내 지연은 따로 재지 않았다. fresh에서 p50 297 → 223 ms였지만 두 실행이 다른 시각·다른 부하에서 돌아서 비교하지 않는다.
 - **이율원 확인**: (1) 동의 창에 닫기가 없을 때 '직접 고르세요'에서 멈추는 것이 맞는지(사용자가 아무것도 안 고르면 안내가 끝남), (2) 지도에 없는 창을 빼고 화면을 맞추는 규칙(store.locate)이 진짜 다른 화면을 옛 화면으로 볼 위험, (3) 위젯 v2 픽스처 숫자를 발표에 쓸지(기능 회귀 세트라 held-out이 아님).
 
-## 7. 재현
+## 7. main 병합 뒤 확인 (2026-11-07, main e70dec6d = builder-v02, graph-accuracy, wave3d-polish) [측정]
+
+- 충돌은 `docs/decisions-log.md` 하나(양쪽이 끝에 절을 붙임): main 절을 먼저, 이 브랜치 절을 뒤에 두고 내용은 안 고침. main이 이 브랜치와 같이 건드린 코드는 `axis/serve/steps.py`(관문 notice, hint에 붙임, `dst_checked`)와 `schema/models.py`(rev4)뿐이고 자동 병합됐다. extension 사본 검사(`tools/sync_extension.py --check`) 통과.
+- 테스트(병합 커밋에서, 전부 exit 0): test_widget_v2 16/16, test_demo_e2e ALL PASS(11), test_security ALL PASS(13), test_widget_polish ALL PASS, test_viz 12/12, test_ui_states 10/10, test_page_globals ok, test_numbers 10/10, schema test_schema ALL PASSED, test_builder 10/10, test_builder_v02 6/6, test_graph_accuracy 8/8, test_map_fixes ALL PASS, test_review_fixes 9/9, test_eval_smoke 5/5(LLM 부분은 S0만 확인), test_realsite ALL PASS, test_wave3a 8/8, test_rq 6/6. 보안 테스트는 하나도 안 고쳤다.
+- 숫자 다시 확인: 병합 코드로 widget split 29/37, fresh 81/352. 병합 전 결과와 에피소드 단위로 같다(좋아짐 0, 나빠짐 0). 실사이트 재생은 병합 뒤 다시 안 돌렸다(rev3 지도라 바뀐 서버 코드 경로를 안 탐 [추론]).
+- 남은 문제는 §6 그대로. 병합으로 새로 생긴 문제는 못 찾았다.
+
+## 8. 재현
 
 ```
 PY=/Users/neuron.bot/gradproject/AXIS/.venv/bin/python
