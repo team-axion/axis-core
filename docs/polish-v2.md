@@ -109,3 +109,35 @@
 - 위험 표시 설명을 eval.md §14 정정에 맞춘 것(위 "사실 오류 두 건")은 윤문이 아니라 내용 수정이다.
 - "위젯 버그를 고친 뒤 새 과제로 잰" → "TEST에서 찾은 버그 일부를 고친 뒤": 같은 대본 13장/20장의 "위젯 가림은 아직 안 고침"과 모순을 없앤 것. 고친 버그 범위는 eval.md §16 기준.
 - 대본 1장 인사말은 "안녕하세요, 4팀 AXIS입니다"로 원본과 같고 이름 소개는 없다(발표자 이름은 팀이 넣을 것).
+
+## main 병합과 최종 테스트 (2026-11-07)
+
+- main(e70dec6d, feat/graph-accuracy와 feat/builder-v02 병합)을 `34bc74f1`로 병합했다. 겹친 파일은 `docs/decisions-log.md` 하나이고, 양쪽 모두 절을 덧붙인 것이라 셋 다 남겼다(graph-accuracy, builder-v02, polish-v2 순). main은 slides/, report/, results/numbers.json, tests/test_numbers.py, 보안 코드와 테스트를 바꾸지 않았다. 그래서 덱과 PPTX를 다시 만들 필요가 없었고(numbers.json sha256 그대로), 보안 테스트도 손대지 않았다.
+- 병합 뒤 재실행(모두 이 워크트리, 프로젝트 venv) [측정]:
+
+| 테스트 | 결과 | 시간 |
+|---|---|---|
+| `python -m tests.test_demo_e2e` | ALL PASS | 14 s |
+| `python -m tests.test_viz` | 12/12 | 2 s |
+| `python -m tests.test_ui_states` | 10/10 | 10 s |
+| `python -m tests.test_page_globals` | ok | 7 s |
+| `python -m tests.test_security` | ALL PASS | 32 s |
+| `python -m tests.test_numbers` | 10/10 | 1 s |
+| `python -m tests.test_graph_accuracy` (main에서 온 것) | 8/8 | 0 s |
+| `python -m tests.test_builder_v02` (main에서 온 것) | 6/6 | 217 s |
+| `python -m tests.test_builder` (main이 axis/build를 바꿔서 돌림) | 10/10 | 312 s |
+| `cd schema && python test_schema.py` | ALL PASSED | |
+| `python tools/polish_check.py --base 1350a0fe --expect tools/polish_expect.json` | 3개 파일 OK | |
+
+- 보고서 xelatex/bibtex x3: 8쪽, Missing character 0. 슬라이드 export/check 문제 0, 20장.
+- 승패/구호 문구 재검사(`이긴|이기는|진다|지는 것|우위|열세|정직하게|솔직히|있는 그대로`): 슬라이드, 대본, 보고서에 남은 것 없음("가진다"의 "진다" 오탐 1건만).
+
+## 남은 문제
+
+1. 2차 리뷰 뒤 고친 판은 독립 리뷰어가 다시 채점하지 않았다(점수 표는 2차 리뷰 시점까지).
+2. 20장 계획 "unknown 폼 제출에 확인 창"과 보고서 안전 절 "held-out에서는 고친 뒤 0"이 겹친다(원본부터, 내용 담당이 정할 것).
+3. 위험 표시 설명을 eval.md §14 정정대로 바꾼 것과 4장 "누른 횟수" 라벨은 윤문이 아니라 내용 수정이다(이율원 확인).
+4. 보고서는 8쪽이 꽉 찼다(참고문헌이 8쪽 끝까지). 다음 단계에서 새 결과로 서술을 다시 쓰면 같은 길이 안에서 바꿔야 한다.
+5. feat/builder-v02의 새 측정(빌더 v0.2 전/후, fresh S0 전/후)은 아직 numbers.json, 슬라이드, 보고서에 들어가지 않았다(이 브랜치 범위 밖, 다음 서술 단계에서).
+6. verify_gates P3/P5 오탐(수사 "만", `(3)` 각주 오인, 문장 나누기)은 im-not-ai 쪽 문제라 고치지 않았다.
+7. im-not-ai 프로젝트 로컬 복사본(`.claude/skills/humanize-korean/`, `.claude/agents/humanize-*.md`)과 `_workspace/`는 커밋하지 않았다(`.git/info/exclude`). 다시 돌리려면 `docs/polish-v2.md` "어떻게 돌렸나"대로 복사한다.
