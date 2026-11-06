@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 아래 화면을 찾는 한국어 사용자 요청을 만들었는데, 일부가 다른 화면과 헷갈려서 검색이 이 화면을 못 찾았다.\n그 요청들을 대신할 새 요청을 같은 개수만큼 만들어. 이 화면에만 있는 낱말(제목, 본문, 요소 이름에서)을 하나 이상 넣고, 말투는 다양하게.\n특정 번호/날짜/이름 같은 예시 값은 쓰지 마. 사실에 없는 기능을 지어내지 마. 문장 2-60자.\n출력은 JSON 하나만: {\"requests\": [\"...\"]}\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Events · Riverside Public Library\nURL 패턴: /events\n열린 UI: 없음\n제목들: Events\n폼 칸: Search books, movies and more, Email\n본문 발췌: Toddler Story Time Resume Workshop Teen Game Night Author Talk: M. Hale Intro to D Printing Knitting Circle\n[본문] 요소(역할:이름 → 도착 화면):\n- link:Kids & teens → Kids & teens events · Riverside Public Library\n- link:Next → Events · Riverside Public Library\n- link:Adults → Kids & teens events · Riverside Public Library\n- link:<목록 항목> → Events · Riverside Public Library\n- link:<목록 항목> → Toddler Story Time · Riverside Public Library\n- link:Everyone → (같은 화면)\n[머리글] 요소(역할:이름 → 도착 화면):\n- link:Riverside Public Library → Home · Riverside Public Library\n- button:Go → Results for test · Riverside Public Library\n- searchbox:Search books, movies and more → (같은 화면)\n- link:My account → My account · Riverside Public Library\n- button:Events → (모름)\n[바닥글] 요소(역할:이름 → 도착 화면):\n- link:Accessibility → Accessibility · Riverside Public Library\n- textbox:Email → (같은 화면)\n- link:Privacy → Privacy · Riverside Public Library\n- button:Subscribe → (안 눌러 봄: 위험)\n- link:Careers → (사이트 밖)\n\n헷갈린 요청:\n- Author Talk: M. Hale 일정은 언제인가요 (→ 'Home · Riverside Public Library' 화면으로 검색됨)\n- Intro to D Printing 수업 시간표 좀 (→ 'Toddler Story Time · Riverside Public Library' 화면으로 검색됨)\n- Teen Game Night 참가 방법을 알려줘 (→ 'Kids & teens events · Riverside Public Library' 화면으로 검색됨)\n- 내 계정으로 로그인 안 하고 행사만 보고 싶어 (→ 'Contact us · Riverside Public Library' 화면으로 검색됨)\n새 요청 4개를 만들어."
+  }
+ ],
+ "max_tokens": 220,
+ "text": "{\"requests\": [\"Knitting Circle 모임은 어떻게 참여하나요\", \"Resume Workshop 신청 방법은 무엇인가요\", \"Toddler Story Time은 언제 진행되나요\", \"D Printing 입문 강좌는 어떻게 신청하나요\"]}",
+ "latency_ms": 1093.0,
+ "tokens_in": 594,
+ "tokens_out": 46
+}

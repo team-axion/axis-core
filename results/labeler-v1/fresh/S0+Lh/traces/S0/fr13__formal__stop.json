@@ -1,0 +1,122 @@
+{
+ "task": "fr13",
+ "site": "riverside-lib",
+ "split": "fresh",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "formal",
+ "request": "M. Hale 작가 강연의 일시와 장소를 알고 싶습니다.",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 4,
+ "turns": 6,
+ "highlights": 4,
+ "wrong_highlights": 4,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 367.1,
+ "turn_ms": [
+  362.0,
+  346.2,
+  181.3,
+  358.2
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 367.1,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "button",
+    "name": "Visit"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "pick",
+   "sys_ms": 177.2,
+   "url": "/",
+   "note": "",
+   "picked": "Hours & locations"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 302.9,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "button",
+    "name": "Visit"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 170.7,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "Hours & locations"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/visit/hours",
+   "note": "",
+   "el": {
+    "role": "tab",
+    "name": "Westside"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 171.9,
+   "url": "/visit/hours",
+   "note": ""
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/visit/hours"
+  ]
+ ],
+ "wall_s": 3.05
+}

@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 아래 화면을 찾는 한국어 사용자 요청을 만들었는데, 일부가 다른 화면과 헷갈려서 검색이 이 화면을 못 찾았다.\n그 요청들을 대신할 새 요청을 같은 개수만큼 만들어. 이 화면에만 있는 낱말(제목, 본문, 요소 이름에서)을 하나 이상 넣고, 말투는 다양하게.\n특정 번호/날짜/이름 같은 예시 값은 쓰지 마. 사실에 없는 기능을 지어내지 마. 문장 2-60자.\n출력은 JSON 하나만: {\"requests\": [\"...\"]}\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Dashboard\nURL 패턴: /\n열린 UI: 선택된 탭 tab:Overview\n요소(역할:이름 → 도착 화면):\n- searchbox:Search orders → (같은 화면)\n- link:<목록 항목> → Order 2021\n- tab:Overview → (같은 화면)\n- link:Find widgets → Results for widget\n- button:Search → Results for widget\n- link:About → About\n- link:Search → Search\n- link:Help → Help\n- link:Dashboard → (같은 화면)\n- link:Settings → Settings\n- link:Orders → Orders\n- tab:Activity → Dashboard (선택된 탭 tab:Activity)\n- link:Mini Admin → (같은 화면)\n- button:Open filters → Dashboard (열린 창 dialog:Filters; 선택된 탭 tab:Overview)\n- button:Account → Dashboard (열린 창 menu:Account; 펼친 것 button:Account; 선택된 탭 tab:Overview)\n- link:Docs → (사이트 밖)\n- link:Status page → (사이트 밖)\n\n헷갈린 요청:\n- 검색창에 주문번호 잘못 입력했어, 다시 검색 좀 해줘 (→ 'Settings' 화면으로 검색됨)\n- 내 계정 설정 메뉴 좀 열어줘 (→ 'Dashboard' 화면으로 검색됨)\n- 주문 내역 확인하고 싶습니다 (→ 'Order 2021' 화면으로 검색됨)\n- 최근 주문 목록 좀 보여줘 (→ 'Dashboard' 화면으로 검색됨)\n- 활동 로그 (Activity) 탭으로 넘어가서 내역을 봐줘 (→ 'Dashboard' 화면으로 검색됨)\n새 요청 5개를 만들어."
+  }
+ ],
+ "max_tokens": 260,
+ "text": "{\"requests\": [\"오버뷰 탭에서 주문 검색창으로 이동해줘\", \"위젯 찾기 링크를 클릭해서 결과 화면으로 넘어가\", \"도움말 페이지로 가는 링크를 찾아줘\", \"미니 관리자 메뉴로 바로 접속해줘\", \"필터 열기 버튼으로 화면을 전환해줘\"]}",
+ "latency_ms": 1593.2,
+ "tokens_in": 524,
+ "tokens_out": 69
+}

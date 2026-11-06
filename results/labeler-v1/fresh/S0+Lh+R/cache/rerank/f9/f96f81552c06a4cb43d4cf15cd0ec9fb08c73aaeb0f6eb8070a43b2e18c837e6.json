@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 헤일 작가 토크 어디서 해?\n후보:\n1. 행사 자세히 보기 (화면: Toddler Story Time · Riverside Public Library; 맞은 말: 동화 시간 장소는 어디야?)\n2. 개인정보 보호 안내 보기 (화면: Privacy · Riverside Public Library; 맞은 말: 개인정보 보호 정책은 어디에 있나요?)\n3. 방 B 는 몇 명까지 수용해? (화면: Study rooms · Riverside Public Library; 맞은 말: 방 선택 후 계속하기 버튼은 어디에 있나요?)\n4. 리버사이드 공공 도서관의 메인 페이지로, 책과 영화 검색, 이벤트 일정 확인, 그리고 도서관 방문 예약이 가능한 곳입니다. (화면: Home · Riverside Public Library; 맞은 말: 내 계정에 로그인하는 버튼은 어디에 있나요)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 1}",
+ "latency_ms": 357.1,
+ "tokens_in": 265,
+ "tokens_out": 7
+}

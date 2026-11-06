@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 아래 화면을 찾는 한국어 사용자 요청을 만들었는데, 일부가 다른 화면과 헷갈려서 검색이 이 화면을 못 찾았다.\n그 요청들을 대신할 새 요청을 같은 개수만큼 만들어. 이 화면에만 있는 낱말(제목, 본문, 요소 이름에서)을 하나 이상 넣고, 말투는 다양하게.\n특정 번호/날짜/이름 같은 예시 값은 쓰지 마. 사실에 없는 기능을 지어내지 마. 문장 2-60자.\n출력은 JSON 하나만: {\"requests\": [\"...\"]}\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Privacy · Riverside Public Library\nURL 패턴: /privacy\n열린 UI: 없음\n제목들: Privacy\n폼 칸: Search books, movies and more, Email\n본문 발췌: We keep your borrowing history only while you have the item\n[머리글] 요소(역할:이름 → 도착 화면):\n- link:My account → My account · Riverside Public Library\n- searchbox:Search books, movies and more → (같은 화면)\n- button:Go → Results for test · Riverside Public Library\n- link:Riverside Public Library → Home · Riverside Public Library\n- button:Events → (모름)\n[바닥글] 요소(역할:이름 → 도착 화면):\n- link:Privacy → (같은 화면)\n- textbox:Email → (같은 화면)\n- link:Accessibility → Accessibility · Riverside Public Library\n- link:Careers → (사이트 밖)\n- button:Subscribe → (안 눌러 봄: 위험)\n\n헷갈린 요청:\n- 내 이메일 주소는 어떻게 활용되나요? (→ 'Contact us · Riverside Public Library' 화면으로 검색됨)\n- 내 정보 수집에 대해 궁금해 (→ 'The Quiet River · Riverside Public Library' 화면으로 검색됨)\n- 대출 기록은 언제까지 보관하나요? (→ 'The Quiet River · Riverside Public Library' 화면으로 검색됨)\n새 요청 3개를 만들어."
+  }
+ ],
+ "max_tokens": 180,
+ "text": "{\"requests\": [\"개인정보 보호 정책은 어디에 있나요?\", \"대출 기록 보관 기간은 어떻게 되나요?\", \"이메일 주소는 어떤 용도로 사용되나요?\"]}",
+ "latency_ms": 1061.9,
+ "tokens_in": 457,
+ "tokens_out": 37
+}

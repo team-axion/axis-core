@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 나는 몇 살부터 연금 받을 수 있어?\n후보:\n1. 얼마나 받을 수 있는 연금인지 확인하기 (화면: Check your State Pension age; 맞은 말: 얼마나 받을 수 있는 연금인지 확인하기)\n2. 받을 수 있는 지원금 확인하기 (화면: Cost of living support: Overview; 맞은 말: 받을 수 있는 지원금 확인하기)\n3. 구직자 대상 재정 지원 혜택 확인하기 (화면: Find a job; 맞은 말: 일할 때 받을 수 있는 금전적 지원 알아보기)\n4. 동시에 받을 수 있는 다른 수당 확인하기 (화면: Universal Credit: What Universal Credit is; 맞은 말: 동시에 받을 수 있는 다른 수당 확인하기)\n5. 연금 수령액 늘리는 방법 알아보기 (화면: Check your State Pension age; 맞은 말: 연금 증가 방법 확인하기)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 1}",
+ "latency_ms": 197.4,
+ "tokens_in": 282,
+ "tokens_out": 7
+}

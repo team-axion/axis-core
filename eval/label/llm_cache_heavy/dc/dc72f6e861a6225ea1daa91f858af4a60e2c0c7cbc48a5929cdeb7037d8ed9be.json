@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 화면 하나의 사실(제목, 경로, 본문 발췌, 폼 칸, 구역별 요소)을 보고, 사용자가 이 화면을 찾아오게 만드는 말을 만든다.\n출력은 JSON 하나만:\n{\"summary\": [\"이 화면이 무엇을 하는 곳인지 중립적인 한국어 1-2문장\"],\n \"requests\": [\"이 화면에 와야 해결되는 한국어 사용자 요청 6-10개\"],\n \"en\": [\"같은 뜻의 짧은 영어 요청 1-2개\"],\n \"negatives\": [\"이 화면과 비슷해 보이지만 이 화면에서는 못 하는 요청 2-3개\"]}\n규칙:\n- requests는 진짜 사용자가 도움창에 칠 말. 서로 다른 말투로 섞어: 구어체(\"~좀 보여줘\"), 격식체(\"~하고 싶습니다\"), 오타 하나 섞인 말, 다른 낱말(동의어), 영어 낱말 섞기, 문제 상황으로 돌려 말하기(예: \"휠체어로 들어갈 수 있어?\", \"카드를 잃어버렸어\").\n- 이 화면이 직접 해결하는 일만. 모든 화면에 있는 머리글/바닥글/메뉴 링크(로그인, 고객센터, 쿠키 등)는 이 화면이 그 기능 자체일 때만 쓴다.\n- 특정 번호, 날짜, 사람 이름, 상품/글 하나의 이름(목록의 예시 값)은 쓰지 마. \"주문 2021\" 대신 \"주문 상세\".\n- 사실에 없는 기능을 지어내지 마. 열린 창/펼친 메뉴/선택된 탭이 있으면 그 상태에서 하는 일을 쓴다.\n- 문장 2-60자, summary/requests/negatives는 한국어, en은 영어.\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Download the GOV.UK app\nURL 패턴: /guidance/*\n열린 UI: 없음\n요소(역할:이름 → 도착 화면):\n- link:View cookies → Cookies on GOV.UK\n- link:Go to the GOV.UK homepage → Welcome to GOV.UK\n- link:Get involved → (안 가 봄)\n- button:Reject additional cookies → (안 눌러 봄: 위험)\n- button:Get emails about this page → (안 눌러 봄: 위험)\n- link:contact form → (안 가 봄)\n- link:<목록 항목> → (안 가 봄)\n- button:Show all updates → (안 가 봄)\n- link:What the app does → (안 가 봄)\n- link:Rhestr o Wasanaethau Cymraeg → (안 가 봄)\n- link:Using the app → (안 가 봄)\n- button:Yes this page is useful → (안 가 봄)\n- button:No this page is not useful → (안 가 봄)\n- button:Show navigation menu → (안 가 봄)\n- link:Contact → (안 가 봄)\n- link:Get the GOV.UK app from the apple app store → (사이트 밖)\n- link:How government works → (안 가 봄)\n- link:Government Digital Service → (안 가 봄)\n- button:Report a problem with this page → (안 가 봄)\n- link:Get the GOV.UK app from the google play store → (사이트 밖)\n- button:Print this page → (안 가 봄)\n- link:Departments → (안 가 봄)\n- link:Get the app → (안 가 봄)\n- link:Other UK government apps → (안 가 봄)\n- link:© Crown copyright → (사이트 밖)"
+  }
+ ],
+ "max_tokens": 700,
+ "text": "```json\n{\n  \"summary\": \"GOV.UK 앱 다운로드 페이지로, 앱 설치 방법과 앱의 기능, 사용법, 관련 앱 목록을 안내합니다.\",\n  \"requests\": [\n    \"GOV.UK 앱 다운로드 링크 좀 보여줘\",\n    \"아이폰으로 정부 앱 설치하는 법 알고 싶습니다\",\n    \"구글 플레이 스토어에서 GOV.UK 앱 내려받기\",\n    \"앱이 뭐하는 거야? 기능 좀 설명해줘\",\n    \"앱 사용법 알려줘\",\n    \"다른 영국 정부 앱도 있어? 추천 좀\",\n    \"이 페이지 정보 인쇄해줘\",\n    \"앱 관련 문의처 알려줘\",\n    \"이 페이지 유용한가요? (피드백)\",\n    \"이 페이지 문제 신고하는 곳 있어?\"\n  ],\n  \"en\": [\n    \"How to download the GOV.UK app\",\n    \"What does the app do?\"\n  ],\n  \"negatives\": [\n    \"GOV.UK 웹사이트 로그인 방법\",\n    \"쿠키 설정 변경하기\",\n    \"사이트 전체 메뉴 보기\"\n  ]\n}\n```",
+ "latency_ms": 4572.9,
+ "tokens_in": 792,
+ "tokens_out": 252
+}

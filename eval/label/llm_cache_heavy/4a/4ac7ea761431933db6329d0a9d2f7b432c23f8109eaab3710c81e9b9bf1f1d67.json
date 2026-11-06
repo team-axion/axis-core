@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 화면 하나의 사실(제목, 경로, 본문 발췌, 폼 칸, 구역별 요소)을 보고, 사용자가 이 화면을 찾아오게 만드는 말을 만든다.\n출력은 JSON 하나만:\n{\"summary\": [\"이 화면이 무엇을 하는 곳인지 중립적인 한국어 1-2문장\"],\n \"requests\": [\"이 화면에 와야 해결되는 한국어 사용자 요청 6-10개\"],\n \"en\": [\"같은 뜻의 짧은 영어 요청 1-2개\"],\n \"negatives\": [\"이 화면과 비슷해 보이지만 이 화면에서는 못 하는 요청 2-3개\"]}\n규칙:\n- requests는 진짜 사용자가 도움창에 칠 말. 서로 다른 말투로 섞어: 구어체(\"~좀 보여줘\"), 격식체(\"~하고 싶습니다\"), 오타 하나 섞인 말, 다른 낱말(동의어), 영어 낱말 섞기, 문제 상황으로 돌려 말하기(예: \"휠체어로 들어갈 수 있어?\", \"카드를 잃어버렸어\").\n- 이 화면이 직접 해결하는 일만. 모든 화면에 있는 머리글/바닥글/메뉴 링크(로그인, 고객센터, 쿠키 등)는 이 화면이 그 기능 자체일 때만 쓴다.\n- 특정 번호, 날짜, 사람 이름, 상품/글 하나의 이름(목록의 예시 값)은 쓰지 마. \"주문 2021\" 대신 \"주문 상세\".\n- 사실에 없는 기능을 지어내지 마. 열린 창/펼친 메뉴/선택된 탭이 있으면 그 상태에서 하는 일을 쓴다.\n- 문장 2-60자, summary/requests/negatives는 한국어, en은 영어.\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Cookies on GOV.UK\nURL 패턴: /help/*\n열린 UI: 없음\n요소(역할:이름 → 도착 화면):\n- link:Go to the GOV.UK homepage → Welcome to GOV.UK\n- link:Open Government Licence v3.0 → (사이트 밖)\n- link:Get involved → (안 가 봄)\n- link:Home → (안 가 봄)\n- link:Departments → (안 가 봄)\n- button:No this page is not useful → (안 가 봄)\n- link:<목록 항목> → (안 가 봄)\n- link:Government Digital Service → (안 가 봄)\n- button:Save changes → (안 가 봄)\n- link:Rhestr o Wasanaethau Cymraeg → (안 가 봄)\n- button:Show search menu → (안 가 봄)\n- button:Show navigation menu → (안 가 봄)\n- link:© Crown copyright → (사이트 밖)\n- button:Report a problem with this page → (안 가 봄)\n- button:Yes this page is useful → (안 가 봄)\n- link:Help → (안 가 봄)\n- link:Contact → (안 가 봄)\n- link:read our detailed cookie information → (안 가 봄)\n- link:How government works → (안 가 봄)"
+  }
+ ],
+ "max_tokens": 700,
+ "text": "```json\n{\n  \"summary\": \"이 화면은 GOV.UK 웹사이트의 쿠키 사용 정책과 관련 정보를 안내하는 페이지입니다.\",\n  \"requests\": [\n    \"쿠키 정책 좀 보여줘\",\n    \"쿠키에 대한 자세한 정보를 알고 싶습니다\",\n    \"쿠키 관련 규정이 뭐야?\",\n    \"쿠키 정보 좀 찾아줘\",\n    \"쿠키 정책이 뭐지?\",\n    \"쿠키에 대해 더 알고 싶어\",\n    \"쿠키 관련 글 좀 읽어봐\",\n    \"쿠키 정책 페이지로 가져가\",\n    \"쿠키 정보 페이지로 이동해줘\",\n    \"쿠키 관련 상세 정보 좀 알려줘\"\n  ],\n  \"en\": [\n    \"Show cookie policy\",\n    \"Read detailed cookie information\"\n  ],\n  \"negatives\": [\n    \"사이트 전체 쿠키 설정을 끄고 싶어\",\n    \"내 쿠키 선호도를 변경하고 싶어\",\n    \"쿠키를 삭제하고 싶어\"\n  ]\n}\n```",
+ "latency_ms": 4336.3,
+ "tokens_in": 693,
+ "tokens_out": 238
+}

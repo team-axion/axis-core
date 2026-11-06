@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 체스 클럽 모임 참가 신청해줘\n후보:\n1. 구독 신청해줘 (화면: Home · Riverside Public Library; 맞은 말: 구독 신청해줘)\n2. 행사 참가 신청하기 (화면: Toddler Story Time · Riverside Public Library; 맞은 말: 행사 참가 신청하기)\n3. 책 예약 확정하기 (화면: The Quiet River · Riverside Public Library; 맞은 말: 대출 대기 신청해줘)\n4. 행사 목록 다음 쪽 보기 (화면: Events · Riverside Public Library; 맞은 말: 바느질 모임 (Knitting Circle)은 언제 열려요?)\n5. 도서관 행사 목록 보기 (화면: Events · Riverside Public Library; 맞은 말: Knitting Circle 모임에 참여하고 싶어요)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 2}",
+ "latency_ms": 223.4,
+ "tokens_in": 257,
+ "tokens_out": 7
+}

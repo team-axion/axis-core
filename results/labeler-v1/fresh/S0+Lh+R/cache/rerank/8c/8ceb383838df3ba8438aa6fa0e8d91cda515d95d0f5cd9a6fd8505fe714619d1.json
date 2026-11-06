@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 새 책 뭐 들어왔어?\n후보:\n1. 새로 들어온 책 보기 (화면: New arrivals · Riverside Public Library; 맞은 말: 새로 들어온 책 보기)\n2. 책 상세 정보 보기 (화면: The Quiet River · Riverside Public Library; 맞은 말: 책 소개 보기)\n3. 책 서평 보기 (화면: The Quiet River · Riverside Public Library; 맞은 말: 책 서평 보기)\n4. 방 B 는 몇 명까지 수용해? (화면: Study rooms · Riverside Public Library; 맞은 말: 방 A 와 B 에 몇 명이 들어갈 수 있나요?)\n5. 소장 자료 검색 화면 열기 (화면: Search the catalog · Riverside Public Library; 맞은 말: 책 검색하기)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 1}",
+ "latency_ms": 183.7,
+ "tokens_in": 256,
+ "tokens_out": 7
+}

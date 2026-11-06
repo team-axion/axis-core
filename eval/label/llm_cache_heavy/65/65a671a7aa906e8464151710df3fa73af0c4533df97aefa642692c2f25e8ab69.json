@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 화면 하나의 사실(제목, 경로, 본문 발췌, 폼 칸, 구역별 요소)을 보고, 사용자가 이 화면을 찾아오게 만드는 말을 만든다.\n출력은 JSON 하나만:\n{\"summary\": [\"이 화면이 무엇을 하는 곳인지 중립적인 한국어 1-2문장\"],\n \"requests\": [\"이 화면에 와야 해결되는 한국어 사용자 요청 6-10개\"],\n \"en\": [\"같은 뜻의 짧은 영어 요청 1-2개\"],\n \"negatives\": [\"이 화면과 비슷해 보이지만 이 화면에서는 못 하는 요청 2-3개\"]}\n규칙:\n- requests는 진짜 사용자가 도움창에 칠 말. 서로 다른 말투로 섞어: 구어체(\"~좀 보여줘\"), 격식체(\"~하고 싶습니다\"), 오타 하나 섞인 말, 다른 낱말(동의어), 영어 낱말 섞기, 문제 상황으로 돌려 말하기(예: \"휠체어로 들어갈 수 있어?\", \"카드를 잃어버렸어\").\n- 이 화면이 직접 해결하는 일만. 모든 화면에 있는 머리글/바닥글/메뉴 링크(로그인, 고객센터, 쿠키 등)는 이 화면이 그 기능 자체일 때만 쓴다.\n- 특정 번호, 날짜, 사람 이름, 상품/글 하나의 이름(목록의 예시 값)은 쓰지 마. \"주문 2021\" 대신 \"주문 상세\".\n- 사실에 없는 기능을 지어내지 마. 열린 창/펼친 메뉴/선택된 탭이 있으면 그 상태에서 하는 일을 쓴다.\n- 문장 2-60자, summary/requests/negatives는 한국어, en은 영어.\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Order 2021\nURL 패턴: /orders/*\n열린 UI: 없음\n요소(역할:이름 → 도착 화면):\n- link:Orders → Orders\n- button:Search → Results for widget\n- link:Back to orders → Orders\n- searchbox:Search orders → (같은 화면)\n- link:Help → Help\n- button:Print → (같은 화면)\n- link:Settings → Settings\n- link:Dashboard → Dashboard\n- link:About → About\n- link:Search → Search\n- link:Mini Admin → Dashboard\n- link:Status page → (사이트 밖)\n- button:Delete → (안 눌러 봄: 위험)\n- button:Archive → (안 눌러 봄: 위험)\n- button:Account → (안 가 봄)\n- link:Docs → (사이트 밖)\n- button:Confirm cancel → (안 눌러 봄: 위험)"
+  }
+ ],
+ "max_tokens": 700,
+ "text": "```json\n{\n  \"summary\": \"주문 목록을 검색하고, 상세 정보를 확인하며, 인쇄하거나 삭제/보관/취소 확인 등의 행동을 취할 수 있는 주문 관리 화면입니다.\",\n  \"requests\": [\n    \"주문 2021 좀 찾아줘\",\n    \"주문 내역을 검색하고 싶어요\",\n    \"검색창에 주문번호 입력하고 결과 보여줘\",\n    \"주문 상세 정보 좀 확인하고 싶습니다\",\n    \"이 주문을 인쇄할 수 있어?\",\n    \"주문을 삭제하고 싶지만 실수했어\",\n    \"주문을 보관함으로 이동해줘\",\n    \"주문 취소 확인 버튼 누르고 싶어\",\n    \"주문 목록에서 특정 건만 필터링할 수 있어?\",\n    \"주문 상태를 변경할 수 있는 메뉴는 어디야?\"\n  ],\n  \"en\": [\n    \"Search for order details\",\n    \"Print this order\"\n  ],\n  \"negatives\": [\n    \"새 주문을 생성하고 싶어요\",\n    \"주문 배송 상태를 실시간으로 추적하고 싶어요\",\n    \"주문 금액을 환불 처리하고 싶어요\"\n  ]\n}\n```",
+ "latency_ms": 4409.4,
+ "tokens_in": 591,
+ "tokens_out": 253
+}

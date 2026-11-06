@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 계정에서 빠져나가고 싶어\n후보:\n1. 주문 대시보드 화면으로, 현재 주문 상태와 활동 내역을 한눈에 확인하고 검색할 수 있는 메인 페이지입니다. (화면: Dashboard; 맞은 말: Dashboard에서 Overview 열기)\n2. 최근 주문 활동 내역 좀 보여줘 (화면: Dashboard; 맞은 말: Dashboard에서 Activity 열기)\n3. 주문 대시보드 화면으로, 현재 열린 주문만 필터링하여 주문 목록과 위젯 검색 결과를 한눈에 확인할 수 있는 곳입니다. (화면: Dashboard; 맞은 말: Dashboard에서 Filters, Overview 열기)\n4. 주문 대시보드에서 현재 주문 상태, 추천 항목, 활동 내역을 한눈에 확인하고 검색할 수 있는 메인 화면입니다. (화면: Dashboard; 맞은 말: Dashboard에서 Account, Account, Overview 열기)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 0}",
+ "latency_ms": 202.9,
+ "tokens_in": 279,
+ "tokens_out": 7
+}

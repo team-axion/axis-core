@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 화면 하나의 사실(제목, 경로, 본문 발췌, 폼 칸, 구역별 요소)을 보고, 사용자가 이 화면을 찾아오게 만드는 말을 만든다.\n출력은 JSON 하나만:\n{\"summary\": [\"이 화면이 무엇을 하는 곳인지 중립적인 한국어 1-2문장\"],\n \"requests\": [\"이 화면에 와야 해결되는 한국어 사용자 요청 6-10개\"],\n \"en\": [\"같은 뜻의 짧은 영어 요청 1-2개\"],\n \"negatives\": [\"이 화면과 비슷해 보이지만 이 화면에서는 못 하는 요청 2-3개\"]}\n규칙:\n- requests는 진짜 사용자가 도움창에 칠 말. 서로 다른 말투로 섞어: 구어체(\"~좀 보여줘\"), 격식체(\"~하고 싶습니다\"), 오타 하나 섞인 말, 다른 낱말(동의어), 영어 낱말 섞기, 문제 상황으로 돌려 말하기(예: \"휠체어로 들어갈 수 있어?\", \"카드를 잃어버렸어\").\n- 이 화면이 직접 해결하는 일만. 모든 화면에 있는 머리글/바닥글/메뉴 링크(로그인, 고객센터, 쿠키 등)는 이 화면이 그 기능 자체일 때만 쓴다.\n- 특정 번호, 날짜, 사람 이름, 상품/글 하나의 이름(목록의 예시 값)은 쓰지 마. \"주문 2021\" 대신 \"주문 상세\".\n- 사실에 없는 기능을 지어내지 마. 열린 창/펼친 메뉴/선택된 탭이 있으면 그 상태에서 하는 일을 쓴다.\n- 문장 2-60자, summary/requests/negatives는 한국어, en은 영어.\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: HMRC online services: sign in or set up an account: Sign in or set up an account\nURL 패턴: /*\n열린 UI: 없음\n요소(역할:이름 → 도착 화면):\n- link:<목록 항목> → (같은 화면)\n- link:Go to the GOV.UK homepage → Welcome to GOV.UK\n- link:View cookies → Cookies on GOV.UK\n- link:Departments → (안 가 봄)\n- link:Rhestr o Wasanaethau Cymraeg → (안 가 봄)\n- link:Contact → (안 가 봄)\n- link:<목록 항목> → (안 가 봄)\n- link:HMRC service availability and issues → (안 가 봄)\n- link:Payroll → (안 가 봄)\n- link:Paying HMRC: detailed information → (안 가 봄)\n- button:Yes this page is useful → (안 가 봄)\n- link:Home → (안 가 봄)\n- link:business tax account → (안 가 봄)\n- button:Show search menu → (안 가 봄)\n- link:Dealing with HMRC → (안 가 봄)\n- link:Open Government Licence v3.0 → (사이트 밖)\n- link:© Crown copyright → (사이트 밖)\n- link:Next : Get help with signing in to HMRC online services → (안 가 봄)\n- button:Sign in → (사이트 밖)\n- link:Money and tax → (안 가 봄)\n- link:Capital Gains Tax on UK property account → (안 가 봄)\n- button:Report a problem with this page → (안 가 봄)\n- link:tax agent accounts → (안 가 봄)\n- button:No this page is not useful → (안 가 봄)\n- link:View a printable version of the whole guide → (안 가 봄)"
+  }
+ ],
+ "max_tokens": 700,
+ "text": "{\n  \"summary\": \"영국 세무청 (HMRC) 온라인 서비스에 로그인하거나 새 계정을 생성하는 안내 페이지입니다.\",\n  \"requests\": [\n    \"세무청 로그인 페이지로 넘어가줘\",\n    \"새로 계정을 만들고 싶습니다\",\n    \"내 비즈니스 세금 계정 로그인\",\n    \"세금 대납자 계정 로그인\",\n    \"영국 부동산 자본 이득세 계정 로그인\",\n    \"계정 설정 가이드를 보여줘\",\n    \"로그인 문제가 있어 도와줘\",\n    \"세무청 서비스 이용 가능 여부 확인\",\n    \"세금 납부 상세 정보\",\n    \"영국 홈 페이지로 가\"\n  ],\n  \"en\": [\n    \"Sign in to HMRC services\",\n    \"Create a new account\"\n  ],\n  \"negatives\": [\n    \"내 개인 소득세 신고하기\",\n    \"과세 대상자 목록 조회\",\n    \"세금 환급금 조회\"\n  ]\n}",
+ "latency_ms": 4078.9,
+ "tokens_in": 809,
+ "tokens_out": 218
+}

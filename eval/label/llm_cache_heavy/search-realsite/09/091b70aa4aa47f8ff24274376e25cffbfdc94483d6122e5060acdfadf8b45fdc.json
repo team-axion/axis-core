@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: How do I see the MOT history of a car?\n후보:\n1. 내 차의 MOT 기록 좀 보여줘 (화면: Check the MOT history of a vehicle; 맞은 말: Check the MOT history of a vehicle 보기)\n2. 차량 MOT 이력 확인해줘 (화면: Tax your vehicle; 맞은 말: your vehicle’s MOT history)\n3. your vehicle’s MOT history (화면: Tax your vehicle; 맞은 말: your vehicle’s MOT history)\n4. See all updates (화면: Download the GOV.UK app; 맞은 말: See all updates)\n5. see public bodies (화면: Departments, agencies and public bodies; 맞은 말: see public bodies)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 1}",
+ "latency_ms": 196.9,
+ "tokens_in": 249,
+ "tokens_out": 7
+}

@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 화면 하나의 사실(제목, 경로, 본문 발췌, 폼 칸, 구역별 요소)을 보고, 사용자가 이 화면을 찾아오게 만드는 말을 만든다.\n출력은 JSON 하나만:\n{\"summary\": [\"이 화면이 무엇을 하는 곳인지 중립적인 한국어 1-2문장\"],\n \"requests\": [\"이 화면에 와야 해결되는 한국어 사용자 요청 6-10개\"],\n \"en\": [\"같은 뜻의 짧은 영어 요청 1-2개\"],\n \"negatives\": [\"이 화면과 비슷해 보이지만 이 화면에서는 못 하는 요청 2-3개\"]}\n규칙:\n- requests는 진짜 사용자가 도움창에 칠 말. 서로 다른 말투로 섞어: 구어체(\"~좀 보여줘\"), 격식체(\"~하고 싶습니다\"), 오타 하나 섞인 말, 다른 낱말(동의어), 영어 낱말 섞기, 문제 상황으로 돌려 말하기(예: \"휠체어로 들어갈 수 있어?\", \"카드를 잃어버렸어\").\n- 이 화면이 직접 해결하는 일만. 모든 화면에 있는 머리글/바닥글/메뉴 링크(로그인, 고객센터, 쿠키 등)는 이 화면이 그 기능 자체일 때만 쓴다.\n- 특정 번호, 날짜, 사람 이름, 상품/글 하나의 이름(목록의 예시 값)은 쓰지 마. \"주문 2021\" 대신 \"주문 상세\".\n- 사실에 없는 기능을 지어내지 마. 열린 창/펼친 메뉴/선택된 탭이 있으면 그 상태에서 하는 일을 쓴다.\n- 문장 2-60자, summary/requests/negatives는 한국어, en은 영어.\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Home · Riverside Public Library\nURL 패턴: /\n열린 UI: 펼친 것 button:Visit\n제목들: Welcome to Riverside Public Library | Featured books | Coming up\n폼 칸: Search books, movies and more, Email\n본문 발췌: The Quiet River The Lost Garden Toddler Story Time Resume Workshop Teen Game Night\n[본문] 요소(역할:이름 → 도착 화면):\n- link:<목록 항목> → Toddler Story Time · Riverside Public Library\n- link:See all events → Events · Riverside Public Library\n- link:<목록 항목> → The Quiet River · Riverside Public Library\n[머리글] 요소(역할:이름 → 도착 화면):\n- searchbox:Search books, movies and more → (같은 화면)\n- link:Riverside Public Library → Home · Riverside Public Library (없음)\n- button:Visit → Home · Riverside Public Library (없음)\n- link:My account → My account · Riverside Public Library\n- link:<목록 항목> → Hours & locations · Riverside Public Library\n[바닥글] 요소(역할:이름 → 도착 화면):\n- textbox:Email → (같은 화면)\n- link:Accessibility → Accessibility · Riverside Public Library\n- link:Privacy → Privacy · Riverside Public Library\n- button:Subscribe → (안 눌러 봄: 위험)\n- link:Careers → (사이트 밖)"
+  }
+ ],
+ "max_tokens": 700,
+ "text": "```json\n{\n  \"summary\": \"리버사이드 공공 도서관의 메인 페이지로, 책과 영화 검색, 이벤트 일정 확인, 그리고 도서관 방문 예약이 가능한 곳입니다.\",\n  \"requests\": [\n    \"도서관에 있는 'The Quiet River'라는 책 좀 찾아줘\",\n    \"내일 오픈 시간이 몇 시인지 알고 싶습니다\",\n    \"유아용 스토리 타임 일정 좀 보여줘\",\n    \"내 계정에 로그인하고 싶습니다\",\n    \"도서관 방문 예약 폼 좀 보여줘\",\n    \"접근성 관련 정보 좀 알려줘\",\n    \"구독하기 버튼 눌러서 뉴스레터 받아보고 싶어\",\n    \"내 이메일로 알림 설정하고 싶습니다\",\n    \"이벤트 전체 목록 좀 보여줘\",\n    \"휠체어로 들어갈 수 있는 입구 위치 좀 알려줘\"\n  ],\n  \"en\": [\n    \"Show me the schedule for Toddler Story Time\",\n    \"I want to reserve a visit to the library\"\n  ],\n  \"negatives\": [\n    \"내 주문 내역을 확인하고 싶습니다\",\n    \"내 책 목록을 다운로드하고 싶습니다\",\n    \"내 대출된 책을 갱신하고 싶습니다\"\n  ]\n}\n```",
+ "latency_ms": 4793.6,
+ "tokens_in": 697,
+ "tokens_out": 271
+}

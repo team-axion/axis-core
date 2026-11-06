@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 은퇴 언제 할 수 있지\n후보:\n1. eVisa를 위해 내가 해야 할 일이 뭐야? (화면: eVisas: access and use your online immigration status: What an eVisa is; 맞은 말: eVisa를 위해 내가 해야 할 일이 뭐야?)\n2. 내 연금 받을 나이가 언제인지 알려줘 (화면: Check your State Pension age; 맞은 말: 연금 크레딧(Pension Credit)을 받을 수 있는 나이가 언제인지 확인하고 싶어)\n3. 영국 (잉글랜드, 스코틀랜드, 웨일스) 에서 풀타임 또는 파트타임 일자리를 찾고 지원서를 제출하는 방법을 안내하는 페이지입니다. (화면: Find a job; 맞은 말: 일할 수 있는 곳)\n4. 내 차의 MOT 기록 좀 보여줘 (화면: Check the MOT history of a vehicle; 맞은 말: 내 차의 다음 MOT 기한이 언제인지 알려줘)\n5. 연금 수령 가능 나이가 언제인지 알고 싶어 (화면: Check your State Pension forecast; 맞은 말: 연금 수령 가능 나이가 언제인지 알고 싶어)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 5}",
+ "latency_ms": 217.9,
+ "tokens_in": 339,
+ "tokens_out": 7
+}

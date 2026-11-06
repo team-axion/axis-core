@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 취업 사기 당할까 봐 걱정돼\n후보:\n1. 직장 사기 예방에 대한 조언을 알고 싶습니다 (화면: Find a job; 맞은 말: 직장 사기 예방에 대한 조언을 알고 싶습니다)\n2. eVisa 접속을 위해 UKVI 계정 설정 방법 알려줘 (화면: eVisas: access and use your online immigration status: What an eVisa is; 맞은 말: UKVI 계정 설정해서 eVisa 접속하는 법 좀 봐)\n3. 영국 (잉글랜드, 스코틀랜드, 웨일스) 에서 풀타임 또는 파트타임 일자리를 검색하고 지원서를 제출할 수 있는 안내 페이지입니다. (화면: Find a job; 맞은 말: 일할 곳이 없네, 어디에 지원해야 할까?)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 1}",
+ "latency_ms": 202.1,
+ "tokens_in": 262,
+ "tokens_out": 7
+}

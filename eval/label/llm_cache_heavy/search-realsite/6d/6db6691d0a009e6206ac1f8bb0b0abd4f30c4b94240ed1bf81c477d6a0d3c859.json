@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 생활비 지원 받을 수 있는지 알아보고 싶어\n후보:\n1. 장애인에게 주어지는 생활비 보조금이나 지원이 있는지 검색해 줘. (화면: Cost of living support: Overview; 맞은 말: 저소득층이 받을 수 있는 생활비 지원금과 혜택 종류를 자세히 알려줘.)\n2. 영국 정부 앱 (GOV.UK) 을 iOS 나 안드로이드로 다운로드하는 방법과 앱의 주요 기능을 안내하는 페이지입니다. (화면: Download the GOV.UK app; 맞은 말: 아이폰으로 정부 앱 받을 수 있어?)\n3. 내 연금 받을 나이가 언제인지 알려줘 (화면: Check your State Pension age; 맞은 말: 연금 크레딧(Pension Credit)을 받을 수 있는 나이가 언제인지 확인하고 싶어)\n4. 유니버설 크레딧은 스코틀랜드에서 어떻게 지급되나요? (화면: Universal Credit: What Universal Credit is; 맞은 말: 유니버설 크레딧은 생활비 지원금으로 월급처럼 매달 들어오나요?)\n5. 연금 수령 후에도 일할 수 있어? (화면: Check your State Pension age; 맞은 말: 연금 수령 후에도 일할 수 있는지 알고 싶어요)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 0}",
+ "latency_ms": 218.2,
+ "tokens_in": 362,
+ "tokens_out": 7
+}

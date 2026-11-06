@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 아래 화면을 찾는 한국어 사용자 요청을 만들었는데, 일부가 다른 화면과 헷갈려서 검색이 이 화면을 못 찾았다.\n그 요청들을 대신할 새 요청을 같은 개수만큼 만들어. 이 화면에만 있는 낱말(제목, 본문, 요소 이름에서)을 하나 이상 넣고, 말투는 다양하게.\n특정 번호/날짜/이름 같은 예시 값은 쓰지 마. 사실에 없는 기능을 지어내지 마. 문장 2-60자.\n출력은 JSON 하나만: {\"requests\": [\"...\"]}\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: The Quiet River · Riverside Public Library\nURL 패턴: /catalog/item/*\n열린 UI: 열린 창 dialog:Place a hold; 선택된 탭 tab:Details\n제목들: The Quiet River\n폼 칸: Search books, movies and more, Email\n본문 발췌: by M. Hale · Novel\n이 상태에서 새로 보이는 요소: button:Close, button:Confirm hold, combobox:Pickup branch\n[본문] 요소(역할:이름 → 도착 화면):\n- combobox:Pickup branch → (같은 화면)\n- link:Back to search → Search the catalog · Riverside Public Library\n- button:Close → The Quiet River · Riverside Public Library (선택된 탭 tab:Details)\n- tab:Details → (같은 화면)\n- button:Confirm hold → (안 눌러 봄: 위험)\n- tab:Availability → (모름)\n- tab:Reviews → (모름)\n- button:Place hold → (모름)\n[머리글] 요소(역할:이름 → 도착 화면):\n- button:Go → Results for test · Riverside Public Library\n- link:Riverside Public Library → Home · Riverside Public Library\n- searchbox:Search books, movies and more → (같은 화면)\n- link:My account → My account · Riverside Public Library\n- button:Discover → (모름)\n[바닥글] 요소(역할:이름 → 도착 화면):\n- textbox:Email → (같은 화면)\n- link:Accessibility → Accessibility · Riverside Public Library\n- link:Privacy → Privacy · Riverside Public Library\n- button:Subscribe → (안 눌러 봄: 위험)\n- link:Careers → (사이트 밖)\n\n헷갈린 요청:\n- Pickup branch 메뉴에서 가져갈 수 있는 지점을 고르고 싶습니다. (→ 'Study rooms · Riverside Public Library' 화면으로 검색됨)\n- Pickup branch 선택 후 예약을 확정하는 방법을 알려주세요. (→ 'Study rooms · Riverside Public Library' 화면으로 검색됨)\n- 이 소설의 저자 M. Hale 에 대해 더 알고 싶습니다. (→ 'The Quiet River · Riverside Public Library' 화면으로 검색됨)\n- 이 책을 예약하기 위해 Confirm hold 버튼을 누르고 싶습니다. (→ 'Study rooms · Riverside Public Library' 화면으로 검색됨)\n- 이 책의 상세 정보 페이지에서 예약 기능을 어떻게 찾나요? (→ 'The Quiet River · Riverside Public Library' 화면으로 검색됨)\n새 요청 5개를 만들어."
+  }
+ ],
+ "max_tokens": 260,
+ "text": "{\"requests\": [\"The Quiet River 책 상세 페이지에서 가져갈 수 있는 지점을 선택하는 메뉴는 어디인가요?\", \"이 소설의 저자 M. Hale 이름이 보이는 상세 정보 화면에서 예약을 확정하는 버튼은 무엇인가요?\", \"The Quiet River 책 상세 정보에서 Pickup branch 드롭다운 메뉴를 통해 지점을 고르는 방법은?\", \"The Quiet River 책 상세 페이지에서 'Place a hold' 창을 닫고 다시 상세 정보를 보는 방법은?\", \"The Quiet River 책 상세 정보 화면에서 'Pickup branch'를 통해 지점을 선택할 수 있는 곳은?\"]}",
+ "latency_ms": 2884.2,
+ "tokens_in": 696,
+ "tokens_out": 125
+}

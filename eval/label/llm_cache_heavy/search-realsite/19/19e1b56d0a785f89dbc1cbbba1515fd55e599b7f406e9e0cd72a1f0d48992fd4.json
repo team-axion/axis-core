@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 나는 몇 살부터 연금 받을 수 있어?\n후보:\n1. 내 연금 받을 나이가 언제인지 알려줘 (화면: Check your State Pension age; 맞은 말: 내 연금 받을 나이가 언제인지 알려줘)\n2. 영국 정부 앱 (GOV.UK) 을 iOS 나 안드로이드로 다운로드하는 방법과 앱의 주요 기능을 안내하는 페이지입니다. (화면: Download the GOV.UK app; 맞은 말: 아이폰으로 정부 앱 받을 수 있어?)\n3. 연금 수령 후에도 일할 수 있어? (화면: Check your State Pension age; 맞은 말: 연금 수령 후에도 일할 수 있어?)\n4. 연금 수령 후에도 계속 일할 수 있어? (화면: Check your State Pension age; 맞은 말: 연금 받으면 계속 일할 수 있어?)\n5. 유니버설 크레딧은 스코틀랜드에서 어떻게 지급되나요? (화면: Universal Credit: What Universal Credit is; 맞은 말: 저소득층이나 실업자도 유니버설 크레딧을 받을 수 있나요?)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 1}",
+ "latency_ms": 219.0,
+ "tokens_in": 331,
+ "tokens_out": 7
+}

@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 아래 화면을 찾는 한국어 사용자 요청을 만들었는데, 일부가 다른 화면과 헷갈려서 검색이 이 화면을 못 찾았다.\n그 요청들을 대신할 새 요청을 같은 개수만큼 만들어. 이 화면에만 있는 낱말(제목, 본문, 요소 이름에서)을 하나 이상 넣고, 말투는 다양하게.\n특정 번호/날짜/이름 같은 예시 값은 쓰지 마. 사실에 없는 기능을 지어내지 마. 문장 2-60자.\n출력은 JSON 하나만: {\"requests\": [\"...\"]}\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Orders\nURL 패턴: /orders\n열린 UI: 없음\n요소(역할:이름 → 도착 화면):\n- link:About → About\n- searchbox:Search orders → (같은 화면)\n- link:Mini Admin → Dashboard\n- link:Help → Help\n- link:Search → Search\n- link:Settings → Settings\n- link:Dashboard → Dashboard\n- link:Orders → (같은 화면)\n- link:<목록 항목> → Order 2021\n- button:Search → Results for widget\n- link:Status page → (사이트 밖)\n- link:Docs → (사이트 밖)\n- button:Account → (안 가 봄)\n\n헷갈린 요청:\n- 내 주문 목록에서 특정 건 찾기 (→ 'Profile' 화면으로 검색됨)\n- 주문 내역 검색창에서 키워드 입력하기 (→ 'Order 2021' 화면으로 검색됨)\n- 주문 상세 정보 조회하는 방법 (→ 'Order 2021' 화면으로 검색됨)\n- 주문 상태 변경하는 기능은 어디에? (→ 'Dashboard' 화면으로 검색됨)\n새 요청 4개를 만들어."
+  }
+ ],
+ "max_tokens": 220,
+ "text": "{\"requests\": [\"내 주문 목록에서 특정 건 찾기\", \"주문 내역 검색창에서 키워드 입력하기\", \"주문 상세 정보 조회하는 방법\", \"주문 상태 변경하는 기능은 어디에?\"]}",
+ "latency_ms": 945.9,
+ "tokens_in": 405,
+ "tokens_out": 44
+}

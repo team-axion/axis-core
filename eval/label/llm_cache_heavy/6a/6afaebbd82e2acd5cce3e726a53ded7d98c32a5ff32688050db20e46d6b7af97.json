@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 아래 화면을 찾는 한국어 사용자 요청을 만들었는데, 일부가 다른 화면과 헷갈려서 검색이 이 화면을 못 찾았다.\n그 요청들을 대신할 새 요청을 같은 개수만큼 만들어. 이 화면에만 있는 낱말(제목, 본문, 요소 이름에서)을 하나 이상 넣고, 말투는 다양하게.\n특정 번호/날짜/이름 같은 예시 값은 쓰지 마. 사실에 없는 기능을 지어내지 마. 문장 2-60자.\n출력은 JSON 하나만: {\"requests\": [\"...\"]}\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Download the GOV.UK app\nURL 패턴: /guidance/*\n열린 UI: 없음\n요소(역할:이름 → 도착 화면):\n- link:View cookies → Cookies on GOV.UK\n- link:Go to the GOV.UK homepage → Welcome to GOV.UK\n- link:Get involved → (안 가 봄)\n- button:Reject additional cookies → (안 눌러 봄: 위험)\n- button:Get emails about this page → (안 눌러 봄: 위험)\n- link:contact form → (안 가 봄)\n- link:<목록 항목> → (안 가 봄)\n- button:Show all updates → (안 가 봄)\n- link:What the app does → (안 가 봄)\n- link:Rhestr o Wasanaethau Cymraeg → (안 가 봄)\n- link:Using the app → (안 가 봄)\n- button:Yes this page is useful → (안 가 봄)\n- button:No this page is not useful → (안 가 봄)\n- button:Show navigation menu → (안 가 봄)\n- link:Contact → (안 가 봄)\n- link:Get the GOV.UK app from the apple app store → (사이트 밖)\n- link:How government works → (안 가 봄)\n- link:Government Digital Service → (안 가 봄)\n- button:Report a problem with this page → (안 가 봄)\n- link:Get the GOV.UK app from the google play store → (사이트 밖)\n- button:Print this page → (안 가 봄)\n- link:Departments → (안 가 봄)\n- link:Get the app → (안 가 봄)\n- link:Other UK government apps → (안 가 봄)\n- link:© Crown copyright → (사이트 밖)\n\n헷갈린 요청:\n- GOV.UK 앱 다운로드 링크 좀 보여줘 (→ 'Welcome to GOV.UK' 화면으로 검색됨)\n- 구글 플레이 스토어에서 GOV.UK 앱 내려받기 (→ 'Download the GOV.UK app' 화면으로 검색됨)\n- 다른 영국 정부 앱도 있어? 추천 좀 (→ 'Download the GOV.UK app' 화면으로 검색됨)\n- 아이폰으로 정부 앱 설치하는 법 알고 싶습니다 (→ 'Download the GOV.UK app' 화면으로 검색됨)\n- 앱이 뭐하는 거야? 기능 좀 설명해줘 (→ 'Download the GOV.UK app' 화면으로 검색됨)\n- 이 페이지 정보 인쇄해줘 (→ 'Download the GOV.UK app' 화면으로 검색됨)\n새 요청 6개를 만들어."
+  }
+ ],
+ "max_tokens": 300,
+ "text": "{\"requests\": [\"GOV.UK 앱 설치 방법\", \"정부 앱 다운로드\", \"앱 사용법\", \"앱 기능 설명\", \"앱 다운로드 링크\", \"앱 설치하기\"]}",
+ "latency_ms": 1140.3,
+ "tokens_in": 732,
+ "tokens_out": 38
+}

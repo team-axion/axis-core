@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: gov.uk 앱 받기\n후보:\n1. 영국 정부 공식 앱(GOV.UK)을 iOS 나 안드로이드로 다운로드하는 방법과 앱의 주요 기능을 안내하는 페이지입니다. (화면: Download the GOV.UK app; 맞은 말: GOV.UK 앱 설치 방법 좀 알려줘)\n2. eVisa를 위해 내가 해야 할 일이 뭐야? (화면: eVisas: access and use your online immigration status: What an eVisa is; 맞은 말: eVisa를 받기 위해 필요한 절차가 궁금해)\n3. 영국 정부 서비스와 정보를 검색하거나, 특정 부처나 서비스(연금, 세금, 이민 등)로 바로 이동할 수 있는 GOV.UK 메인 페이지입니다. (화면: Welcome to GOV.UK; 맞은 말: GOV.UK 앱 다운로드 페이지로)\n4. 영국 정부 서비스와 정보의 일원인 GOV.UK 메인 페이지로, 다양한 정부 부처의 링크와 주요 서비스 검색을 제공합니다. (화면: Welcome to GOV.UK; 맞은 말: Welcome to GOV.UK 보기)\n5. 이 화면은 GOV.UK 웹사이트의 쿠키 사용 설정을 확인하고, 분석/마케팅/기억용 쿠키의 허용 여부를 선택하여 저장하는 곳입니다. (화면: Cookies on GOV.UK; 맞은 말: Cookies on GOV.UK 보기)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 1}",
+ "latency_ms": 233.8,
+ "tokens_in": 398,
+ "tokens_out": 7
+}

@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 아래 화면을 찾는 한국어 사용자 요청을 만들었는데, 일부가 다른 화면과 헷갈려서 검색이 이 화면을 못 찾았다.\n그 요청들을 대신할 새 요청을 같은 개수만큼 만들어. 이 화면에만 있는 낱말(제목, 본문, 요소 이름에서)을 하나 이상 넣고, 말투는 다양하게.\n특정 번호/날짜/이름 같은 예시 값은 쓰지 마. 사실에 없는 기능을 지어내지 마. 문장 2-60자.\n출력은 JSON 하나만: {\"requests\": [\"...\"]}\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Study rooms · Riverside Public Library\nURL 패턴: /rooms\n열린 UI: 없음\n제목들: Book a study room\n폼 칸: Search books, movies and more, Step : Choose a room, Room A ( people), Room B ( people), Email\n[본문] 요소(역할:이름 → 도착 화면):\n- combobox:Time → (같은 화면)\n- combobox:Date → (같은 화면)\n- button:Back → (안 가 봄)\n- button:Continue → (모름)\n[머리글] 요소(역할:이름 → 도착 화면):\n- link:Riverside Public Library → Home · Riverside Public Library\n- button:Go → Results for test · Riverside Public Library\n- link:My account → My account · Riverside Public Library\n- searchbox:Search books, movies and more → (같은 화면)\n- button:Visit → (모름)\n[바닥글] 요소(역할:이름 → 도착 화면):\n- link:Accessibility → Accessibility · Riverside Public Library\n- link:Privacy → Privacy · Riverside Public Library\n- textbox:Email → (같은 화면)\n- link:Careers → (사이트 밖)\n- button:Subscribe → (안 눌러 봄: 위험)\n\n헷갈린 요청:\n- 내일 도서관에 갈 수 없어 (→ 'Hours & locations · Riverside Public Library' 화면으로 검색됨)\n- 내일 오후 2 시에 사용할 방 좀 예약해 줘 (→ 'Home · Riverside Public Library' 화면으로 검색됨)\n- 방 A 와 B 의 차이점이 뭐야? (→ 'My account · Riverside Public Library' 화면으로 검색됨)\n- 방 예약하고 싶습니다 (→ 'Study rooms · Riverside Public Library' 화면으로 검색됨)\n- 예약 완료 후 확인 메일 오지? (→ 'Hold: The Night Train · Riverside Public Library' 화면으로 검색됨)\n- 휠체어 사용자가 들어갈 수 있는 방이 있어? (→ 'Accessibility · Riverside Public Library' 화면으로 검색됨)\n새 요청 6개를 만들어."
+  }
+ ],
+ "max_tokens": 300,
+ "text": "{\"requests\": [\"방 A 와 B 에 몇 명이 들어갈 수 있나요?\", \"방 예약 시 이메일 주소 입력은 어디서 하나?\", \"방 선택 후 다음 단계로 넘어가는 버튼은?\", \"방 예약 날짜와 시간을 어떻게 선택하나요?\", \"방 예약을 위해 먼저 책을 검색해야 하나요?\", \"방 A 와 B 의 수용 인원은 어떻게 확인하나요?\"]}",
+ "latency_ms": 2002.1,
+ "tokens_in": 602,
+ "tokens_out": 82
+}

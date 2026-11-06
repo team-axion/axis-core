@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 차 기록 어디서 봐?\n후보:\n1. 내 차의 MOT 기록 좀 보여줘 (화면: Check the MOT history of a vehicle; 맞은 말: 내 차의 MOT 기록 좀 보여줘)\n2. eVisa 접속을 위해 UKVI 계정 설정 방법 알려줘 (화면: eVisas: access and use your online immigration status: What an eVisa is; 맞은 말: UKVI 계정 설정해서 eVisa 접속하는 법 좀 봐)\n3. 영국 정부 앱 (GOV.UK) 을 iOS 나 안드로이드로 다운로드하는 방법과 앱의 주요 기능을 안내하는 페이지입니다. (화면: Download the GOV.UK app; 맞은 말: 정부 앱 다운로드 링크가 어디야?)\n4. UKVI 관련 지원 영상 좀 보여줘 (화면: eVisas: access and use your online immigration status: What an eVisa is; 맞은 말: UKVI 지원 자료 영상 링크가 어디야?)\n5. 이 화면은 GOV.UK 웹사이트의 쿠키 사용 설정을 저장하고 관리하는 곳입니다. (화면: Cookies on GOV.UK; 맞은 말: 설정 변경을 저장하는 버튼이 어디에 있나요?)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 1}",
+ "latency_ms": 217.0,
+ "tokens_in": 347,
+ "tokens_out": 7
+}

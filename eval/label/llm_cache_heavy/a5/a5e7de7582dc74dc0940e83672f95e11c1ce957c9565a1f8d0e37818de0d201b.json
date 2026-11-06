@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 아래 화면을 찾는 한국어 사용자 요청을 만들었는데, 일부가 다른 화면과 헷갈려서 검색이 이 화면을 못 찾았다.\n그 요청들을 대신할 새 요청을 같은 개수만큼 만들어. 이 화면에만 있는 낱말(제목, 본문, 요소 이름에서)을 하나 이상 넣고, 말투는 다양하게.\n특정 번호/날짜/이름 같은 예시 값은 쓰지 마. 사실에 없는 기능을 지어내지 마. 문장 2-60자.\n출력은 JSON 하나만: {\"requests\": [\"...\"]}\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Download the GOV.UK app\nURL 패턴: /guidance/*\n열린 UI: 없음\n경로: Home\n제목들: Download the GOV.UK app | Contents | Get the app | What the app does | Using the app | Contact us | Other UK government apps | Updates to this page\n본문 발췌: Find out how to download the GOV.UK app - including GOV.UK Chat and what the app does Government Digital Service See all updates Get emails about this page Print this page Download the app for iOS devices Download the app for Android devices The GOV.UK app gives you time back by making your interactions with government more personalised and proactive You can use it to: save relevant topics to the app homepage, helping you get to the content you n\n[본문] 요소(역할:이름 → 도착 화면):\n- link:View cookies → Cookies on GOV.UK\n- button:Reject additional cookies → (안 눌러 봄: 위험)\n- button:Get emails about this page → (안 눌러 봄: 위험)\n- link:contact form → (안 가 봄)\n- button:Show all updates → (안 가 봄)\n- link:What the app does → (안 가 봄)\n- link:Using the app → (안 가 봄)\n- button:Yes this page is useful → (안 가 봄)\n- button:No this page is not useful → (안 가 봄)\n- link:Get the GOV.UK app from the apple app store → (사이트 밖)\n- button:Report a problem with this page → (안 가 봄)\n- link:Get the GOV.UK app from the google play store → (사이트 밖)\n- button:Print this page → (안 가 봄)\n- link:Get the app → (안 가 봄)\n- link:Other UK government apps → (안 가 봄)\n- link:Download the app for iOS devices → (사이트 밖)\n- link:Contact us → (안 가 봄)\n- button:Accept additional cookies → (안 눌러 봄: 위험)\n- link:NHS app → (사이트 밖)\n- link:Download the app for Android devices → (사이트 밖)\n[메뉴] 요소(역할:이름 → 도착 화면):\n- link:Home → (안 가 봄)\n[머리글] 요소(역할:이름 → 도착 화면):\n- link:Go to the GOV.UK homepage → Welcome to GOV.UK\n- button:Show navigation menu → (안 가 봄)\n- button:Show search menu → (안 가 봄)\n[바닥글] 요소(역할:이름 → 도착 화면):\n- link:Get involved → (안 가 봄)\n- link:<목록 항목> → (안 가 봄)\n- link:Rhestr o Wasanaethau Cymraeg → (안 가 봄)\n- link:Contact → (안 가 봄)\n- link:How government works → (안 가 봄)\n\n헷갈린 요청:\n- GOV.UK 앱 다운로드 링크를 찾아줘 (→ 'Download the GOV.UK app' 화면으로 검색됨)\n- 아이폰으로 GOV.UK 앱 다운로드하고 싶습니다 (→ 'Download the GOV.UK app' 화면으로 검색됨)\n- 앱을 받아서 시간 절약할 수 있나? (→ 'Download the GOV.UK app' 화면으로 검색됨)\n새 요청 3개를 만들어."
+  }
+ ],
+ "max_tokens": 180,
+ "text": "{\"requests\": [\"GOV.UK 앱의 주요 기능은 무엇인가요?\", \"정부 앱에서 개인화된 서비스를 어떻게 받나요?\", \"GOV.UK 앱으로 상호작용 시간을 어떻게 절약하나요?\"]}",
+ "latency_ms": 1682.9,
+ "tokens_in": 900,
+ "tokens_out": 44
+}

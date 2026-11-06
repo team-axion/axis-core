@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 최근에 새로들어온 책 목록 보여줘\n후보:\n1. 새로 들어온 책 보기 (화면: New arrivals · Riverside Public Library; 맞은 말: 새로 들어온 책 보기)\n2. 리버사이드 공공도서관의 메인 페이지로, 최신 책, 영화, 이벤트 정보를 확인하고 검색할 수 있는 곳입니다. (화면: Home · Riverside Public Library; 맞은 말: 새로 도착한 책 목록을 자세히 보여줘)\n3. 내 대출 목록 보기 (화면: My account · Riverside Public Library; 맞은 말: 내 대출 목록 보기)\n4. 리버사이드 공공 도서관의 메인 페이지로, 책과 영화 검색, 다양한 이벤트 및 프로그램 정보를 확인하고 구독할 수 있는 곳입니다. (화면: Home · Riverside Public Library; 맞은 말: All events 링크를 클릭해서 행사 목록을 보여줘)\n5. 책 상세 정보 보기 (화면: The Quiet River · Riverside Public Library; 맞은 말: The Quiet River 책에 대한 리뷰 좀 보여줘.)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 1}",
+ "latency_ms": 243.1,
+ "tokens_in": 308,
+ "tokens_out": 7
+}

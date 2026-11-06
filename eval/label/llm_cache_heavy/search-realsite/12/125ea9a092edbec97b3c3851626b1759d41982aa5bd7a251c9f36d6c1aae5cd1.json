@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 한국 여권 재발급 신청하고 싶어\n후보:\n1. 새 로고북 신청 (화면: Tax your vehicle; 맞은 말: 로고북 재발급)\n2. 복제 인증서를 신청하고 싶어요 (화면: Check the MOT history of a vehicle; 맞은 말: 복제 인증서를 신청하고 싶어요)\n3. 영국 비자 신청하는 법 좀 알려줘 (화면: eVisas: access and use your online immigration status: What an eVisa is; 맞은 말: 영국 비자 신청하는 법 좀 알려줘)\n4. 임시 면제 증명서 발급 (화면: Tax your vehicle; 맞은 말: 임시 면제 증명서 발급)\n5. BR19 신청서 다운로드가 필요해 (화면: Check your State Pension forecast; 맞은 말: BR19 신청서 파일이 없는데)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 0}",
+ "latency_ms": 205.3,
+ "tokens_in": 282,
+ "tokens_out": 7
+}

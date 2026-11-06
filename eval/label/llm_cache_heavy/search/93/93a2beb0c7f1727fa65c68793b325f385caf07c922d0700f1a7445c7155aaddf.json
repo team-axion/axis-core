@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 이 사이트 지도에 있는 목표 전체 목록을 보고 요청을 이루는 목표 하나를 골라.\n- 목표 문장과 화면 이름만 보고 판단해. 요청을 이루는 목표가 목록에 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 주뮨 목록\n목표 목록:\n1. 내 주문 목록 확인하기 (화면: Profile)\n2. 검색 결과 보기 (화면: Results for widget)\n3. 주문 검색하기 (화면: Dashboard)\n4. 회사 소개 페이지 확인하기 (화면: About)\n5. 주문 내역 확인하기 (화면: Dashboard)\n6. 내 주문 상태 확인하기 (화면: Dashboard)\n7. 로그아웃하기 (화면: Dashboard)\n8. 위젯 검색 결과 보기 (화면: Results for widget)\n9. 계정 정보 수정하기 (화면: Settings)\n10. 계정 변경 사항 저장하기 (화면: Settings)\n11. 주문 목록 확인하기 (화면: Orders)\n12. 열린 주문만 보기 (화면: Dashboard)\n13. Search orders 검색하기 (화면: Results for widget)\n14. 주문 검색하기 (화면: Search)\n15. 내 주문 찾기 (화면: Help)\n16. 주문 내역 초기화하기 (화면: Help)\n17. 2021 년 주문 보기 (화면: Order 2021)\n18. 주문 삭제하기 (화면: Order 2021)\n19. 주문 보관함으로 이동하기 (화면: Order 2021)\n20. 주문 취소 확인하기 (화면: Order 2021)\n21. 주문 검색하기 (화면: Dashboard)\n22. 문서 보기 (화면: Dashboard)\n23. 상태 페이지 보기 (화면: Dashboard)\n24. 계정 관리 페이지로 이동하기 (화면: About)\n25. 내 활동 내역 확인하기 (화면: Dashboard)\n26. 이메일 주소 입력하기 (화면: Settings)\n27. 디스플레이 이름 입력하기 (화면: Settings)\n28. 타임존 선택하기 (화면: Settings)\n29. 열린 주문만 필터링하기 (화면: Dashboard)\n30. Account (화면: Orders)\n31. Docs (화면: Orders)\n32. Status page (화면: Orders)\n33. Account (화면: Search)\n34. Docs (화면: Search)\n35. Status page (화면: Search)\n36. Account (화면: Settings)\n37. Docs (화면: Settings)\n38. Status page (화면: Settings)\n39. Account (화면: Help)\n40. Docs (화면: Help)\n41. Status page (화면: Help)\n42. Open filters (화면: Dashboard)\n43. Docs (화면: Dashboard)\n44. Status page (화면: Dashboard)\n45. Account (화면: Dashboard)\n46. Open filters (화면: Dashboard)\n47. Docs (화면: Dashboard)\n48. Status page (화면: Dashboard)\n49. Account (화면: Results for widget)\n50. Docs (화면: Results for widget)\n51. Status page (화면: Results for widget)\n52. Account (화면: Dashboard)\n53. Activity (화면: Dashboard)\n54. Open filters (화면: Dashboard)\n55. Docs (화면: Dashboard)\n56. Status page (화면: Dashboard)\n57. Account (화면: Order 2021)\n58. Docs (화면: Order 2021)\n59. Status page (화면: Order 2021)\n60. Docs (화면: About)\n61. Status page (화면: About)\n62. Account (화면: Profile)\n63. Docs (화면: Profile)\n64. Status page (화면: Profile)\n65. Account (화면: Results for widget)\n66. Docs (화면: Results for widget)\n67. Status page (화면: Results for widget)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 11}",
+ "latency_ms": 417.7,
+ "tokens_in": 1001,
+ "tokens_out": 8
+}

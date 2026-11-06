@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 화면 하나의 핵심 행동(버튼/링크/입력칸) 목록을 보고, 행동마다 사용자가 그 행동을 원할 때 칠 한국어 요청과 단계 안내 문구를 만든다.\n출력은 JSON 하나만: {\"actions\": [{\"id\": \"A1\", \"goals\": [\"한국어 요청 2-3개\"], \"hint\": \"한국어 단계 안내 1줄\"}]}\n규칙:\n- goals는 서로 다른 말투(구어체, 격식체, 다른 낱말, 문제 상황)로. 예: \"주문 취소해줘\", \"주문을 취소하고 싶습니다\", \"잘못 시킨 거 없던 걸로\".\n- hint는 [안내] 표시가 있는 행동에만: 이 단계에서 무엇을 누르거나 입력하는지 짧게(예: \"'Confirm cancel' 버튼을 누르세요\"). [되돌릴 수 없음]이면 그 사실을 알린다. 위험한 행동을 안전하다고 말하지 마.\n- 특정 번호, 날짜, 사람/상품 이름 같은 예시 값은 쓰지 마. 행동 이름에 없는 기능을 지어내지 마.\n- 받은 id만 쓰고, 문장은 2-60자.\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Check the MOT history of a vehicle\nURL 패턴: /check-mot-history\n핵심 행동:\nA1 [위험][되돌릴 수 없음][안내] link:Buy a vehicle: step by step\nA2 [안 가 본 링크] link:check if a vehicle model, part or accessory has been recalle\nA3 [안 가 본 링크] link:Tax your vehicle\nA4 [안 가 본 링크] link:Check a used vehicle you’re buying\nA5 [안 가 본 링크] link:Vehicle and driver data and information\nA6 [안 가 본 링크] link:Get, view or stop MOT reminders\nA7 [안 가 본 링크] link:Get an annual test (MOT) for a lorry, bus or trailer: step b\nA8 [안 가 본 링크] link:Check the MOT status of a vehicle\nA9 [안 가 본 링크] link:apply for a duplicate certificate on NI Direct\nA10 [메뉴 항목] link:Home → Welcome to GOV.UK"
+  }
+ ],
+ "max_tokens": 1220,
+ "text": "```json\n{\n  \"actions\": [\n    {\n      \"id\": \"A1\",\n      \"goals\": [\n        \"차량 구매를 시작하고 싶어요\",\n        \"차량 구매 절차를 안내해 주세요\",\n        \"차량 구매 페이지로 이동해 주세요\"\n      ],\n      \"hint\": \"[안내] 이 단계에서 'Buy a vehicle' 링크를 클릭하세요. 이 행동은 되돌릴 수 없습니다.\"\n    },\n    {\n      \"id\": \"A2\",\n      \"goals\": [\n        \"차량 리콜 상태를 확인하고 싶어요\",\n        \"부품 리콜 여부를 체크해 주세요\",\n        \"리콜 정보를 조회하고 싶습니다\"\n      ],\n      \"hint\": \"\"\n    },\n    {\n      \"id\": \"A3\",\n      \"goals\": [\n        \"차량 세무 처리를 하고 싶어요\",\n        \"차량 세금 신고 페이지로 이동해 주세요\",\n        \"세무 관련 정보를 확인하고 싶습니다\"\n      ],\n      \"hint\": \"\"\n    },\n    {\n      \"id\": \"A4\",\n      \"goals\": [\n        \"중고차 구매 전 상태를 확인하고 싶어요\",\n        \"사용차량 정보를 조회해 주세요\",\n        \"구매 전 차량 상태를 체크하고 싶습니다\"\n      ],\n      \"hint\": \"\"\n    },\n    {\n      \"id\": \"A5\",\n      \"goals\": [\n        \"차량 및 운전자 정보를 확인하고 싶어요\",\n        \"운전자 데이터 조회를 요청해 주세요\",\n        \"차량과 운전자의 정보를 보고 싶습니다\"\n      ],\n      \"hint\": \"\"\n    },\n    {\n      \"id\": \"A6\",\n      \"goals\": [\n        \"MOT 알림을 받아보고 싶어요\",\n        \"MOT 알림을 설정하거나 확인해 주세요\",\n        \"MOT 알림 상태를 관리하고 싶습니다\"\n      ],\n      \"hint\": \"\"\n    },\n    {\n      \"id\": \"A7\",\n      \"goals\": [\n        \"트럭이나 버스의 MOT 검사를 받고 싶어요\",\n        \"대형 차량 MOT 신청 페이지로 이동해 주세요\",\n        \"트럭 MOT 검사를 예약하고 싶습니다\"\n      ],\n      \"hint\": \"\"\n    },\n    {\n      \"id\": \"A8\",\n      \"goals\": [\n        \"차량의 MOT 상태를 확인하고 싶어요\",\n        \"MOT 상태 조회를 요청해 주세요\",\n        \"차량 검사 상태를 보고 싶습니다\"\n      ],\n      \"hint\": \"\"\n    },\n    {\n      \"id\": \"A9\",\n      \"goals\": [\n        \"복제 인증서를 신청하고 싶어요\",\n        \"NI Direct 에서 복제 증명서를 요청해 주세요\",\n        \"상실된 인증서를 재발급 받고 싶습니다\"\n      ],\n      \"hint\": \"\"\n    },\n    {\n      \"id\": \"A10\",\n      \"goals\": [\n        \"홈페이지로 돌아가고 싶어요\",\n        \"메인 페이지로 이동해 주세요\",\n        \"GOV.UK 로메인으로 돌아갑니다\"\n      ],\n      \"hint\": \"\"\n    }\n  ]\n}\n```",
+ "latency_ms": 12011.8,
+ "tokens_in": 497,
+ "tokens_out": 711
+}

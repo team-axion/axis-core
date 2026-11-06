@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 전자책 대출 서비스를 이용하고 싶습니다.\n후보:\n1. 리버사이드 공공 도서관의 메인 페이지로, 서적 검색, 이벤트 확인, 서비스 이용 및 계정 관리가 가능한 곳입니다. (화면: Home · Riverside Public Library; 맞은 말: 도서관에서 복사 및 스캔 서비스를 이용하려면?)\n2. 예약 도서 상세 보기 (화면: Hold: The Night Train · Riverside Public Library; 맞은 말: 대출 대기 취소하고 싶습니다)\n3. 책 예약 확정하기 (화면: The Quiet River · Riverside Public Library; 맞은 말: 대출 대기 신청하고 싶습니다)\n4. 인쇄와 스캔 안내 보기 (화면: Printing & scanning · Riverside Public Library; 맞은 말: 인쇄 서비스 이용 가이드)\n5. 장애인 편의 시설 안내 보기 (화면: Accessibility · Riverside Public Library; 맞은 말: 대자본 도서 대출 가능 여부 확인하고 싶습니다)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 3}",
+ "latency_ms": 302.2,
+ "tokens_in": 283,
+ "tokens_out": 7
+}

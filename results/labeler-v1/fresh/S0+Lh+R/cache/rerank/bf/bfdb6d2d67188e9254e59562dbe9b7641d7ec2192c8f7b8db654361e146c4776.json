@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 초등학생 자녀와 참여할 수 있는 행사를 찾고 있습니다.\n후보:\n1. 어린이·청소년 행사 보기 (화면: Kids & teens events · Riverside Public Library; 맞은 말: 과학 실험실 프로그램은 몇 살부터 참여할 수 있나요?)\n2. 도서관 행사 목록 보기 (화면: Events · Riverside Public Library; 맞은 말: 오늘 오후에 있는 행사 좀 보여줘)\n3. 리버사이드 공공 도서관의 메인 페이지로, 책과 영화 검색, 다양한 이벤트 및 프로그램 정보를 확인하고 구독할 수 있는 곳입니다. (화면: Home · Riverside Public Library; 맞은 말: Coming up 섹션에 있는 행사들 좀 보여줘)\n4. 도서관에 문의하기 (화면: Contact us · Riverside Public Library; 맞은 말: 이 화면은 도서관에 문의할 수 있는 메세지 전송 페이지입니다. 서적이나 영화 검색을 통해 정보를 찾을 수도 있습니다.)\n5. 책 서평 보기 (화면: The Quiet River · Riverside Public Library; 맞은 말: 리버사이드 공공도서관의 'The Quiet River'라는 책 상세 페이지로, 리뷰를 확인하거나 예약할 수 있습니다.)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 1}",
+ "latency_ms": 228.9,
+ "tokens_in": 341,
+ "tokens_out": 7
+}

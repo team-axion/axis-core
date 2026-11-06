@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 화면 하나의 사실(제목, 경로, 본문 발췌, 폼 칸, 구역별 요소)을 보고, 사용자가 이 화면을 찾아오게 만드는 말을 만든다.\n출력은 JSON 하나만:\n{\"summary\": [\"이 화면이 무엇을 하는 곳인지 중립적인 한국어 1-2문장\"],\n \"requests\": [\"이 화면에 와야 해결되는 한국어 사용자 요청 6-10개\"],\n \"en\": [\"같은 뜻의 짧은 영어 요청 1-2개\"],\n \"negatives\": [\"이 화면과 비슷해 보이지만 이 화면에서는 못 하는 요청 2-3개\"]}\n규칙:\n- requests는 진짜 사용자가 도움창에 칠 말. 서로 다른 말투로 섞어: 구어체(\"~좀 보여줘\"), 격식체(\"~하고 싶습니다\"), 오타 하나 섞인 말, 다른 낱말(동의어), 영어 낱말 섞기, 문제 상황으로 돌려 말하기(예: \"휠체어로 들어갈 수 있어?\", \"카드를 잃어버렸어\").\n- 이 화면이 직접 해결하는 일만. 모든 화면에 있는 머리글/바닥글/메뉴 링크(로그인, 고객센터, 쿠키 등)는 이 화면이 그 기능 자체일 때만 쓴다.\n- 특정 번호, 날짜, 사람 이름, 상품/글 하나의 이름(목록의 예시 값)은 쓰지 마. \"주문 2021\" 대신 \"주문 상세\".\n- 사실에 없는 기능을 지어내지 마. 열린 창/펼친 메뉴/선택된 탭이 있으면 그 상태에서 하는 일을 쓴다.\n- 문장 2-60자, summary/requests/negatives는 한국어, en은 영어.\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Products\nURL 패턴: /collections/all\n열린 UI: 없음\n제목들: Products | Black heels | Bronze sandals | Brown Shades | Grey jacket | Noir jacket | Striped top | White sandals\n폼 칸: Search\n[본문] 요소(역할:이름 → 도착 화면):\n- link:<목록 항목> → Black heels\n- link:Products → (같은 화면)\n[메뉴] 요소(역할:이름 → 도착 화면):\n- link:Blog → News\n- link:Refer a friend → (같은 화면)\n- link:Home → Sauce Demo\n- link:Wish list → (같은 화면)\n- link:Catalog → (같은 화면)\n[머리글] 요소(역할:이름 → 도착 화면):\n- link:Log In → Account\n- link:Search → Search\n- link:My Cart (0) → (같은 화면)\n- link:Sauce Demo → Sauce Demo\n- textbox:Search → (같은 화면)\n[바닥글] 요소(역할:이름 → 도착 화면):\n- link:About Us → About Us\n- link:Shopping Cart by Shopify → (사이트 밖)\n- link:Sauce → (사이트 밖)"
+  }
+ ],
+ "max_tokens": 700,
+ "text": "```json\n{\n  \"summary\": \"여러 제품 카테고리 (heels, sandals, jackets 등) 가 나열된 메인 제품 목록 화면입니다.\",\n  \"requests\": [\n    \"heels 제품 좀 보여줘\",\n    \"sandals 검색하고 싶습니다\",\n    \"jacket 관련 상품 찾아줘\",\n    \"top 의 종류 알려줘\",\n    \"heels 가 없네\",\n    \"sandals 를 잃어버렸어\",\n    \"heels 를 찾을 수 없어\",\n    \"jacket 을 보고 싶어\",\n    \"top 을 검색해줘\",\n    \"heels 가 어디에 있어?\"\n  ],\n  \"en\": [\n    \"Show me heels\",\n    \"Search for sandals\"\n  ],\n  \"negatives\": [\n    \"로그인이 필요해\",\n    \"내 장바구니 비우기\",\n    \"블로그 글 읽기\"\n  ]\n}\n```",
+ "latency_ms": 3690.6,
+ "tokens_in": 659,
+ "tokens_out": 199
+}

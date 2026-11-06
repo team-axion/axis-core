@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 아래 화면을 찾는 한국어 사용자 요청을 만들었는데, 일부가 다른 화면과 헷갈려서 검색이 이 화면을 못 찾았다.\n그 요청들을 대신할 새 요청을 같은 개수만큼 만들어. 이 화면에만 있는 낱말(제목, 본문, 요소 이름에서)을 하나 이상 넣고, 말투는 다양하게.\n특정 번호/날짜/이름 같은 예시 값은 쓰지 마. 사실에 없는 기능을 지어내지 마. 문장 2-60자.\n출력은 JSON 하나만: {\"requests\": [\"...\"]}\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Results for widget\nURL 패턴: /search?page=*&q=*\n열린 UI: 없음\n제목들: Results for widget\n폼 칸: Search orders\n본문 발췌: Order - Bracket Order - Doohickey Order - Sprocket\n[본문] 요소(역할:이름 → 도착 화면):\n- link:<목록 항목> → (같은 화면)\n- link:<목록 항목> → Order 2021\n[머리글] 요소(역할:이름 → 도착 화면):\n- link:Help → Help\n- link:Dashboard → Dashboard\n- button:Search → Results for widget\n- link:Search → Search\n- link:Orders → Orders\n[바닥글] 요소(역할:이름 → 도착 화면):\n- link:About → About\n- link:Docs → (사이트 밖)\n- link:Status page → (사이트 밖)\n\n헷갈린 요청:\n- 검색창에 주문번호를 입력하고 결과를 보여줘 (→ 'Dashboard' 화면으로 검색됨)\n- 주문 내역을 좀 찾아봐요. (→ 'Help' 화면으로 검색됨)\n새 요청 2개를 만들어."
+  }
+ ],
+ "max_tokens": 140,
+ "text": "{\"requests\": [\"검색창에 'Bracket'을 입력하면 주문 목록이 나옵니다.\", \"Bracket, Doohickey, Sprocket 관련 주문을 검색해 주세요.\"]}",
+ "latency_ms": 831.4,
+ "tokens_in": 408,
+ "tokens_out": 38
+}

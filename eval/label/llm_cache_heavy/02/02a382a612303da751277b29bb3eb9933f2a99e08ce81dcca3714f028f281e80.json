@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 화면 하나의 사실(제목, 경로, 본문 발췌, 폼 칸, 구역별 요소)을 보고, 사용자가 이 화면을 찾아오게 만드는 말을 만든다.\n출력은 JSON 하나만:\n{\"summary\": [\"이 화면이 무엇을 하는 곳인지 중립적인 한국어 1-2문장\"],\n \"requests\": [\"이 화면에 와야 해결되는 한국어 사용자 요청 6-10개\"],\n \"en\": [\"같은 뜻의 짧은 영어 요청 1-2개\"],\n \"negatives\": [\"이 화면과 비슷해 보이지만 이 화면에서는 못 하는 요청 2-3개\"]}\n규칙:\n- requests는 진짜 사용자가 도움창에 칠 말. 서로 다른 말투로 섞어: 구어체(\"~좀 보여줘\"), 격식체(\"~하고 싶습니다\"), 오타 하나 섞인 말, 다른 낱말(동의어), 영어 낱말 섞기, 문제 상황으로 돌려 말하기(예: \"휠체어로 들어갈 수 있어?\", \"카드를 잃어버렸어\").\n- 이 화면이 직접 해결하는 일만. 모든 화면에 있는 머리글/바닥글/메뉴 링크(로그인, 고객센터, 쿠키 등)는 이 화면이 그 기능 자체일 때만 쓴다.\n- 특정 번호, 날짜, 사람 이름, 상품/글 하나의 이름(목록의 예시 값)은 쓰지 마. \"주문 2021\" 대신 \"주문 상세\".\n- 사실에 없는 기능을 지어내지 마. 열린 창/펼친 메뉴/선택된 탭이 있으면 그 상태에서 하는 일을 쓴다.\n- 문장 2-60자, summary/requests/negatives는 한국어, en은 영어.\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Home · Riverside Public Library\nURL 패턴: /\n열린 UI: 없음\n제목들: Welcome to Riverside Public Library | Featured books | Coming up\n폼 칸: Search books, movies and more, Email\n본문 발췌: The Quiet River The Lost Garden Toddler Story Time Resume Workshop Teen Game Night\n[본문] 요소(역할:이름 → 도착 화면):\n- link:<목록 항목> → The Quiet River · Riverside Public Library\n- link:See all events → Events · Riverside Public Library\n- link:<목록 항목> → Toddler Story Time · Riverside Public Library\n[머리글] 요소(역할:이름 → 도착 화면):\n- link:My account → My account · Riverside Public Library\n- link:Riverside Public Library → (같은 화면)\n- button:Events → Home · Riverside Public Library (펼친 것 button:Events)\n- button:Discover → Home · Riverside Public Library (펼친 것 button:Discover)\n- button:Visit → Home · Riverside Public Library (펼친 것 button:Visit)\n[바닥글] 요소(역할:이름 → 도착 화면):\n- textbox:Email → (같은 화면)\n- link:Privacy → Privacy · Riverside Public Library\n- link:Accessibility → Accessibility · Riverside Public Library\n- link:Careers → (사이트 밖)\n- button:Subscribe → (안 눌러 봄: 위험)"
+  }
+ ],
+ "max_tokens": 700,
+ "text": "```json\n{\n  \"summary\": \"리버사이드 공공 도서관의 메인 페이지로, 책과 영화 검색, 이벤트 및 프로그램 안내를 제공합니다.\",\n  \"requests\": [\n    \"도서관에 있는 'The Quiet River'라는 책이 있어?\",\n    \"내일 오후 2 시에 있는 어린이 스토리 타임 시간표 좀 보여줘\",\n    \"휠체어로 도서관 건물에 들어갈 수 있어?\",\n    \"내 도서관 회원 카드 분실했어, 어떻게 되나요?\",\n    \"어린 아이들을 위한 프로그램은 뭐가 있니?\",\n    \"이 사이트에서 개인 정보 보호 정책은 어디에 나와?\",\n    \"도서관에 가는 길은 어떻게 되나요?\",\n    \"새로 나온 책 목록을 좀 보여줘\",\n    \"도서관에 카드 등록하려면 어떻게 해야 돼?\",\n    \"이 사이트는 영어로만 되어 있어?\"\n  ],\n  \"en\": [\n    \"How do I get to the library?\",\n    \"Show me the schedule for Toddler Story Time\"\n  ],\n  \"negatives\": [\n    \"내 대출된 책 목록을 보여줘\",\n    \"내 대출 기간을 연장하고 싶어\",\n    \"내 도서관 카드를 재발급하고 싶어\"\n  ]\n}\n```",
+ "latency_ms": 4900.9,
+ "tokens_in": 698,
+ "tokens_out": 276
+}

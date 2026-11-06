@@ -1,0 +1,48 @@
+== 21:30:44 0. 라이브 스모크(상태 1개)
+PASS test_heavy_fake_llm (labels 64, calls 49, rounds [{'round': 1, 'checked': 70, 'failed': 51}, {'round': 2, 'checked': 42, 'failed': 28}])
+PASS test_search_options
+PASS test_heavy_live_one_state (labels 21)
+== 21:30:45 1. 라벨/검색 평가 dev+held-out (무거운 라벨 생성: 데모 지도 2개 x full/noinputs)
+== 21:43:25    규칙 9로 고른 LLM 0회 검색: mf-sum
+== 21:43:25 2. 실사이트 목표 검색(무거운 라벨 4곳 + rerank-reject)
+== 22:01:07 3. fresh 지도 사본(ls-heavy-v1)
+saesol-gov {'states': 30, 'ok': 30, 'failed': [], 'key_actions': 30, 'rounds': [{'round': 1, 'checked': 314, 'failed': 151}, {'round': 2, 'checked': 268, 'failed': 78}], 'self_top3_round0': 0.519, 'self_top3_round0_n': 314, 'final_dropped': 52, 'replies': 86, 'retries': 2, 'errors': 0, 'cache_hits': 0, 'tokens_in': 45735, 'tokens_out': 13079, 'llm_ms': 240891, 'wall_s': 86.9, 'labels': 398, 'by_view': {'capability/en': 59, 'negative/-': 90, 'capability/summary': 27, 'capability/request': 164, 'action_hint/-': 13, 'capability/action': 45}, 'weak_states': 12}
+riverside-lib {'states': 34, 'ok': 34, 'failed': [], 'key_actions': 41, 'rounds': [{'round': 1, 'checked': 365, 'failed': 222}, {'round': 2, 'checked': 281, 'failed': 99}], 'self_top3_round0': 0.392, 'self_top3_round0_n': 365, 'final_dropped': 50, 'replies': 123, 'retries': 12, 'errors': 0, 'cache_hits': 1, 'tokens_in': 70043, 'tokens_out': 16818, 'llm_ms': 318227, 'wall_s': 111.6, 'labels': 427, 'by_view': {'capability/summary': 30, 'capability/request': 184, 'capability/en': 63, 'negative/-': 94, 'capability/action': 36, 'action_hint/-': 20}, 'weak_states': 16}
+== 22:04:26 4. fresh 끝에서 끝
+[352/352] S0 fr22 canonical  final success=0 end=error act=4 wrong=4 llm=0 14.03s
+done 352 episodes in 191.9s -> results/labeler-v1/fresh/S0+Lh/summary.md
+[352/352] S0 fs12 canonical  final success=0 end=action_budget act=10 wrong=0 llm=1 10.62s
+done 352 episodes in 174.2s -> results/labeler-v1/fresh/S0+Lh+R/summary.md
+[352/352] S0 fs12 canonical  final success=0 end=action_budget act=10 wrong=0 llm=1 10.57s
+done 352 episodes in 305.5s -> results/labeler-v1/fresh/S0+Lh+G/summary.md
+[352/352] S0 fr26 canonical  final success=0 end=done act=2 wrong=1 llm=0 1.99s
+done 352 episodes in 162.3s -> results/labeler-v1/fresh/S0+Lh+mf-sum/summary.md
+== 22:18:22 5. 표 + 실패 표본(분류 칸은 사람이 채움)
+# labeler-v1 fresh held-out (mode=stop)
+
+| 시스템 | 성공 [95%] | reachable / needs-conf / unreachable | 검색 top1 / top3 (정답 있는 것) | 후보 0 | LLM 호출/에피소드 | 토큰/에피소드 | 첫 안내 p50 |
+|---|---|---|---|---|---|---|---|
+| S0 | 76/340 = 22% [18%, 27%] | 26% / 0% / 30% | - | - | 0.00 | 0 | 231 ms |
+| S0+L | 69/340 = 20% [16%, 25%] | 26% / 0% / 20% | - | - | 0.00 | 0 | 228 ms |
+| S0+L+R | 114/340 = 34% [29%, 39%] | 28% / 0% / 71% | - | - | 0.84 | 201 | 544 ms |
+| S0+G | 143/340 = 42% [37%, 47%] | 38% / 0% / 82% | - | - | 1.00 | 1,936 | 1,701 ms |
+| S0+Lh | 65/340 = 19% [15%, 24%] | 27% / 0% / 14% | - | - | 0.00 | 0 | 358 ms |
+| S0+Lh+R | 119/340 = 35% [30%, 40%] | 34% / 0% / 65% | - | - | 0.94 | 242 | 553 ms |
+| S0+Lh+G | 134/340 = 39% [34%, 45%] | 36% / 0% / 79% | - | - | 1.00 | 2,026 | 1,910 ms |
+| S1 | 207/340 = 61% [56%, 66%] | 63% / 27% / 81% | - | - | 2.92 | 2,467 | 1,134 ms |
+| S0+L+E | 79/340 = 23% [19%, 28%] | 32% / 0% / 20% | - | - | 0.00 | 0 | 293 ms |
+| S0+Lh+mf-sum | 74/340 = 22% [18%, 26%] | 32% / 0% / 14% | - | - | 0.00 | 0 | 340 ms |
+
+## 과제 단위 짝 비교 (cluster_test)
+
+- S0+Lh − S0: -3.2%p [-9.7, +3.2], p=0.385 (과제 68)
+- S0+Lh − S0+L: -1.2%p [-5.0, +2.6], p=0.665 (과제 68)
+- S0+Lh+R − S0+L+R: +1.5%p [-4.4, +7.6], p=0.72 (과제 68)
+- S0+Lh+G − S0+G: -2.6%p [-6.8, +1.5], p=0.28 (과제 68)
+- S0+Lh+R − S1: -25.9%p [-37.9, -13.5], p=0.00015 (과제 68)
+- S0+Lh+G − S1: -21.5%p [-32.9, -9.7], p=0.0005 (과제 68)
+- S0+L − S0: -2.1%p [-6.8, +2.9], p=0.487 (과제 68)
+- S0+L+E − S0+L: +2.9%p [+0.9, +5.6], p=0.0314 (과제 68)
+- S0+L+E − S0+L+R: -10.3%p [-17.6, -2.9], p=0.01 (과제 68)
+- S0+Lh+mf-sum − S0+Lh: +2.6%p [+0.0, +5.9], p=0.118 (과제 68)
+== 22:18:25 끝. 문서 반영: docs/labeler-v1.md §8 체크리스트

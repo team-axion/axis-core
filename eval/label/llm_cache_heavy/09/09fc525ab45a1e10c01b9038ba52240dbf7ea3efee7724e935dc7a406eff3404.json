@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 아래 화면을 찾는 한국어 사용자 요청을 만들었는데, 일부가 다른 화면과 헷갈려서 검색이 이 화면을 못 찾았다.\n그 요청들을 대신할 새 요청을 같은 개수만큼 만들어. 이 화면에만 있는 낱말(제목, 본문, 요소 이름에서)을 하나 이상 넣고, 말투는 다양하게.\n특정 번호/날짜/이름 같은 예시 값은 쓰지 마. 사실에 없는 기능을 지어내지 마. 문장 2-60자.\n출력은 JSON 하나만: {\"requests\": [\"...\"]}\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Tax your vehicle\nURL 패턴: /vehicle-tax\n열린 UI: 없음\n경로: Home > Driving and transport > Vehicle tax, MOT and insurance\n제목들: Tax your vehicle | Other ways to apply | Apply by phone | At a Post Office | If you live in Northern Ireland | If the vehicle is off the road | Change your car’s tax class to or from ‘disabled’ | Explore the topic\n본문 발췌: Use this service to tax your car, motorcycle or other vehicle using a reference number from: a recent vehicle tax reminder or ‘last chance’ warning letter from DVLA your vehicle log book (V C) - it must be in your name the green ‘new keeper’ slip from a log book if you’ve just bought it If you do not have any of these documents, you’ll need to apply for a new log book You can tax your vehicle at the same time pay vehicle tax by Direct Debit or de\n[본문] 요소(역할:이름 → 도착 화면):\n- link:<목록 항목> → HMRC online services: sign in or set up an account: Sign in or set up an account\n- button:Yes this page is useful → (같은 화면)\n- button:No this page is not useful → (같은 화면)\n- link:View cookies → Cookies on GOV.UK\n- link:your vehicle’s MOT history → (안 가 봄)\n- link:Find out about call charges → (안 가 봄)\n- link:Post Office → (사이트 밖)\n- button:Report a problem with this page → (모름)\n- link:change your vehicle’s tax class → (안 가 봄)\n- button:Accept additional cookies → (안 눌러 봄: 위험)\n- link:<목록 항목> → (안 눌러 봄: 위험)\n- link:in Welsh (Cymraeg) → (안 가 봄)\n- link:Cancel your vehicle tax and get a refund → (안 가 봄)\n- button:Start now → (사이트 밖)\n- link:apply for a new log book → (안 가 봄)\n- link:Register that your vehicle is off the road → (안 가 봄)\n- link:Temporary Exemption Certificate → (사이트 밖)\n- link:Check if a vehicle is taxed → (안 가 봄)\n- link:Register your vehicle as off the road (SORN) → (안 가 봄)\n- button:Reject additional cookies → (안 눌러 봄: 위험)\n[메뉴] 요소(역할:이름 → 도착 화면):\n- link:Home → Welcome to GOV.UK\n- link:Driving and transport → (안 가 봄)\n- link:Vehicle tax, MOT and insurance → (안 가 봄)\n[머리글] 요소(역할:이름 → 도착 화면):\n- link:Go to the GOV.UK homepage → Welcome to GOV.UK\n- button:Show navigation menu → (모름)\n- button:Show search menu → (모름)\n[바닥글] 요소(역할:이름 → 도착 화면):\n- link:Get involved → Departments, agencies and public bodies\n- link:How government works → Departments, agencies and public bodies\n- link:<목록 항목> → Benefits\n- link:<목록 항목> → Help using GOV.UK - Help Pages\n- link:<목록 항목> → Departments, agencies and public bodies\n\n헷갈린 요청:\n- 세금 내지 않았어 (→ 'Welcome to GOV.UK' 화면으로 검색됨)\n새 요청 1개를 만들어."
+  }
+ ],
+ "max_tokens": 100,
+ "text": "{\"requests\": [\"차세금 내는 방법\"}]",
+ "latency_ms": 756.0,
+ "tokens_in": 920,
+ "tokens_out": 13
+}

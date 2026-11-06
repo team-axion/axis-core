@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 아래 화면을 찾는 한국어 사용자 요청을 만들었는데, 일부가 다른 화면과 헷갈려서 검색이 이 화면을 못 찾았다.\n그 요청들을 대신할 새 요청을 같은 개수만큼 만들어. 이 화면에만 있는 낱말(제목, 본문, 요소 이름에서)을 하나 이상 넣고, 말투는 다양하게.\n특정 번호/날짜/이름 같은 예시 값은 쓰지 마. 사실에 없는 기능을 지어내지 마. 문장 2-60자.\n출력은 JSON 하나만: {\"requests\": [\"...\"]}\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Profile\nURL 패턴: /profile\n열린 UI: 없음\n요소(역할:이름 → 도착 화면):\n- link:Mini Admin → Dashboard\n- link:Settings → Settings\n- button:Search → Results for widget\n- link:Orders → Orders\n- link:Help → Help\n- searchbox:Search orders → (같은 화면)\n- link:About → About\n- link:Search → Search\n- link:Dashboard → Dashboard\n- link:Status page → (사이트 밖)\n- button:Account → (안 가 봄)\n- link:Docs → (사이트 밖)\n\n헷갈린 요청:\n- 계정 비밀번호 재설정 방법 알려줘 (→ 'Dashboard' 화면으로 검색됨)\n- 계정 삭제하고 싶습니다 (→ 'Help' 화면으로 검색됨)\n- 계정 설정을 바꾸고 싶습니다 (→ 'Settings' 화면으로 검색됨)\n- 내 배송 주소 변경하고 싶어 (→ 'Settings' 화면으로 검색됨)\n- 내 주문 목록 좀 보여줘 (→ 'Orders' 화면으로 검색됨)\n- 내 프로필 수정 페이지로 가 (→ 'Dashboard' 화면으로 검색됨)\n- 주문 내역에서 지난 달 주문만 필터링해줘 (→ 'Dashboard' 화면으로 검색됨)\n새 요청 7개를 만들어."
+  }
+ ],
+ "max_tokens": 340,
+ "text": "{\"requests\": [\"내 주문 상태 확인하기\", \"내 주문 내역에서 현재 진행 중인 것만 보기\", \"내 배송 주소와 전화번호 수정하는 곳\", \"내 주문 목록에서 최근 주문 찾기\", \"내 주문 상세 정보와 배송 상태 보기\", \"내 주문 내역에서 취소된 주문 찾기\", \"내 주문 목록에서 배송 예정인 것만 보기\"]}",
+ "latency_ms": 1845.1,
+ "tokens_in": 429,
+ "tokens_out": 76
+}

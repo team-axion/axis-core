@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 한국어 페이지 있어?\n후보:\n1. 책 검색 결과 보기 (화면: Results for test · Riverside Public Library; 맞은 말: 검색 결과 페이지 하단에서 'Privacy' 링크를 클릭하면 개인정보 정책 페이지로 이동하나요?)\n2. 검색 결과 다음 쪽 보기 (화면: Results for test · Riverside Public Library; 맞은 말: 검색 결과 페이지에서 다음 페이지로 넘어가는 방법을 알려줘)\n3. 개인정보 보호 안내 보기 (화면: Privacy · Riverside Public Library; 맞은 말: 개인정보 처리방침 페이지로 가줘)\n4. 소장 자료 검색 화면 열기 (화면: Search the catalog · Riverside Public Library; 맞은 말: 리버사이드 공공 도서관의 카탈로그 검색 페이지입니다.)\n5. 책 예약하기 (화면: The Quiet River · Riverside Public Library; 맞은 말: The Quiet River 책 상세 페이지에서 가져갈 수 있는 지점을 선택하는 메뉴는 어디인가요?)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 4}",
+ "latency_ms": 206.6,
+ "tokens_in": 294,
+ "tokens_out": 7
+}

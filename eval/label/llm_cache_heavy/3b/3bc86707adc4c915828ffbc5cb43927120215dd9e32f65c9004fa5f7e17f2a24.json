@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 화면 하나의 사실(제목, 경로, 본문 발췌, 폼 칸, 구역별 요소)을 보고, 사용자가 이 화면을 찾아오게 만드는 말을 만든다.\n출력은 JSON 하나만:\n{\"summary\": [\"이 화면이 무엇을 하는 곳인지 중립적인 한국어 1-2문장\"],\n \"requests\": [\"이 화면에 와야 해결되는 한국어 사용자 요청 6-10개\"],\n \"en\": [\"같은 뜻의 짧은 영어 요청 1-2개\"],\n \"negatives\": [\"이 화면과 비슷해 보이지만 이 화면에서는 못 하는 요청 2-3개\"]}\n규칙:\n- requests는 진짜 사용자가 도움창에 칠 말. 서로 다른 말투로 섞어: 구어체(\"~좀 보여줘\"), 격식체(\"~하고 싶습니다\"), 오타 하나 섞인 말, 다른 낱말(동의어), 영어 낱말 섞기, 문제 상황으로 돌려 말하기(예: \"휠체어로 들어갈 수 있어?\", \"카드를 잃어버렸어\").\n- 이 화면이 직접 해결하는 일만. 모든 화면에 있는 머리글/바닥글/메뉴 링크(로그인, 고객센터, 쿠키 등)는 이 화면이 그 기능 자체일 때만 쓴다.\n- 특정 번호, 날짜, 사람 이름, 상품/글 하나의 이름(목록의 예시 값)은 쓰지 마. \"주문 2021\" 대신 \"주문 상세\".\n- 사실에 없는 기능을 지어내지 마. 열린 창/펼친 메뉴/선택된 탭이 있으면 그 상태에서 하는 일을 쓴다.\n- 문장 2-60자, summary/requests/negatives는 한국어, en은 영어.\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: The Quiet River · Riverside Public Library\nURL 패턴: /catalog/item/*\n열린 UI: 선택된 탭 tab:Details\n제목들: The Quiet River\n폼 칸: Search books, movies and more, Email\n본문 발췌: by M. Hale · Novel\n[본문] 요소(역할:이름 → 도착 화면):\n- tab:Availability → The Quiet River · Riverside Public Library (선택된 탭 tab:Availability)\n- tab:Reviews → The Quiet River · Riverside Public Library (선택된 탭 tab:Reviews)\n- link:Back to search → Search the catalog · Riverside Public Library\n- tab:Details → (같은 화면)\n- button:Place hold → The Quiet River · Riverside Public Library (열린 창 dialog:Place a hold; 선택된 탭 tab:Details)\n[머리글] 요소(역할:이름 → 도착 화면):\n- button:Go → Results for test · Riverside Public Library\n- link:Riverside Public Library → Home · Riverside Public Library\n- link:My account → My account · Riverside Public Library\n- searchbox:Search books, movies and more → (같은 화면)\n- button:Discover → (모름)\n[바닥글] 요소(역할:이름 → 도착 화면):\n- link:Privacy → Privacy · Riverside Public Library\n- link:Accessibility → Accessibility · Riverside Public Library\n- textbox:Email → (같은 화면)\n- link:Careers → (사이트 밖)\n- button:Subscribe → (안 눌러 봄: 위험)"
+  }
+ ],
+ "max_tokens": 700,
+ "text": "```json\n{\n  \"summary\": \"이 화면은 'The Quiet River'라는 책의 상세 정보를 보여주는 페이지입니다. 여기서는 저자, 출판 정보, 현재 대출 가능 여부, 리뷰, 그리고 예약 (Hold) 기능을 확인할 수 있습니다.\",\n  \"requests\": [\n    \"이 책이 지금 대출 가능한지 확인해 줘.\",\n    \"이 책의 상세 정보를 보여주고 싶습니다.\",\n    \"The Quiet River 책에 대한 리뷰 좀 보여줘.\",\n    \"이 책 예약 (Hold) 하려고 하는데 어떻게 하나요?\",\n    \"책 목록에서 이 책으로 다시 검색해 줘.\",\n    \"이 책의 저자 이름이 뭐야?\",\n    \"이 책에 대한 평점이나 평가가 궁금해.\",\n    \"이 책이 언제까지 대출 가능한지 알려줘.\",\n    \"이 책 예약 신청 폼 좀 보여줘.\",\n    \"이 책의 상세 페이지로 가줘.\"\n  ],\n  \"en\": [\n    \"Show me the details for 'The Quiet River'.\",\n    \"Is this book currently available for checkout?\"\n  ],\n  \"negatives\": [\n    \"이 책의 구매 링크를 보여줘.\",\n    \"이 책의 다른 판본 (다른 출판사) 목록을 보여줘.\",\n    \"이 책의 저작권 정보를 보여줘.\"\n  ]\n}\n```",
+ "latency_ms": 5226.7,
+ "tokens_in": 740,
+ "tokens_out": 291
+}

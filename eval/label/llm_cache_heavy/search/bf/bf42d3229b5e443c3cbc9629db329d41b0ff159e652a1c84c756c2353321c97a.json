@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 세무 계정 만들기\n후보:\n1. 세무사 계정 관리하기 (화면: HMRC online services: sign in or set up an account: Sign in or set up an account; 맞은 말: 세무사 계정 관리하기)\n2. eVisa 접속을 위해 UKVI 계정 설정 방법 알려줘 (화면: eVisas: access and use your online immigration status: What an eVisa is; 맞은 말: eVisa 접속을 위해 UKVI 계정 설정 방법 알려줘)\n3. 영국 세무청 (HMRC) 의 온라인 서비스에 로그인하거나 새 계정을 생성하는 방법을 안내하는 정보 페이지입니다. (화면: HMRC online services: sign in or set up an account: Sign in or set up an account; 맞은 말: 세금 신고를 하려고 하는데 HMRC 계정이 없는데 어떻게 만들지?)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 3}",
+ "latency_ms": 205.3,
+ "tokens_in": 276,
+ "tokens_out": 7
+}

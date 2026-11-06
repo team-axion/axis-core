@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 아래 화면을 찾는 한국어 사용자 요청을 만들었는데, 일부가 다른 화면과 헷갈려서 검색이 이 화면을 못 찾았다.\n그 요청들을 대신할 새 요청을 같은 개수만큼 만들어. 이 화면에만 있는 낱말(제목, 본문, 요소 이름에서)을 하나 이상 넣고, 말투는 다양하게.\n특정 번호/날짜/이름 같은 예시 값은 쓰지 마. 사실에 없는 기능을 지어내지 마. 문장 2-60자.\n출력은 JSON 하나만: {\"requests\": [\"...\"]}\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Dashboard\nURL 패턴: /\n열린 UI: 열린 창 menu:Account; 펼친 것 button:Account; 선택된 탭 tab:Overview\n요소(역할:이름 → 도착 화면):\n- link:Dashboard → Dashboard (선택된 탭 tab:Overview)\n- link:About → About\n- link:Orders → Orders\n- button:Search → Results for widget\n- link:Settings → Settings\n- link:Help → Help\n- menuitem:Profile → Profile\n- link:Mini Admin → Dashboard (선택된 탭 tab:Overview)\n- tab:Overview → (같은 화면)\n- link:<목록 항목> → Order 2021\n- button:Account → Dashboard (선택된 탭 tab:Overview)\n- searchbox:Search orders → (같은 화면)\n- link:Find widgets → Results for widget\n- link:Search → Search\n- link:Docs → (사이트 밖)\n- menuitem:Log out → (안 눌러 봄: 위험)\n- tab:Activity → (안 가 봄)\n- link:Status page → (사이트 밖)\n- button:Open filters → (안 가 봄)\n\n헷갈린 요청:\n- 검색 기능으로 주문을 찾아줘 (→ 'Dashboard' 화면으로 검색됨)\n- 계정 설정을 변경하고 싶습니다 (→ 'Profile' 화면으로 검색됨)\n- 내 계정 상태가 어떤지 알려줘 (→ 'Dashboard' 화면으로 검색됨)\n- 내 최근 주문 목록 좀 보여줘 (→ 'Dashboard' 화면으로 검색됨)\n- 내 프로필 정보 수정 페이지로 (→ 'Profile' 화면으로 검색됨)\n- 시스템 활동 로그를 확인하고 싶어요 (→ 'Dashboard' 화면으로 검색됨)\n- 주문 필터를 열어줘 (→ 'Dashboard' 화면으로 검색됨)\n- 최근 활동 내역 좀 봐줘 (→ 'Dashboard' 화면으로 검색됨)\n새 요청 8개를 만들어."
+  }
+ ],
+ "max_tokens": 380,
+ "text": "{\"requests\": [\"메인 대시보드에서 최근 주문을 한눈에 확인하고 싶어요\", \"계정 메뉴에서 내 프로필 정보를 수정할 수 있는 곳으로\", \"시스템 활동 로그를 확인하는 대시보드 화면으로\", \"주문 필터를 열어주는 대시보드 페이지로\", \"내 계정 상태를 보여주는 메인 대시보드 화면으로\", \"최근 활동 내역을 확인하는 대시보드 탭으로\", \"주문 목록을 검색하는 대시보드 화면으로\", \"시스템 상태 페이지가 아닌 내 대시보드로\"]}",
+ "latency_ms": 2221.0,
+ "tokens_in": 577,
+ "tokens_out": 112
+}

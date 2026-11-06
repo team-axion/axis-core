@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: I need to tax my vehicle\n후보:\n1. 차량 세무 내역 확인하기 (화면: Tax your vehicle; 맞은 말: Tax your vehicle 보기)\n2. 차량 세금 납부하기 (화면: Check the MOT history of a vehicle; 맞은 말: Tax your vehicle)\n3. Vehicle tax, MOT and insurance (화면: Check the MOT history of a vehicle; 맞은 말: Vehicle tax, MOT and insurance)\n4. Vehicle tax, MOT and insurance (화면: Check the MOT history of a vehicle; 맞은 말: Vehicle tax, MOT and insurance)\n5. Vehicle tax, MOT and insurance (화면: Tax your vehicle; 맞은 말: Vehicle tax, MOT and insurance)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 1}",
+ "latency_ms": 197.4,
+ "tokens_in": 250,
+ "tokens_out": 7
+}

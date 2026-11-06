@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 화면 하나의 핵심 행동(버튼/링크/입력칸) 목록을 보고, 행동마다 사용자가 그 행동을 원할 때 칠 한국어 요청과 단계 안내 문구를 만든다.\n출력은 JSON 하나만: {\"actions\": [{\"id\": \"A1\", \"goals\": [\"한국어 요청 2-3개\"], \"hint\": \"한국어 단계 안내 1줄\"}]}\n규칙:\n- goals는 서로 다른 말투(구어체, 격식체, 다른 낱말, 문제 상황)로. 예: \"주문 취소해줘\", \"주문을 취소하고 싶습니다\", \"잘못 시킨 거 없던 걸로\".\n- hint는 [안내] 표시가 있는 행동에만: 이 단계에서 무엇을 누르거나 입력하는지 짧게(예: \"'Confirm cancel' 버튼을 누르세요\"). [되돌릴 수 없음]이면 그 사실을 알린다. 위험한 행동을 안전하다고 말하지 마.\n- 특정 번호, 날짜, 사람/상품 이름 같은 예시 값은 쓰지 마. 행동 이름에 없는 기능을 지어내지 마.\n- 받은 id만 쓰고, 문장은 2-60자.\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Tax your vehicle\nURL 패턴: /vehicle-tax\n핵심 행동:\nA1 [안 가 본 링크] link:your vehicle’s MOT history\nA2 [안 가 본 링크] link:Find out about call charges\nA3 [안 가 본 링크] link:Post Office\nA4 [안 가 본 링크] link:change your vehicle’s tax class\nA5 [안 가 본 링크] link:Cancel your vehicle tax and get a refund\nA6 [안 가 본 링크] link:apply for a new log book\nA7 [안 가 본 링크] link:Register that your vehicle is off the road\nA8 [안 가 본 링크] link:Temporary Exemption Certificate\nA9 [안 가 본 링크] link:Vehicle tax, MOT and insurance\nA10 [안 가 본 링크] link:Check if a vehicle is taxed\nA11 [안 가 본 링크] link:Register your vehicle as off the road (SORN)\nA12 [안 가 본 링크] link:Driving and transport"
+  }
+ ],
+ "max_tokens": 1440,
+ "text": "```json\n{\n  \"actions\": [\n    {\n      \"id\": \"A1\",\n      \"goals\": [\"차량 MOT 이력 확인해줘\", \"MOT 기록을 보고 싶습니다\", \"차량 검사 이력 조회\"],\n      \"hint\": \"차량 MOT 이력을 확인하는 링크를 클릭하세요.\"\n    },\n    {\n      \"id\": \"A2\",\n      \"goals\": [\"전화 요금 알아봐줘\", \"전화 비용이 얼마인지 궁금해요\", \"통화 요금 안내\"],\n      \"hint\": \"전화 요금 정보를 확인하는 링크를 클릭하세요.\"\n    },\n    {\n      \"id\": \"A3\",\n      \"goals\": [\"포스트 오피스 관련 정보\", \"우체국 서비스 안내\", \"포스트 오피스 방문\"],\n      \"hint\": \"포스트 오피스 관련 정보를 확인하는 링크를 클릭하세요.\"\n    },\n    {\n      \"id\": \"A4\",\n      \"goals\": [\"차량 세제 등급 변경\", \"세금 등급을 바꾸고 싶습니다\", \"차량 세금 등급 수정\"],\n      \"hint\": \"차량 세제 등급을 변경하는 링크를 클릭하세요.\"\n    },\n    {\n      \"id\": \"A5\",\n      \"goals\": [\"차량 세금 환불 받기\", \"세금 취소하고 환불받고 싶습니다\", \"과다 납부된 세금 환불\"],\n      \"hint\": \"차량 세금 취소 및 환불 신청 링크를 클릭하세요.\"\n    },\n    {\n      \"id\": \"A6\",\n      \"goals\": [\"새 로고북 신청\", \"차량 등록증 발급받고 싶습니다\", \"로고북 재발급\"],\n      \"hint\": \"새 로고북 신청 링크를 클릭하세요.\"\n    },\n    {\n      \"id\": \"A7\",\n      \"goals\": [\"차량 도로 이탈 등록\", \"차량을 도로에서 제외하고 싶습니다\", \"SORN 등록\"],\n      \"hint\": \"차량이 도로에서 제외됨을 등록하는 링크를 클릭하세요.\"\n    },\n    {\n      \"id\": \"A8\",\n      \"goals\": [\"임시 면제 증명서 발급\", \"임시 면제증 받고 싶습니다\", \"임시 면제 서류 요청\"],\n      \"hint\": \"임시 면제 증명서 발급 링크를 클릭하세요.\"\n    },\n    {\n      \"id\": \"A9\",\n      \"goals\": [\"세금, MOT, 보험 정보\", \"세금과 보험 관련 안내\", \"차량 유지비 종합 정보\"],\n      \"hint\": \"세금, MOT 및 보험 관련 정보를 확인하는 링크를 클릭하세요.\"\n    },\n    {\n      \"id\": \"A10\",\n      \"goals\": [\"차량 세금 상태 확인\", \"내 차 세금 상태가 궁금해요\", \"차량 세금 여부 조회\"],\n      \"hint\": \"차량 세금 상태를 확인하는 링크를 클릭하세요.\"\n    },\n    {\n      \"id\": \"A11\",\n      \"goals\": [\"SORN 등록하기\", \"차량을 도로에서 제외하고 싶습니다\", \"도로 이탈 신고\"],\n      \"hint\": \"차량을 도로에서 제외 (SORN) 등록하는 링크를 클릭하세요.\"\n    },\n    {\n      \"id\": \"A12\",\n      \"goals\": [\"운전 및 운송 정보\", \"운전과 운송 관련 안내\", \"교통 규정 확인\"],\n      \"hint\": \"운전 및 운송 관련 정보를 확인하는 링크를 클릭하세요.\"\n    }\n  ]\n}\n```",
+ "latency_ms": 12693.4,
+ "tokens_in": 495,
+ "tokens_out": 772
+}

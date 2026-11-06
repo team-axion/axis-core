@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 아래 화면을 찾는 한국어 사용자 요청을 만들었는데, 일부가 다른 화면과 헷갈려서 검색이 이 화면을 못 찾았다.\n그 요청들을 대신할 새 요청을 같은 개수만큼 만들어. 이 화면에만 있는 낱말(제목, 본문, 요소 이름에서)을 하나 이상 넣고, 말투는 다양하게.\n특정 번호/날짜/이름 같은 예시 값은 쓰지 마. 사실에 없는 기능을 지어내지 마. 문장 2-60자.\n출력은 JSON 하나만: {\"requests\": [\"...\"]}\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Dashboard\nURL 패턴: /\n열린 UI: 열린 창 dialog:Filters; 선택된 탭 tab:Overview\n요소(역할:이름 → 도착 화면):\n- tab:Overview → (같은 화면)\n- link:Orders → Orders\n- button:Close → Dashboard (선택된 탭 tab:Overview)\n- link:Find widgets → Results for widget\n- link:Settings → Settings\n- searchbox:Search orders → (같은 화면)\n- link:<목록 항목> → Order 2021\n- button:Search → Results for widget\n- link:Search → Search\n- checkbox:Only open orders → (같은 화면)\n- link:Dashboard → Dashboard (선택된 탭 tab:Overview)\n- link:Help → Help\n- link:About → About\n- link:Mini Admin → Dashboard (선택된 탭 tab:Overview)\n- button:Account → (안 가 봄)\n- tab:Activity → (안 가 봄)\n- link:Status page → (사이트 밖)\n- link:Docs → (사이트 밖)\n- button:Open filters → (안 가 봄)\n\n헷갈린 요청:\n- 검색 결과가 없으면 어떻게 되지? (→ 'Results for widget' 화면으로 검색됨)\n- 오늘 들어온 주문이 몇 개야? (→ 'Results for widget' 화면으로 검색됨)\n- 주문 내역을 다시 불러와줘 (→ 'Results for widget' 화면으로 검색됨)\n- 주문 상태가 빨간색인 건 뭐야? (→ 'Dashboard' 화면으로 검색됨)\n- 지금 열린 주문만 보여줄 수 있어? (→ 'Dashboard' 화면으로 검색됨)\n- 필터 탭을 열면 뭐가 나오? (→ 'Dashboard' 화면으로 검색됨)\n새 요청 6개를 만들어."
+  }
+ ],
+ "max_tokens": 300,
+ "text": "{\"requests\": [\"오버뷰 탭에서 주문 목록을 확인해줘\", \"검색창에 주문번호를 입력하는 법은?\", \"현재 페이지의 필터 옵션을 설명해줘\", \"오버뷰 탭의 '열린 주문만' 체크박스는?\", \"미니 관리자 메뉴에서 대시보드로 가는 길은?\", \"오버뷰 탭의 활동 기록은 어디에 있니?\"]}",
+ "latency_ms": 2057.7,
+ "tokens_in": 551,
+ "tokens_out": 87
+}

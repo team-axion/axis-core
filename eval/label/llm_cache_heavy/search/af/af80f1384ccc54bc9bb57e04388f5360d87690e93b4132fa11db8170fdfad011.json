@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 언제부터 연금 받을 수 있어\n후보:\n1. 내 연금 예상 수령액 확인하기 (화면: Check your State Pension forecast; 맞은 말: 얼마나 받을 수 있는지 확인하고 싶어)\n2. 구직 시 받을 수 있는 혜택과 금전적 지원 확인하기 (화면: Find a job; 맞은 말: 구직 시 받을 수 있는 혜택과 금전적 지원 확인하기)\n3. 국가 연금 수령 나이 확인하기 (화면: Welcome to GOV.UK; 맞은 말: 연금 수령 시작 시기 알아보기)\n4. 직장 연금 정보 확인하기 (화면: Check your State Pension forecast; 맞은 말: 직장 연금 정보 확인하기)\n5. 개인 연금 정보 확인하기 (화면: Check your State Pension forecast; 맞은 말: 개인 연금 정보 확인하기)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 3}",
+ "latency_ms": 239.4,
+ "tokens_in": 273,
+ "tokens_out": 7
+}

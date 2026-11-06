@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 아래 화면을 찾는 한국어 사용자 요청을 만들었는데, 일부가 다른 화면과 헷갈려서 검색이 이 화면을 못 찾았다.\n그 요청들을 대신할 새 요청을 같은 개수만큼 만들어. 이 화면에만 있는 낱말(제목, 본문, 요소 이름에서)을 하나 이상 넣고, 말투는 다양하게.\n특정 번호/날짜/이름 같은 예시 값은 쓰지 마. 사실에 없는 기능을 지어내지 마. 문장 2-60자.\n출력은 JSON 하나만: {\"requests\": [\"...\"]}\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Dashboard\nURL 패턴: /\n열린 UI: 열린 창 menu:Account; 펼친 것 button:Account; 선택된 탭 tab:Overview\n제목들: Dashboard | Recommended\n폼 칸: Search orders\n본문 발췌: Order - Doohickey Order - Bracket\n이 상태에서 새로 보이는 요소: menuitem:Log out, menuitem:Profile\n[본문] 요소(역할:이름 → 도착 화면):\n- tab:Overview → (같은 화면)\n- link:<목록 항목> → Order 2021\n- link:Find widgets → Results for widget\n- tab:Activity → (안 가 봄)\n- button:Open filters → (안 가 봄)\n[머리글] 요소(역할:이름 → 도착 화면):\n- link:Dashboard → Dashboard (선택된 탭 tab:Overview)\n- link:Orders → Orders\n- button:Search → Results for widget\n- link:Settings → Settings\n- link:Help → Help\n[바닥글] 요소(역할:이름 → 도착 화면):\n- link:About → About\n- link:Docs → (사이트 밖)\n- link:Status page → (사이트 밖)\n\n헷갈린 요청:\n- Dashboard 메뉴에서 'Order' 탭으로 이동 (→ 'Help' 화면으로 검색됨)\n- 내 최근 주문 내역을 확인하고 싶습니다 (→ 'Dashboard' 화면으로 검색됨)\n새 요청 2개를 만들어."
+  }
+ ],
+ "max_tokens": 140,
+ "text": "{\"requests\": [\"내 최근 주문 내역을 확인하고 싶습니다\", \"Dashboard 메뉴에서 'Order' 탭으로 이동\"]}",
+ "latency_ms": 713.6,
+ "tokens_in": 474,
+ "tokens_out": 26
+}

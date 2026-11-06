@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 아래 화면을 찾는 한국어 사용자 요청을 만들었는데, 일부가 다른 화면과 헷갈려서 검색이 이 화면을 못 찾았다.\n그 요청들을 대신할 새 요청을 같은 개수만큼 만들어. 이 화면에만 있는 낱말(제목, 본문, 요소 이름에서)을 하나 이상 넣고, 말투는 다양하게.\n특정 번호/날짜/이름 같은 예시 값은 쓰지 마. 사실에 없는 기능을 지어내지 마. 문장 2-60자.\n출력은 JSON 하나만: {\"requests\": [\"...\"]}\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Sauce Demo\nURL 패턴: /\n열린 UI: 없음\n제목들: Grey jacket | Noir jacket | Striped top\n폼 칸: Search\n[본문] 요소(역할:이름 → 도착 화면):\n- link:<목록 항목> → Grey jacket\n[메뉴] 요소(역할:이름 → 도착 화면):\n- link:Blog → News\n- link:Home → (같은 화면)\n- link:Refer a friend → (같은 화면)\n- link:Catalog → Products\n- link:Wish list → (같은 화면)\n[머리글] 요소(역할:이름 → 도착 화면):\n- link:My Cart (0) → (같은 화면)\n- link:Sauce Demo → (같은 화면)\n- textbox:Search → (같은 화면)\n- link:Log In → Account\n- button:SUBMIT → (안 눌러 봄: 위험)\n[바닥글] 요소(역할:이름 → 도착 화면):\n- link:Search → Search\n- link:About Us → About Us\n- link:Shopping Cart by Shopify → (사이트 밖)\n- link:Sauce → (사이트 밖)\n\n헷갈린 요청:\n- 내 장바구니에 있는 물건을 확인하고 싶어요. (→ 'Grey jacket' 화면으로 검색됨)\n- 뉴스 페이지로 이동하고 싶습니다. (→ 'Account' 화면으로 검색됨)\n- 로그인 페이지로 이동해 주세요. (→ 'Products' 화면으로 검색됨)\n- 이 화면에서 바로 주문을 완료할 수 있나요? (→ 'Sauce Demo' 화면으로 검색됨)\n- 친구 추천 (Refer a friend) 링크를 클릭하고 싶습니다. (→ 'News' 화면으로 검색됨)\n새 요청 5개를 만들어."
+  }
+ ],
+ "max_tokens": 260,
+ "text": "{\"requests\": [\"검색창에 'Grey jacket'을 입력하고 검색 버튼을 눌러주세요.\", \"메뉴에서 'Catalog' 링크를 클릭하여 제품 목록으로 이동해 주세요.\", \"상단 메뉴의 'Blog' 링크를 눌러 뉴스 페이지로 넘어가 주세요.\", \"페이지 하단의 'About Us' 링크를 클릭하여 회사 소개 페이지로 이동해 주세요.\", \"검색창에 'Noir jacket'을 입력하고 검색을 실행해 주세요.\"]}",
+ "latency_ms": 1605.6,
+ "tokens_in": 535,
+ "tokens_out": 97
+}

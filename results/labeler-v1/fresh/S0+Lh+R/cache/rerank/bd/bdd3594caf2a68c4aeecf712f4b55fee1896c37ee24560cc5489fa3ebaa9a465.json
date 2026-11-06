@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 전자책으로 빌려서 폰으로 읽고 싶어\n후보:\n1. 책 상세 정보 보기 (화면: The Quiet River · Riverside Public Library; 맞은 말: 책 목록에서 이 책으로 다시 검색해 줘.)\n2. 내 대출 목록 보기 (화면: My account · Riverside Public Library; 맞은 말: 대출된 책 언제까지 빌려야 되나요?)\n3. 상호대차 신청하기 (화면: Interlibrary loan · Riverside Public Library; 맞은 말: 도서관에 없는 책 빌려오고 싶습니다)\n4. 인쇄와 스캔 안내 보기 (화면: Printing & scanning · Riverside Public Library; 맞은 말: 내 노트북으로 자료 인쇄 방법)\n5. 인쇄 요금 보기 (화면: Printing & scanning · Riverside Public Library; 맞은 말: 내 노트북으로 책 인쇄하고 싶어요)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 0}",
+ "latency_ms": 205.5,
+ "tokens_in": 271,
+ "tokens_out": 7
+}

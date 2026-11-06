@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 아래 화면을 찾는 한국어 사용자 요청을 만들었는데, 일부가 다른 화면과 헷갈려서 검색이 이 화면을 못 찾았다.\n그 요청들을 대신할 새 요청을 같은 개수만큼 만들어. 이 화면에만 있는 낱말(제목, 본문, 요소 이름에서)을 하나 이상 넣고, 말투는 다양하게.\n특정 번호/날짜/이름 같은 예시 값은 쓰지 마. 사실에 없는 기능을 지어내지 마. 문장 2-60자.\n출력은 JSON 하나만: {\"requests\": [\"...\"]}\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: About\nURL 패턴: /about\n열린 UI: 없음\n요소(역할:이름 → 도착 화면):\n- link:Mini Admin → Dashboard\n- searchbox:Search orders → (같은 화면)\n- link:Settings → Settings\n- link:Help → Help\n- link:Dashboard → Dashboard\n- link:Orders → Orders\n- button:Search → Results for widget\n- link:About → (같은 화면)\n- link:Search → Search\n- link:Docs → (사이트 밖)\n- link:Status page → (사이트 밖)\n- button:Account → (안 가 봄)\n\n헷갈린 요청:\n- 이 사이트의 배경 스토리를 들려주세요. (→ 'Help' 화면으로 검색됨)\n- 이 플랫폼이 왜 필요한지 설명해줘. (→ 'Results for widget' 화면으로 검색됨)\n- 팀원 이름이나 연락처를 알려줘. (→ 'Results for widget' 화면으로 검색됨)\n- 회사 설립 연도와 대표자를 찾아줘. (→ 'Search' 화면으로 검색됨)\n새 요청 4개를 만들어."
+  }
+ ],
+ "max_tokens": 220,
+ "text": "{\"requests\": [\"About 페이지의 회사 소개 문구를 보여줘.\", \"About 섹션에 있는 비전과 미션 내용을 알려줘.\", \"About 화면에서 제공하는 서비스의 핵심 가치를 설명해줘.\", \"About 페이지의 저작권 및 법적 정보 부분을 찾아줘.\"]}",
+ "latency_ms": 1274.1,
+ "tokens_in": 392,
+ "tokens_out": 57
+}

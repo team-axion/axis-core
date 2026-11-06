@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: I want to check my State Pension forecast\n후보:\n1. 이 화면은 사용자가 국가 연금 (State Pension) 수령액, 수령 시작 시기, 그리고 연금을 늘리는 방법을 예측하고 확인하는 도구입니다. (화면: Check your State Pension forecast; 맞은 말: Check your State Pension forecast 보기)\n2. 내 운전 면허(MOT) 기록을 확인하는 곳으로 (화면: Welcome to GOV.UK; 맞은 말: Check my State Pension forecast)\n3. 영국 정부 서비스 GOV.UK 의 메인 검색 페이지로, 다양한 정부 서비스와 정보에 대한 검색 및 링크를 제공합니다. (화면: Welcome to GOV.UK; 맞은 말: Check my State Pension forecast)\n4. 내 연금 받을 나이가 언제인지 알려줘 (화면: Check your State Pension age; 맞은 말: Check your State Pension age 보기)\n5. 연금 수령 가능 나이가 언제인지 알고 싶어 (화면: Check your State Pension forecast; 맞은 말: State Pension age)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 1}",
+ "latency_ms": 221.2,
+ "tokens_in": 312,
+ "tokens_out": 7
+}

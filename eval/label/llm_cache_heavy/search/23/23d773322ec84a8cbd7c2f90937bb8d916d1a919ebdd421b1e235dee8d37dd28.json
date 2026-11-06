@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 목표 고르기 보조야. 사용자 요청과, 사이트 지도에서 찾은 후보 목표 목록을 보고 요청을 이루는 후보 하나를 골라.\n- 후보 문장과 화면 이름만 보고 판단해. 요청을 이루는 후보가 하나도 없으면 0.\n- JSON 하나만 출력: {\"pick\": 번호}\n"
+  },
+  {
+   "role": "user",
+   "content": "요청: 아이 돌봄 비용 지원 계정에 들어가야 해\n후보:\n1. 영국 정부 복지 서비스인 유니버설 크레딧과 아동 돌봄 계좌에 대한 정보, 신청 방법, 및 문제 신고를 안내하는 메인 정보 페이지입니다. (화면: Benefits; 맞은 말: 아동 돌봄 계좌 관리하기)\n2. UKVI 관련 지원 영상 좀 보여줘 (화면: eVisas: access and use your online immigration status: What an eVisa is; 맞은 말: UKVI 관련 지원 영상 좀 보여줘)\n3. eVisa 지원 영상 링크가 어디야? (화면: eVisas: access and use your online immigration status: What an eVisa is; 맞은 말: eVisa 지원 영상 링크가 어디야?)\n4. 상세한 쿠키 정보 페이지로 넘어가줘 (화면: Cookies on GOV.UK; 맞은 말: 상세한 쿠키 정보 페이지로 넘어가줘)\n5. 세무사 계정 관리하기 (화면: HMRC online services: sign in or set up an account: Sign in or set up an account; 맞은 말: 세무사 계정 관리하기)"
+  }
+ ],
+ "max_tokens": 20,
+ "text": "{\"pick\": 1}",
+ "latency_ms": 219.4,
+ "tokens_in": 345,
+ "tokens_out": 7
+}

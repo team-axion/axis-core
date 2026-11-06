@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 화면 하나의 사실(제목, 경로, 본문 발췌, 폼 칸, 구역별 요소)을 보고, 사용자가 이 화면을 찾아오게 만드는 말을 만든다.\n출력은 JSON 하나만:\n{\"summary\": [\"이 화면이 무엇을 하는 곳인지 중립적인 한국어 1-2문장\"],\n \"requests\": [\"이 화면에 와야 해결되는 한국어 사용자 요청 6-10개\"],\n \"en\": [\"같은 뜻의 짧은 영어 요청 1-2개\"],\n \"negatives\": [\"이 화면과 비슷해 보이지만 이 화면에서는 못 하는 요청 2-3개\"]}\n규칙:\n- requests는 진짜 사용자가 도움창에 칠 말. 서로 다른 말투로 섞어: 구어체(\"~좀 보여줘\"), 격식체(\"~하고 싶습니다\"), 오타 하나 섞인 말, 다른 낱말(동의어), 영어 낱말 섞기, 문제 상황으로 돌려 말하기(예: \"휠체어로 들어갈 수 있어?\", \"카드를 잃어버렸어\").\n- 이 화면이 직접 해결하는 일만. 모든 화면에 있는 머리글/바닥글/메뉴 링크(로그인, 고객센터, 쿠키 등)는 이 화면이 그 기능 자체일 때만 쓴다.\n- 특정 번호, 날짜, 사람 이름, 상품/글 하나의 이름(목록의 예시 값)은 쓰지 마. \"주문 2021\" 대신 \"주문 상세\".\n- 사실에 없는 기능을 지어내지 마. 열린 창/펼친 메뉴/선택된 탭이 있으면 그 상태에서 하는 일을 쓴다.\n- 문장 2-60자, summary/requests/negatives는 한국어, en은 영어.\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Study rooms · Riverside Public Library\nURL 패턴: /rooms\n열린 UI: 없음\n제목들: Book a study room\n폼 칸: Search books, movies and more, Step : Choose a room, Room A ( people), Room B ( people), Email\n[본문] 요소(역할:이름 → 도착 화면):\n- combobox:Time → (같은 화면)\n- combobox:Date → (같은 화면)\n- button:Back → (안 가 봄)\n- button:Continue → (모름)\n[머리글] 요소(역할:이름 → 도착 화면):\n- link:Riverside Public Library → Home · Riverside Public Library\n- button:Go → Results for test · Riverside Public Library\n- link:My account → My account · Riverside Public Library\n- searchbox:Search books, movies and more → (같은 화면)\n- button:Visit → (모름)\n[바닥글] 요소(역할:이름 → 도착 화면):\n- link:Accessibility → Accessibility · Riverside Public Library\n- link:Privacy → Privacy · Riverside Public Library\n- textbox:Email → (같은 화면)\n- link:Careers → (사이트 밖)\n- button:Subscribe → (안 눌러 봄: 위험)"
+  }
+ ],
+ "max_tokens": 700,
+ "text": "```json\n{\n  \"summary\": \"리버사이드 공공도서관의 학습실을 예약하기 위한 화면입니다. 날짜와 시간을 선택하고, 이용 가능한 방을 고른 후 이메일로 예약을 완료할 수 있습니다.\",\n  \"requests\": [\n    \"내일 오후 2 시에 사용할 방 좀 예약해 줘\",\n    \"휠체어 사용자가 들어갈 수 있는 방이 있어?\",\n    \"방 B 는 몇 명까지 수용해?\",\n    \"예약 신청을 하고 싶습니다\",\n    \"내일 도서관에 갈 수 없어\",\n    \"방 A 와 B 의 차이점이 뭐야?\",\n    \"예약 완료 후 확인 메일 오지?\",\n    \"방 예약하고 싶습니다\",\n    \"내일 2 시에 방 B 예약\",\n    \"방 예약하고 싶습니다\"\n  ],\n  \"en\": [\n    \"Book a room for tomorrow at 2 PM\",\n    \"Is Room B wheelchair accessible?\"\n  ],\n  \"negatives\": [\n    \"내일 도서관 열람실 이용 가능 시간\",\n    \"내일 도서관 열람실 이용 가능 시간\",\n    \"내일 도서관 열람실 이용 가능 시간\"\n  ]\n}\n```",
+ "latency_ms": 4729.3,
+ "tokens_in": 668,
+ "tokens_out": 264
+}

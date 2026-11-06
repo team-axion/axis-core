@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "너는 웹사이트 도움창의 지도 라벨러야. 아래 화면을 찾는 한국어 사용자 요청을 만들었는데, 일부가 다른 화면과 헷갈려서 검색이 이 화면을 못 찾았다.\n그 요청들을 대신할 새 요청을 같은 개수만큼 만들어. 이 화면에만 있는 낱말(제목, 본문, 요소 이름에서)을 하나 이상 넣고, 말투는 다양하게.\n특정 번호/날짜/이름 같은 예시 값은 쓰지 마. 사실에 없는 기능을 지어내지 마. 문장 2-60자.\n출력은 JSON 하나만: {\"requests\": [\"...\"]}\n"
+  },
+  {
+   "role": "user",
+   "content": "화면: Welcome to GOV.UK\nURL 패턴: /\n열린 UI: 펼친 것 button:Hide navigation menu\n요소(역할:이름 → 도착 화면):\n- link:View cookies → Cookies on GOV.UK\n- link:eVisas: access and use your online immigration status → eVisas: access and use your online immigration status: What an eVisa is\n- link:Budget 2026 → Budget 2026\n- link:Find a job → Find a job\n- link:<목록 항목> → HMRC online services: sign in or set up an account: Sign in or set up an account\n- combobox:Search → (같은 화면)\n- link:Get the GOV.UK app → Download the GOV.UK app\n- link:Check your State Pension forecast → Check your State Pension forecast\n- link:<목록 항목> → Benefits\n- link:Go to the GOV.UK homepage → Welcome to GOV.UK (없음)\n- button:Search GOV.UK → (안 가 봄)\n- link:<목록 항목> → (안 가 봄)\n- link:Universal Credit → (안 가 봄)\n- link:Get involved → (안 가 봄)\n- link:Departments → (안 가 봄)\n- link:Open Government Licence v3.0 → (사이트 밖)\n- link:Contact → (안 가 봄)\n- button:Hide navigation menu → (안 가 봄)\n- link:© Crown copyright → (사이트 밖)\n- button:Report a problem with this page → (안 가 봄)\n- button:Yes this page is useful → (안 가 봄)\n- button:Accept additional cookies → (안 눌러 봄: 위험)\n- link:Check your State Pension age → (안 가 봄)\n- link:Tax your vehicle → (안 가 봄)\n- link:How government works → (안 가 봄)\n\n헷갈린 요청:\n- 보조금 신청하기 (→ 'eVisas: access and use your online immigration status: What an eVisa is' 화면으로 검색됨)\n- 세금 계산하는 법 (→ 'Welcome to GOV.UK' 화면으로 검색됨)\n- 앱 다운로드 방법 (→ 'Welcome to GOV.UK' 화면으로 검색됨)\n- 연금 수령액 조회 (→ 'Check your State Pension forecast' 화면으로 검색됨)\n- 이민 비자 관련 정보 (→ 'eVisas: access and use your online immigration status: What an eVisa is' 화면으로 검색됨)\n- 일자리 구하기 (→ 'Find a job' 화면으로 검색됨)\n- 정부 부처 목록 보기 (→ 'Benefits' 화면으로 검색됨)\n- 정부 서비스 찾기 (→ 'Benefits' 화면으로 검색됨)\n새 요청 8개를 만들어."
+  }
+ ],
+ "max_tokens": 380,
+ "text": "{\"requests\": [\"GOV.UK 앱 다운로드하기\", \"국가 연금 수령액 확인하기\", \"정부 부처 목록 확인하기\", \"서비스 찾기\", \"보조금 신청 방법\", \"세금 계산법\", \"이민 비자 정보\", \"일자리 구하기\"]}",
+ "latency_ms": 1818.0,
+ "tokens_in": 764,
+ "tokens_out": 60
+}
