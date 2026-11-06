@@ -164,7 +164,11 @@ python -m tests.test_confirm_slots     # 4개, 약 15초: 묶음 슬롯 확인 �
    **다른 책이 연장된다**(정답은 Bread at Home).
 
 **고친 것**:
-- 서버 `view()`: 확인 단계가 묶음 슬롯이면 `slot_list`(이름 없는 묶음 locator)만 준다. `step.locator`는 여전히 null(확인 전 테두리 불가, test_security 그대로).
+- 서버 `view()`: 확인 단계가 묶음 슬롯이면 `slot_list`(role/within/frame_path/css/name_match만)를 준다. `step.locator`는 여전히 null(test_security 그대로).
+  **주의(리뷰)**: 빌더 묶음 css가 첫 멤버 id(`#renew-103`) 하나면 `slot_list`만으로도 요소 하나를 가리킬 수 있다. 그래서 이 단계의 '확인 전 테두리 금지'는
+  서버가 아니라 위젯 코드가 지킨다(확장 모드에서는 페이지가 view를 못 봄, 운영자 모드는 §4-1처럼 원래 페이지가 확인까지 할 수 있음 — 위협 모델이 더 나빠지지는 않음).
+- 서버 `/pick`: 확인한 뒤 다른 항목으로 바꾸면 그 단계 확인을 지운다(확인 = (rev, pos, 고른 항목)). 위젯은 확인 뒤 고르기를 바꾸면 서버에 다시 묻고 나서만 그림.
+- 확인 창은 경고 다음에 고른 줄 글자(페이지가 정하는 글자, 최대 80자)를 보여 준다. 이 글자는 /pick으로 서버에 가고(마스킹 없음, 로그에는 안 씀) view의 `picked`로 돌아온다.
 - 위젯: 이런 단계는 **항목 먼저 → 고른 항목이 든 확인 창('고른 항목: Bread at Home — due … Renew') → 확인 뒤 그 줄 테두리**.
   같은 이름 항목은 줄 글자(li/tr/row의 글자)로 구분, 묶음 css가 하나만 맞으면 같은 이름 형제를 다 넣음.
 - 서버 `steps.mark_final_risk`: 마지막 단계 행동 risk가 yes 또는 unknown이면 이유와 상관없이 확인(unknown인 링크/탭은 경고만, decisions-log).

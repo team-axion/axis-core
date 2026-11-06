@@ -685,3 +685,13 @@ S1 실패 133개 중 30개(seed 1):
 - 실사이트는 재생 불가라 S1+M은 기록 위 계산, S0+G는 검색만. v3n 실사이트 실행 없음.
 - S1+M 매칭은 이름 정확 일치(숫자만 가림). 개명/번역에는 안 맞는다(그때는 지도에 없음으로 셈).
 - 위험 클릭은 스크립트 사용자 규칙(확인 없는 테두리는 무조건 누름)에서 나온 수다(리뷰 2 §4-3).
+
+## 19. graph-select: 지도 그래프로 목표 고르기(S0+Gg)와 '없음' 보정, fresh3 (2026-11-07) → `docs/graph-select.md`
+
+- 묶음 슬롯의 되돌릴 수 없는 버튼('Renew')에서 난 확인 없는 위험 클릭 4건을 고침(하네스 + 확인 창 순서/문구 + 고르기 목록). 고친 뒤 S0 / S0+G / S0+Gg × fresh, fresh2
+  확인 없는 위험 클릭 0, stop 서버 위험 요청 0 [측정]. 회귀 `python -m tests.test_confirm_slots`.
+- **새 split fresh3**(`eval/tasks/fresh3_*.jsonl`, 48과제, unreachable 24 중 근접 오답 19): 결과를 안 본 에이전트가 픽스처 코드로 씀, 실행 전 고정(62c8aad1).
+- 사전 등록 후보 중 (b) 대조 예시(`--search graph-fs`)가 fresh2+fresh3 안전 성공 138/300 = 46% [40, 52](S0+G 126/300 = 42%, 차이 +4.0%p [−2.7, +11.0], 구분 안 됨).
+- 하네스 바뀐 점: `eval/systems/map_widget.py`가 고르기 뒤에도 확인을 이어 줌, `eval/executor.py`가 `pick_unmatched` 기록. 옛 결과의 '확인 없는 위험 클릭'은
+  슬롯 목표가 있었던 S0+Gg 첫 측정 4건만 영향(다른 변형은 그런 순서가 없었음, `results/graph-select/before`) [측정].
+- 표: `results/graph-select/report.md`(`python -m eval.graph_select_report`). 명령: `bash eval/graph_select_runs.sh safety|fresh3|cands`.
