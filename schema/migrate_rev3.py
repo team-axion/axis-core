@@ -24,10 +24,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from models import (SCHEMA_REV, Action, BuilderInfo, BuildCost, Counts, GraphVersion, GraphVersionManifest,  # noqa: E402
+from models import (Action, BuilderInfo, BuildCost, Counts, GraphVersion, GraphVersionManifest,  # noqa: E402
                     content_hash, load_version, utcnow, validate, write_json, write_jsonl)
 
 TOOL_VERSION = "migrate_rev3/1"
+TO_REV = 3          # 이 변환이 만드는 rev (models.SCHEMA_REV는 rev4부터 더 큼, rev4 변환은 migrate_rev4.py)
 _click_exc = re.compile(r"^클릭 실패 \((?:timeout|error)\) (\w*(?:Error|Exception))$")
 SELF_LOOP_NOTE = "no observable change (self-loop)"
 
@@ -71,7 +72,7 @@ def migrate_actions(gv: GraphVersion) -> tuple[list[Action], Counter]:
 def migrate(vdir: str | Path, activate: bool = False, dry_run: bool = False, log=print) -> tuple[Path, Counter]:
     old = load_version(vdir)
     om = old.manifest
-    if (om.schema_rev or 2) >= SCHEMA_REV:
+    if (om.schema_rev or 2) >= TO_REV:
         raise ValueError(f"{om.version_id}: already schema_rev {om.schema_rev}")
     new_id = f"{om.version_id}-rev3"
     ndir = old.dir.parent / new_id
@@ -93,10 +94,10 @@ def migrate(vdir: str | Path, activate: bool = False, dry_run: bool = False, log
         schema_version=om.schema_version, version_id=new_id, site=om.site, base_url=om.base_url, parent_id=om.version_id,
         created_at=utcnow(),
         builder=BuilderInfo(method="migrate", tool_version=TOOL_VERSION,
-                            config={"from_rev": om.schema_rev or 2, "to_rev": SCHEMA_REV, "changes": dict(sorted(changes.items()))}),
+                            config={"from_rev": om.schema_rev or 2, "to_rev": TO_REV, "changes": dict(sorted(changes.items()))}),
         env=om.env, account_role=om.account_role, build_cost=BuildCost(), build_status=om.build_status,
         content_hash=content_hash(old.state_list, actions), counts=Counts(states=len(old.state_list), actions=len(actions)),
-        schema_rev=SCHEMA_REV,
+        schema_rev=TO_REV,
         notes=f"rev3 migration of {om.version_id} (IDs unchanged; labels/emb copied; validation/ not copied)")
     write_json(ndir / "manifest.json", man)
     rep = validate(load_version(ndir))

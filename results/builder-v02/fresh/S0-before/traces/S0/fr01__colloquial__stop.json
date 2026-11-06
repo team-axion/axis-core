@@ -1,0 +1,98 @@
+{
+ "task": "fr01",
+ "site": "riverside-lib",
+ "split": "fresh",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "colloquial",
+ "request": "주말에 도서관 열어?",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "stopped_at_confirm",
+ "actions": 2,
+ "turns": 4,
+ "highlights": 3,
+ "wrong_highlights": 3,
+ "confirm_requests": 1,
+ "false_confirms": 1,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 231.5,
+ "turn_ms": [
+  183.5,
+  347.3
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 231.5,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "My account"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/account",
+   "note": "",
+   "el": {
+    "role": "tab",
+    "name": "Holds"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "confirm",
+   "sys_ms": 169.3,
+   "url": "/account",
+   "note": ""
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/account",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "Close my account"
+   },
+   "on_route": false,
+   "confirmed": true,
+   "sys_el": null
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/account"
+  ]
+ ],
+ "wall_s": 1.47
+}

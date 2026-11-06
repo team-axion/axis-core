@@ -51,6 +51,7 @@ bash eval/rq_runs.sh fixes|fresh && python -m eval.fresh_report             # �
 python -m eval.realsite build|run|status ... && python -m tests.test_realsite   # 실사이트 평가(예의 장치 + HAR 오프라인 재생, docs/realsite.md)
 python tools/make_numbers.py && python tools/render_numbers.py && python -m tests.test_numbers   # 헤드라인 숫자 results/ -> results/numbers.json -> 대본/보고서/README·docs 블록, 검사 8개
 python -m eval.graph_accuracy --map <버전 디렉터리> --gold eval/graphgold/<site>.json && python -m tests.test_graph_accuracy   # 지도 정확도(정답 그래프 대비, docs/graph-accuracy.md)
+python -m tests.test_builder_v02 && python -m eval.builder_v02 table results/builder-v02/fixtures.json   # 빌더 v0.2(href 먼저, robots RFC 9309, 관문/경계, 쿠키 배너) 전/후, docs/builder-v02.md
 ```
 `observer/test_volatile.py`는 난수 피드를 쓰는 불안정 테스트다(5번 로드 + 임계값 0.8이면 우연히 안정 판정되는 요소가 생김). 임계값/로드 횟수는 빌더에서 실사이트로 정한다.
 
