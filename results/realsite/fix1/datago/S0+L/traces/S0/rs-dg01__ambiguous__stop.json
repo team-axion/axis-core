@@ -1,0 +1,122 @@
+{
+ "task": "rs-dg01",
+ "site": "datago",
+ "split": "realsite",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "ambiguous",
+ "request": "새 소식 어디 있어?",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "error",
+ "actions": 3,
+ "turns": 4,
+ "highlights": 3,
+ "wrong_highlights": 3,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 1,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 329.0,
+ "turn_ms": [
+  843.3,
+  839.8
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": 3,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 329.0,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "button",
+    "name": "최신 데이터 오픈 API"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "최신 데이터 오픈 API 더보기"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "error",
+   "sys_ms": 12007.0,
+   "url": "/tcs/dss/selectDataSetList.do?dataSeCd=NEWEST_API",
+   "note": "widget timeout {'ready': '1', 'phase': 'closed', 'pos': '0', 'n': '0', 'hl': None, 'rect': None, 'href': 'https://www.da"
+  }
+ ],
+ "candidates": [
+  [
+   null,
+   "a_7f7123c88a"
+  ],
+  [
+   null,
+   "a_7cdc1560b2"
+  ],
+  [
+   "s_c487f5ea1a",
+   null
+  ],
+  [
+   null,
+   "a_6ba35d1b9b"
+  ]
+ ],
+ "server_hits": [],
+ "wall_s": 15.19,
+ "guard": {
+  "missing_in_har": 1,
+  "served": 93,
+  "doc_loads": 0,
+  "stopped": null
+ },
+ "har_missing": [
+  "https://www.data.go.kr/tcs/dss/selectDataSetList.do?dataSeCd=NEWEST_API"
+ ],
+ "blocked_submits": 0,
+ "lang": "ko",
+ "site_lang": "ko",
+ "req_lang": "ko",
+ "depth": 2
+}

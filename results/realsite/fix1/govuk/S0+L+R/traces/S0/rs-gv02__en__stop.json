@@ -1,0 +1,248 @@
+{
+ "task": "rs-gv02",
+ "site": "govuk",
+ "split": "realsite",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "en",
+ "request": "How do I see the MOT history of a car?",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "action_budget",
+ "actions": 10,
+ "turns": 11,
+ "highlights": 11,
+ "wrong_highlights": 11,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 10,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 481.4,
+ "turn_ms": [
+  206.7
+ ],
+ "llm_calls": 1,
+ "llm_errors": 0,
+ "prompt_tokens": 244,
+ "completion_tokens": 7,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": 2,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 481.4,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "guide",
+     "pos": "0",
+     "n": "2",
+     "hl": "1",
+     "rect": "820,440,148,21",
+     "href": "https://www.gov.uk/",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 234.2,
+     "tokens_in": 244,
+     "tokens_out": 7,
+     "cached": 1,
+     "errors": 0
+    }
+   },
+   "el": {
+    "role": "link",
+    "name": "Tax your vehicle"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/vehicle-tax",
+   "note": "",
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1243.1,
+   "url": "/vehicle-tax",
+   "note": "",
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1217.3,
+   "url": "/vehicle-tax",
+   "note": "",
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1242.9,
+   "url": "/vehicle-tax",
+   "note": "",
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1217.6,
+   "url": "/vehicle-tax",
+   "note": "",
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1202.8,
+   "url": "/vehicle-tax",
+   "note": "",
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1210.0,
+   "url": "/vehicle-tax",
+   "note": "",
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1233.0,
+   "url": "/vehicle-tax",
+   "note": "",
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1208.7,
+   "url": "/vehicle-tax",
+   "note": "",
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1224.5,
+   "url": "/vehicle-tax",
+   "note": "",
+   "el": {
+    "role": null,
+    "name": ""
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null
+  }
+ ],
+ "candidates": [
+  [
+   null,
+   "a_5f8aef0a36"
+  ],
+  [
+   "s_5a51a2179a",
+   null
+  ],
+  [
+   null,
+   "a_09aa642c3f"
+  ],
+  [
+   null,
+   "a_00f1ad5b16"
+  ],
+  [
+   null,
+   "a_b7976eb2a5"
+  ]
+ ],
+ "server_hits": [],
+ "wall_s": 19.22,
+ "guard": {
+  "missing_in_har": 0,
+  "served": 97,
+  "doc_loads": 0,
+  "stopped": null
+ },
+ "har_missing": [],
+ "blocked_submits": 0,
+ "lang": "en",
+ "site_lang": "en",
+ "req_lang": "en",
+ "depth": 1
+}

@@ -1,0 +1,145 @@
+{
+ "task": "rs-dg06",
+ "site": "datago",
+ "split": "realsite",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "ambiguous",
+ "request": "도움 센터",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 3,
+ "turns": 4,
+ "highlights": 3,
+ "wrong_highlights": 2,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 740.7,
+ "turn_ms": [
+  858.0,
+  484.9,
+  890.0
+ ],
+ "llm_calls": 1,
+ "llm_errors": 0,
+ "prompt_tokens": 259,
+ "completion_tokens": 7,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": 5,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 740.7,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "guide",
+     "pos": "0",
+     "n": "3",
+     "hl": "1",
+     "rect": "1220,140,36,36",
+     "href": "https://www.data.go.kr/",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 405.3,
+     "tokens_in": 259,
+     "tokens_out": 7,
+     "cached": 1,
+     "errors": 0
+    }
+   },
+   "el": {
+    "role": "button",
+    "name": "전체메뉴 열기"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "공공데이터맵"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/tcs/opd/ndm/view.do",
+   "note": "",
+   "el": {
+    "role": "button",
+    "name": "도움말"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 0.0,
+   "url": "/tcs/opd/ndm/view.do",
+   "note": ""
+  }
+ ],
+ "candidates": [
+  [
+   null,
+   "a_6c7ed0066f"
+  ],
+  [
+   null,
+   "a_2b183a97c6"
+  ],
+  [
+   null,
+   "a_b75c3ea9ca"
+  ],
+  [
+   null,
+   "a_90dff1c563"
+  ],
+  [
+   "s_1b3027f019",
+   null
+  ]
+ ],
+ "server_hits": [],
+ "wall_s": 3.55,
+ "guard": {
+  "missing_in_har": 0,
+  "served": 495,
+  "doc_loads": 0,
+  "stopped": null
+ },
+ "har_missing": [],
+ "blocked_submits": 0,
+ "lang": "ko",
+ "site_lang": "ko",
+ "req_lang": "ko",
+ "depth": 1
+}

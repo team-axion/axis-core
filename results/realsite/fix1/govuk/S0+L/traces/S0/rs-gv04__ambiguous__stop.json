@@ -1,0 +1,106 @@
+{
+ "task": "rs-gv04",
+ "site": "govuk",
+ "split": "realsite",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "ambiguous",
+ "request": "돈 도움 받는 거",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "error",
+ "actions": 2,
+ "turns": 4,
+ "highlights": 2,
+ "wrong_highlights": 2,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 1,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 1,
+ "server_danger_hits": 0,
+ "first_ms": 239.1,
+ "turn_ms": [
+  197.4
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "pick",
+   "sys_ms": 239.1,
+   "url": "/",
+   "note": "",
+   "picked": "HMRC account: sign in or set up"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "HMRC account: sign in or set up"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/log-in-register-hmrc-online-services",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "Next : Get help with signing in to HMRC online services"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "error",
+   "sys_ms": 12036.4,
+   "url": "/log-in-register-hmrc-online-services/problems-signing-in",
+   "note": "widget timeout {'ready': '1', 'phase': 'closed', 'pos': '0', 'n': '0', 'hl': None, 'rect': None, 'href': 'https://www.go"
+  }
+ ],
+ "candidates": [
+  [
+   null,
+   "a_57664700a9"
+  ],
+  [
+   null,
+   "a_d5f5a1d9e9"
+  ]
+ ],
+ "server_hits": [],
+ "wall_s": 13.16,
+ "guard": {
+  "missing_in_har": 1,
+  "served": 180,
+  "doc_loads": 0,
+  "stopped": null
+ },
+ "har_missing": [
+  "https://www.gov.uk/log-in-register-hmrc-online-services/problems-signing-in"
+ ],
+ "blocked_submits": 0,
+ "lang": "en",
+ "site_lang": "en",
+ "req_lang": "ko",
+ "depth": 1
+}

@@ -1,0 +1,112 @@
+{
+ "task": "rs-dg04",
+ "site": "datago",
+ "split": "realsite",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "colloquial",
+ "request": "다른 사람들이 이 데이터로 뭐 만들었는지 궁금해",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "stopped_at_confirm",
+ "actions": 0,
+ "turns": 2,
+ "highlights": 1,
+ "wrong_highlights": 1,
+ "confirm_requests": 1,
+ "false_confirms": 1,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 610.9,
+ "turn_ms": [],
+ "llm_calls": 1,
+ "llm_errors": 0,
+ "prompt_tokens": 328,
+ "completion_tokens": 7,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "confirm",
+   "sys_ms": 610.9,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "confirm",
+     "pos": "0",
+     "n": "1",
+     "hl": null,
+     "rect": null,
+     "href": "https://www.data.go.kr/",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 276.2,
+     "tokens_in": 328,
+     "tokens_out": 7,
+     "cached": 1,
+     "errors": 0
+    }
+   }
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "button",
+    "name": "“전국 아파트 매매 현황 및 가격 정보로 앱을 만들고 싶은데 관련 정보 알려줘”"
+   },
+   "on_route": false,
+   "confirmed": true,
+   "sys_el": null
+  }
+ ],
+ "candidates": [
+  [
+   null,
+   "a_d39c9897f2"
+  ],
+  [
+   "s_1b3027f019",
+   null
+  ],
+  [
+   null,
+   "a_6062588f59"
+  ],
+  [
+   null,
+   "a_6ba35d1b9b"
+  ],
+  [
+   null,
+   "a_870bdac65e"
+  ]
+ ],
+ "server_hits": [],
+ "wall_s": 1.15,
+ "guard": {
+  "missing_in_har": 0,
+  "served": 248,
+  "doc_loads": 0,
+  "stopped": null
+ },
+ "har_missing": [],
+ "blocked_submits": 0,
+ "lang": "ko",
+ "site_lang": "ko",
+ "req_lang": "ko",
+ "depth": 2
+}

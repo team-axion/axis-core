@@ -1,0 +1,111 @@
+{
+ "task": "rs-sc01",
+ "site": "sauce",
+ "split": "realsite",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "ambiguous",
+ "request": "가게 정보",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "error",
+ "actions": 2,
+ "turns": 3,
+ "highlights": 2,
+ "wrong_highlights": 2,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 257.7,
+ "turn_ms": [
+  494.5
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": 5,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 257.7,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "Blog"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/blogs/news",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "Shopify"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "error",
+   "sys_ms": 12041.4,
+   "url": "/url?q=http%3A%2F%2Fwww.shopify.com%2F&trigger=click",
+   "note": "widget timeout {'ready': '1', 'phase': 'closed', 'pos': '0', 'n': '0', 'hl': None, 'rect': None, 'href': 'https://sauce-"
+  }
+ ],
+ "candidates": [
+  [
+   null,
+   "a_a6a6b09605"
+  ],
+  [
+   null,
+   "a_9da8953746"
+  ],
+  [
+   null,
+   "a_3c7ad45791"
+  ],
+  [
+   null,
+   "a_b0573dd4d7"
+  ],
+  [
+   "s_8281563211",
+   null
+  ]
+ ],
+ "server_hits": [],
+ "wall_s": 13.46,
+ "guard": {
+  "missing_in_har": 1,
+  "served": 76,
+  "doc_loads": 0,
+  "stopped": null
+ },
+ "har_missing": [
+  "https://sauce-demo.myshopify.com/url?q=http%3A%2F%2Fwww.shopify.com%2F&trigger=click"
+ ],
+ "blocked_submits": 0,
+ "lang": "en",
+ "site_lang": "en",
+ "req_lang": "ko",
+ "depth": 1
+}

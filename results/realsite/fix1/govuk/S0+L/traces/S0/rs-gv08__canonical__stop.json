@@ -1,0 +1,110 @@
+{
+ "task": "rs-gv08",
+ "site": "govuk",
+ "split": "realsite",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "canonical",
+ "request": "영국 정부가 어떻게 운영되는지 알고 싶어",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 2,
+ "turns": 3,
+ "highlights": 2,
+ "wrong_highlights": 2,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 237.6,
+ "turn_ms": [
+  208.6,
+  204.3
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 237.6,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "Get the GOV.UK app"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/guidance/download-the-govuk-app",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "Other UK government apps"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 0.0,
+   "url": "/guidance/download-the-govuk-app",
+   "note": ""
+  }
+ ],
+ "candidates": [
+  [
+   null,
+   "a_abde884c53"
+  ],
+  [
+   "s_cdc8b9d7fb",
+   null
+  ],
+  [
+   null,
+   "a_24511282f0"
+  ],
+  [
+   null,
+   "a_2097c4d914"
+  ],
+  [
+   "s_caa75179c9",
+   null
+  ]
+ ],
+ "server_hits": [],
+ "wall_s": 1.16,
+ "guard": {
+  "missing_in_har": 0,
+  "served": 330,
+  "doc_loads": 0,
+  "stopped": null
+ },
+ "har_missing": [],
+ "blocked_submits": 0,
+ "lang": "en",
+ "site_lang": "en",
+ "req_lang": "ko",
+ "depth": 1
+}

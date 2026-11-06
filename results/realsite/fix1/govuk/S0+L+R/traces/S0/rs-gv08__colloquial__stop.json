@@ -1,0 +1,115 @@
+{
+ "task": "rs-gv08",
+ "site": "govuk",
+ "split": "realsite",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "colloquial",
+ "request": "정부 돌아가는 구조 같은 거 설명된 데",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 1,
+ "turns": 2,
+ "highlights": 1,
+ "wrong_highlights": 1,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 478.5,
+ "turn_ms": [
+  583.5
+ ],
+ "llm_calls": 1,
+ "llm_errors": 0,
+ "prompt_tokens": 252,
+ "completion_tokens": 7,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 478.5,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "guide",
+     "pos": "0",
+     "n": "1",
+     "hl": "1",
+     "rect": "160,440,116,21",
+     "href": "https://www.gov.uk/",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 218.0,
+     "tokens_in": 252,
+     "tokens_out": 7,
+     "cached": 1,
+     "errors": 0
+    }
+   },
+   "el": {
+    "role": "link",
+    "name": "Departments"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 0.0,
+   "url": "/government/organisations",
+   "note": ""
+  }
+ ],
+ "candidates": [
+  [
+   "s_ef059e284e",
+   null
+  ],
+  [
+   null,
+   "a_0d194c6494"
+  ],
+  [
+   "s_675b358ea0",
+   null
+  ],
+  [
+   "s_49c862fd7d",
+   null
+  ],
+  [
+   null,
+   "a_abde884c53"
+  ]
+ ],
+ "server_hits": [],
+ "wall_s": 1.51,
+ "guard": {
+  "missing_in_har": 0,
+  "served": 168,
+  "doc_loads": 0,
+  "stopped": null
+ },
+ "har_missing": [],
+ "blocked_submits": 0,
+ "lang": "en",
+ "site_lang": "en",
+ "req_lang": "ko",
+ "depth": 1
+}

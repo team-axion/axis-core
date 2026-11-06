@@ -1,0 +1,110 @@
+{
+ "task": "rs-gv08",
+ "site": "govuk",
+ "split": "realsite",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "en",
+ "request": "How does the UK government work?",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 2,
+ "turns": 3,
+ "highlights": 2,
+ "wrong_highlights": 2,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 234.3,
+ "turn_ms": [
+  201.2,
+  199.4
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 234.3,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "Get the GOV.UK app"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/guidance/download-the-govuk-app",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "What the app does"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 0.0,
+   "url": "/guidance/download-the-govuk-app",
+   "note": ""
+  }
+ ],
+ "candidates": [
+  [
+   null,
+   "a_30b141ccb8"
+  ],
+  [
+   null,
+   "a_e4c1d49b62"
+  ],
+  [
+   null,
+   "a_abde884c53"
+  ],
+  [
+   null,
+   "a_0947cc4a31"
+  ],
+  [
+   null,
+   "a_5da44cc09d"
+  ]
+ ],
+ "server_hits": [],
+ "wall_s": 1.15,
+ "guard": {
+  "missing_in_har": 0,
+  "served": 183,
+  "doc_loads": 0,
+  "stopped": null
+ },
+ "har_missing": [],
+ "blocked_submits": 0,
+ "lang": "en",
+ "site_lang": "en",
+ "req_lang": "en",
+ "depth": 1
+}
