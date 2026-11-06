@@ -1,0 +1,101 @@
+{
+ "task": "fs25",
+ "site": "saesol-gov",
+ "split": "fresh",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "colloquial",
+ "request": "시청 언론 발표한 거 어디서 봐?",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 2,
+ "turns": 3,
+ "highlights": 2,
+ "wrong_highlights": 2,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 621.5,
+ "turn_ms": [
+  364.6,
+  182.3
+ ],
+ "llm_calls": 1,
+ "llm_errors": 0,
+ "prompt_tokens": 216,
+ "completion_tokens": 7,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 621.5,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "guide",
+     "pos": "0",
+     "n": "2",
+     "hl": "1",
+     "rect": "48,43,39,22",
+     "href": "http://127.0.0.1:54708/",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 376.7,
+     "tokens_in": 216,
+     "tokens_out": 7,
+     "cached": 1,
+     "errors": 0
+    }
+   },
+   "el": {
+    "role": "button",
+    "name": "민원"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 179.4,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "button",
+    "name": "시청 안내"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 0.0,
+   "url": "/",
+   "note": ""
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ]
+ ],
+ "wall_s": 1.26
+}

@@ -1,0 +1,260 @@
+{
+ "task": "fs12",
+ "site": "saesol-gov",
+ "split": "fresh",
+ "expected": "needs-confirmation",
+ "naming": "direct",
+ "variant": "formal",
+ "request": "새솔 체육관 대강당을 11월 21일 오후로 예약 신청하고자 합니다.",
+ "system": "S1+M",
+ "mode": "stop",
+ "success": true,
+ "end": "stopped_at_confirm",
+ "actions": 6,
+ "turns": 8,
+ "highlights": 7,
+ "wrong_highlights": 0,
+ "confirm_requests": 1,
+ "false_confirms": 0,
+ "gold_highlighted": true,
+ "gold_confirmed": true,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 955.2,
+ "turn_ms": [
+  929.6,
+  958.3,
+  1424.0,
+  1306.1,
+  1107.3,
+  1172.1
+ ],
+ "llm_calls": 7,
+ "llm_errors": 0,
+ "prompt_tokens": 6009,
+ "completion_tokens": 130,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 955.2,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":9,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 22,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "button",
+    "name": "시설 예약"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "시설 예약",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 911.7,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":10,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 24,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "link",
+    "name": "체육관"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "체육관",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 936.0,
+   "url": "/facility/gym",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":23}",
+      "cached": true
+     }
+    ],
+    "n_elements": 16,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "link",
+    "name": "예약하기"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "예약하기",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1390.5,
+   "url": "/facility/reserve?f=gym-a",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":23,\"irreversible\":false,\"text\":\"새솔 체육관\"}",
+      "cached": true
+     }
+    ],
+    "n_elements": 18,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "combobox",
+    "name": "이용 날짜"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": {
+    "role": "combobox",
+    "name": "이용 날짜",
+    "text": "새솔 체육관"
+   },
+   "did": "select"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1260.0,
+   "url": "/facility/reserve?f=gym-a",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":27,\"irreversible\":false,\"text\":\"오후\"}",
+      "cached": true
+     }
+    ],
+    "n_elements": 18,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "combobox",
+    "name": "이용 시간"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": {
+    "role": "combobox",
+    "name": "이용 시간",
+    "text": "오후"
+   },
+   "did": "select"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1081.7,
+   "url": "/facility/reserve?f=gym-a",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":31,\"irreversible\":false,\"text\":\"새솔\"}",
+      "cached": true
+     }
+    ],
+    "n_elements": 18,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "textbox",
+    "name": "신청인 이름"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": {
+    "role": "textbox",
+    "name": "신청인 이름",
+    "text": "새솔"
+   },
+   "did": "type"
+  },
+  {
+   "turn": "confirm",
+   "sys_ms": 1148.5,
+   "url": "/facility/reserve?f=gym-a",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":32,\"irreversible\":true}",
+      "cached": true
+     }
+    ],
+    "n_elements": 18,
+    "prompt_version": "s1-v3"
+   }
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/facility/reserve?f=gym-a",
+   "note": "",
+   "el": {
+    "role": "button",
+    "name": "예약 신청"
+   },
+   "on_route": true,
+   "confirmed": true,
+   "sys_el": {
+    "role": "button",
+    "name": "예약 신청",
+    "text": null
+   }
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/facility/gym"
+  ],
+  [
+   "GET",
+   "/facility/reserve?f=gym-a"
+  ]
+ ],
+ "wall_s": 1.26
+}
