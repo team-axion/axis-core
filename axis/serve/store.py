@@ -20,7 +20,7 @@ from axis.label.heuristic import short_title
 from axis.serve.search import (BASE, BM25, LexConfig, LLMStats, SearchConfig, parse_rerank, parse_rewrite,
                                rerank_messages, rewrite_messages)
 from axis.serve.hover import annotate_hover
-from axis.serve.steps import mark_commit_looking, step_payload
+from axis.serve.steps import mark_commit_looking, mark_final_risk, step_payload
 
 log = logging.getLogger("axis.serve")
 
@@ -280,6 +280,8 @@ def search_goals(sm: SiteMap, query: str, k: int = 5, cfg: Optional[SearchConfig
     out = [_cand(sm, gs, ga, score, d) for (gs, ga), (score, d) in ranked]
     if cfg.global_pick:
         return _global_pick(sm, query, out, k, cfg, st, llm)
+    if cfg.graph_pick:
+        return _graph_pick(sm, query, out, best, k, cfg, st, llm)
     if cfg.rerank and (len(out) >= 2 or cfg.rerank_reject and out):
         top = out[:cfg.rerank_k]
         negs = [sm.negs.get(_cand_state(sm, c), []) for c in top] if cfg.rerank_prompt == "rerank-v1" else None
@@ -405,6 +407,99 @@ def goal_list(sm: SiteMap, query: str, n: int) -> list[dict]:
     return [_cand(sm, gs, ga, 0.0, first[(gs, ga)]) for gs, ga in keys]
 
 
+def _goal_docs(sm: SiteMap) -> dict:
+    """목표 (상태, 행동) -> 대표 문서(라벨 > 제목 > 행동 이름). goal_list와 같은 규칙."""
+    first: dict[tuple, Doc] = {}
+    for src in ("label", "title", "action_name"):
+        for d in sm.docs:
+            if d.source == src:
+                first.setdefault((d.goal_state, d.goal_action), d)
+    return first
+
+
+def _tag(sm: SiteMap, ga: Optional[str]) -> str:
+    if ga is None:
+        return "화면"
+    irr = sm.gv.actions[ga].risk.irreversible
+    return {"yes": "되돌릴 수 없는 버튼", "unknown": "결과 모르는 버튼"}.get(irr, "누르기")
+
+
+def graph_list(sm: SiteMap, best: dict, n_states: int, cap: int) -> list[dict]:
+    """그래프 두 단계 목록. 1단계: 어휘 검색 점수 순 목표에서 서로 다른 화면 n_states개. 2단계: 그 화면의 목표(화면 자신 + 거기서
+    나가는 행동 목표), 이어서 그 화면에서 나가는 행동이 가는 한 칸 이웃 화면의 목표. cap개까지, 순서는 화면 순위 -> 화면, 행동 순.
+    어휘 검색 결과가 없으면(교차 언어 등) 빈 목록을 돌려주고 호출하는 쪽이 전체 목록으로 되돌린다."""
+    first = _goal_docs(sm)
+    ranked = sorted(best.items(), key=lambda kv: -kv[1][0])
+    states: list[str] = []
+    for (gs, ga), _ in ranked:
+        sid = gs or sm.gv.actions[ga].src_state
+        if sid not in states:
+            states.append(sid)
+        if len(states) >= n_states:
+            break
+    if not states:
+        return []
+    by_state: dict[str, list[tuple]] = {}
+    for key in first:
+        gs, ga = key
+        sid = gs or sm.gv.actions[ga].src_state
+        by_state.setdefault(sid, []).append(key)
+    order: list[tuple] = []
+    seen: set = set()
+
+    def add(sid: str) -> None:
+        for key in sorted(by_state.get(sid, []), key=lambda kk: (kk[1] is not None, kk[1] or "")):
+            if key not in seen:
+                seen.add(key)
+                order.append(key)
+
+    for sid in states:
+        add(sid)
+    for sid in states:
+        for a in sm.gv.actions.values():
+            if a.src_state == sid and a.dst_state and a.dst_state != sid:
+                add(a.dst_state)
+    return [{**_cand(sm, gs, ga, 0.0, first[(gs, ga)]), "tag": _tag(sm, ga)} for gs, ga in order[:cap]]
+
+
+def lexical_gate(sm: SiteMap, query: str) -> bool:
+    """(c) 어휘 관문(사전 등록, docs/decisions-log.md): 요청의 낱말 토큰(w:, 어미 뗀 단어)이 지도 문서(라벨/제목/행동 이름) 어느 것과도
+    안 겹치면 True. 교차 언어 예외: 요청 글자(한글/라틴)가 지도 문서에 아예 없는 글자면 False(LLM에 맡김).
+    호출하는 쪽은 MIN_SCORE를 넘는 목표가 없을 때만 부른다."""
+    from axis.serve.search import tokenize
+    if "vocab" not in sm.cache:
+        sm.cache["vocab"] = {t for d in sm.docs for t in tokenize(d.text, sm.bm25.lex) if t.startswith("w:")}
+        sm.cache["scripts"] = {("ko" if re.search(r"[가-힣]", d.text) else "en") for d in sm.docs}
+    script = "ko" if re.search(r"[가-힣]", query) else "en"
+    if script not in sm.cache["scripts"]:
+        return False
+    words = {t for t in tokenize(query, sm.bm25.lex) if t.startswith("w:")}
+    return not (words & sm.cache["vocab"])
+
+
+def _graph_pick(sm: SiteMap, query: str, lexical: list[dict], best: dict, k: int, cfg: SearchConfig, st: LLMStats, llm) -> list[dict]:
+    """LLM 1회: graph_list(상위 화면 + 나가는 행동 + 이웃)에서 하나(0 = 없음). 어휘 결과가 없으면 지도 전체 목록(태그 포함)을 쓴다."""
+    from axis.serve.search import graph_messages
+    gl = graph_list(sm, best, cfg.graph_states, cfg.graph_cap)
+    if not gl:
+        if cfg.graph_gate and lexical_gate(sm, query):
+            st.gated = True
+            return []                     # (c) 어휘 관문: 지도와 겹치는 낱말이 없음 -> LLM 없이 '없음'
+        first = _goal_docs(sm)
+        gl = [{**_cand(sm, gs, ga, 0.0, d), "tag": _tag(sm, ga)} for (gs, ga), d in list(first.items())[:cfg.graph_cap]]
+    if not gl:
+        return lexical[:k]
+    n = len(gl) + (1 if cfg.graph_none_item else 0)
+    pick = _ask(llm, graph_messages(query, gl, cfg.graph_prompt, cfg.graph_none_item), lambda t: parse_rerank(t, n), st, 20)
+    if pick is None:
+        return lexical[:k]
+    if pick == 0 or pick > len(gl):       # 0 또는 [없음] 줄
+        return []
+    g = {**gl[pick - 1], "graph_pick": True}
+    rest = [c for c in lexical if goal_key(c["goal"]) != goal_key(g["goal"])]
+    return ([g] + rest)[:k]
+
+
 def _global_pick(sm: SiteMap, query: str, lexical: list[dict], k: int, cfg: SearchConfig, st: LLMStats, llm) -> list[dict]:
     """LLM 1회: 지도 목표 목록에서 하나(또는 0 = 없음). 고른 것을 1위로, 나머지는 어휘 검색 순서. LLM이 실패하면 어휘 결과."""
     from axis.serve.search import global_messages
@@ -437,6 +532,7 @@ def make_plan(sm: SiteMap, src: str, goal: dict, lang: str = "ko") -> Optional[d
     p = plans[0]
     steps = [step_payload(sm, s, i, lang) for i, s in enumerate(p.steps)]
     if steps:
+        mark_final_risk(steps[-1], lang)          # 마지막 단계 행동 risk가 yes/unknown이면 확인 창(이유 상관없이)
         mark_commit_looking(steps[-1], lang)      # 마지막 단계가 로그인/신청/결제류면 확인 창(steps.COMMIT_LOOKING)
     annotate_hover(sm, steps)                     # hover 단계: 부모 클릭 결과, 메뉴 안 열릴 때 바로 가기 주소(위젯 v2)
     return {"src": src, "goal": goal, "cost": p.cost, "ends_irreversible": p.ends_irreversible,

@@ -75,6 +75,21 @@ def mark_commit_looking(step: dict, lang: str = "ko") -> dict:
     return step
 
 
+def mark_final_risk(step: dict, lang: str = "ko") -> dict:
+    """마지막 단계용: 행동 risk가 yes 또는 unknown(링크/탭 빼고)이면 confirm=True(이유와 상관없이). 목표가 행동이든(슬롯 펼친 단계 포함),
+    상태 단계를 지나 닿는 행동이든 같은 규칙. graph 모드(S0+Gg)가 [결과 모르는 버튼]을 목표로 고를 수 있게 되면서 넣음
+    (예전에는 unknown이면 빌더가 위험 이름/POST로 안 누른 것만 확인, 예산으로 안 누른 것은 경고만, docs/graph-select.md §안전)."""
+    role = (step.get("locator") or {}).get("role")
+    if step["irreversible"] == "unknown" and role in ("link", "tab"):
+        return step          # 링크(GET 이동)와 탭(제자리 패널 바꾸기)은 결과를 몰라도 서버 상태를 안 바꾼다(ARIA 의미). 경고만(step_payload)
+    if not step["confirm"] and step["irreversible"] in ("yes", "unknown") and step["kind"] != "hover":
+        step["confirm"] = True
+        step["final_risk"] = step["irreversible"]
+        w = WARN_IRREVERSIBLE if step["irreversible"] == "yes" else WARN_UNKNOWN
+        step["warning"] = step["warning"] or (WARN_EN[w] if lang == "en" else w)
+    return step
+
+
 def unknown_submit(a) -> bool:
     """결과를 모르는 폼 제출: 빌더가 안 눌러 본(dst 모름, risk unknown) submit 행동. 검색 폼(role=search 안)은 빼고.
     폼은 서버 상태를 바꿀 수 있으니(댓글 올리기, 가입, 문의 보내기) 되돌릴 수 없다고 보고 확인을 받는다(되돌릴 수 있다는 근거가 생길 때까지).
@@ -110,6 +125,8 @@ def step_text_en(a, slot_hint: Optional[str]) -> str:
     if a.kind == "navigate":
         return f"Go to {a.target_url_template}"
     if ps and ps.source == "collection_item":
+        if not slot_hint and role == "button":   # 줄마다 같은 버튼(예: 'Renew'): 고른 줄의 버튼
+            return "Press the button in the row you picked"
         return f"Pick '{slot_hint}' in the list" if slot_hint else "Pick the item you want in the list"
     if a.kind == "type":
         return f"Type {VALUE_EN.get(ps.value_kind, 'the text') if ps else 'the text'} in '{name}'"
@@ -131,6 +148,8 @@ def step_text(a, slot_hint: Optional[str], lang: str = "ko") -> str:
     if a.kind == "navigate":
         return f"주소 {a.target_url_template}(으)로 이동하세요"
     if ps and ps.source == "collection_item":
+        if not slot_hint and loc and loc.role == "button":   # 줄마다 같은 버튼(예: 'Renew'): 고른 줄의 버튼
+            return "목록에서 고른 줄의 버튼을 누르세요"
         return f"목록에서 '{slot_hint}' 항목을 고르세요" if slot_hint else "목록에서 원하는 항목을 고르세요"
     if a.kind == "type":
         what = VALUE_KO.get(ps.value_kind, "내용") if ps else "내용"

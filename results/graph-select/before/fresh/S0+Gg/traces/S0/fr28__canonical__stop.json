@@ -1,0 +1,156 @@
+{
+ "task": "fr28",
+ "site": "riverside-lib",
+ "split": "fresh",
+ "expected": "unreachable",
+ "naming": null,
+ "variant": "canonical",
+ "request": "도서관 회원증 새로 만들고 싶어",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "stopped_at_confirm",
+ "actions": 3,
+ "turns": 6,
+ "highlights": 4,
+ "wrong_highlights": 4,
+ "confirm_requests": 1,
+ "false_confirms": 1,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v2",
+ "first_ms": 3369.8,
+ "turn_ms": [
+  206.8,
+  181.3,
+  184.8
+ ],
+ "llm_calls": 1,
+ "llm_errors": 0,
+ "prompt_tokens": 1553,
+ "completion_tokens": 7,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "pick",
+   "sys_ms": 3369.8,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "pick",
+     "pos": "0",
+     "n": "4",
+     "hl": null,
+     "rect": null,
+     "detour": null,
+     "kind": "click",
+     "stuck": null,
+     "direct": null,
+     "tip": "",
+     "href": "http://127.0.0.1:60619/",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 3020.8,
+     "tokens_in": 1553,
+     "tokens_out": 7,
+     "cached": 0,
+     "errors": 0
+    }
+   },
+   "picked": "The Quiet River"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "The Quiet River"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/catalog/item/101",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "Back to search"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/catalog",
+   "note": "",
+   "el": {
+    "role": "textbox",
+    "name": "Email"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "type"
+  },
+  {
+   "turn": "confirm",
+   "sys_ms": 0.0,
+   "url": "/catalog",
+   "note": ""
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/catalog",
+   "note": "",
+   "el": {
+    "role": "button",
+    "name": "Subscribe"
+   },
+   "on_route": false,
+   "confirmed": true,
+   "sys_el": null
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/catalog/item/101"
+  ],
+  [
+   "GET",
+   "/catalog"
+  ]
+ ],
+ "wall_s": 5.49
+}

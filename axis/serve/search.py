@@ -133,6 +133,12 @@ class SearchConfig:
     rerank_k: int = 5
     global_pick: bool = False          # S0+G: 지도 목표 전체 목록(최대 global_k)에서 LLM이 한 번 고름, 0이면 후보 비움
     global_k: int = 100
+    graph_pick: bool = False           # S0+Gg: 그래프 두 단계. 어휘 검색 상위 화면 + 그 화면에서 나가는 행동 + 한 칸 이웃 화면의 목표만 종류 태그를 달아 LLM이 한 번 고름
+    graph_states: int = 5              # 상위 화면 수
+    graph_cap: int = 60                # 목록 최대 길이
+    graph_prompt: str = "graph-v0"     # graph-v1 = 목록 끝에 [없음] 줄(graph_none_item), graph-v0fs = 다른 사이트 대조 예시 2개
+    graph_none_item: bool = False      # 목록 끝에 '[없음] 요청을 이루는 목표가 목록에 없음'을 붙이고 그걸 고르면 0(없음)
+    graph_gate: bool = False           # 어휘 관문: MIN_SCORE 넘는 목표가 없고 요청 낱말(w:)이 지도 문서와 하나도 안 겹치면 LLM 없이 없음
     llm_url: Optional[str] = None      # None이면 axis.llmclient 기본값
     llm_model: Optional[str] = None
     llm_timeout: float = 8.0
@@ -147,7 +153,7 @@ class SearchConfig:
 
     @property
     def uses_llm(self) -> bool:
-        return bool(self.rewrite or self.rerank or self.global_pick)
+        return bool(self.rewrite or self.rerank or self.global_pick or self.graph_pick)
 
     def describe(self) -> dict:
         extra = {k: getattr(self, k) for k in ("fields", "dense", "hybrid", "neg_reject") if getattr(self, k)}
@@ -157,6 +163,10 @@ class SearchConfig:
             extra["rerank_prompt"] = self.rerank_prompt
         return {"lex": self.lex.name, "rewrite": self.rewrite, "rerank": self.rerank,
                 "rerank_reject": self.rerank_reject, **({"global_pick": self.global_k} if self.global_pick else {}),
+                **({"graph_pick": [self.graph_states, self.graph_cap]} if self.graph_pick else {}),
+                **({"graph_prompt": self.graph_prompt} if self.graph_prompt != "graph-v0" else {}),
+                **({"graph_none_item": True} if self.graph_none_item else {}),
+                **({"graph_gate": True} if self.graph_gate else {}),
                 **extra, "llm": self.uses_llm}
 
 
@@ -177,6 +187,7 @@ class LLMStats:
     tokens_in: int = 0
     tokens_out: int = 0
     cached: int = 0                    # 캐시 hit 수(ms에는 처음 잰 값이 들어 있음)
+    gated: bool = False                # (graph_gate) 어휘 관문이 LLM 없이 '없음'으로 끝냄
 
 
 def _prompt(name: str) -> str:
@@ -216,6 +227,19 @@ def rerank_messages(query: str, cands: list[dict], prompt: str = "rerank-v0",
 def global_messages(query: str, cands: list[dict]) -> list[dict]:
     lines = [f"{i + 1}. {c['text']} (화면: {c['state_title']})" for i, c in enumerate(cands)]
     return [{"role": "system", "content": _prompt("global-v0")},
+            {"role": "user", "content": f"요청: {query}\n목표 목록:\n" + "\n".join(lines)}]
+
+
+NONE_ITEM = "[없음] 요청을 이루는 목표가 목록에 없음"
+
+
+def graph_messages(query: str, items: list[dict], prompt: str = "graph-v0", none_item: bool = False) -> list[dict]:
+    """items[i] = {text, state_title, tag}. 태그는 지도에서 읽은 사실(화면 / 누르기 / 되돌릴 수 없는 버튼 / 결과 모르는 버튼).
+    none_item이면 마지막 줄(len(items)+1번)에 [없음]을 붙인다(graph-v1)."""
+    lines = [f"{i + 1}. [{c['tag']}] {c['text']} (화면: {c['state_title']})" for i, c in enumerate(items)]
+    if none_item:
+        lines.append(f"{len(items) + 1}. {NONE_ITEM}")
+    return [{"role": "system", "content": _prompt(prompt)},
             {"role": "user", "content": f"요청: {query}\n목표 목록:\n" + "\n".join(lines)}]
 
 
