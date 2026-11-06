@@ -133,6 +133,9 @@ class SearchConfig:
     rerank_k: int = 5
     global_pick: bool = False          # S0+G: 지도 목표 전체 목록(최대 global_k)에서 LLM이 한 번 고름, 0이면 후보 비움
     global_k: int = 100
+    graph_pick: bool = False           # S0+Gg: 그래프 두 단계. 어휘 검색 상위 화면 + 그 화면에서 나가는 행동 + 한 칸 이웃 화면의 목표만 종류 태그를 달아 LLM이 한 번 고름
+    graph_states: int = 5              # 상위 화면 수
+    graph_cap: int = 60                # 목록 최대 길이
     llm_url: Optional[str] = None      # None이면 axis.llmclient 기본값
     llm_model: Optional[str] = None
     llm_timeout: float = 8.0
@@ -147,7 +150,7 @@ class SearchConfig:
 
     @property
     def uses_llm(self) -> bool:
-        return bool(self.rewrite or self.rerank or self.global_pick)
+        return bool(self.rewrite or self.rerank or self.global_pick or self.graph_pick)
 
     def describe(self) -> dict:
         extra = {k: getattr(self, k) for k in ("fields", "dense", "hybrid", "neg_reject") if getattr(self, k)}
@@ -157,6 +160,7 @@ class SearchConfig:
             extra["rerank_prompt"] = self.rerank_prompt
         return {"lex": self.lex.name, "rewrite": self.rewrite, "rerank": self.rerank,
                 "rerank_reject": self.rerank_reject, **({"global_pick": self.global_k} if self.global_pick else {}),
+                **({"graph_pick": [self.graph_states, self.graph_cap]} if self.graph_pick else {}),
                 **extra, "llm": self.uses_llm}
 
 
@@ -216,6 +220,13 @@ def rerank_messages(query: str, cands: list[dict], prompt: str = "rerank-v0",
 def global_messages(query: str, cands: list[dict]) -> list[dict]:
     lines = [f"{i + 1}. {c['text']} (화면: {c['state_title']})" for i, c in enumerate(cands)]
     return [{"role": "system", "content": _prompt("global-v0")},
+            {"role": "user", "content": f"요청: {query}\n목표 목록:\n" + "\n".join(lines)}]
+
+
+def graph_messages(query: str, items: list[dict]) -> list[dict]:
+    """items[i] = {text, state_title, tag}. 태그는 지도에서 읽은 사실(화면 / 누르기 / 되돌릴 수 없는 버튼 / 결과 모르는 버튼)."""
+    lines = [f"{i + 1}. [{c['tag']}] {c['text']} (화면: {c['state_title']})" for i, c in enumerate(items)]
+    return [{"role": "system", "content": _prompt("graph-v0")},
             {"role": "user", "content": f"요청: {query}\n목표 목록:\n" + "\n".join(lines)}]
 
 

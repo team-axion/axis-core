@@ -76,7 +76,8 @@ def gold_keys_by_task(tasks: list[dict], maps: dict | None = None) -> dict:
 
 
 SEARCH = {"base": None, "rerank": {"rerank": True}, "rerank-reject": {"rerank": True, "rerank_reject": True},
-          "global": {"global_pick": True},   # global = S0+G: 지도 목표 전체 목록에서 LLM 1회(wave 3a)
+          "global": {"global_pick": True},
+          "graph": {"graph_pick": True},   # S0+Gg: 그래프 두 단계 + 종류 태그(graph-v0)   # global = S0+G: 지도 목표 전체 목록에서 LLM 1회(wave 3a)
           # (labeler-v1) LLM 0회 다필드 BM25 / LLM 1회 rerank-reject에 negative 라벨을 보여 주는 판
           "mf-sum": {"fields": "mf-sum"}, "mf-req": {"fields": "mf-req"}, "mf-max": {"fields": "mf-max"},
           "neg": {"neg_reject": True}, "rerank-reject-v1": {"rerank": True, "rerank_reject": True, "rerank_prompt": "rerank-v1"}}
@@ -143,7 +144,7 @@ def main(argv=None) -> int:
         search["cache_dir"] = str((llm_cache or CACHE.parent) / "rerank")
     env_kw = {"maps": maps or None, "search": search or None, "mutation": a.mutation,
               "label_sets": [x for x in a.label_sets.split(",") if x] if a.label_sets else None}
-    needs_llm = any(s in ("S1", "S1+M", "S2") for s in systems) or any(search.get(k) for k in ("rerank", "rewrite", "global_pick"))
+    needs_llm = any(s in ("S1", "S1+M", "S2") for s in systems) or any(search.get(k) for k in ("rerank", "rewrite", "global_pick", "graph_pick"))
     if needs_llm and not llm_up and not a.llm_cache_only:
         print("LLM 서버가 꺼져 있음 -> --llm-cache-only로 캐시만 쓰거나 S0만 돌리세요")
         return 3
