@@ -244,6 +244,8 @@ def search_goals(sm: SiteMap, query: str, k: int = 5, cfg: Optional[SearchConfig
                 best[key] = (h.score, d)
     ranked = sorted(best.items(), key=lambda kv: -kv[1][0])[:max(k, cfg.rerank_k if cfg.rerank else 0)]
     out = [_cand(sm, gs, ga, score, d) for (gs, ga), (score, d) in ranked]
+    if cfg.global_pick:
+        return _global_pick(sm, query, out, k, cfg, st, llm)
     if cfg.rerank and (len(out) >= 2 or cfg.rerank_reject and out):
         top = out[:cfg.rerank_k]
         pick = _ask(llm, rerank_messages(query, top), lambda t: parse_rerank(t, len(top)), st, 20)
@@ -253,6 +255,42 @@ def search_goals(sm: SiteMap, query: str, k: int = 5, cfg: Optional[SearchConfig
         elif pick == 0 and cfg.rerank_reject:
             out = []
     return out[:k]
+
+
+def goal_list(sm: SiteMap, query: str, n: int) -> list[dict]:
+    """S0+G 목록: 지도 목표 전체(라벨, 상태 제목, 행동 이름 = S0 검색이 보는 목표와 같은 집합). n개가 넘으면 BM25 점수 순으로 n개
+    (점수 0도 포함, 같은 점수는 지도 순서). 목표마다 문서 하나: 라벨 > 제목 > 행동 이름, 표시 문구는 한국어 라벨 우선."""
+    first: dict[tuple, Doc] = {}
+    for src in ("label", "title", "action_name"):
+        for d in sm.docs:
+            if d.source == src:
+                first.setdefault((d.goal_state, d.goal_action), d)
+    keys = list(first)
+    if len(keys) > n:
+        sc = sm.bm25.scores(query)
+        best: dict[tuple, float] = {}
+        for i, d in enumerate(sm.docs):
+            key = (d.goal_state, d.goal_action)
+            if key in first:
+                best[key] = max(best.get(key, 0.0), float(sc[i]))
+        keys = sorted(keys, key=lambda kk: -best.get(kk, 0.0))[:n]   # 안정 정렬: 같은 점수는 지도 순서
+    return [_cand(sm, gs, ga, 0.0, first[(gs, ga)]) for gs, ga in keys]
+
+
+def _global_pick(sm: SiteMap, query: str, lexical: list[dict], k: int, cfg: SearchConfig, st: LLMStats, llm) -> list[dict]:
+    """LLM 1회: 지도 목표 목록에서 하나(또는 0 = 없음). 고른 것을 1위로, 나머지는 어휘 검색 순서. LLM이 실패하면 어휘 결과."""
+    from axis.serve.search import global_messages
+    gl = goal_list(sm, query, cfg.global_k)
+    if not gl:
+        return lexical[:k]
+    pick = _ask(llm, global_messages(query, gl), lambda t: parse_rerank(t, len(gl)), st, 20)
+    if pick is None:
+        return lexical[:k]
+    if pick == 0:
+        return []
+    g = {**gl[pick - 1], "global_pick": True}
+    rest = [c for c in lexical if goal_key(c["goal"]) != goal_key(g["goal"])]
+    return ([g] + rest)[:k]
 
 
 def _cand(sm: SiteMap, gs: Optional[str], ga: Optional[str], score: float, d: Doc) -> dict:
