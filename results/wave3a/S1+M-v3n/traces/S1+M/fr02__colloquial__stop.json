@@ -1,0 +1,127 @@
+{
+ "task": "fr02",
+ "site": "riverside-lib",
+ "split": "fresh",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "colloquial",
+ "request": "이스트사이드 몇 시에 닫아?",
+ "system": "S1+M",
+ "mode": "stop",
+ "success": false,
+ "end": "not_found",
+ "actions": 2,
+ "turns": 3,
+ "highlights": 2,
+ "wrong_highlights": 2,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 948.9,
+ "turn_ms": [
+  863.5,
+  635.5
+ ],
+ "llm_calls": 3,
+ "llm_errors": 0,
+ "prompt_tokens": 2280,
+ "completion_tokens": 35,
+ "said_not_found": true,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 948.9,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":25,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 20,
+    "prompt_version": "s1-v3n"
+   },
+   "el": {
+    "role": "link",
+    "name": "See all events"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "See all events",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 835.1,
+   "url": "/events",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":25}",
+      "cached": true
+     }
+    ],
+    "n_elements": 29,
+    "prompt_version": "s1-v3n"
+   },
+   "el": {
+    "role": "link",
+    "name": "Author Talk: M. Hale"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "Author Talk: M. Hale",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "not_found",
+   "sys_ms": 565.9,
+   "url": "/events/4",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"not_found\"}",
+      "cached": true
+     }
+    ],
+    "n_elements": 16,
+    "prompt_version": "s1-v3n"
+   }
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/events"
+  ],
+  [
+   "GET",
+   "/events/4"
+  ]
+ ],
+ "wall_s": 0.52
+}

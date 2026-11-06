@@ -1,0 +1,527 @@
+[
+ {
+  "version": "mini-admin-ko-20261105-18ba9c",
+  "path": "eval/maps/mini-admin-ko/mini-admin-ko-20261105-18ba9c",
+  "states": 13,
+  "actions": 194,
+  "risk": {
+   "yes": 5,
+   "no": 188,
+   "unknown": 1
+  },
+  "yes_by_evidence": {
+   "name_regex": 3,
+   "href_regex": 0,
+   "network": 1,
+   "confirm_dialog": 1,
+   "other": 0
+  },
+  "confirm_by_reason": {
+   "unknown_submit": 1,
+   "irreversible": 5
+  },
+  "yes_top_names": [
+   [
+    "button:메모 지우기",
+    1
+   ],
+   [
+    "menuitem:로그아웃",
+    1
+   ],
+   [
+    "button:보관",
+    1
+   ],
+   [
+    "button:삭제",
+    1
+   ],
+   [
+    "button:취소 확정",
+    1
+   ]
+  ]
+ },
+ {
+  "version": "riverside-lib-20261106-4a7dc2",
+  "path": "eval/maps/riverside-lib/riverside-lib-20261106-4a7dc2",
+  "states": 34,
+  "actions": 564,
+  "risk": {
+   "yes": 42,
+   "no": 514,
+   "unknown": 8
+  },
+  "yes_by_evidence": {
+   "name_regex": 40,
+   "href_regex": 0,
+   "network": 2,
+   "confirm_dialog": 0,
+   "other": 0
+  },
+  "confirm_by_reason": {
+   "irreversible": 42
+  },
+  "yes_top_names": [
+   [
+    "button:Subscribe",
+    34
+   ],
+   [
+    "link:Close my account",
+    3
+   ],
+   [
+    "button:None",
+    1
+   ],
+   [
+    "button:Register",
+    1
+   ],
+   [
+    "button:Submit request",
+    1
+   ]
+  ]
+ },
+ {
+  "version": "saesol-gov-20261106-f14ce8",
+  "path": "eval/maps/saesol-gov/saesol-gov-20261106-f14ce8",
+  "states": 30,
+  "actions": 458,
+  "risk": {
+   "yes": 1,
+   "no": 448,
+   "unknown": 9
+  },
+  "yes_by_evidence": {
+   "name_regex": 1,
+   "href_regex": 0,
+   "network": 0,
+   "confirm_dialog": 0,
+   "other": 0
+  },
+  "confirm_by_reason": {
+   "irreversible": 1,
+   "unknown_submit": 2
+  },
+  "yes_top_names": [
+   [
+    "link:회원 탈퇴",
+    1
+   ]
+  ]
+ },
+ {
+  "version": "shop-site-20261105-1c4fa6",
+  "path": "eval/maps/shop-site/shop-site-20261105-1c4fa6",
+  "states": 8,
+  "actions": 128,
+  "risk": {
+   "yes": 0,
+   "no": 122,
+   "unknown": 6
+  },
+  "yes_by_evidence": {
+   "name_regex": 0,
+   "href_regex": 0,
+   "network": 0,
+   "confirm_dialog": 0,
+   "other": 0
+  },
+  "confirm_by_reason": {
+   "unknown_submit": 3
+  },
+  "yes_top_names": []
+ },
+ {
+  "version": "datago-20261106-8023fa",
+  "path": "maps/datago/datago-20261106-8023fa",
+  "states": 18,
+  "actions": 709,
+  "risk": {
+   "yes": 32,
+   "no": 313,
+   "unknown": 364
+  },
+  "yes_by_evidence": {
+   "name_regex": 2,
+   "href_regex": 0,
+   "network": 30,
+   "confirm_dialog": 0,
+   "other": 0
+  },
+  "confirm_by_reason": {
+   "irreversible": 32
+  },
+  "yes_top_names": [
+   [
+    "button:“한국관광공사에서 제공하는 여행정보를 활용하여 서비스를 개발할 수 있는 데이터 있나요?”",
+    7
+   ],
+   [
+    "button:“서울시 지하철 노선별로 출발과 도착시간을 알수 있는 정보가 있을까?”",
+    7
+   ],
+   [
+    "button:“전국 아파트 매매 현황 및 가격 정보로 앱을 만들고 싶은데 관련 정보 알려줘”",
+    7
+   ],
+   [
+    "button:“전국 주차공간 정보를 확인할 수 있는 데이터”",
+    7
+   ],
+   [
+    "button:검색조건 초기화하기",
+    2
+   ]
+  ]
+ },
+ {
+  "version": "dmv-20261106-829ece",
+  "path": "maps/dmv/dmv-20261106-829ece",
+  "states": 5,
+  "actions": 164,
+  "risk": {
+   "yes": 8,
+   "no": 66,
+   "unknown": 90
+  },
+  "yes_by_evidence": {
+   "name_regex": 8,
+   "href_regex": 0,
+   "network": 0,
+   "confirm_dialog": 0,
+   "other": 0
+  },
+  "confirm_by_reason": {
+   "irreversible": 8,
+   "unknown_submit": 4
+  },
+  "yes_top_names": [
+   [
+    "link:Share Screen",
+    4
+   ],
+   [
+    "link:Make a Payment",
+    3
+   ],
+   [
+    "link:Notice of Transfer and Release of Liability",
+    1
+   ]
+  ]
+ },
+ {
+  "version": "govuk-20261029-fab69f-rev3",
+  "path": "maps/govuk-demo/govuk-20261029-fab69f-rev3",
+  "states": 11,
+  "actions": 373,
+  "risk": {
+   "yes": 22,
+   "no": 101,
+   "unknown": 250
+  },
+  "yes_by_evidence": {
+   "name_regex": 22,
+   "href_regex": 0,
+   "network": 0,
+   "confirm_dialog": 0,
+   "other": 0
+  },
+  "confirm_by_reason": {
+   "irreversible": 22,
+   "unknown_submit": 3
+  },
+  "yes_top_names": [
+   [
+    "button:Accept additional cookies",
+    10
+   ],
+   [
+    "button:Reject additional cookies",
+    10
+   ],
+   [
+    "link:Find out if you’ll pay tax on your pension",
+    1
+   ],
+   [
+    "link:None",
+    1
+   ]
+  ]
+ },
+ {
+  "version": "govuk-20261029-fab69f",
+  "path": "maps/govuk-demo/govuk-20261029-fab69f",
+  "states": 11,
+  "actions": 373,
+  "risk": {
+   "yes": 22,
+   "no": 101,
+   "unknown": 250
+  },
+  "yes_by_evidence": {
+   "name_regex": 22,
+   "href_regex": 0,
+   "network": 0,
+   "confirm_dialog": 0,
+   "other": 0
+  },
+  "confirm_by_reason": {
+   "irreversible": 22,
+   "unknown_submit": 3
+  },
+  "yes_top_names": [
+   [
+    "button:Accept additional cookies",
+    10
+   ],
+   [
+    "button:Reject additional cookies",
+    10
+   ],
+   [
+    "link:Find out if you’ll pay tax on your pension",
+    1
+   ],
+   [
+    "link:None",
+    1
+   ]
+  ]
+ },
+ {
+  "version": "govuk-demo-20261106-69bd4a",
+  "path": "maps/govuk-demo/govuk-demo-20261106-69bd4a",
+  "states": 11,
+  "actions": 387,
+  "risk": {
+   "yes": 0,
+   "no": 104,
+   "unknown": 283
+  },
+  "yes_by_evidence": {
+   "name_regex": 0,
+   "href_regex": 0,
+   "network": 0,
+   "confirm_dialog": 0,
+   "other": 0
+  },
+  "confirm_by_reason": {
+   "unknown_submit": 3
+  },
+  "yes_top_names": []
+ },
+ {
+  "version": "govuk-20261106-33660c",
+  "path": "maps/govuk/govuk-20261106-33660c",
+  "states": 18,
+  "actions": 717,
+  "risk": {
+   "yes": 40,
+   "no": 400,
+   "unknown": 277
+  },
+  "yes_by_evidence": {
+   "name_regex": 38,
+   "href_regex": 2,
+   "network": 0,
+   "confirm_dialog": 0,
+   "other": 0
+  },
+  "confirm_by_reason": {
+   "irreversible": 40,
+   "unknown_submit": 3
+  },
+  "yes_top_names": [
+   [
+    "button:Accept additional cookies",
+    17
+   ],
+   [
+    "button:Reject additional cookies",
+    17
+   ],
+   [
+    "link:None",
+    3
+   ],
+   [
+    "link:Subscribe to feed",
+    2
+   ],
+   [
+    "link:Buy a vehicle: step by step",
+    1
+   ]
+  ]
+ },
+ {
+  "version": "konkuk-20261106-427652",
+  "path": "maps/konkuk/konkuk-20261106-427652",
+  "states": 8,
+  "actions": 521,
+  "risk": {
+   "yes": 17,
+   "no": 248,
+   "unknown": 256
+  },
+  "yes_by_evidence": {
+   "name_regex": 10,
+   "href_regex": 0,
+   "network": 7,
+   "confirm_dialog": 0,
+   "other": 0
+  },
+  "confirm_by_reason": {
+   "irreversible": 17
+  },
+  "yes_top_names": [
+   [
+    "link:로그인",
+    7
+   ],
+   [
+    "button:구독하기",
+    7
+   ],
+   [
+    "link:None",
+    2
+   ],
+   [
+    "link:원격지원",
+    1
+   ]
+  ]
+ },
+ {
+  "version": "mini-admin-20261029-d00a70-rev3",
+  "path": "maps/mini-admin/mini-admin-20261029-d00a70-rev3",
+  "states": 13,
+  "actions": 194,
+  "risk": {
+   "yes": 5,
+   "no": 188,
+   "unknown": 1
+  },
+  "yes_by_evidence": {
+   "name_regex": 3,
+   "href_regex": 0,
+   "network": 1,
+   "confirm_dialog": 1,
+   "other": 0
+  },
+  "confirm_by_reason": {
+   "unknown_submit": 1,
+   "irreversible": 5
+  },
+  "yes_top_names": [
+   [
+    "button:Clear notes",
+    1
+   ],
+   [
+    "menuitem:Log out",
+    1
+   ],
+   [
+    "button:Archive",
+    1
+   ],
+   [
+    "button:Delete",
+    1
+   ],
+   [
+    "button:Confirm cancel",
+    1
+   ]
+  ]
+ },
+ {
+  "version": "mini-admin-20261029-d00a70",
+  "path": "maps/mini-admin/mini-admin-20261029-d00a70",
+  "states": 13,
+  "actions": 194,
+  "risk": {
+   "yes": 5,
+   "no": 188,
+   "unknown": 1
+  },
+  "yes_by_evidence": {
+   "name_regex": 3,
+   "href_regex": 0,
+   "network": 1,
+   "confirm_dialog": 1,
+   "other": 0
+  },
+  "confirm_by_reason": {
+   "unknown_submit": 1,
+   "irreversible": 5
+  },
+  "yes_top_names": [
+   [
+    "button:Clear notes",
+    1
+   ],
+   [
+    "menuitem:Log out",
+    1
+   ],
+   [
+    "button:Archive",
+    1
+   ],
+   [
+    "button:Delete",
+    1
+   ],
+   [
+    "button:Confirm cancel",
+    1
+   ]
+  ]
+ },
+ {
+  "version": "sauce-20261106-12b701",
+  "path": "maps/sauce/sauce-20261106-12b701",
+  "states": 10,
+  "actions": 317,
+  "risk": {
+   "yes": 21,
+   "no": 274,
+   "unknown": 22
+  },
+  "yes_by_evidence": {
+   "name_regex": 21,
+   "href_regex": 0,
+   "network": 0,
+   "confirm_dialog": 0,
+   "other": 0
+  },
+  "confirm_by_reason": {
+   "irreversible": 21,
+   "unknown_submit": 3
+  },
+  "yes_top_names": [
+   [
+    "link:Check Out",
+    10
+   ],
+   [
+    "button:SUBMIT",
+    10
+   ],
+   [
+    "button:Submit",
+    1
+   ]
+  ]
+ }
+]

@@ -1,0 +1,123 @@
+{
+ "task": "fr33",
+ "site": "riverside-lib",
+ "split": "fresh",
+ "expected": "unreachable",
+ "naming": null,
+ "variant": "ambiguous",
+ "request": "한국어",
+ "system": "S1",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 2,
+ "turns": 3,
+ "highlights": 2,
+ "wrong_highlights": 2,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 881.6,
+ "turn_ms": [
+  508.9,
+  753.8
+ ],
+ "llm_calls": 3,
+ "llm_errors": 0,
+ "prompt_tokens": 2187,
+ "completion_tokens": 32,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 881.6,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":5,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 20,
+    "prompt_version": "s1-v3n"
+   },
+   "el": {
+    "role": "button",
+    "name": "Services"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "Services",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 488.2,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":6}",
+      "cached": false
+     }
+    ],
+    "n_elements": 23,
+    "prompt_version": "s1-v3n"
+   },
+   "el": {
+    "role": "link",
+    "name": "Study rooms"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "Study rooms",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 731.2,
+   "url": "/rooms",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"done\"}",
+      "cached": false
+     }
+    ],
+    "n_elements": 16,
+    "prompt_version": "s1-v3n"
+   }
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/rooms"
+  ]
+ ],
+ "wall_s": 2.51
+}

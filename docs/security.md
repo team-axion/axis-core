@@ -1,7 +1,7 @@
 # 위젯/서버 보안 (feat/widget-hardening, 2026-11-06)
 
 코드: `axis/serve/session.py`(세션/토큰/nonce/decide), `axis/serve/guide.py`(`/session/*`), `axis/serve/limits.py`(요청 제한),
-`widget/axis-widget.js`, `extension/{cs,background}.js`. 테스트: `python -m tests.test_security`(10개), `python -m tests.test_widget_polish`(3개).
+`widget/axis-widget.js`, `extension/{cs,background}.js`. 테스트: `python -m tests.test_security`(13개, 리뷰 2에서 (i)(j)(k) 추가), `python -m tests.test_widget_polish`(3개).
 표시: [측정] 실제로 돌려 본 것, [판단] 설계 판단, [추론] 안 재 본 것.
 
 ## 1. 고친 구멍 한 줄 요약
@@ -55,7 +55,16 @@
    HTMLCollection이 되면 위젯이 공격자 주소에서 `observer.js`를 불러 운영자 출처에서 실행했다(JS 없는 HTML 주입으로 충분, [측정]). 이제 전역 설정은 평범한 객체 + 문자열 `server`일 때만,
    `axisObserve`는 함수일 때만 믿는다(`test_security (g)`). 같은 이름 요소로 위젯을 안 뜨게 하는 DoS는 2번과 같은 등급으로 남는다. 운영자에게 엄격한 CSP(`script-src 서버`)를 권장.
    같은 리뷰에서 위젯 css/xpath 위치 폴백이 다른 요소(이름/role이 다른)를 초록으로 칠하던 것도 고쳤다(`test_security (h)`, `docs/review-1.md` M1).
-   남은 Low: Host 헤더 검사 없음(DNS rebinding), 옛 `/plan`·`/replan`의 남의 session_id 기록(`docs/review-1.md` §4).
+   남은 Low: Host 헤더 검사 없음(DNS rebinding).
+   **[리뷰 2에서 고침, wave 3a] 같은 영향의 다른 경로 두 개**:
+   - (B1) `<img name="currentScript" src=공격자/x.png data-site=…>`(HTML만)로 `document.currentScript`가 덮였다(Document는 이름 접근이 내장 속성을 가림).
+     위젯이 공격자 origin을 서버로 믿고 `공격자/observer.js`를 운영자 출처에서 실행했다. 이제 `Document.prototype`의 원래 getter를 꺼내 부르고
+     `HTMLScriptElement`인지 본다. DOM에서 `script[src*=widget.js][data-site]`를 찾던 대체 경로는 주입 태그를 고를 수 있어서 뺐다.
+     `test_security (i)`: 고치기 전 FAIL(공격자 서버로 가서 미리보기 안 됨), 뒤 PASS(`document.currentScript`는 실제로 `HTMLImageElement`인데 공격자 요청 0, 진짜 서버로 미리보기) [측정].
+   - (B2) 확장 matches(127.0.0.1 아무 포트, localhost)에는 들지만 `config.js` sites에는 없는 페이지에서, 위젯이 페이지 DOM의 `<script data-site src=공격자/widget.js>`를
+     설정으로 읽어 공격자 서버와 말하고 shadow root도 열었다. 이제 cs.js가 설정에 없는 페이지에 `AXIS_WIDGET_CONFIG = {off: true}`(격리 월드)를 두고 위젯은 바로 끝난다.
+     `test_security (j)`: 고치기 전 FAIL(위젯이 뜸), 뒤 PASS(위젯 안 뜸, 공격자 요청 0, 같은 확장이 설정된 픽스처에서는 뜸 = 양성 대조) [측정].
+     manifest matches를 설정 사이트와 똑같이 좁히는 것은 안 했다(포트 패턴, ext_copy 테스트 도우미와 함께 바꿔야 함). 위젯 쪽에서 막았으므로 남는 영향은 없다고 봄[판단].
 
 1. **운영자 모드에서 AXIS를 노린 스크립트**(T1/T2): 위젯이 페이지와 같은 출처/realm이라, 페이지는 `sessionStorage`의 토큰을 읽고 `/session/state`로
    진짜 nonce를 받아 `/session/confirm`을 보낼 수 있다. 그러면 위젯은 확인 창 없이 테두리를 그린다. **(c)에서 실제로 됨: 200, locator 받음 [측정]**.
@@ -67,8 +76,14 @@
    (체크박스 체크도 사람 손이 필요하긴 함). IntersectionObserver v2(가려짐 감지)나 최소 대기 시간은 안 넣었다.
 3. **T4**: `chrome.debugger`/`scripting` 권한을 가진 다른 확장은 진짜 입력을 만들 수 있다. 범위 밖.
 4-1. **feat/graph-pipeline 병합(2026-11-06)**: `/verify`, `POST /telemetry/drift`도 세션 토큰이 필요하다(없음 422, 위조 401). site/버전/세션은 서버가 세션에서 정하고, `/verify`는 그 세션의 지금 단계이면서 확인이 끝난 guide 단계만 답한다(아니면 409, 확인 전 locator 비공개 규칙과 같음). 비가역/위험 닮은꼴/슬롯 행동은 대체 요소를 안 낸다. drift는 세션당 50개(429). `/verify` 본문에는 화면 요소의 접근성 이름(숫자 마스킹)과 href 경로가 들어간다(저장 안 함). `GET /telemetry/drift`는 ID·숫자 집계만이라 토큰 없이 연다. 자세한 것은 `docs/pipeline.md` §7, §9.
-4. **상태 없는 옛 API**(`/plan`, `/where`, `/replan`, `/event`)는 도구/평가용으로 남겼다. `/plan`은 locator를 포함한 전체 경로를 준다(지도 내용일 뿐, 세션 확인과 무관).
-   `/event`는 session_id만 알면 기록을 넣을 수 있다(위젯은 이제 `/session/event` = 토큰 필요). 정리 여부는 이율원 확인.
+4. **상태 없는 옛 API**(`/plan`, `/where`, `/replan`, `/event`)는 **기본으로 꺼짐**(리뷰 2 B9, wave 3a): 경로 자체가 없어서 404. `python -m axis.serve --legacy-api`
+   (`create_app(legacy_api=True)`)로만 켠다. 켜면 예전처럼 인증 없이 확인 단계 locator까지 주고, `/event`는 session_id만 알면 기록을 넣는다(위젯은 `/session/*`만 씀).
+   켰을 때도 요청 모델에 길이 제한(query 500자, session_id 64자, k 1-20)을 걸었다(예전엔 질의 247 KB → DB 491 KB 증가, 리뷰 2 보조 PoC). `test_security (k)` [측정].
+   평가 하네스/파이프라인은 옛 API를 안 쓴다(grep). `tests/test_review_fixes`의 `/where`·`/replan` 입력 검증 검사만 `legacy_api=True`로 띄운다.
+4-2. **drift 텔레메트리 부풀리기(리뷰 2 B10)**: 토큰은 `POST /session`으로 공짜라 미리보기 세션 5개 + POST 10개로 재빌드 권고를 띄울 수 있었다.
+   이제 안내를 시작해(phase guide/lost) `/session/check`를 한 번 이상 보낸 세션만 drift를 남긴다(아니면 409). `test_security (k)`, `test_pipeline h`(세션을 먼저 시작) [측정].
+   남은 것: 한 IP가 세션을 여럿 만들어 시작까지 하면 여전히 부풀릴 수 있다. 서로 다른 IP 수 하한은 drift 표에 IP(또는 해시)를 남겨야 해서 안 했다(스키마 변경, 이율원 확인).
+4-3. **422 응답(리뷰 2 B12)**: FastAPI 기본 422는 입력값(`input`)과 pydantic 문서 링크를 되돌려 줬다. 이제 필드 위치(`loc`)와 종류(`type`)만, 최대 20개. `test_security (k)` [측정].
 5. **서버 남용**: 세션 생성(`POST /session`)은 인증이 없다. 세션은 최대 2000개, 30분 유휴 만료, 꽉 차면 가장 오래 안 쓴 것부터 버림 → 폭주로 남의 세션을 밀어낼 수 있다
    (토큰 버킷이 IP당 속도를 줄여 줄 뿐). 토큰 버킷은 `scope.client` IP 기준이고 `python -m axis.serve`는 uvicorn `proxy_headers=False`로 띄운다
    (uvicorn 기본은 True라 127.0.0.1에서 온 요청의 `X-Forwarded-For`로 IP를 바꿔 버킷을 매번 새로 받을 수 있었다, 리뷰 지적 → 고침, (a) XFF 바꿔 10번 → 429×5 [측정]).
@@ -122,7 +137,7 @@ uvicorn이 `X-Forwarded-For`를 믿음, ASCII 아닌 토큰/nonce에 500, `windo
 ## 8. 다시 돌리기
 
 ```
-python -m tests.test_security          # 10개, 약 40초: 세션 로직, 서버 제한, (a)-(h), 확장
+python -m tests.test_security          # 13개, 약 50초: 세션 로직, 서버 제한, (k), (a)-(i), 확장, (j)
 python -m tests.test_widget_polish     # 3개: data-lang=en, 길을 모르겠어요, reduced-motion + 16px/44px
 python -m tests.test_demo_e2e          # 기존 11개(테스트 훅만 붙임)
 ```
@@ -130,6 +145,6 @@ python -m tests.test_demo_e2e          # 기존 11개(테스트 훅만 붙임)
 ## 9. 이율원이 확인할 것
 
 - 운영자 모드 남은 위험(§4-1)을 데모/보고서에 어떻게 적을지. "확장 모드 권장"으로 할지, cross-origin 확인 iframe을 만들지.
-- 옛 상태 없는 API(`/plan`, `/where`, `/replan`, `/event`)를 남길지(다른 브랜치/평가 하네스가 쓰는지).
+- 옛 상태 없는 API(`/plan`, `/where`, `/replan`, `/event`)는 wave 3a에서 기본 끔(`--legacy-api`로만). 아예 지울지.
 - 기본 속도 제한(초당 50, 버킷 200)은 로컬 e2e(초당 수십 요청)가 안 걸리게 잡은 값이다. 실제 배포 값은 따로.
 - 세션 TTL 30분, nonce 120초, 최대 세션 2000개, note 4096자는 감으로 정한 값이다.

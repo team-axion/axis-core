@@ -3,6 +3,7 @@
     python -m eval.rq2 sweep        # 노이즈 지도 만들고 S0 실행 -> results/rq2/<변형>/   (전체 45과제 × 요청 5가지)
     python -m eval.rq2 stale        # 낡은 지도: mini_admin 바뀐 판 + 원래 지도로 S0, 그리고 replay 게이트 -> results/rq2-stale/
     python -m eval.rq2 report       # 표 + 그림 -> results/rq2/summary.md, docs/figures/rq2-noise.svg
+    --force                         # sweep/stale: results.json이 있어도 다시 돌림(기본은 건너뛰고, 그 결과의 git이 HEAD와 다르면 경고)
 
 노이즈(eval/variants.py): edge_drop(전이 행동 지우기), label_drop(수동 라벨 지우기), state_merge(상태를 BFS 부모에 합치기),
 라벨 만드는 방법(heuristic만 / heur+llm / heur+manual / heur+manual+llm). 각 비율 seed 3개(0, 1, 2).
@@ -52,11 +53,26 @@ CHANGED = {"rename": {"names": ["Orders", "Archive", "Delete", "Print"], "urls":
 SAMPLE_PATHS = ["/orders", "/orders/1001"]
 
 
+FORCE = False
+
+
+def _head() -> str:
+    import subprocess
+    return subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+
+
 def _run(out: Path, tag: str, extra: list[str]) -> None:
+    """results.json이 있으면 건너뛴다(--force면 지우고 다시). 건너뛸 때 그 실행의 git이 지금 HEAD와 다르면 경고
+    (코드를 고친 뒤 옛 결과가 조용히 남던 문제, 리뷰 2 B6)."""
     from eval.run import main as run_main
     if (out / "results.json").exists():
-        print("skip (있음)", out, flush=True)
-        return
+        if not FORCE:
+            old = json.loads((out / "results.json").read_text(encoding="utf-8"))["meta"].get("git")
+            head = _head()
+            warn = f"  경고: 옛 결과 git {old} != HEAD {head} (다시 돌리려면 --force)" if old and head and old != head else ""
+            print(f"skip (있음) {out}{warn}", flush=True)
+            return
+        shutil.rmtree(out)
     rc = run_main(["--systems", "S0", "--split", "all", "--tag", tag, "--out", str(out), *extra])
     if rc:
         raise SystemExit(f"eval.run 실패 {rc}: {out}")
@@ -176,6 +192,15 @@ def noisy_gold(t: dict, variant: str, merged: dict) -> set:
     return keys
 
 
+def _ensure_noise(kind: str, rate: float, seed: int) -> None:
+    """report가 다시 채점할 노이즈 지도(eval/scratch, git 무시)가 없으면 같은 seed로 다시 만든다(깨끗한 체크아웃에서
+    report가 FileNotFoundError로 죽던 문제, 리뷰 2 B6). 만드는 법이 seed 고정이라 같은 지도가 나온다."""
+    name = VAR.variant_name(kind, rate, seed)
+    if not all((VAR.site_dir(name, site) / "ACTIVE").exists() for site in VAR.SITES):
+        print("노이즈 지도 다시 만듦(seed 고정):", name, flush=True)
+        VAR.make_noise(kind, rate, seed)
+
+
 def _top1_noisy(rows: list[dict], variant: str, info: dict) -> str:
     """노이즈 실행의 top1을 행에 남은 후보 5개로 다시 채점(정답 = noisy_gold)."""
     tasks = {t["id"]: t for t in T.load_tasks([T.TASK_DIR / "mini_admin.jsonl", T.TASK_DIR / "shop_site.jsonl"])}
@@ -209,6 +234,9 @@ def report() -> str:
             m, sd = _mean_sd(rs)
             pts.append((rate, m, sd))
             allrows = [r for x in reps for r in x]
+            for sd_, n in zip(SEEDS, names):
+                if n in runs:
+                    _ensure_noise(kind, rate, sd_)
             top = [_top1_noisy(runs[n], n, info) for n in names if n in runs]
             size = info.get(names[0], {})
             sz = " / ".join(str(sum(size.get(s, {}).get(k, 0) for s in VAR.SITES)) for k in ("states", "actions", "labels"))
@@ -283,7 +311,10 @@ def stale_report() -> str:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("cmd", choices=["sweep", "stale", "report"])
+    ap.add_argument("--force", action="store_true", help="결과가 있어도 다시 돌림")
     a = ap.parse_args(argv)
+    global FORCE
+    FORCE = a.force
     if a.cmd == "sweep":
         sweep()
     elif a.cmd == "stale":

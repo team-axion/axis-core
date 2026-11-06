@@ -373,6 +373,12 @@ def test_h_drift_report():
     tok = {s: v["token"] for s, v in sess.items()}
     base = {"kind": "locator_miss"}
     a0 = first["s1"]
+    code, r = post("/telemetry/drift", {**base, "token": tok["s1"], "state_id": a0["src"], "action_id": a0["action_id"]})
+    assert code == 409, (code, r)                                  # 미리보기만 한 세션은 drift를 못 남김(리뷰 2 B10)
+    _, dash = observe("/", None)
+    for s in sess:                                                 # 안내 시작 + 화면 보고 1번(위젯이 하는 것과 같음)
+        code, r = post("/session/check", {"token": tok[s], "snapshot": dash, "reason": "start"})
+        assert code == 200 and r["phase"] == "guide" and r["pos"] == 0, (s, code, r.get("phase"), r.get("decision"))
     code, r = post("/telemetry/drift", {**base, "action_id": a0["action_id"]})
     assert code == 422, (code, r)                                  # 토큰 없음
     code, r = post("/telemetry/drift", {**base, "token": "v1.x.y", "action_id": a0["action_id"]})

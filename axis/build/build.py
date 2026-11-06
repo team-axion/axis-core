@@ -82,6 +82,7 @@ async def abuild_graph(url: str, site: str, out: str | Path, *, depth: int = 2, 
                        max_clicks: int = 400, loads: int = 3, stability_threshold: float = 0.8, delay_ms: int = 300,
                        headless: bool = True, block_regex: list[str] | None = None, seed: int = 0,
                        respect_robots: bool | None = None, explore_search: bool = False, activate: bool = False,
+                       skip_regex: list[str] | None = None,
                        block_media: bool = False, max_wall_s: float = 1800, max_page_loads: int = 1000, quiet_ms: int = 500,
                        max_wait_ms: int = 8000, account_role: str = "anon", page_budget_s: float = 120,
                        hover: bool = True, max_hovers: int = 8, scroll: int = 3, frames: bool = True,
@@ -95,7 +96,7 @@ async def abuild_graph(url: str, site: str, out: str | Path, *, depth: int = 2, 
                  max_wait_ms=max_wait_ms, max_wall_s=max_wall_s, max_page_loads=max_page_loads,
                  explore_search=explore_search, page_budget_s=page_budget_s, hover=hover, max_hovers=max_hovers,
                  scroll=scroll, frames=frames)
-    rules = RiskRules(block_regex or [])
+    rules = RiskRules(block_regex or [], skip_regex or [])
     robots = Robots(url, respect_robots, log)
     if not robots.allowed(url):
         raise PermissionError(f"robots.txt disallows the start URL {url}")
@@ -130,6 +131,7 @@ async def abuild_graph(url: str, site: str, out: str | Path, *, depth: int = 2, 
     wall = round(time.monotonic() - t0, 2)
     sha, dirty = git_info()
     config = {**asdict(cfg), "url": url, "site": site, "headless": headless, "block_regex": block_regex or [],
+              **({"skip_regex": skip_regex} if skip_regex else {}),
               "respect_robots": respect_robots, "robots": robots.status, "block_media": block_media,
               "activate": activate, "loads_per_page": loads, "stability_threshold": stability_threshold,
               "volatile_region_ratio": M.VOLATILE_REGION_RATIO, "slot_fixtures": {"query": F.SEARCH_FIXTURE},

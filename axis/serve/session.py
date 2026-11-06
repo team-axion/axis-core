@@ -48,6 +48,7 @@ class Guide:
     replan_from: dict = field(default_factory=dict)   # 재경로한 화면(state_id) -> 횟수
     stuck: dict = field(default_factory=dict)    # (rev, pos, state_id) -> 테두리를 눌렀는데 안 바뀐 횟수
     looped: bool = False                         # 맴돌기로 멈춤. 사용자가 '여기서 다시 찾기'를 누를 때까지 lost 그대로
+    checks: int = 0                              # guide/lost에서 받은 화면 보고(/session/check) 수. drift 기록 자격(리뷰 2 B10)
     seen: float = field(default_factory=time.monotonic)
     lock: threading.Lock = field(default_factory=threading.Lock, repr=False)   # 이 세션만 잠금(다른 세션은 안 막음)
 

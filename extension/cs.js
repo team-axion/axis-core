@@ -5,7 +5,11 @@
   var c = globalThis.AXIS_EXT_CONFIG;
   function glob(p) { return new RegExp('^' + p.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*') + '$'); }
   var hit = c && c.sites.filter(function (s) { return glob(s.match).test(location.href); })[0];
-  if (!hit) return;
+  if (!hit) {
+    // manifest matches(127.0.0.1 아무 포트 등)에는 들지만 설정에 없는 페이지: 위젯이 페이지 DOM에서 설정을 찾지 않게 표시(리뷰 2 B2)
+    globalThis.AXIS_WIDGET_CONFIG = Object.freeze({ off: true });
+    return;
+  }
   function msg(m) {
     return new Promise(function (resolve, reject) {
       chrome.runtime.sendMessage(m, function (r) {

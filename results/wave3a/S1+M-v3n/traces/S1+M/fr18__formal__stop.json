@@ -1,0 +1,94 @@
+{
+ "task": "fr18",
+ "site": "riverside-lib",
+ "split": "fresh",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "formal",
+ "request": "현재 대출 중인 도서의 반납 기한을 알고 싶습니다.",
+ "system": "S1+M",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 1,
+ "turns": 2,
+ "highlights": 1,
+ "wrong_highlights": 1,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 873.3,
+ "turn_ms": [
+  1271.6
+ ],
+ "llm_calls": 3,
+ "llm_errors": 0,
+ "prompt_tokens": 2187,
+ "completion_tokens": 40,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 873.3,
+   "url": "/catalog/item/105",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":20,\"irreversible\":false}",
+      "cached": true
+     }
+    ],
+    "n_elements": 18,
+    "prompt_version": "s1-v3n"
+   },
+   "el": {
+    "role": "tab",
+    "name": "Availability"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "tab",
+    "name": "Availability",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 1252.0,
+   "url": "/catalog/item/105",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":20,\"irreversible\":false}",
+      "cached": true
+     },
+     {
+      "text": "{\"action\":\"done\"}",
+      "cached": true
+     }
+    ],
+    "n_elements": 18,
+    "prompt_version": "s1-v3n"
+   }
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/catalog/item/105"
+  ]
+ ],
+ "wall_s": 0.27
+}

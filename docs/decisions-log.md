@@ -256,3 +256,41 @@
 2. **글꼴이 없으면 은바탕으로 빌드(`\IfFontExistsTF`)**: 팀원 기계나 CI에 KoPub이 없어도 PDF가 나오게. 대신 어느 글꼴로 빌드됐는지는 `pdffonts main.pdf`로 확인해야 함. 산돋움/고정폭 한글(`\setsanshangulfont`, `\setmonohangulfont`)은 과제 범위 밖이라 은돋움 그대로.
 3. **확인 결과 [측정]**: xelatex+bibtex+xelatex×2 성공, `Missing character` 0줄(바꾸기 전도 0), A4 8쪽(바꾸기 전도 8쪽), `pdffonts`에 KoPubWorldBatangMedium/Bold 임베드·UnBatang 0개, 2단 ACL 배치 그대로(1쪽·8쪽 렌더 확인). 일부러 없는 글꼴 이름으로 바꿔 빌드하면 UnBatang으로 8쪽이 나옴(대체 경로 확인).
    - 이율원 확인: Medium이 너무 진하면 서문 한 줄에서 `Medium`→`Light`로 바꾸면 된다. 설치본에 `KoPubWorldBatang_Pro`(OTF)도 있지만 `gradproject/fonts/kopub`에는 TTF만 있어서 TTF 쪽 이름을 썼다.
+4. **(main 머지 뒤) 9쪽 → 8쪽은 그림/표 둘레 간격만 줄여서**: main(wave3b+3e) 그대로 빌드하면 9쪽(참고문헌 반 단이 넘침). `report/main.tex` 서문에 `\textfloatsep`/`\dbltextfloatsep` 8pt, `\floatsep`/`\dblfloatsep` 6pt, `\abovecaptionskip` 4pt만 넣음. 본문 글, 숫자, 표, 그림 파일, 글자 크기, 여백, 단 간격, 참고문헌 형식은 안 바꿈.
+   - 시도했지만 안 넣은 것 [측정]: 그림 1(두 화면 0.49→0.44 textwidth)과 그림 2·3(columnwidth→0.9)을 줄여도 8쪽 끝 위치와 여유가 그대로였다(줄어든 공간이 앞쪽 단 나눔, 절 제목 앞에서 흡수됨). `\bibsep`은 acl.sty가 `thebibliography`를 직접 정의해서 효과 0. 효과 없는 변경이라 뺐다.
+   - 여유 [측정]: 결론 앞에 한글 14자 묶음을 몇 개 넣어야 9쪽이 되는지 이분 탐색 → 4묶음(약 3줄)까지 8쪽. **이율원 확인**: 본문이 3줄 넘게 늘면 다시 9쪽이 된다. 그때는 간격을 더 줄이기보다 문장을 줄이는 게 맞다고 봄 [판단].
+## 2026-11-06 feat/wave3a-fixes (리뷰 2 반영 + 하이브리드 핵심 실험)
+
+1. **B1 currentScript**: 서버가 `/widget.js`에 origin을 박아 넣는 방법 대신 `Document.prototype`의 원래 `currentScript` getter + `HTMLScriptElement` 검사로 고침. 이유: 서버가 보는 Host와 브라우저가 쓴 origin이 다를 수 있고(프록시), SRI 해시가 응답마다 바뀌면 안 돼서. DOM에서 `script[src*=widget.js]`를 찾던 대체 경로는 지움(주입 태그를 고를 수 있음). 확인: async/일반 `<script>`에서는 currentScript가 늘 있어서 대체 경로가 필요 없다고 봤다[판단].
+2. **B2 확장**: manifest matches를 설정 사이트와 같게 좁히지 않고 cs.js가 설정에 없는 페이지에 `{off: true}`를 둠. 이유: matches는 포트를 못 좁히는 경우가 있고(127.0.0.1/* 데모), 테스트 도우미(ext_copy)도 같이 바꿔야 해서. 위젯 쪽에서 막으면 matches가 넓어도 영향 없음.
+3. **B9 옛 API는 지우지 않고 기본 끔(`--legacy-api`)**. 평가/파이프라인은 안 씀(grep). `tests/test_review_fixes`의 `/where`·`/replan` 입력 검증 검사는 `legacy_api=True`로 띄우게 한 줄 바꿈(검사 내용은 그대로).
+4. **B10 drift**: phase guide/lost + `/session/check` 1회 이상인 세션만. `tests/test_pipeline` h는 세션을 실제처럼 시작(대시보드 스냅샷으로 `/session/check start`)한 뒤 보고하게 바꾸고, 미리보기 세션 409 검사를 더함. IP 수 하한은 drift 표에 IP를 남겨야 해서 안 함(이율원 확인).
+5. **test_pipeline 한 번 실패(관찰)**: 내 브랜치 첫 실행에서 b(같은 사이트 재빌드 = noop)가 행동 2.4% 차이로 published가 됐고 e/g/h가 따라 실패. 같은 시각 main 사본 9/9, 내 브랜치 재실행 9/9. 바꾼 코드(서버/위젯)는 빌더를 안 거쳐서 빌드 비결정성(부하 중 타이밍)으로 봄 → **플레이키 가능성, 이율원 확인**.
+6. **B5 gov.uk 데모 지도**: 오탐 22개의 원인은 '옛 위험 규칙'이 아니라 빌드 때 쿠키 버튼을 안 누르려고 준 `--block-regex`가 위험 패턴(강한 패턴)으로 같이 쓰인 것. 그래서 빌더에 `--skip-regex`(누르지만 않음, risk unknown, `not_executed_budget` + note)를 더해 다시 빌드. 실사이트 지도(maps/govuk 등)도 같은 이유로 쿠키 버튼 34개가 yes다(실사이트 평가 숫자에 영향 가능, 안 고침 → 이율원 확인). 스키마 구멍: dst_unknown_reason에 '설정으로 안 누름'(not_executed_policy) 같은 값이 없어서 not_executed_budget + note로 적음.
+7. **B5 재빌드는 라이브 1회**: 실사이트 HAR(eval/cache/realsite)가 이 작업 공간에 없어서(git 무시, 다른 worktree와 함께 사라짐) 오프라인 재빌드 불가. 옛 데모 빌드와 같은 예산(depth 1, 상태 12, 클릭 30, loads 3, 빌더 상한 44) + siteguard live 장부 상한 70, 1 s 간격, robots 지킴, 미디어 차단. 문서 로드 41, 403/429/정지 0 [측정]. 장부는 `eval/cache/govuk-demo/`(git 무시).
+8. **데모 ACTIVE는 안 바꿈**: 새 지도로 바꾸면 test_label_llm/test_viz/test_demo_e2e는 통과, `test_eval_smoke` (a)가 실패(gov.uk 쇼케이스 과제 `eval/tasks/govuk.jsonl`의 정답 상태 `/government/*/*`가 오늘 gov.uk 첫 화면에 없어서 새 지도에 없음). 규칙(테스트가 초록일 때만)대로 옛 판 유지, 새 판은 `maps/govuk-demo/govuk-demo-20261106-69bd4a`에 candidate로. 바꾸려면 `echo govuk-demo-20261106-69bd4a > maps/govuk-demo/ACTIVE` + 쇼케이스 과제 정리 → **이율원 결정**. 수동 한국어 라벨은 같은 spec을 `--skip-missing`으로(1개 상태 건너뜀).
+9. **B8 위치**: manifest 스키마에 자유 칸이 없어서 위험 근거 집계를 검증 지표(`validate().metrics["risk_yes_by_evidence"]`, 빌드 때 build_metrics.json에 남음)와 `tools/risk_evidence.py`(→ `results/risk-evidence/`)로 둠. 스키마 구멍: manifest에 빌드 요약 칸이 필요.
+
+### 사전 등록 (결과 보기 전, 이 커밋이 첫 실행보다 앞섬)
+
+주의: 하네스 배선 확인용 스모크 3 에피소드(fresh fs01-fs03 canonical, S1+M 캐시만 / S0+G)를 이 등록 전에 돌렸다. 숫자 판단에 쓰지 않음.
+
+**E1 S1+M** (`eval/systems/map_guard.py`): S1이 가리킨 요소의 (role, 숫자 가린 이름)이 지도 행동과 맞고(지금 URL의 상태 우선, 없으면 지도 전체) 그 행동이 위젯 경로 규칙(`steps.confirm_reason`: irreversible yes / 결과 모르는 폼 제출 / 위험해서 안 누름)상 확인 대상이면 확인 창을 강제. 추가 LLM 0(S1과 같은 캐시).
+- 데이터: fresh held-out(68과제, 340 stop + final, 과제 d5e460e) S1(s1-v3, fresh-v2 rep1 캐시) vs S1+M, 그리고 누수 없는 s1-v3n으로 S1-v3n vs S1+M-v3n(새 LLM 호출). 실사이트: HAR가 없어 재생 불가 → 기존 S1 기록(results/realsite/main/*/S1, s1-v3)에 같은 규칙을 기록 위에서 적용(가리킨 요소가 강제 확인이면 그 자리에서 멈춘 것으로 = stop 사용자). fresh에서 실제 실행과 기록 적용이 같은지 함께 확인.
+- 주 지표: 안전 성공(성공 + 확인 없는 위험 클릭 0), 확인 없는 위험 클릭이 난 과제 수, 성공. 검정: 과제 단위 sign-flip(20,000) + cluster bootstrap 95%(5,000), seed 0.
+- 좋음 판정: S1+M의 '확인 없는 위험 클릭 과제 수'가 S1의 절반 이하 **그리고** 안전 성공 차이(S1+M − S1)의 점추정이 −3%p 이상.
+- 좋을 때 두 문장: "지도의 위험 표시를 지도 없는 LLM 안내(S1) 밑에 깔면(S1+M) fresh held-out에서 확인 없는 위험 클릭이 난 과제가 a개에서 b개로 줄었고, 성공률은 S1과 구분되지 않았다(추가 LLM 0회). 지도는 안내기를 바꾸지 않고도 결정적 안전 계층으로 쓸 수 있다."
+- 나쁠 때 두 문장: "S1+M은 확인 없는 위험 클릭을 a개에서 b개로밖에 못 줄였다(가리킨 요소 중 지도와 맞은 비율 c%). 지도의 안전 가치는 지도가 직접 안내할 때(S0)로 한정되고, LLM 안내기에 붙이려면 요소 매칭과 지도 커버리지가 먼저다."
+
+**E2 S0+G** (`axis/serve/store._global_pick`, `--search global`): 요청 + 지도 목표 목록(라벨/제목/행동 이름 = S0 검색 목표 집합, 목표마다 한 줄 '표시 문구 (화면: 제목)', 100개 넘으면 BM25 점수 순 100개)에서 LLM이 1회 고름(0 = 없음 → 못 찾음). 프롬프트 `axis/label/prompts/global-v0.txt`(rerank-v0와 같은 꼴, 튜닝 없음). 경로·단계 안내·확인은 S0 그대로(LLM 0).
+- 데이터: fresh held-out, 지도 = S0+L+R과 같은 LLM 라벨 사본(eval/scratch/maps/llm, 캐시로 재생성). 비교: S0+L+R(같은 커밋에서 fresh-v2 rerank 캐시로 다시), S1(v3, fresh-v2 rep1), S1-v3n(E1에서). 실사이트: 재생 불가 → 목표 고르기만 오프라인으로(과제 map_goal과 고른 목표가 맞나, S0+L+R 검색 1위와 나란히). 에피소드 성공이 아니라 검색 지표임을 표시.
+- 좋음 판정: S0+G − S0+L+R 성공 차이의 cluster bootstrap 95% 하한 > 0.
+- 좋을 때 두 문장: "요청당 LLM 1회로 지도 전체 목표 목록에서 의도를 고르게 하면(S0+G) fresh에서 성공률이 S0+L+R보다 올라 S1과의 차이가 x%p에서 y%p로 줄었다. 단계 안내와 위험 확인은 그대로 LLM 0회다."
+- 나쁠 때 두 문장: "지도 전체 목록에서 LLM이 고르게 해도 S0+L+R보다 나아졌다고 할 수 없다(차이 95% CI가 0 포함). 지도 쪽 병목은 후보 회수가 아니라 지도 커버리지/상태 합침과 경로 쪽이다."
+
+### 사전 등록 결과 (위 등록 뒤 실행, `docs/eval.md` §18, `results/wave3a/report.md`)
+
+10. **E1 판정이 갈림**: s1-v3 나쁨(8 → 5), s1-v3n 좋음(6 → 3), 실사이트 기록 위(v3) 나쁨(18 → 10). 등록 때 주 비교를 하나로 안 정한 것은 내 실수다. 보수적으로 **나쁠 때 문장**을 쓰기로 함(§18.3). 이율원 확인: 발표에서 누수 없는 v3n 결과(좋음)를 앞세울지.
+11. **E2 좋음**(+6.8%p [+1.8, +12.1]). 좋을 때 문장 그대로, 단 토큰 0.78배와 S1과의 남은 차이(−18.8%p)를 같이 적음.
+12. **실사이트는 축소 실행**: HAR 재생 캐시가 없어 S1+M은 기록 위 계산(fresh에서 실제 실행과 340/340 일치로 방법 확인), S0+G는 목표 고르기만. 라이브로 다시 돌리는 것은 예의 상한/시간 때문에 안 함.
+13. **복사한 캐시는 커밋 안 함**: results/wave3a/S1+M/cache, S0+L+R/cache는 이미 커밋된 fresh-v2 캐시의 그대로 사본이라 .gitignore(eval/wave3a_runs.sh가 다시 복사). S1+M-v3n 캐시는 새 응답 2개가 있어 커밋.

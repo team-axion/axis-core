@@ -63,7 +63,7 @@ python tools/make_numbers.py && python tools/render_numbers.py && python -m test
 - 있음(2026-11-06): LLM 라벨러(바꿔 말하기 top1 0.45, 휴리스틱 0.11, 손 라벨 0.76), 선택 LLM rerank(+0.11, 약 0.2-0.3초). 서버 기본은 LLM 0회 그대로(`docs/labeler.md`)
 - 있음(2026-11-06): 서버 쪽 안내 세션(되돌릴 수 없는 단계 확인을 서버가 쥠, 확인 전 locator 안 줌), isTrusted, closed shadow root, 요청 제한, ko/en, 엄격한 CSP 대응. 위협 모델/남은 위험 `docs/security.md`
 - 있음(평가, 2026-11-06): 지도 없는 베이스라인(S1) + 평가 하네스. 픽스처 TEST 175 에피소드에서 S0 50% [42, 57] vs S1 74% [67, 80], S0는 LLM 0회·첫 안내 p50 217 ms, S1은 564 ms (`docs/eval.md`)
-- 있음(평가 2차, 2026-11-06): 지도 쪽 개선 변형 — LLM 라벨 + LLM rerank-reject(S0+L+R) TEST 64% [57, 71] vs S1 75% [69, 81](여전히 짐, LLM 라벨 이득 0), RQ2 노이즈(상태 합치기가 가장 해로움, 낡은 지도는 replay 게이트가 3/3 잡음), 3번 반복 결정성(S0·S0+L+R 0, S1 7 에피소드 뒤집힘), 한국어 UI 판 extra split(S1 위험 클릭 1 → 11). `docs/eval.md` §11-15
+- 있음(평가 2차, 2026-11-06): 지도 쪽 개선 변형 — LLM 라벨 + LLM rerank-reject(S0+L+R) TEST 64% [57, 71] vs S1 75% [69, 81](과제 단위로는 구분 안 됨: −11.4%p [−25.1, +1.7], p = 0.14, 리뷰 2 / `results/wave3a/report.md`. LLM 라벨 이득 0), RQ2 노이즈(상태 합치기가 가장 해로움, 낡은 지도는 replay 게이트가 3/3 잡음), 3번 반복 결정성(S0·S0+L+R 0, S1 7 에피소드 뒤집힘), 한국어 UI 판 extra split(S1 확인 없는 위험 클릭 에피소드 1 → 11, 과제 1 → 4). `docs/eval.md` §11-15
 - 있음(평가 3차, 2026-11-06): 지도 쪽 버그 고침(막대 가림, 결과 모르는 폼 제출 확인, 맴돌기 감지, `/verify` 문턱, 마지막 링크 뒤 안내 끝) + 새 픽스처 2개·새 과제 68개 fresh held-out(결과 전 고정 d5e460e): S0 22% [18, 27], S0+L+R 34% [29, 39], S1 61% [56, 66], 확인 없는 위험 클릭 0 / 0 / 15-16. 순위는 옛 TEST와 같고 차이는 커짐. `docs/eval.md` §16-17, `results/fresh-v2/summary.md`
 - 있음(실사이트, 2026-11-06): 4곳(gov.uk, data.go.kr, 건국대, sauce-demo) 59과제 오프라인 재생 204 에피소드 — S0+L+R 43% vs S1 47%(p = 0.33), 한국어 UI에서는 지도 쪽이 앞섬, 문서 로드 519/800, dmv는 403 정지(`docs/realsite.md`)
 - 없음: 임베딩 검색, 음성 입력

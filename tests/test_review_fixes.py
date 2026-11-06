@@ -99,7 +99,7 @@ def test_bad_snapshot_is_422_not_500():
     from axis.serve.app import create_app
     import tempfile
     port = _free_port()
-    server = uvicorn.Server(uvicorn.Config(create_app(ROOT / "maps", Path(tempfile.mkdtemp()) / "axis.db"),
+    server = uvicorn.Server(uvicorn.Config(create_app(ROOT / "maps", Path(tempfile.mkdtemp()) / "axis.db", legacy_api=True),
                                            host="127.0.0.1", port=port, log_level="warning", proxy_headers=False))
     threading.Thread(target=server.run, daemon=True).start()
     import time

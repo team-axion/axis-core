@@ -25,6 +25,13 @@
 \usepackage{xcolor}
 \usepackage{amsmath}
 
+% 8쪽 맞추기: 그림/표 둘레와 캡션 간격만 줄임(글자 크기, 여백, 단 간격은 ACL 그대로).
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+
 % 초안 표시: [TODO]는 팀이 채울 곳. 주장 태그([판단]/[추론])는 \showtagsfalse로 한 번에 끌 수 있다.
 \newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
 \newif\ifshowtags \showtagstrue
