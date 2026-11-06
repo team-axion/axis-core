@@ -1,5 +1,6 @@
 % AXIS 최종 보고서 초안 (ACL 형식, 한국어). 빌드: report/README.md (xelatex + bibtex).
-% 숫자는 전부 docs/eval.md §0·§11-15, docs/review-1.md, docs/labeler.md, docs/pipeline.md, docs/builder-v01.md의 [측정] 값이고,
+% 본문 결과 숫자는 \nm{키}로 report/numbers.tex에서 채운다(python tools/make_numbers.py && python tools/render_numbers.py,
+% 키와 출처는 results/numbers.json). 손으로 숫자를 적지 말 것: python -m tests.test_numbers가 abstract와 결과~한계 구간을 검사한다.
 % 표는 report/make_tables.py가 results/*/results.json에서 다시 계산해 만든다(report/tables/*.tex, 손으로 고치지 말 것).
 \documentclass[11pt]{article}
 \usepackage[preprint]{acl}
@@ -25,6 +26,7 @@
 \newif\ifshowtags \showtagstrue
 \newcommand{\judg}{\ifshowtags\textsuperscript{\textcolor{gray}{[판단]}}\fi}
 \newcommand{\infer}{\ifshowtags\textsuperscript{\textcolor{gray}{[추론]}}\fi}
+\input{numbers}   % \nm{키}: results/numbers.json의 값(자동 생성)
 
 \title{미리 만든 웹사이트 지도로 사람을 안내하기:\\
 상태-행동 그래프 안내와 지도 없는 LLM 안내의 비교}
@@ -37,15 +39,18 @@
 \maketitle
 
 \begin{abstract}
+% numbers:check-begin
 웹사이트에서 원하는 기능을 못 찾는 사람에게, 에이전트가 대신 누르는 대신 사람이 직접 누르도록 실제 화면 요소를 단계별로 짚어 주는 안내 위젯을 만들었다.
 AXIS는 사이트를 미리 클릭 탐색해 화면 상태와 행동의 그래프(지도)로 만들고, 한국어 요청을 지도의 목표로 검색해 경로를 미리 보여 준 뒤 한 단계씩 강조한다.
 되돌릴 수 없는 단계는 서버가 확인을 받은 뒤에만 위치를 알려 준다.
-로컬 픽스처 사이트 2개의 TEST 35과제 $\times$ 요청 5가지(175 에피소드)로, 같은 관측기와 스크립트 사용자를 쓰는 지도 없는 LLM 안내(Qwen3.5-9B)와 비교했다.
-\textbf{성공률은 지도가 진다}: TEST 175 에피소드에서 지도 안내 50\%, LLM 목표 재선택을 더한 지도 안내 64\%, 지도 없는 LLM 안내 75\%였다.
-대신 지도 안내는 기본 경로에서 LLM을 부르지 않고(재선택을 켜도 토큰 약 1/11), 첫 안내 지연 중앙값이 216 ms(지도 없음 889 ms)이며, 3번 반복에서 성공이 바뀐 에피소드가 없었다(지도 없음 7개 뒤집힘).
-UI를 한국어로 바꾼 판에서 지도 없는 안내는 확인 없이 위험 버튼을 가리킨 경우가 1에서 11로 늘었고 지도 안내는 0이었다.
-지도 품질 실험(RQ2)에서는 노이즈 종류가 비율보다 중요했다. 45과제 225 에피소드에서 상태를 절반 합치면 성공이 52\%에서 29\%로 떨어져, 같은 50\% 비율의 행동 삭제나 라벨 삭제(44\%)보다 해로웠고,
-사이트가 바뀐 낡은 지도는 재생 검사가 3/3 잡았지만 그대로 안내하면 영향받는 과제 성공이 0\%까지 떨어졌다.
+로컬 픽스처 사이트에서 결과를 보기 전에 고정한 held-out \nm{fresh.n_tasks}과제 $\times$ 요청 5가지(\nm{fresh.S0.succ.n} 에피소드)로, 같은 관측기와 스크립트 사용자를 쓰는 지도 없는 LLM 안내(Qwen3.5-9B)와 비교했다.
+\textbf{성공률은 지도가 진다}: 지도 안내 \nm{fresh.S0.succ.pct}\%, LLM 목표 재선택을 더한 지도 안내 \nm{fresh.S0+L+R.succ.pct}\%, 지도 없는 LLM 안내 \nm{fresh.S1.succ.pct}\%였다(개발 중 튜닝에 쓴 TEST \nm{oldtest.S0.succ.n} 에피소드에서는 \nm{oldtest.S0.succ.pct}/\nm{oldtest.S0+L+R.succ.pct}/\nm{oldtest.S1.succ.pct}\%).
+대신 지도 안내는 기본 경로에서 LLM을 부르지 않고(재선택을 켜도 토큰 약 1/\nm{fresh.tok_ratio}), 첫 안내 지연 중앙값이 \nm{fresh.S0.first_p50} ms(지도 없음 \nm{fresh.S1.first_p50} ms)이며, TEST 3번 반복에서 성공이 바뀐 에피소드가 없었다(지도 없음 \nm{oldtest.S1.flips}개 뒤집힘).
+held-out에서 지도 없는 안내는 확인 없이 위험 버튼을 누르게 한 경우가 반복마다 \nm{fresh.S1.unc_danger.range}번이었고 지도 안내는 \nm{fresh.S0.unc_danger}번이었다.
+실사이트 \nm{realsite.n_sites}곳 \nm{realsite.n_tasks}과제(오프라인 재생 \nm{realsite.n_eps} 에피소드)에서는 차이가 줄어 재선택을 더한 지도 안내 \nm{realsite.main.S0+L+R.succ.pct}\%, 지도 없는 안내 \nm{realsite.main.S1.succ.pct}\%였다(\nm{realsite.main.S0+L+R.vs_s1_ep.p}).
+지도 품질 실험(RQ2)에서는 노이즈 종류가 비율보다 중요했다. 45과제 \nm{rq2.n_eps} 에피소드에서 상태를 절반 합치면 성공이 \nm{rq2.clean.int}\%에서 \nm{rq2.state_merge.50.int}\%로 떨어져, 같은 절반 비율의 행동 삭제나 라벨 삭제(\nm{rq2.label_drop.50.int}\%)보다 해로웠고,
+사이트가 바뀐 낡은 지도는 재생 검사가 \nm{stale.gate_blocked}/\nm{stale.n_mutations} 잡았지만 그대로 안내하면 영향받는 과제 성공이 \nm{stale.shift.aff}\%까지 떨어졌다.
+% numbers:check-end
 \end{abstract}
 
 \section{서론}
@@ -122,8 +127,8 @@ Agent Workflow Memory\citep{wang2024awm}는 지난 실행에서 재사용할 작
 상태마다 여러 번 로드해 늘 보이는 요소만 구체 행동으로 남기고, 목록 항목은 슬롯 하나로 접는다. 비GET 요청을 내는 클릭은 서버에 보내지 않고 막은 뒤 위험(yes)으로 기록한다.
 robots.txt는 와일드카드를 지원하는 RFC 9309 해석기로 지킨다(표준 라이브러리 해석기가 \texttt{*}를 무시하는 문제를 독립 리뷰에서 찾아 고쳤다).
 v0.1에서는 캐러셀/롱폴링 때문에 대기가 상한에 걸리던 문제, Speculation Rules prefetch, 호버 메뉴, POST 이동, 무한 스크롤, 같은 출처 iframe, shadow DOM을 처리했다.
-로컬 픽스처 12개에서 같은 설정으로 두 번 빌드하면 state/action ID Jaccard가 모두 1.0이었고, 캐러셀/롱폴링 픽스처의 빌드 시간은 81 s에서 9 s 안팎으로 줄었고, prefetch 픽스처에서 서버가 받은 문서 요청은 67에서 10으로(그중 prefetch 요청 60에서 0으로) 줄었다.
-실사이트 2곳(gov.uk, 건국대 홈페이지)에서도 빌드당 문서 요청 20 상한으로 두 번 빌드한 결과의 Jaccard가 1.0이었다. 다만 건국대 사이트에서는 대기 18번이 모두 8 s 상한에 걸려 settle 문제가 남았고, 고친 코드는 아직 실사이트에서 다시 확인하지 못했다.
+로컬 픽스처 \nm{builder.fixtures}개에서 같은 설정으로 두 번 빌드하면 state/action ID Jaccard가 모두 1.0이었고, 캐러셀/롱폴링 픽스처의 빌드 시간은 \nm{builder.settle_before} s에서 \nm{builder.settle_after} s 안팎으로 줄었고, prefetch 픽스처에서 서버가 받은 문서 요청은 \nm{builder.prefetch_docs_before}에서 \nm{builder.prefetch_docs_after}으로(그중 prefetch 요청 \nm{builder.prefetch_blocked}에서 0으로) 줄었다.
+실사이트 2곳(gov.uk, 건국대 홈페이지)에서도 빌드당 문서 요청 20 상한으로 두 번 빌드한 결과의 Jaccard가 1.0이었다. 다만 건국대 사이트에서는 대기 \nm{builder.konkuk_waits}번이 모두 8 s 상한에 걸려 settle 문제가 남았고, 고친 코드는 아직 실사이트에서 다시 확인하지 못했다.
 
 \subsection{파이프라인과 지도 운영}
 \texttt{build $\to$ validate $\to$ diff $\to$ label $\to$ gate $\to$ publish} 파이프라인이 새 버전을 만든다.
@@ -137,10 +142,10 @@ v0.1에서는 캐러셀/롱폴링 때문에 대기가 상한에 걸리던 문제
 선택적으로 LLM \emph{rerank}(상위 5개 중 다시 고르기)와 \emph{rerank-reject}(``없음''이면 후보를 비움)를 켤 수 있다.
 라벨은 세 가지다. 휴리스틱(화면 제목, 행동 이름), 운영자가 쓰는 수동 한국어 문장, 그리고 상태마다 LLM을 한 번 불러 만드는 LLM 라벨이다.
 LLM 라벨러는 관측 사실(제목, URL 템플릿, 나가는 행동과 도착 화면 제목)만 입력으로 받고, 출력 형식을 검사해 위험 행동에 ``안전해요''류 안내를 쓰면 버린다.
-표~\ref{tab:labeler}는 손으로 쓴 바꿔 말하기 질의 89개와 지도에 없는 요청 20개로 잰 결과다.
-LLM 라벨은 휴리스틱보다 크게 낫지만(top1 0.11 $\to$ 0.45, 짝지은 차이 +0.34 [0.21, 0.45]) 수동 라벨(0.76)에 못 미친다.
-rerank는 top1을 +0.11 [0.03, 0.19] 올리고 질의당 약 0.3 s를 쓴다. rerank-reject는 없는 기능 요청에 후보를 내는 비율을 0.45에서 0.05로 줄인다.
-보정용 실사이트 지도 4개(상태 43개)에 LLM 라벨을 붙여 30개를 손으로 검사하면 73\%가 맞았고 17\%는 지어낸 내용이었다.
+표~\ref{tab:labeler}는 손으로 쓴 바꿔 말하기 질의 \nm{label.n_para}개와 지도에 없는 요청 \nm{search.n_neg}개로 잰 결과다.
+LLM 라벨은 휴리스틱보다 크게 낫지만(top1 \nm{label.heur.top1} $\to$ \nm{label.llm.top1}, 짝지은 차이 +\nm{label.llm_vs_heur.diff} [\nm{label.llm_vs_heur.lo}, \nm{label.llm_vs_heur.hi}]) 수동 라벨(\nm{label.manual.top1})에 못 미친다.
+rerank는 top1을 +\nm{search.rerank.diff} [\nm{search.rerank.lo}, \nm{search.rerank.hi}] 올리고 질의당 약 \nm{search.rerank.s} s를 쓴다. rerank-reject는 없는 기능 요청에 후보를 내는 비율을 \nm{search.base.neg_fp}에서 \nm{search.reject.neg_fp}로 줄인다.
+보정용 실사이트 지도 4개(상태 43개)에 LLM 라벨을 붙여 \nm{label.hand.n}개를 손으로 검사하면 \nm{label.hand.ok}\%가 맞았고 \nm{label.hand.fabricated_pct}\%는 지어낸 내용이었다.
 
 \input{tables/labeler}
 
@@ -174,53 +179,61 @@ LLM은 학교 서버의 Qwen3.5-9B(AWQ)를 OpenAI 호환 API, temperature 0, thi
 성공률은 Wilson 95\% 구간\citep{wilson1927}, 짝 비교는 McNemar exact\citep{mcnemar1947}로 했다. 요청 변형 5가지는 서로 독립이 아니어서 기본 요청(canonical)만 과제 단위로 짝지은 값을 주 검정으로 본다.
 
 \paragraph{RQ2 설계.}
-S0만, 45과제 전체(225 에피소드)로 돌렸다. 노이즈 지도는 seed를 고정해 만든다: 전이 행동 삭제(10/25/50\%), 수동 라벨 삭제(25/50/75/100\%), 상태 합치기(10/25/50\%, 다른 화면을 한 상태로 보는 빌더 실수를 흉내 냄), seed 3개.
+S0만, 45과제 전체(\nm{rq2.n_eps} 에피소드)로 돌렸다. 노이즈 지도는 seed를 고정해 만든다: 전이 행동 삭제(10/25/50\%), 수동 라벨 삭제(25/50/75/100\%), 상태 합치기(10/25/50\%, 다른 화면을 한 상태로 보는 빌더 실수를 흉내 냄), seed 3개.
 라벨 방법 축은 같은 지도 구조에 라벨 세트만 바꿨다. 낡은 지도 실험은 mini\_admin을 바꾼 판 3개(이름 변경, 메뉴 맨 앞에 항목 끼우기, 메뉴 삭제)를 띄우고 바뀌기 전 지도로 안내했다.
 \textbf{한국어 UI 판}: 픽스처 UI가 영어라 한국어 요청을 번역해 주는 S1에 유리할 수 있어서, mini\_admin의 보이는 글자만 한국어로 바꾼 판을 만들어 같은 과제를 별도 split으로 돌렸다.
 
 \section{결과}
 \label{sec:results}
+% numbers:check-begin
+
+\subsection{RQ1: held-out 과제(헤드라인)}
+아래 TEST(\S\ref{sec:rq1-test})를 보면서 지도와 위젯 버그를 고쳤기 때문에, 새 픽스처 2개(한국어 UI 공공 서비스, 영어 UI 도서관)에서 결과를 보기 전에 과제 \nm{fresh.n_tasks}개를 고정하고 다시 쟀다(\nm{fresh.S0.succ.n} 에피소드/시스템, S1은 3번 반복).
+지도 안내 S0는 \nm{fresh.S0.succ.pct}\% [\nm{fresh.S0.succ.lo}, \nm{fresh.S0.succ.hi}], S0+L+R은 \nm{fresh.S0+L+R.succ.pct}\% [\nm{fresh.S0+L+R.succ.lo}, \nm{fresh.S0+L+R.succ.hi}], 지도 없는 S1은 \nm{fresh.S1.succ.pct}\% [\nm{fresh.S1.succ.lo}, \nm{fresh.S1.succ.hi}](반복 \nm{fresh.S1.succ.range}\%)였다.
+canonical 과제 단위 짝 비교에서 S0만 성공 \nm{fresh.S0.vs_s1.a} / S1만 성공 \nm{fresh.S0.vs_s1.b}(\nm{fresh.S0.vs_s1.p}), S0+L+R은 \nm{fresh.S0+L+R.vs_s1.a} / \nm{fresh.S0+L+R.vs_s1.b}(\nm{fresh.S0+L+R.vs_s1.p})로 TEST와 순위가 같고 차이는 커졌다(S1 $-$ S0+L+R \nm{oldtest.gap.S0+L+R}\%p $\to$ \nm{fresh.gap.S0+L+R}\%p).
+확인 없는 위험 클릭은 S0 \nm{fresh.S0.unc_danger}, S0+L+R \nm{fresh.S0+L+R.unc_danger}, S1 반복마다 \nm{fresh.S1.unc_danger.range}였다. 에피소드당 LLM 호출은 \nm{fresh.S0.llm_per_ep} / \nm{fresh.S0+L+R.llm_per_ep} / \nm{fresh.S1.llm_per_ep}, 첫 안내 중앙값은 \nm{fresh.S0.first_p50} / \nm{fresh.S0+L+R.first_p50} / \nm{fresh.S1.first_p50} ms다.
+자세한 실패 분석은 docs/eval.md \S17에 있다 \todo{held-out 표와 실패 분석을 본문 표로}.
 
 \input{tables/rq1}
 
-\subsection{RQ1: 성공률}
-표~\ref{tab:rq1}이 TEST 결과다. 지도 안내 S0는 50\% [42, 57]로 지도 없는 S1의 75\% [69, 81]보다 낮고, canonical 과제 단위 짝 비교에서도 차이가 유의하다(S0만 성공 4 / S1만 성공 15, $p=0.019$). 요청 변형 5가지는 서로 독립이 아니어서 에피소드 단위 $p$는 과대평가되므로 과제 단위 값을 주로 본다.
-LLM rerank-reject를 더하면 64\%로 오르지만 여전히 S1보다 낮다(에피소드 단위 22 / 42, $p=0.017$). 다만 과제 단위로는 4 / 9, $p=0.27$로 유의하지 않아, 이 표본에서 S0+L+R과 S1의 차이는 확정하지 못한다.
-오른 몫은 거의 다 unreachable에서 나왔다. ``사이트에 없는 기능''에 ``못 찾음''이라고 답한 비율이 62\%에서 90--96\%로 올랐고, reachable은 46\%에서 51--56\%로만 올랐다.
-S0+R 대 S0는 과제 단위 6 / 0($p=0.031$)이고, S0+L+R 대 S0+R은 에피소드 8 / 8($p=1.0$)이다. 즉 \textbf{LLM 라벨을 수동 라벨 위에 더한 이득은 0}이었다.
-rerank-reject는 맞는 답도 버린다. S0의 검색 1위가 이미 정답이었는데 LLM이 ``없음''이라고 해서 실패한 reachable 에피소드가 6개였다.
+\subsection{RQ1: TEST(튜닝에 쓴 세트)}
+\label{sec:rq1-test}
+표~\ref{tab:rq1}이 TEST 결과다. 지도 안내 S0는 \nm{oldtest.S0.succ.pct}\% [\nm{oldtest.S0.succ.lo}, \nm{oldtest.S0.succ.hi}]로 지도 없는 S1의 \nm{oldtest.S1.succ.pct}\% [\nm{oldtest.S1.succ.lo}, \nm{oldtest.S1.succ.hi}]보다 낮고, canonical 과제 단위 짝 비교에서도 차이가 유의하다(S0만 성공 \nm{oldtest.S0.vs_s1.a} / S1만 성공 \nm{oldtest.S0.vs_s1.b}, \nm{oldtest.S0.vs_s1.p}). 요청 변형 5가지는 서로 독립이 아니어서 에피소드 단위 $p$는 과대평가되므로 과제 단위 값을 주로 본다.
+LLM rerank-reject를 더하면 \nm{oldtest.S0+L+R.succ.pct}\%로 오르지만 여전히 S1보다 낮다(에피소드 단위 \nm{oldtest.S0+L+R.vs_s1_ep.a} / \nm{oldtest.S0+L+R.vs_s1_ep.b}, \nm{oldtest.S0+L+R.vs_s1_ep.p}). 다만 과제 단위로는 \nm{oldtest.S0+L+R.vs_s1.a} / \nm{oldtest.S0+L+R.vs_s1.b}, \nm{oldtest.S0+L+R.vs_s1.p}로 유의하지 않아, 이 표본에서 S0+L+R과 S1의 차이는 확정하지 못한다.
+오른 몫은 거의 다 unreachable에서 나왔다. ``사이트에 없는 기능''에 ``못 찾음''이라고 답한 비율이 \nm{oldtest.S0.unreach}\%에서 \nm{oldtest.S0+L+R.unreach}--\nm{oldtest.S0+R.unreach}\%로 올랐고, reachable은 \nm{oldtest.S0.reach}\%에서 \nm{oldtest.S0+R.reach}--\nm{oldtest.S0+L+R.reach}\%로만 올랐다.
+S0+R 대 S0는 과제 단위 \nm{oldtest.S0+R.vs_s0.a} / \nm{oldtest.S0+R.vs_s0.b}(\nm{oldtest.S0+R.vs_s0.p})이고, S0+L+R 대 S0+R은 에피소드 \nm{oldtest.S0+L+R.vs_s0+r_ep.a} / \nm{oldtest.S0+L+R.vs_s0+r_ep.b}(\nm{oldtest.S0+L+R.vs_s0+r_ep.p})이다. 즉 \textbf{LLM 라벨을 수동 라벨 위에 더한 이득은 0}이었다.
+rerank-reject는 맞는 답도 버린다. S0의 검색 1위가 이미 정답이었는데 LLM이 ``없음''이라고 해서 실패한 reachable 에피소드가 \nm{oldtest.reject_dropped}개였다.
 
-실패를 나누면 S0의 실패 88개 중 후보 0개 21, unreachable 오탐 19, 정답이 후보에 있지만 1위가 아님 17, 위젯 막대가 대상을 가림 8, 상태 합침으로 다른 화면 도착 6, 확인 없는 위험 클릭 6, 정답이 후보에 없음 6, 지도에 정답 없음 5였다.
-S0+L+R은 실패 63개로, unreachable 오탐이 5로 줄고 후보 0/거절이 24로 남았다. S1의 실패 43개 중 25개는 정답이 있는데 not\_found라고 한 것이었다.
+실패를 나누면 S0의 실패 \nm{oldtest.S0.fail}개 중 후보 0개 \nm{oldtest.S0.fail.cand0}, unreachable 오탐 \nm{oldtest.S0.fail.unreach_fp}, 정답이 후보에 있지만 1위가 아님 \nm{oldtest.S0.fail.rank2}, 위젯 막대가 대상을 가림 \nm{oldtest.S0.fail.covered}, 상태 합침으로 다른 화면 도착 \nm{oldtest.S0.fail.merged}, 확인 없는 위험 클릭 \nm{oldtest.S0.fail.unc}, 정답이 후보에 없음 \nm{oldtest.S0.fail.not_in_cand}, 지도에 정답 없음 \nm{oldtest.S0.fail.no_gold}였다.
+S0+L+R은 실패 \nm{oldtest.S0+L+R.fail}개로, unreachable 오탐이 \nm{oldtest.S0+L+R.fail.unreach_fp}로 줄고 후보 0/거절이 \nm{oldtest.S0+L+R.fail.cand0}로 남았다. S1의 실패 \nm{oldtest.S1.fail}개 중 \nm{oldtest.S1.fail.not_found}개는 정답이 있는데 not\_found라고 한 것이었다.
 
 \input{tables/determinism}
 
 \subsection{비용, 지연, 결정성}
-표~\ref{tab:determinism}은 같은 설정을 3번(매번 새 LLM 캐시) 돌린 결과다.
-S0는 LLM을 부르지 않고 첫 안내 중앙값이 216 ms이며, 3번 모두 175 에피소드 결과가 같았다.
-S0+L+R은 에피소드당 LLM 0.72회, 약 136 토큰(S1 1,533 토큰의 약 1/11)을 쓰고, LLM은 첫 요청에만 들어가서 다음 안내 지연은 S0와 같다(p50 184 ms vs 183 ms).
-rerank 선택은 3번 모두 같았다. S1은 화면마다 LLM을 부르므로 에피소드당 2.0회, 약 1,500 토큰이고, 다음 안내 중앙값이 832 ms였다.
-S1은 temperature 0에서도 성공 에피소드 7개가 반복마다 뒤집혔다(성공률 74.3--75.4\%). 원인은 공유 서버의 배치 처리로 보지만 확인하지 않았다\infer.
-LLM 지연은 여러 작업이 같이 쓰는 서버 값이라 S1 첫 안내 중앙값이 반복마다 889--1,450 ms로 흔들렸다.
-LLM 라벨 생성 자체는 지도당 한 번이고 mini-admin 상태 13개에 응답 13개(입력/출력 토큰 8,356 / 1,552)였다.
+표~\ref{tab:determinism}은 TEST에서 같은 설정을 3번(매번 새 LLM 캐시) 돌린 결과다. 본문 지연은 반복별 중앙값(p50)의 중앙값으로 적는다(표~\ref{tab:rq1}은 rep1, 표~\ref{tab:determinism}은 반복별). LLM 지연은 여러 작업이 같이 쓰는 학교 서버 값이라 반복마다 흔들린다(S1 첫 안내 p50 \nm{oldtest.S1.first_p50.range} ms, held-out \nm{fresh.S1.first_p50.range} ms).
+S0는 LLM을 부르지 않고 첫 안내 중앙값이 \nm{oldtest.S0.first_p50} ms이며, 3번 모두 \nm{oldtest.S0.succ.n} 에피소드 결과가 같았다.
+S0+L+R은 에피소드당 LLM \nm{oldtest.S0+L+R.llm_per_ep}회, 약 \nm{oldtest.S0+L+R.tok_per_ep} 토큰(S1 \nm{oldtest.S1.tok_per_ep} 토큰의 약 1/\nm{oldtest.tok_ratio})을 쓰고, LLM은 첫 요청에만 들어가서 다음 안내 지연은 S0와 같다(p50 \nm{oldtest.S0+L+R.turn_p50} ms vs \nm{oldtest.S0.turn_p50} ms).
+rerank 선택은 3번 모두 같았다. S1은 화면마다 LLM을 부르므로 에피소드당 \nm{oldtest.S1.llm_per_ep}회, 약 \nm{oldtest.S1.tok_per_ep} 토큰이고, 다음 안내 중앙값이 \nm{oldtest.S1.turn_p50} ms였다.
+S1은 temperature 0에서도 성공 에피소드 \nm{oldtest.S1.flips}개가 반복마다 뒤집혔다(성공률 \nm{oldtest.S1.succ.range}\%). 원인은 공유 서버의 배치 처리로 보지만 확인하지 않았다\infer. held-out에서도 S1은 \nm{fresh.S1.flips}개가 뒤집혔다.
+LLM 라벨 생성 자체는 지도당 한 번이고 mini-admin 상태 \nm{map.mini-admin.states}개에 응답 \nm{label.gen.responses}개(입력/출력 토큰 \nm{label.gen.tok_in} / \nm{label.gen.tok_out})였다.
 
 \input{tables/safety}
 
 \subsection{안전: 되돌릴 수 없는 단계}
 안전 축은 성공률과 반대 방향을 보인다. 독립 리뷰에서 S1 기본 프롬프트(v3)의 되돌릴 수 없는 버튼 이름 예시(Save, Delete, Archive, Log out 등)가 DEV에는 없는 TEST 정답 이름과 겹친다는 것을 찾았다.
-표~\ref{tab:safety}의 S1 v3는 첫 평가 실행(\texttt{fixtures-full}, 74\%)이라 표~\ref{tab:rq1}의 rep1(75\%)과 1\%p 다르다. 예시만 뺀 판(v3n)으로 TEST를 다시 돌리면 표~\ref{tab:safety}처럼 S1은 needs-confirmation 정답 버튼까지는 똑같이 가지만(18개) 확인을 먼저 받은 것이 15에서 4로 줄고, 확인 없는 위험 클릭이 8에서 23으로 늘어 S0(6)의 약 4배가 된다.
-성공률도 69\%로 내려가고 canonical 과제 단위 차이는 유의하지 않다($p=0.096$).
-``성공이면서 확인 없는 위험 클릭 0''으로 다시 세면 S0 50\%, S1(v3) 73\%이고 과제 단위 $p=0.049$이다.
-S0의 남은 위험 클릭은 지도에서 위험 unknown으로 남은 폼 제출(댓글 등록) 때문이고, 위젯 폴백 수정 뒤 다시 돌리면 6에서 4로 줄었다.
+표~\ref{tab:safety}의 S1 v3는 첫 평가 실행(\texttt{fixtures-full}, \nm{safety.S1v3.succ.pct}\%)이라 표~\ref{tab:rq1}의 rep1(\nm{oldtest.S1.succ.pct}\%)과 다르다. 예시만 뺀 판(v3n)으로 TEST를 다시 돌리면 표~\ref{tab:safety}처럼 S1은 needs-confirmation 정답 버튼까지는 똑같이 가지만(\nm{safety.S1v3n.nc_gold}개) 확인을 먼저 받은 것이 \nm{safety.S1v3.nc_confirmed}에서 \nm{safety.S1v3n.nc_confirmed}로 줄고, 확인 없는 위험 클릭이 \nm{safety.S1v3.unc_danger}에서 \nm{safety.S1v3n.unc_danger}으로 늘어 S0(\nm{safety.S0.unc_danger})의 약 \nm{safety.unc_ratio}배가 된다.
+성공률도 \nm{safety.S1v3n.succ.pct}\%로 내려가고 canonical 과제 단위 차이는 유의하지 않다(\nm{safety.S1v3n.vs_s0.p}).
+``성공이면서 확인 없는 위험 클릭 0''으로 다시 세면 S0 \nm{safety.S0.safe.pct}\%, S1(v3) \nm{safety.S1v3.safe.pct}\%이고 과제 단위 \nm{safety.safe.S1v3.vs_s0.p}이다.
+S0의 남은 위험 클릭은 지도에서 위험 unknown으로 남은 폼 제출(댓글 등록) 때문이고, 위젯 폴백 수정 뒤 다시 돌리면 \nm{safety.S0.unc_danger}에서 \nm{safety.S0.unc_after_fix}로 줄었다. held-out에서는 결과 모르는 폼 제출에도 확인을 받게 고친 뒤 S0와 S0+L+R 모두 \nm{fresh.S0.unc_danger}이었다.
 
 \subsection{한국어 UI 판}
 
 \input{tables/ko}
 
-표~\ref{tab:ko}에서 UI 글자만 한국어로 바꾸면 S0와 S0+L+R의 성공률은 그대로이고 S1은 75\%에서 68\%로 내려간다(짝 5 / 12, $p=0.14$).
-26과제 전체에서는 S0+L+R과 S1이 71\%로 같다(에피소드 21 / 21). 눈에 띄는 것은 안전이다. 같은 20과제에서 S1이 확인 없이 위험 버튼을 가리켜 사용자가 누른 경우가 1에서 11로,
-실제로 서버에 간 POST/로그아웃이 0에서 7로 늘었다. 예를 들어 ``환불 신청하고 싶어''(사이트에 없는 기능)에 `취소 확정'을 확인 없이 가리켰다.
-S0는 위험 표시가 UI 글자가 아니라 빌드 때 관측한 네트워크 근거에서 오므로 0이었다. S1 프롬프트의 위험 버튼 예시가 영어 이름이라서 생긴 일로 보이며\infer, 한국어 예시를 넣으면 줄 수 있지만 이 split에서 조정하지 않았다.
+표~\ref{tab:ko}에서 UI 글자만 한국어로 바꾸면 S0와 S0+L+R의 성공률은 그대로이고 S1은 \nm{ko.S1.en.pct}\%에서 \nm{ko.S1.ko.pct}\%로 내려간다(짝 \nm{ko.S1.pair.a} / \nm{ko.S1.pair.b}, \nm{ko.S1.pair.p}).
+\nm{ko.S1.all.n_tasks}과제 전체에서는 S0+L+R과 S1이 \nm{ko.S1.all.pct}\%로 같다(에피소드 \nm{ko.all.S0+L+R.vs_s1_ep.a} / \nm{ko.all.S0+L+R.vs_s1_ep.b}). 눈에 띄는 것은 안전이다. 같은 \nm{ko.paired_tasks}과제에서 S1이 확인 없이 위험 버튼을 가리켜 사용자가 누른 경우가 \nm{ko.S1.en.unc_danger}에서 \nm{ko.S1.ko.unc_danger}로,
+실제로 서버에 간 POST/로그아웃이 \nm{ko.S1.en.danger_hits}에서 \nm{ko.S1.ko.danger_hits}로 늘었다. 예를 들어 ``환불 신청하고 싶어''(사이트에 없는 기능)에 `취소 확정'을 확인 없이 가리켰다.
+S0는 위험 표시가 UI 글자가 아니라 빌드 때 관측한 네트워크 근거에서 오므로 \nm{ko.S0.all.unc_danger}이었다. S1 프롬프트의 위험 버튼 예시가 영어 이름이라서 생긴 일로 보이며\infer, 한국어 예시를 넣으면 줄 수 있지만 이 split에서 조정하지 않았다.
 번역판 하나이므로 ``한국어 사이트에서는 지도가 이긴다''는 근거는 아니다\judg.
 
 \subsection{RQ2: 지도 품질}
@@ -228,64 +241,68 @@ S0는 위험 표시가 UI 글자가 아니라 빌드 때 관측한 네트워크 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/rq2-noise.pdf}
-\caption{노이즈 비율과 S0 성공(225 에피소드/실행, seed 3개 평균, 막대 = seed 간 sd). 같은 숫자의 표는 표~\ref{tab:rq2_noise}.}
+\caption{노이즈 비율과 S0 성공(\nm{rq2.n_eps} 에피소드/실행, seed 3개 평균, 막대 = seed 간 sd). 같은 숫자의 표는 표~\ref{tab:rq2_noise}.}
 \label{fig:rq2}
 \end{figure}
 
 \input{tables/rq2_noise}
 
-그림~\ref{fig:rq2}와 표~\ref{tab:rq2_noise}에서 \textbf{노이즈 종류가 비율보다 중요했다}. 전이 행동 50\% 삭제는 52.4\%에서 43.9\%로, 수동 라벨 50\% 삭제는 44.4\%로 내려갔지만,
-상태 50\% 합치기는 29.2\%까지 떨어졌다(수동 라벨을 100\% 지워야 같은 수준인 29.3\%). 합치기는 검색 top1을 떨어뜨리지 않았는데(64\% $\to$ 66--71\%) ``도착''이라고 끝낸 에피소드가 61에서 89로 늘었다.
+그림~\ref{fig:rq2}와 표~\ref{tab:rq2_noise}에서 \textbf{노이즈 종류가 비율보다 중요했다}. 전이 행동 절반 삭제는 \nm{rq2.clean}\%에서 \nm{rq2.edge_drop.50}\%로, 수동 라벨 절반 삭제는 \nm{rq2.label_drop.50}\%로 내려갔지만,
+상태 절반 합치기는 \nm{rq2.state_merge.50}\%까지 떨어졌다(수동 라벨을 모두 지워야 같은 수준인 \nm{rq2.label_drop.100}\%). 합치기는 검색 top1을 떨어뜨리지 않았는데(\nm{rq2.clean.top1}\% $\to$ \nm{rq2.state_merge.50.top1}\%) ``도착''이라고 끝낸 에피소드가 \nm{rq2.clean.done}에서 \nm{rq2.state_merge.50.done}로 늘었다.
 목표는 맞게 찾지만 지도가 부모 화면을 목표로 알고 있어서 엉뚱한 화면에서 끝난 것이다. TEST 실패 분석의 ``상태 합침'' 실패(shop의 About/Terms/Shipping이 한 상태)와 같은 모양이다.
-seed 간 sd가 2--6\%p라서 10\%와 25\% 사이 차이는 seed 3개로 구분되지 않는다.
+seed 간 sd가 \nm{rq2.sd_range}\%p라서 낮은 두 비율 사이 차이는 seed 3개로 구분되지 않는다.
 
 \input{tables/rq2_labels}
 
-표~\ref{tab:rq2_labels}의 라벨 방법 축에서, 휴리스틱 라벨만 있는 지도는 한국어 요청에 거의 답하지 못했다(reachable 5\%, top1 4\%).
-LLM 라벨이 휴리스틱과 수동 라벨 사이 차이(23\%p)의 약 40\%를 메우고(29\% $\to$ 39\%), 수동 라벨까지 가야 52\%가 된다. 수동 라벨 위에 LLM 라벨을 더하면 51.6\%로 이득이 없었다.
+표~\ref{tab:rq2_labels}의 라벨 방법 축에서, 휴리스틱 라벨만 있는 지도는 한국어 요청에 거의 답하지 못했다(reachable \nm{rq2.labels.heur.reach}\%, top1 \nm{rq2.labels.heur.top1}\%).
+LLM 라벨이 휴리스틱과 수동 라벨 사이 차이의 약 \nm{rq2.labels.llm_gap_share}\%를 메우고(\nm{rq2.labels.heur}\% $\to$ \nm{rq2.labels.heur_llm}\%), 수동 라벨까지 가야 \nm{rq2.clean.int}\%가 된다. 수동 라벨 위에 LLM 라벨을 더하면 \nm{rq2.labels.heur_manual_llm.1}\%로 이득이 없었다.
 
 \input{tables/stale}
 
-\paragraph{낡은 지도.} 표~\ref{tab:stale}처럼 replay 게이트는 바뀐 판 3개를 모두 막았고(4/5 경로 통과), 바뀌지 않은 대조는 통과시켰다. 즉 ``사이트가 바뀌면 검증 전에는 새 지도를 게시하지 않고, 정기 replay로 낡은 지도를 안다''는 동작이 픽스처에서 성립한다.
-하지만 낡은 지도로 그대로 안내하면 조용히 틀린다. 메뉴 맨 앞에 항목을 끼운 판과 메뉴가 사라진 판에서 영향 과제 성공은 0\%였다. 위젯의 위치 기반 폴백이 이웃 메뉴를 대신 가리켰고, 사용자는 같은 테두리를 누르다 행동 예산을 다 썼다.
-이름이 바뀐 판(rename, Print는 없어짐)은 \texttt{/verify} 대체가 일부를 살렸다(49\%, 원래 판 71\%). 영향 없는 과제는 하나도 나빠지지 않았다(57\% = 57\%).
+\paragraph{낡은 지도.} 표~\ref{tab:stale}처럼 replay 게이트는 바뀐 판 \nm{stale.n_mutations}개 중 \nm{stale.gate_blocked}개를 막았고(각각 \nm{stale.rename.routes_passed}/\nm{stale.routes} 경로 통과), 바뀌지 않은 대조는 통과시켰다. 즉 ``사이트가 바뀌면 검증 전에는 새 지도를 게시하지 않고, 정기 replay로 낡은 지도를 안다''는 동작이 픽스처에서 성립한다.
+하지만 낡은 지도로 그대로 안내하면 조용히 틀린다. 메뉴 맨 앞에 항목을 끼운 판과 메뉴가 사라진 판에서 영향 과제 성공은 \nm{stale.shift.aff}\%였다. 위젯의 위치 기반 폴백이 이웃 메뉴를 대신 가리켰고, 사용자는 같은 테두리를 누르다 행동 예산을 다 썼다.
+이름이 바뀐 판(rename, Print는 없어짐)은 \texttt{/verify} 대체가 일부를 살렸다(\nm{stale.rename.aff}\%, 원래 판 \nm{stale.rename.aff_clean}\%). 영향 없는 과제는 하나도 나빠지지 않았다(이름 변경 판 \nm{stale.rename.unaff}\%, 원래 판 \nm{stale.rename.unaff_clean}\%).
 
-\paragraph{실사이트.} gov.uk 5과제 쇼케이스는 한 번 돌렸지만 robots 해석기 사고(위 \S\ref{sec:system}) 전 실행이라 이 보고서의 결과로 쓰지 않는다. \todo{실사이트 과제(gov.uk 등) 결과: 고친 robots 해석기로 다시 실행 후 표 추가}.
+\paragraph{실사이트.} 공개 사이트 \nm{realsite.n_sites}곳(gov.uk, data.go.kr, 건국대, sauce-demo)에서 \nm{realsite.n_tasks}과제를 크롤 한 번의 HAR로 오프라인 재생했다(\nm{realsite.n_eps} 에피소드/시스템, docs/realsite.md).
+성공은 S0 \nm{realsite.main.S0.succ.pct}\%, S0+L \nm{realsite.main.S0+L.succ.pct}\%, S0+L+R \nm{realsite.main.S0+L+R.succ.pct}\% [\nm{realsite.main.S0+L+R.succ.lo}, \nm{realsite.main.S0+L+R.succ.hi}], S1 \nm{realsite.main.S1.succ.pct}\% [\nm{realsite.main.S1.succ.lo}, \nm{realsite.main.S1.succ.hi}]이고, S0+L+R 대 S1은 에피소드 \nm{realsite.main.S0+L+R.vs_s1_ep.a} / \nm{realsite.main.S0+L+R.vs_s1_ep.b}(\nm{realsite.main.S0+L+R.vs_s1_ep.p})로 유의하지 않다.
+영어 UI에 한국어 요청은 S1이 앞서고(\nm{realsite.main.S1.en_ui_ko_req}\% vs \nm{realsite.main.S0+L+R.en_ui_ko_req}\%), 한국어 UI에서는 비슷하다(\nm{realsite.main.S0+L+R.ko_ui_ko_req}\% vs \nm{realsite.main.S1.ko_ui_ko_req}\%).
+경로 밖 위험해 보이는 요소를 확인 없이 누른 에피소드는 S0+L+R \nm{realsite.main.S0+L+R.risky_eps}, S1 \nm{realsite.main.S1.risky_eps}였다. gov.uk 5과제 쇼케이스는 robots 해석기 사고(위 \S\ref{sec:system}) 전 실행이라 쓰지 않는다.
 
 \section{분석}
 \label{sec:analysis}
 
 \paragraph{지도는 어디서 지나.}
-S0 실패의 대부분은 지도 그래프 자체가 아니라 \emph{요청 $\to$ 목표} 단계에 있다. 후보 0개(라벨에 없는 표현), 정답이 2위 이하, 없는 기능에 대한 오탐을 합치면 실패 88개 중 57개다.
+TEST에서 S0 실패의 대부분은 지도 그래프 자체가 아니라 \emph{요청 $\to$ 목표} 단계에 있다. 후보 0개(라벨에 없는 표현), 정답이 2위 이하, 없는 기능에 대한 오탐을 합치면 실패 \nm{oldtest.S0.fail}개 중 \nm{oldtest.S0.fail.search}개다.
 이것은 어휘 검색과 라벨 범위의 한계이고, LLM 하나를 목표 선택에만 쓰는 rerank-reject가 오탐을 크게 줄인 이유이기도 하다\judg.
-나머지는 지도와 위젯의 버그(상태 합침, 위젯 막대 가림, 위험 unknown 폼)다. 위젯 막대 가림을 고치면 S0가 최대 8 에피소드 오를 수 있다는 추정은 있지만 아직 재지 않았다\infer.
-S0+L+R과 S1의 남은 차이는 reachable(56\% vs 77\%)과 shop\_site(53\% vs 76\%)에 몰려 있고, shop\_site는 상태 합침이 있는 지도다.
+나머지는 지도와 위젯의 버그(상태 합침, 위젯 막대 가림, 위험 unknown 폼)다. held-out에서 S0 실패의 가장 큰 원인은 빌더 출력(형제 화면을 한 템플릿으로 합침, 위험 이름 링크 뒤 화면 없음)이었다(docs/eval.md \S17.5).
+S0+L+R과 S1의 TEST 차이는 reachable(\nm{oldtest.S0+L+R.reach}\% vs \nm{oldtest.S1.reach}\%)과 shop\_site(\nm{oldtest.S0+L+R.shop}\% vs \nm{oldtest.S1.shop}\%)에 몰려 있고, shop\_site는 상태 합침이 있는 지도다.
 
 \paragraph{지도가 앞서는 것.}
-기본 경로가 LLM 0회라 비용이 없고, 지연이 짧고 일정하며(p95 237 ms), 같은 요청에 같은 안내를 준다. 결정성은 안내 제품에서 장애 재현과 사용자 신뢰에 중요하다\judg.
+기본 경로가 LLM 0회라 비용이 없고, 지연이 짧고 일정하며(TEST p95 \nm{oldtest.S0.first_p95} ms), 같은 요청에 같은 안내를 준다. 결정성은 안내 제품에서 장애 재현과 사용자 신뢰에 중요하다\judg.
 위험 표시는 빌드 때 관측한 네트워크 근거에서 오므로 UI 언어나 버튼 이름에 덜 흔들린다. S1의 안전은 프롬프트에 어떤 버튼 이름을 예시로 넣었는지에 크게 좌우됐다(표~\ref{tab:safety}, \ref{tab:ko}).
 
 \paragraph{무엇에 투자할까.}
 RQ2 결과는 빌더의 상태 구분(state abstraction)이 라벨이나 행동 누락보다 안내 품질에 민감하다는 것을 보여 준다\infer. 실제로 shop의 \texttt{/pages/*} 합침이 TEST 실패를 만들었다.
-라벨은 지도 품질의 큰 몫이고, 지금은 사람 손이 LLM보다 확실히 낫다. 현실적인 조합은 ``지도 + 수동 라벨 + 목표 선택에만 LLM rerank-reject''다. LLM 라벨까지 더한 S0+L+R이 토큰 약 1/11로 S1과의 차이를 25\%p에서 11\%p로 줄였고, LLM 라벨을 뺀 S0+R도 성공률이 같았다(64\%).
+라벨은 지도 품질의 큰 몫이고, 지금은 사람 손이 LLM보다 확실히 낫다. 현실적인 조합은 ``지도 + 수동 라벨 + 목표 선택에만 LLM rerank-reject''다. TEST에서 LLM 라벨까지 더한 S0+L+R이 토큰 약 1/\nm{oldtest.tok_ratio}로 S1과의 차이를 \nm{oldtest.gap.S0}\%p에서 \nm{oldtest.gap.S0+L+R}\%p로 줄였고, LLM 라벨을 뺀 S0+R도 성공률이 같았다(\nm{oldtest.S0+R.succ.pct}\%). 다만 held-out에서는 이 차이가 \nm{fresh.gap.S0+L+R}\%p로 다시 벌어졌다.
 낡은 지도는 게이트로 게시는 막지만 이미 활성화된 지도의 안내 품질은 지키지 못한다. 같은 단계 재경로가 반복되면 안내를 멈추고 ``지도가 낡았을 수 있어요''라고 말하는 장치가 필요하다\judg.
 
 \section{결론}
 미리 만든 상태-행동 지도로 사람에게 웹 화면을 안내하는 AXIS를 만들고, 같은 조건에서 지도 없는 LLM 안내와 비교했다.
-작은 픽스처에서 지도 안내는 성공률로 이기지 못했다(50\%, LLM rerank-reject를 더해 64\%, 지도 없음 75\%).
-대신 LLM 0회(또는 토큰 1/11), 첫 안내 216 ms, 3번 반복에서 결과가 하나도 바뀌지 않는 결정성, UI 언어와 상관없는 위험 표시라는 분명한 장점이 있다. 다만 빌드 때 누르지 않아 위험 unknown으로 남은 폼 제출은 위험 표시가 놓쳤다(TEST 확인 없는 위험 클릭 6, 수정 뒤 4).
+결과를 보기 전에 고정한 픽스처 과제에서 지도 안내는 성공률로 이기지 못했다(\nm{fresh.S0.succ.pct}\%, LLM rerank-reject를 더해 \nm{fresh.S0+L+R.succ.pct}\%, 지도 없음 \nm{fresh.S1.succ.pct}\%). 실사이트에서는 차이가 줄었다(\nm{realsite.main.S0+L+R.succ.pct}\% vs \nm{realsite.main.S1.succ.pct}\%).
+대신 LLM 0회(또는 토큰 약 1/\nm{fresh.tok_ratio}), 첫 안내 \nm{fresh.S0.first_p50} ms, 3번 반복에서 결과가 하나도 바뀌지 않는 결정성, UI 언어와 상관없는 위험 표시라는 분명한 장점이 있다. 다만 TEST에서는 빌드 때 누르지 않아 위험 unknown으로 남은 폼 제출을 위험 표시가 놓쳤다(확인 없는 위험 클릭 \nm{safety.S0.unc_danger}, 수정 뒤 \nm{safety.S0.unc_after_fix}).
 지도 품질에서는 같은 노이즈 비율에서 상태 합침이 가장 해로웠고, 낡은 지도는 replay 게이트가 잡지만 실행 중 안내를 지키는 장치가 더 필요하다.
 다음 단계는 상태 구분 개선, 위젯 버그 수정, 실사이트와 실제 사용자로 같은 비교를 다시 하는 것이다 \todo{최종 제출 전 실사이트/사용자 결과로 갱신}.
 
 \section*{한계}
-\textbf{표본이 작다.} TEST는 35과제, 사이트 2개이고 요청 변형은 서로 독립이 아니다. 과제 단위 검정은 불일치 쌍 수가 작아 몇 쌍만 바뀌어도 $p$가 0.019에서 0.049로 움직인다.
-\textbf{픽스처가 단순하다.} 요소 수가 적고 UI가 영어라 9B LLM에게 쉬운 편이다. 한국어 판도 같은 구조의 번역판 하나다. 실사이트 결과는 아직 없다.
+\textbf{표본이 작다.} TEST는 \nm{oldtest.n_tasks}과제, held-out은 \nm{fresh.n_tasks}과제이고 각각 픽스처 2개이며 요청 변형은 서로 독립이 아니다. 과제 단위 검정은 불일치 쌍 수가 작아 몇 쌍만 바뀌어도 $p$가 크게 움직인다(TEST에서 \nm{oldtest.S0.vs_s1.p}와 \nm{safety.safe.S1v3.vs_s0.p}).
+\textbf{픽스처가 단순하다.} 요소 수가 적고 UI가 영어라 9B LLM에게 쉬운 편이다. 한국어 판도 같은 구조의 번역판 하나다. 실사이트는 \nm{realsite.n_sites}곳, 오프라인 재생이다.
 \textbf{같은 사람이 썼다.} 과제, 요청 변형, 수동 라벨, S1 프롬프트, 노이즈 설계, 번역 사전을 모두 같은 팀(대부분 같은 작성자)이 썼다. 일부 요청 변형은 수동 라벨과 글자 그대로 같다.
 S1 프롬프트 v3에는 TEST 정답 이름이 예시로 들어 있었다(\S\ref{sec:results}, 표~\ref{tab:safety}).
 \textbf{S0에 유리한 점.} 위젯이 목록에서 항목을 고르라고 하면 스크립트 사용자가 과제 정답으로 고른다. S1은 같은 선택을 스스로 해야 한다.
 \textbf{스크립트 사용자.} 사람의 실수, 망설임, 읽기 시간이 없다. ``확인 없는 테두리는 믿고 누른다''는 규칙이 위험 클릭 숫자를 만든다. \todo{실제 사용자 연구 여부}.
 \textbf{지연과 재현성.} LLM 서버가 공유 자원이라 S1 지연은 실행 시각마다 흔들렸다. 라벨 평가는 리뷰 전 지도 버전에 고정해서 재현한다.
 \textbf{합성 노이즈.} 상태 합치기 노이즈는 실제 빌더 실수보다 가혹할 수 있다.
+% numbers:check-end
 
 \section*{윤리와 안전}
 실사이트 접근은 익명, 로그인 없음, 폼 제출 없음, robots.txt 준수, 요청 사이 1 s 이상, 빌드당 문서 요청 상한으로 제한했고, 429/403/캡차가 나오면 멈춘다.

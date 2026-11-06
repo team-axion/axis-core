@@ -7,6 +7,7 @@
 ```
 cd report
 /Users/neuron.bot/gradproject/AXIS/.venv/bin/python make_tables.py   # results/*.json -> tables/*.tex (LLM 0회, 몇 초)
+(cd .. && python tools/make_numbers.py && python tools/render_numbers.py)   # results/ -> results/numbers.json -> numbers.tex (본문 \nm{키})
 xelatex main && bibtex main && xelatex main && xelatex main          # -> main.pdf
 ```
 
@@ -24,12 +25,13 @@ xelatex main && bibtex main && xelatex main && xelatex main          # -> main.p
 | `main.tex` | 본문. 초록, 서론, 관련 연구, 시스템, 실험 설정, 결과(RQ1, 비용/지연/결정성, 안전, 한국어 UI, RQ2, 낡은 지도), 분석, 결론, 한계, 윤리 |
 | `make_tables.py` | 표 8개를 결과 파일에서 다시 계산(`eval.compare`, `eval.rq2`, `eval.stats` 함수 그대로). 표 숫자는 손으로 안 옮겼다 |
 | `tables/*.tex` | 생성된 표(손으로 고치지 말 것) |
+| `numbers.tex` | 본문 숫자 매크로 `\nm{키}`(`tools/render_numbers.py`가 `results/numbers.json`에서 생성, 손으로 고치지 말 것) |
 | `figures/` | `rq2-noise.pdf`, `mini-admin-route.pdf`(`docs/figures/*.svg`를 `rsvg-convert -f pdf`로 변환), 위젯 화면 `w1-…png`, `w6-…png`(`docs/demo-assets/` 복사) |
 | `refs.bib` | 인용 17개. arXiv 항목은 2026-11-06 arXiv API로 제목/저자 확인. 그 밖(Crawljax, BM25, Wilson, McNemar, WoB)은 잘 알려진 출판 정보 |
 
 ## 숫자 출처 규칙
 
-- 본문 숫자는 `docs/eval.md` §0·§11-15, `docs/review-1.md`, `docs/labeler.md`, `docs/pipeline.md`, `docs/builder-v01.md`의 [측정] 값만 썼다.
+- 본문 결과 숫자는 `\nm{키}`로만 쓴다(2026-11-06 feat/wave3b-numbers). 키와 출처는 `results/numbers.json`, `python -m tests.test_numbers`가 초록과 결과~한계 구간(`% numbers:check-begin/end`)에 손으로 적은 숫자가 있으면 실패한다. 헤드라인은 fresh held-out(`fresh.*`), TEST 절은 `oldtest.*`, 실사이트는 `realsite.*`.
 - gov.uk 쇼케이스(eval.md §6.2)는 robots 해석기 사고 전 실행이라 숫자를 안 썼다(본문 [TODO]).
 - 2026-11-06 숫자 감사(feat/numcheck): 본문/표 숫자를 `docs/*`와 `results/`에 다시 맞춤. 표 8개는 `make_tables.py`로 다시 만들어 바이트 단위로 같았다(안전 표 캡션만 고침). 고친 것은 `docs/decisions-log.md` 2026-11-06 feat/numcheck.
 - 주장 태그: 본문의 작은 회색 [판단]/[추론]은 `\showtagsfalse` 한 줄로 끈다.
