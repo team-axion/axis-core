@@ -312,3 +312,12 @@
    - 실사이트: 재생 불가(HAR 없음, wave 3a와 같은 사정) → 검색 지표만. 후보 0개/1위 오답/도달 불가 후보 수를 S0+L과 비교.
    - 절제(입력, 관점 a-d, 검증)는 held-out과 dev 둘 다 보고하고, 구간이 0을 넘는 것만 "도움/해로움"이라고 쓴다.
 9. **끝에서 끝에 쓰는 검색 설정**은 dev에서 고른다: dev에서 heur+heavy의 base 대비 top1이 가장 높은 LLM 0회 설정이 base보다 짝 차이 하한 > 0이면 그 설정으로 S0+Lh를 한 번 더 돌린다. 아니면 base만.
+
+### labeler-v1 사후 결정 (사전 등록 뒤)
+
+10. **학교 LLM 서버가 내려가서 무거운 라벨 생성은 미실행**(소유자 공지: 수업 과제, 재개 모름). LLM 단계는 `tools/run_labeler_v1_llm_stage.sh` 하나로 묶고(재개 가능, 응답 캐시, 동시 3 이하, 서버 없으면 exit 3) 문서에 '미실행' 표시. 폴링으로 기다리지 않음.
+11. **임베딩 끝에서 끝 첫 실행을 버림**: 작업자 3이 각자 e5-large를 적재/인코딩하는 동안 첫 요청이 하네스 10 s timeout에 걸려 not_found가 188/308개 나왔다(측정 오류, 시스템 성능 아님). 서버 시작 때 warm-up(`create_app`, dense 켤 때만) + onnx 스레드 2 + 작업자 1로 다시 돌림. 버린 실행은 커밋 안 함.
+12. **S0+L+E(가벼운 라벨 + e5 RRF@0.86) fresh 실행은 탐색용**: 규칙 9를 가벼운 라벨에 적용하면 'base'(dev 하한 ≤ 0)라서 채택된 설정이 아니다. held-out 라벨 표에서 유일하게 구간이 0을 넘은 검색 개선이라 끝에서 끝으로도 한 번 봤다. 헤드라인에 쓰지 않는다.
+13. **실패 25개 손 분류는 가벼운 라벨(S0+L) 것으로 먼저**: 무거운 라벨 출력이 없어서. 같은 4분류(label/retrieval/graph/widget)로 무거운 쪽 표본은 스크립트가 빈 표로 만든다.
+14. eval_heavy의 LLM 검색(rerank/global)은 heur+heavy와 heur+llm-v0에만(heur+manual + rerank는 labeler.md §3.4에 있음) — 호출 약 1/3 절약.
+15. `eval.run --search`가 `dense-<모델>@<문턱>`/`hybrid-<모델>@<문턱>`을 받고, LLM 서버 필요 여부는 rerank/rewrite/global일 때만(임베딩은 LLM 아님).

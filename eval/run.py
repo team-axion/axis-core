@@ -78,7 +78,19 @@ def gold_keys_by_task(tasks: list[dict], maps: dict | None = None) -> dict:
 SEARCH = {"base": None, "rerank": {"rerank": True}, "rerank-reject": {"rerank": True, "rerank_reject": True},
           "global": {"global_pick": True},   # global = S0+G: 지도 목표 전체 목록에서 LLM 1회(wave 3a)
           # (labeler-v1) LLM 0회 다필드 BM25 / LLM 1회 rerank-reject에 negative 라벨을 보여 주는 판
-          "mf-sum": {"fields": "mf-sum"}, "rerank-reject-v1": {"rerank": True, "rerank_reject": True, "rerank_prompt": "rerank-v1"}}
+          "mf-sum": {"fields": "mf-sum"}, "mf-req": {"fields": "mf-req"}, "mf-max": {"fields": "mf-max"},
+          "neg": {"neg_reject": True}, "rerank-reject-v1": {"rerank": True, "rerank_reject": True, "rerank_prompt": "rerank-v1"}}
+
+
+def search_name(name: str) -> str:
+    """--search 값 검사. dense/hybrid 이름은 SEARCH에 넣어 둔다(labeler-v1, LLM 0회 임베딩 검색)."""
+    import re
+    m = re.fullmatch(r"(dense|hybrid)-([\w-]+)@([0-9.]+)", name)
+    if m:
+        SEARCH[name] = {"dense": m.group(2), "dense_min": float(m.group(3)), "hybrid": m.group(1) == "hybrid"}
+    if name not in SEARCH:
+        raise argparse.ArgumentTypeError(f"모르는 검색 설정 {name!r}")
+    return name
 
 
 def main(argv=None) -> int:
@@ -95,7 +107,8 @@ def main(argv=None) -> int:
     ap.add_argument("--max-loads", type=int, default=15, help="gov.uk 실제 문서 로드 상한(실행 하나)")
     ap.add_argument("--map", action="append", default=[], metavar="SITE=DIR", help="S0 지도 디렉터리 바꾸기(ACTIVE가 있는 사이트 디렉터리)")
     ap.add_argument("--label-sets", help="S0 서버가 쓸 라벨 세트(쉼표, 기본 전부)")
-    ap.add_argument("--search", default="base", choices=sorted(SEARCH), help="S0 서버 목표 검색(rerank는 LLM 0-1회/요청)")
+    ap.add_argument("--search", default="base", type=search_name,
+                    help=f"S0 서버 목표 검색: {', '.join(sorted(SEARCH))} 또는 (labeler-v1) dense-<모델>@<문턱> / hybrid-<모델>@<문턱>")
     ap.add_argument("--llm-cache", help="LLM 캐시 디렉터리(기본 eval/cache/llm). 반복 실행마다 새 디렉터리 = 캐시 없이 다시 부름")
     ap.add_argument("--mutation", help="mini_admin 대신 바뀐 판(tests.fixtures.mini_admin_variants: rename|drop_orders|shift|faq)")
     ap.add_argument("--tag", default="", help="결과 meta에 남길 변형 이름(예: S0+L+R)")
@@ -130,7 +143,7 @@ def main(argv=None) -> int:
         search["cache_dir"] = str((llm_cache or CACHE.parent) / "rerank")
     env_kw = {"maps": maps or None, "search": search or None, "mutation": a.mutation,
               "label_sets": [x for x in a.label_sets.split(",") if x] if a.label_sets else None}
-    needs_llm = any(s in ("S1", "S1+M", "S2") for s in systems) or bool(search)
+    needs_llm = any(s in ("S1", "S1+M", "S2") for s in systems) or any(search.get(k) for k in ("rerank", "rewrite", "global_pick"))
     if needs_llm and not llm_up and not a.llm_cache_only:
         print("LLM 서버가 꺼져 있음 -> --llm-cache-only로 캐시만 쓰거나 S0만 돌리세요")
         return 3

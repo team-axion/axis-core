@@ -17,7 +17,7 @@ RUNS = {"S0": "results/fresh-v2/S0", "S0+L": "results/labeler-v1/fresh/S0+L", "S
         "S0+G": "results/wave3a/S0+G", "S0+Lh": "results/labeler-v1/fresh/S0+Lh", "S0+Lh+R": "results/labeler-v1/fresh/S0+Lh+R",
         "S0+Lh+G": "results/labeler-v1/fresh/S0+Lh+G", "S1": "results/fresh-v2/S1-rep1"}
 PAIRS = [("S0+Lh", "S0"), ("S0+Lh", "S0+L"), ("S0+Lh+R", "S0+L+R"), ("S0+Lh+G", "S0+G"), ("S0+Lh+R", "S1"), ("S0+Lh+G", "S1"),
-         ("S0+L", "S0")]
+         ("S0+L", "S0"), ("S0+L+E", "S0+L"), ("S0+L+E", "S0+L+R")]
 
 
 def load(p: str) -> list[dict] | None:
@@ -26,6 +26,10 @@ def load(p: str) -> list[dict] | None:
 
 
 def main() -> int:
+    for d in sorted((ROOT / "results/labeler-v1/fresh").glob("*/results.json")):   # S0+L+E, S0+Lh+<규칙 9 설정> 등
+        RUNS.setdefault(d.parent.name, str(d.parent.relative_to(ROOT)))
+    for x in [n for n in RUNS if n.startswith("S0+Lh+") and n not in ("S0+Lh+R", "S0+Lh+G")]:
+        PAIRS.append((x, "S0+Lh"))
     data = {k: v for k, p in RUNS.items() if (v := load(p))}
     out, lines = {}, ["# labeler-v1 fresh held-out (mode=stop)", "",
                       "| 시스템 | 성공 [95%] | reachable / needs-conf / unreachable | 검색 top1 / top3 (정답 있는 것) | 후보 0 | LLM 호출/에피소드 | 토큰/에피소드 | 첫 안내 p50 |",

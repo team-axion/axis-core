@@ -159,7 +159,7 @@ def main(argv=None) -> int:
             searches[n] = SearchConfig(**kw, cache_dir=str(CACHE / "search"), llm_timeout=60)
     for site in SITES:
         gv = load_gv(site)
-        heavy = heavy_sets(site, gv, llm_h)
+        heavy = heavy_sets(site, gv, llm_h) if up or CACHE.exists() else {}   # 서버 꺼짐 + 캐시 없음 = 무거운 라벨 없이(기준선만)
         result["heavy_stats"][site] = {vn: {k: v for k, v in x[3].items()} for vn, x in heavy.items()}
         v0l, v0m, v0st = L.run(gv, "ls-llm-v0", llm_v0, L.VARIANTS["v0"])
         v0 = (v0m, v0l) if v0st["ok"] else None
@@ -174,6 +174,8 @@ def main(argv=None) -> int:
                     continue
                 for sn, cfg in searches.items():
                     if sn == "base" or (cfg.uses_llm and not up and not (CACHE / "search").exists()):
+                        continue
+                    if cfg.uses_llm and n == "heur+manual":   # 손 라벨 + rerank는 docs/labeler.md §3.4에 이미 있음(호출 절약)
                         continue
                     try:
                         rs = evaluate(sms[n], qs, cfg)

@@ -1,0 +1,186 @@
+{
+ "summary": {
+  "S0": {
+   "n": 151,
+   "top1": 0.338,
+   "top1_ci": [
+    0.265,
+    0.411
+   ],
+   "top3": 0.43,
+   "top3_ci": [
+    0.351,
+    0.51
+   ],
+   "mrr": 0.385,
+   "mrr_ci": [
+    0.313,
+    0.458
+   ],
+   "neg_n": 42,
+   "neg_false_hit": 0.143,
+   "top1_wilson": [
+    0.267,
+    0.416
+   ],
+   "zero_cand": 56,
+   "wrong_top1": 44,
+   "unreach_fp": 6,
+   "n_unreach": 42,
+   "llm_calls": 0,
+   "tokens_in": 0,
+   "same_as_run": [
+    151,
+    151
+   ],
+   "by_site": {
+    "govuk": 0.175,
+    "datago": 0.278,
+    "konkuk": 0.667,
+    "sauce": 0.222
+   }
+  },
+  "S0+L": {
+   "n": 151,
+   "top1": 0.377,
+   "top1_ci": [
+    0.298,
+    0.457
+   ],
+   "top3": 0.543,
+   "top3_ci": [
+    0.464,
+    0.623
+   ],
+   "mrr": 0.473,
+   "mrr_ci": [
+    0.404,
+    0.542
+   ],
+   "neg_n": 42,
+   "neg_false_hit": 0.452,
+   "top1_wilson": [
+    0.304,
+    0.457
+   ],
+   "zero_cand": 8,
+   "wrong_top1": 86,
+   "unreach_fp": 19,
+   "n_unreach": 42,
+   "llm_calls": 0,
+   "tokens_in": 0,
+   "same_as_run": [
+    151,
+    151
+   ],
+   "by_site": {
+    "govuk": 0.325,
+    "datago": 0.222,
+    "konkuk": 0.513,
+    "sauce": 0.444
+   }
+  },
+  "S0+L/hybrid-e5-large@0.86": {
+   "n": 151,
+   "top1": 0.371,
+   "top1_ci": [
+    0.298,
+    0.444
+   ],
+   "top3": 0.623,
+   "top3_ci": [
+    0.543,
+    0.695
+   ],
+   "mrr": 0.51,
+   "mrr_ci": [
+    0.443,
+    0.573
+   ],
+   "neg_n": 42,
+   "neg_false_hit": 0.5,
+   "top1_wilson": [
+    0.298,
+    0.45
+   ],
+   "zero_cand": 7,
+   "wrong_top1": 88,
+   "unreach_fp": 21,
+   "n_unreach": 42,
+   "llm_calls": 0,
+   "tokens_in": 0,
+   "same_as_run": [
+    0,
+    0
+   ],
+   "by_site": {
+    "govuk": 0.325,
+    "datago": 0.278,
+    "konkuk": 0.436,
+    "sauce": 0.444
+   }
+  },
+  "S0+L/mf-sum": {
+   "n": 151,
+   "top1": 0.351,
+   "top1_ci": [
+    0.278,
+    0.43
+   ],
+   "top3": 0.583,
+   "top3_ci": [
+    0.503,
+    0.656
+   ],
+   "mrr": 0.478,
+   "mrr_ci": [
+    0.413,
+    0.546
+   ],
+   "neg_n": 42,
+   "neg_false_hit": 0.452,
+   "top1_wilson": [
+    0.279,
+    0.43
+   ],
+   "zero_cand": 8,
+   "wrong_top1": 90,
+   "unreach_fp": 19,
+   "n_unreach": 42,
+   "llm_calls": 0,
+   "tokens_in": 0,
+   "same_as_run": [
+    0,
+    0
+   ],
+   "by_site": {
+    "govuk": 0.35,
+    "datago": 0.333,
+    "konkuk": 0.308,
+    "sauce": 0.417
+   }
+  }
+ },
+ "heavy_stats": {
+  "govuk": {
+   "ok": 0,
+   "skipped": "LLM 꺼짐, 캐시 없음",
+   "wall_s_measured": 0.0
+  },
+  "datago": {
+   "ok": 0,
+   "skipped": "LLM 꺼짐, 캐시 없음",
+   "wall_s_measured": 0.0
+  },
+  "konkuk": {
+   "ok": 0,
+   "skipped": "LLM 꺼짐, 캐시 없음",
+   "wall_s_measured": 0.0
+  },
+  "sauce": {
+   "ok": 0,
+   "skipped": "LLM 꺼짐, 캐시 없음",
+   "wall_s_measured": 0.0
+  }
+ }
+}

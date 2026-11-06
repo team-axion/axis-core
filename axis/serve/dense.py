@@ -5,6 +5,7 @@ e5 계열은 'query: '/'passage: ' 접두어를 붙인다(모델 카드 규칙).
 """
 from __future__ import annotations
 
+import os
 import threading
 from pathlib import Path
 
@@ -22,7 +23,8 @@ def _model(name: str):
     from fastembed import TextEmbedding
     with _lock:
         if name not in _models:
-            _models[name] = TextEmbedding(MODELS.get(name, name), cache_dir=str(CACHE))
+            _models[name] = TextEmbedding(MODELS.get(name, name), cache_dir=str(CACHE),
+                                          threads=int(os.environ.get("AXIS_DENSE_THREADS", "2")))   # 평가 작업자 여럿이 CPU를 나눠 씀
         return _models[name]
 
 

@@ -35,6 +35,16 @@ VARIANTS = ["canonical", "colloquial", "ambiguous", "en"]
 HEUR, LLM0, HEAVY = "ls-heuristic-v0", "ls-llm-v0", "ls-heavy-v1"
 
 
+def parse_search(name: str) -> SearchConfig:
+    if name.startswith("mf-"):
+        return SearchConfig(fields=name)
+    if name == "neg":
+        return SearchConfig(neg_reject=True)
+    mode, rest = name.split("-", 1)
+    model, th = rest.split("@")
+    return SearchConfig(dense=model, dense_min=float(th), hybrid=mode == "hybrid")
+
+
 def configs(gv: M.GraphVersion, heavy: tuple | None) -> dict:
     sets = lambda names: with_labels(gv, [gv.label_sets[n] for n in names], [l for l in gv.labels if l.label_set in names])  # noqa: E731
     out = {"S0": sets([HEUR]), "S0+L": sets([HEUR, LLM0])}
@@ -51,7 +61,8 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--sites", default=",".join(SITES))
     ap.add_argument("--no-llm", action="store_true")
-    ap.add_argument("--extra-search", default="mf-sum", help="LLM 0회 검색 설정 하나 더(S0+Lh에만, '' = 안 함)")
+    ap.add_argument("--extra-search", default="mf-sum,hybrid-e5-large@0.86",
+                    help="LLM 0회 검색 설정(쉼표): mf-sum|mf-req|mf-max|neg|hybrid-<모델>@<문턱>|dense-<모델>@<문턱>. 문턱은 dev에서 고른 값")
     a = ap.parse_args(argv)
     up = available()
     llm = LLM(cache_dir=CACHE, **({"timeout": 180} if up else {"timeout": 3, "retries": 0}))
@@ -60,7 +71,10 @@ def main(argv=None) -> int:
     for site in a.sites.split(","):
         gv = M.load_version(M.resolve_active(ROOT / "maps" / site))
         t0 = time.perf_counter()
-        labels, meta, st = H.run(gv, HEAVY, llm)
+        if not up and not CACHE.exists():      # 서버 꺼짐 + 캐시 없음: 무거운 라벨 없이 S0/S0+L만
+            labels, meta, st = [], None, {"ok": 0, "skipped": "LLM 꺼짐, 캐시 없음", "round0_labels": []}
+        else:
+            labels, meta, st = H.run(gv, HEAVY, llm)
         st.pop("round0_labels")
         st["wall_s_measured"] = round(time.perf_counter() - t0, 1)
         stats[site] = st
@@ -80,8 +94,10 @@ def main(argv=None) -> int:
                             if r["mode"] == "stop"}
         tasks = T.load_tasks([TASK_DIR / f"{site}.jsonl"])
         searches = {n: (n, SearchConfig()) for n in sms}
-        if a.extra_search and "S0+Lh" in sms:
-            searches[f"S0+Lh/{a.extra_search}"] = ("S0+Lh", SearchConfig(fields=a.extra_search))
+        for ex in [x for x in a.extra_search.split(",") if x]:
+            for lab in ("S0+L", "S0+Lh"):
+                if lab in sms:
+                    searches[f"{lab}/{ex}"] = (lab, parse_search(ex))
         if not a.no_llm and (up or (CACHE / "search-realsite").exists()):
             for n in ("S0+L", "S0+Lh"):
                 if n in sms:
