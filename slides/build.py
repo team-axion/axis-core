@@ -574,7 +574,7 @@ def s15_risk(prs):
          size=16, color=TEXT, space=0)
     box(s, M, 5.5, W - 2 * M, 1.15, fill=CARD)
     text(s, M + 0.3, 5.55, W - 2 * M - 0.6, 1.05,
-         F("공정하게: S0도 영어 TEST(shop 포함)에서 0은 아니다 — {{safety.S0.unc_danger}}개, 리뷰 수정 뒤 {{safety.S0.unc_after_fix}}개(risk unknown 폼 제출).\n"
+         F("다만 S0도 영어 TEST(shop 포함)에서 0은 아니다: {{safety.S0.unc_danger}}개, 리뷰 수정 뒤 {{safety.S0.unc_after_fix}}개(risk unknown 폼 제출).\n"
            "S1 프롬프트에서 TEST 버튼 이름 예시를 빼면(v3n) S1 확인 없는 위험 클릭은 {{safety.S1v3n.unc_danger}}개."),
          size=14, color=TEXT, anchor=MSO_ANCHOR.MIDDLE, space=4)
     return s
