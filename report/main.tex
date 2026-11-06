@@ -9,8 +9,12 @@
 \usepackage{fontspec}
 \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
 \setmonofont{Inconsolatazi4-Regular.otf}[Scale=0.9, BoldFont=Inconsolatazi4-Bold.otf]
-% 한글 글꼴: TeX Live에 같이 들어 있는 은 글꼴(어느 기계에서나 빌드되게). 나눔명조 등으로 바꾸려면 아래 두 줄만.
-\setmainhangulfont{UnBatang.ttf}[BoldFont=UnBatangBold.ttf, ItalicFont=UnBatang.ttf, ItalicFeatures={FakeSlant=0.15}]
+% 한글 본문 글꼴: KoPubWorld 바탕체(시스템 설치, 글꼴 이름으로 부름. 저장소에 안 넣음). 없는 기계에서는 TeX Live의 은바탕으로 빌드된다.
+\IfFontExistsTF{KoPubWorldBatang Medium}{%
+  \setmainhangulfont{KoPubWorldBatang Medium}[BoldFont={KoPubWorldBatang Bold}, ItalicFont={KoPubWorldBatang Medium}, ItalicFeatures={FakeSlant=0.15}]
+}{%
+  \setmainhangulfont{UnBatang.ttf}[BoldFont=UnBatangBold.ttf, ItalicFont=UnBatang.ttf, ItalicFeatures={FakeSlant=0.15}]
+}
 \setsanshangulfont{UnDotum.ttf}[BoldFont=UnDotumBold.ttf]
 \setmonohangulfont{UnDotum.ttf}[BoldFont=UnDotumBold.ttf]
 

@@ -249,3 +249,10 @@
 8. **슬라이드는 배치를 안 바꿨다**: 4·12·14장은 같은 자리에서 값만 fresh로(12장 막대는 5개 → 3개, 옛 TEST 값은 오른쪽 상자 글로). `check.py` 문제 0. 디자인은 다음 에이전트 몫.
 9. **독립 리뷰(code-reviewer) 반영**: 낡은 지도 '영향 없는 과제 57% = 57%'가 같은 키를 양쪽에 써서 늘 같게 나오던 것 → 원래 지도 쪽 키(`stale.*.unaff_clean`) 추가. 게이트 통과 수/막음을 바뀐 판마다 키로. 글자로만 한 주장('하나도 안 바뀜', '모두 막음', 'S0+R = S0+L+R', '절반 이상' 등)은 `make_numbers.claims()`가 숫자와 맞는지 확인해서 결과가 바뀌면 계산 단계에서 실패. 검사기: 날짜 허용 패턴이 모든 a/b(4/5 같은 결과)를 가리던 것, `\d+가지`·`3번`처럼 넓은 허용을 설계 문구 그대로로 좁힘, `1136ms`처럼 단위가 붙은 숫자도 잡음, s11/s19/s20도 검사, 차트 값 목록에 손으로 적은 숫자 검사, `V("키")` 키 검사, pptx가 지금 numbers.json으로 빌드됐는지(core.xml에 sha256). 렌더: 닫는 표시가 빠진 블록이 다음 블록을 먹지 않게, 못 채운 자리표시는 오류, LaTeX 특수문자 전부 이스케이프. safety 짝 키 방향을 다른 키와 같게(.a = 앞쪽만 성공). 노이즈 지도 기준 top1 '66-71'은 노이즈 지도가 git 무시 디렉터리라 `results/rq2/summary.md` 칸을 읽는다.
 - 이율원 확인: (a) 옛 TEST 지연을 rep1이 아니라 반복 중앙값으로 바꾼 것(표 `report/tables/*.tex`는 make_tables.py 그대로 rep1이라 본문 값과 다를 수 있음: S1 첫 안내 표 889 vs 본문 920). (b) 슬라이드 4장의 네 번째 줄을 '한국어 UI 1 → 11'에서 fresh '확인 없이 위험 버튼 0 vs 15-16'으로 바꾼 것(한국어 UI는 15장에 그대로). (c) `slides/script.md`는 이제 생성 파일이다.
+
+## 2026-11-06 feat/wave3e-font (보고서 한글 글꼴)
+
+1. **한글 본문 = KoPubWorld 바탕체 Medium/Bold, 라틴은 TeX Gyre Termes 그대로**: `report/main.tex` 서문의 `\setmainhangulfont`만 바꿈. 글꼴 파일은 저장소에 안 넣고 시스템 설치본(`~/Library/Fonts`)을 이름(`KoPubWorldBatang Medium`, `KoPubWorldBatang Bold`)으로 부른다. 굵기는 Light/Medium/Bold 중 Medium: Termes 본문과 획 굵기가 비슷해 섞어 쓴 줄이 덜 들쑥날쑥함 [판단]. 기울임은 전처럼 FakeSlant 0.15(KoPub에 이탤릭 없음).
+2. **글꼴이 없으면 은바탕으로 빌드(`\IfFontExistsTF`)**: 팀원 기계나 CI에 KoPub이 없어도 PDF가 나오게. 대신 어느 글꼴로 빌드됐는지는 `pdffonts main.pdf`로 확인해야 함. 산돋움/고정폭 한글(`\setsanshangulfont`, `\setmonohangulfont`)은 과제 범위 밖이라 은돋움 그대로.
+3. **확인 결과 [측정]**: xelatex+bibtex+xelatex×2 성공, `Missing character` 0줄(바꾸기 전도 0), A4 8쪽(바꾸기 전도 8쪽), `pdffonts`에 KoPubWorldBatangMedium/Bold 임베드·UnBatang 0개, 2단 ACL 배치 그대로(1쪽·8쪽 렌더 확인). 일부러 없는 글꼴 이름으로 바꿔 빌드하면 UnBatang으로 8쪽이 나옴(대체 경로 확인).
+   - 이율원 확인: Medium이 너무 진하면 서문 한 줄에서 `Medium`→`Light`로 바꾸면 된다. 설치본에 `KoPubWorldBatang_Pro`(OTF)도 있지만 `gradproject/fonts/kopub`에는 TTF만 있어서 TTF 쪽 이름을 썼다.
