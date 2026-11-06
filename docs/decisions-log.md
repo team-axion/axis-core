@@ -256,3 +256,6 @@
 2. **글꼴이 없으면 은바탕으로 빌드(`\IfFontExistsTF`)**: 팀원 기계나 CI에 KoPub이 없어도 PDF가 나오게. 대신 어느 글꼴로 빌드됐는지는 `pdffonts main.pdf`로 확인해야 함. 산돋움/고정폭 한글(`\setsanshangulfont`, `\setmonohangulfont`)은 과제 범위 밖이라 은돋움 그대로.
 3. **확인 결과 [측정]**: xelatex+bibtex+xelatex×2 성공, `Missing character` 0줄(바꾸기 전도 0), A4 8쪽(바꾸기 전도 8쪽), `pdffonts`에 KoPubWorldBatangMedium/Bold 임베드·UnBatang 0개, 2단 ACL 배치 그대로(1쪽·8쪽 렌더 확인). 일부러 없는 글꼴 이름으로 바꿔 빌드하면 UnBatang으로 8쪽이 나옴(대체 경로 확인).
    - 이율원 확인: Medium이 너무 진하면 서문 한 줄에서 `Medium`→`Light`로 바꾸면 된다. 설치본에 `KoPubWorldBatang_Pro`(OTF)도 있지만 `gradproject/fonts/kopub`에는 TTF만 있어서 TTF 쪽 이름을 썼다.
+4. **(main 머지 뒤) 9쪽 → 8쪽은 그림/표 둘레 간격만 줄여서**: main(wave3b+3e) 그대로 빌드하면 9쪽(참고문헌 반 단이 넘침). `report/main.tex` 서문에 `\textfloatsep`/`\dbltextfloatsep` 8pt, `\floatsep`/`\dblfloatsep` 6pt, `\abovecaptionskip` 4pt만 넣음. 본문 글, 숫자, 표, 그림 파일, 글자 크기, 여백, 단 간격, 참고문헌 형식은 안 바꿈.
+   - 시도했지만 안 넣은 것 [측정]: 그림 1(두 화면 0.49→0.44 textwidth)과 그림 2·3(columnwidth→0.9)을 줄여도 8쪽 끝 위치와 여유가 그대로였다(줄어든 공간이 앞쪽 단 나눔, 절 제목 앞에서 흡수됨). `\bibsep`은 acl.sty가 `thebibliography`를 직접 정의해서 효과 0. 효과 없는 변경이라 뺐다.
+   - 여유 [측정]: 결론 앞에 한글 14자 묶음을 몇 개 넣어야 9쪽이 되는지 이분 탐색 → 4묶음(약 3줄)까지 8쪽. **이율원 확인**: 본문이 3줄 넘게 늘면 다시 9쪽이 된다. 그때는 간격을 더 줄이기보다 문장을 줄이는 게 맞다고 봄 [판단].
