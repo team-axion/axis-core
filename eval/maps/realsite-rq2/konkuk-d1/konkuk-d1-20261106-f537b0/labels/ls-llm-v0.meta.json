@@ -1,0 +1,18 @@
+{
+  "label_set": "ls-llm-v0",
+  "producer": "llm",
+  "model": "qwen35-9b",
+  "prompt_id": "state-v0",
+  "prompt_sha": "de977d41f361a197",
+  "created_at": "2026-11-06T05:03:16.062657Z",
+  "langs": [
+    "ko",
+    "en"
+  ],
+  "cost": {
+    "llm_calls": 7,
+    "tokens_in": 6683,
+    "tokens_out": 3785
+  },
+  "notes": "axis.label.llm variant=v0 ({'name': 'v0', 'elements': True, 'headings': False, 'fewshot': False, 'n_ko': '3-5'}), temperature 0, thinking off, 상태 7/7 성공, 재요청 0, 캐시 hit 0, 버린 항목 0. cost는 캐시 hit 포함 이 세트를 만든 응답 전부의 토큰"
+}

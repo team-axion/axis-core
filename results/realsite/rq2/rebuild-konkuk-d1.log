@@ -1,0 +1,24 @@
+  + state #0 d0 /konkuk/index.do [o=;e=;s=tab:# of #] reachable=True loads=2 volatile=[]
+  + state #1 d1 /konkuk/index.do [o=;e=hover:link:대학소개;s=tab:# of #] reachable=False loads=1 volatile=[]
+  + state #2 d1 /konkuk/index.do [o=;e=hover:link:입학안내;s=tab:# of #] reachable=False loads=1 volatile=[]
+  + state #3 d1 /konkuk/index.do [o=;e=hover:link:대학/대학원;s=tab:# of #] reachable=False loads=1 volatile=[]
+  + state #4 d1 /konkuk/index.do [o=;e=hover:link:학사안내;s=tab:# of #] reachable=False loads=1 volatile=[]
+  + state #5 d1 /sites/konkuk/index.do [o=;e=;s=tab:# of #] reachable=True loads=2 volatile=[]
+  + state #6 d1 /konkuk/index.do [o=;e=;s=tab:# of #] reachable=False loads=1 volatile=[]
+[bfs] done /konkuk/index.do [o=;e=;s=tab:# of #] states=7 edges=75 clicks=35 loads=24
+[bfs] done /konkuk/index.do [o=;e=hover:link:대학소개;s=tab:# of #] states=7 edges=129 clicks=35 loads=24
+[bfs] done /konkuk/index.do [o=;e=hover:link:입학안내;s=tab:# of #] states=7 edges=190 clicks=35 loads=24
+[bfs] done /konkuk/index.do [o=;e=hover:link:대학/대학원;s=tab:# of #] states=7 edges=247 clicks=35 loads=24
+[bfs] done /konkuk/index.do [o=;e=hover:link:학사안내;s=tab:# of #] states=7 edges=311 clicks=35 loads=24
+[bfs] done /sites/konkuk/index.do [o=;e=;s=tab:# of #] states=7 edges=382 clicks=35 loads=24
+[bfs] done /konkuk/index.do [o=;e=;s=tab:# of #] states=7 edges=438 clicks=35 loads=24
+version: /Users/neuron.bot/.paseo/worktrees/0galzdph/feat-realsite-eval/eval/maps/realsite-rq2/konkuk-d1/konkuk-d1-20261106-f537b0
+status=partial wall=131.74s clicks=35 page_loads=35 caps=['page_budget']
+states=7 actions=438 by_kind={'hover': 4, 'click': 399, 'type': 8, 'select': 27}
+reachable_from_entry=7/7 unknown_dst_rate=0.6142 (transition 0.6675) by_reason={'not_executed_risky': 15, 'post_navigation': 5, 'off_site': 144, 'new_tab': 3, 'nondeterministic': 25, 'click_failed': 7, 'not_executed_budget': 65, 'inferred_inplace': 5}
+skipped_risky=15 risk={'yes': 20, 'no': 321, 'unknown': 97} inferred=398 collection_item=33 volatile_regions={}
+validator: errors=0 warnings=0
+wrote 47 labels -> /Users/neuron.bot/.paseo/worktrees/0galzdph/feat-realsite-eval/eval/maps/realsite-rq2/konkuk-d1/konkuk-d1-20261106-f537b0/labels/ls-heuristic-v0.jsonl
+{"states": 7, "ok": 7, "failed": [], "replies": 7, "retries": 0, "cache_hits": 0, "tokens_in": 6683, "tokens_out": 3785, "key_actions": 70, "dropped": [], "labels": 118, "by_kind": {"capability/ko/state": 21, "capability/en/state": 14, "action_hint/ko/action": 10, "capability/en/action": 2, "capability/ko/action": 71}}
+wrote 118 labels -> /Users/neuron.bot/.paseo/worktrees/0galzdph/feat-realsite-eval/eval/maps/realsite-rq2/konkuk-d1/konkuk-d1-20261106-f537b0/labels/ls-llm-v0.jsonl
+rebuilt /Users/neuron.bot/.paseo/worktrees/0galzdph/feat-realsite-eval/eval/maps/realsite-rq2/konkuk-d1/konkuk-d1-20261106-f537b0

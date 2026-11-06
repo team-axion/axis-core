@@ -1,0 +1,98 @@
+{
+ "version_id": "konkuk-d1-20261106-f537b0",
+ "build_status": "partial",
+ "wall_s": 131.74,
+ "clicks": 35,
+ "page_loads": 35,
+ "goto_loads": 24,
+ "open_pages_at_end": 1,
+ "cap_hits": [
+  "page_budget"
+ ],
+ "counters": {
+  "prefetch_rules_neutralized": 0,
+  "hovers": 4,
+  "hover_states": 4,
+  "clicks": 35,
+  "nonget_blocked": 4,
+  "self_loops": 20,
+  "post_navigation_blocked": 1,
+  "popups_closed": 3,
+  "off_site_links": 111,
+  "skipped_risky": 18,
+  "page_budget_skipped": 21,
+  "frontier_unexecuted": 65,
+  "form_type": 8,
+  "form_select": 27,
+  "inferred": 169,
+  "inplace_not_repeated": 5,
+  "doc_requests": 35,
+  "goto_loads": 24,
+  "prefetch_requests_blocked": 0,
+  "settle_calls": 64,
+  "settle_timeouts": 0,
+  "settle_waited_ms": 84007,
+  "settle_ignored_mutations": 162515
+ },
+ "volatile_regions": {},
+ "merged_states_on_final_templating": 0,
+ "duplicate_action_ids_merged": 0,
+ "variant_split_templates": [
+  "/konkuk/index.do"
+ ],
+ "collection_templates": [],
+ "collection_signature_merges": 0,
+ "warnings": [],
+ "validator_errors": [],
+ "validator_warnings": [],
+ "validator_metrics": {
+  "states": 7,
+  "actions": 438,
+  "actions_by_kind": {
+   "hover": 4,
+   "click": 399,
+   "type": 8,
+   "select": 27
+  },
+  "entry_states": [
+   "s_317ee73940"
+  ],
+  "reachable_states": 7,
+  "unreachable_states": 0,
+  "unknown_dst": 269,
+  "unknown_dst_rate": 0.6142,
+  "unknown_dst_rate_transition": 0.6675,
+  "unknown_dst_by_reason": {
+   "not_executed_risky": 15,
+   "post_navigation": 5,
+   "off_site": 144,
+   "new_tab": 3,
+   "nondeterministic": 25,
+   "click_failed": 7,
+   "not_executed_budget": 65,
+   "inferred_inplace": 5
+  },
+  "unknown_dst_rate_excl_offsite": 0.4252,
+  "coverage_loss": {
+   "post_navigation": 5,
+   "robots": 0
+  },
+  "in_place_actions": 158,
+  "inferred_actions(observed_n=0)": 398,
+  "risk": {
+   "yes": 20,
+   "no": 321,
+   "unknown": 97
+  },
+  "param_slot_actions": 68,
+  "collection_item_actions": 33,
+  "states_with_volatile_regions": 0,
+  "actions_with_stability": 438,
+  "is_dag(excl. self-loops)": false,
+  "nontrivial_scc": 1,
+  "labels": 0,
+  "label_sets": [],
+  "validation_runs": 0
+ },
+ "skipped_risky_actions": 15
+}

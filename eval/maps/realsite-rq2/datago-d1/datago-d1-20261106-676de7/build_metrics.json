@@ -1,0 +1,93 @@
+{
+ "version_id": "datago-d1-20261106-676de7",
+ "build_status": "ok",
+ "wall_s": 87.3,
+ "clicks": 44,
+ "page_loads": 62,
+ "goto_loads": 49,
+ "open_pages_at_end": 1,
+ "cap_hits": [],
+ "counters": {
+  "prefetch_rules_neutralized": 0,
+  "clicks": 44,
+  "dialogs_dismissed": 11,
+  "self_loops": 11,
+  "nonget_blocked": 4,
+  "post_navigation_blocked": 4,
+  "off_site_links": 92,
+  "form_type": 10,
+  "frontier_unexecuted": 108,
+  "inferred": 441,
+  "nav_nohref_not_repeated": 45,
+  "inplace_not_repeated": 159,
+  "skipped_risky": 40,
+  "form_select": 1,
+  "doc_requests": 62,
+  "goto_loads": 49,
+  "prefetch_requests_blocked": 0,
+  "offsite_redirect_hops": 2,
+  "settle_calls": 98,
+  "settle_timeouts": 0,
+  "settle_waited_ms": 59072,
+  "settle_ignored_mutations": 0
+ },
+ "volatile_regions": {},
+ "merged_states_on_final_templating": 0,
+ "duplicate_action_ids_merged": 0,
+ "variant_split_templates": [],
+ "collection_templates": [
+  "/tcs/dor/insertTrublMdatReqstProcssView.do"
+ ],
+ "collection_signature_merges": 0,
+ "warnings": [
+  "W_OFFSITE_REDIRECT 2 redirect hop(s) left the origin (route cannot block redirects), e.g. https://sso.anyid.go.kr/sso/raon/oidc/auth?tx=20261106121947262_5000000537_68a9fcb8-d8e2-491b-bf7c-4"
+ ],
+ "validator_errors": [],
+ "validator_warnings": [],
+ "validator_metrics": {
+  "states": 16,
+  "actions": 734,
+  "actions_by_kind": {
+   "click": 723,
+   "type": 10,
+   "select": 1
+  },
+  "entry_states": [
+   "s_2df4c4b6cd"
+  ],
+  "reachable_states": 16,
+  "unreachable_states": 0,
+  "unknown_dst": 539,
+  "unknown_dst_rate": 0.7343,
+  "unknown_dst_rate_transition": 0.7455,
+  "unknown_dst_by_reason": {
+   "click_failed": 15,
+   "off_site": 168,
+   "post_navigation": 44,
+   "not_executed_budget": 153,
+   "inferred_inplace": 159
+  },
+  "unknown_dst_rate_excl_offsite": 0.6555,
+  "coverage_loss": {
+   "post_navigation": 44,
+   "robots": 0
+  },
+  "in_place_actions": 147,
+  "inferred_actions(observed_n=0)": 692,
+  "risk": {
+   "yes": 44,
+   "no": 567,
+   "unknown": 123
+  },
+  "param_slot_actions": 37,
+  "collection_item_actions": 26,
+  "states_with_volatile_regions": 0,
+  "actions_with_stability": 734,
+  "is_dag(excl. self-loops)": false,
+  "nontrivial_scc": 1,
+  "labels": 0,
+  "label_sets": [],
+  "validation_runs": 0
+ },
+ "skipped_risky_actions": 0
+}

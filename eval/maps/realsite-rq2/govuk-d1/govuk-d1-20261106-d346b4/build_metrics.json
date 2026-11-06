@@ -1,0 +1,100 @@
+{
+ "version_id": "govuk-d1-20261106-d346b4",
+ "build_status": "partial",
+ "wall_s": 68.9,
+ "clicks": 33,
+ "page_loads": 81,
+ "goto_loads": 51,
+ "open_pages_at_end": 1,
+ "cap_hits": [
+  "max_states"
+ ],
+ "counters": {
+  "prefetch_rules_neutralized": 0,
+  "skipped_risky": 46,
+  "clicks": 33,
+  "self_loops": 1,
+  "variant_conflicts": 1,
+  "off_site_links": 74,
+  "form_type": 6,
+  "get_forms_not_filled": 6,
+  "inferred": 328,
+  "inplace_not_repeated": 36,
+  "frontier_unexecuted": 266,
+  "form_select": 1,
+  "doc_requests": 81,
+  "goto_loads": 51,
+  "prefetch_requests_blocked": 0,
+  "settle_calls": 102,
+  "settle_timeouts": 0,
+  "settle_waited_ms": 54898,
+  "settle_ignored_mutations": 0
+ },
+ "volatile_regions": {},
+ "merged_states_on_final_templating": 2,
+ "duplicate_action_ids_merged": 40,
+ "variant_split_templates": [],
+ "collection_templates": [
+  "/*",
+  "/browse/*",
+  "/government/*",
+  "/help",
+  "/help/*",
+  "/search/*"
+ ],
+ "collection_signature_merges": 1,
+ "warnings": [
+  "W_VARIANT_CONFLICT ('/help/*', 'o=;e=;s=', '') differs from first observation (jaccard 0.5294, parts ['main', 'main>form', 'main>navigation:Related content']); v0 keeps variant=''"
+ ],
+ "validator_errors": [],
+ "validator_warnings": [
+  "W_UNREACHABLE 1 states: ['s_946668bcd5']"
+ ],
+ "validator_metrics": {
+  "states": 18,
+  "actions": 717,
+  "actions_by_kind": {
+   "click": 702,
+   "type": 6,
+   "submit": 8,
+   "select": 1
+  },
+  "entry_states": [
+   "s_df53cddef7"
+  ],
+  "reachable_states": 17,
+  "unreachable_states": 1,
+  "unknown_dst": 488,
+  "unknown_dst_rate": 0.6806,
+  "unknown_dst_rate_transition": 0.6873,
+  "unknown_dst_by_reason": {
+   "not_executed_risky": 42,
+   "nondeterministic": 36,
+   "not_executed_budget": 309,
+   "off_site": 69,
+   "inferred_inplace": 32
+  },
+  "unknown_dst_rate_excl_offsite": 0.6466,
+  "coverage_loss": {
+   "post_navigation": 0,
+   "robots": 0
+  },
+  "in_place_actions": 34,
+  "inferred_actions(observed_n=0)": 687,
+  "risk": {
+   "yes": 40,
+   "no": 372,
+   "unknown": 305
+  },
+  "param_slot_actions": 97,
+  "collection_item_actions": 90,
+  "states_with_volatile_regions": 0,
+  "actions_with_stability": 717,
+  "is_dag(excl. self-loops)": false,
+  "nontrivial_scc": 1,
+  "labels": 0,
+  "label_sets": [],
+  "validation_runs": 0
+ },
+ "skipped_risky_actions": 42
+}

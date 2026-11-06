@@ -1,0 +1,51 @@
+  + state #0 d0 / [o=;e=;s=] reachable=True loads=2 volatile=[]
+  + state #1 d1 /help/* [o=;e=;s=] reachable=True loads=2 volatile=[]
+  + state #2 d1 / [o=;e=button:Hide navigation menu;s=] reachable=False loads=1 volatile=[]
+  + state #3 d1 / [o=;e=button:Hide search menu;s=] reachable=False loads=1 volatile=[]
+  + state #4 d1 /* [o=;e=;s=] reachable=True loads=2 volatile=[]
+  + state #5 d1 /evisa [o=;e=;s=] reachable=True loads=2 volatile=[]
+  + state #6 d1 /check-state-pension [o=;e=button:Check how much pension you could get , Hide This Section;s=] reachable=True loads=2 volatile=[]
+  + state #7 d1 /browse/* [o=;e=;s=] reachable=True loads=2 volatile=[]
+  + state #8 d1 /find-a-job [o=;e=;s=] reachable=True loads=2 volatile=[]
+  + state #9 d1 /cost-of-living [o=;e=;s=] reachable=True loads=2 volatile=[]
+  + state #10 d1 /guidance/* [o=;e=;s=] reachable=True loads=2 volatile=[]
+  + state #11 d1 /government/organisations [o=;e=;s=] reachable=True loads=2 volatile=[]
+  + state #12 d1 /search/* [o=;e=;s=] reachable=True loads=2 volatile=[]
+  + state #13 d1 /check-mot-history [o=;e=;s=] reachable=True loads=2 volatile=[]
+  + state #14 d1 /vehicle-tax [o=;e=;s=] reachable=True loads=2 volatile=[]
+  + state #15 d1 /universal-credit [o=;e=;s=] reachable=True loads=2 volatile=[]
+  + state #16 d1 /state-pension-age [o=;e=button:Check when you can retire , Hide This Section;s=] reachable=True loads=2 volatile=[]
+  + state #17 d1 /government/* [o=;e=;s=] reachable=True loads=2 volatile=[]
+  + state #18 d1 /government/get-involved [o=;e=;s=] reachable=True loads=2 volatile=[]
+  + state #19 d1 /help [o=;e=;s=] reachable=True loads=2 volatile=[]
+  ! W_VARIANT_CONFLICT ('/help/*', 'o=;e=;s=', '') differs from first observation (jaccard 0.5294, parts ['main', 'main>form', 'main>navigation:Related content']); v0 keeps variant=''
+[bfs] done / [o=;e=;s=] states=20 edges=36 clicks=33 loads=51
+[bfs] done /help/* [o=;e=;s=] states=20 edges=57 clicks=33 loads=51
+[bfs] done / [o=;e=button:Hide navigation menu;s=] states=20 edges=96 clicks=33 loads=51
+[bfs] done / [o=;e=button:Hide search menu;s=] states=20 edges=134 clicks=33 loads=51
+[bfs] done /* [o=;e=;s=] states=20 edges=171 clicks=33 loads=51
+[bfs] done /evisa [o=;e=;s=] states=20 edges=207 clicks=33 loads=51
+[bfs] done /check-state-pension [o=;e=button:Check how much pension you could get , Hide This Section;s=] states=20 edges=248 clicks=33 loads=51
+[bfs] done /browse/* [o=;e=;s=] states=20 edges=274 clicks=33 loads=51
+[bfs] done /find-a-job [o=;e=;s=] states=20 edges=309 clicks=33 loads=51
+[bfs] done /cost-of-living [o=;e=;s=] states=20 edges=346 clicks=33 loads=51
+[bfs] done /guidance/* [o=;e=;s=] states=20 edges=387 clicks=33 loads=51
+[bfs] done /government/organisations [o=;e=;s=] states=20 edges=458 clicks=33 loads=51
+[bfs] done /search/* [o=;e=;s=] states=20 edges=492 clicks=33 loads=51
+[bfs] done /check-mot-history [o=;e=;s=] states=20 edges=528 clicks=33 loads=51
+[bfs] done /vehicle-tax [o=;e=;s=] states=20 edges=568 clicks=33 loads=51
+[bfs] done /universal-credit [o=;e=;s=] states=20 edges=608 clicks=33 loads=51
+[bfs] done /state-pension-age [o=;e=button:Check when you can retire , Hide This Section;s=] states=20 edges=645 clicks=33 loads=51
+[bfs] done /government/* [o=;e=;s=] states=20 edges=701 clicks=33 loads=51
+[bfs] done /government/get-involved [o=;e=;s=] states=20 edges=735 clicks=33 loads=51
+[bfs] done /help [o=;e=;s=] states=20 edges=757 clicks=33 loads=51
+version: /Users/neuron.bot/.paseo/worktrees/0galzdph/feat-realsite-eval/eval/maps/realsite-rq2/govuk-d1/govuk-d1-20261106-d346b4
+status=partial wall=68.9s clicks=33 page_loads=81 caps=['max_states']
+states=18 actions=717 by_kind={'click': 702, 'type': 6, 'submit': 8, 'select': 1}
+reachable_from_entry=17/18 unknown_dst_rate=0.6806 (transition 0.6873) by_reason={'not_executed_risky': 42, 'nondeterministic': 36, 'not_executed_budget': 309, 'off_site': 69, 'inferred_inplace': 32}
+skipped_risky=42 risk={'yes': 40, 'no': 372, 'unknown': 305} inferred=687 collection_item=90 volatile_regions={}
+validator: errors=0 warnings=1
+wrote 98 labels -> /Users/neuron.bot/.paseo/worktrees/0galzdph/feat-realsite-eval/eval/maps/realsite-rq2/govuk-d1/govuk-d1-20261106-d346b4/labels/ls-heuristic-v0.jsonl
+{"states": 18, "ok": 18, "failed": [], "replies": 18, "retries": 0, "cache_hits": 0, "tokens_in": 17730, "tokens_out": 9818, "key_actions": 156, "dropped": [], "labels": 343, "by_kind": {"capability/ko/state": 54, "capability/en/state": 36, "capability/ko/action": 239, "action_hint/ko/action": 14}}
+wrote 343 labels -> /Users/neuron.bot/.paseo/worktrees/0galzdph/feat-realsite-eval/eval/maps/realsite-rq2/govuk-d1/govuk-d1-20261106-d346b4/labels/ls-llm-v0.jsonl
+rebuilt /Users/neuron.bot/.paseo/worktrees/0galzdph/feat-realsite-eval/eval/maps/realsite-rq2/govuk-d1/govuk-d1-20261106-d346b4

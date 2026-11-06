@@ -1,0 +1,22 @@
+{
+ "site": "datago",
+ "mode": "offline",
+ "version": "datago-20261106-8023fa-state_merge-r0.5-s0",
+ "routes": 3,
+ "passed": 2,
+ "pass_rate": 0.6667,
+ "failed": [
+  {
+   "goal_state": "s_1cd946daa5",
+   "url_template": "/uim/login/login.do?acrValues=*&endPoint=*&tx=*",
+   "ui_key": "o=;e=;s=",
+   "steps": 1,
+   "last_action": "a_c01be88980",
+   "ok": false,
+   "why": "target arrived elsewhere: url / !~ /uim/login/login.do?acrValues=*&endPoint=*&tx=*",
+   "nonget_blocked": 0
+  }
+ ],
+ "date": "2026-11-06 14:09:41",
+ "loads_used": 0
+}

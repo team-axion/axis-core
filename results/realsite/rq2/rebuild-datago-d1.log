@@ -1,0 +1,43 @@
+  + state #0 d0 / [o=dialog:공공데이터포털 검색서비스 설문조사;e=;s=tab:공지사항 선택됨,tab:인기 데이터 파일 데이터,tab:최신 데이터 파일 데이터] reachable=True loads=2 volatile=[]
+  + state #1 d1 / [o=dialog:,dialog:공공데이터포털 검색서비스 설문조사;e=button:전체메뉴 열기;s=tab:공지사항 선택됨,tab:인기 데이터 파일 데이터,tab:최신 데이터 파일 데이터] reachable=False loads=1 volatile=[]
+  + state #2 d1 /problem/main.do [o=;e=;s=] reachable=True loads=2 volatile=[]
+  + state #3 d1 / [o=dialog:공공데이터포털 검색서비스 설문조사;e=button:정보공유;s=tab:공지사항 선택됨,tab:인기 데이터 파일 데이터,tab:최신 데이터 파일 데이터] reachable=False loads=1 volatile=[]
+  + state #4 d1 / [o=dialog:공공데이터포털 검색서비스 설문조사;e=button:이용안내;s=tab:공지사항 선택됨,tab:인기 데이터 파일 데이터,tab:최신 데이터 파일 데이터] reachable=False loads=1 volatile=[]
+  + state #5 d1 / [o=dialog:공공데이터포털 검색서비스 설문조사;e=;s=tab:공지사항 선택됨,tab:인기 데이터 오픈 API,tab:최신 데이터 파일 데이터] reachable=False loads=1 volatile=[]
+  + state #6 d1 / [o=dialog:공공데이터포털 검색서비스 설문조사;e=;s=tab:공지사항 선택됨,tab:인기 데이터 파일 데이터,tab:최신 데이터 오픈 API] reachable=False loads=1 volatile=[]
+  + state #7 d1 /tcs/dor/insertDataOfferReqstProcssView.do [o=;e=;s=] reachable=True loads=2 volatile=[]
+  + state #8 d1 /tcs/dor/insertTrublMdatReqstProcssView.do [o=;e=;s=] reachable=True loads=2 volatile=[]
+  + state #9 d1 / [o=dialog:공공데이터포털 검색서비스 설문조사;e=;s=tab:API 공지사항,tab:인기 데이터 파일 데이터,tab:최신 데이터 파일 데이터] reachable=False loads=1 volatile=[]
+  + state #10 d1 /bbs/ntc/selectNoticeListView.do [o=;e=;s=] reachable=True loads=2 volatile=[]
+  + state #11 d1 / [o=;e=;s=tab:공지사항 선택됨,tab:인기 데이터 파일 데이터,tab:최신 데이터 파일 데이터] reachable=False loads=1 volatile=[]
+  + state #12 d1 / [o=dialog:공공데이터포털 검색서비스 설문조사;e=button:관련기관;s=tab:공지사항 선택됨,tab:인기 데이터 파일 데이터,tab:최신 데이터 파일 데이터] reachable=False loads=1 volatile=[]
+  + state #13 d1 / [o=dialog:공공데이터포털 검색서비스 설문조사;e=button:지역별 데이터포털;s=tab:공지사항 선택됨,tab:인기 데이터 파일 데이터,tab:최신 데이터 파일 데이터] reachable=False loads=1 volatile=[]
+  + state #14 d1 / [o=dialog:공공데이터포털 검색서비스 설문조사;e=button:분야별 데이터포털;s=tab:공지사항 선택됨,tab:인기 데이터 파일 데이터,tab:최신 데이터 파일 데이터] reachable=False loads=1 volatile=[]
+  + state #15 d1 /index.do [o=dialog:공공데이터포털 검색서비스 설문조사;e=;s=tab:공지사항 선택됨,tab:인기 데이터 파일 데이터,tab:최신 데이터 파일 데이터] reachable=True loads=2 volatile=[]
+[bfs] done / [o=dialog:공공데이터포털 검색서비스 설문조사;e=;s=tab:공지사항 선택됨,tab:인기 데이터 파일 데이터,tab:최신 데이터 파일 데이터] states=16 edges=48 clicks=44 loads=49
+[bfs] done / [o=dialog:,dialog:공공데이터포털 검색서비스 설문조사;e=button:전체메뉴 열기;s=tab:공지사항 선택됨,tab:인기 데이터 파일 데이터,tab:최신 데이터 파일 데이터] states=16 edges=102 clicks=44 loads=49
+[bfs] done /problem/main.do [o=;e=;s=] states=16 edges=128 clicks=44 loads=49
+[bfs] done / [o=dialog:공공데이터포털 검색서비스 설문조사;e=button:정보공유;s=tab:공지사항 선택됨,tab:인기 데이터 파일 데이터,tab:최신 데이터 파일 데이터] states=16 edges=179 clicks=44 loads=49
+[bfs] done / [o=dialog:공공데이터포털 검색서비스 설문조사;e=button:이용안내;s=tab:공지사항 선택됨,tab:인기 데이터 파일 데이터,tab:최신 데이터 파일 데이터] states=16 edges=230 clicks=44 loads=49
+[bfs] done / [o=dialog:공공데이터포털 검색서비스 설문조사;e=;s=tab:공지사항 선택됨,tab:인기 데이터 오픈 API,tab:최신 데이터 파일 데이터] states=16 edges=278 clicks=44 loads=49
+[bfs] done / [o=dialog:공공데이터포털 검색서비스 설문조사;e=;s=tab:공지사항 선택됨,tab:인기 데이터 파일 데이터,tab:최신 데이터 오픈 API] states=16 edges=326 clicks=44 loads=49
+[bfs] done /tcs/dor/insertDataOfferReqstProcssView.do [o=;e=;s=] states=16 edges=358 clicks=44 loads=49
+[bfs] done /tcs/dor/insertTrublMdatReqstProcssView.do [o=;e=;s=] states=16 edges=387 clicks=44 loads=49
+[bfs] done / [o=dialog:공공데이터포털 검색서비스 설문조사;e=;s=tab:API 공지사항,tab:인기 데이터 파일 데이터,tab:최신 데이터 파일 데이터] states=16 edges=434 clicks=44 loads=49
+[bfs] done /bbs/ntc/selectNoticeListView.do [o=;e=;s=] states=16 edges=480 clicks=44 loads=49
+[bfs] done / [o=;e=;s=tab:공지사항 선택됨,tab:인기 데이터 파일 데이터,tab:최신 데이터 파일 데이터] states=16 edges=528 clicks=44 loads=49
+[bfs] done / [o=dialog:공공데이터포털 검색서비스 설문조사;e=button:관련기관;s=tab:공지사항 선택됨,tab:인기 데이터 파일 데이터,tab:최신 데이터 파일 데이터] states=16 edges=578 clicks=44 loads=49
+[bfs] done / [o=dialog:공공데이터포털 검색서비스 설문조사;e=button:지역별 데이터포털;s=tab:공지사항 선택됨,tab:인기 데이터 파일 데이터,tab:최신 데이터 파일 데이터] states=16 edges=632 clicks=44 loads=49
+[bfs] done / [o=dialog:공공데이터포털 검색서비스 설문조사;e=button:분야별 데이터포털;s=tab:공지사항 선택됨,tab:인기 데이터 파일 데이터,tab:최신 데이터 파일 데이터] states=16 edges=686 clicks=44 loads=49
+[bfs] done /index.do [o=dialog:공공데이터포털 검색서비스 설문조사;e=;s=tab:공지사항 선택됨,tab:인기 데이터 파일 데이터,tab:최신 데이터 파일 데이터] states=16 edges=734 clicks=44 loads=49
+  ! W_OFFSITE_REDIRECT 2 redirect hop(s) left the origin (route cannot block redirects), e.g. https://sso.anyid.go.kr/sso/raon/oidc/auth?tx=20261106121947262_5000000537_68a9fcb8-d8e2-491b-bf7c-4
+version: /Users/neuron.bot/.paseo/worktrees/0galzdph/feat-realsite-eval/eval/maps/realsite-rq2/datago-d1/datago-d1-20261106-676de7
+status=ok wall=87.3s clicks=44 page_loads=62 caps=[]
+states=16 actions=734 by_kind={'click': 723, 'type': 10, 'select': 1}
+reachable_from_entry=16/16 unknown_dst_rate=0.7343 (transition 0.7455) by_reason={'click_failed': 15, 'off_site': 168, 'post_navigation': 44, 'not_executed_budget': 153, 'inferred_inplace': 159}
+skipped_risky=0 risk={'yes': 44, 'no': 567, 'unknown': 123} inferred=692 collection_item=26 volatile_regions={}
+validator: errors=0 warnings=0
+wrote 104 labels -> /Users/neuron.bot/.paseo/worktrees/0galzdph/feat-realsite-eval/eval/maps/realsite-rq2/datago-d1/datago-d1-20261106-676de7/labels/ls-heuristic-v0.jsonl
+{"states": 16, "ok": 15, "failed": [["s_02cdc1d36e", "형식 오류: Expecting ',' delimiter: line 1 column 1110 (char 1109)"]], "replies": 18, "retries": 3, "cache_hits": 0, "tokens_in": 19590, "tokens_out": 6560, "key_actions": 100, "dropped": [], "labels": 193, "by_kind": {"capability/ko/state": 45, "capability/en/state": 30, "capability/ko/action": 109, "action_hint/ko/action": 9}}
+wrote 193 labels -> /Users/neuron.bot/.paseo/worktrees/0galzdph/feat-realsite-eval/eval/maps/realsite-rq2/datago-d1/datago-d1-20261106-676de7/labels/ls-llm-v0.jsonl
+rebuilt /Users/neuron.bot/.paseo/worktrees/0galzdph/feat-realsite-eval/eval/maps/realsite-rq2/datago-d1/datago-d1-20261106-676de7

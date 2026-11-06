@@ -1,0 +1,13 @@
+  ! W_START_REDIRECT https://www.konkuk.ac.kr -> http://www.konkuk.ac.kr; using the final origin
+  + state #0 d0 /konkuk/index.do [o=;e=;s=] reachable=True loads=2 volatile=[]
+[bfs] done /konkuk/index.do [o=;e=;s=] states=1 edges=0 clicks=0 loads=2
+version: /Users/neuron.bot/.paseo/worktrees/0galzdph/feat-realsite-eval/eval/maps/realsite-rq2/konkuk-nohover/konkuk-nohover-20261106-94e84b
+status=ok wall=17.55s clicks=0 page_loads=1993 caps=[]
+states=1 actions=0 by_kind={}
+reachable_from_entry=1/1 unknown_dst_rate=0.0 (transition 0.0) by_reason={}
+skipped_risky=0 risk={'yes': 0, 'no': 0, 'unknown': 0} inferred=0 collection_item=0 volatile_regions={}
+validator: errors=0 warnings=0
+wrote 3 labels -> /Users/neuron.bot/.paseo/worktrees/0galzdph/feat-realsite-eval/eval/maps/realsite-rq2/konkuk-nohover/konkuk-nohover-20261106-94e84b/labels/ls-heuristic-v0.jsonl
+{"states": 1, "ok": 1, "failed": [], "replies": 1, "retries": 0, "cache_hits": 0, "tokens_in": 467, "tokens_out": 78, "key_actions": 0, "dropped": [], "labels": 5, "by_kind": {"capability/ko/state": 3, "capability/en/state": 2}}
+wrote 5 labels -> /Users/neuron.bot/.paseo/worktrees/0galzdph/feat-realsite-eval/eval/maps/realsite-rq2/konkuk-nohover/konkuk-nohover-20261106-94e84b/labels/ls-llm-v0.jsonl
+rebuilt /Users/neuron.bot/.paseo/worktrees/0galzdph/feat-realsite-eval/eval/maps/realsite-rq2/konkuk-nohover/konkuk-nohover-20261106-94e84b

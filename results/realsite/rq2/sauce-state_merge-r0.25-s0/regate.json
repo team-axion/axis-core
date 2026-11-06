@@ -1,0 +1,22 @@
+{
+ "site": "sauce",
+ "mode": "offline",
+ "version": "sauce-20261106-12b701-state_merge-r0.25-s0",
+ "routes": 3,
+ "passed": 2,
+ "pass_rate": 0.6667,
+ "failed": [
+  {
+   "goal_state": "s_c2b666e970",
+   "url_template": "/account/login",
+   "ui_key": "o=;e=;s=",
+   "steps": 1,
+   "last_action": "a_aa46beb9ad",
+   "ok": false,
+   "why": "target: locator miss (miss, 0 candidates)",
+   "nonget_blocked": 0
+  }
+ ],
+ "date": "2026-11-06 14:38:00",
+ "loads_used": 0
+}

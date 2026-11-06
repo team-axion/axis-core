@@ -1,0 +1,36 @@
+  + state #0 d0 / [o=;e=;s=] reachable=True loads=2 volatile=[]
+  ! W_PREFETCH_NAV /search was served by navigational-prefetch (not neutralized)
+  + state #1 d1 /search [o=;e=;s=] reachable=True loads=2 volatile=[]
+  ! W_PREFETCH_NAV /pages/about-us was served by navigational-prefetch (not neutralized)
+  + state #2 d1 /pages/about-us [o=;e=;s=] reachable=True loads=2 volatile=[]
+  + state #3 d1 /account/login [o=;e=;s=] reachable=True loads=2 volatile=[]
+  ! W_PREFETCH_NAV / was served by navigational-prefetch (not neutralized)
+  ! W_PREFETCH_NAV / was served by navigational-prefetch (not neutralized)
+  ! W_PREFETCH_NAV /collections/all was served by navigational-prefetch (not neutralized)
+  + state #4 d1 /collections/all [o=;e=;s=] reachable=True loads=2 volatile=[]
+  ! W_PREFETCH_NAV /blogs/news was served by navigational-prefetch (not neutralized)
+  + state #5 d1 /blogs/news [o=;e=;s=] reachable=True loads=2 volatile=[]
+  ! W_PREFETCH_NAV /pages/about-us was served by navigational-prefetch (not neutralized)
+  ! W_PREFETCH_NAV /collections/frontpage/products/grey-jacket was served by navigational-prefetch (not neutralized)
+  + state #6 d1 /collections/frontpage/products/* [o=;e=;s=] reachable=True loads=2 volatile=[]
+  ! W_PREFETCH_NAV /search was served by navigational-prefetch (not neutralized)
+  ! W_PREFETCH_NAV /pages/about-us was served by navigational-prefetch (not neutralized)
+  ! W_PREFETCH_NAV /search was served by navigational-prefetch (not neutralized)
+  ! W_PREFETCH_NAV /pages/about-us was served by navigational-prefetch (not neutralized)
+[bfs] done / [o=;e=;s=] states=7 edges=27 clicks=18 loads=20
+[bfs] done /search [o=;e=;s=] states=7 edges=56 clicks=18 loads=20
+[bfs] done /pages/about-us [o=;e=;s=] states=7 edges=85 clicks=18 loads=20
+[bfs] done /account/login [o=;e=;s=] states=7 edges=117 clicks=18 loads=20
+[bfs] done /collections/all [o=;e=;s=] states=7 edges=146 clicks=18 loads=20
+[bfs] done /blogs/news [o=;e=;s=] states=7 edges=182 clicks=18 loads=20
+[bfs] done /collections/frontpage/products/* [o=;e=;s=] states=7 edges=216 clicks=18 loads=20
+version: /Users/neuron.bot/.paseo/worktrees/0galzdph/feat-realsite-eval/eval/maps/realsite-rq2/sauce-d1/sauce-d1-20261106-231fd2
+status=ok wall=44.23s clicks=18 page_loads=66 caps=[]
+states=7 actions=216 by_kind={'click': 197, 'type': 9, 'submit': 9, 'select': 1}
+reachable_from_entry=7/7 unknown_dst_rate=0.463 (transition 0.4854) by_reason={'off_site': 57, 'not_executed_risky': 16, 'new_tab': 7, 'not_executed_budget': 20}
+skipped_risky=16 risk={'yes': 14, 'no': 180, 'unknown': 22} inferred=198 collection_item=2 volatile_regions={}
+validator: errors=0 warnings=0
+wrote 37 labels -> /Users/neuron.bot/.paseo/worktrees/0galzdph/feat-realsite-eval/eval/maps/realsite-rq2/sauce-d1/sauce-d1-20261106-231fd2/labels/ls-heuristic-v0.jsonl
+{"states": 7, "ok": 7, "failed": [], "replies": 7, "retries": 0, "cache_hits": 0, "tokens_in": 5325, "tokens_out": 2175, "key_actions": 33, "dropped": [], "labels": 95, "by_kind": {"capability/ko/state": 21, "capability/en/state": 14, "capability/ko/action": 51, "action_hint/ko/action": 9}}
+wrote 95 labels -> /Users/neuron.bot/.paseo/worktrees/0galzdph/feat-realsite-eval/eval/maps/realsite-rq2/sauce-d1/sauce-d1-20261106-231fd2/labels/ls-llm-v0.jsonl
+rebuilt /Users/neuron.bot/.paseo/worktrees/0galzdph/feat-realsite-eval/eval/maps/realsite-rq2/sauce-d1/sauce-d1-20261106-231fd2
