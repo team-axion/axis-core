@@ -7,7 +7,7 @@
 ## 0. 한 화면 요약
 
 - **settle**: 캐러셀·시계·롱폴링·자동재생 동영상 픽스처에서 대기가 8 s 상한에 걸리던 문제를 없앴다. 빌드 81 s → 9 s, 40 s → 7.5 s, 대기 상한 걸림 0회 [측정]. **실사이트 konkuk에서는 아직 확인 못 함**(§4: v0.1 첫 버전으로 18/18 상한, 원인 추정 뒤 고친 코드는 재확인 안 함).
-- **prefetch**: Speculation Rules / link prefetch를 페이지 쪽에서 무력화했다. 픽스처에서 서버 prefetch hit 67 → 0, 빌더가 센 문서 요청 = 서버 문서 GET(10 = 10) [측정]. 이제 `page_loads`는 실제로 나간 문서 요청 수다.
+- **prefetch**: Speculation Rules / link prefetch를 페이지 쪽에서 무력화했다. 픽스처(dyn-spec)에서 서버 prefetch hit 60 → 0, 서버 문서 GET 67 → 10, 빌더가 센 문서 요청 = 서버 문서 GET(10 = 10) [측정]. (2026-11-06 numcheck: 원래 "67 → 0"이라 적었는데 `docs/measure/builder-v01-*.json`의 `server_prefetch`는 60 → 0이다.) 이제 `page_loads`는 실제로 나간 문서 요청 수다.
 - **호버 메뉴**: aria-expanded 없는 CSS/JS 호버 메뉴를 열어 in-place 상태(`ui.expanded`에 `hover:…`)와 `kind=hover` 행동으로 남긴다. 픽스처에서 하위 메뉴 링크 4개가 처음으로 지도에 들어감 [측정].
 - **POST 이동**: 차단은 그대로, 사유를 `post_navigation`으로 따로 세고 validator `coverage_loss`에 올린다. 서버 POST 0 [측정].
 - **스키마 rev3**: 새 사유 5개, `Action.note`, `Locator.shadow_path`, `ParamSlot.group`, `kind=hover`, 내용 서명 variant 규칙, 변환 스크립트. 데모 지도 2개를 변환해 활성화했다(ID 그대로).
