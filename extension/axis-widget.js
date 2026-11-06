@@ -85,6 +85,7 @@
       pickFilterPh: '이름으로 찾기', pickNone: '맞는 항목이 없어요.',
       tipPh: ' (입력칸 안내 문구: "{0}")', tipOpts: ' (고를 수 있는 값: {0})', noObserver: '관측기를 못 불러왔어요: {0}',
       // v2: 가림(창 닫기 우회), 호버 복합 단계, 반복 감지, 관문 안내
+      fixedCover: '안내할 곳이 화면에 붙어 있는 메뉴에 일부 가려져 있어요. 테두리 안의 보이는 부분을 누르거나 화면을 조금 움직여 보세요.',
       detourTitle: '먼저 이 창을 닫으세요', detourTip: "'{0}' 버튼을 누르면 창이 닫혀요.", detourTipX: '창의 닫기 버튼({0})을 누르세요.',
       escHint: ' Esc 키로도 닫힐 수 있어요.', detourThen: '창이 닫히면 이어서: {0}',
       detourEsc: '창이 안내할 곳을 가리고 있어요. Esc 키를 눌러 창을 닫아 보세요. 닫히면 이어서 안내할게요.',
@@ -141,6 +142,7 @@
       pickQ: 'Which item? Pick a name and I will show that row.', pickFilterAria: 'Find an item by name',
       pickFilterPh: 'Find by name', pickNone: 'No matching items.',
       tipPh: ' (field hint: "{0}")', tipOpts: ' (possible values: {0})', noObserver: 'Could not load the observer: {0}',
+      fixedCover: 'Part of the marked item is covered by a menu fixed to the screen. Press the visible part inside the ring or scroll a little.',
       detourTitle: 'Close this dialog first', detourTip: "Press '{0}' to close it.", detourTipX: 'Press the close button of the dialog ({0}).',
       escHint: ' The Esc key may also close it.', detourThen: 'After it closes: {0}',
       detourEsc: 'A dialog is covering the part of the page I want to show you. Try the Esc key to close it. I will continue when it is gone.',
@@ -818,9 +820,13 @@
       try { target.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' }); } catch (e) { /* old browsers */ }
     }
     var occ = occluder(target);
-    if (occ) return startDetour(target, step, occ);
+    if (occ && !isDialog(occ.layer) && !same) occ = scrollClear(target);   // 화면에 붙은 막대/메뉴: 먼저 가리지 않는 자리로 옮겨 봄
+    // 창(dialog류)이거나, 동의 창이거나, 닫기 버튼이 있으면 우회. 닫을 것 없는 고정 메뉴(건국대 오른쪽 퀵메뉴 등)는 Esc 안내가 틀리므로
+    // 테두리를 그대로 그리고 '일부 가려져 있어요'만 알린다
+    if (occ && (isDialog(occ.layer) || isConsent(occ.layer) || findClose(occ.layer, isConsent(occ.layer)))) return startDetour(target, step, occ);
     endDetour();
     drawRing(target, step, tipFor(target, step), step.kind === 'hover' ? 'hover' : step.irreversible === 'yes' ? 'danger' : '');
+    if (occ) { setTier('yellow', t('fixedCover')); host.setAttribute('data-covered', '1'); } else host.removeAttribute('data-covered');
     if (step.kind === 'hover') hoverWatch('parent', step, target);
     else if (canReopen(step) && parentFor() !== target) { drawRing2(parentFor(), 'hover'); hoverWatch('child', step, target); }
     else hoverStop();
@@ -847,6 +853,7 @@
   }
   function clearRing() {
     hl.el = null; hl.step = null;
+    host.removeAttribute('data-covered');
     $('.ring').hidden = true; $('.tip').hidden = true;
     cancelAnimationFrame(timers.raf);
   }
@@ -913,6 +920,18 @@
     try { r = ht(target); } catch (e) { return null; }
     if (!r.measured || !r.covered || !r.layer || r.hit === host || r.layer === host || r.layer.contains(target)) return null;
     return r;
+  }
+  function isDialog(layer) {
+    try { return layer.matches('dialog,[role=dialog],[role=alertdialog],[aria-modal=true],[popover]'); } catch (e) { return false; }
+  }
+  function scrollClear(target) {   // 가운데가 가리면 위/아래 끝 자리도 재 봄. 다 가리면 가운데로 되돌림
+    var blocks = ['start', 'end'];
+    for (var i = 0; i < blocks.length; i++) {
+      try { target.scrollIntoView({ block: blocks[i], inline: 'nearest', behavior: 'instant' }); } catch (e) { return occluder(target); }
+      if (!occluder(target)) return null;
+    }
+    try { target.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' }); } catch (e) { /* old */ }
+    return occluder(target);
   }
   function isConsent(layer) {
     return CONSENT.test([layer.id, layer.getAttribute('class'), layer.getAttribute('aria-label'), (layer.textContent || '').slice(0, 600)].join(' '));

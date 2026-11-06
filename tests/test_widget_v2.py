@@ -153,6 +153,22 @@ def test_escape_only():
         ctx.close()
 
 
+def test_fixed_menu_cover():
+    """닫을 것 없는 고정 메뉴(퀵메뉴)가 대상을 가림: Esc 안내/우회 없이 테두리 + '일부 가려져 있어요'."""
+    quick = ("sessionStorage.setItem('hb-cookie', '1'); document.addEventListener('DOMContentLoaded', () => {"
+             " const q = document.createElement('div'); q.className = 'float-box';"
+             " q.style.cssText = 'position:fixed;left:0;bottom:0;width:260px;height:160px;background:#eee;z-index:40';"
+             " q.innerHTML = '<a href=\"/events/\">빠른 메뉴</a>'; document.body.appendChild(q); });")
+    ctx, page, _, turn = session("/", "회사 소개 보고 싶어", init=quick)
+    try:
+        wait_attr(page, "data-covered", "1")
+        out = {"detour": attr(page, "data-detour"), "on": ring_on(page, "footer a:nth-of-type(1)"), "msg": shadow_text(page, ".bar .msg")}
+        assert out["detour"] is None and out["on"] and "화면에 붙어 있는 메뉴" in (out["msg"] or ""), out
+        RESULTS["fixed_menu_cover"] = out
+    finally:
+        ctx.close()
+
+
 def test_unnamed_target():
     """이름 없는 아이콘 버튼: 위치/영역/아이콘만으로 설명(이름은 안 지어냄)."""
     ctx, page, _, turn = session("/", "장바구니 보기")
@@ -382,7 +398,7 @@ def main() -> int:
     from eval.env import Env
     CTX["env"] = Env()
     CTX["origin"] = CTX["env"].origins["hanbit-living"]
-    tests = [test_server_parts, test_cookie_close, test_consent_choose, test_consent_later_not_pointed, test_survey_dialog_return, test_escape_only,
+    tests = [test_server_parts, test_cookie_close, test_consent_choose, test_consent_later_not_pointed, test_survey_dialog_return, test_escape_only, test_fixed_menu_cover,
              test_unnamed_target, test_hover_composite, test_hover_keyboard, test_hover_direct, test_repeat_stop,
              test_gate_inline, test_gate_missing_field, test_preview_gate_badge]
     ok = 0
