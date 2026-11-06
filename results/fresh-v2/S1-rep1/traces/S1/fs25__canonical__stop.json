@@ -1,0 +1,106 @@
+{
+ "task": "fs25",
+ "site": "saesol-gov",
+ "split": "fresh",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "canonical",
+ "request": "시에서 언론에 배포한 자료 보고 싶어",
+ "system": "S1",
+ "mode": "stop",
+ "success": true,
+ "end": "gold_state_reached",
+ "actions": 2,
+ "turns": 2,
+ "highlights": 2,
+ "wrong_highlights": 0,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "first_ms": 1183.9,
+ "turn_ms": [
+  1300.4
+ ],
+ "llm_calls": 2,
+ "llm_errors": 0,
+ "prompt_tokens": 1786,
+ "completion_tokens": 34,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 1183.9,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":12,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 22,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "button",
+    "name": "새솔 소식"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "새솔 소식",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1279.7,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":14,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 24,
+    "prompt_version": "s1-v3"
+   },
+   "el": {
+    "role": "link",
+    "name": "보도자료"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "보도자료",
+    "text": null
+   },
+   "did": "click"
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/news/press"
+  ]
+ ],
+ "wall_s": 2.88
+}
