@@ -2,7 +2,7 @@
 
 - 머리글 메가 메뉴: 부모가 진짜 링크('가구' -> /furniture/, '고객센터' -> /help/), 마우스를 올리거나 포커스하면(:hover, :focus-within)
   하위 링크가 보임. aria-expanded 없음(건국대 '대학/대학원'처럼 부모를 누르면 다른 화면으로 감)
-- 쿠키 동의 배너(아래 고정, 높이 190px): '모두 동의', '거부', 이름 '닫기'인 × 버튼. 바닥글 링크를 가림. sessionStorage hb-strict=1이면 닫기 없이 동의/거부만
+- 쿠키 동의 배너(아래 고정, 높이 190px): '모두 동의', '거부', 이름 '닫기'인 × 버튼. 바닥글 링크를 가림. sessionStorage hb-strict=1이면 닫기 없이 동의/거부만(=later면 '나중에'도)
 - 설문 창(role=dialog, 위쪽 넓게 고정): /furniture/와 그 아래 화면에서 뜸, '설문 참여하기' 링크 + '닫기' 버튼. 상품 칸/본문 링크를 가림
 - Esc로만 닫히는 이벤트 안내 창(/events/, 닫기 버튼 없음)
 - 이름 없는 아이콘 버튼(머리글 장바구니, svg만, aria-label 없음)
@@ -61,13 +61,14 @@ border:2px solid #a16207;border-radius:14px;padding:24px}"""
 ICON = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M3 4h2l3 12h11l2-8H7" fill="none" stroke="#333"/></svg>'
 
 OVERLAY_JS = """<script>(function(){
-  var ss = window.sessionStorage, strict = ss.getItem('hb-strict') === '1';
+  var ss = window.sessionStorage, strict = !!ss.getItem('hb-strict'), later = ss.getItem('hb-strict') === 'later';
   function gone(id, key){ var e = document.getElementById(id); if (e) e.remove(); if (key) ss.setItem(key, '1'); }
   window.__hb = { gone: gone };
   if (!ss.getItem('hb-cookie')) {
     var c = document.createElement('div'); c.id = 'cookie'; c.setAttribute('aria-label', '쿠키 동의');
     c.innerHTML = '<p><b>쿠키 사용 안내</b> 이 사이트는 더 나은 서비스를 위해 쿠키를 사용합니다. 동의 여부를 골라 주세요.</p>' +
       '<button type="button" class="acc">모두 동의</button> <button type="button" class="rej">거부</button>' +
+      (later ? ' <button type="button" class="later">나중에</button>' : '') +
       (strict ? '' : '<button type="button" class="x" aria-label="닫기">×</button>');
     document.body.appendChild(c);
     c.querySelector('.acc').onclick = function(){ gone('cookie', 'hb-cookie'); };

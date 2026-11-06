@@ -113,6 +113,18 @@ def test_consent_choose():
         ctx.close()
 
 
+def test_consent_later_not_pointed():
+    """동의 창의 '나중에'도 고르기(거절)라 닫기로 안 본다: 동의/거부/나중에만 있으면 여전히 '직접 고르세요'."""
+    ctx, page, _, turn = session("/", "매장 찾기", init="sessionStorage.setItem('hb-strict', 'later')")
+    try:
+        wait_attr(page, "data-detour", "choose")
+        out = {"later_btn": page.evaluate("() => !!document.querySelector('#cookie .later')"), "hl": attr(page, "data-hl")}
+        assert out["later_btn"] and out["hl"] is None, out
+        RESULTS["consent_later"] = out
+    finally:
+        ctx.close()
+
+
 def test_survey_dialog_return():
     """설문 창이 본문 링크를 가림 -> '닫기' 버튼. 창이 (클릭 없이) 사라져도 MutationObserver로 원래 단계로."""
     ctx, page, _, turn = session("/furniture/", "공방 이야기 읽고 싶어")
@@ -182,6 +194,13 @@ def test_hover_composite():
         wait_attr(page, "data-hover", "child")
         out["child_again"] = ring_on(page, C)
         assert out["reopen_on_parent"] and "다시 마우스를" in out["reopen_tip"] and out["child_again"], out
+        page.mouse.move(640, 700)
+        page.reload()                                         # 메뉴 안 단계에서 페이지를 새로 열어도(위젯 새로 시작) 부모를 다시 가리킴
+        wait_attr(page, "data-hover", "reopen", timeout=10000)
+        out["after_reload_on_parent"] = ring_on(page, P)
+        assert out["after_reload_on_parent"] and attr(page, "data-pos") == "1", out
+        mouse_to(page, P)
+        wait_attr(page, "data-hover", "child")
         mouse_to(page, C)
         page.mouse.down(); page.mouse.up()                    # 사용자가 자식을 누름
         page.wait_for_url("**/furniture/chairs/")
@@ -234,6 +253,11 @@ def test_repeat_stop():
         page.locator("#cookie .x").click()                    # 배너는 먼저 사용자가 닫음
         wait_ring(page, "footer a[href='/faq/']")
         page.evaluate("() => document.querySelector(\"footer a[href='/faq/']\").addEventListener('click', e => e.preventDefault())")
+        for _ in range(3):                                    # 엉뚱한 곳 클릭은 반복으로 안 셈
+            page.locator("main h1").click()
+            page.wait_for_timeout(500)
+        out0 = {"stuck_after_stray": attr(page, "data-stuck")}
+        assert out0["stuck_after_stray"] is None, out0
         for _ in range(2):
             page.locator("footer a[href='/faq/']").click()
             page.wait_for_timeout(700)
@@ -336,6 +360,11 @@ def test_server_parts():
     out["no_fill"] = decide(p, 0, w(other_hover, [st[1]["src"]]), set())["kind"]    # 옛 위젯(알림 없음): 예전 규칙 그대로
     out["stay_base"] = decide(p, 1, w(home), {0})["kind"]                            # 호버 다음 단계에서 기본 화면으로 보임: 뒤로 안 감
     out["back_old"] = decide(p, 1, w(home), set())["kind"]
+    p3 = {"goal": {}, "goal_state": "Z", "steps": [{"kind": "hover", "src": "A", "in_place": False},
+                                                    {"kind": "click", "src": "H", "in_place": False},
+                                                    {"kind": "click", "src": "C", "in_place": False}]}
+    out["forward_first"] = decide(p3, 1, w("C", ["A"]), {0})     # 앞으로 가는 판정이 '호버 다음 단계 그대로'보다 먼저
+    assert out["forward_first"] == {"kind": "advance", "pos": 2}, out
     assert out["adv"] == "advance" and out["no_fill"] == "replan" and out["stay_base"] == "stay" and out["back_old"] == "back", out
     # 지도에 없는 창(설문)이 떠 있으면 그 창을 빼고 맞춤
     fur = next(s for s in gv.state_list if s.url_template == "/furniture")
@@ -353,7 +382,7 @@ def main() -> int:
     from eval.env import Env
     CTX["env"] = Env()
     CTX["origin"] = CTX["env"].origins["hanbit-living"]
-    tests = [test_server_parts, test_cookie_close, test_consent_choose, test_survey_dialog_return, test_escape_only,
+    tests = [test_server_parts, test_cookie_close, test_consent_choose, test_consent_later_not_pointed, test_survey_dialog_return, test_escape_only,
              test_unnamed_target, test_hover_composite, test_hover_keyboard, test_hover_direct, test_repeat_stop,
              test_gate_inline, test_gate_missing_field, test_preview_gate_badge]
     ok = 0
