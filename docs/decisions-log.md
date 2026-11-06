@@ -373,3 +373,11 @@
 13. **migrate_rev3 버그**: `models.SCHEMA_REV`를 써서 rev4가 되면 rev3 변환이 rev4라고 적을 뻔함 → `TO_REV = 3` 고정(테스트 그대로 통과).
 14. **묶음 표본 두 번째 클릭 전 예산 다시 검사**: v0.1부터 있던 동작(검사 한 번에 reach+click 두 번)이 v0.2 순서에서 상한 40을 41-42로 넘김 → 고침.
 15. **지도 디렉터리는 안 씀**: rev4 변환은 dry-run만(datago 3개 바뀜), 라이브 지도는 `results/builder-v02/live-maps/`에만, fresh v0.2 지도는 git 무시 `eval/scratch/maps/bv02/`. `maps/`, `eval/maps/`의 ACTIVE는 그대로(다른 브랜치가 maps를 다시 빌드 중).
+
+### labeler-v1 결과 반영 (2026-11-07)
+
+16. **LLM 단계는 `tools/run_labeler_v1_llm_stage.sh` 한 번으로 실행됨**(로그 `results/labeler-v1/llm_stage.log`). 사전 등록 판정: 라벨 품질 주 판정(held-out heavy − llm-v0 −0.033 [−0.183, +0.133])과
+    끝에서 끝 주 판정(fresh S0+Lh − S0+L −1.2%p [−5.0, +2.6]) 둘 다 "낫다고 할 수 없다"로 적는다. 규칙 9는 mf-sum을 골랐고 그대로 돌렸다(S0+Lh+mf-sum 22%).
+17. 실사이트 검색의 S0+Lh+R − S0+L+R +11.7%p [+2.3, +20.6]은 사전 등록에서 '실사이트는 검색 지표만'으로 정한 부 비교라 결론 문장에는 "검색 지표에서만, 에피소드 미확인"을 붙인다.
+18. 무거운 쪽 실패 25개도 같은 4분류로 에이전트가 채웠다(label 13, retrieval 7, graph 5, widget 0). '요약 끌개'는 분류를 하다가 붙인 이름이다(사전에 정한 유형 아님).
+19. main(e70dec6d) 병합 충돌 2곳(decisions-log, schema/CHANGELOG)은 양쪽 기록을 지우지 않고 그대로 이어 붙였다. 보안 테스트는 고치지 않았다(그대로 ALL PASS).
