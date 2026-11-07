@@ -399,6 +399,7 @@
     '.fi{width:26px;height:26px;flex:none;background:#fff;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z%27/%3E%3Cpath d=%27M9.5 10.2l1.8 1.8 3.2-3.4%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z%27/%3E%3Cpath d=%27M9.5 10.2l1.8 1.8 3.2-3.4%27/%3E%3C/svg%3E") center/contain no-repeat}',
     '.fl{display:inline-block;max-width:120px;overflow:hidden;white-space:nowrap;transition:max-width var(--d2) var(--ease),opacity var(--d1) var(--ease)}',
     ':host([data-fab=compact]) .fab{padding:0;width:56px}:host([data-fab=compact]) .fl{max-width:0;opacity:0}',
+    ':host([data-fabside=left]) .fab{right:auto;left:24px}',
     '.fdot{position:absolute;top:-2px;right:-2px;min-width:22px;height:22px;padding:0 6px;border-radius:var(--r44);background:#fff;color:var(--point-ink);font-size:13px;font-weight:700;line-height:22px;box-shadow:0 0 0 1px var(--line-2)}',
     // 패널(라운지): 흰 카드 반경 20. 첫 화면 = 하려는 일 pill + 안내 방식 세 줄 + 최근 찾은 일, 찾으면 같은 화면에서 결과(뒤로 = 첫 화면)
     '.panel{position:fixed;right:24px;bottom:96px;z-index:2147483646;width:min(380px,calc(100vw - 32px));max-height:calc(100vh - 120px);overflow:auto;overscroll-behavior:contain;background:var(--bg);color:var(--text-2);border-radius:var(--r20);box-shadow:var(--shadow);font-size:15px;line-height:1.5;padding-bottom:20px;transform-origin:bottom right;animation:axis-in var(--d2) var(--ease)}',
@@ -979,12 +980,20 @@
   function clearHl() { clearRing(); endDetour(); hoverStop(); }
   // 코치 카드가 테두리와 겹치면 다른 모서리로: 아래 오른쪽 → 아래 왼쪽 → 위 오른쪽 → 위 왼쪽, 다 겹치면 가장 덜 겹치는 곳.
   // 좁은 화면(카드가 전체 폭)은 아래/위만. 카드가 대상을 가리면 사용자 클릭이 위젯에 떨어진다
+  // 카드를 접은 동안 런처(오른쪽 아래)가 테두리 대상과 겹치면 왼쪽 아래로 옮긴다(런처가 사용자 클릭을 가로채지 않게)
+  function fabDodge(r) {
+    if (!S.min) { host.removeAttribute('data-fabside'); return; }
+    var W = vw(), gap = 12, s = 56, m = W <= 520 ? 16 : 24, x = W - m - s, y = innerHeight - m - s;
+    var hit = r.right + gap > x && r.left - gap < x + s && r.bottom + gap > y && r.top - gap < y + s;
+    if (hit) host.setAttribute('data-fabside', 'left'); else host.removeAttribute('data-fabside');
+  }
+  function vw() { return document.documentElement.clientWidth || innerWidth; }   // fixed 위치의 기준 폭(스크롤 막대 뺌)
   function dockBar(r) {
     var bar = $('.bar');
-    if (bar.hidden) return;
-    var narrow = innerWidth <= 520, m = narrow ? 8 : 24, gap = 12, h = bar.offsetHeight, w = bar.offsetWidth;
-    var spots = narrow ? [['br', innerWidth - m - w, innerHeight - m - h], ['tr', innerWidth - m - w, m]]
-      : [['br', innerWidth - m - w, innerHeight - m - h], ['bl', m, innerHeight - m - h], ['tr', innerWidth - m - w, m], ['tl', m, m]];
+    if (bar.hidden) return fabDodge(r);
+    var W = vw(), narrow = W <= 520, m = narrow ? 8 : 24, gap = 12, h = bar.offsetHeight, w = bar.offsetWidth;
+    var spots = narrow ? [['br', W - m - w, innerHeight - m - h], ['tr', W - m - w, m]]
+      : [['br', W - m - w, innerHeight - m - h], ['bl', m, innerHeight - m - h], ['tr', W - m - w, m], ['tl', m, m]];
     var want = null, least = 1e12;
     spots.forEach(function (sp) {
       var ox = Math.max(0, Math.min(sp[1] + w, r.right + gap) - Math.max(sp[1], r.left - gap));
@@ -1066,7 +1075,8 @@
     var n = 0;
     for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) {
       var e = document.elementFromPoint(x + w * (i + 0.5) / 3, y + h * (j + 0.5) / 3);
-      if (!e || e === host) continue;
+      if (!e) continue;
+      if (e === host) { n += 3; continue; }   // 카드·런처 아래: 말풍선이 그 뒤에 가려 안 보임
       if (hl.el && (hl.el === e || hl.el.contains(e))) { n += 5; continue; }
       var hit = null;
       try { hit = e.closest(TIP_HIT); } catch (x2) { hit = null; }
@@ -1418,7 +1428,7 @@
       if (!v.plan || v.chosen !== i) { setStatus(t('chooseNoRoute')); return; }
       S.result.chosen = i; apply(v);
       setStatus(''); render();
-    }).catch(function (err) { if (err.status === 401) return expired(); setStatus(t('noServer', err.message)); });
+    }).catch(function (err) { if (my !== epoch) return; if (err.status === 401) return expired(); setStatus(t('noServer', err.message)); });
   }
   function start() {
     bump();
@@ -1436,7 +1446,9 @@
   function setTier(t, msg) { S.tier = t; S.msg = msg; }
   function render() {
     var p = S.phase, guiding = ['guide', 'confirm', 'pick', 'lost', 'done'].indexOf(p) >= 0;
-    if (['confirm', 'pick', 'lost', 'done'].indexOf(p) >= 0) S.min = false;   // 사용자가 봐야 하는 상태는 접힌 카드를 다시 폄
+    // 사용자가 봐야 하는 상태(확인, 고르기, 길 잃음, 끝, 창 닫기 우회, 노랑/빨강 메시지)는 접힌 카드를 다시 폄
+    if (['confirm', 'pick', 'lost', 'done'].indexOf(p) >= 0 || dt || S.tier === 'yellow' || S.tier === 'red') S.min = false;
+    if (!S.min) host.removeAttribute('data-fabside');
     $('.panel').hidden = !(p === 'panel' || p === 'preview');
     $('.fab').setAttribute('aria-expanded', String(!$('.panel').hidden));
     $('.fab').hidden = guiding && !S.min;
@@ -1700,19 +1712,20 @@
     var dlg = $('.dialog'), bar = $('.bar');
     if (dlg.hidden) return;
     dlg.style.top = ''; dlg.style.bottom = ''; dlg.style.left = ''; dlg.style.right = ''; dlg.removeAttribute('data-place');
-    if (bar.hidden) { dlg.setAttribute('data-place', 'center'); return; }
+    function center() { dlg.style.left = ''; dlg.style.right = ''; dlg.style.top = ''; dlg.style.bottom = ''; dlg.setAttribute('data-place', 'center'); }
+    if (bar.hidden) { center(); return; }
     // 들어오는 움직임(translate) 중에도 자리가 맞게 레이아웃 값(offset*)으로 잰다
     var b = { top: bar.offsetTop, left: bar.offsetLeft, bottom: bar.offsetTop + bar.offsetHeight, right: bar.offsetLeft + bar.offsetWidth },
       h = dlg.offsetHeight, gap = 8, dock = bar.getAttribute('data-dock') || 'br';
-    if (innerWidth > 520) {   // 카드와 같은 쪽(왼쪽/오른쪽)에 붙임
+    if (vw() > 520) {   // 카드와 같은 쪽(왼쪽/오른쪽)에 붙임
       dlg.style.left = dock === 'bl' || dock === 'tl' ? b.left + 'px' : 'auto';
-      dlg.style.right = dock === 'bl' || dock === 'tl' ? 'auto' : (innerWidth - b.right) + 'px';
+      dlg.style.right = dock === 'bl' || dock === 'tl' ? 'auto' : (vw() - b.right) + 'px';
     }
     if (dock === 'tr' || dock === 'tl') {
       if (b.bottom + gap + h <= innerHeight - 8) { dlg.style.top = (b.bottom + gap) + 'px'; dlg.style.bottom = 'auto'; }
-      else dlg.setAttribute('data-place', 'center');
+      else center();
     } else if (b.top - gap - h >= 8) dlg.style.bottom = (innerHeight - b.top + gap) + 'px';
-    else dlg.setAttribute('data-place', 'center');
+    else center();
   }
   // 단계가 바뀔 때만 스크린리더에 알린다(같은 글을 다시 써서 되풀이해 읽히지 않게)
   var lastSay = '';

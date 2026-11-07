@@ -352,6 +352,37 @@ def test_launcher_lounge_ring(browser):
     assert out["minimized"] == {"bar": False, "fab": True, "dot": "1/3", "ring": True} and out["restored"], out
 
 
+def test_dialog_on_screen(browser):
+    """낮은 창(카드 + 확인 창이 세로로 안 들어감): 확인 창이 화면 가운데로 오고 화면 밖으로 안 나감(리뷰 2차: 왼쪽 모서리 카드일 때 -162px로 밀렸음)."""
+    out = {}
+    for vp, dock in (((1280, 560), "bl"), ((1280, 560), "br"), ((390, 600), None)):
+        ctx = browser.new_context(viewport={"width": vp[0], "height": vp[1]})
+        page = ctx.new_page()
+        try:
+            page.goto(CTX["origin"] + "/")
+            open_and_ask(page, CANCEL_Q)
+            page.locator("axis-help .start").click()
+            wait_highlight(page)
+            E.click_highlight(page)
+            wait_attr(page, "data-phase", "pick")
+            page.locator("axis-help .picks button.pick", has_text="Order 1003").first.click()
+            wait_highlight(page)
+            E.click_highlight(page)
+            wait_attr(page, "data-phase", "confirm")
+            if dock:   # 카드 모서리를 정해 두고 다시 자리 잡기(창 크기 바뀜 이벤트)
+                page.evaluate(f"(d) => {{ {W}.shadowRoot.querySelector('.bar').setAttribute('data-dock', d); window.dispatchEvent(new Event('resize')); }}", dock)
+            page.wait_for_timeout(450)
+            g = page.evaluate(f"""() => {{ const r = {W}.shadowRoot, d = r.querySelector('.dialog'), b = d.getBoundingClientRect(),
+              s = r.querySelector('.dialog .show').getBoundingClientRect();
+              return {{ place: d.getAttribute('data-place'), rect: [b.left, b.top, b.right, b.bottom].map(Math.round),
+                       show: [s.left, s.right].map(Math.round), vw: innerWidth, vh: innerHeight }}; }}""")
+            out[f"{vp[0]}x{vp[1]}-{dock}"] = g
+            assert g["rect"][0] >= 0 and g["rect"][2] <= g["vw"] and g["show"][0] >= 0 and g["show"][1] <= g["vw"], g
+        finally:
+            ctx.close()
+    RESULTS["dialog_on_screen"] = out
+
+
 def test_copy_rules():
     """문구 규칙(docs/ui-redesign.md §6): 위젯 문구 표(STR)에 느낌표, '주세요/드려요/할게요/드릴게요', 이모지, please, 'I will' 없음."""
     src = (ROOT / "widget" / "axis-widget.js").read_text(encoding="utf-8")
@@ -404,6 +435,7 @@ def main():
             ok &= run("contrast >= 4.5:1 on plain and dark/hostile host pages, UI edges >= 3:1", test_contrast, b)
             ok &= run("targets >= 44px, text >= 16px, desktop + 390x844, confirm not over bar", test_targets, b)
             ok &= run("launcher label folds on scroll, lounge -> results -> back, minimize card, ring follows target radius", test_launcher_lounge_ring, b)
+            ok &= run("confirm dialog stays on screen in short viewports (card docked left/right, mobile)", test_dialog_on_screen, b)
             b.close()
     finally:
         srv.shutdown()
