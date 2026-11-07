@@ -37,10 +37,12 @@ def main():
     ap.add_argument("--match", default="*")
     ap.add_argument("--width", type=int, default=480, help="그림 한 칸 너비(px)")
     ap.add_argument("--cols", type=int, default=0, help="한 줄 칸 수(비교면 짝수, 기본 2)")
+    ap.add_argument("--skip", default="", help="이름에 이 글자가 든 그림은 뺌(쉼표로 여러 개)")
     a = ap.parse_args()
     dirs = [Path(d) for d in a.dirs]
     pat = a.match if a.match.endswith(".png") else a.match + "*.png" if "*" not in a.match else a.match + ".png"
     names = sorted({p.name for p in dirs[0].glob("*.png") if fnmatch.fnmatch(p.name, pat) or a.match in p.name})
+    names = [n for n in names if not any(x and x in n for x in a.skip.split(","))]
     cells = []
     for n in names:
         row = [d / n for d in dirs]

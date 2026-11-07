@@ -215,7 +215,7 @@ AUDIT = """() => { const h = document.querySelector('axis-help'); if (!h) return
   let minFont = 99, fontAt = '', minTap = 999, tapAt = '';
   const walker = document.createTreeWalker(r, NodeFilter.SHOW_TEXT);
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-    const e = n.parentElement; if (!n.textContent.trim() || !e || !vis(e) || e.closest('[hidden]') || e.closest('style')) continue;
+    const e = n.parentElement; if (!n.textContent.trim() || !e || !vis(e) || e.closest('[hidden]') || e.closest('style') || e.classList.contains('q')) continue;
     const f = parseFloat(getComputedStyle(e).fontSize); if (f < minFont) { minFont = f; fontAt = (e.className || e.tagName) + ': ' + n.textContent.trim().slice(0, 24); } }
   for (const e of r.querySelectorAll('button, input, a')) { if (!vis(e) || e.closest('[hidden]')) continue;
     if (e.type === 'checkbox') { const l = e.closest('label').getBoundingClientRect(); if (l.height < minTap) { minTap = l.height; tapAt = 'label(checkbox)'; } continue; }

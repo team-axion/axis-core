@@ -1488,9 +1488,9 @@
     $('.home').hidden = hasRes;
     $('.back').hidden = !hasRes;
     if (hasRes) host.setAttribute('data-has-result', ''); else host.removeAttribute('data-has-result');
-    var rec = $('.recent'), last = !hasRes && S.lastQuery;
+    var rec = $('.recent'), last = !hasRes && S.lastQuery && S.lastQuery !== S.query ? S.lastQuery : '';   // 방금 실패한 요청은 다시 안 보임
     rec.hidden = !last;
-    if (last) $('.again').textContent = S.lastQuery;
+    if (last) $('.again').textContent = last;
     cands.hidden = !(r && r.candidates.length);
     prev.hidden = !(S.phase === 'preview' && S.plan);
     if (!cands.hidden) {

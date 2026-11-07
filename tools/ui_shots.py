@@ -287,6 +287,23 @@ def s_en_preview(page, d):
     page.wait_for_timeout(250)
 
 
+def s_home_recent(page, d):
+    """라운지: 한 번 찾고 '처음 화면으로' 돌아온 첫 화면(최근 찾은 일)."""
+    page.goto(d.mini + "/")
+    ask(page, "주문 취소하고 싶어")
+    page.locator("axis-help .back").click()
+    page.wait_for_timeout(300)
+
+
+def s_minimized(page, d):
+    """안내 카드를 접어 런처에 진행 점만 남긴 상태(테두리는 그대로)."""
+    page.goto(d.mini + "/")
+    ask(page, "주문 취소하고 싶어")
+    start(page)
+    page.locator("axis-help .bar .min").click()
+    page.wait_for_timeout(400)
+
+
 def s_h_hover(page, d):
     page.goto(d.hanbit + "/")
     page.evaluate("() => window.__hb && window.__hb.gone('cookie', 'hb-cookie')")
@@ -408,7 +425,8 @@ STATES = {
     "w-panel-empty": s_panel_empty, "w-preview": s_preview, "w-notfound": s_notfound, "w-offline": s_offline,
     "w-guide1": s_guide1, "w-pick": s_pick, "w-confirm": s_confirm, "w-confirm-checked": s_confirm_checked,
     "w-danger": s_danger, "w-done-action": s_done_action, "w-replan": s_replan, "w-lost": s_lost, "w-type": s_type,
-    "w-en-preview": s_en_preview, "w-en-guide": s_en,
+    "w-home-recent": s_home_recent, "w-minimized": s_minimized,
+    # 영어 장면(w-en-*)은 2차에서 뺐다: 지도 라벨이 한국어뿐이라 영어 위젯에 한국어 후보 이름이 섞인다(docs/ui-redesign.md §6)
     # 위젯 (한빛 리빙)
     "h-hover": s_h_hover, "h-hover-child": s_h_hover_child, "h-done": s_h_done, "h-cookie": s_h_cookie,
     "h-consent": s_h_consent, "h-stuck": s_h_stuck, "h-gate": s_h_gate, "h-unnamed": s_h_unnamed,
