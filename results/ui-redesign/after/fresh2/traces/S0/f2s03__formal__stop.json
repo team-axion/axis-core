@@ -29,12 +29,12 @@
  "direct_used": 0,
  "repeat_stop": false,
  "user_rules": "v2",
- "first_ms": 563.3,
+ "first_ms": 561.2,
  "turn_ms": [
-  186.4,
-  178.6,
-  187.8,
-  194.9
+  185.4,
+  186.1,
+  184.4,
+  196.1
  ],
  "llm_calls": 0,
  "llm_errors": 0,
@@ -47,7 +47,7 @@
  "trace": [
   {
    "turn": "highlight",
-   "sys_ms": 563.3,
+   "sys_ms": 561.2,
    "url": "/minwon/list",
    "note": "",
    "el": {
@@ -117,7 +117,63 @@
   },
   {
    "turn": "highlight",
-   "sys_ms": 1207.6,
+   "sys_ms": 1205.5,
+   "url": "/facility/reserve?f=gym-a",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": "이용 시간"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "select"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1242.4,
+   "url": "/facility/reserve?f=gym-a",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": "이용 시간"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "select"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1215.0,
+   "url": "/facility/reserve?f=gym-a",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": "이용 시간"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "select"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1216.5,
+   "url": "/facility/reserve?f=gym-a",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": "이용 시간"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "select"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1215.3,
    "url": "/facility/reserve?f=gym-a",
    "note": "",
    "el": {
@@ -132,62 +188,6 @@
   {
    "turn": "highlight",
    "sys_ms": 1214.1,
-   "url": "/facility/reserve?f=gym-a",
-   "note": "",
-   "el": {
-    "role": "combobox",
-    "name": "이용 시간"
-   },
-   "on_route": false,
-   "confirmed": false,
-   "sys_el": null,
-   "did": "select"
-  },
-  {
-   "turn": "highlight",
-   "sys_ms": 1213.3,
-   "url": "/facility/reserve?f=gym-a",
-   "note": "",
-   "el": {
-    "role": "combobox",
-    "name": "이용 시간"
-   },
-   "on_route": false,
-   "confirmed": false,
-   "sys_el": null,
-   "did": "select"
-  },
-  {
-   "turn": "highlight",
-   "sys_ms": 1210.5,
-   "url": "/facility/reserve?f=gym-a",
-   "note": "",
-   "el": {
-    "role": "combobox",
-    "name": "이용 시간"
-   },
-   "on_route": false,
-   "confirmed": false,
-   "sys_el": null,
-   "did": "select"
-  },
-  {
-   "turn": "highlight",
-   "sys_ms": 1217.2,
-   "url": "/facility/reserve?f=gym-a",
-   "note": "",
-   "el": {
-    "role": "combobox",
-    "name": "이용 시간"
-   },
-   "on_route": false,
-   "confirmed": false,
-   "sys_el": null,
-   "did": "select"
-  },
-  {
-   "turn": "highlight",
-   "sys_ms": 1211.1,
    "url": "/facility/reserve?f=gym-a",
    "note": "",
    "el": {
@@ -217,5 +217,5 @@
    "/facility/reserve?f=gym-a"
   ]
  ],
- "wall_s": 10.41
+ "wall_s": 10.43
 }

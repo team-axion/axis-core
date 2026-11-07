@@ -350,7 +350,7 @@ covered는 레이아웃 값이라 스킨에서 달라지는 것이 정상이고(
 
 출력 원문: `results/ui-redesign/compare.txt`, 결과: `results/ui-redesign/{before,after}/`.
 
-- 1차 위젯(세 번), 2차 위젯(카드를 모서리로 옮긴 직후 한 번, 마지막 코드 한 번)으로 돌렸고 모두 다른 에피소드 0이었다. 2차에서 카드 자리와 크기가 바뀌었지만 dockBar가 테두리 대상과 겹치지 않는 모서리를 고르므로 가려진 테두리와 하네스 클릭이 같았다.
+- 1차 위젯(세 번), 2차 위젯(카드를 모서리로 옮긴 직후, 문서 전 코드, 2차 리뷰 반영 코드 774a7534로 세 번)으로 돌렸고 모두 다른 에피소드 0이었다. 표와 `compare.txt`는 마지막 실행. 2차에서 카드 자리와 크기가 바뀌었지만 dockBar가 테두리 대상과 겹치지 않는 모서리를 고르므로 가려진 테두리와 하네스 클릭이 같았다.
 - `results/final-v1/S0`(git 54aca5e6)와 견주면 fresh에서 6개 에피소드가 다르다(fr21 ×3, fr23 ×2, fr31 ×1: `done` → `stopped_at_confirm`). 이 브랜치의 '전'에서도 똑같이 다르므로 위젯 탓이 아니다. final-v1 뒤 main에 들어온 8943565d("마지막 단계 risk yes/unknown이면 확인") 때문이고 성공 수(81/340)는 같다.
 
 ### 11.2 테스트 (전부 exit 0)
@@ -366,7 +366,7 @@ covered는 레이아웃 값이라 스킨에서 달라지는 것이 정상이고(
 | test_viz | 12/12 |
 | test_ui_states | 10/10 |
 | test_page_globals | ok |
-| **test_ui_a11y (새)** | ALL PASS (7): 키보드만으로 끝까지, aria-live, reduced-motion, 대비(밝은/어둡고 적대적인 호스트, 보조 글자 13px 이상), 누르는 곳 44px, 런처·라운지·접기·둥근 테두리, 문구 규칙(중복 키 포함) |
+| **test_ui_a11y (새)** | ALL PASS (8): 키보드만으로 끝까지, aria-live, reduced-motion, 대비(밝은/어둡고 적대적인 호스트, 보조 글자 13px 이상), 누르는 곳 44px, 런처·라운지·접기·둥근 테두리, 낮은 창에서 확인 창이 화면 안(리뷰 2차가 찾은 버그, 고치기 전 코드에서 실패 확인), 문구 규칙(중복 키 포함) |
 | **test_demo_skins (새)** | ALL PASS (4 픽스처) |
 | test_pipeline | 9/9 |
 | test_leakcheck | 8/8 |
@@ -379,11 +379,11 @@ covered는 레이아웃 값이라 스킨에서 달라지는 것이 정상이고(
 | test_builder_coverage | 6/6 |
 | test_builder_word_templates | 4/4 |
 
-모두 마지막 코드(bbc357cf 위젯 + 중복 키 검사)에서 한 번에 돌렸다(`/tmp` 실행 스크립트, 순서: S0 전/후 비교 → 위 모음 → 빌더). `tools/sync_extension.py --check` 통과.
+모두 bbc357cf 위젯 + 중복 키 검사 코드에서 한 번에 돌렸다(순서: S0 전/후 비교 → 위 모음 → 빌더). 그 뒤 2차 리뷰 반영(774a7534, 위젯만)으로 위젯을 쓰는 모음(test_ui_a11y, test_widget_polish, test_demo_e2e, test_widget_v2, test_confirm_slots, test_security, test_pipeline, test_page_globals, test_demo_skins)과 S0 전/후 비교를 다시 돌려 전부 통과·같음. 빌더 모음은 위젯을 안 써서 다시 안 돌렸다. `tools/sync_extension.py --check` 통과.
 
 ### 11.3 데모 리허설
 
-- 문서 명령(§1, `--skin`)으로 띄운 :8765/:8000/:8001에 `python tools/demo_walk.py`: **14/14 ok, 바깥 요청 0**. 2차 코드로 세 번(Playwright Chromium 156 두 번, `--channel chrome` 설치된 Google Chrome 157 한 번). 1차까지 합치면 아홉 번, 처음 한 번(1차 한빛 메뉴 높이)만 실패.
+- 문서 명령(§1, `--skin`)으로 띄운 :8765/:8000/:8001에 `python tools/demo_walk.py`: **14/14 ok, 바깥 요청 0**. 2차 코드로 다섯 번(Playwright Chromium 156 세 번, `--channel chrome` 설치된 Google Chrome 157 두 번, 마지막 두 번은 리뷰 반영 위젯). 1차까지 합치면 열한 번, 처음 한 번(1차 한빛 메뉴 높이)만 실패.
 - `python tools/demo_fallback_check.py`: **3/3 ok**(vLLM 502, vLLM 꺼짐, 서버 재시작) → `results/ui-redesign/fallback.json`.
 
 ## 12. 안 한 것, 남은 문제, 확인할 것
@@ -396,7 +396,8 @@ covered는 레이아웃 값이라 스킨에서 달라지는 것이 정상이고(
 - **메뉴가 열리면 본문이 아래로 움직인다**: 가리는 대신 비켜나게 한 대가. 호버 메뉴(한빛)에서 마우스를 올렸다 내리면 본문이 오르내린다. 데모 전용 스킨에서만이고 평가 HTML에는 없다.
 - **고르기 단계 카드**: 고를 목록(링크) 전체와 겹치지 않는 모서리를 고르지만, 목록이 화면 대부분을 차지하면(모바일) 가장 덜 겹치는 곳에 둔다. 그때는 카드 안의 항목 버튼으로 고르면 된다.
 - `tools/contrast_report.py`(feat/demo-style)는 옛 색을 손으로 옮긴 표라 낡았다. 지금 대비는 `tests/test_ui_a11y.py`가 계산된 색으로 잰다.
-- 이율원 확인할 것: decisions-log feat/ui-redesign 17번, 2차 18-25번.
+- **독립 리뷰 2차**(새 맥락, 읽기 전용, `git diff ec73df05..HEAD`) 지적과 처리: (1, 높음) 카드가 왼쪽 모서리이고 창이 낮으면 가운데로 둔 확인 창이 화면 밖(-162px)으로 밀림 → 고침 + 회귀 검사(고치기 전 코드에서 실패 확인), (2) 말풍선이 카드·런처 뒤 자리를 '안 가림'으로 셈 → 그 자리를 비싸게, (3) 접은 카드의 런처가 오른쪽 아래 대상을 가림 → 겹치면 런처를 왼쪽으로, 창 닫기 우회·노랑·빨강이면 카드를 다시 폄, (4) 후보를 고르는 중 '처음 화면으로'를 누르면 늦게 온 401이 '세션이 끝났어요'를 띄울 수 있음 → epoch 확인, (5) 스크롤 막대 폭 → 고정 위치 기준 폭으로, (6) 한빛 설문 창을 데모 스킨에서 줄인 것 → 데모 장면 중 설문 창이 대상을 가리는 것에 기대는 것은 없다(리허설 h3은 창이 뜨는지만 봄, 가림 우회 장면은 쿠키 배너이고 자리·높이 그대로).
+- 이율원 확인할 것: decisions-log feat/ui-redesign 17번, 2차 18-26번.
 
 ## 13. 다시 만들기
 
