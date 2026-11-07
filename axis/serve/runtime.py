@@ -4,7 +4,8 @@ POST /verify            {token, action_id, elements}   지금 세션의 지금 �
 POST /telemetry/drift   {token, kind, state_id?, action_id?, verdict?, score?, ground_via?, recovered?, replans?}
 GET  /telemetry/drift?site=&window_days=   버전/지점별 집계(ID와 숫자만)
 
-- site, version_id, session_id는 서버가 세션에서 정한다(위젯이 보낸 값은 안 믿음).
+- site, version_id, session_id는 서버가 세션에서 정한다(위젯이 보낸 값은 안 믿음). version_id = 세션이 고정된 지도 버전
+  (그사이 ACTIVE가 바뀌어도 그 세션이 실제로 쓴 버전, docs/server-bundle.md §3).
 - /verify는 세션의 지금 단계가 아니거나, 확인(confirm) 전이거나, guide가 아니면 409. 확인 전 단계는 locator를 안 주는 규칙과
   같은 이유로 대체 요소도 안 준다. 비가역/위험/슬롯 행동은 verify.py가 lost.
 - drift 이벤트는 안내를 시작해(phase guide/lost) /session/check를 한 번 이상 보낸 세션만 받는다(미리보기 세션은 409).
@@ -56,7 +57,7 @@ def router(sites: dict, events, sessions: Sessions) -> APIRouter:
             st = g.step()
             if g.phase != "guide" or not st or st["action_id"] != req.action_id or g.needs_confirm():
                 raise HTTPException(409, "not the current confirmed step of this session")
-            sm = sites[g.site]
+            sm = g.sm                                  # 세션이 고정된 지도 버전(hot swap 뒤에도)
             res = verify_action(sm.gv, req.action_id, req.elements)
         vid = sm.gv.manifest.version_id
         return {**res, "version_id": vid, "version_match": g.result.get("version_id") == vid,
@@ -65,7 +66,7 @@ def router(sites: dict, events, sessions: Sessions) -> APIRouter:
     @r.post("/telemetry/drift")
     def drift_ep(req: DriftReq):
         g = auth(req.token)
-        sm = sites[g.site]
+        sm = g.sm
         fields = req.model_dump(exclude={"token"})
         with g.lock:
             # 토큰은 POST /session으로 공짜로 받으니, 미리보기만 한 세션으로 재빌드 권고를 부풀리지 못하게:

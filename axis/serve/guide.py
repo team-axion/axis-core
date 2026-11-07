@@ -104,7 +104,7 @@ def router(sites: dict, events, sessions: Sessions, run_plan: Callable, log_even
         return g
 
     def replan_from(g: Guide, loc: Optional[dict], goal: dict) -> tuple[Optional[dict], bool]:
-        sm = sites[g.site]
+        sm = g.sm                                   # 세션이 시작한 지도 버전(그사이 ACTIVE가 바뀌어도 그대로)
         src, from_entry = plan_src(sm, loc)
         return make_plan(sm, src, goal, g.lang), from_entry
 
@@ -121,11 +121,14 @@ def router(sites: dict, events, sessions: Sessions, run_plan: Callable, log_even
         if req.site not in sites:
             raise HTTPException(404, f"unknown site {req.site}")
         lang = "en" if req.lang == "en" else "ko"
-        g, token = sessions.create(site=req.site, query=req.query, lang=lang, result={}, plan=None)
-        res = run_plan(req.site, req.query, req.current, req.client, req.k, g.sid, lang)
-        g.result = {"candidates": res["candidates"], "chosen": res["chosen"], "entry_url": res["entry_url"],
-                    "version_id": res["version_id"]}
-        g.plan = res["plan"]
+        sm = sites[req.site]                        # 지금 ACTIVE를 한 번 잡아 이 세션에 고정(hot swap 뒤에도 이 버전)
+        g, token = sessions.create(site=req.site, query=req.query, lang=lang, result={}, plan=None, sm=sm)
+        res = run_plan(req.site, req.query, req.current, req.client, req.k, g.sid, lang, sm=sm)
+        with g.lock:
+            g.result = {"candidates": res["candidates"], "chosen": res["chosen"], "entry_url": res["entry_url"],
+                        "version_id": res["version_id"]}
+            g.plan = res["plan"]
+            sessions.save(g)
         out = {k: v for k, v in res.items() if k not in ("current", "plan", "session_id")}
         return {**out, "session_id": g.sid, "token": token, "plan": public_plan(g.plan), "rev": g.rev}
 
@@ -143,7 +146,7 @@ def router(sites: dict, events, sessions: Sessions, run_plan: Callable, log_even
             cands = g.result["candidates"]
             if req.i >= len(cands) or g.phase != "preview":
                 raise HTTPException(409, "cannot choose now")
-            sm = sites[g.site]
+            sm = g.sm
             loc = locate(sm, req.current.model_dump()) if req.current else None
             p, from_entry = replan_from(g, loc, cands[req.i]["goal"])
             if p:
@@ -152,6 +155,7 @@ def router(sites: dict, events, sessions: Sessions, run_plan: Callable, log_even
                 c = cands[req.i]
                 events.update_goal(g.sid, c.get("label_id"), p["goal"].get("state_id"), p["goal"].get("action_id"), req.i + 1)
             log_replan(g, loc, p, from_entry, "choose", t)
+            sessions.save(g)
             return {**view(sessions, g), "chosen": g.result["chosen"], "from_entry": from_entry}
 
     @r.post("/check")
@@ -159,61 +163,67 @@ def router(sites: dict, events, sessions: Sessions, run_plan: Callable, log_even
         g = auth(req.token)
         t = time.perf_counter()
         with g.lock:
-            if g.phase == "preview" and req.reason == "start" and g.plan:
-                g.phase, g.pos = "guide", 0
-            if g.phase not in ("guide", "lost"):
-                return {**view(sessions, g), "decision": g.phase, "where": brief_where(None), "expected_state": None}
-            g.checks += 1
-            sm = sites[g.site]
-            st = g.step()
-            f = req.filled or {}
-            if st and f.get("pos") == g.pos and f.get("action_id") == st["action_id"] and not g.needs_confirm():
-                g.filled.add(g.pos)
-            expected = st["src"] if st else g.plan["goal_state"]
-            tl = time.perf_counter()
-            loc = locate(sm, req.snapshot.model_dump(), expected)
-            locate_ms = ms(tl)
-            out = {"expected_state": expected, "where": brief_where(loc)}
-            if g.looped and not req.restart:            # 맴돌다 멈춘 안내는 화면이 바뀌어도 다시 살리지 않는다
-                return {**view(sessions, g), **out, "decision": "loop"}
-            if req.restart:
-                tp = time.perf_counter()
-                p, from_entry = replan_from(g, loc, g.plan["goal"])
-                log_replan(g, loc, p, from_entry, "restart", tp)
-                if not p or from_entry:
-                    g.phase = "lost"
-                    return {**view(sessions, g), **out, "decision": "restart_noroute"}
-                g.set_plan(p)
-                g.reset_loops()
-                g.phase = "guide"
-                return {**view(sessions, g), **out, "decision": "restart"}
-            d = decide(g.plan, g.pos, loc, g.filled)
-            kind = d["kind"]
-            sid = loc and loc.get("state_id")
-            if kind == "goal":
-                g.phase = "done"
-            elif kind == "lost":
+            try:
+                return _check(g, req, t)
+            finally:
+                sessions.save(g)
+
+    def _check(g: Guide, req: CheckReq, t: float) -> dict:
+        if g.phase == "preview" and req.reason == "start" and g.plan:
+            g.phase, g.pos = "guide", 0
+        if g.phase not in ("guide", "lost"):
+            return {**view(sessions, g), "decision": g.phase, "where": brief_where(None), "expected_state": None}
+        g.checks += 1
+        sm = g.sm
+        st = g.step()
+        f = req.filled or {}
+        if st and f.get("pos") == g.pos and f.get("action_id") == st["action_id"] and not g.needs_confirm():
+            g.filled.add(g.pos)
+        expected = st["src"] if st else g.plan["goal_state"]
+        tl = time.perf_counter()
+        loc = locate(sm, req.snapshot.model_dump(), expected)
+        locate_ms = ms(tl)
+        out = {"expected_state": expected, "where": brief_where(loc)}
+        if g.looped and not req.restart:            # 맴돌다 멈춘 안내는 화면이 바뀌어도 다시 살리지 않는다
+            return {**view(sessions, g), **out, "decision": "loop"}
+        if req.restart:
+            tp = time.perf_counter()
+            p, from_entry = replan_from(g, loc, g.plan["goal"])
+            log_replan(g, loc, p, from_entry, "restart", tp)
+            if not p or from_entry:
                 g.phase = "lost"
-            elif kind == "replan":
-                if g.loop_after_replan(sid):           # 같은 곳을 돌고 있음: 더 안내하지 않고 '길을 잃었어요'
-                    g.phase, kind, g.looped = "lost", "loop", True
-                else:
-                    tp = time.perf_counter()
-                    p, from_entry = replan_from(g, loc, g.plan["goal"])
-                    log_replan(g, loc, p, from_entry, "replan", tp)
-                    if not p:
-                        g.phase, kind = "lost", "noroute"
-                    else:
-                        g.set_plan(p)
-                        g.phase = "guide"
-            elif kind == "stay" and g.loop_after_stay(sid, req.did):
+                return {**view(sessions, g), **out, "decision": "restart_noroute"}
+            g.set_plan(p)
+            g.reset_loops()
+            g.phase = "guide"
+            return {**view(sessions, g), **out, "decision": "restart"}
+        d = decide(g.plan, g.pos, loc, g.filled)
+        kind = d["kind"]
+        sid = loc and loc.get("state_id")
+        if kind == "goal":
+            g.phase = "done"
+        elif kind == "lost":
+            g.phase = "lost"
+        elif kind == "replan":
+            if g.loop_after_replan(sid):           # 같은 곳을 돌고 있음: 더 안내하지 않고 '길을 잃었어요'
                 g.phase, kind, g.looped = "lost", "loop", True
             else:
-                g.pos, g.phase = d["pos"], "guide"
-            if kind != "stay":                         # '그대로'는 연속일 때만 셈(폼 다시 제출, 느린 이동 뒤 정상 진행)
-                g.stuck.clear()
-            return {**view(sessions, g), **out, "decision": kind,
-                    "latency_ms": {"locate_ms": locate_ms, "total_ms": ms(t)}, "llm_calls": 0}
+                tp = time.perf_counter()
+                p, from_entry = replan_from(g, loc, g.plan["goal"])
+                log_replan(g, loc, p, from_entry, "replan", tp)
+                if not p:
+                    g.phase, kind = "lost", "noroute"
+                else:
+                    g.set_plan(p)
+                    g.phase = "guide"
+        elif kind == "stay" and g.loop_after_stay(sid, req.did):
+            g.phase, kind, g.looped = "lost", "loop", True
+        else:
+            g.pos, g.phase = d["pos"], "guide"
+        if kind != "stay":                         # '그대로'는 연속일 때만 셈(폼 다시 제출, 느린 이동 뒤 정상 진행)
+            g.stuck.clear()
+        return {**view(sessions, g), **out, "decision": kind,
+                "latency_ms": {"locate_ms": locate_ms, "total_ms": ms(t)}, "llm_calls": 0}
 
     @r.post("/confirm")
     def confirm(req: ConfirmReq):
@@ -221,6 +231,7 @@ def router(sites: dict, events, sessions: Sessions, run_plan: Callable, log_even
         with g.lock:
             if not sessions.confirm(g, req.nonce):
                 raise HTTPException(409, "confirmation nonce missing, expired, used or not for this step")
+            sessions.save(g)
             return view(sessions, g)
 
     @r.post("/pick")
@@ -234,6 +245,7 @@ def router(sites: dict, events, sessions: Sessions, run_plan: Callable, log_even
             if old is not None and old != req.name:
                 g.confirmed.discard((g.rev, g.pos))   # 확인한 뒤 다른 항목으로 바꾸면 그 항목으로 다시 확인(확인은 고른 항목에 묶임)
             g.picked[str(st["idx"])] = req.name
+            sessions.save(g)
             return {"ok": True}
 
     @r.post("/event")

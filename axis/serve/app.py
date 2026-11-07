@@ -2,7 +2,7 @@
 
     python -m axis.serve [--maps maps] [--port 8765] [--db axis.db]
 
-GET  /health, /maps, /widget.js, /observer.js, /demo/
+GET  /health, /healthz(살아 있음), /readyz(지도 적재 + DB 쓰기), /maps, /widget.js, /observer.js, /demo/
 POST /plan    {site, query, current?: {url, ui, signature}, session_id?, client?, k?}     (legacy_api=True일 때만)
 POST /where   {site, snapshot: {url, ui, signature}, expected_state?}                    (legacy_api=True일 때만)
 POST /replan  {site, current, goal: {state_id | action_id}, session_id?}                 (legacy_api=True일 때만)
@@ -16,6 +16,9 @@ LLM 질의 바꿔 쓰기/다시 고르기는 --llm-rewrite/--llm-rerank로 켤 �
 --legacy-api(create_app(legacy_api=True))로만 켠다. 위젯은 /session/*만 쓴다(docs/security.md).
 입력 검증 실패(422)는 필드 위치와 종류만 돌려준다(입력값/pydantic 링크를 되돌려 주지 않음, 리뷰 2 B12).
 모든 요청은 IP별 토큰 버킷 + 본문 크기 제한 + POST는 JSON만(axis/serve/limits.py).
+지도는 ACTIVE가 바뀌면 재시작 없이 바꿔 끼운다(livemaps.py, reload_s마다 확인). 세션은 시작할 때의 버전을 끝까지 쓴다.
+배포 옵션(번들 axis/bundle이 씀, 기본값은 예전 동작): cors_origins(정확한 출처 목록), allowed_hosts(Host 허용 목록),
+proxy_hops/trusted_proxies(X-Forwarded-For), store_text=False(요청문/요소 이름 안 남김). docs/server-bundle.md.
 """
 from __future__ import annotations
 
@@ -23,6 +26,7 @@ import json
 import logging
 import time
 import uuid
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any, Optional
 
@@ -36,10 +40,11 @@ from pydantic import BaseModel, Field, model_validator
 from axis.build._paths import ROOT, models as M
 from axis.serve import guide, runtime
 from axis.serve.events import EventLog
-from axis.serve.limits import Limits
+from axis.serve.limits import LOOPBACK, HostAllow, Limits
+from axis.serve.livemaps import LiveMaps
 from axis.serve.search import SearchConfig
 from axis.serve.session import Sessions
-from axis.serve.store import SiteMap, check_snapshot, entry_url, load_all, locate, make_plan, plan_for_query, plan_src
+from axis.serve.store import SiteMap, check_snapshot, entry_url, locate, make_plan, plan_for_query, plan_src
 
 log = logging.getLogger("axis.serve")
 WIDGET = ROOT / "widget" / "axis-widget.js"
@@ -93,28 +98,47 @@ def ms(t0: float) -> float:
     return round((time.perf_counter() - t0) * 1000, 2)
 
 
-def create_app(maps_root: Path = ROOT / "maps", db_path: Path = ROOT / "axis.db", *, cors: str = ORIGINS,
+def create_app(maps_root: Path = ROOT / "maps", db_path: Path = ROOT / "axis.db", *, cors: Optional[str] = ORIGINS,
                rate: float = 50.0, burst: int = 200, max_body: int = 256 * 1024,
                sessions: Optional[Sessions] = None, search: Optional[SearchConfig] = None,
-               label_sets: Optional[list[str]] = None, legacy_api: bool = False) -> FastAPI:
+               label_sets: Optional[list[str]] = None, legacy_api: bool = False,
+               cors_origins: Optional[list[str]] = None, allowed_hosts: Optional[list[str]] = None,
+               proxy_hops: int = 0, trusted_proxies: tuple = LOOPBACK, store_text: bool = True,
+               reload_s: float = 2.0, sites: Optional[LiveMaps] = None) -> FastAPI:
     """search: 검색 설정(기본 = LLM 0회 BM25 base). label_sets: 쓸 라벨 세트 이름(None = 지도에 있는 것 전부).
-    legacy_api: 옛 상태 없는 API(/plan, /where, /replan, /event)를 켠다(기본 끔)."""
+    legacy_api: 옛 상태 없는 API(/plan, /where, /replan, /event)를 켠다(기본 끔).
+    cors: 허용 Origin 정규식(None = 정규식 없음), cors_origins: 정확한 출처 목록(둘 다 주면 둘 중 하나만 맞아도 됨).
+    allowed_hosts: Host 헤더 허용 목록(None = 검사 안 함). proxy_hops/trusted_proxies: limits.client_ip.
+    store_text: False면 요청문/요소 이름/자유 글 note를 DB에 안 남김(events.py). reload_s: ACTIVE 확인 주기(0 = 자동 확인 끔,
+    sites.refresh()를 부를 때만). sites: 미리 만든 LiveMaps(번들이 관리 API와 같이 쓰려고)."""
     search = search or SearchConfig()
     t0 = time.perf_counter()
-    sites = load_all(maps_root, label_sets, search.lex)
-    if search.dense:     # (labeler-v1, 선택) 임베딩 모델 적재 + 문서 인코딩을 시작할 때 한 번(첫 요청이 timeout 나지 않게)
-        from axis.serve.store import search_goals
-        for sm in sites.values():
+
+    def warm(sm: SiteMap) -> None:
+        if search.dense:     # (labeler-v1, 선택) 임베딩 모델 적재 + 문서 인코딩을 적재 때 한 번(첫 요청이 timeout 나지 않게)
+            from axis.serve.store import search_goals
             search_goals(sm, "warmup", cfg=search)
+    sites = sites if sites is not None else LiveMaps(maps_root, label_sets, search.lex, warm=warm)
     log.info("search config: %s, label_sets=%s", search.describe(), label_sets or "all")
-    events = EventLog(db_path)
+    events = EventLog(db_path, store_text=store_text)
     sessions = sessions or Sessions()
     log.info("loaded %d maps in %.1f ms: %s", len(sites), ms(t0), {k: v.gv.manifest.version_id for k, v in sites.items()})
-    app = FastAPI(title="AXIS demo server v0")
-    # 나중에 넣은 미들웨어가 바깥. Limits가 CORS 안쪽이라 429/413/415에도 CORS 헤더가 붙는다
-    app.add_middleware(Limits, max_body=max_body, rate=rate, burst=burst)
-    app.add_middleware(CORSMiddleware, allow_origin_regex=cors, allow_methods=["GET", "POST"],
-                       allow_headers=["content-type"])
+
+    @asynccontextmanager
+    async def lifespan(_app):
+        sites.start(reload_s)
+        try:
+            yield
+        finally:
+            sites.stop()
+
+    app = FastAPI(title="AXIS demo server v0", lifespan=lifespan)
+    # 나중에 넣은 미들웨어가 바깥. Limits가 CORS 안쪽이라 429/413/415에도 CORS 헤더가 붙는다. Host 검사는 맨 바깥
+    app.add_middleware(Limits, max_body=max_body, rate=rate, burst=burst, proxy_hops=proxy_hops,
+                       trusted_proxies=trusted_proxies)
+    app.add_middleware(CORSMiddleware, allow_origins=list(cors_origins or []), allow_origin_regex=cors,
+                       allow_methods=["GET", "POST"], allow_headers=["content-type"])
+    app.add_middleware(HostAllow, allowed=allowed_hosts)
 
     @app.middleware("http")
     async def timing(request: Request, call_next):
@@ -127,6 +151,7 @@ def create_app(maps_root: Path = ROOT / "maps", db_path: Path = ROOT / "axis.db"
         return resp
 
     app.state.sites, app.state.events, app.state.sessions = sites, events, sessions
+    app.state.ready_checks = []     # 번들이 더함: () -> (이름, ok, 설명)
 
     @app.exception_handler(RequestValidationError)
     async def invalid(request: Request, exc: RequestValidationError):
@@ -147,6 +172,23 @@ def create_app(maps_root: Path = ROOT / "maps", db_path: Path = ROOT / "axis.db"
     def health():
         return {"ok": True, "sites": sorted(sites), "llm_calls": 0}
 
+    @app.get("/healthz")
+    def healthz():
+        """살아 있음(liveness): 프로세스가 요청을 받는다. 아무것도 검사하지 않는다."""
+        return {"ok": True}
+
+    @app.get("/readyz")
+    def readyz():
+        """준비됨(readiness): 지도가 하나 이상 적재됨 + axis.db에 쓸 수 있음 + (번들) 추가 검사. 아니면 503."""
+        checks = [("maps", len(sites) > 0, f"{len(sites)} sites"),
+                  ("db", events.writable(), str(Path(events.path).name))]
+        checks += [c() for c in app.state.ready_checks]
+        ok = all(c[1] for c in checks)
+        body = {"ok": ok, "checks": {n: {"ok": o, "detail": d} for n, o, d in checks},
+                "versions": {k: v.gv.manifest.version_id for k, v in sites.items()},
+                "map_errors": sites.errors if hasattr(sites, "errors") else {}}
+        return JSONResponse(body, status_code=200 if ok else 503)
+
     @app.get("/maps")
     def maps():
         return {k: {"version_id": v.gv.manifest.version_id, "base_url": v.gv.manifest.base_url,
@@ -157,9 +199,10 @@ def create_app(maps_root: Path = ROOT / "maps", db_path: Path = ROOT / "axis.db"
                     else sorted(v.gv.label_sets)} for k, v in sites.items()}
 
     def run_plan(site_id: str, query: str, current: Optional[Snapshot], client: str, k: int,
-                 session_id: Optional[str], lang: str = "ko") -> dict:
+                 session_id: Optional[str], lang: str = "ko", sm: Optional[SiteMap] = None) -> dict:
+        """sm: 세션이 고정한 지도(/session). 없으면 지금 ACTIVE."""
         t = time.perf_counter()
-        sm = site(site_id)
+        sm = sm or site(site_id)
         tl = time.perf_counter()
         loc = where(sm, current)
         locate_ms = ms(tl)
@@ -186,7 +229,8 @@ def create_app(maps_root: Path = ROOT / "maps", db_path: Path = ROOT / "axis.db"
                     {"event": "plan", "query": query, "n_candidates": len(cands), "chosen": chosen,
                      "n_steps": len(p["steps"]) if p else None, "from_entry": from_entry,
                      **({"search": search.describe(), "llm_errors": llm_errors} if search.uses_llm else {})})
-        log.info("plan site=%s q=%r chosen=%s steps=%s latency=%s llm_calls=%d%s", site_id, query, chosen,
+        log.info("plan site=%s q=%s chosen=%s steps=%s latency=%s llm_calls=%d%s", site_id,
+                 repr(query) if store_text else f"<{len(query)} chars>", chosen,
                  len(p["steps"]) if p else None, latency, llm_calls, f" llm_errors={llm_errors}" if llm_errors else "")
         return {"session_id": sid, "site": site_id, "version_id": sm.gv.manifest.version_id, "current": loc,
                 "src": src, "from_entry": from_entry, "entry_url": entry_url(sm), "candidates": cands,

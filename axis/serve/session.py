@@ -3,6 +3,8 @@
 - 토큰 = "v1.<session_id>.<HMAC-SHA256(key, session_id)>". 위젯은 이 불투명한 문자열 하나만 저장한다
   (운영자 모드 sessionStorage, 확장 모드 chrome.storage.session). 키는 프로세스 시작 때 무작위로 만들고 어디에도 안 쓴다
   (AXIS_SESSION_KEY 환경변수를 주면 그걸 씀). 서버를 다시 띄우면 세션은 전부 사라진다(메모리에만).
+  번들(axis/bundle)은 키를 파일에 두고(old_keys = 돌려 쓰기 중인 옛 키, 검증만) 세션 내용도 SessionStore에 써서 재시작을 넘긴다.
+- 세션은 시작할 때의 지도(SiteMap, Guide.sm)를 끝까지 쓴다. 그사이 ACTIVE가 바뀌어도(hot swap, livemaps.py) 이 세션은 옛 버전.
 - 확인 규칙: 지금 단계가 confirm(되돌릴 수 없음 등)이고 (rev, pos)가 확인되지 않았으면 view의 phase는 'confirm',
   그 단계의 locator는 안 준다. 대신 짧게 사는 1회용 nonce를 준다. 위젯은 확인 창 버튼의 진짜 사용자 클릭(isTrusted)에서만
   /session/confirm {token, nonce}을 보낸다. 경로가 바뀌면(rev+1) 확인도 같이 사라진다.
@@ -18,7 +20,7 @@ import secrets
 import threading
 import time
 from dataclasses import dataclass, field
-from typing import Optional
+from typing import Any, Callable, Optional
 
 IDLE_TTL_S = 30 * 60
 NONCE_TTL_S = 120
@@ -51,6 +53,7 @@ class Guide:
     checks: int = 0                              # guide/lost에서 받은 화면 보고(/session/check) 수. drift 기록 자격(리뷰 2 B10)
     seen: float = field(default_factory=time.monotonic)
     lock: threading.Lock = field(default_factory=threading.Lock, repr=False)   # 이 세션만 잠금(다른 세션은 안 막음)
+    sm: Any = field(default=None, repr=False, compare=False)   # 이 세션이 고정된 지도(SiteMap). 시작 때 ACTIVE
 
     def step(self) -> Optional[dict]:
         steps = self.plan["steps"] if self.plan else []
@@ -85,15 +88,18 @@ class Guide:
 
 class Sessions:
     def __init__(self, key: Optional[bytes] = None, idle_ttl: float = IDLE_TTL_S, nonce_ttl: float = NONCE_TTL_S,
-                 max_sessions: int = MAX_SESSIONS, clock=time.monotonic):
+                 max_sessions: int = MAX_SESSIONS, clock=time.monotonic, old_keys: tuple = (), store=None):
+        """old_keys: 키 돌려 쓰기 중인 예전 키(토큰 검증만, 새 토큰은 key로). store: SessionStore(선택, 재시작 넘기기)."""
         env = os.environ.get("AXIS_SESSION_KEY")
         self.key = key or (env.encode() if env else secrets.token_bytes(32))
+        self.keys = [self.key, *[k for k in old_keys if k and k != self.key]]
         self.idle_ttl, self.nonce_ttl, self.max, self.clock = idle_ttl, nonce_ttl, max_sessions, clock
         self.items: dict[str, Guide] = {}
         self.lock = threading.RLock()   # items dict만 지킴. 세션 내용은 Guide.lock(엔드포인트가 스레드풀에서 돌아서)
+        self.store = store
 
-    def _mac(self, sid: str) -> str:
-        d = hmac.new(self.key, sid.encode(), hashlib.sha256).digest()
+    def _mac(self, sid: str, key: Optional[bytes] = None) -> str:
+        d = hmac.new(key or self.key, sid.encode(), hashlib.sha256).digest()
         return base64.urlsafe_b64encode(d).decode().rstrip("=")
 
     def token(self, sid: str) -> str:
@@ -103,8 +109,11 @@ class Sessions:
         parts = (token or "").split(".")
         if len(parts) != 3 or parts[0] != "v1":
             return None
-        # bytes로 비교: str compare_digest는 ASCII 아닌 글자에서 TypeError(-> 500)를 냄
-        return parts[1] if hmac.compare_digest(parts[2].encode(), self._mac(parts[1]).encode()) else None
+        # bytes로 비교: str compare_digest는 ASCII 아닌 글자에서 TypeError(-> 500)를 냄. 키마다 다 비교(돌려 쓰기 중인 옛 키 포함)
+        ok = False
+        for k in self.keys:
+            ok |= hmac.compare_digest(parts[2].encode(), self._mac(parts[1], k).encode())
+        return parts[1] if ok else None
 
     def create(self, **kw) -> tuple[Guide, str]:
         with self.lock:
@@ -119,6 +128,7 @@ class Sessions:
             g = self.items.get(sid) if sid else None
             if g and self.clock() - g.seen > self.idle_ttl:
                 del self.items[sid]
+                self._forget(sid)
                 return None
             if g:
                 g.seen = self.clock()
@@ -127,13 +137,57 @@ class Sessions:
     def drop(self, sid: str) -> None:
         with self.lock:
             self.items.pop(sid, None)
+            self._forget(sid)
 
     def _gc(self) -> None:
         now = self.clock()
         for sid in [s for s, g in self.items.items() if now - g.seen > self.idle_ttl]:
             del self.items[sid]
+            self._forget(sid)
         while len(self.items) >= self.max:   # 꽉 차면 가장 오래 안 쓴 것부터
-            del self.items[min(self.items, key=lambda s: self.items[s].seen)]
+            sid = min(self.items, key=lambda s: self.items[s].seen)
+            del self.items[sid]
+            self._forget(sid)
+
+    def gc(self) -> None:
+        """유휴 만료 세션 지우기(번들이 주기적으로 부름: 옛 지도 버전 참조도 이때 풀림)."""
+        with self.lock:
+            now = self.clock()
+            for sid in [s for s, g in self.items.items() if now - g.seen > self.idle_ttl]:
+                del self.items[sid]
+                self._forget(sid)
+
+    # ───────────── (선택) 재시작 넘기기: SessionStore ─────────────
+    def _forget(self, sid: str) -> None:
+        if self.store is not None:
+            self.store.delete(sid)
+
+    def save(self, g: Guide) -> None:
+        """세션 내용이 바뀐 뒤 부른다(엔드포인트가 g.lock 안에서). store가 없으면 아무것도 안 함."""
+        if self.store is not None and g.sid in self.items:
+            self.store.save(g, time.time() - (self.clock() - g.seen))
+
+    def restore(self, resolve: Callable[[str, str], Any]) -> dict:
+        """store의 살아 있는 세션을 되살린다. resolve(site, version_id) -> 그 버전 SiteMap(없으면 None = 버림)."""
+        if self.store is None:
+            return {"restored": 0, "dropped": 0}
+        rows, dropped = self.store.load(self.idle_ttl, resolve)
+        now_wall, now = time.time(), self.clock()
+        with self.lock:
+            for g, seen_wall in rows:
+                g.seen = now - max(0.0, now_wall - seen_wall)
+                self.items[g.sid] = g
+        return {"restored": len(rows), "dropped": dropped}
+
+    def pinned(self) -> dict[tuple, int]:
+        """(site, version_id) -> 그 버전에 고정된 살아 있는 세션 수(관리 화면용)."""
+        out: dict[tuple, int] = {}
+        with self.lock:
+            for g in self.items.values():
+                if g.sm is not None:
+                    k = (g.site, g.sm.gv.manifest.version_id)
+                    out[k] = out.get(k, 0) + 1
+        return out
 
     # ───────────── 확인 nonce ─────────────
     def nonce_for(self, g: Guide) -> tuple[str, float]:
