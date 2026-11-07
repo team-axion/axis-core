@@ -3,7 +3,9 @@
 LiveMaps는 예전 `sites` dict(site -> SiteMap) 자리에 그대로 들어가는 읽기 전용 Mapping이다. 값은 언제나 "지금 ACTIVE" 지도.
 - refresh(): 지도 루트를 다시 훑어 사이트마다 ACTIVE를 읽고, 바뀐 사이트만 새 버전을 읽어서(잠금 밖) 바꿔 끼운다.
   ACTIVE 파일의 (mtime_ns, size, inode)가 같으면 파일을 열지도 않는다. 새 버전 읽기에 실패하면(깨진 버전, 지운 디렉터리) 옛 지도를
-  그대로 쓰고 errors에 남긴다(서버가 지도를 잃지 않게). ACTIVE가 사라져도 마지막 지도를 유지한다.
+  그대로 쓰고 errors에 남긴다(서버가 지도를 잃지 않게). ACTIVE 파일이 다시 바뀔 때까지 다시 시도하지 않는다. ACTIVE가 사라져도
+  마지막 지도를 유지한다. 새 버전 읽기는 refresh끼리만 막는 잠금 안에서 한다(요청 처리는 이 잠금을 안 씀).
+  시작할 때 없는 지도 루트는 오류(예전 load_all과 같음, 경로 오타로 지도 0개인 서버가 뜨지 않게).
 - 자동: start(interval_s)가 데몬 스레드로 refresh를 돈다. 파이프라인 CLI/cron/번들 스케줄러/관리 API 어느 쪽이 publish·rollback 해도 같은 길.
 - 세션 고정: 세션은 시작할 때 받은 SiteMap 객체를 들고 끝까지 쓴다(axis/serve/session.py Guide.sm). 옛 버전 지도는 그 세션이
   끝나거나 유휴 만료될 때까지(파이썬 참조) 메모리에 남고 그 뒤 GC된다. 별도 refcount/TTL 표가 필요 없다.
@@ -52,6 +54,7 @@ class LiveMaps(Mapping):
         self.errors: dict[str, str] = {}            # site -> 마지막 적재 오류
         self.swaps: list[dict] = []                 # 바꿔 끼운 기록(최근 50개): {ts, site, prev, new}
         self.lock = threading.Lock()                # refresh끼리만 막음(읽기는 dict 참조 한 번이라 잠금 없음)
+        self.failed: dict[str, tuple] = {}          # site -> 읽기 실패한 ACTIVE stamp(같은 stamp면 다시 안 읽음)
         self._stop = threading.Event()
         self._thread: Optional[threading.Thread] = None
         self.refresh(initial=True)
@@ -75,6 +78,8 @@ class LiveMaps(Mapping):
         같은 site id가 두 곳에 있으면 ValueError(시작할 때와 같음)."""
         out: dict[str, Path] = {}
         for root in self.roots:
+            if not root.exists():
+                raise FileNotFoundError(f"지도 루트 없음: {root}")
             dirs = [root.absolute()] if (root / "ACTIVE").exists() else (sorted(root.iterdir()) if root.is_dir() else [])
             for d in dirs:
                 if d.is_dir() and (d / "ACTIVE").exists():
@@ -105,12 +110,15 @@ class LiveMaps(Mapping):
                 stamp = _stamp(sdir / "ACTIVE")
                 if site in self.cur and stamp == self.stamps.get(site) and self.dirs.get(site) == sdir:
                     continue
+                if stamp is not None and self.failed.get(site) == stamp:
+                    continue                          # 이미 실패한 그 ACTIVE: 바뀔 때까지 다시 안 읽음
                 vid = _read_active(sdir)
                 old = self.cur.get(site)
                 if vid is None or (old is not None and old.gv.manifest.version_id == vid and self.dirs.get(site) == sdir):
                     self.stamps[site] = stamp
                     if vid is not None:
                         self.errors.pop(site, None)     # 깨진 ACTIVE를 지금 버전으로 되돌림
+                        self.failed.pop(site, None)
                     continue
                 try:
                     t = time.perf_counter()
@@ -121,9 +129,11 @@ class LiveMaps(Mapping):
                     self.errors[site] = f"{vid}: {type(e).__name__}: {str(e)[:300]}"
                     log.error("지도 %s %s 적재 실패, 옛 버전 %s 유지: %s", site, vid,
                               old.gv.manifest.version_id if old else None, e)
-                    continue                  # stamp를 안 바꿔서 다음 refresh가 다시 시도
+                    self.failed[site] = stamp
+                    continue
                 self.cur[site], self.dirs[site], self.stamps[site] = sm, sdir, stamp
                 self.errors.pop(site, None)
+                self.failed.pop(site, None)
                 row = {"ts": M.utcnow().isoformat(), "site": site, "prev": old.gv.manifest.version_id if old else None,
                        "new": vid, "load_ms": round((time.perf_counter() - t) * 1000, 1)}
                 changed.append(row)

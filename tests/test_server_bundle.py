@@ -68,6 +68,15 @@ def mk_maps(name: str) -> Path:
     return root
 
 
+def test_missing_root():
+    """리뷰 L6: 없는 지도 루트(경로 오타)는 시작 오류(예전 load_all과 같게)."""
+    try:
+        create_app(TMP / "no-such-maps", TMP / "x.db", reload_s=0)
+        raise AssertionError("없는 루트로 시작함")
+    except FileNotFoundError:
+        pass
+
+
 def snap(sm, state_id: str | None = None) -> dict:
     s = sm.gv.states[state_id] if state_id else next(x for x in sm.gv.state_list if x.entry)
     return {"url": "http://127.0.0.1:8000" + s.sample_urls[0], "ui": s.ui.model_dump(), "signature": s.signature.model_dump()}
@@ -234,6 +243,13 @@ def test_restore_and_rotation():
         assert g.sm.gv.manifest.version_id == V_A
         chk = c.post("/session/check", json={"token": a["token"], "snapshot": snap(g.sm), "reason": "dom"})
         assert chk.status_code == 200 and chk.json()["decision"] == "stay"
+    # 리뷰 L5: 끝난 세션은 늦게 온 save로 되살아나지 않음
+    g_end = app2.state.sessions.items[a["sid"]]
+    app2.state.sessions.drop(a["sid"])
+    app2.state.sessions.save(g_end)
+    assert app2.state.sessions.store.count() == 0
+    app2.state.sessions.items[a["sid"]] = g_end                        # 아래 키 돌려 쓰기 검사를 위해 다시 넣고 저장
+    app2.state.sessions.save(g_end)
     K.rotate(kf)                                                       # 새 키 + 옛 키 하나 유지
     assert len(K.load_keys(kf)) == 2
     app3, res3 = boot()
@@ -432,6 +448,7 @@ def test_health():
     maps = mk_maps("health")
     db = TMP / "health" / "axis.db"
     app = create_app(maps, db, reload_s=0)
+    app.state.ready_ttl_s = 0                                      # DB 검사 캐시(기본 5초) 끄고 바로 보기
     with TestClient(app) as c:
         assert c.get("/healthz").json() == {"ok": True}
         r = c.get("/readyz")
@@ -548,6 +565,10 @@ def test_scheduler_rules():
     site("real-replay", {**good_real, "gate": {"replay": {"delay_ms": 0}}})
     site("real-login", {**good_real, "builder_args": good_real["builder_args"] + ["--account-role", "member"]})
     site("ftp", {"url": "file:///etc/passwd"})
+    # 리뷰 M1: 빌더 argparse 줄임말/마지막 값으로 규칙 피하기(빌더 자신의 해석기로 막음)
+    for i, extra in enumerate((["--delay", "0"], ["--max-page", "99999"], ["--account", "admin"], ["--ig"], ["--sa"], ["--ex"],
+                               ["--head"], ["--no-such-flag"])):
+        site(f"abbr{i}", {**good_real, "builder_args": good_real["builder_args"] + extra})
     site("stopped", good_real)
     gd = root / "stopped" / "pipeline" / "guard"
     gd.mkdir(parents=True)
@@ -556,6 +577,8 @@ def test_scheduler_rules():
     res = {s: check_site(root, s, allow, 150) for s in ("local", "real-ok", "real-slow", "real-forms", "real-abbrev",
                                                          "real-robots", "real-noload", "real-replay", "real-login", "ftp",
                                                          "stopped", "missing")}
+    abbr = {i: check_site(root, f"abbr{i}", allow, 150) for i in range(8)}
+    assert not any(r["ok"] for r in abbr.values()), {i: r["why"] for i, r in abbr.items()}
     oks = {s: r["ok"] for s, r in res.items()}
     assert oks == {"local": True, "real-ok": True, "real-slow": False, "real-forms": False, "real-abbrev": False,
                    "real-robots": False, "real-noload": False, "real-replay": False, "real-login": False, "ftp": False,
@@ -589,9 +612,15 @@ def test_scheduler_rules():
         assert not ok and "run 중" in why, why
         row = sch3.run_job("local", "test")
     assert row["outcome"] == "locked" and row["rc"] == 4, row
+    # 리뷰 M2: 다른 호스트(옛 컨테이너)가 놓지 않고 죽은 잠금 기록은 flock이 비어 있으면 막지 않음
+    lp = LK.run_lock_path(root / "local")
+    lp.write_text(json.dumps({"pid": 4242, "host": "old-container", "what": "pipeline run local"}))
+    sch4 = Scheduler(root, sites=["local"])
+    assert sch4.enqueue("local", "admin") == (True, "queued")
     jl = [json.loads(x) for x in (root / "local" / "pipeline" / "scheduler.jsonl").read_text().splitlines()]
     assert [r["outcome"] for r in jl] == ["timeout_killed", "locked"], jl
     RESULTS["sched"] = {"cron_cases": len(cron), "allow": {s: r["why"] or "ok" for s, r in res.items()},
+                        "abbrev_refused": {i: r["why"] for i, r in abbr.items()},
                         "timeout_kill_s": round(time.time() - t0, 1)}
 
 
@@ -641,7 +670,7 @@ def test_e2e_admin_run_publishes():
 
 def main() -> int:
     quick = "--quick" in sys.argv
-    tests = [test_lock, test_hotswap, test_restore_and_rotation, test_admin, test_host_allowlist, test_xff, test_health,
+    tests = [test_missing_root, test_lock, test_hotswap, test_restore_and_rotation, test_admin, test_host_allowlist, test_xff, test_health,
              test_no_text_logging, test_scheduler_rules] + ([] if quick else [test_e2e_admin_run_publishes])
     passed = 0
     for t in tests:

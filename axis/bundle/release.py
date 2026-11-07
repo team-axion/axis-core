@@ -43,10 +43,12 @@ def _loopback(host: str) -> bool:
 def check_extension(ext: Path) -> list[str]:
     errs = []
     cfg = _strip_js_comments((ext / "config.js").read_text(encoding="utf-8"))
-    if re.search(r"""(?:\btest\b|['"]test['"])\s*:""", cfg):
-        errs.append("extension/config.js에 test 칸이 있음(배포 금지: 위젯 shadow root가 열림)")
-    if re.search(r"\.test\s*=", cfg) or re.search(r"\[\s*['\"]test['\"]\s*\]\s*=", cfg):
-        errs.append("extension/config.js가 test 칸을 코드로 넣음(배포 금지)")
+    # 칸 이름을 쓰는 모든 길(키, 대입, defineProperty, 문자열)을 막으려고 주석 밖 'test' 낱말 자체와 이름을 숨기는 수단(\\u/\\x 이스케이프,
+    # 계산된 이름, defineProperty/Reflect/assign/eval)을 금지한다(리뷰 L1). config.js는 주소·사이트 목록만 있는 파일이라 걸릴 일이 없다
+    if re.search(r"\btest\b", cfg, re.I):
+        errs.append("extension/config.js에 test 칸/낱말이 있음(배포 금지: 위젯 shadow root가 열림)")
+    if re.search(r"\\[ux]|defineProperty|Reflect\.|Object\.assign|\beval\b|\bFunction\s*\(|\[[^\]]*\+", cfg):
+        errs.append("extension/config.js에 이름을 숨길 수 있는 코드(이스케이프, defineProperty, eval, 계산된 이름)가 있음")
     server = _js_str(cfg, "server") or ""
     su = urlparse(server)
     if not su.scheme or not su.hostname:

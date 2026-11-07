@@ -86,7 +86,7 @@ def main(argv=None) -> int:
     from axis.bundle.unit import StartError, Unit
     try:
         unit = Unit(cfg, _env_from_args(a)).prepare()
-    except (StartError, ValueError, FileNotFoundError) as e:
+    except (StartError, ValueError, OSError) as e:    # OSError: 토큰/키 파일 권한(리눅스 compose secret 소유자) 등
         print(f"시작 안 함: {e}", file=sys.stderr)
         return 2
     try:

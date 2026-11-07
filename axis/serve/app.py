@@ -152,6 +152,8 @@ def create_app(maps_root: Path = ROOT / "maps", db_path: Path = ROOT / "axis.db"
 
     app.state.sites, app.state.events, app.state.sessions = sites, events, sessions
     app.state.ready_checks = []     # 번들이 더함: () -> (이름, ok, 설명)
+    ready_cache = {"t": -1e9, "db": False}
+    app.state.ready_ttl_s = 5.0
 
     @app.exception_handler(RequestValidationError)
     async def invalid(request: Request, exc: RequestValidationError):
@@ -180,13 +182,15 @@ def create_app(maps_root: Path = ROOT / "maps", db_path: Path = ROOT / "axis.db"
     @app.get("/readyz")
     def readyz():
         """준비됨(readiness): 지도가 하나 이상 적재됨 + axis.db에 쓸 수 있음 + (번들) 추가 검사. 아니면 503."""
-        checks = [("maps", len(sites) > 0, f"{len(sites)} sites"),
-                  ("db", events.writable(), str(Path(events.path).name))]
+        now = time.monotonic()
+        if now - ready_cache["t"] > app.state.ready_ttl_s:   # DB 쓰기 검사는 5초에 한 번(공개 경로라 요청마다 쓰지 않게)
+            ready_cache.update(t=now, db=events.writable())
+        checks = [("maps", len(sites) > 0, f"{len(sites)} sites"), ("db", ready_cache["db"], "axis.db")]
         checks += [c() for c in app.state.ready_checks]
         ok = all(c[1] for c in checks)
         body = {"ok": ok, "checks": {n: {"ok": o, "detail": d} for n, o, d in checks},
                 "versions": {k: v.gv.manifest.version_id for k, v in sites.items()},
-                "map_errors": sites.errors if hasattr(sites, "errors") else {}}
+                "map_errors": sorted(getattr(sites, "errors", {}))}     # 사이트 이름만(이유·경로는 관리 API에서)
         return JSONResponse(body, status_code=200 if ok else 503)
 
     @app.get("/maps")

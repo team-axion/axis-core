@@ -74,11 +74,10 @@ class Unit:
         from axis.serve.session import Sessions
         from axis.serve.session_store import SessionStore
         c = self.cfg
-        c.data.mkdir(parents=True, exist_ok=True)
-        try:
-            os.chmod(c.data, 0o700)                   # DB, 세션 키/저장소가 있는 곳
-        except OSError as e:                          # 바인드 마운트를 다른 사용자가 가진 경우 등: 시작은 하고 알림
-            log.warning("데이터 디렉터리 권한을 0700으로 못 바꿈(%s): %s", c.data, e)
+        if not c.data.exists():
+            c.data.mkdir(parents=True, mode=0o700)    # DB, 세션 키/저장소가 있는 곳. 이미 있는 폴더(--data . 등)는 권한을 안 건드림
+        elif c.data.stat().st_mode & 0o077:
+            log.warning("데이터 디렉터리 %s를 다른 사용자가 읽을 수 있음(키/세션 파일은 0600이지만 0700 권장)", c.data)
         try:
             self.lock = FileLock(c.data / "axis.db.lock", what=f"axis bundle serve :{c.port}").acquire()
         except Locked as e:

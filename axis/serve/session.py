@@ -164,8 +164,11 @@ class Sessions:
 
     def save(self, g: Guide) -> None:
         """세션 내용이 바뀐 뒤 부른다(엔드포인트가 g.lock 안에서). store가 없으면 아무것도 안 함."""
-        if self.store is not None and g.sid in self.items:
-            self.store.save(g, time.time() - (self.clock() - g.seen))
+        if self.store is None:
+            return
+        with self.lock:                     # /session/end(drop)와 겹쳐 끝난 세션 행이 되살아나지 않게(리뷰 L5)
+            if g.sid in self.items:
+                self.store.save(g, time.time() - (self.clock() - g.seen))
 
     def restore(self, resolve: Callable[[str, str], Any]) -> dict:
         """store의 살아 있는 세션을 되살린다. resolve(site, version_id) -> 그 버전 SiteMap(없으면 None = 버림)."""

@@ -18,6 +18,7 @@ sys.path.insert(0, str(ROOT))
 from axis.bundle.release import check_extension, check_sync  # noqa: E402
 
 SHIP = (".js", ".json", ".html", ".css", ".png", ".svg")
+CS_TEST = "test: c.test === true"
 
 
 def main(argv=None) -> int:
@@ -36,9 +37,16 @@ def main(argv=None) -> int:
     out = Path(a.out) / f"axis-extension-{ver}.zip"
     out.parent.mkdir(parents=True, exist_ok=True)
     files = sorted(p for p in ext.iterdir() if p.is_file() and p.suffix in SHIP)
+    cs_src = (ext / "cs.js").read_text(encoding="utf-8")
+    if cs_src.count(CS_TEST) != 1:
+        print(f"FAIL cs.js에서 '{CS_TEST}'를 정확히 한 번 못 찾음(테스트 훅을 끄는 자리가 바뀜) → zip 안 만듦")
+        return 1
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         for p in files:
-            z.write(p, p.name)
+            if p.name == "cs.js":       # 배포본은 설정과 상관없이 테스트 훅을 끔(원본에서 고정, 리뷰 L1)
+                z.writestr("cs.js", cs_src.replace(CS_TEST, "test: false"))
+            else:
+                z.write(p, p.name)
     print(f"{out} ({len(files)} files)")
     return 0
 

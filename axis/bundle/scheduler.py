@@ -97,21 +97,17 @@ def is_loopback(url: str) -> bool:
         return False
 
 
-def _opt(args: list[str], name: str) -> Optional[str]:
-    """빌더 인자에서 옵션 값(마지막 것이 이김, argparse와 같음). '--x=v'와 '--x v' 둘 다."""
-    val = None
-    for i, a in enumerate(args):
-        if a == name and i + 1 < len(args):
-            val = args[i + 1]
-        elif a.startswith(name + "="):
-            val = a.split("=", 1)[1]
-    return val
-
-
-def _has(args: list[str], name: str) -> bool:
-    """플래그가 있나. 빌더 argparse는 줄임말을 받으므로(--safe = --safe-forms) 접두어도 막는다."""
-    return any(a.split("=", 1)[0] == name or (len(a) > 4 and a.startswith("--") and name.startswith(a.split("=", 1)[0]))
-               for a in args)
+def builder_namespace(args: list[str]):
+    """빌더 argparse로 builder_args를 해석한 Namespace, 실패면 이유 문자열. 파이프라인이 붙이는 --url/--site/--out은 자리만 채움."""
+    import contextlib
+    import io
+    from axis.build.cli import parser
+    buf = io.StringIO()
+    try:
+        with contextlib.redirect_stderr(buf):
+            return parser().parse_args([*args, "--url", "http://x.invalid/", "--site", "s", "--out", "o"])
+    except SystemExit:
+        return (buf.getvalue().strip().splitlines() or ["argparse 오류"])[-1][:200]
 
 
 def guard_dir(maps_root: Path, site: str) -> Path:
@@ -143,25 +139,32 @@ def check_site(maps_root: Path, site: str, allow_origins: list[str], guard_cap: 
     if out["loopback"]:
         out["ok"] = True
         return out
-    # 실사이트: 명시 허용 + 외부 수집 규칙 전부
+    # 실사이트: 명시 허용 + 외부 수집 규칙 전부. 빌더 인자는 빌더 자신의 argparse로 해석한다(줄임말 '--delay 0', 마지막 값이
+    # 이기는 규칙까지 빌더와 똑같이 보려고, 리뷰 M1). 해석이 안 되면(모르는 옵션/모호한 줄임말) 거부
     allowed = {origin(o) for o in allow_origins if o}
     bad = []
     if out["origin"] not in allowed:
         bad.append(f"출처 {out['origin']}가 허용 목록(AXIS_ALLOW_ORIGINS)에 없음")
-    delay = _opt(args, "--delay-ms")
-    if delay is None or not delay.lstrip("-").isdigit() or int(delay) < MIN_DELAY_MS:
-        bad.append(f"builder_args --delay-ms >= {MIN_DELAY_MS} 필요 (지금 {delay})")
-    if int(cfg["gate"]["replay"].get("delay_ms") or 0) < MIN_DELAY_MS and cfg["gate"]["replay"].get("enabled", True):
+    ns = builder_namespace(args)
+    if isinstance(ns, str):
+        bad.append(f"builder_args 해석 실패: {ns}")
+    else:
+        if ns.delay_ms < MIN_DELAY_MS:
+            bad.append(f"builder_args --delay-ms >= {MIN_DELAY_MS} 필요 (지금 {ns.delay_ms})")
+        if ns.robots is False:
+            bad.append("실사이트에 --ignore-robots 금지")
+        if ns.safe_forms:
+            bad.append("실사이트에 --safe-forms 금지")
+        if ns.explore_search:
+            bad.append("실사이트에 --explore-search 금지")
+        if not ns.headless:
+            bad.append("실사이트에 --headed 금지")
+        if ns.account_role != "anon":
+            bad.append("익명(--account-role anon)만")
+        if ns.max_page_loads > guard_cap:
+            bad.append(f"builder_args --max-page-loads <= {guard_cap} 필요 (지금 {ns.max_page_loads})")
+    if cfg["gate"]["replay"].get("enabled", True) and int(cfg["gate"]["replay"].get("delay_ms") or 0) < MIN_DELAY_MS:
         bad.append(f"gate.replay.delay_ms >= {MIN_DELAY_MS} 필요")
-    for flag in ("--ignore-robots", "--safe-forms", "--explore-search", "--headed"):
-        if _has(args, flag):
-            bad.append(f"실사이트에 {flag} 금지")
-    role = _opt(args, "--account-role")
-    if role not in (None, "anon"):
-        bad.append("익명(--account-role anon)만")
-    loads = _opt(args, "--max-page-loads")
-    if loads is None or not loads.isdigit() or int(loads) > guard_cap:
-        bad.append(f"builder_args --max-page-loads <= {guard_cap} 필요 (지금 {loads})")
     from axis.build.siteguard import site_stopped
     stop = site_stopped(guard_dir(maps_root, site))
     if stop:
@@ -222,9 +225,13 @@ class Scheduler:
         with self.lock:
             if site in self.pending or (self.running and self.running["site"] == site):
                 return False, "이미 큐에 있거나 실행 중"
-            h = LK.holder(LK.run_lock_path(self.root / site))
-            if h:
-                return False, f"다른 프로세스가 run 중: pid={h.get('pid')} {h.get('what', '')}"
+            try:                                     # 진짜 잠금으로 확인(파일 내용만 보면 다른 호스트/컨테이너의 죽은 기록에 막힘, 리뷰 M2)
+                probe = LK.FileLock(LK.run_lock_path(self.root / site), what="scheduler probe").acquire()
+                if probe.stale:
+                    log.warning("run 잠금에 앞 프로세스 기록이 남아 있었음(놓지 않고 죽음): %s", probe.stale)
+                probe.release()
+            except LK.Locked as e:
+                return False, f"다른 프로세스가 run 중: pid={e.holder.get('pid')} {e.holder.get('what', '')}"
             self.pending.add(site)
         self.q.put((site, trigger))
         return True, "queued"

@@ -56,6 +56,7 @@ class BundleConfig:
     admin: bool = False
     admin_bind: tuple = ("127.0.0.1", 8766)
     admin_hosts: list[str] = field(default_factory=lambda: list(LOOPBACK_HOSTS))
+    admin_bind_any: bool = False                 # 관리 리스너를 loopback 밖에 묶어도 됨(도커: 호스트 공개는 compose ports가 127.0.0.1로 막음)
     scheduler: bool = False
     schedule_sites: Optional[list[str]] = None   # None = 자동(pipeline.json 있고 허용되는 것)
     allow_origins: list[str] = field(default_factory=list)
@@ -108,6 +109,7 @@ def from_env(env: Optional[dict] = None) -> BundleConfig:
         session_store=None if (store or "").lower() == "off" else Path(store or data / "sessions.db"),
         admin=_bool(e.get("AXIS_ADMIN"), False), admin_bind=_hostport(e.get("AXIS_ADMIN_BIND") or "127.0.0.1:8766", 8766),
         admin_hosts=_list(e.get("AXIS_ADMIN_HOSTS")) or list(LOOPBACK_HOSTS),
+        admin_bind_any=_bool(e.get("AXIS_ADMIN_BIND_ANY"), False),
         scheduler=_bool(e.get("AXIS_SCHEDULER"), False),
         schedule_sites=_list(e.get("AXIS_SCHEDULE_SITES")) or None, allow_origins=_list(e.get("AXIS_ALLOW_ORIGINS")),
         max_run_s=float(e.get("AXIS_MAX_RUN_S") or 3600), guard_cap=int(e.get("AXIS_GUARD_CAP") or 150),
@@ -128,6 +130,9 @@ def validate(c: BundleConfig) -> None:
             raise ValueError(f"AXIS_CORS_ORIGINS는 정확한 출처만(scheme://host[:port], 와일드카드/경로 없음): {o!r}")
     if "*" in c.allowed_hosts:
         raise ValueError("AXIS_ALLOWED_HOSTS에 '*'는 안 됨(Host 검사를 끄는 것과 같음)")
+    if c.admin_bind[0] not in ("127.0.0.1", "::1", "localhost") and not c.admin_bind_any:
+        raise ValueError(f"AXIS_ADMIN_BIND {c.admin_bind[0]}는 loopback이 아님. 정말이면 AXIS_ADMIN_BIND_ANY=1 "
+                         "(토큰이 평문 HTTP로 다님, 관리 포트는 프록시/인터넷에 내보내지 말 것)")
     if c.proxy_hops < 0 or c.proxy_hops > 5:
         raise ValueError("AXIS_PROXY_HOPS는 0-5")
     if c.rate <= 0 or c.burst < 1:

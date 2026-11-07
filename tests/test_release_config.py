@@ -55,6 +55,8 @@ def test_a_repo_ok():
     zips = list((TMP / "dist-ok").glob("*.zip"))
     assert rc == 0 and len(zips) == 1, out
     names = zipfile.ZipFile(zips[0]).namelist()
+    cs = zipfile.ZipFile(zips[0]).read("cs.js").decode()
+    assert "test: false" in cs and "c.test === true" not in cs, "배포 zip의 cs.js가 테스트 훅을 끄지 않음"   # 리뷰 L1
     cfg = zipfile.ZipFile(zips[0]).read("config.js").decode()
     assert "config.js" in names and "manifest.json" in names and all("/" not in n for n in names), names
     assert not check_extension(ROOT / "extension")
@@ -78,7 +80,12 @@ def test_c_other_spellings():
                 "dquoted": base.replace("  lang: 'ko',", '  lang: \'ko\', "test": !0,'),
                 "assign": base + "\nglobalThis.AXIS_EXT_CONFIG.test = true;\n",
                 "index": base + "\nglobalThis.AXIS_EXT_CONFIG['test'] = 1;\n",
-                "false_still_banned": base.replace("  lang: 'ko',", "  lang: 'ko', test: false,")}
+                "false_still_banned": base.replace("  lang: 'ko',", "  lang: 'ko', test: false,"),
+                # 리뷰 L1: 이름을 숨기는 길
+                "defineProperty": base + "\nObject.defineProperty(globalThis.AXIS_EXT_CONFIG, 'te' + 'st', {value: true});\n",
+                "unicode_escape": base.replace("  lang: 'ko',", "  lang: 'ko', t\\u0065st: true,"),
+                "concat_index": base + "\nglobalThis.AXIS_EXT_CONFIG['te' + 'st'] = true;\n",
+                "assign": base + "\nObject.assign(globalThis.AXIS_EXT_CONFIG, JSON.parse('{\"te\\u0073t\": true}'));\n"}
     out = {}
     for k, src in variants.items():
         d = ext_copy(f"ext-{k}")
@@ -163,6 +170,12 @@ def test_g_bundle_defaults():
     except ValueError:
         pass
     assert admin_token({}) is None
+    try:                                                               # 리뷰 M3: 관리 리스너를 loopback 밖에 묶으면 명시 필요
+        from_env({"AXIS_DATA_DIR": str(TMP / "d"), "AXIS_ADMIN_BIND": "0.0.0.0:8766"})
+        raise AssertionError("0.0.0.0 관리 리스너를 그냥 받음")
+    except ValueError:
+        pass
+    assert from_env({"AXIS_DATA_DIR": str(TMP / "d"), "AXIS_ADMIN_BIND": "0.0.0.0:8766", "AXIS_ADMIN_BIND_ANY": "1"}).admin_bind_any
     RESULTS["g"] = "defaults off; risky configs rejected"
 
 

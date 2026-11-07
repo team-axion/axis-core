@@ -7,7 +7,8 @@ import sys
 from .build import build_graph, summary
 
 
-def main(argv: list[str] | None = None) -> int:
+def parser() -> argparse.ArgumentParser:
+    """빌더 인자 해석기(main과 번들 스케줄러의 외부 수집 규칙 검사가 같이 씀: argparse 줄임말·마지막 값 규칙이 똑같게)."""
     ap = argparse.ArgumentParser(prog="python -m axis.build", description="AXIS click-BFS builder v0 (axis-graph/1)")
     ap.add_argument("--url", required=True, help="start URL (entry state)")
     ap.add_argument("--site", required=True, help="site id (maps/<site>/...)")
@@ -62,6 +63,11 @@ def main(argv: list[str] | None = None) -> int:
                          "/pages/* (default), verify = open one more instance per such template and split if its state "
                          "key differs, split = never merge word segments (docs/map-completeness.md §9)")
     ap.add_argument("--quiet", action="store_true", help="less progress output")
+    return ap
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = parser()
     a = ap.parse_args(argv)
     if a.form_steps < 0:
         ap.error("--form-steps must be >= 0")

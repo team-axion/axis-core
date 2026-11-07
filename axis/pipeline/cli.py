@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import threading
 from pathlib import Path
 from typing import Optional
 
@@ -48,6 +49,10 @@ def cmd_run(a, extra: list[str]) -> int:
     except Locked as e:
         print(f"[skip] {e}", file=sys.stderr)
         return EXIT_LOCKED
+    import signal
+    if threading.current_thread() is threading.main_thread():
+        # SIGTERM(번들 종료, 시간 상한 전 정리)에도 아래 finally가 돌아 잠금 파일 내용을 비우게(리뷰 M2). SIGKILL은 커널이 flock만 풂
+        signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
     try:
         if lk.stale:
             print(f"[lock] 앞 run이 잠금을 놓지 않고 끝남(죽은 프로세스): {lk.stale} → 이어서 잡음", file=sys.stderr)
