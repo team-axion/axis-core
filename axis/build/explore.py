@@ -33,7 +33,9 @@ v0.2 (2026-11-06, docs/builder-v02.md):
 - split: URL 형제 일반화를 낱말 칸에는 안 씀(ID/숫자 칸만 *). eval mv-off와 같은 지도.
 - verify: 낱말 칸 * 템플릿(형제 일반화로 생긴 *)으로 가는 href 먼저 링크는 템플릿당 한 번, 첫 인스턴스로 채우지 않고
   두 번째 인스턴스를 주소로 열어 본다. 상태 키(내용 서명 포함)가 같으면 합침 확인, 다르면 variant로 갈라지고 그 뒤 형제는
-  nav_state_for가 None(상태 둘 이상)이라 열어 본다. 예산/깊이로 막혔으면 안 염(지금처럼 채우지도 않음: '*' 템플릿은 원래 안 채움).
+  nav_state_for가 None(상태 둘 이상)이라 열어 본다(템플릿당 열기 상한 없음: 형제가 많은 실사이트 템플릿이면 예산을 거기 씀, §9.8 M3).
+  예산/깊이로 막혔으면 안 염. 컬렉션 템플릿, 대표가 이미 URL 둘 이상을 본 템플릿, safe-forms 확인 화면 입구 링크에는 안 씀.
+  열기가 실패하면 클릭으로 넘어가지 않고 merge처럼 대표 상태로 추론(리뷰 반영, §9.8).
 """
 from __future__ import annotations
 
@@ -677,9 +679,17 @@ class Explorer:
         return (1, -round(score, 6), el["i"])
 
     def word_probe(self, tgt: "Node", tmpl: str, href: str) -> bool:
-        """verify 모드: 이 링크로 낱말 칸 * 템플릿의 두 번째 인스턴스를 열어 볼까(템플릿당 한 번, 대표와 다른 URL일 때만)."""
+        """verify 모드: 이 링크로 낱말 칸 * 템플릿의 두 번째 인스턴스를 열어 볼까. 템플릿당 한 번(실패해도 다시 안 함),
+        대표와 다른 URL일 때만. 안 여는 경우(리뷰 반영): 컬렉션 템플릿(서명을 안 봐서 확인이 항상 '같음'),
+        대표가 이미 서로 다른 URL 둘 이상을 봤음(합침이 이미 관측됨)."""
         return (self.cfg.word_templates == "verify" and tmpl not in self.word_probed and word_wildcard_at(href, tmpl)
-                and path_query(href) not in tgt.sample_urls)
+                and path_query(href) not in tgt.sample_urls and len(set(tgt.sample_urls)) < 2 and not self.is_coll(tmpl))
+
+    @staticmethod
+    def href_inferred_risk(tgt: "Node", pre: str | None) -> "M.Risk":
+        return M.Risk(irreversible="no", reason="같은 URL 템플릿 상태로 가는 GET 링크 (열어 보지 않고 추론)",
+                      evidence=[R.ev("observed", f"href template {tgt.key[0]} matches a visited state"),
+                                R.ev("label_regex", pre or R.NO_MATCH)])
 
     def nav_state_for(self, tmpl: str) -> "Node | None":
         """URL로 도착한(제자리 아님) 상태 중 이 템플릿인 것이 딱 하나면 그 상태 (variant가 여럿이면 None = 열어 봐야 앎)."""
@@ -934,9 +944,9 @@ class Explorer:
         # 행동 목표를 도착 상태로 합쳐서 '대형 폐기물 신고'가 '전입 신고'와 한 후보가 됨(fresh fs04 실측)
         if (direct and not blocked) or (plain and blocked and self.cfg.infer_href and "*" not in tmpl):
             tgt = self.nav_state_for(tmpl)
-            if tgt is not None and direct and not blocked and self.word_probe(tgt, tmpl, el["href"]):
+            if tgt is not None and direct and not blocked and pre is None and self.word_probe(tgt, tmpl, el["href"]):
                 self.word_probed.add(tmpl)      # 아래 href 먼저 열기로 감 → 도착 키가 대표와 같은지 본다
-                probe = tgt.key
+                probe = tgt
                 tgt = None
             if tgt is not None:
                 # v0.2: 같은 URL 템플릿이 이미 상태 하나 → 열지 않고 dst를 그 상태로
@@ -945,10 +955,7 @@ class Explorer:
                     self.cap_hits.add(cap)
                 why = "not executed: depth/budget" if blocked else "same URL template already visited"
                 self.c["href_inferred_budget" if blocked else "href_inferred"] += 1
-                rk = M.Risk(irreversible="no", reason="같은 URL 템플릿 상태로 가는 GET 링크 (열어 보지 않고 추론)",
-                            evidence=[R.ev("observed", f"href template {tgt.key[0]} matches a visited state"),
-                                      R.ev("label_regex", pre or R.NO_MATCH)])
-                add(tgt.key, None, rk, 0, note=f"inferred from href template ({why})")
+                add(tgt.key, None, self.href_inferred_risk(tgt, pre), 0, note=f"inferred from href template ({why})")
                 return None
         if not click_ok:
             self.c["frontier_unexecuted"] += 1
@@ -962,8 +969,20 @@ class Explorer:
             res = await self.visit_href(node, el)
             if probe is not None:
                 self.c["word_template_probes"] += 1
-                if res is not None and res.dst is not None:
-                    self.c["word_template_split" if res.dst != probe else "word_template_confirmed"] += 1
+                if res is None:
+                    # 리뷰 M1: 두 번째 인스턴스 열기 실패(goto 예외, HTTP ≥ 400) → 클릭으로 넘어가지 않고 merge처럼 대표로 추론
+                    self.c["word_template_probe_failed"] += 1
+                    self.c["href_inferred"] += 1
+                    add(probe.key, None, self.href_inferred_risk(probe, pre), 0,
+                        note="inferred from href template (same URL template already visited); word-template probe failed")
+                    return "nav"
+                if res.dst == probe.key:
+                    self.c["word_template_confirmed"] += 1      # 상태 키(폼 칸 서명 포함)가 같음
+                elif (res.dst is not None and res.kind == "nav" and not res.gate and (n := self.find(res.dst)) is not None
+                      and self.curkey(n)[0] == tmpl):
+                    self.c["word_template_split"] += 1          # 같은 템플릿, 다른 상태 키 = variant로 갈라짐
+                else:
+                    self.c["word_template_other"] += 1          # 리다이렉트/관문/다른 템플릿/실패 결과
             if res is not None:
                 rk = (self.boundary_risk(res.gate, res.gate_why) if res.gate else
                       R.unknown(f"주소로 열기 실패 ({res.reason}) {res.note}".strip(), R.ev("label_regex", pre or R.NO_MATCH)) if res.kind == "null" else
@@ -973,7 +992,7 @@ class Explorer:
                       M.Risk(irreversible="no", reason="링크 주소를 열어 봄 (GET 문서, 클릭 안 함)",
                              evidence=[R.ev("observed", "href-first: GET document load"), R.ev("label_regex", R.NO_MATCH)]))
                 add(res.dst, res.reason, rk, 1, note=("href-first: destination observed by opening the link address"
-                                                      + ("; word-template probe (second instance)" if probe else "")
+                                                      + ("; word-template probe (second instance)" if probe is not None else "")
                                                       + (f"; {res.note}" if res.note else ""))[:300])
                 self.outcomes[c.ident] = Outcome(res.kind, res.dst, res.reason, rk)
                 return "nav"

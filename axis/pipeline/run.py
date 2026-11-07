@@ -119,8 +119,9 @@ def write_report(sdir: Path, run_id: str, rep: dict, d: Optional[dict]) -> Path:
         L += ["## 게이트", "", "| 검사 | 통과 | 내용 |", "|---|---|---|"]
         L += [f"| {c['name']} | {'O' if c['ok'] else 'X'} | {c['detail'].replace('|', '/')} |" for c in rep["checks"]]
         L.append("")
-    if rep.get("completeness"):
-        c, ef = rep["completeness"], rep["extra_files"]["completeness"]
+    ef = (rep.get("extra_files") or {}).get("completeness")
+    if rep.get("completeness") and ef:
+        c = rep["completeness"]
         L += ["## 지도 완전성 카드 (추가 파일, 게이트 아님)", "",
               f"- 파일: `{ef['path']}` (sha256 {ef['sha256']}, content_hash 밖)",
               f"- 제안 문턱(docs/map-completeness.md §5, 강제 안 함): {'통과' if c['would_pass_proposal'] else '미달 ' + ', '.join(c['failed_proposal_checks'])}",

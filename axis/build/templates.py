@@ -6,10 +6,9 @@
 """
 from __future__ import annotations
 
-import re
 from urllib.parse import parse_qsl, urlparse
 
-from ..crawl.urls import _ID_SEG, normalize, url_templates
+from ..crawl.urls import is_id_seg, normalize, url_templates
 
 WORD_TEMPLATE_MODES = ("merge", "verify", "split")
 SPLIT_MIN_VARY = 10 ** 6         # split: 낱말 칸 형제를 사실상 안 묶음(= eval mv-off의 min_vary 1000과 같은 효과)
@@ -22,7 +21,7 @@ def origin_of(url: str) -> str:
 
 def id_like(seg: str) -> bool:
     """ID/숫자/해시처럼 생긴 경로 칸(url_templates가 형제 수와 상관없이 항상 *로 두는 칸)."""
-    return bool(_ID_SEG.match(seg) or re.search(r"\d{3,}", seg))
+    return is_id_seg(seg)
 
 
 def word_wildcard_at(url: str, tmpl: str) -> bool:
