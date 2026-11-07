@@ -32,9 +32,11 @@ python -m tests.test_ui_states                                               # 1
 python -m tests.test_builder                                                 # 빌더 10/10 (로컬 픽스처, 약 5분)
 python -m axis.build --url <시작 URL> --site <id> --out <maps 루트> [--depth 2 --explore-search]   # 지도 만들기
 python -m axis.build.replay <버전 디렉터리> --site-url <URL> --sample 30                          # 지도 정확도(edge replay)
-python -m axis.serve                                                         # 데모 서버 :8765 (docs/demo.md)
+python -m axis.serve --maps maps eval/maps/hanbit-living                     # 데모 서버 :8765 (docs/demo.md, --maps 없으면 maps/만)
 python -m tests.fixtures.mini_admin --port 8000 --widget http://127.0.0.1:8765/widget.js   # 위젯 태그가 들어간 데모 사이트
-python -m tests.test_demo_e2e [--govuk]                                      # 데모 e2e 12개 (운영자 모드 + 확장 + 선택 gov.uk)
+python -m tests.fixtures.widget_v2_site --port 8001 --widget http://127.0.0.1:8765/widget.js   # 한빛 리빙(호버 메뉴, 쿠키 배너)
+python tools/demo_walk.py && python tools/demo_fallback_check.py             # 데모 리허설 14단계 + 물러나기 점검 3개 (docs/demo.md §2.1)
+python -m tests.test_demo_e2e [--govuk]                                      # 데모 e2e 13개 (운영자 모드 + 데모 명령 + 확장 + 선택 gov.uk)
 python -m axis.pipeline run --url <시작 URL> --site <id> [--depth 1 ...]   # 빌드 → 게이트 → ACTIVE 또는 candidate (docs/pipeline.md)
 python -m axis.pipeline status | list --site <id> | rollback --site <id> | drift-report --site <id>
 python -m tests.test_pipeline                                                # 파이프라인/drift/verify 9개 (약 3-4분)
@@ -69,7 +71,7 @@ python -m eval.completeness_runs build|fixtures|realsite|report && python -m tes
 - 있음(평가, 2026-11-06): 지도 없는 베이스라인(S1) + 평가 하네스. 픽스처 TEST 175 에피소드에서 S0 50% [42, 57] vs S1 74% [67, 80], S0는 LLM 0회·첫 안내 p50 217 ms, S1은 564 ms (`docs/eval.md`)
 - 있음(평가 2차, 2026-11-06): 지도 쪽 개선 변형 — LLM 라벨 + LLM rerank-reject(S0+L+R) TEST 64% [57, 71] vs S1 75% [69, 81](과제 단위로는 구분 안 됨: −11.4%p [−25.1, +1.7], p = 0.14, 리뷰 2 / `results/wave3a/report.md`. LLM 라벨 이득 0), RQ2 노이즈(상태 합치기가 가장 해로움, 낡은 지도는 replay 게이트가 3/3 잡음), 3번 반복 결정성(S0·S0+L+R 0, S1 7 에피소드 뒤집힘), 한국어 UI 판 extra split(S1 확인 없는 위험 클릭 에피소드 1 → 11, 과제 1 → 4). `docs/eval.md` §11-15
 - 있음(평가 3차, 2026-11-06): 지도 쪽 버그 고침(막대 가림, 결과 모르는 폼 제출 확인, 맴돌기 감지, `/verify` 문턱, 마지막 링크 뒤 안내 끝) + 새 픽스처 2개·새 과제 68개 fresh held-out(결과 전 고정 d5e460e): S0 22% [18, 27], S0+L+R 34% [29, 39], S1 61% [56, 66], 확인 없는 위험 클릭 0 / 0 / 15-16. 순위는 옛 TEST와 같고 차이는 커짐. `docs/eval.md` §16-17, `results/fresh-v2/summary.md`
-- 있음(실사이트, 2026-11-06): 4곳(gov.uk, data.go.kr, 건국대, sauce-demo) 59과제 오프라인 재생 204 에피소드 — S0+L+R 43% vs S1 47%(p = 0.33), 한국어 UI에서는 지도 쪽이 앞섬, 문서 로드 519/800, dmv는 403 정지(`docs/realsite.md`)
+- 있음(실사이트, 2026-11-06): 4곳(gov.uk, data.go.kr, 건국대, sauce-demo) 59과제 오프라인 재생 204 에피소드 — S0+L+R 43% vs S1 47%(p = 0.33), 한국어 UI에서는 지도 쪽 성공률이 더 높음, 문서 로드 519/800, dmv는 403 정지(`docs/realsite.md`)
 - 있음(지도 정확도, 2026-11-06): 픽스처 5개 정답 그래프(상태 369 / 전이 5,918, 코드에서 손으로) 대비 평가 지도 — 아는 간선 정밀도 0.47-1.00, core 전이 재현율 0.18-0.83, 과병합(URL 템플릿) shop 38%·saesol 23%, locator 0.98-1.00. 템플릿 일반화를 끄면 경로 유효 +0.11~0.17. RQ2 노이즈 지도에서 경로 유효 ↔ S0 성공 순위 상관 0.98, fresh S0 실패의 36-55%가 그래프 탓(`docs/graph-accuracy.md`)
 - 없음: 임베딩 검색, 음성 입력
 - 결정 기록: 관측기는 위젯/빌더 공용 JS 하나. 상세는 `schema/schema.md` §9

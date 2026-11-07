@@ -1,49 +1,91 @@
 # 데모 v0 (중간보고 11/21용 end-to-end)
 
-작성 2026-10-29. LLM 호출 0회, API 키 없음. 코드: `axis/serve/`(서버), `widget/axis-widget.js`(위젯), `extension/`(MV3 주입기), `axis/label/`(라벨), `maps/`(데모 지도 2개), 테스트 `tests/test_demo_e2e.py`.
+작성 2026-10-29, §1-2는 2026-11-07에 3분 대본으로 고쳐 씀(`feat/demo-hardening`, 점검 결과 §10). LLM 호출 0회, API 키 없음. 코드: `axis/serve/`(서버), `widget/axis-widget.js`(위젯), `extension/`(MV3 주입기), `axis/label/`(라벨), `maps/`(데모 지도), `eval/maps/hanbit-living`(한빛 리빙 지도), 테스트 `tests/test_demo_e2e.py`, 리허설 `tools/demo_walk.py`.
 
 이야기: 운영자가 `<script>` 한 줄을 넣으면 오른쪽 아래에 **도움** 버튼이 생긴다. "주문 취소하고 싶어"라고 치면 미리 만든 지도에서 목표를 찾고, 전체 경로를 미리 보여 주고(되돌릴 수 없는 단계 경고), 실제 요소에 테두리를 그려 한 단계씩 안내한다. 누르는 건 전부 사람이 한다. 엉뚱한 곳을 누르면 지금 화면을 알아보고 경로를 다시 찾는다. 되돌릴 수 없는 단계는 확인을 먼저 받고 나서야 테두리를 보여 주고, 위젯은 절대 대신 누르지 않는다. 같은 위젯 파일을 크롬 확장이 다른 사이트(gov.uk)에도 넣는다.
 
 ## 1. 실행 (깨끗한 체크아웃에서)
 
-준비(한 번): `pip install -r requirements.txt && playwright install chromium` (fastapi, uvicorn이 이번에 추가됨)
+준비(한 번): `pip install -r requirements.txt && playwright install chromium`. 아래 `PY`는 venv의 python(이 맥에서는 `/Users/neuron.bot/gradproject/AXIS/.venv/bin/python`).
+
+터미널 세 개에 하나씩 띄운다(2026-11-07부터 한빛 리빙도 같이):
 
 ```
-python -m axis.serve                                                           # 1) 서버 :8765 (maps/의 ACTIVE 지도 2개 읽음)
-python -m tests.fixtures.mini_admin --port 8000 --widget http://127.0.0.1:8765/widget.js   # 2) 데모 사이트 (모든 페이지에 운영자 <script>)
-open http://127.0.0.1:8000/                                                    # 3) 오른쪽 아래 "도움"
-# 4) 확장(선택): chrome://extensions → 개발자 모드 → "압축해제된 확장 프로그램 로드" → extension/ 폴더
-#    → https://www.gov.uk/ 에서도 "도움"이 뜸 (서버는 1)이 떠 있어야 함)
-python -m tests.test_demo_e2e                                                  # 5) 자동 확인 (약 20초, --govuk는 외부 접속, --rebuild는 +40초)
+$PY -m axis.serve --maps maps eval/maps/hanbit-living                                        # 1) 서버 :8765
+$PY -m tests.fixtures.mini_admin --port 8000 --widget http://127.0.0.1:8765/widget.js        # 2) mini_admin (영어 관리자 화면)
+$PY -m tests.fixtures.widget_v2_site --port 8001 --widget http://127.0.0.1:8765/widget.js    # 3) 한빛 리빙 (한국어 쇼핑몰)
 ```
 
-- 지도는 `maps/`에 체크인돼 있어서 빌드 없이 바로 된다. 다시 만들려면(약 50초):
+- 1)은 `maps/` 아래 ACTIVE 지도 6개(mini-admin, govuk-demo, 그리고 평가용 실사이트 지도 datago, govuk, konkuk, sauce) + 한빛 리빙 지도 1개를 읽는다. `--maps`는 지도 루트를 여러 개 받고, ACTIVE가 있는 사이트 폴더를 바로 줘도 된다. 같은 site id가 두 곳에 있으면 시작하지 않는다(오류). `--maps` 없이 띄우면 예전처럼 `maps/`만 읽어서 한빛 리빙에서는 위젯이 지도를 못 찾는다.
+- 2), 3)은 모든 페이지에 운영자 `<script>` 한 줄을 넣는다. 3)은 쿠키 배너, 설문 창(/furniture/ 아래), 호버 메뉴가 있는 픽스처다(`tests/fixtures/widget_v2_site.py`, 배너를 끄려면 `--no-overlays`). 한 번 닫은 배너는 같은 탭의 sessionStorage에 남아 다시 안 뜬다. 처음 상태로 보려면 새 탭.
+- 확장(gov.uk용): `chrome://extensions` → 개발자 모드 → "압축해제된 확장 프로그램 로드" → `extension/` 폴더. 확장은 127.0.0.1:8000(mini-admin)과 www.gov.uk에서만 위젯을 넣는다(`extension/config.js`). 운영자 태그가 이미 있는 페이지에서는 먼저 뜬 쪽 하나만 뜬다.
+- `demo/index.html`(= `http://127.0.0.1:8765/demo/`)은 태그 한 줄 예시와 링크가 있는 시작 페이지다. 이 페이지 자체는 지도에 없는 화면이라 여기서 물으면 빨간 "지도에 없는 화면" 안내가 나온다.
+- 자동 확인: `$PY -m tests.test_demo_e2e`(약 20초, 데모 명령 3개를 하위 프로세스로 띄워 보는 검사 포함), 떠 있는 데모에 대고 대본을 따라가는 리허설은 `$PY tools/demo_walk.py`(§2.1).
+- mini_admin 지도는 `maps/`에 체크인돼 있어서 빌드 없이 된다. 다시 만들려면(약 50초):
   ```
-  python -m axis.build --url http://127.0.0.1:8000/ --site mini-admin --out maps --depth 2 --explore-search --activate
-  python -m axis.label.heuristic maps/mini-admin/<새 버전> && python -m axis.label.manual maps/mini-admin/<새 버전> axis/label/specs/mini-admin.json
+  $PY -m axis.build --url http://127.0.0.1:8000/ --site mini-admin --out maps --depth 2 --explore-search --activate
+  $PY -m axis.label.heuristic maps/mini-admin/<새 버전> && $PY -m axis.label.manual maps/mini-admin/<새 버전> axis/label/specs/mini-admin.json
   ```
-  `python -m tests.test_demo_e2e --rebuild`가 이 과정을 임시 폴더에서 그대로 한다.
-- `demo/index.html`(= `http://127.0.0.1:8765/demo/`)은 태그 한 줄 예시와 링크가 있는 시작 페이지다. 이 페이지 자체는 지도에 없는 화면이라 여기서 물으면 빨간 "지도에 없는 화면" 안내 + 시작 화면 링크가 나온다.
-- 위젯/관측기를 고치면 `python tools/sync_extension.py`로 확장 사본을 맞춘다(테스트가 다르면 실패시킴).
+  `$PY -m tests.test_demo_e2e --rebuild`가 이 과정을 임시 폴더에서 한다. 한빛 리빙 지도는 `$PY -m eval.widget_v2 build`(배너 없이 빌드, 휴리스틱 라벨만).
+- 위젯/관측기를 고치면 `$PY tools/sync_extension.py`로 확장 사본을 맞춘다(테스트가 다르면 실패시킴).
 - 서버 옵션: `--maps`, `--port`, `--db`(기본 `axis.db`, git 무시). 요청마다 `latency_ms`, `llm_calls`가 응답에 있고 로그에도 찍힌다(기본 0).
-- 검색 옵션(2026-11-06, `feat/llm-labeler`, 측정은 `docs/labeler.md` §3.4): `--lex base|strip|tri|strip+tri|strip+tri+word2`(기본 base = 예전 그대로), `--label-sets a,b`(기본 지도에 있는 세트 전부), `--llm-rerank`(상위 5개를 학교 서버 LLM이 다시 고름, 요청당 0-1회, 약 0.2-0.3초, top1 +0.11), `--llm-rerank-reject`(LLM이 '없음'이면 후보 비움, 지도에 없는 요청 오탐 0.45 → 0.05), `--llm-rewrite max|concat`(질의 바꿔 쓰기, 약 0.5-0.6초, 오탐 증가). **데모 기본은 전부 끔(LLM 0회)**. 켜면 `/plan`과 위젯 `/session` 시작(같은 `run_plan`) 둘 다에 적용된다. 켜면 `llm_calls`, `latency_ms.llm_ms`, StepEvent `llm_calls`가 실제 값이 되고, LLM이 죽거나 8초 넘으면 BM25 결과로 물러난다(`note.llm_errors`).
+- 검색 옵션(2026-11-06, `feat/llm-labeler`, 측정은 `docs/labeler.md` §3.4): `--lex base|strip|tri|strip+tri|strip+tri+word2`(기본 base), `--label-sets a,b`, `--llm-rerank`(상위 5개를 학교 서버 LLM이 다시 고름, 요청당 0-1회), `--llm-rerank-reject`, `--llm-rewrite max|concat`. **데모 기본은 전부 끔(LLM 0회)**. 켜면 `/plan`과 위젯 `/session` 시작 둘 다에 적용되고, LLM이 실패(502, 연결 거절, 8초 초과)하면 그 요청은 BM25 결과로 물러난다(응답 `note.llm.errors`, §2.2에서 확인).
 
-## 2. 11/21 데모 대본 (5분)
+## 2. 11/21 데모 대본 (3분)
 
-준비: 서버 + mini_admin(위 1-2) 띄워 두기, 크롬에 확장 로드, 탭 두 개(127.0.0.1:8000, www.gov.uk), 폰트 크게. 인터넷이 안 되면 gov.uk 부분은 테스트 출력(아래 §4)으로 대신.
+준비가 끝난 상태(§2.1)에서 시작한다. 크롬 탭 세 개를 새로 연다: ① `http://127.0.0.1:8000/` ② `http://127.0.0.1:8001/` ③ `https://www.gov.uk/`(인터넷이 될 때만). 화면 확대 125%. 아래 "화면" 칸은 `tools/demo_walk.py`가 찍은 화면(`results/demo-hardening/walk/*.png`)과 같다.
 
-| 시간 | 할 일 | 화면에 나와야 하는 것 |
+| 시간 | 할 일(말할 것) | 화면에 나와야 하는 것 |
 |---|---|---|
-| 0:00-0:30 | 문제: "사이트마다 메뉴가 다르고, 취소 같은 건 한 번 누르면 끝." 지도는 미리 만들어 둔 것(상태 13, 행동 194)이라고 한 줄 | mini_admin 대시보드, 오른쪽 아래 파란 **도움** |
-| 0:30-1:15 | 도움 → "주문 취소하고 싶어" → Enter | 후보 목록(1위 "주문 취소하기", 2-3위 "주문 목록 보기"/"주문 상세 보기"), 가는 길 3단계: ① 'Orders' 링크 ② 목록에서 항목 고르기 ③ 'Confirm cancel' 버튼 + 빨간 **되돌릴 수 없음** 배지, 아래에 "마지막 단계 주의" 상자 |
-| 1:15-2:15 | **안내 시작** → 테두리 친 Orders를 직접 누름 → 아래 막대에서 "Order 1003" 고름 → 테두리 친 줄을 누름 | 막대 "단계 1/3 … 잘 가고 있어요"(초록), 페이지가 바뀌어도 안내가 이어짐. 단계 2에서 항목 목록, 고르면 그 줄에 테두리 |
-| 2:15-2:50 | 주문 상세에서 확인 창 | 빨간 확인 창 "되돌릴 수 없는 단계예요" + 체크박스. 체크 전에는 "버튼 위치 보기"가 꺼져 있고 테두리도 없음. 체크 → 빨간 테두리가 Confirm cancel에. "위젯은 대신 누르지 않아요" 문구. **누르지 않고 그만하기** |
-| 2:50-3:30 | 재경로: 다시 요청 → 시작 → 테두리 대신 상단 **Help**를 누름 | Help 화면에서 "다른 화면으로 오셨네요. 여기서 가는 길을 다시 찾았어요." 새 경로 첫 단계(Help 화면의 Orders 링크)에 테두리 |
-| 3:30-3:50 | 주소창에 `/no-such-page` | 빨간 막대 "지도에 없는 화면이에요" + "여기서 다시 찾기" / "시작 화면으로 가기" |
-| 3:50-4:30 | gov.uk 탭(확장): 도움 → "연금 얼마 받는지 알고 싶어" → 시작 | 후보 "국가 연금 예상 수령액 확인하기", 'Check your State Pension forecast' 링크에 테두리. 직접 누르면 "도착했어요!" |
-| 4:30-5:00 | 숫자: Enter→첫 테두리 p50 27 ms / p95 33 ms(로컬), LLM 호출 0, 위험 엔드포인트 hit 0(사용자가 직접 누른 1회만 기록), StepEvent는 `axis.db`에 | 터미널에 `python -m tests.test_demo_e2e` 마지막 JSON |
+| 0:00-0:15 | ① 탭. "사이트를 미리 상태와 행동의 지도로 만들어 두고, 요청이 오면 그 지도에서 길을 찾아 화면에 표시한다. 이 사이트 지도는 상태 13개, 행동 194개." | mini_admin 대시보드(어두운 상단 바, "12 open orders."), 오른쪽 아래 파란 **도움** 버튼(`s0_ready.png`) |
+| 0:15-0:40 | **도움** → "주문 취소하고 싶어" → Enter | 위쪽 파란 머리 "무엇을 하고 싶으세요?". 왼쪽 "이런 일을 찾았어요" 후보 5개, 1위 **주문 취소하기**(Order 2021 · 3단계 · 되돌릴 수 없음), 2위 주문 목록 보기, 3위 주문 상세 보기. 오른쪽 "가는 길 미리보기" ① 'Orders' 링크 ② 목록에서 원하는 항목 ③ 'Confirm cancel' 버튼(빨간 번호 + **되돌릴 수 없음** 배지), 아래 빨간 "마지막 단계 주의" 상자, 파란 **안내 시작**(`s1_ask.png`) |
+| 0:40-1:10 | **안내 시작** → 테두리 친 Orders를 직접 누름 → 아래 막대에서 "Order 1003" → 테두리 친 줄을 누름. "누르는 건 전부 사람이다." | 아래 막대 "단계 1 / 3", 초록 "잘 가고 있어요.", Orders에 파란 테두리. 목록 화면에서 막대에 항목 버튼들, 고르면 그 줄에 테두리. Order 1003 화면으로 바뀜 |
+| 1:10-1:35 | 확인 창을 읽고 체크 → **버튼 위치 보기** → 누르지 않고 **그만하기** | 화면이 어두워지고 빨간 확인 창 "되돌릴 수 없는 단계예요" + 체크박스. 체크 전에는 "버튼 위치 보기"가 꺼져 있고 테두리 없음, 창 아래 "위젯은 버튼을 대신 누르지 않아요."(`s2_follow.png`). 체크하고 누르면 빨간 **Confirm cancel** 버튼에 테두리, 막대 "단계 3 / 3"(`s3_confirm.png`). 그만하기 → 테두리와 막대가 사라짐 |
+| 1:35-1:55 | 대시보드에서 다시 "주문 취소하고 싶어" → 안내 시작 → 테두리 대신 상단 **Help**를 누름 | Help 화면으로 바뀌고 막대에 "다른 화면으로 오셨네요. 여기서 가는 길을 다시 찾았어요." 새 경로 첫 단계(Help 화면의 Orders 링크)에 테두리(`s4_replan.png`). 그만하기 |
+| 1:55-2:35 | ② 탭(한빛 리빙). **도움** → "의자 보러 가고 싶어" → 안내 시작 → '가구' 위에 마우스만 올림 → 펼쳐진 '의자'를 누름. "마우스를 올려야 열리는 메뉴도 단계로 안내한다." | 아래쪽 검은 쿠키 배너. 미리보기 ① '가구' 메뉴에 마우스를 올려 펼치세요 ② 목록에서 '의자'. 시작하면 '가구'에 점선 테두리 + 말풍선 "누르지 말고 올려만 두세요(누르면 다른 화면으로 가요)"(`h1_hover.png`). 올리면 메뉴가 열리고 '의자'에 실선 테두리, 막대 "단계 2 / 2"(`h2_hover_child.png`). 누르면 의자 목록 화면, 막대 "도착했어요! 안내를 마칩니다." 이 화면에서는 설문 창이 같이 뜬다(픽스처가 일부러 띄움)(`h3_arrive.png`) |
+| 2:35-3:00 | ③ 탭(확장). **도움** → "연금 얼마 받는지 알고 싶어" → 안내 시작. 마무리: "안내하는 동안 LLM 호출은 0번, Enter에서 첫 테두리까지 로컬에서 약 30 ms." | 후보 1위 "국가 연금 예상 수령액 확인하기", 'Check your State Pension forecast' 링크에 테두리. **인터넷이 안 되면** ③ 대신 `docs/figures/govuk-demo/route.png`를 연다: 저장된 gov.uk 지도(2026-10-29 빌드, 상태 11)에서 같은 요청의 경로 1단계(`g1_govuk_offline.png`, §2.2) |
 
-말로 할 것: 지도가 없을 때(LLM이 매 화면을 읽는 방식)와의 LLM 호출/지연 비교는 베이스라인이 아직 없어서 이번엔 "우리 쪽 0회"만 보여 준다.
+- 시간이 남거나 질문이 오면: ② 탭 새 탭에서 "매장 찾기" → 시작하면 테두리 대상(바닥글 '매장 찾기')을 쿠키 배너가 가려서 막대 "먼저 이 창을 닫으세요", 배너의 × 버튼에 주황 테두리. '모두 동의'/'거부'는 가리키지 않는다(`h4_cookie.png`). ×를 누르면 '매장 찾기'에 테두리(`h5_cookie_closed.png`). ① 탭 주소창에 `/no-such-page` → 빨간 막대 "지도에 없는 화면이에요" + "여기서 다시 찾기"/"시작 화면으로 가기"(`s5_lost.png`).
+- 숫자를 말할 때: 위 30 ms는 2026-11-07 `tests.test_demo_e2e`의 Enter→첫 테두리 p50 29 ms / p95 33 ms(20회, 같은 맥, 사람이 시작을 누르는 시간 제외). 평가 숫자(성공률 등)는 슬라이드의 `results/numbers.json` 값만 쓰고 데모 중에 새로 재지 않는다.
+- LLM을 켠 시연은 대본에 없다. 대본 전체가 LLM 없이 돈다.
+
+### 2.1 데모 전 점검 (당일, 시작 30분 전)
+
+레포 폴더에서 차례로. 하나라도 기대와 다르면 §2.2.
+
+```
+cd <레포>; PY=/Users/neuron.bot/gradproject/AXIS/.venv/bin/python
+git status --short --branch && git log --oneline -1                 # 발표할 커밋인지
+lsof -nP -iTCP:8765 -iTCP:8000 -iTCP:8001 -sTCP:LISTEN              # 아무것도 안 나와야 함(나오면 그 PID를 kill)
+$PY tools/sync_extension.py --check                                  # "extension copies up to date"
+$PY -m tests.test_demo_e2e                                           # 마지막 줄 ALL PASS (약 20초)
+$PY -m tests.test_widget_v2                                          # 16/16 passed (약 20초)
+# 터미널 세 개에 §1의 1) 2) 3)을 띄운다
+curl -s http://127.0.0.1:8765/health                                 # sites에 mini-admin, hanbit-living, govuk-demo, llm_calls 0
+$PY tools/demo_walk.py --out /tmp/axis-walk                          # "14/14 ok, 바깥 요청 0" (약 10초)
+$PY tools/demo_fallback_check.py --out /tmp/axis-fallback.json       # ok 3줄 (약 20초, 데모 포트 안 씀)
+curl -s -o /dev/null -w "%{http_code}\n" -m 5 https://www.gov.uk/    # 200이면 ③ 탭을 실제로, 아니면 route.png
+```
+
+- 리허설(`demo_walk.py`)은 떠 있는 서버에 세션을 몇 개 만든다(StepEvent가 `axis.db`에 남음). 깨끗한 기록이 필요하면 `--db`를 다른 파일로 서버를 띄운다.
+- 크롬: `chrome://extensions`에서 AXIS 확장 새로고침(↻), 오류 없음 확인. 탭 세 개는 리허설 뒤 **새로** 연다(리허설한 탭은 쿠키 배너가 이미 닫혀 있음).
+- 화면: 알림 끄기, 확대 125%, 터미널은 다른 데스크톱으로.
+- vLLM(학교 LLM, localhost:18001)은 대본에 필요 없다. 켜거나 끄지 않는다.
+
+### 2.2 문제가 생기면
+
+| 증상 | 확인 | 이렇게 한다 |
+|---|---|---|
+| 도움 버튼이 안 뜸 | `curl -s http://127.0.0.1:8765/health`가 안 되면 서버가 죽음 | 1) 서버를 다시 띄운다(§1 명령). 진행 중이던 안내는 끊긴다: 옛 토큰은 401이 되고 위젯은 닫힌 상태로 돌아온다. 페이지를 새로 고치고 **도움**부터 다시(`tools/demo_fallback_check.py` 3번이 확인) |
+| 한빛 리빙에서 "지도에 없는 화면" | `/health`의 sites에 hanbit-living이 없음 | 서버를 `--maps maps eval/maps/hanbit-living`으로 다시 띄운다 |
+| vLLM이 502 / 꺼짐 | `curl -s -o /dev/null -w "%{http_code}" http://localhost:18001/v1/models` | 대본은 LLM을 안 부르므로 그대로 진행. 서버를 `--llm-*`로 띄웠다면 요청마다 BM25로 물러나 후보와 경로는 같다(502 가짜 서버와 연결 거절 둘 다 확인, §10). 그래도 기본 명령(LLM 0회)으로 다시 띄운다. LLM 관련 숫자는 커밋된 결과(`results/numbers.json`, `test_numbers`가 최신인지 검사)로만 말하고 시연 중에 부르지 않는다 |
+| 인터넷 끊김 | `curl -m 5 https://www.gov.uk/` 실패 | ①② 탭과 서버는 전부 127.0.0.1이라 그대로 된다(리허설의 바깥 요청 0). ③ 대신 `open docs/figures/govuk-demo/route.png`(저장된 지도의 경로), 더 보여 줄 때 `open docs/figures/viewer.html`(지도 뷰어, 파일로 열림). 서버 응답을 직접 보일 때: `curl -s -X POST http://127.0.0.1:8765/session -H 'content-type: application/json' -d '{"site":"govuk-demo","query":"연금 얼마 받는지 알고 싶어"}'` → 후보 "국가 연금 예상 수령액 확인하기", 단계 "'Check your State Pension forecast' 링크를 누르세요", `llm_calls` 0 |
+| gov.uk는 열리는데 위젯이 안 뜸 | `chrome://extensions`에서 확장 오류, 서버가 :8765인지 | 확장 새로고침 → 탭 새로고침. 안 되면 위 route.png로 |
+| gov.uk가 403/캡차 | 화면에 봇 확인 | 더 시도하지 말고 route.png로(사이트 예의, 문서 로드를 늘리지 않음) |
+| "길을 잃었어요"(같은 단계 3번) | 막대 문구 | "여기서 다시 찾기". 대본대로 누르면 안 나온다 |
+| 후보가 엉뚱함 / "못 찾았어요" | 요청 문장이 대본과 다름 | 대본 문장을 그대로 친다(라벨에 없는 표현은 못 찾을 수 있음, §6) |
+| 포트가 이미 사용 중 | `lsof -nP -iTCP:8765 -sTCP:LISTEN` | 그 PID를 `kill` 후 다시 |
+| 앞 안내가 남아 있음 | 막대가 보임 | **그만하기** 또는 새 탭 |
 
 ## 3. 무엇이 진짜고 무엇이 가짜/수동인가
 
