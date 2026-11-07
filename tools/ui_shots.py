@@ -455,7 +455,9 @@ def main():
             b.close()
     finally:
         d.close()
-    (out / "shots.json").write_text(json.dumps(log, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    prev = out / "shots.json"   # --only로 일부만 다시 찍으면 앞 기록에 덮어 합친다
+    merged = {**(json.loads(prev.read_text(encoding="utf-8")) if prev.exists() else {}), **log}
+    prev.write_text(json.dumps(dict(sorted(merged.items())), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     bad = [k for k, v in log.items() if v != "ok"]
     print(f"{len(log) - len(bad)}/{len(log)} ok -> {out}")
 

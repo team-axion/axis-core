@@ -437,6 +437,7 @@
     '.tier{width:10px;height:10px;flex:none;background:var(--rule)}',
     '.tier[data-t=green]{background:var(--ok)}.tier[data-t=yellow]{background:var(--warn)}.tier[data-t=red]{background:var(--error)}',
     '.count{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}',
+    '.bar-top .stop{margin-left:auto}',
     '.goal{flex:1;min-width:0;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
     '.goal b,.next b,.dlg-next b{font-weight:600;color:var(--ink-2);margin-right:6px}',
     ':host([data-phase=lost]) .prog{display:none}',
@@ -1375,7 +1376,7 @@
         var b = el('button', { type: 'button', 'aria-pressed': String(i === r.chosen), 'data-i': String(i) });
         b.appendChild(el('span', {}, c.text));
         // 부제: 단계 수(또는 갈 수 없음) · 되돌릴 수 없음 · 목표가 있는 화면 이름(지도 예시 제목이라 맨 뒤에)
-        var sub = b.appendChild(el('span', { class: 'sub' }, c.reachable ? t('nSteps', c.n_steps) : t('unreachable')));
+        var sub = b.appendChild(el('span', { class: 'sub' }, c.reachable ? nSteps(c.n_steps) : t('unreachable')));
         if (c.ends_irreversible) { sub.appendChild(document.createTextNode(' · ')); sub.appendChild(el('span', { class: 'irr' }, t('irrev'))); }
         if (c.state_title) sub.appendChild(document.createTextNode(' · ' + t('screenOf', c.state_title)));
         if (!c.reachable) b.disabled = true;
@@ -1386,7 +1387,7 @@
     if (!prev.hidden) {
       var ol = prev.querySelector('ol');
       ol.textContent = '';
-      $('.n-s').textContent = t('nSteps', S.plan.steps.length);
+      $('.n-s').textContent = nSteps(S.plan.steps.length);
       S.plan.steps.forEach(function (s) {
         var li = el('li', {}, s.text);
         if (s.irreversible === 'yes') li.appendChild(el('span', { class: 'badge' }, t('irrev')));
@@ -1403,6 +1404,7 @@
       warn.textContent = last && last.warning ? t('lastWarn') : '';
     }
   }
+  function nSteps(n) { return n === 1 && LANG === 'en' ? '1 step' : t('nSteps', n); }
   function goalText() {
     var r = S.result, c = r && r.candidates && r.candidates[r.chosen];
     return c ? c.text : '';
