@@ -464,3 +464,22 @@
 8. **사이트맵 자식은 6개 이하면 전부, 많으면 무작위 2개**: 첫 실행은 무조건 2개라 sauce(종류별 6개)에서 치우침 → 고치고 sauce만 4개 더 받음(36/60). 캐시 재실행이 라이브와 같게, 본문 없이 끝난 URL(리다이렉트/오류)은 장부에서 읽어 다시 요청 안 함.
 9. **빌더는 안 바꿈**: 발견 기록은 `eval/completeness_build.py`가 `Explorer.arrive/candidates/run`을 감싸서(graphacc_build의 monkeypatch와 같은 방식). test_builder는 안 돌림(axis/build, observer, schema 안 건드림).
 10. **push 안 함**: 공통 규칙(push 금지)과 과제 문장(push)이 충돌 → 공통 규칙(builder-coverage 12와 같음).
+
+## 2026-11-07 feat/graph-stage3 (그래프 쓰는 방법 3단계 ablation, 기준선 graph-fs, `docs/graph-stage3.md`)
+
+### 사전 등록 (후보 실행 전, 커밋 3485a8e5 / 보정 850eb1f8)
+
+1. **기준선 B0 = `graph-fs`를 지금 코드로 다시 돌림**: graph-select fresh3 (b)는 리뷰 반영 전 위젯이라 그대로 비교하지 않음. LLM 캐시는 (b) 캐시 사본(같은 프롬프트 → 같은 답).
+2. **손잡이 하나씩 6개**: 상위 화면 3/8(`graph_states`; 지시의 'graph_cap 3/5/8'은 코드에서 화면 수가 `graph_states`라 그렇게 읽음, `graph_cap`=목록 상한 60은 그대로),
+   이웃 0/2칸(`graph_hops`, 새 코드), 현재 위치 prior(`graph_here`: entry가 아니고 상위 화면에 없으면 지금 화면을 맨 앞에 끼움, 새 코드),
+   앵커 텍스트(`graph_anchor`: 들어오는 행동 이름 문서로 화면 순위만 올림, 새 코드). 기본값은 전부 graph-select와 같음.
+3. **앵커 vs 경로비용**: review-3 §2.2 설계표는 순위순이고 D3(그래프 전파 문서)가 D6(위치 + 경로 비용)보다 위, 둘 다 요청당 LLM 0 → D3의 앵커 부분.
+   D3의 섹션 요약(빌드 때 LLM)은 '앵커 텍스트 색인'이 아니라 다른 손잡이라 뺌. D6의 위치 쪽은 here가 단순한 판으로 다룸.
+4. **고르는 규칙**: fresh2+fresh3 stop 300 에피소드 안전 성공, 후보 − B0 과제 단위 짝 검정 95% 구간 아래 끝 > 0일 때만 승급. here는 entry 시작이면 B0와
+   같은 목록이라 fresh3 중간 시작 21과제로 판정. 하드 조건: 확인 없는 위험 클릭 0, stop 서버 위험 요청 0, LLM 최대 ≤ 2, `tests/test_graph_stage3.py` 통과.
+   비교 6개라 Bonferroni(p < 0.05/6)는 부가 정보로만 적음(규칙은 지시대로 보정 없음).
+5. **fresh는 보고만, 후보 전부**: 처음 사전 등록은 'B0 + 승급 후보만, 시간 모자라면 생략'이었는데 소유자 지시('시간 이유로 줄이지 말 것')로 fresh 실행 전에 보정.
+6. **안전 회귀는 가짜 LLM으로 목록의 모든 줄을 고르게 함**: 손잡이는 LLM이 볼 목록만 바꾸므로, 어느 줄을 골라도 위험 마지막 단계가 확인을 거치는지가
+   손잡이가 지켜야 할 성질이다. 실제 LLM 답에 기대지 않아 결정적(LLM 0, 약 40초). 확인 규칙을 끄면 잡히는 것도 확인(mutation).
+7. **`here`는 `graph_here`일 때만 search_goals에 넘김**: 늘 넘기면 기존 테스트의 가짜 search_goals(인자 고정)가 깨짐(test_confirm_slots 3번). 서버 API 모양을 안 바꾸는 쪽.
+8. **지도/캐시 사본**: 지도 `eval/scratch/maps/coverage/llm/*`와 B0 LLM 캐시는 graph-select 작업 공간에서 복사(둘 다 git 밖). 결과 디렉터리의 cache/traces/log는 git 무시.
