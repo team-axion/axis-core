@@ -1,0 +1,8 @@
+# 번들 이미지(Dockerfile)가 까는 것: requirements.txt의 부분집합(새 패키지 없음). fastembed(선택 임베딩 검색)는 뺐다 — 번들 기본 검색은 BM25, LLM 0회.
+# playwright 파이썬 패키지는 늘 깔지만 브라우저(chromium)는 WITH_BROWSER=1(스케줄러/작업자 켬)일 때만 이미지에 넣는다.
+playwright>=1.45
+pydantic>=2.6
+networkx>=3.2
+numpy>=1.26
+fastapi>=0.115
+uvicorn>=0.30

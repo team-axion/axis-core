@@ -55,7 +55,7 @@
    HTMLCollection이 되면 위젯이 공격자 주소에서 `observer.js`를 불러 운영자 출처에서 실행했다(JS 없는 HTML 주입으로 충분, [측정]). 이제 전역 설정은 평범한 객체 + 문자열 `server`일 때만,
    `axisObserve`는 함수일 때만 믿는다(`test_security (g)`). 같은 이름 요소로 위젯을 안 뜨게 하는 DoS는 2번과 같은 등급으로 남는다. 운영자에게 엄격한 CSP(`script-src 서버`)를 권장.
    같은 리뷰에서 위젯 css/xpath 위치 폴백이 다른 요소(이름/role이 다른)를 초록으로 칠하던 것도 고쳤다(`test_security (h)`, `docs/review-1.md` M1).
-   남은 Low: Host 헤더 검사 없음(DNS rebinding).
+   남은 Low: Host 헤더 검사 없음(DNS rebinding). → **[server-bundle에서 고침]** `create_app(allowed_hosts=…)`/번들 `AXIS_ALLOWED_HOSTS`(번들 기본 loopback 이름 + 공개 주소 호스트). `python -m axis.serve`는 예전처럼 검사 안 함(§11).
    **[리뷰 2에서 고침, wave 3a] 같은 영향의 다른 경로 두 개**:
    - (B1) `<img name="currentScript" src=공격자/x.png data-site=…>`(HTML만)로 `document.currentScript`가 덮였다(Document는 이름 접근이 내장 속성을 가림).
      위젯이 공격자 origin을 서버로 믿고 `공격자/observer.js`를 운영자 출처에서 실행했다. 이제 `Document.prototype`의 원래 getter를 꺼내 부르고
@@ -88,12 +88,14 @@
    (토큰 버킷이 IP당 속도를 줄여 줄 뿐). 토큰 버킷은 `scope.client` IP 기준이고 `python -m axis.serve`는 uvicorn `proxy_headers=False`로 띄운다
    (uvicorn 기본은 True라 127.0.0.1에서 온 요청의 `X-Forwarded-For`로 IP를 바꿔 버킷을 매번 새로 받을 수 있었다, 리뷰 지적 → 고침, (a) XFF 바꿔 10번 → 429×5 [측정]).
    그래서 리버스 프록시 뒤에서는 모두 프록시 IP 하나가 된다. 프록시를 쓰면 `forwarded_allow_ips`를 프록시 주소로 정확히 줘야 한다.
+   **[server-bundle]** uvicorn `proxy_headers`는 계속 끄고, 서버가 직접 본다: `proxy_hops=N` + `trusted_proxies`(CIDR)일 때만, 소켓 상대가 믿는 프록시면 X-Forwarded-For의 오른쪽에서 N번째 값(§11).
    DB: `POST /session`마다 `axis.db`에 2행, 이벤트 note는 4096자까지(넘으면 413, [측정]). 세션당 이벤트 수 한도는 없어서 DB는 속도 제한만큼 자랄 수 있다.
 6. **서버 재시작/여러 워커**: 세션은 프로세스 메모리에만 있다. 재시작하면 진행 중 안내는 "세션이 끝났어요"로 접힌다. 워커를 여러 개 띄우려면
    `AXIS_SESSION_KEY`를 같게 + 세션 저장소 공유(또는 sticky)가 필요하다. 지금은 단일 프로세스 데모 기준.
+   **[server-bundle]** 번들은 키를 파일(0600, 돌려 쓰기)에 두고 세션 내용을 `sessions.db`에 써서 재시작을 넘긴다. 같은 데이터 디렉터리로 두 번째 인스턴스는 시작을 거부한다(§11).
 7. **페이지 리스너의 `change`**: 페이지 스크립트가 강조된 select/checkbox에 `click()`을 하면 브라우저가 낸 `change`는 진짜로 보여서 "입력 마침"으로 셀 수 있다.
    영향은 제자리 입력 단계 하나 넘어가는 정도이고 확인 단계와는 무관[판단].
-8. 요청문은 여전히 서버 `axis.db` `sessions.query`에 저장된다(평가용, 예전과 같음). 고른 행 이름(`/session/pick`)은 메모리 세션에만 있고 DB에는 안 쓴다.
+8. 요청문은 여전히 서버 `axis.db` `sessions.query`에 저장된다(평가용, 예전과 같음). **[server-bundle]** 번들 기본(`AXIS_STORE_TEXT=0`)은 안 남긴다(빈 문자열, note는 ID·짧은 토큰만, 로그는 길이만, `docs/server-bundle.md` §6). 고른 행 이름(`/session/pick`)은 메모리 세션에만 있고 DB에는 안 쓴다.
 9. 잠금은 세션별(`Guide.lock`)이라 한 세션의 무거운 재경로가 다른 세션을 막지 않는다(리뷰 지적 → 고침). 같은 세션 요청끼리는 차례로 돈다.
 10. 운영자 모드에서 깨끗한 realm은 "최선"이다. 페이지가 `document.createElement`나 `HTMLIFrameElement.prototype.contentWindow`까지 바꾸면 우회된다(관측기 report.md와 같은 한계).
    `composedPath`, `performance.now`, `fetch`, `JSON` 등은 페이지 realm 것을 그대로 쓴다.
@@ -125,7 +127,7 @@
   운영에서는 운영자 출처만 정확히 적는다. 쿠키/자격 증명은 안 쓴다(`allow_credentials` 끔). 허용 메서드 GET/POST, 헤더 `content-type`만.
   데모 기본값은 같은 맥의 다른 로컬 페이지(아무 포트)도 허용하므로 그 페이지가 세션을 만들 수는 있다(토큰 없이는 남의 세션 조작 불가).
 - **확장**: `host_permissions`는 AXIS 서버 주소만, 권한은 `storage` 하나 추가. `externally_connectable` 없음 → 페이지가 백그라운드에 메시지를 못 보낸다.
-  `config.js`의 `test: true`는 자동 테스트용이다(shadow root open). 배포 확장에는 넣지 말 것.
+  `config.js`의 `test: true`는 자동 테스트용이다(shadow root open). 배포 확장에는 넣지 말 것. → **[server-bundle]** `scripts/check_release.py`와 `scripts/pack_extension.py`가 막는다(`test` 칸이 있으면 실패, zip 안 만듦, `tests/test_release_config`).
 - iframe: 운영자 태그는 그 문서에서만 돈다. 확장은 `all_frames: false`.
 
 ## 7. 독립 리뷰 (2026-11-06, security-reviewer 1회)
@@ -147,7 +149,7 @@ python -m tests.test_confirm_slots     # 4개, 약 15초: 묶음 슬롯 확인 �
 
 - 운영자 모드 남은 위험(§4-1)을 데모/보고서에 어떻게 적을지. "확장 모드 권장"으로 할지, cross-origin 확인 iframe을 만들지.
 - 옛 상태 없는 API(`/plan`, `/where`, `/replan`, `/event`)는 wave 3a에서 기본 끔(`--legacy-api`로만). 아예 지울지.
-- 기본 속도 제한(초당 50, 버킷 200)은 로컬 e2e(초당 수십 요청)가 안 걸리게 잡은 값이다. 실제 배포 값은 따로.
+- 기본 속도 제한(초당 50, 버킷 200)은 로컬 e2e(초당 수십 요청)가 안 걸리게 잡은 값이다. 실제 배포 값은 따로. → 번들 기본 20/100(`AXIS_RATE`, `AXIS_BURST`).
 - 세션 TTL 30분, nonce 120초, 최대 세션 2000개, note 4096자는 감으로 정한 값이다.
 
 ## 10. 되돌릴 수 없는 묶음 슬롯 단계 (feat/graph-select, 2026-11-07)
@@ -188,3 +190,32 @@ risk가 no가 아닌 행동 79개를 목표로 했을 때 마지막 단계 확�
 
 **남은 것**: 과제 채점은 role/name/url만 봐서 '어느 줄의 Renew인지'는 못 가린다(fr22 과제 pick=null이라 스크립트 사용자는 첫 줄을 고름).
 `_group_css`(빌더)는 그대로라 다른 클라이언트(옛 위젯)는 여전히 첫 줄만 볼 수 있다.
+
+## 11. 번들/배포 (feat/server-bundle, 2026-11-08, `docs/server-bundle.md`)
+
+번들(`python -m axis.bundle serve`, 도커 이미지)은 공개 서버에 **관리 API, 스케줄러(지도 빌드 자식 프로세스), 키/세션 파일, 리버스 프록시 뒤 배포**를 더한다.
+그래서 지킬 것이 늘었다: (A5) 지도 무결성(누가 ACTIVE를 바꾸나), (A6) 외부 사이트에 대한 예의(빌더가 남의 사이트를 마구 긁지 않음), (A7) 비밀(관리 토큰, 세션 키),
+(A8) 사용자 글이 기록에 남지 않음.
+
+| 공격자 / 경로 | 할 수 있던 것(막기 전) | 막은 방법 | 근거 [측정] |
+|---|---|---|---|
+| T6 인터넷에서 관리 API | 지도 게시/rollback, 빌드 걸기 | 기본 꺼짐. 켜도 공개 포트가 아닌 **따로 된 리스너**(기본 127.0.0.1:8766, compose는 호스트 127.0.0.1에만 공개, 리버스 프록시는 8765만). Bearer 토큰 32글자 이상, sha256 다이제스트 `compare_digest`(길이 안 샘). 같은 IP 인증 실패 5번/60초 → 60초 429, 리스너 2/s·버킷 10 | `test_server_bundle admin`(401/429), 스모크 |
+| T7 브라우저(악성 페이지)에서 관리 API | 로컬 관리 포트로 CSRF, DNS rebinding으로 응답 읽기 | CORS 미들웨어 없음(응답 못 읽음), `Origin` 헤더가 있는 요청은 403, POST는 JSON만(form/text 단순 요청 415 → JSON은 preflight가 필요한데 CORS가 없어 실패), Bearer 헤더 필요(브라우저가 자동으로 안 붙임), Host 허용 목록(loopback 이름만) | admin: Origin 403, form 415, CORS 헤더 없음, Host 400 |
+| T8 관리 API로 SSRF / 경로 조작 | `run`에 아무 URL, 버전 이름에 `../` | 요청에 URL 칸이 없다(`run`은 `?site=`만, 모델 `extra=forbid`라 `url` 칸은 422). 사이트는 지도 루트의 `pipeline.json`이 있는 것만, URL은 그 파일 값만, 사이트/버전 이름은 정규식, 버전은 사이트 폴더 바로 아래 이름만(기존 `registry.activate` 검사) | admin: `../etc` 422, 모르는 버전 404, `url` 칸 422, 모르는 사이트 403 |
+| T9 스케줄러가 남의 사이트를 긁음 | 실사이트 무한/빠른 크롤, 로그인·폼 제출 | loopback 출처만 기본 허용. 실사이트는 `AXIS_ALLOW_ORIGINS`에 정확히 적고 + 지연 ≥1초, robots 무시 금지, 폼 채우기(`--safe-forms`, `--explore-search`) 금지, 익명만, 문서 로드 상한, siteguard live(장부, 1초, robots, 429/403/captcha면 정지 + 다시 안 돎). 작업은 한 번에 하나, 시간 상한 | `test_server_bundle sched`(12가지 설정) |
+| T10 pipeline.json으로 명령 실행 | `schedule.command`에 셸 명령 | 스케줄러는 `schedule.command`를 안 쓴다. 자식은 `[python, -m, axis.pipeline, run, --site, S, --url, U, --out, M]` 리스트(셸 없음). 빌더 인자 금지 목록(`--activate/--out/--site/--url` 줄임말까지)은 run.py 그대로 | 코드 |
+| T11 비밀 새기 | 토큰/키가 이미지·레포·자식 환경·로그로 | 관리 토큰은 compose secret 파일(`/run/secrets/…`) 또는 환경 변수, 세션 키는 볼륨 파일(0600, 처음 시작 때 생성), 이미지는 허용 목록 `.dockerignore`. 자식 run 환경에서 `AXIS_ADMIN_TOKEN*`, `AXIS_SESSION_KEY*` 뺌. `scripts/check_release.py`가 추적 파일/Dockerfile/compose/.dockerignore 검사 | `test_release_config f`, `docker_dryrun` |
+| T12 X-Forwarded-For 위조 | 요청마다 다른 XFF로 IP 버킷 새로 받기 | uvicorn `proxy_headers=False`. 서버가 `proxy_hops=N`일 때만, 소켓 상대가 `trusted_proxies` 안일 때만, 오른쪽에서 N번째 값(왼쪽 값은 클라이언트가 씀). 값이 모자라거나 IP 모양이 아니면 상대 주소 | `test_server_bundle xff`(실제 소켓: 왼쪽 위조 5번 → 429, 믿지 않는 상대 → 무시) |
+| T13 DNS rebinding(공개 API) | 공격자 이름이 127.0.0.1로 풀리면 그 페이지가 로컬 서버에 같은 출처로 요청 | Host 허용 목록(맨 바깥 미들웨어, preflight도). `[::1]:port`, 대소문자, 포트 처리. Host 없는 요청 400 | `test_server_bundle host`(9가지 Host), 스모크 |
+| T14 같은 DB에 두 인스턴스 | 세션 갈라짐, 토큰 버킷 두 배 | `<data>/axis.db.lock`(flock), 두 번째는 시작 거부(exit 2) | 손 측정 |
+| T15 지도 바꿔치기 중 안내 | 안내 중 ACTIVE가 바뀌어 다른 지도의 locator/확인 규칙이 섞임 | 세션은 시작한 SiteMap 객체를 끝까지 씀(경로·확인·/verify·drift가 같은 버전). 깨진 새 버전은 안 바꿈 | `test_server_bundle hotswap` |
+
+독립 리뷰(security-reviewer, 2026-11-08): 인증 없는 원격 공격은 못 찾음. Medium 3(빌더 인자 줄임말로 수집 규칙 우회 / 다른 호스트의 죽은 잠금 기록이 스케줄러를 영원히 막음 / 관리 리스너 bind 주소 검사 없음), Low 6(확장 test 검사 우회 철자, 세션 저장소 지운 행·WAL, 공개 /readyz 오류 문장과 요청마다 DB 쓰기, 리눅스 secret 파일 권한, /session/end와 save 경합, 기존 호출자 동작 변화). 전부 고치고 회귀 테스트를 더함(`docs/server-bundle.md` §11).
+
+남는 것(정직하게):
+- 관리 토큰을 가진 사람은 `force=true`로 게이트를 넘겨 지도를 올릴 수 있다(이력에 forced=true, 검증기 오류는 못 넘김). 토큰 하나 = 운영자 하나(역할 구분 없음).
+- 관리 리스너를 `0.0.0.0`으로 열고 프록시까지 내보내면 토큰만 남는다. compose는 컨테이너 안 0.0.0.0이지만 호스트 127.0.0.1에만 공개한다. 같은 도커 네트워크의 다른 컨테이너는 8766에 닿을 수 있다(토큰 필요).
+- `AXIS_TRUSTED_PROXIES`를 너무 넓게(예: 0.0.0.0/0) 주면 XFF 위조가 다시 된다. 기본은 loopback.
+- 세션 저장소(`sessions.db`, 0600)에는 살아 있는 세션의 요청문/고른 행 이름/경로가 평문으로 있다(끝/만료면 지움). 디스크를 읽을 수 있는 사람은 진행 중 세션 토큰 없이도 내용을 볼 수 있다(토큰·키는 안 들어 있음).
+- 스케줄러가 빌드하는 로컬 픽스처(loopback)는 규칙 검사를 안 받는다(`--safe-forms` 포함). loopback에 진짜 서비스(예: 관리 화면)가 떠 있는 머신에서 그 주소를 pipeline.json에 적으면 빌더가 그걸 누른다(빌더 위험 규칙과 non-GET 차단은 그대로). pipeline.json을 쓸 수 있는 사람 = 운영자로 본다.
+- 흐름 제어가 IP 기준이라 NAT 뒤 여러 사용자는 한 버킷을 나눠 쓴다.

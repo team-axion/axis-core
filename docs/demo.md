@@ -20,6 +20,7 @@ $PY -m tests.fixtures.widget_v2_site --port 8001 --widget http://127.0.0.1:8765/
 - 2), 3)은 모든 페이지에 운영자 `<script>` 한 줄을 넣는다. `--skin`은 데모용 겉모습(CSS 블록 하나, DOM과 글자는 그대로, `docs/ui-redesign.md` §8)이고 빼면 평가 때와 같은 모양이다. 3)은 쿠키 배너, 설문 창(/furniture/ 아래), 호버 메뉴가 있는 픽스처다(`tests/fixtures/widget_v2_site.py`, 배너를 끄려면 `--no-overlays`). 한 번 닫은 배너는 같은 탭의 sessionStorage에 남아 다시 안 뜬다. 처음 상태로 보려면 새 탭.
 - 확장(gov.uk용): `chrome://extensions` → 개발자 모드 → "압축해제된 확장 프로그램 로드" → `extension/` 폴더. 확장은 127.0.0.1:8000(mini-admin)과 www.gov.uk에서만 위젯을 넣는다(`extension/config.js`). 운영자 태그가 이미 있는 페이지에서는 먼저 뜬 쪽 하나만 뜬다.
 - `demo/index.html`(= `http://127.0.0.1:8765/demo/`)은 3분 진행표, 탭 링크, 태그 한 줄 예시가 있는 시작 페이지다(데모 전용, 평가와 무관). 이 페이지 자체는 지도에 없는 화면이라 여기서 물으면 빨간 "지도에 없는 화면" 안내가 나온다.
+- **한 명령으로(2026-11-08, `docs/server-bundle.md` §9)**: `$PY -m axis.bundle serve --demo-sites`가 위 1)-3)을 한 프로세스로 띄운다(같은 포트 8765/8000/8001 + 리버사이드 도서관 8002, 새솔시 8003, 같은 픽스처와 `--skin`). 데이터는 `.bundle-data/`(레포 `axis.db`와 따로), 요청문은 기록에 안 남김. 도커는 `docker compose up --build`. 데모 대본은 그대로.
 - 자동 확인: `$PY -m tests.test_demo_e2e`(약 20초, 데모 명령 3개를 하위 프로세스로 띄워 보는 검사 포함), 떠 있는 데모에 대고 대본을 따라가는 리허설은 `$PY tools/demo_walk.py`(§2.1).
 - mini_admin 지도는 `maps/`에 체크인돼 있어서 빌드 없이 된다. 다시 만들려면(약 50초):
   ```

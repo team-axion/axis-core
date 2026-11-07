@@ -23,7 +23,7 @@ python -m axis.pipeline run --url URL --site SITE [--label heuristic,manual|llm|
                  보고서 maps/<site>/pipeline/reports/<run_id>.md|.json, runs.jsonl
 ```
 
-종료 코드: 0 게시/no-op, 3 candidate(게이트 실패), 2 실패(빌드/검증 오류, 설정 오류), 1 사용법.
+종료 코드: 0 게시/no-op, 3 candidate(게이트 실패), 2 실패(빌드/검증 오류, 설정 오류), 1 사용법, 4 같은 사이트 run이 다른 프로세스에서 도는 중(2026-11-08 추가, 아무것도 안 바꿈).
 
 ## 2. 버전 상태
 
@@ -39,7 +39,7 @@ python -m axis.pipeline run --url URL --site SITE [--label heuristic,manual|llm|
 ```
 
 - **candidate**: 한 번도 active가 된 적 없는 버전 (게이트에서 막혔거나 아직 안 올림)
-- **active**: 지금 `ACTIVE`에 적힌 버전 (서버가 시작할 때 읽음)
+- **active**: 지금 `ACTIVE`에 적힌 버전 (서버가 2초마다 확인해서 재시작 없이 바꿔 끼움, 안내 중 세션은 시작한 버전 그대로 — `docs/server-bundle.md` §3)
 - **retired**: 예전에 active였다가 내려온 버전. `rollback`으로 다시 올릴 수 있다
 - 같은 지도(no-op)는 버전을 만들지 않는다. 빌드 결과(staging)는 지우고 보고서만 남긴다
 - 검증기 오류(content_hash 불일치 = 불변 파일이 바뀜 포함)가 있는 버전은 `--force`로도 못 올린다
@@ -81,7 +81,7 @@ axis.db                        서버 SQLite. sessions/step_events(기존) + dri
 | `publish V --site S [--force] [--reason R]` | 예 | 게이트 정적 검사를 지금 ACTIVE 기준으로 다시 하고, replay는 V의 `validation/`에 남은 마지막 path_replay 결과를, 라벨은 V의 마지막 run 결과를 씀. 실패면 `--force` 필요(이력에 forced=true) |
 | `rollback --site S [--to V]` | 예 | 직전 활성 버전으로(스택 pop) 또는 V로 |
 | `drift-report --site S [--db axis.db] [--json]` | 아니오 | drift 핫스팟 + 재빌드 권고(§7) |
-| `cron-line --site S [--launchd]` | 아니오 | 정기 재생성 crontab 한 줄 / launchd plist (§8) |
+| `cron-line --site S [--launchd]` | 아니오 | 정기 재생성 crontab 한 줄 / launchd plist (§8). 번들 스케줄러를 쓰면 필요 없음 |
 | `init-config --site S [--url U]` | 예(설정 파일만) | 기본값으로 `pipeline.json` 만들기, 있으면 그대로 |
 
 라벨: `--label`(쉼표 목록)이 없으면 `pipeline.json labels`(기본 `heuristic`)에, 수동 스펙(`--label-spec` > `pipeline.json label_spec` > `axis/label/specs/<site>.json`)이 있으면 `manual`을 더한다. `--label manual`인데 스펙이 없으면, `--label llm`인데 `axis.label.llm` 모듈이 없으면 빌드 전에 오류(exit 2). llm 라벨러 계약: `axis.label.llm.main([version_dir]) -> 0`이고 `labels/`에 새 세트를 추가.
@@ -101,7 +101,7 @@ axis.db                        서버 SQLite. sessions/step_events(기존) + dri
 
 "상위 N 경로": 라벨이 가리키는 목표 상태(행동 목표면 dst를 아는 비위험 행동은 dst, 아니면 출발 상태)를 (수동 라벨 수, 라벨 수, 경로 길이) 큰 순으로 N개, entry에서 `models.plan()` 경로의 마지막 행동을 `axis.build.replay.Replayer.replay()`로 실행한다(entry부터 경로 전체를 다시 밟고 단계마다 도착 상태 확인). 위험(yes) 행동은 목표여도 누르지 않고, 중간에 위험(yes) 행동을 거치는 경로는 고르지 않는다(unknown 위험 단계는 지나갈 수 있음 — 빌더 Browser가 non-GET을 전부 막고 Replayer가 위험 패턴 이름을 거부하는 것이 안전망).
 
-게시 직전에 ACTIVE를 다시 읽어서 run 시작 때와 다르면(그사이 누가 rollback/publish) 게시하지 않고 candidate로 남긴다(낡은 기준으로 만든 diff/게이트라서). 프로세스 사이 잠금은 없다(cron과 손 명령을 동시에 돌리지 말 것).
+게시 직전에 ACTIVE를 다시 읽어서 run 시작 때와 다르면(그사이 누가 rollback/publish) 게시하지 않고 candidate로 남긴다(낡은 기준으로 만든 diff/게이트라서). ~~프로세스 사이 잠금은 없다~~ → **2026-11-08(feat/server-bundle)**: `run`은 사이트별 `maps/<site>/pipeline/run.lock`(flock, `axis/pipeline/lock.py`)을 잡고 돈다. 이미 잡혀 있으면(cron, 번들 스케줄러, 손 명령) 아무것도 안 하고 exit 4. 죽은 프로세스의 잠금은 커널이 풀고, 남은 내용은 다음 run이 stale로 알린다. publish/rollback은 이 잠금을 안 잡는다(run 중에도 되고, run은 위 규칙으로 candidate).
 
 임계값은 mini_admin(상태 11-13개) 한 사이트로만 정한 값이다 [판단]. 실사이트에서 재빌드 2번의 diff를 보고 정해야 한다(§10).
 
@@ -143,7 +143,9 @@ ACTIVE가 없는 첫 run은 diff 검사를 건너뛰고 validator/build_status/l
 
 권고는 출력뿐이다. 재빌드는 사람이(또는 cron이) `run`을 돌린다. 부분 재탐색(repair)은 없다.
 
-## 8. 정기 재생성 (설정만, 데몬 없음)
+## 8. 정기 재생성 (설정 + cron 한 줄, 또는 번들 스케줄러)
+
+2026-11-08: 번들(`python -m axis.bundle serve`, `AXIS_SCHEDULER=1`)이 같은 `schedule` 설정으로 직접 돌린다(한 번에 하나, 사이트 허용 목록 + 외부 수집 규칙, 시간 상한, `docs/server-bundle.md` §2). 아래 cron-line은 번들 없이 쓸 때.
 
 ```json
 "schedule": {"cadence": "weekly", "cron": "0 4 * * 1", "command": null}
@@ -205,4 +207,4 @@ $ python -m axis.pipeline cron-line --site mini-admin
 5. **"같은 지도" 정의**: content_hash는 title/sample_urls까지 넣어서 재빌드마다 달라진다. 구조 비교 칸 목록(§6)을 스키마 §7 재빌드 안정성 옆에 적을지.
 6. **게이트 임계값**(§5)과 drift 권고 기준(§7), /verify 임계값(§9)은 mini_admin 한 곳에서만 정했다.
 7. **[고침, 리뷰 1] 위젯 css 폴백이 엉뚱한 요소를 초록으로 칠했다**: 이제 폴백 결과는 관측한 role+이름이 locator와 같을 때만 쓰고, 아니면 /verify로 간다(`docs/review-1.md` M1, `test_security (h)`). 아래는 고치기 전 기록. **[측정] 위젯 css 폴백이 엉뚱한 요소를 초록으로 칠한다 (기존 `ground()`)**: `tests/fixtures/mini_admin_variants.py --mutation shift`(메뉴 맨 앞에 링크 하나 추가 + 'Orders' → 'All orders')에서 "주문 목록 보기" 안내를 시작하면 role+이름 해석은 실패하고, 위치 css `header > nav > a:nth-of-type(2)`가 'Dashboard' 링크 하나에 맞아서 **초록(green) 테두리가 'Dashboard'에** 그려졌다(/verify까지 안 감). 같은 이름 변경이라도 위치가 안 맞으면(`rename` 판) /verify → 노랑 'All orders'로 맞게 간다. 제안: css/xpath 폴백 결과는 tier를 yellow로 내리고, 이름 유사도가 낮으면(/verify 점수 기준) 버리기. feat/widget-hardening 담당과 정할 일.
-8. **서버는 ACTIVE를 시작할 때 한 번 읽는다**: publish/rollback 뒤 서버를 다시 띄워야 새 버전을 쓴다(핫 리로드 없음).
+8. ~~**서버는 ACTIVE를 시작할 때 한 번 읽는다**: publish/rollback 뒤 서버를 다시 띄워야 새 버전을 쓴다(핫 리로드 없음).~~ → 2026-11-08 고침: `axis/serve/livemaps.py`가 재시작 없이 바꿔 끼우고 세션은 시작한 버전에 고정(`docs/server-bundle.md` §3).

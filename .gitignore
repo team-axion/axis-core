@@ -45,3 +45,11 @@ results/graph-stage3/*/*.log
 results/graph-stage3/run*.out
 # realsite-replay: LLM 캐시(calib는 graph-stage3 B0 캐시 사본)
 results/realsite-replay/**/cache/
+
+# 서버 번들(docs/server-bundle.md): 비밀/데이터/잠금/작업 로그, 확장 패키지
+secrets/
+.bundle-data/
+dist/
+run.lock
+maps/*/pipeline/scheduler.log
+maps/*/pipeline/guard/

@@ -1,7 +1,9 @@
 """python -m axis.serve [--maps maps [eval/maps/hanbit-living ...]] [--host 127.0.0.1] [--port 8765] [--db axis.db]
                        [--cors REGEX] [--rate 50 --burst 200] [--max-body 262144]
                        [--lex base] [--label-sets a,b] [--llm-rewrite max|concat] [--llm-rerank [--llm-rerank-reject]]
-                       [--legacy-api]"""
+                       [--legacy-api] [--allowed-hosts a,b] [--cors-origins https://x,https://y] [--proxy-hops N --trusted-proxies CIDR,..]
+                       [--no-store-text] [--reload-s 2]
+배포 묶음(관리 API, 스케줄러, 키 파일, 데모 사이트)은 python -m axis.bundle serve (docs/server-bundle.md)."""
 from __future__ import annotations
 
 import argparse
@@ -36,7 +38,14 @@ def main(argv=None) -> None:
     ap.add_argument("--llm-timeout", type=float, default=8.0)
     ap.add_argument("--legacy-api", action="store_true",
                     help="옛 상태 없는 API(/plan, /where, /replan, /event)를 켬. 인증 없음, 확인 단계 locator 포함(기본 끔)")
+    ap.add_argument("--allowed-hosts", help="Host 헤더 허용 목록(쉼표). 기본: 검사 안 함")
+    ap.add_argument("--cors-origins", help="정확한 출처 목록(쉼표). --cors 정규식과 함께 쓰임")
+    ap.add_argument("--proxy-hops", type=int, default=0, help="믿는 리버스 프록시 수(X-Forwarded-For 오른쪽 N번째). 기본 0 = 무시")
+    ap.add_argument("--trusted-proxies", default="127.0.0.1/32,::1/128", help="프록시 주소 CIDR(쉼표)")
+    ap.add_argument("--no-store-text", action="store_true", help="요청문/요소 이름/자유 note를 DB에 안 남김")
+    ap.add_argument("--reload-s", type=float, default=2.0, help="ACTIVE 확인 주기(0 = 끔)")
     a = ap.parse_args(argv)
+    split = lambda v: [x.strip() for x in (v or "").split(",") if x.strip()]  # noqa: E731
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
     cfg = SearchConfig(lex=LEX[a.lex], rewrite=a.llm_rewrite, rerank=a.llm_rerank or a.llm_rerank_reject,
                        rerank_reject=a.llm_rerank_reject, llm_url=a.llm_url, llm_model=a.llm_model,
@@ -44,7 +53,10 @@ def main(argv=None) -> None:
     sets = [x.strip() for x in a.label_sets.split(",") if x.strip()] if a.label_sets else None
     uvicorn.run(create_app([Path(m) for m in a.maps], Path(a.db), cors=a.cors, rate=a.rate, burst=a.burst,
                            max_body=a.max_body, search=cfg, label_sets=sets,
-                           legacy_api=a.legacy_api), host=a.host, port=a.port,
+                           legacy_api=a.legacy_api, allowed_hosts=split(a.allowed_hosts) or None,
+                           cors_origins=split(a.cors_origins), proxy_hops=a.proxy_hops,
+                           trusted_proxies=tuple(split(a.trusted_proxies)), store_text=not a.no_store_text,
+                           reload_s=a.reload_s), host=a.host, port=a.port,
                 log_level="warning",
                 proxy_headers=False)   # X-Forwarded-For로 client IP를 바꾸면 IP별 속도 제한이 무력해짐
 
