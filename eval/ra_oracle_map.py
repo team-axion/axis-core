@@ -92,11 +92,17 @@ class Aug:
             self.new_states.add(sid)
             self.csig[sid] = csig
             if cands:
-                self.inherit(cands[0][0], sid)
+                self.inherit(cands[0][0], sid, obs)
         return sid
 
-    def inherit(self, parent: str, sid: str) -> None:
-        olds = [a for a in self.actions.values() if a.src_state == parent]
+    def inherit(self, parent: str, sid: str, obs: dict) -> None:
+        """부모 상태의 나가는 행동 중 이 화면에 실제로 있는 요소(role + 이름, 슬롯이면 role + 영역)만 물려준다.
+        (처음 판은 다 물려줘서 합쳐진 /minwon/apply/* 의 '신청서 제출'이 폼 1단계 상태에도 생겼다 - 독립 리뷰 지적)"""
+        here = {(e.get("role"), M.norm_ws(e.get("name"))) for e in obs["elements"]}
+        here_slot = {(e.get("role"), e.get("region")) for e in obs["elements"]}
+        olds = [a for a in self.actions.values() if a.src_state == parent and a.locator and (
+            (a.locator.name and (a.locator.role, M.norm_ws(a.locator.name)) in here) or
+            (not a.locator.name and (a.locator.role, a.region) in here_slot))]
         ids = {a.action_id: M.action_id_of(sid, a.kind, a.element_key) for a in olds if a.element_key}
         for a in olds:
             if a.action_id not in ids or ids[a.action_id] in self.actions:
@@ -163,6 +169,7 @@ def walk(aug: Aug, page, origin: str, task: dict, k: int = 0) -> dict:
     route = (task.get("routes") or [[]])[k]
     goal_action = task["goal"]["type"] == "action"
     pending: list[str] = []
+    final_sid = None
     i, retries = 0, 0
     while i < len(route):
         step = route[i]
@@ -179,13 +186,15 @@ def walk(aug: Aug, page, origin: str, task: dict, k: int = 0) -> dict:
             el = {**el, "options": page.evaluate("c => { const s = document.querySelector(c); "
                                                  "return s ? Array.from(s.options).map(o => o.label) : []; }", el["css"])}
         last = i == len(route) - 1
-        src = aug.state_for(obs, final=False)
+        # 정답 url에 맞는 화면(행동 목표의 출발 화면, 컬렉션 항목 상세 등)은 템플릿 상태를 다시 쓰지 않고 정확한 상태로
+        gu = task["goal"]["url"]
+        src = aug.state_for(obs, final=bool(re.search(gu, T.path_of(obs["url"]))))
         role = el.get("role")
         kind = "type" if role in TYPE_ROLES or el.get("tag") in ("input", "textarea") and role not in SELECT_ROLES else \
             "select" if role in SELECT_ROLES else "click"
         if last and goal_action:
-            aug.add_action(src, el, "click", None, True, pending)
-            return {"task": task["id"], "ok": True, "steps": i + 1, "why": None, "start": start}
+            aid = aug.add_action(src, el, "click", None, True, pending)
+            return {"task": task["id"], "ok": True, "steps": i + 1, "why": None, "start": start, "gold_key": [None, aid]}
         b = el["box"]
         act(page, task, {"role": role, "name": el.get("name"), "tag": el.get("tag"),
                                "x": b["x"] + b["w"] / 2, "y": b["y"] + b["h"] / 2})
@@ -195,17 +204,20 @@ def walk(aug: Aug, page, origin: str, task: dict, k: int = 0) -> dict:
             pending.append(aug.add_action(src, el, kind, src, False, []))
             continue
         obs2 = observe(page)
-        dst = aug.state_for(obs2, final=last and not goal_action)
+        dst = aug.state_for(obs2, final=(last and not goal_action) or bool(re.search(gu, T.path_of(obs2["url"]))))
+        final_sid = dst
         aug.add_action(src, el, "click", dst, False, pending)
         pending = []
     if goal_action:
         return {"task": task["id"], "ok": False, "steps": len(route), "why": "행동 목표인데 경로가 정답 버튼 전에 끝남", "start": start}
     return {"task": task["id"], "ok": T.state_matches(task["goal"], page.url, observe(page)["ui"]), "steps": len(route), "why": None,
-            "start": start}
+            "start": start, "gold_key": [final_sid, None] if route else None}
 
 
 def write_version(aug: Aug, site: str, out_root: Path, note: str) -> Path:
     gv = aug.gv
+    if out_root.resolve() == SRC.resolve() or SRC.resolve() in out_root.resolve().parents or out_root.resolve() in gv.dir.resolve().parents:
+        raise ValueError(f"오라클 지도를 원본 지도 자리에 쓰면 안 됨: {out_root}")
     vid = gv.manifest.version_id + "-oracle"
     vdir = out_root / site / vid
     if vdir.exists():

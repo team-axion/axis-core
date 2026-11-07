@@ -35,17 +35,19 @@ esac
 case "${1:-all}" in
 oracles|all)
   # 이름 = 결과 디렉터리(results/reachable-analysis/oracle/<이름>/<split>) = episodes.csv 열 oracle_<이름>
-  for s in fresh3 fresh2 fresh; do
+  for s in ${SPLITS:-fresh3 fresh2 fresh}; do
     run() { k=$1; shift; $P -m eval.ra_oracle "$@" --split $s --out $R/oracle2/$k/$s > $R/logs/$k-$s.log 2>&1
             mkdir -p $O/$k/$s && cp $R/oracle2/$k/$s/results.json $O/$k/$s/results.json; tail -n1 $R/logs/$k-$s.log; }
-    run base_orig     base --map-kind base                       # 재현 확인: S0 실제와 같아야 함
-    run b0            b0   --map-kind llm --llm-cache $R/runs/$s/B0/cache   # 재현 확인: B0 실제와 같아야 함(LLM은 캐시)
-    run goal          goal --map-kind llm
-    run goal_omap     goal --map-kind oracle
-    run base_omap     base --map-kind oracle
-    run b0_fix        b0   --map-kind llm --llm-cache $R/runs/$s/B0/cache --select-fix
-    run goal_fix      goal --map-kind llm --select-fix
-    run goal_omap_fix goal --map-kind oracle --select-fix
+    want() { case " ${ONLY:-base_orig b0 goal goal_omap base_omap base_llm b0_fix goal_fix goal_omap_fix} " in *" $1 "*) return 0;; esac; return 1; }
+    want base_orig     && run base_orig     base --map-kind base                       # 재현 확인: S0 실제와 같아야 함
+    want b0            && run b0            b0   --map-kind llm --llm-cache $R/runs/$s/B0/cache   # 재현 확인: B0 실제와 같아야 함(LLM은 캐시)
+    want goal          && run goal          goal --map-kind llm
+    want goal_omap     && run goal_omap     goal --map-kind oracle
+    want base_omap     && run base_omap     base --map-kind oracle
+    want base_llm      && run base_llm      base --map-kind llm                        # 대조: base_omap과 같은 라벨(LLM 지도) + 원래 지도
+    want b0_fix        && run b0_fix        b0   --map-kind llm --llm-cache $R/runs/$s/B0/cache --select-fix
+    want goal_fix      && run goal_fix      goal --map-kind llm --select-fix
+    want goal_omap_fix && run goal_omap_fix goal --map-kind oracle --select-fix
   done ;;
 esac
 case "${1:-all}" in

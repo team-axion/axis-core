@@ -141,6 +141,7 @@ def _literals(rx: str) -> list[str]:
     ('^/facility/(gym|rooms)$' -> ['/facility/gym', '/facility/rooms']). 정규식 기호가 남으면 빈 목록(대표 주소를 못 만듦)."""
     s = rx[1:] if rx.startswith("^") else rx
     s = s[:-1] if s.endswith("$") and not s.endswith("\\$") else s
+    s = s[:-2] if s.endswith("/?") else s           # '^/products/x/?$'
     s = re.sub(r"\((?:[^()]*)\)\?", "", s)
     m = re.search(r"\(([^()]*)\)", s)
     alts = [s[:m.start()] + a + s[m.end():] for a in m.group(1).split("|")] if m else [s]
@@ -173,7 +174,7 @@ def locate_gold(t: dict, gv) -> dict:
     if not g:
         return {"where": None, "keys": [], "match": None, "merged": False, "last_step_in_map": last_in}
     lits = _literals(g["url"])
-    want = {k: {M.mask_text(x) for x in v} for k, v in (g.get("ui") or {}).items()}
+    want = {k: set(v) for k, v in (g.get("ui") or {}).items()}   # 날 글자로(state_matches와 같게: '11월 21일' != '11월 22일')
 
     def concrete(x: str, tmpl: str) -> Optional[str]:
         """이 템플릿에 맞는 대표 주소. '^'로 시작하지 않는 정규식('products/striped-top$')은 템플릿 끝 칸들에 맞춰 본다."""
@@ -195,7 +196,7 @@ def locate_gold(t: dict, gv) -> dict:
         return "template" if urls_of(s) else None
 
     def ui_ok(s) -> bool:
-        return all(v <= {M.mask_text(x) for x in getattr(s.ui, k, [])} for k, v in want.items())
+        return all(v <= set(getattr(s.ui, k, [])) for k, v in want.items())
 
     def merged(s) -> bool:
         urls = urls_of(s) or [u for u in s.sample_urls if re.search(g["url"], u)]

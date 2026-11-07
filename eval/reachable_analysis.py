@@ -41,7 +41,7 @@ MAPS = ROOT / "eval" / "scratch" / "maps" / "coverage"      # <base|llm>/<site>
 DEAD_LLM = "http://127.0.0.1:9/v1"                          # 캐시만 읽게(캐시 키에는 주소가 안 들어감)
 OUT = ROOT / "results" / "reachable-analysis"
 # 오라클 실행(eval.ra_oracle) 결과: results/reachable-analysis/oracle/<이름>/<split>/results.json -> 에피소드 열 oracle_<이름>
-ORACLES = ("goal", "goal_omap", "base_omap", "cands", "base_orig", "b0", "b0_fix", "goal_fix", "goal_omap_fix")
+ORACLES = ("goal", "goal_omap", "base_omap", "base_llm", "cands", "base_orig", "b0", "b0_fix", "goal_fix", "goal_omap_fix")
 
 
 # ───────────── 입력 ─────────────
@@ -223,6 +223,7 @@ def trace_info(tr: dict | None) -> dict:
             "picked": next((e.get("picked") for e in evs if "picked" in e), None),
             "last_url": evs[-1].get("url") if evs else None, "lost_note": next((e.get("note") for e in evs if e.get("turn") == "lost"), None),
             "error": next((e["error"] for e in evs if "error" in e), None),
+            "confirmed_el": next((f"{e['url']}|{e['el'].get('role')}|{e['el'].get('name')}" for e in reversed(hl) if e.get("confirmed")), None),
             # 같은 선택 상자에 테두리가 연달아(값이 안 바뀌어 위젯이 같은 단계를 되풀이: 하네스 한글 select 타자 문제, docs §안내)
             "select_loop": any(a["el"] == b["el"] and a.get("url") == b.get("url") and a["el"].get("role") == "combobox"
                                for a, b in zip(hl, hl[1:])),
@@ -263,7 +264,7 @@ def classify(e: dict) -> tuple[str, str]:
         if e["pick"] == 0:
             return "c", "llm_none"
         if e["pick"] is None:
-            return "f", "llm_cache_miss"
+            return "f", "llm_cache_miss_or_parse"
         return "c", "llm_other"
     end = e["end"]
     if e.get("select_loop"):
@@ -329,7 +330,7 @@ CSV_COLS = ["episode", "split", "system", "task", "site", "ui_lang", "expected",
             "end", "cls", "sub", "gold_rep", "gold_where", "gold_match", "gold_merged", "ga_result", "ga_weak", "cov_cause",
             "last_step_in_map", "gold_doc", "req_gold_overlap", "gold_rank_shortlist", "shortlist_len", "pick", "picked_text",
             "llm_cached", "chosen_is_gold", "chosen_text", "chosen_title", "gold_rank_final", "n_hl", "off_route", "hl_names",
-            "picked", "pick_unmatched", "select_loop", "home_restart", "last_url", "replay_ok", "task_issue"] + [f"oracle_{k}" for k in ORACLES]
+            "picked", "pick_unmatched", "select_loop", "home_restart", "confirmed_el", "last_url", "replay_ok", "task_issue"] + [f"oracle_{k}" for k in ORACLES]
 
 
 def write_csv(rows: list[dict], path: Path) -> None:

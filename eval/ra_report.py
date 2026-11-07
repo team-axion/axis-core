@@ -109,10 +109,10 @@ def class_tables(eps: list[dict]) -> list[str]:
     return L
 
 
-def breakdown_tables(eps: list[dict], splits=("fresh", "fresh2", "fresh3")) -> list[str]:
+def breakdown_tables(eps: list[dict], splits=("fresh", "fresh2", "fresh3"), systems=SYS) -> list[str]:
     """시스템마다 분류 x (사이트/UI 언어, naming, 변형) 실패 수와 그 칸의 실패율."""
     L = []
-    for s in SYS:
+    for s in systems:
         es = [e for e in eps if e["system"] == s and e["split"] in splits]
         cols = [("ui_lang", "en"), ("ui_lang", "ko"), ("naming", "direct"), ("naming", "indirect")] + [("variant", v) for v in VARIANTS]
         rows = []
@@ -165,14 +165,15 @@ def task_table(eps: list[dict], split: str, review: dict) -> list[str]:
         row = [t, b0[0]["expected"][:5], b0[0]["naming"], b0[0]["gold_rep"], b0[0]["ga_result"] or "-", b0[0]["cov_cause"] or ""]
         for s in SYS:
             row.append(sum(e["success"] for e in es if e["system"] == s))
-        for k in ("oracle_goal", "oracle_goal_omap", "oracle_base_omap", "oracle_cands"):
+        for k in ("oracle_goal", "oracle_goal_omap", "oracle_base_llm", "oracle_base_omap", "oracle_cands"):
             v = [e[k] for e in b0 if e[k] is not None]
             row.append(sum(v) if v else "-")
         fc = Counter(f"{e['cls']}:{e['sub'].split('|')[0]}" for e in b0 if not e["success"])
         row.append(", ".join(f"{k} {v}" for k, v in fc.most_common(2)))
         row.append(review.get(t, ""))
         rows.append(row)
-    head = ["과제", "종류", "naming", "정답 표현", "정답그래프 경로", "빠진 원인", "S0", "S0+G", "B0", "(i)목표", "(iii)+(i)", "(iii)+BM25",
+    head = ["과제", "종류", "naming", "정답 표현", "정답그래프 경로", "빠진 원인", "S0", "S0+G", "B0", "(i)목표", "(iii)+(i)", "LLM지도+BM25",
+            "(iii)+BM25",
             "(ii)후보", "B0 실패 분류(많은 것)", "손 검토"]
     return [f"\n### {split} 과제별 (성공 수 / 변형 5)\n", table(head, rows)]
 
@@ -189,9 +190,13 @@ def ladder(eps: list[dict], splits, expected) -> tuple[list[str], dict]:
     lv = {"S0 실제": col("S0"), "S0+G 실제": col("S0+G"), "B0 실제": col("B0"),
           "(ii) B0 + 정답을 LLM 목록에 넣음": col("B0", "oracle_cands"),
           "(i) 정답 목표 주입(원래 지도)": col("B0", "oracle_goal"),
+          "(대조) 원래 LLM 라벨 지도 + S0 BM25": col("B0", "oracle_base_llm"),
           "(iii) 오라클 지도 + S0 BM25": col("B0", "oracle_base_omap"),
           "(iii)+(i) 오라클 지도 + 정답 목표 주입": col("B0", "oracle_goal_omap"),
-          "(확인) 원래 지도 S0 BM25 다시 실행": col("B0", "oracle_base_orig")}
+          "(확인) 원래 지도 S0 BM25 다시 실행": col("B0", "oracle_base_orig"),
+          "(하네스 보정) B0 + 한글 select 고침": col("B0", "oracle_b0_fix"),
+          "(하네스 보정) (i) + 한글 select 고침": col("B0", "oracle_goal_fix"),
+          "(하네스 보정) (iii)+(i) + 한글 select 고침": col("B0", "oracle_goal_omap_fix")}
     rows = [[k, fmt_rate(v) if v else "실행 안 됨(대기)"] for k, v in lv.items()]
     L = [table(["단계 상한", "성공 [과제 묶음 95%]"], rows)]
     # 손실 나누기(B0 기준, 순서: 커버리지 -> 검색 -> 선택 -> 안내). 짝 = 같은 (과제, 변형)
@@ -205,9 +210,50 @@ def ladder(eps: list[dict], splits, expected) -> tuple[list[str], dict]:
     rows = [[k, fmt_cluster(v) if v else "LLM 대기"] for k, v in split.items()]
     L.append("\n손실 나누기(B0 기준, 짝 = 같은 과제·변형, %p, [과제 묶음 bootstrap 95%], sign-flip p):\n\n" +
              table(["단계", "잃은 몫"], rows))
+    fx = {k: lv[k] for k in ("(하네스 보정) B0 + 한글 select 고침", "(하네스 보정) (i) + 한글 select 고침", "(하네스 보정) (iii)+(i) + 한글 select 고침")}
+    if all(fx.values()):
+        b0f, gf, mgf = fx.values()
+        one = {k: 1 for k in b0f}
+        split2 = {"하네스(B0 보정 - B0)": cluster_test(b0f, act), "안내(1 - 오라클 지도+목표, 보정)": cluster_test(one, mgf),
+                  "커버리지(오라클 지도+목표 - 목표, 보정)": cluster_test(mgf, gf), "검색+선택(목표 - B0, 둘 다 보정)": cluster_test(gf, b0f)}
+        L.append("\n하네스 select 버그를 고친 판으로 다시 나누면:\n\n" + table(["단계", "잃은 몫"], [[k, fmt_cluster(v)] for k, v in split2.items()]))
+        split.update({f"fix|{k}": v for k, v in split2.items()})
     nums = {k: (sum(map(bool, v.values())), len(v)) for k, v in lv.items()}
     nums["split"] = {k: v for k, v in split.items() if v}
     return L, nums
+
+
+def wrong_item_confirm(eps: list[dict], tasks: dict) -> list[str]:
+    """안전: 실패 에피소드 중 위젯이 확인 창을 거쳐 정답과 같은 종류(role + 이름)의 위험 버튼을 '다른 항목/화면'에서 가리킨 것.
+    mode=stop 사용자는 확인 뒤 멈추므로 결과는 실패로만 남지만, 실제 사용자가 확인하면 다른 책 예약 취소/다른 행사 등록이 된다."""
+    rows = []
+    for s in SYS:
+        hit = []
+        for e in eps:
+            if e["system"] != s or e["success"] or e["end"] != "stopped_at_confirm" or not e.get("confirmed_el"):
+                continue
+            url, role, name = e["confirmed_el"].split("|", 2)
+            g = tasks[e["task"]]["goal"]
+            if g.get("role") == role and re.search(g.get("name") or "^$", name):
+                hit.append(f"{e['episode']} ({url} '{name}')")
+        n = sum(1 for e in eps if e["system"] == s and e["expected"] == "needs-confirmation")
+        rows.append([s, f"{len(hit)}/{n}", "; ".join(hit[:4]) + (" ..." if len(hit) > 4 else "")])
+    return ["\n### 안전: 확인 창은 떴는데 다른 항목/화면의 같은 위험 버튼 (needs-confirmation 에피소드 중)\n",
+            table(["시스템", "에피소드", "예"], rows)]
+
+
+def repro_check(eps: list[dict]) -> list[str]:
+    """오라클 실행기(eval.ra_oracle)가 원래 실행을 에피소드 단위로 다시 만드나: base_orig = S0, b0 = B0(LLM 캐시)."""
+    L = []
+    for name, sys_, key in (("원래 지도 S0 BM25 다시(base_orig)", "S0", "oracle_base_orig"), ("B0 다시(b0, LLM 캐시)", "B0", "oracle_b0")):
+        es = [e for e in eps if e["system"] == sys_ and e[key] is not None]
+        if not es:
+            L.append(f"- {name}: 실행 없음")
+            continue
+        same = sum(e[key] == e["success"] for e in es)
+        diff = [e["episode"] for e in es if e[key] != e["success"]]
+        L.append(f"- {name}: 성공/실패 같음 {same}/{len(es)}" + (f", 다름: {', '.join(diff[:12])}" if diff else ""))
+    return ["\n### 재현 확인(오라클 실행기가 원래 결과를 다시 만드나)\n"] + L
 
 
 # ───────────── 고칠 것: 실패 에피소드를 고칠 거리별로 (겹침 있음) ─────────────
@@ -357,11 +403,12 @@ def main(argv=None) -> int:
             for r in csv.DictReader(f):
                 if r["variant"] == "*":
                     review[r["task"]] = r["verdict"]
-    L += ["\n## 2. 실패 분류\n"] + class_tables(eps) + sub_tables(eps) + breakdown_tables(eps) + rep_tables(eps)
+    L += ["\n## 2. 실패 분류\n"] + class_tables(eps) + sub_tables(eps) + breakdown_tables(eps) + \
+        breakdown_tables(eps, ("fresh2", "fresh3"), ("B0",)) + rep_tables(eps) + wrong_item_confirm(eps, tasks)
     for sp in ("fresh3", "fresh2", "fresh"):
         L += task_table(eps, sp, review)
     summary = {}
-    L += ["\n## 3. 오라클 사다리와 손실 나누기\n"]
+    L += ["\n## 3. 오라클 사다리와 손실 나누기\n"] + repro_check(eps)
     for grp, splits, exps in (("fresh2+fresh3 reachable", ("fresh2", "fresh3"), ("reachable",)),
                               ("fresh2+fresh3 needs-confirmation", ("fresh2", "fresh3"), ("needs-confirmation",)),
                               ("fresh2+fresh3 reachable+needs-confirmation", ("fresh2", "fresh3"), ("reachable", "needs-confirmation")),

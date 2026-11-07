@@ -62,14 +62,22 @@ def gold_keys_by_task(tasks: list[dict], maps: dict | None = None) -> dict:
     from axis.serve.store import load_site
     from eval.env import MAP_DIRS
     dirs = {**MAP_DIRS, **{k: Path(v) for k, v in (maps or {}).items()}}
-    sms, out = {}, {}
+    sms, clean, out = {}, {}, {}
     for t in tasks:
         if t["site"] not in sms:
             sms[t["site"]] = load_site(dirs[t["site"]])
         if not t.get("map_goal"):
-            blind = t.get("goal") and t.get("split") in T.MAP_BLIND_SPLITS
-            keys = T.locate_gold(t, sms[t["site"]].gv)["keys"] if blind else []
-            out[t["id"]] = [list(k) for k in keys] or None
+            if not (t.get("goal") and t.get("split") in T.MAP_BLIND_SPLITS):
+                out[t["id"]] = None
+                continue
+            keys = T.locate_gold(t, sms[t["site"]].gv)["keys"]
+            if not keys and dirs[t["site"]] != MAP_DIRS.get(t["site"]) and MAP_DIRS.get(t["site"], Path("-")).exists():
+                # 바꾼 지도(노이즈 등)에서 사라진 정답: 기본 지도에 있으면 map_goal 경로처럼 빈 목록('후보에 없음'으로 셈)
+                if t["site"] not in clean:
+                    clean[t["site"]] = load_site(MAP_DIRS[t["site"]])
+                out[t["id"]] = [] if T.locate_gold(t, clean[t["site"]].gv)["keys"] else None
+            else:
+                out[t["id"]] = [list(k) for k in keys] or None
             continue
         keys = []
         for mg in t["map_goal"]:          # 정답이 여럿이면 지도에 남은 것만(하나가 없어도 나머지는 살림)

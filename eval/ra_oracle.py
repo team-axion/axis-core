@@ -38,16 +38,29 @@ MAP_ROOTS = {"llm": ROOT / "eval" / "scratch" / "maps" / "coverage" / "llm",
 _W: dict = {}
 
 
-def oracle_keys(tasks: list[dict], maps: dict) -> dict:
-    """(site, 요청문) -> 정답 키 목록(이 지도에서 tasks.locate_gold). 같은 요청문이 다른 정답에 쓰이면 오류."""
+WALKED = ROOT / "results" / "reachable-analysis" / "oracle_map_build.json"
+
+
+def oracle_keys(tasks: list[dict], maps: dict, walked: Path | None = None) -> dict:
+    """(site, 요청문) -> 정답 키 목록(이 지도에서 tasks.locate_gold). 같은 요청문이 다른 정답에 쓰이면 오류.
+    순서: 오라클 지도면 걷기가 실제로 넣은 정답 키(oracle_map_build.json gold_key) 먼저, 그다음 정확한 상태(템플릿에 '*' 없음),
+    그다음 나머지. plan_for_query는 경로가 나오는 첫 후보를 쓴다."""
     from axis.serve.store import load_site
     sms = {s: load_site(Path(d)) for s, d in maps.items()}
+    wk: dict = {}
+    if walked and walked.exists():
+        for site, r in json.loads(walked.read_text(encoding="utf-8")).items():
+            for w in r["walks"]:
+                if w.get("gold_key"):
+                    wk[(site, w["task"])] = tuple(w["gold_key"])
     out: dict = {}
     for t, _, q in T.episodes(tasks, T.VARIANTS):
         gv = sms[t["site"]].gv
-        # 정확한 상태(템플릿에 '*' 없음: 오라클 지도가 넣은 정답 화면) 먼저. plan_for_query는 경로가 나오는 첫 후보를 쓴다
-        keys = sorted((tuple(k) for k in T.locate_gold(t, gv)["keys"]),
-                      key=lambda k: "*" in gv.states[k[0] or gv.actions[k[1]].src_state].url_template)
+        keys = [tuple(k) for k in T.locate_gold(t, gv)["keys"]]
+        w = wk.get((t["site"], t["id"]))
+        if w and (w[1] in gv.actions if w[1] else w[0] in gv.states) and w not in keys:
+            keys.append(w)
+        keys = sorted(keys, key=lambda k: (k != w, "*" in gv.states[k[0] or gv.actions[k[1]].src_state].url_template))
         k = (t["site"], q)
         if k in out and out[k] != keys:
             raise ValueError(f"요청문 겹침(정답 다름): {k}")
@@ -138,7 +151,7 @@ def run(mode: str, split: str, map_kind: str, out: Path, workers: int = 3, llm_c
     files = [T.TASK_DIR / f"{split}_{f}.jsonl" for f in SITES.values()]
     tasks = tasks if tasks is not None else [t for t in T.load_tasks(files) if t["expected"] != "unreachable"]
     maps = {s: str(MAP_ROOTS[map_kind] / s) for s in SITES}
-    gold = oracle_keys(tasks, maps)
+    gold = oracle_keys(tasks, maps, WALKED if map_kind == "oracle" else None)
     search = None
     if mode == "cands":
         from eval.llm import available
@@ -146,6 +159,9 @@ def run(mode: str, split: str, map_kind: str, out: Path, workers: int = 3, llm_c
             raise SystemExit(3)
     if mode in ("cands", "b0"):
         search = {**SEARCH["graph-fs"], "cache_dir": str(Path(llm_cache) / "rerank")}
+    if mode == "b0":     # 캐시만: 서버가 살아 있어도 안 부름(캐시에 새 답을 써서 재현 입력을 바꾸지 않게, 독립 리뷰 지적)
+        from eval.reachable_analysis import DEAD_LLM
+        search["llm_url"] = DEAD_LLM
     env_kw = {"maps": maps, "search": search, "mutation": None, "label_sets": None}
     gk = gold_keys_by_task(tasks, maps)
     jobs = [{"system": "S0", "task": t, "variant": v, "request": q, "mode": "stop", "gold_keys": gk[t["id"]]}

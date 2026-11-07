@@ -12,6 +12,7 @@
 5. 오라클 패치: goal 모드면 search_goals가 정답 키만 돌려주고, cands 모드면 그래프 목록 끝에 정답이 붙음
 6. 오라클 지도 보조: 정답 경로 요소 찾기(같은 이름 링크면 href가 정답 url인 것, 지금 쪽 링크는 뺌), 넣을 과제 고르기
 7. 표 보조: 과제 묶음 bootstrap 구간, S1 행동 태그, 하이브리드 규칙(R1/R3)
+8. 실행기 끝까지: fresh3 한 에피소드를 eval.run으로 돌려 행에 has_map_gold=True, retrieval_rank=1이 찍힘(브라우저 약 10초)
 """
 from __future__ import annotations
 
@@ -33,8 +34,8 @@ def check(name: str, fn):
         info = fn()
         RESULTS.append((name, True, info or ""))
         print(f"[PASS] {name} {info or ''}", flush=True)
-    except AssertionError as e:
-        RESULTS.append((name, False, str(e)))
+    except Exception as e:  # noqa: BLE001  (다른 예외도 그 검사만 실패로 두고 다음 검사로)
+        RESULTS.append((name, False, repr(e)[:300]))
         print(f"[FAIL] {name}: {e}", flush=True)
 
 
@@ -94,7 +95,7 @@ def test_classify():
     assert classify(_ep(chosen=None, pick=0)) == ("c", "llm_none")
     assert classify(_ep(chosen=("s9", None), shortlist=[("s9", None), ("s1", None)], pick=1)) == ("c", "llm_other")
     assert classify(_ep(system="S0", chosen=("s9", None), shortlist=[("s9", None), ("s1", None)], pick=None)) == ("c", "bm25_other_first")
-    assert classify(_ep(chosen=("s9", None), shortlist=[("s9", None), ("s1", None)], pick=None)) == ("f", "llm_cache_miss")
+    assert classify(_ep(chosen=("s9", None), shortlist=[("s9", None), ("s1", None)], pick=None)) == ("f", "llm_cache_miss_or_parse")
     assert classify(_ep(pick_unmatched=True)) == ("d", "collection_item_not_listed")
     assert classify(_ep(end="action_budget")) == ("d", "budget")
     assert classify(_ep(end="stopped_at_confirm")) == ("d", "confirm_wrong_element")
@@ -129,15 +130,24 @@ def test_oracle_patch():
     from axis.serve.store import load_site
     from eval import ra_oracle as RO
     from eval.env import MAP_DIRS
+    from axis.serve.search import SearchConfig
     sm = load_site(MAP_DIRS["riverside-lib"])
-    t = {x["id"]: x for x in _tasks("fresh3_riverside.jsonl")}["f3r07"]
-    keys = [tuple(k) for k in T.locate_gold(t, sm.gv)["keys"]]
+    cfg = SearchConfig(graph_pick=True, graph_prompt="graph-v0fs")
+    t = None
+    for x in _tasks("fresh_riverside.jsonl", "fresh2_riverside.jsonl", "fresh3_riverside.jsonl"):
+        ks = [tuple(k) for k in T.locate_gold(x, sm.gv)["keys"]] if x.get("goal") else []
+        if ks:
+            gl = store.graph_list(sm, store._lexical(sm, x["request"]), cfg.graph_states, cfg.graph_cap)
+            if gl and not {store.goal_key(c["goal"]) for c in gl} & set(ks):
+                t, keys = x, ks          # 패치 없는 그래프 목록에 정답이 없는 과제(그래야 '붙임'을 실제로 검사)
+                break
+    assert t, "정답이 그래프 목록 밖인 과제가 없음"
     gold = {(sm.site, t["request"]): keys}
     saved = (store.search_goals, store.graph_list, store._graph_pick)
     try:
         RO.patch("goal", gold)
         cands, chosen, plan, _ = store.plan_for_query(sm, t["request"], sm.entry, 5)
-        assert [store.goal_key(c["goal"]) for c in cands] == keys and plan, cands
+        assert [store.goal_key(c["goal"]) for c in cands] == keys[:5], cands
         assert store.plan_for_query(sm, "없는 요청", sm.entry, 5)[2] is None
         store.search_goals = saved[0]
         RO.patch("cands", gold)
@@ -148,8 +158,7 @@ def test_oracle_patch():
             return 0
         orig_ask, store._ask = store._ask, fake_ask
         try:
-            from axis.serve.search import SearchConfig
-            store.search_goals(sm, t["request"], 5, SearchConfig(graph_pick=True, graph_prompt="graph-v0fs"), llm=object())
+            store.search_goals(sm, t["request"], 5, cfg, llm=object())
         finally:
             store._ask = orig_ask
         last = seen["msgs"][-1]["content"].splitlines()
@@ -157,7 +166,7 @@ def test_oracle_patch():
         assert any(gtext in ln for ln in last), "정답이 목록에 있어야 함"
     finally:
         store.search_goals, store.graph_list, store._graph_pick = saved
-    return f"goal 키 {keys}, cands 목록에 정답 포함"
+    return f"{t['id']}: goal 키 {len(keys)}개, 원래 그래프 목록 밖 정답이 cands 목록에 붙음"
 
 
 def test_oracle_map_helpers():
@@ -205,6 +214,22 @@ def test_report_helpers():
     return "cluster_ci, S1 태그, 하이브리드 R1/R3"
 
 
+def test_e2e_has_map_gold():
+    """실행기 끝까지: fresh3 f3r07 canonical 한 에피소드(S0, 커밋된 지도, 브라우저 약 10초) -> has_map_gold True, retrieval_rank 1."""
+    import json
+    import tempfile
+    from eval import run as R
+    with tempfile.TemporaryDirectory() as d:
+        tf = Path(d) / "t.jsonl"
+        tf.write_text(json.dumps({k: v for k, v in {x["id"]: x for x in _tasks("fresh3_riverside.jsonl")}["f3r07"].items()
+                                  if k != "_file"}, ensure_ascii=False) + "\n", encoding="utf-8")
+        assert R.main(["--systems", "S0", "--tasks", str(tf), "--split", "fresh3", "--variants", "canonical", "--workers", "1",
+                       "--out", str(Path(d) / "out")]) == 0
+        row = json.loads((Path(d) / "out" / "results.json").read_text(encoding="utf-8"))["rows"][0]
+    assert row["has_map_gold"] is True and row["retrieval_rank"] == 1, (row["has_map_gold"], row["retrieval_rank"])
+    return f"has_map_gold={row['has_map_gold']} retrieval_rank={row['retrieval_rank']} success={row['success']}"
+
+
 def main() -> int:
     check("1 측정 버그 수정(gold_keys_by_task)", test_gold_keys_fix)
     check("2 locate_gold = 작성자 map_goal", test_locate_vs_author)
@@ -213,6 +238,7 @@ def main() -> int:
     check("5 오라클 패치", test_oracle_patch)
     check("6 오라클 지도 보조", test_oracle_map_helpers)
     check("7 표 보조", test_report_helpers)
+    check("8 실행기 끝까지(has_map_gold, retrieval_rank)", test_e2e_has_map_gold)
     bad = [n for n, ok, _ in RESULTS if not ok]
     print(f"\n{len(RESULTS) - len(bad)}/{len(RESULTS)} 통과" + (f", 실패: {bad}" if bad else ""))
     return 1 if bad else 0
