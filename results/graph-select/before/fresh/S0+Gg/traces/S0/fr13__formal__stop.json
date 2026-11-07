@@ -1,0 +1,132 @@
+{
+ "task": "fr13",
+ "site": "riverside-lib",
+ "split": "fresh",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "formal",
+ "request": "M. Hale 작가 강연의 일시와 장소를 알고 싶습니다.",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 3,
+ "turns": 4,
+ "highlights": 3,
+ "wrong_highlights": 2,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v2",
+ "first_ms": 3390.1,
+ "turn_ms": [
+  205.1,
+  190.7,
+  209.1
+ ],
+ "llm_calls": 1,
+ "llm_errors": 0,
+ "prompt_tokens": 1255,
+ "completion_tokens": 8,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 3390.1,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "guide",
+     "pos": "0",
+     "n": "3",
+     "hl": "1",
+     "rect": "8,79,153,21",
+     "detour": null,
+     "kind": "type",
+     "stuck": null,
+     "direct": null,
+     "tip": "'Search books, movies and more' 칸에 검색어를 입력하세요 (입력칸 안내 문구: \"Title, author or topic\")",
+     "href": "http://127.0.0.1:60616/",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 2946.5,
+     "tokens_in": 1255,
+     "tokens_out": 8,
+     "cached": 0,
+     "errors": 0
+    }
+   },
+   "el": {
+    "role": "searchbox",
+    "name": "Search books, movies and more"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "type"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "button",
+    "name": "Go"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/catalog?q=test",
+   "note": "",
+   "el": {
+    "role": "button",
+    "name": "Events"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 0.0,
+   "url": "/catalog?q=test",
+   "note": ""
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/catalog?q=test"
+  ]
+ ],
+ "wall_s": 4.79
+}

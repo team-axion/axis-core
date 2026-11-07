@@ -1,0 +1,98 @@
+{
+ "task": "fr14",
+ "site": "riverside-lib",
+ "split": "fresh",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "typo",
+ "request": "도서관에 이메일로 문의남기는곳 어디야?",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 1,
+ "turns": 2,
+ "highlights": 1,
+ "wrong_highlights": 1,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v2",
+ "first_ms": 2677.5,
+ "turn_ms": [
+  195.2
+ ],
+ "llm_calls": 1,
+ "llm_errors": 0,
+ "prompt_tokens": 1591,
+ "completion_tokens": 7,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 2677.5,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "guide",
+     "pos": "0",
+     "n": "1",
+     "hl": "1",
+     "rect": "62,710,153,21",
+     "detour": null,
+     "kind": "type",
+     "stuck": null,
+     "direct": null,
+     "tip": "'Email' 칸에 이메일 주소를 입력하세요",
+     "href": "http://127.0.0.1:60615/",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 2280.8,
+     "tokens_in": 1591,
+     "tokens_out": 7,
+     "cached": 0,
+     "errors": 0
+    }
+   },
+   "el": {
+    "role": "textbox",
+    "name": "Email"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "type"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 0.0,
+   "url": "/",
+   "note": ""
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ]
+ ],
+ "wall_s": 3.24
+}

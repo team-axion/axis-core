@@ -217,4 +217,11 @@ def view(sessions: Sessions, g: Guide) -> dict:
         out["prev_step"] = public_step(prev, not prev.get("confirm"))
     if phase == "confirm":
         out["nonce"], out["nonce_ttl_s"] = sessions.nonce_for(g)
+        loc = (st or {}).get("locator") or {}
+        if loc.get("name_match") == "slot":
+            # 묶음 슬롯 단계(행마다 같은 'Renew' 버튼): 위젯이 확인 창 전에 '어느 항목인지' 고르게 하려고 목록 locator만 준다.
+            # 이름이 없는 묶음 locator라 고른 항목 없이는 요소 하나를 못 가리킨다. step.locator는 여전히 None(확인 전 테두리 금지)
+            # 목록에 필요한 칸만(nth/xpath/shadow_path 뺌). 묶음 css가 첫 멤버 id 하나일 수 있어서 이것만으로도 요소 하나를 가리킬 수는
+            # 있다 — 확인 전 테두리를 안 그리는 것은 이 단계에서는 위젯 코드가 지킨다(docs/security.md §10)
+            out["slot_list"] = {k: loc.get(k) for k in ("role", "within", "frame_path", "css", "name_match")}
     return out

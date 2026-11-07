@@ -42,6 +42,7 @@ class MapWidget:
         self.prev = None
         self.result = None
         self.plan_llm = None
+        self.confirmed_at = None   # 확인 창을 통과한 (주소, 단계 pos). 그 뒤 항목 고르기만 하고 같은 단계 테두리가 나오면 확인을 거친 것
 
     def _send(self, path: str, body: dict) -> dict:
         res = self.env.call(path, body)
@@ -113,6 +114,7 @@ class MapWidget:
 
     # ───────────── 인터페이스 ─────────────
     def begin(self, page, request) -> Turn:
+        self.confirmed_at = None
         page.wait_for_function(f"() => {W} && {W}.getAttribute('data-ready') === '1'", timeout=15000)
         page.locator("axis-help .fab").click()
         page.locator("axis-help #axis-q").fill(request)
@@ -150,25 +152,37 @@ class MapWidget:
     def pick_items(self, page) -> list[str]:
         return page.locator("axis-help .picks button.pick").all_inner_texts()
 
+    def _carry(self, t: Turn) -> Turn:
+        """확인 창 -> 항목 고르기 -> 테두리(옛 위젯 순서, 페이지 행동 없음)면 그 테두리도 확인을 거친 것. 예전 하네스는 고르기에서
+        confirmed를 잃어서 위젯이 확인을 받은 'Renew'를 확인 없는 위험 클릭으로 셌다(docs/graph-select.md §안전)."""
+        st = t.raw.get("widget", t.raw) if isinstance(t.raw, dict) else {}
+        if self.confirmed_at and (st.get("href"), st.get("pos")) == self.confirmed_at:
+            t.confirmed = True
+        return t
+
     def pick(self, page, index: int) -> Turn:
         prev = self.prev
         page.locator("axis-help .picks button.pick").nth(index).click()
-        return self._settle(page, prev)
+        return self._carry(self._settle(page, prev))
 
     def confirm(self, page) -> Turn:
         prev = self.prev
+        st = self._state(page) or {}
         page.locator("axis-help .dialog .ack").check()
         page.locator("axis-help .dialog .show").click()
         t = self._settle(page, prev)
         t.confirmed = True
+        self.confirmed_at = (st.get("href"), st.get("pos"))
         return t
 
     def after_action(self, page, did: dict) -> Turn:
+        self.confirmed_at = None
         return self._settle(page, self.prev)
 
     def direct(self, page) -> Turn:
         """호버 메뉴가 안 열려서 위젯이 낸 '바로 가기' 버튼을 사용자가 누름(위젯이 주소로 이동)."""
         prev = self.prev
+        self.confirmed_at = None
         page.locator("axis-help .direct").click()
         try:
             page.wait_for_load_state("load", timeout=10000)

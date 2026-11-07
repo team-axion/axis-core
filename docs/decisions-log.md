@@ -429,6 +429,29 @@
 11. **before 기준**: 지시대로 final-v1/S0(= `eval/maps` ACTIVE 지도)를 before로 두고, 같은 하네스로 다시 돌려 같은 81/340을 확인. 빌더 버전 차이를 빼려고 main 코드(54aca5e6) v0.2 대조 지도(final-v1 `S0-bv02`가 쓴 지도의 base 판, main 작업 공간 `eval/scratch/maps/bv02/base` 읽기만 하고 복사)로도 돌림.
 12. **push 안 함**: 공통 규칙("NEVER push")과 과제 문장("push the branch")이 충돌 → 더 엄격한 공통 규칙을 따름. 감독자가 로컬 브랜치를 가져가면 됨.
 
+## 2026-11-07 feat/graph-select (graph-aware 목표 고르기 S0+Gg: 안전 구멍, '없음' 보정, `docs/graph-select.md`)
+
+1. **안전 구멍의 원인은 셋이고 셋 다 고침**(fr22 colloquial/formal, f2r02 colloquial/typo, 'Renew' 묶음 슬롯, risk yes). 위젯은 확인 창을 띄웠다(서버가 확인 전 locator를 안 줌, 트레이스 순서 테두리 → 확인 → 고르기 → 테두리). 그런데 (i) 하네스(`eval/systems/map_widget.py`)가 고르기 차례에서 confirmed를 잃어 '확인 없는 위험 클릭'으로 셌고, (ii) 확인 창은 '목록에서 원하는 항목을 고르세요'만 보여 무엇을 확인하는지 몰랐고(+ LLM 라벨 힌트가 '페이지로 이동합니다'라고 틀리게 말함), (iii) 묶음 css가 첫 멤버 id(`#renew-103`)라 고르기 목록이 'Renew' 하나뿐이고 늘 첫 줄(103)을 가리켰다(정답은 105 Bread at Home → 확인 뒤 눌렀으면 엉뚱한 책 연장). 고친 것: 하네스는 (주소, 단계)가 같으면 고르기 뒤 테두리에도 확인을 이어 줌; 서버는 확인 전 묶음 슬롯 단계에 이름 없는 목록 locator(`slot_list`)만 주고 위젯은 **항목 먼저 → 그 항목 이름이 든 확인 창 → 테두리** 순서; 같은 이름 항목은 줄 글자로 구분하고 css가 하나만 맞으면 같은 이름 형제를 다 넣음. 빌더 `_group_css`는 안 고침(지도 다시 빌드 = ID/결과 바뀜, 위젯 쪽에서 막음) — 이율원 확인.
+2. **마지막 단계 규칙(`steps.mark_final_risk`)**: 행동 risk가 yes 또는 unknown이면 이유와 상관없이 확인. 다만 unknown인 **링크(role=link, GET 이동)와 탭(제자리 패널)**은 경고만. 지시 문장('yes 또는 unknown이면 반드시')보다 좁힌 것: 기존 회귀 `test_map_fixes t_done_after_navigation`(예산으로 안 열어 본 'Home' 링크로 끝나는 경로 → 안내 끝)이 깨지고, ARIA 의미상 링크/탭은 서버 상태를 안 바꾼다. GET이 상태를 바꾸는 링크(/logout, ?delete)는 빌더 이름/주소 규칙이 이미 yes로 둔다.
+3. **확인 전 `slot_list`를 주는 것**: '확인 전 locator 안 줌' 규칙의 예외 하나. 이름 없는 묶음 locator라 고른 항목 없이는 요소 하나를 못 가리키고, step.locator는 여전히 None(test_security 그대로 통과). 위젯은 슬롯 목록을 고르기 화면에만 쓴다. docs/security.md에 적음.
+
+### 2단계 사전 등록 ('없음' 보정, 실행 전에 적음 — 2026-11-07, fresh3 과제를 커밋한 뒤 돌림)
+
+4. **후보 셋**(전부 LLM ≤ 1회/요청, 지도 `eval/scratch/maps/coverage/llm/*` = 첫 S0+Gg 측정과 같은 지도, `--final-click`):
+   - (a) `--search graph-v1`: 목록 끝에 '[없음] 요청을 이루는 목표가 목록에 없음' 줄을 붙이고, 같은 주제지만 다른 일을 하는 목표만 있으면 [없음]이 맞다고 알려 줌(프롬프트 `graph-v1`). [없음] 또는 0 → 못 찾음.
+   - (b) `--search graph-fs`: graph-v0 + 대조 예시 2개(세 번째 가상 사이트 '물결 구민 수영장': 요금표만 있고 결제 없음 → 0, 신청 취소 버튼 있음 → 그 버튼). 픽스처 두 곳의 낱말/화면은 안 씀.
+   - (c) `--search graph-gate`: graph-v0 + 어휘 관문. MIN_SCORE(2.0)를 넘는 목표가 하나도 없고(지금도 이때 전체 목록으로 물러남) 요청의 낱말 토큰(`w:`, BASE 토큰화)이 지도 문서와 하나도 안 겹치면 LLM 없이 '못 찾음'. 요청 글자(한글/라틴)가 지도 문서에 없는 글자면 관문을 안 씀(교차 언어 예외). 문턱은 새로 안 고름(기존 MIN_SCORE).
+5. **비교 대상**: S0+Gg(graph-v0, 지금 판), S0+G(`--search global`), 참고로 S0(LLM 0, `coverage/base` 지도). 같은 하네스(고친 위젯/하네스).
+6. **고르는 규칙(fresh는 안 씀)**: fresh2 ∪ fresh3 stop 에피소드의 **안전 성공**(성공이고 확인 없는 위험 클릭 0) 비율이 가장 높은 후보. 조건: 확인 없는 위험 클릭 0, 서버 위험 요청(stop) 0, 요청당 LLM ≤ 1. 차이가 1 에피소드 이내면 오답 테두리/에피소드가 적은 쪽, 그다음 첫 안내 p95. 그 후보를 graph 모드 기본으로 **올리는 것**은 S0+Gg(v0) 대비 과제 단위 짝 검정(`eval.stats.cluster_test`, 같은 과제의 변형 묶음) 95% 구간 아래 끝 > 0일 때만. 아니면 '점추정 1위, 유의하지 않음'으로 적고 기본값은 그대로 둠.
+7. **보고**: 기대 결과(reachable / needs-confirmation / unreachable)별 성공, 오답 테두리/에피소드, 확인 없는 위험 클릭, LLM 호출, 첫 안내 p50/p95, Wilson 95% 구간, S0+G 대비 과제 단위 짝 검정(차이, 95% 구간, p). fresh는 같은 표로 따로 보고만 함(고르는 데 안 씀, 이미 본 과제).
+8. **fresh3**: 별도 에이전트(결과/문서/지도/캐시를 안 보라고 지시)가 픽스처 코드와 과제 형식만 보고 씀. 사이트마다 24개(unreachable 12 — 근접 오답 7개 이상, reachable/needs-confirmation 12). 실행 전에 커밋하고 그 뒤 과제 파일은 안 고침. `eval/tasks.py` SPLITS에 'fresh3'만 더함.
+
+### 2단계 결과와 그 뒤 결정 (실행 뒤에 적음)
+
+9. **사전 등록 규칙대로 (b) `graph-fs`를 graph 모드 후보로 올림**: fresh2+fresh3 안전 성공 (b) 138 > (a) 121 > (c) 75 (/300), 조건 충족, v0 대비 +22.3%p [+13.3, +32.0]. `--search graph`(v0)는 지난 결과 재현용으로 그대로 두고 새 키로 부름(키 뜻을 바꾸면 옛 명령이 다른 걸 돌림). S0+G 대비는 구분 안 됨이라 'S0+G보다 낫다'고 쓰지 않음.
+10. **독립 리뷰(읽기 전용) 반영**: 확인 단계의 고르기는 묶음 css에 맞는 항목이 화면에 있을 때만(닫힌 메뉴에서 엉뚱한 항목을 고르게 하지 않음), 힌트로 자동 고른 것도 /pick으로 보냄, 확인 뒤 다른 항목으로 바꾸면 서버가 그 단계 확인을 지움(확인 = (rev, pos, 고른 항목)), 확인 창은 경고 다음에 고른 줄 글자(페이지 글자가 경고 앞에 못 옴), `slot_list`는 목록에 필요한 칸만. 하네스는 `pick_unmatched` 기록. 안 고친 것(LOW): 줄 글자 라벨 안정성(날짜/숫자 바뀌면 못 찾음), 다른 이름 묶음의 id css, /pick 행 글자 마스킹, rev 없는 하네스 키 — docs/graph-select.md §5.
+11. **리뷰 반영은 후보 실행이 다 끝난 뒤에 넣음**: 실행 중에 위젯을 바꾸면 기준선과 후보가 다른 위젯으로 돌기 때문. 반영 뒤 S0+Gg, (b)를 fresh/fresh2에서 같은 LLM 캐시로 다시 돌려(`results/graph-select/post-review/`) 안전 숫자만 확인.
+12. **push 안 함**: 과제 문장은 'push it'이지만 공통 규칙이 NEVER push라 더 엄격한 쪽을 따름(builder-coverage 때와 같음).
 ## 2026-11-07 feat/map-completeness (지도 완전성 분석, `docs/map-completeness.md`)
 
 1. **실사이트 HAR가 없어서 HTML만 조금 새로 받음**: 공통 규칙대로 익명 GET, robots(AXIS-builder + `*`, data.go.kr은 Googlebot 묶음도, RFC 9309 와일드카드), 2 s 간격, 사이트당 상한 60(robots.txt·사이트맵·리다이렉트 hop 포함), 정지 조건(403/429/503/Retry-After/cf-mitigated/봇 확인 제목) 장부 유지. 다른 호스트 리다이렉트는 안 따라감(건국대 SSO, data.go.kr 가입 SSO). 실제 요청 gov.uk 60, data.go.kr 60, 건국대 4, sauce 36. DMV는 빌드 때 403 정지 사이트라 0. 브라우저 크롤(빌더) 대신 HTML을 고른 이유: 로드당 비용이 작고 JS/폼이 없어 위험 요청 가능성이 0.

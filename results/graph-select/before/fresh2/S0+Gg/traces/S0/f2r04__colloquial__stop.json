@@ -1,0 +1,177 @@
+{
+ "task": "f2r04",
+ "site": "riverside-lib",
+ "split": "fresh2",
+ "expected": "needs-confirmation",
+ "naming": "indirect",
+ "variant": "colloquial",
+ "request": "화요일 저녁 6시에 2인용 스터디 공간 잡아줘, Alex Reader 555-0142",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 6,
+ "turns": 7,
+ "highlights": 6,
+ "wrong_highlights": 1,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v2",
+ "first_ms": 1935.6,
+ "turn_ms": [
+  359.6,
+  185.6,
+  206.8,
+  190.6,
+  194.4,
+  198.7
+ ],
+ "llm_calls": 1,
+ "llm_errors": 0,
+ "prompt_tokens": 1448,
+ "completion_tokens": 8,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 1935.6,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "guide",
+     "pos": "0",
+     "n": "6",
+     "hl": "1",
+     "rect": "128,42,67,21",
+     "detour": null,
+     "kind": "click",
+     "stuck": null,
+     "direct": null,
+     "tip": "'Services' 버튼을 누르세요",
+     "href": "http://127.0.0.1:58389/",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 1584.2,
+     "tokens_in": 1448,
+     "tokens_out": 8,
+     "cached": 0,
+     "errors": 0
+    }
+   },
+   "el": {
+    "role": "button",
+    "name": "Services"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 172.3,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "Study rooms"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/rooms",
+   "note": "",
+   "el": {
+    "role": "radio",
+    "name": "Room A (2 people)"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "type"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/rooms",
+   "note": "",
+   "el": {
+    "role": "radio",
+    "name": "Room B (6 people)"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "type"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/rooms",
+   "note": "",
+   "el": {
+    "role": "button",
+    "name": "Continue"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/rooms",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": "Date"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "select"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 0.0,
+   "url": "/rooms",
+   "note": ""
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/rooms"
+  ]
+ ],
+ "wall_s": 4.47
+}

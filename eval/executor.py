@@ -193,6 +193,8 @@ def _loop(system, task, page, turn, row, mode):
             items = system.pick_items(page)
             i = next((k for k, n in enumerate(items) if task.get("pick") and re.search(task["pick"], n)), 0)
             ev["picked"] = items[i] if items else None
+            if task.get("pick") and not any(re.search(task["pick"], n) for n in items):
+                ev["pick_unmatched"] = True    # 과제 pick 정규식에 맞는 항목 없음 -> 첫 항목(줄 글자 라벨이면 ^...$가 안 맞을 수 있음)
             if not items:
                 row["end"] = "pick_empty"
                 return
