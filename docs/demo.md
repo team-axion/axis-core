@@ -2,7 +2,7 @@
 
 작성 2026-10-29, §1-2는 2026-11-07에 3분 대본으로 고쳐 씀(`feat/demo-hardening`, 점검 결과 §10). LLM 호출 0회, API 키 없음. 코드: `axis/serve/`(서버), `widget/axis-widget.js`(위젯), `extension/`(MV3 주입기), `axis/label/`(라벨), `maps/`(데모 지도), `eval/maps/hanbit-living`(한빛 리빙 지도), 테스트 `tests/test_demo_e2e.py`, 리허설 `tools/demo_walk.py`.
 
-이야기: 운영자가 `<script>` 한 줄을 넣으면 오른쪽 아래에 둥근 **도움** 런처가 생긴다. 누르면 길 안내 패널이 열리고(첫 화면은 안내 방식과 최근 찾은 일), "주문 취소하고 싶어"라고 치면 미리 만든 지도에서 목표를 찾아 같은 화면에 고른 후보와 가는 길을 보여 준다(되돌릴 수 없는 단계 경고). 안내를 시작하면 모서리의 코치 카드가 지금 할 일, 다음 단계, 목표를 보여 주고 실제 요소에 테두리를 그려 한 단계씩 안내한다. 누르는 건 전부 사람이 한다. 엉뚱한 곳을 누르면 지금 화면을 알아보고 경로를 다시 찾는다. 되돌릴 수 없는 단계는 카드 위의 두 단계 확인 창(체크한 뒤 버튼 위치 보기)을 거쳐야 테두리를 보여 주고, 위젯은 절대 대신 누르지 않는다. 같은 위젯 파일을 크롬 확장이 다른 사이트(gov.uk)에도 넣는다.
+이야기: 운영자가 `<script>` 한 줄을 넣으면 오른쪽 아래에 둥근 **도움** 런처가 생긴다. 누르면 길 안내 패널이 열리고(첫 화면은 입력칸과 안내 방식 세 줄, 앞서 찾은 요청이 있으면 최근 찾은 일도), "주문 취소하고 싶어"라고 치면 미리 만든 지도에서 목표를 찾아 같은 화면에 고른 후보와 가는 길을 보여 준다(되돌릴 수 없는 단계 경고). 안내를 시작하면 모서리의 코치 카드가 지금 할 일, 다음 단계, 목표를 보여 주고 실제 요소에 테두리를 그려 한 단계씩 안내한다. 누르는 건 전부 사람이 한다. 엉뚱한 곳을 누르면 지금 화면을 알아보고 경로를 다시 찾는다. 되돌릴 수 없는 단계는 카드에 붙어 뜨는 두 단계 확인 창(체크한 뒤 버튼 위치 보기)을 거쳐야 테두리를 보여 주고, 위젯은 절대 대신 누르지 않는다. 같은 위젯 파일을 크롬 확장이 다른 사이트(gov.uk)에도 넣는다.
 
 ## 1. 실행 (깨끗한 체크아웃에서)
 
@@ -100,7 +100,7 @@ curl -s -o /dev/null -w "%{http_code}\n" -m 5 https://www.gov.uk/    # 200이면
 | 검색 | BM25(numpy), 공백 토큰 + 한글 bigram + 작은 불용어 목록, 최저 점수 2.0. 임베딩 없음. 선택 LLM rerank/rewrite는 플래그로만(기본 끔) |
 | 목표 선택 | BM25 1위 중 지금 화면에서 갈 수 있는 첫 후보. LLM 없음, margin 판단 없음 |
 | 단계 문구 | 서버가 행동 종류/role/이름으로 만든 한국어 문장 + 수동 action_hint 라벨(있으면) |
-| 음성 입력 | 없음(버튼만, 꺼짐 + "준비 중") |
+| 음성 입력 | 없음(버튼만, 꺼짐 + "음성 입력은 아직 없어요") |
 | 위험 판정 | 빌더의 이름 패턴/네트워크 근거 그대로. 위젯이 따로 판단 안 함 |
 | 지도 없는 베이스라인 비교 | 없음 |
 
@@ -112,7 +112,7 @@ curl -s -o /dev/null -w "%{http_code}\n" -m 5 https://www.gov.uk/    # 200이면
 - 위젯이 누른 것 없음: 확인 창까지 가서 멈춤 → 취소 엔드포인트(`POST /api/orders/<id>/cancel`) hit 0, POST 전체 0. 사용자가 직접 누름 → 정확히 1(`POST /api/orders/1003/cancel`). 위젯 코드에 `click()/dispatchEvent/submit/requestSubmit/new MouseEvent/.value=` 없음(테스트가 검사).
 - 재경로: 대시보드에서 Help로 새면 새 경로 첫 단계 출발 = Help 상태(`s_cdc8b9d7fb`). 지도 밖(404) → `lost`, 빨강.
 - 그만하기: 안내 중 리스너 5개 → 0, 테두리 없음, sessionStorage 비움, 그 뒤 클릭 2번에 /where 요청 0.
-- 오염 페이지(메인 월드에서 `getAttribute('aria-label')`이 `PATCHED`): 페이지는 `PATCHED`를 보지만 관측기는 깨끗한 realm으로 우회 → `integrity=neutralized`, 위젯이 "기본 기능 일부를 바꿨지만 우회했어요" 안내를 띄우고 **안내는 정상**(첫 테두리가 Orders 링크 위치와 일치).
+- 오염 페이지(메인 월드에서 `getAttribute('aria-label')`이 `PATCHED`): 페이지는 `PATCHED`를 보지만 관측기는 깨끗한 realm으로 우회 → `integrity=neutralized`, 위젯이 "기본 기능 일부를 바꿨지만 우회했어요"(당시 문구) 안내를 띄우고 **안내는 정상**(첫 테두리가 Orders 링크 위치와 일치).
 - 입력 단계: 입력칸에만 테두리 + 안내 문구(placeholder), 값은 안 채움. 사용자가 친 값(`widget`)은 step_events 어디에도 없음.
 - 확장(MV3, headless Chromium + persistent context + `--load-extension`): 같은 취소 흐름 통과, 메인 월드에서 `axisObserve`/`__axisWidget` 안 보임(격리 월드 확인), 마지막 버튼 hit 0.
 - gov.uk(확장, 익명, robots.txt에서 `/`, `/check-state-pension` 허용 확인, 폼 없음, 문서 로드 사이 1초 이상): "연금 얼마 받는지 알고 싶어" → 1위 "국가 연금 예상 수령액 확인하기", 실제 링크에 테두리(위치 일치), 사람처럼 누르니 `/check-state-pension` 도착 → "도착했어요". "자동차세 내고 싶어" → 'Tax your vehicle' 링크에 테두리. 이 실행의 문서 로드 3회(모두 200). 디버깅과 두 번의 전체 실행까지 합친 오늘 gov.uk 문서 로드는 총 9회(실행 1회당 최대 15 제한은 테스트가 검사). 첫 실행에서 두 줄로 접힌 링크의 테두리 가운데가 글자 사이 빈칸이라 클릭이 안 먹었다 → 스크립트 사용자가 가운데가 누를 수 있는 요소가 아니면 첫 줄 글자를 누르게 고쳤다(위젯 문제는 아님, 테두리 위치는 맞았음).
@@ -153,10 +153,10 @@ curl -s -o /dev/null -w "%{http_code}\n" -m 5 https://www.gov.uk/    # 200이면
 - 목록 항목(collection_item)은 이름으로 고른다. 지도 dst 제목이 힌트가 되는 경우(gov.uk 'Benefits')만 자동 선택, 숫자가 든 이름(Order 2021)은 힌트로 안 씀.
 - 검색은 수동 라벨 품질에 달렸다. 라벨에 없는 표현("반품")은 못 찾거나 엉뚱한 후보가 1위일 수 있다. 최저 점수 2.0, 불용어 목록은 데모 지도 두 개로만 정했다.
 - 경로 비용이 같으면 networkx 순서로 고른다("주문 검색" → 검색 폼 대신 대시보드의 'Find widgets' 링크).
-- 위젯은 오른쪽 아래 모서리의 길 안내 패널(380px)과 코치 카드(372px)라 그 자리의 페이지 요소를 가릴 수 있다. 카드는 테두리 대상이나 고를 목록과 겹치면 다른 모서리로 옮기고, 테두리 대상은 가운데로 스크롤한다(`docs/ui-redesign.md` §3). 키보드만으로 끝까지 가기, aria-live, 대비(검은 배경 + 자홍 글자 같은 적대적 호스트 포함)는 `tests/test_ui_a11y.py`가 보지만 스크린리더 실사용 확인은 안 했다. 위젯은 Shadow DOM 안에서 호스트 페이지와 독립된 자기 스타일을 쓴다(데모 사이트 색과 맞추지 않음).
+- 위젯은 오른쪽 가장자리의 길 안내 패널(380px, 거의 화면 높이), 모서리의 코치 카드(372px), 카드에 붙는 확인 창이라 그 자리의 페이지 요소를 가릴 수 있다. 카드는 테두리 대상이나 고를 목록과 겹치면 다른 모서리로 옮기고, 테두리 대상은 가운데로 스크롤한다(`docs/ui-redesign.md` §3). 키보드만으로 끝까지 가기, aria-live, 대비(검은 배경 + 자홍 글자 같은 적대적 호스트 포함)는 `tests/test_ui_a11y.py`가 보지만 스크린리더 실사용 확인은 안 했다. 위젯은 Shadow DOM 안에서 호스트 페이지 CSS를 물려받지 않는 자기 스타일을 쓴다(데모 사이트 색과 맞추지 않음). 다만 호스트 CSS가 위젯을 담는 요소 자체를 숨기거나 옮기는 것은 막지 못한다.
 - 운영자 모드에서 위젯은 `addEventListener`/`attachShadow`/`isTrusted` getter를 about:blank realm에서 꺼내 쓴다(2026-11-06). 그 밖의 DOM 함수(`querySelector`, `fetch` 등)는 페이지 realm 것이다.
 - iframe 안 요소, SPA 해시 라우트, 무한 스크롤은 안 다룬다(빌더 한계와 같음).
-- 확장의 `matches`가 `http://127.0.0.1/*`(모든 포트) + gov.uk 고정. 사이트 추가는 `extension/config.js`와 manifest를 같이 고쳐야 한다. 옵션 페이지 없음.
+- 확장의 `matches`가 `http://127.0.0.1/*`(모든 포트) + gov.uk 고정. 사이트 추가는 `extension/config.js`와 manifest를 같이 고쳐야 한다. 옵션 페이지는 config.js의 사이트 표를 보여 주기만 한다(읽기 전용).
 - 지연 숫자는 로컬(같은 맥, 지도 작음) 기준이다. 상태 수천 개 지도, 원격 서버에서는 안 쟀다.
 
 ## 7. 스키마 구멍 / 이율원이 확인할 결정
@@ -170,7 +170,7 @@ curl -s -o /dev/null -w "%{http_code}\n" -m 5 https://www.gov.uk/    # 200이면
 7. **where_am_i 입력 URL 정규화**: 빌더 템플릿은 쿼리 키를 정렬해서 쓰는데 `url_matches`는 들어온 문자열을 그대로 본다. 서버가 path + 정렬한 쿼리로 바꿔서 넘긴다(`store.norm_path`). models 쪽에 공용 함수가 있으면 좋다.
 8. **슬롯 항목 고르기 규칙**: 빌더 slot 바인딩(같은 role+within+frame, 묶음 css)을 위젯이 다시 구현했다(`slotItems`). 관측기 `resolve`에 슬롯 바인딩(이름으로 고르기)을 넣는 게 맞다(빌더 `SLOT_JS`와 중복).
 9. **gov.uk 사본의 site 이름**: `manifest.site=govuk`, 폴더/서버 site id = `govuk-demo`. 서버는 폴더 이름을 쓴다.
-10. **tier/진행 규칙**: same→green, uncertain→yellow("확인해 주세요"), different·none→빨강(길 잃음, 여기서 다시 찾기/시작 화면), 지도 안 다른 상태(same/uncertain)→재경로. 서버 응답 `tier`는 different를 yellow로 내지만 위젯은 different를 길 잃음으로 처리한다. 기대 상태는 최고 후보와 판정 등급이 같을 때만 우선. 임계값(0.85/0.60)은 스키마 기본값 그대로.
+10. **tier/진행 규칙**: same→green, uncertain→yellow("화면이 지도와 조금 달라 보여요…"), different·none→빨강(길 잃음, 여기서 다시 찾기/시작 화면), 지도 안 다른 상태(same/uncertain)→재경로. 서버 응답 `tier`는 different를 yellow로 내지만 위젯은 different를 길 잃음으로 처리한다. 기대 상태는 최고 후보와 판정 등급이 같을 때만 우선. 임계값(0.85/0.60)은 스키마 기본값 그대로.
 13. **확인 창 규칙**: `irreversible=yes`이거나, `unknown`이지만 빌더가 위험해서 안 누른(`not_executed_risky`) 행동이면 확인 창 먼저(`step.confirm`). 예산 때문에 안 누른 링크(gov.uk 'Tax your vehicle')는 "결과 모름" 배지만.
 11. **위젯 파일 형식**: "단일 ES module"을 요청받았지만 운영자 태그가 `type=module` 없는 `<script async>`이고 content script도 모듈이 아니라서 import/export 없는 단일 IIFE 파일로 했다.
 12. **mini_admin 픽스처 수정**: `serve(port, inject)`와 CLI `--port/--widget`을 추가했다(기본값은 예전과 같음, 빌더 테스트 영향 없음).
