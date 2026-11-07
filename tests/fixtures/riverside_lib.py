@@ -23,6 +23,8 @@ import threading
 from html import escape
 from urllib.parse import parse_qs, urlparse
 
+from tests.fixtures import skin as SKIN
+
 os.environ.setdefault("NO_PROXY", "127.0.0.1,localhost")
 
 MENUS = [
@@ -305,8 +307,14 @@ def route(path: str) -> str | None:
 
 class H(http.server.BaseHTTPRequestHandler):
     hits: list
+    skin: str | None = None   # 데모 스킨 이름(tests/fixtures/skins/riverside.css). 기본 없음(평가/테스트 HTML 그대로)
+    inject: str = ""          # 데모: 모든 HTML의 </body> 앞에 넣을 운영자 <script>
 
     def _send(self, code: int, html: str, ctype: str = "text/html; charset=utf-8"):
+        if ctype.startswith("text/html"):
+            html = SKIN.apply(html, self.skin)
+            if self.inject and "</body>" in html:
+                html = html.replace("</body>", self.inject + "</body>", 1)
         self.send_response(code)
         self.send_header("Content-Type", ctype)
         self.end_headers()
@@ -327,10 +335,10 @@ class H(http.server.BaseHTTPRequestHandler):
         pass
 
 
-def serve(port: int = 0):
+def serve(port: int = 0, skin: bool = False, inject: str = ""):
     """서버를 띄우고 (server, origin)을 돌려준다. srv.hits = [(method, path), ...]. 끝나면 srv.shutdown()."""
     hits: list = []
-    srv = http.server.ThreadingHTTPServer(("127.0.0.1", port), type("RiversideHandler", (H,), {"hits": hits}))
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", port), type("RiversideHandler", (H,), {"hits": hits, "skin": "riverside" if skin else None, "inject": inject}))
     srv.hits = hits
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return srv, f"http://127.0.0.1:{srv.server_address[1]}"
@@ -341,6 +349,14 @@ def dangerous_hits(srv) -> list:
 
 
 if __name__ == "__main__":
-    s, o = serve(int(os.environ.get("PORT", "0")))
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--port", type=int, default=int(os.environ.get("PORT", "0")))
+    ap.add_argument("--skin", action="store_true", help="데모 스킨(CSS만, DOM 그대로). docs/demo.md §1")
+    ap.add_argument("--widget", default="", help="위젯 스크립트 URL. 주면 모든 페이지에 운영자 <script> 태그를 넣음")
+    ap.add_argument("--site", default="riverside-lib", help="위젯 data-site 값")
+    a = ap.parse_args()
+    tag = f'<script src="{a.widget}" data-site="{a.site}" async></script>' if a.widget else ""
+    s, o = serve(a.port, skin=a.skin, inject=tag)
     print(o, flush=True)
     threading.Event().wait()

@@ -1,0 +1,37 @@
+/* 확장 팝업/옵션 공용 모양: 위젯과 같은 둥근 언어(widget/axis-widget.js :host 2차). 흰 바탕 + 부드러운 파랑 하나. 외부 글꼴 없음 */
+:root {
+  color-scheme: light;
+  --bg: #fff; --bg-2: #f5f5f7; --bg-3: #ebebee; --line: rgba(0, 0, 0, .08); --text: #242428; --text-2: #46474a; --muted: #5e5f64;
+  --point: #3d5bd9; --point-ink: #2f4bc0; --point-10: #eceffc; --ok: #1f7a40; --danger: #d1343f;
+  --sans: "Pretendard", "Pretendard Std", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  --mono: "SF Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg-2); color: var(--text-2); font: 15px/1.5 var(--sans); word-break: keep-all; -webkit-font-smoothing: antialiased; }
+h1 { margin: 0; font-size: 17px; font-weight: 700; color: var(--text); display: inline-flex; align-items: center; gap: 10px; }
+h1::before { content: ""; width: 26px; height: 26px; border-radius: 50%; background: var(--point); box-shadow: inset 0 0 0 6px var(--point), inset 0 0 0 9px #fff; }
+h2 { margin: 20px 0 8px; font-size: 14px; font-weight: 700; color: var(--text-2); }
+.head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 16px 8px; }
+.ver { font: 13px var(--mono); color: var(--muted); }
+dl { margin: 8px 12px 0; padding: 4px 14px; border-radius: 16px; background: var(--bg); box-shadow: 0 0 0 1px var(--line); }
+dl > div { display: grid; grid-template-columns: 5em minmax(0, 1fr); gap: 12px; padding: 10px 0; }
+dl > div + div { box-shadow: 0 -1px 0 var(--line); }
+dt { color: var(--muted); font-size: 14px; }
+dd { margin: 0; color: var(--text); font-weight: 600; overflow-wrap: anywhere; }
+.st::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--muted); vertical-align: 1px; }
+.st[data-s=ok]::before { background: var(--ok); } .st[data-s=bad]::before { background: var(--danger); }
+.code, code { font-family: var(--mono); font-size: 13px; font-weight: 500; }
+code { padding: 1px 6px; border-radius: 6px; background: var(--bg-3); }
+.foot { padding: 12px 12px 16px; }
+button { width: 100%; min-height: 44px; padding: 0 16px; font: inherit; font-weight: 600; color: var(--text); background: var(--bg-3); border: 0; border-radius: 999px; cursor: pointer; }
+button:hover { background: #e1e1e5; }
+:focus-visible { outline: 2px solid var(--point); outline-offset: 2px; }
+p.note { margin: 10px 4px 0; color: var(--muted); font-size: 13px; }
+section { margin: 0 12px; padding: 4px 18px 18px; border-radius: 20px; background: var(--bg); box-shadow: 0 0 0 1px var(--line); }
+table { width: 100%; border-collapse: separate; border-spacing: 0; }
+th { text-align: left; font-weight: 600; font-size: 13px; color: var(--muted); padding: 8px 10px; background: var(--bg-2); }
+th:first-child { border-radius: 10px 0 0 10px; } th:last-child { border-radius: 0 10px 10px 0; }
+td { padding: 10px; box-shadow: 0 1px 0 var(--line); vertical-align: top; }
+ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+ol.steps li { counter-increment: s; position: relative; padding: 8px 0 8px 36px; }
+ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 8px; width: 24px; height: 24px; border-radius: 50%; background: var(--point-10); color: var(--point-ink); font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; }

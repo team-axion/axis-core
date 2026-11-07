@@ -27,6 +27,7 @@ from axis.serve.app import create_app  # noqa: E402
 from tests.fixtures import mini_admin  # noqa: E402
 
 SERVER, SITE = "http://127.0.0.1:8765", "http://127.0.0.1:8000"
+SKIN = True
 W = "document.querySelector('axis-help')"
 WIDE, NARROW = {"width": 1280, "height": 800}, {"width": 900, "height": 800}
 
@@ -39,7 +40,8 @@ def start():
         if server.started:
             break
         time.sleep(0.05)
-    srv, _ = mini_admin.serve(8000, f'<script src="{SERVER}/widget.js" data-site="mini-admin" data-axis-test async></script>')
+    srv, _ = mini_admin.serve(8000, f'<script src="{SERVER}/widget.js" data-site="mini-admin" data-axis-test async></script>',
+                              skin=SKIN)   # 데모 스킨(CSS만, feat/ui-redesign). --no-skin이면 기본 테마
     return server, srv
 
 
@@ -185,7 +187,13 @@ def scenarios():
         settle(page)
     S["w8-lost-red"] = (WIDE, w_lost)
 
+    # 시작 페이지의 운영자 태그에는 테스트 훅이 없다(진짜 태그 그대로): 찍을 때만 data-axis-test를 붙여 shadow root를 읽는다
+    HOOK = r"""new MutationObserver((ms) => { for (const m of ms) for (const n of m.addedNodes)
+      if (n.tagName === 'SCRIPT' && /\/widget\.js$/.test(n.src || '')) n.setAttribute('data-axis-test', ''); })
+      .observe(document, {childList: true, subtree: true});"""
+
     def landing(page):
+        page.add_init_script(HOOK)
         page.goto(SERVER + "/demo/")
         ready(page)
         settle(page)
@@ -193,10 +201,11 @@ def scenarios():
     S["d1n-landing-900"] = (NARROW, landing)
 
     def landing_panel(page):
+        page.add_init_script(HOOK)
         page.goto(SERVER + "/demo/")
         ask(page, "주문 취소하고 싶어")
         settle(page)
-    S["d2-landing-dark-panel"] = (WIDE, landing_panel)
+    S["d2-landing-dark-panel"] = (WIDE, landing_panel)   # 파일 이름은 그대로(덱/문서가 가리킴). 지금 시작 페이지는 밝은 Almanac + 잉크 띠
     return S
 
 
@@ -206,7 +215,7 @@ AUDIT = """() => { const h = document.querySelector('axis-help'); if (!h) return
   let minFont = 99, fontAt = '', minTap = 999, tapAt = '';
   const walker = document.createTreeWalker(r, NodeFilter.SHOW_TEXT);
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-    const e = n.parentElement; if (!n.textContent.trim() || !e || !vis(e) || e.closest('[hidden]') || e.closest('style')) continue;
+    const e = n.parentElement; if (!n.textContent.trim() || !e || !vis(e) || e.closest('[hidden]') || e.closest('style') || e.classList.contains('q')) continue;
     const f = parseFloat(getComputedStyle(e).fontSize); if (f < minFont) { minFont = f; fontAt = (e.className || e.tagName) + ': ' + n.textContent.trim().slice(0, 24); } }
   for (const e of r.querySelectorAll('button, input, a')) { if (!vis(e) || e.closest('[hidden]')) continue;
     if (e.type === 'checkbox') { const l = e.closest('label').getBoundingClientRect(); if (l.height < minTap) { minTap = l.height; tapAt = 'label(checkbox)'; } continue; }
@@ -219,7 +228,10 @@ def main():
     ap.add_argument("--out", default=str(ROOT / "docs" / "demo-assets"))
     ap.add_argument("--only", default="")
     ap.add_argument("--full", action="store_true", help="전체 페이지 높이로")
+    ap.add_argument("--no-skin", action="store_true", help="데모 스킨 없이(평가와 같은 기본 테마)")
     a = ap.parse_args()
+    global SKIN
+    SKIN = not a.no_skin
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     only = [s for s in a.only.split(",") if s]

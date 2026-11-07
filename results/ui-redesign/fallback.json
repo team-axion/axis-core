@@ -1,0 +1,44 @@
+{
+ "vllm_502": {
+  "top3": [
+   "주문 취소하기",
+   "주문 목록 보기",
+   "주문 상세 보기"
+  ],
+  "secs": 0.03,
+  "llm_errors": 1,
+  "llm_calls_field": 1,
+  "steps": 3,
+  "ok": true,
+  "fake_502_hits": 1
+ },
+ "vllm_down": {
+  "top3": [
+   "주문 취소하기",
+   "주문 목록 보기",
+   "주문 상세 보기"
+  ],
+  "secs": 0.02,
+  "llm_errors": 1,
+  "llm_calls_field": 1,
+  "steps": 3,
+  "ok": true
+ },
+ "server_restart": {
+  "before": {
+   "phase": "guide",
+   "pos": "0"
+  },
+  "after_reload": {
+   "phase": "closed",
+   "ring": null,
+   "session_statuses": [
+    200,
+    200,
+    401
+   ]
+  },
+  "reask_phase": "preview",
+  "ok": true
+ }
+}

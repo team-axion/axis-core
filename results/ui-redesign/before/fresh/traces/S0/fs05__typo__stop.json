@@ -1,0 +1,126 @@
+{
+ "task": "fs05",
+ "site": "saesol-gov",
+ "split": "fresh",
+ "expected": "needs-confirmation",
+ "naming": "indirect",
+ "variant": "typo",
+ "request": "이사왔는데 신고하는거 접수 까지 해줘",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 4,
+ "turns": 5,
+ "highlights": 4,
+ "wrong_highlights": 4,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v2",
+ "first_ms": 231.8,
+ "turn_ms": [
+  362.0,
+  179.2,
+  320.5,
+  188.8
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 231.8,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "button",
+    "name": "생활 정보"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 175.0,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "생활 쓰레기 배출"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/life/waste",
+   "note": "",
+   "el": {
+    "role": "tab",
+    "name": "대형 폐기물"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 129.1,
+   "url": "/life/waste",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "대형 폐기물 배출 신고"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 0.0,
+   "url": "/minwon/apply/bulky-waste",
+   "note": ""
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/life/waste"
+  ],
+  [
+   "GET",
+   "/minwon/apply/bulky-waste"
+  ]
+ ],
+ "wall_s": 2.04
+}
