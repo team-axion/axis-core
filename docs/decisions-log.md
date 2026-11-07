@@ -519,3 +519,12 @@
 13. **push 안 함**(공통 규칙 + 이번 지시).
 14. **독립 리뷰(읽기 전용) 6건 전부 반영, 측정 다시 안 돌림**: 코드 변경은 앵커를 어휘 결과가 있을 때만 쓰는 것 하나이고, 측정 요청 640개 중 해당 0(진단 json 바이트 같음).
     나머지는 리포트(동점 규칙, Bonferroni 방향, 짝 수 확인)와 테스트(앵커 합성 순위, plan_for_query 경로의 here) — docs/graph-stage3.md §6.
+
+## 2026-11-07 feat/weakpoint-fix (main dd9adccc 약점 점검: 오염, 흔들리는 테스트, 문서 어긋남, 죽은 코드)
+
+1. **가장 큰 위험 = 깨끗한 세트 문장이 튜닝 표면에 들어간 것**: 무거운 상태 프롬프트 예시 "휠체어로 들어갈 수 있어?"가 fresh fr19 구어 변형과 같다(77273e58, fresh 실행 3d065dc4와 fr19를 라벨 실패로 적은 5bd2cd58 뒤 — 본 실패를 예시로 고른 것으로 보임). `docs/labeler-v1.md`는 이 숫자를 fresh held-out이라 불렀다 → §0·§5.1에 주의를 달았다. fr19 영향은 짝 비교마다 많아야 1 에피소드, 방향은 무거운 라벨에 유리, 판정은 그대로.
+2. **프롬프트는 안 고침**: 고치면 LLM 캐시 키와 `lab1.*` 숫자(numbers.json)가 바뀐다. numbers.json은 narrative-v2 몫이라 건드리지 않음. 대신 `eval/leakcheck.py`의 KNOWN에 적었다.
+3. **검사기 `eval/leakcheck.py`**: 깨끗한 split(test, fresh, fresh2, fresh3, realsite) 요청·변형·영어 요청 + `queries_heldout.jsonl`을 NFKC·소문자·글자/숫자만으로 정규화해서, 프롬프트 파일, `axis/**/*.py`·`eval/systems/*.py`의 문자열 상수(docstring 제외, 상수끼리 안 이음), 손 라벨(`ls-manual-*.jsonl`, 원본 `axis/label/specs/*.json`)에 부분 문자열로 있는지 본다. 정규화 8자 미만은 안 봄(손 라벨 '스터디룸 예약'처럼 화면 이름과 우연히 겹침) — 깨끗한 문장 1,091개 중 287개(26%, 대부분 ambiguous 변형)가 이래서 검사 밖이다. KNOWN은 (과제, 문장, 표면)으로 적어 같은 과제의 다른 문장이 새면 새 누수로 잡는다. dev/showcase/widget/extra는 튜닝용이거나 dev+test 번역판이라 뺐다. 글자 그대로만 잡고 바꿔 말한 누수는 못 잡는다(점검에서 본 heavy-action 예시 "잘못 시킨 거 없던 걸로" ≈ held-out h25는 안 잡힘).
+4. **테스트는 KNOWN과 정확히 같아야 통과**: 새 누수가 생기면 실패, KNOWN 항목이 더 이상 안 보여도 실패(고쳤으면 목록에서 빼라). 글롭마다 파일이 하나 이상 있는지, 깨끗한 세트 6종을 실제로 읽었는지도 확인(경로가 바뀌어 0개면 거저 통과하므로). 변이 6개(KNOWN 키 틀림, 프롬프트에 fresh 문장 추가, docstring 포함, 구두점 안 지움, 최소 길이 4, realsite 뺌)가 모두 실패하는 것을 확인.
+5. **이번에 안 고친 것(순위, 11/21 위험 순)**: (a) narrative-v2 보고서 `report/main.tex` 154줄 "같은 지도로 돌렸다" — `eval/final_runs.sh`는 S0·S1+M은 기본 `eval/maps`, S0+L+R·S0+G는 bv02 지도(narrative-v2 몫이라 알림만). (b) main 슬라이드의 끝난 수정을 할 일로 적은 곳 — narrative-v2 브랜치에서 이미 빠짐. (c) 실사이트 gov.uk 과제 rs-gv03·rs-gv13이 쇼케이스 gv03·gv04 및 held-out 질의 h02와 같은 문장(과제 세트끼리 겹침이라 검사기 대상 밖: 검사기는 세트 → 튜닝 표면만 봄), `docs/realsite.md`에 안 적힘. (d) fresh2 12과제 중 3개(f2r02=fr22, f2r04=fr25, f2s05=fs11)가 fresh와 같은 목표 — §10 '같은 인스턴스는 피함'과 어긋남. (e) S1+M은 `--map`을 무시함(`eval/systems/__init__.py` map_dirs를 넘기는 곳 없음, 지금 결과엔 영향 없음). (f) README 테스트 개수(스키마 24→26, test_numbers 8→10, 보안 10→13). (g) `observer/test_volatile.py` 약 20% 실패(문서에 적힌 대로), `tests/test_wave3a.py`는 `.git` 없으면 실패.
+
