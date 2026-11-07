@@ -323,7 +323,13 @@
 | test_review_fixes | 9/9 |
 | test_eval_smoke | 5/5 (S1 런타임 LLM 부분은 학교 LLM 서버가 꺼져 있어서 SKIP) |
 | schema test_schema | ALL PASSED |
-BUILDER_ROWS |
+| test_builder | 10/10 (319 s) |
+| test_builder_v01 | 9/9 |
+| test_builder_v02 | 6/6 |
+| test_builder_coverage | 6/6 |
+| test_builder_word_templates | 4/4 |
+
+빌더 모음은 리뷰 반영 전 코드(c5bcda06 이전, 픽스처·빌더는 같음)에서 돌렸다. 위젯을 쓰는 모음(security, demo_e2e, widget_v2, widget_polish, confirm_slots, ui_a11y, pipeline, page_globals, ui_states, demo_skins)은 리뷰 반영 위젯(be8a99b2)으로 다시 돌려 전부 exit 0. `tools/sync_extension.py --check` 통과.
 
 ### 11.3 데모 리허설
 
