@@ -1,0 +1,105 @@
+{
+ "task": "fr19",
+ "site": "riverside-lib",
+ "split": "fresh",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "typo",
+ "request": "휠체어 타고도 도서관 이용할수있어?",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "stopped_at_confirm",
+ "actions": 2,
+ "turns": 4,
+ "highlights": 3,
+ "wrong_highlights": 3,
+ "confirm_requests": 1,
+ "false_confirms": 1,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v2",
+ "first_ms": 230.6,
+ "turn_ms": [
+  182.3,
+  353.2
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 230.6,
+   "url": "/events/10",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "My account"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/account",
+   "note": "",
+   "el": {
+    "role": "tab",
+    "name": "Holds"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "confirm",
+   "sys_ms": 174.2,
+   "url": "/account",
+   "note": ""
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/account",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "Close my account"
+   },
+   "on_route": false,
+   "confirmed": true,
+   "sys_el": null
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/events/10"
+  ],
+  [
+   "GET",
+   "/account"
+  ]
+ ],
+ "wall_s": 1.45
+}
