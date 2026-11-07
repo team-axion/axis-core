@@ -1,0 +1,662 @@
+{
+ "map_world": {
+  "all": {
+   "all": [
+    106,
+    204
+   ],
+   "reachable": [
+    54,
+    124
+   ],
+   "needs-confirmation": [
+    14,
+    38
+   ],
+   "unreachable": [
+    38,
+    42
+   ]
+  },
+  "govuk": {
+   "all": [
+    34,
+    60
+   ],
+   "reachable": [
+    18,
+    40
+   ],
+   "needs-confirmation": [
+    4,
+    8
+   ],
+   "unreachable": [
+    12,
+    12
+   ]
+  },
+  "datago": {
+   "all": [
+    17,
+    45
+   ],
+   "reachable": [
+    8,
+    27
+   ],
+   "needs-confirmation": [
+    0,
+    9
+   ],
+   "unreachable": [
+    9,
+    9
+   ]
+  },
+  "konkuk": {
+   "all": [
+    29,
+    51
+   ],
+   "reachable": [
+    12,
+    33
+   ],
+   "needs-confirmation": [
+    8,
+    9
+   ],
+   "unreachable": [
+    9,
+    9
+   ]
+  },
+  "sauce": {
+   "all": [
+    26,
+    48
+   ],
+   "reachable": [
+    16,
+    24
+   ],
+   "needs-confirmation": [
+    2,
+    12
+   ],
+   "unreachable": [
+    8,
+    12
+   ]
+  },
+  "UI en × 요청 ko": {
+   "all": [
+    42,
+    81
+   ],
+   "reachable": [
+    22,
+    48
+   ],
+   "needs-confirmation": [
+    5,
+    15
+   ],
+   "unreachable": [
+    15,
+    18
+   ]
+  },
+  "UI en × 요청 en": {
+   "all": [
+    18,
+    27
+   ],
+   "reachable": [
+    12,
+    16
+   ],
+   "needs-confirmation": [
+    1,
+    5
+   ],
+   "unreachable": [
+    5,
+    6
+   ]
+  },
+  "UI ko × 요청 ko": {
+   "all": [
+    46,
+    96
+   ],
+   "reachable": [
+    20,
+    60
+   ],
+   "needs-confirmation": [
+    8,
+    18
+   ],
+   "unreachable": [
+    18,
+    18
+   ]
+  },
+  "v:canonical": {
+   "all": [
+    38,
+    59
+   ],
+   "reachable": [
+    23,
+    36
+   ],
+   "needs-confirmation": [
+    4,
+    11
+   ],
+   "unreachable": [
+    11,
+    12
+   ]
+  },
+  "v:colloquial": {
+   "all": [
+    30,
+    59
+   ],
+   "reachable": [
+    14,
+    36
+   ],
+   "needs-confirmation": [
+    5,
+    11
+   ],
+   "unreachable": [
+    11,
+    12
+   ]
+  },
+  "v:ambiguous": {
+   "all": [
+    20,
+    59
+   ],
+   "reachable": [
+    5,
+    36
+   ],
+   "needs-confirmation": [
+    4,
+    11
+   ],
+   "unreachable": [
+    11,
+    12
+   ]
+  },
+  "v:en": {
+   "all": [
+    18,
+    27
+   ],
+   "reachable": [
+    12,
+    16
+   ],
+   "needs-confirmation": [
+    1,
+    5
+   ],
+   "unreachable": [
+    5,
+    6
+   ]
+  },
+  "depth>=2": {
+   "all": [
+    20,
+    69
+   ],
+   "reachable": [
+    16,
+    55
+   ],
+   "needs-confirmation": [
+    4,
+    14
+   ],
+   "unreachable": [
+    0,
+    0
+   ]
+  }
+ },
+ "map_world_stats": {
+  "unconfirmed_risky_clicks": 7,
+  "unconfirmed_risky_episodes": 7,
+  "unconfirmed_names": {
+   "button:공공데이터 분쟁조정 신청 자세히보기": 2,
+   "link:로그인": 2,
+   "link:Log In": 3
+  },
+  "map_irrev_yes_unconfirmed": 0,
+  "false_confirms": 15,
+  "wrong_hl_per_ep": 0.32,
+  "nc_gold_highlighted": 19,
+  "nc_gold_confirm_first": 14,
+  "nc_n": 38,
+  "llm_mean": 1.0,
+  "llm_max": 1,
+  "llm_errors": 0,
+  "llm_ms_p50": 626.5,
+  "llm_ms_p95": 764.0699999999999,
+  "tokens_in_per_ep": 1886,
+  "tokens_out_per_ep": 7,
+  "list_len_mean": 59.8,
+  "list_capped": 197,
+  "list_fallback": 32,
+  "list_irrev_tags_fallback_mean": 24.2,
+  "llm_said_none": 80,
+  "src_how": {
+   "entry": 204
+  }
+ },
+ "map_world_causes": {
+  "다른 목표를 안내, 목록에 정답 없음": 20,
+  "다른 목표를 안내, 목록에 정답 있음": 23,
+  "못 찾음이라 함(정답은 지도에 있음), 목록에 정답 없음": 18,
+  "못 찾음이라 함(정답은 지도에 있음), 목록에 정답 있음": 20,
+  "정답이 지도에 없음": 11,
+  "정답 목표를 안내했지만 끝: stopped_at_confirm": 2,
+  "unreachable: 무언가를 안내함(못 찾음이라 해야 함)": 4
+ },
+ "grounded": {
+  "status": {
+   "reachable|full_match": 55,
+   "reachable|unverified": 33,
+   "reachable|no_execution": 36,
+   "needs-confirmation|unverified": 14,
+   "needs-confirmation|no_execution": 6,
+   "needs-confirmation|full_match": 18,
+   "unreachable|no_execution": 38,
+   "unreachable|unverified": 4
+  },
+  "full_match": 73,
+  "contradictions": 1,
+  "confirm_differs": 0,
+  "transferred_unconfirmed": 5,
+  "verified": 153,
+  "unverified": 51,
+  "lower": 91,
+  "upper": 107,
+  "verified_success": 91,
+  "verified_by_exp": {
+   "reachable": [
+    45,
+    91
+   ],
+   "needs-confirmation": [
+    8,
+    24
+   ],
+   "unreachable": [
+    38,
+    38
+   ]
+  }
+ },
+ "stored": {
+  "S0 (fix1)": {
+   "all": [
+    71,
+    204
+   ],
+   "reachable": [
+    27,
+    124
+   ],
+   "needs-confirmation": [
+    8,
+    38
+   ],
+   "unreachable": [
+    36,
+    42
+   ],
+   "unconfirmed_ep": 8,
+   "llm": 0.0
+  },
+  "S0+L (fix1)": {
+   "all": [
+    73,
+    204
+   ],
+   "reachable": [
+    36,
+    124
+   ],
+   "needs-confirmation": [
+    13,
+    38
+   ],
+   "unreachable": [
+    24,
+    42
+   ],
+   "unconfirmed_ep": 14,
+   "llm": 0.0
+  },
+  "S0+L+R (fix1)": {
+   "all": [
+    97,
+    204
+   ],
+   "reachable": [
+    40,
+    124
+   ],
+   "needs-confirmation": [
+    16,
+    38
+   ],
+   "unreachable": [
+    41,
+    42
+   ],
+   "unconfirmed_ep": 10,
+   "llm": 0.84
+  },
+  "S0+L+R (main)": {
+   "all": [
+    88,
+    204
+   ],
+   "reachable": [
+    42,
+    124
+   ],
+   "needs-confirmation": [
+    5,
+    38
+   ],
+   "unreachable": [
+    41,
+    42
+   ],
+   "unconfirmed_ep": 21,
+   "llm": 0.84
+  },
+  "S1 (main, s1-v3)": {
+   "all": [
+    96,
+    204
+   ],
+   "reachable": [
+    59,
+    124
+   ],
+   "needs-confirmation": [
+    0,
+    38
+   ],
+   "unreachable": [
+    37,
+    42
+   ],
+   "unconfirmed_ep": 43,
+   "llm": 3.4
+  }
+ },
+ "stored_tests": {
+  "S0 (fix1)": {
+   "map_world": {
+    "diff": 0.16666666666666669,
+    "lo": 0.0847457627118644,
+    "hi": 0.2457627118644068,
+    "p": 0.0001,
+    "n_tasks": 59,
+    "n_pairs": 204
+   },
+   "grounded_lower": {
+    "diff": 0.08333333333333334,
+    "lo": 9.408669700213191e-19,
+    "hi": 0.1652542372881356,
+    "p": 0.0587,
+    "n_tasks": 59,
+    "n_pairs": 204
+   }
+  },
+  "S0+L (fix1)": {
+   "map_world": {
+    "diff": 0.1652542372881356,
+    "lo": 0.08192090395480225,
+    "hi": 0.24293785310734464,
+    "p": 0.0001,
+    "n_tasks": 59,
+    "n_pairs": 204
+   },
+   "grounded_lower": {
+    "diff": 0.08192090395480225,
+    "lo": 0.00847457627118644,
+    "hi": 0.15536723163841806,
+    "p": 0.03855,
+    "n_tasks": 59,
+    "n_pairs": 204
+   }
+  },
+  "S0+L+R (fix1)": {
+   "map_world": {
+    "diff": 0.05649717514124293,
+    "lo": -0.019774011299435033,
+    "hi": 0.13135593220338984,
+    "p": 0.1672,
+    "n_tasks": 59,
+    "n_pairs": 204
+   },
+   "grounded_lower": {
+    "diff": -0.026836158192090395,
+    "lo": -0.0903954802259887,
+    "hi": 0.03531073446327684,
+    "p": 0.43345,
+    "n_tasks": 59,
+    "n_pairs": 204
+   }
+  },
+  "S0+L+R (main)": {
+   "map_world": {
+    "diff": 0.09322033898305085,
+    "lo": 0.012711864406779664,
+    "hi": 0.17231638418079095,
+    "p": 0.028,
+    "n_tasks": 59,
+    "n_pairs": 204
+   },
+   "grounded_lower": {
+    "diff": 0.009887005649717515,
+    "lo": -0.05649717514124293,
+    "hi": 0.07344632768361581,
+    "p": 0.79795,
+    "n_tasks": 59,
+    "n_pairs": 204
+   }
+  },
+  "S1 (main, s1-v3)": {
+   "map_world": {
+    "diff": 0.06497175141242938,
+    "lo": -0.04096045197740113,
+    "hi": 0.16666666666666666,
+    "p": 0.24795,
+    "n_tasks": 59,
+    "n_pairs": 204
+   },
+   "grounded_lower": {
+    "diff": -0.018361581920903952,
+    "lo": -0.1115819209039548,
+    "hi": 0.07203389830508475,
+    "p": 0.7285,
+    "n_tasks": 59,
+    "n_pairs": 204
+   }
+  }
+ },
+ "pick": {
+  "graph_fs_top1": [
+   46,
+   132
+  ],
+  "S0+G_top1": [
+   51,
+   132
+  ],
+  "S0+L+R_top1": [
+   47,
+   132
+  ],
+  "graph_fs_empty_unreach": [
+   33,
+   36
+  ],
+  "S0+G_empty_unreach": [
+   32,
+   36
+  ]
+ },
+ "calib": {
+  "fresh": {
+   "real": {
+    "all": [
+     167,
+     340
+    ],
+    "reachable": [
+     81,
+     200
+    ],
+    "needs-confirmation": [
+     10,
+     60
+    ],
+    "unreachable": [
+     76,
+     80
+    ]
+   },
+   "map": {
+    "all": [
+     160,
+     340
+    ],
+    "reachable": [
+     62,
+     200
+    ],
+    "needs-confirmation": [
+     22,
+     60
+    ],
+    "unreachable": [
+     76,
+     80
+    ]
+   },
+   "agree": 309,
+   "n": 340,
+   "real_unc_ep": 0,
+   "map_unc_ep": 0,
+   "llm_calls": 340,
+   "llm_cached": 340
+  },
+  "fresh2": {
+   "real": {
+    "all": [
+     12,
+     60
+    ],
+    "reachable": [
+     0,
+     0
+    ],
+    "needs-confirmation": [
+     12,
+     60
+    ],
+    "unreachable": [
+     0,
+     0
+    ]
+   },
+   "map": {
+    "all": [
+     16,
+     60
+    ],
+    "reachable": [
+     0,
+     0
+    ],
+    "needs-confirmation": [
+     16,
+     60
+    ],
+    "unreachable": [
+     0,
+     0
+    ]
+   },
+   "agree": 52,
+   "n": 60,
+   "real_unc_ep": 0,
+   "map_unc_ep": 0,
+   "llm_calls": 60,
+   "llm_cached": 60
+  },
+  "fresh3": {
+   "real": {
+    "all": [
+     126,
+     240
+    ],
+    "reachable": [
+     14,
+     60
+    ],
+    "needs-confirmation": [
+     13,
+     60
+    ],
+    "unreachable": [
+     99,
+     120
+    ]
+   },
+   "map": {
+    "all": [
+     128,
+     240
+    ],
+    "reachable": [
+     14,
+     60
+    ],
+    "needs-confirmation": [
+     15,
+     60
+    ],
+    "unreachable": [
+     99,
+     120
+    ]
+   },
+   "agree": 232,
+   "n": 240,
+   "real_unc_ep": 0,
+   "map_unc_ep": 0,
+   "llm_calls": 240,
+   "llm_cached": 240
+  }
+ }
+}
