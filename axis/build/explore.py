@@ -28,6 +28,12 @@ v0.2 (2026-11-06, docs/builder-v02.md):
   관문 상태로 두고 더 펼치지 않음. 관문 근거(gate)는 writer가 그 상태로 가는 행동에 붙인다(스키마 rev4).
 - 쿠키/동의 배너: 감지해서 그 안 버튼은 안 누르고, 화면을 가리는(fixed/sticky) 배너는 CSS로 숨겨 가려진 후보가 안 버려지게.
 - 실사이트 감속(polite): 문서 403 → 정지, 429/503 → Retry-After만큼 쉬고 요청 간격 2배 + 한 번 다시, 두 번째면 정지.
+
+낱말 칸 템플릿 (2026-11-07, docs/map-completeness.md §9, `--word-templates`, 기본 merge = 위 동작 그대로):
+- split: URL 형제 일반화를 낱말 칸에는 안 씀(ID/숫자 칸만 *). eval mv-off와 같은 지도.
+- verify: 낱말 칸 * 템플릿(형제 일반화로 생긴 *)으로 가는 href 먼저 링크는 템플릿당 한 번, 첫 인스턴스로 채우지 않고
+  두 번째 인스턴스를 주소로 열어 본다. 상태 키(내용 서명 포함)가 같으면 합침 확인, 다르면 variant로 갈라지고 그 뒤 형제는
+  nav_state_for가 None(상태 둘 이상)이라 열어 본다. 예산/깊이로 막혔으면 안 염(지금처럼 채우지도 않음: '*' 템플릿은 원래 안 채움).
 """
 from __future__ import annotations
 
@@ -48,7 +54,7 @@ from . import robotsfetch as RF
 from . import safeforms as SF
 from .snapshot import Snap, content_sig, flags, loc_json, locator_of, slot_locator
 from .stability import StabInfo, ekey, inherit, measure
-from .templates import Templater, origin_of, path_query
+from .templates import SPLIT_MIN_VARY, WORD_TEMPLATE_MODES, Templater, origin_of, path_query, word_wildcard_at
 
 M = models
 CLICK_ROLES = {"link", "button", "tab", "menuitem", "menuitemcheckbox", "menuitemradio", "treeitem", None}
@@ -87,6 +93,8 @@ class Config:
     # safe-forms (opt-in, loopback 호스트만, safeforms.py): 폼 단계 채우기 + 커밋 버튼 기록(안 누름) + 깊이 끝 확인 창 입구
     safe_forms: bool = False
     form_steps: int = 4              # 깊이와 따로 쓰는 단계/확인 창 사슬 길이 상한
+    # 낱말 칸 템플릿(docs/map-completeness.md §9): merge(지금) | verify(두 번째 인스턴스를 한 번 열어 확인) | split(안 묶음)
+    word_templates: str = "merge"
 
 
 @dataclass
@@ -185,8 +193,11 @@ class Explorer:
             SF.local_only(start_url)
             if getattr(br, "guard", None):
                 raise ValueError("--safe-forms cannot run under the real-site guard (siteguard)")
+        if cfg.word_templates not in WORD_TEMPLATE_MODES:
+            raise ValueError(f"word_templates must be one of {WORD_TEMPLATE_MODES}, got {cfg.word_templates!r}")
         self.origin = origin_of(start_url)
-        self.tm = Templater(self.origin)
+        self.tm = Templater(self.origin, SPLIT_MIN_VARY if cfg.word_templates == "split" else None)
+        self.word_probed: set[str] = set()      # verify: 두 번째 인스턴스를 열어 본 낱말 칸 템플릿
         self.nodes: dict[Key, Node] = {}
         self.edges: list[Edge] = []
         self.outcomes: dict[str, Outcome] = {}
@@ -665,6 +676,11 @@ class Explorer:
             score -= 1.5
         return (1, -round(score, 6), el["i"])
 
+    def word_probe(self, tgt: "Node", tmpl: str, href: str) -> bool:
+        """verify 모드: 이 링크로 낱말 칸 * 템플릿의 두 번째 인스턴스를 열어 볼까(템플릿당 한 번, 대표와 다른 URL일 때만)."""
+        return (self.cfg.word_templates == "verify" and tmpl not in self.word_probed and word_wildcard_at(href, tmpl)
+                and path_query(href) not in tgt.sample_urls)
+
     def nav_state_for(self, tmpl: str) -> "Node | None":
         """URL로 도착한(제자리 아님) 상태 중 이 템플릿인 것이 딱 하나면 그 상태 (variant가 여럿이면 None = 열어 봐야 앎)."""
         hits = [n for n in self.nodes.values() if n.via is None and self.curkey(n)[0] == tmpl]
@@ -913,10 +929,15 @@ class Explorer:
         cap = self.out_of_budget()
         blocked = not click_ok or cap is not None
         tmpl = self.tm.template(el["href"], add=False) if plain else ""
+        probe = None                # verify: 열어 본 두 번째 인스턴스의 대표 상태 키
         # 예산으로 못 누른 링크는 '*' 없는 템플릿(그 페이지 하나)일 때만 채운다: 컬렉션 템플릿(/minwon/apply/*)으로 채우면 서버가
         # 행동 목표를 도착 상태로 합쳐서 '대형 폐기물 신고'가 '전입 신고'와 한 후보가 됨(fresh fs04 실측)
         if (direct and not blocked) or (plain and blocked and self.cfg.infer_href and "*" not in tmpl):
             tgt = self.nav_state_for(tmpl)
+            if tgt is not None and direct and not blocked and self.word_probe(tgt, tmpl, el["href"]):
+                self.word_probed.add(tmpl)      # 아래 href 먼저 열기로 감 → 도착 키가 대표와 같은지 본다
+                probe = tgt.key
+                tgt = None
             if tgt is not None:
                 # v0.2: 같은 URL 템플릿이 이미 상태 하나 → 열지 않고 dst를 그 상태로
                 #   (href 먼저: 템플릿당 한 번만 연다 / 깊이·예산으로 못 누른 GET 링크도 같은 규칙으로 채움)
@@ -939,6 +960,10 @@ class Explorer:
             return None
         if direct:
             res = await self.visit_href(node, el)
+            if probe is not None:
+                self.c["word_template_probes"] += 1
+                if res is not None and res.dst is not None:
+                    self.c["word_template_split" if res.dst != probe else "word_template_confirmed"] += 1
             if res is not None:
                 rk = (self.boundary_risk(res.gate, res.gate_why) if res.gate else
                       R.unknown(f"주소로 열기 실패 ({res.reason}) {res.note}".strip(), R.ev("label_regex", pre or R.NO_MATCH)) if res.kind == "null" else
@@ -948,6 +973,7 @@ class Explorer:
                       M.Risk(irreversible="no", reason="링크 주소를 열어 봄 (GET 문서, 클릭 안 함)",
                              evidence=[R.ev("observed", "href-first: GET document load"), R.ev("label_regex", R.NO_MATCH)]))
                 add(res.dst, res.reason, rk, 1, note=("href-first: destination observed by opening the link address"
+                                                      + ("; word-template probe (second instance)" if probe else "")
                                                       + (f"; {res.note}" if res.note else ""))[:300])
                 self.outcomes[c.ident] = Outcome(res.kind, res.dst, res.reason, rk)
                 return "nav"

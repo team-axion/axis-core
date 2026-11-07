@@ -51,13 +51,20 @@ maps/<site>/
   ACTIVE                       활성 version_id 한 줄 (임시 파일 + os.replace로 원자적으로 바꿈)
   activations.jsonl            추가만. {ts, action: bootstrap|publish|rollback, version_id, prev, by, reason, forced[, to_explicit]}
   pipeline.json                설정 (사람이 고침, 아래 §5)
-  pipeline/runs.jsonl          run 한 번 = 한 줄 {run_id, version_id, outcome, why, active_before/after, failed_checks, report}
-  pipeline/reports/<run_id>.md|.json   사람용 보고서 (게이트 표 + ACTIVE 대비 diff)
+  pipeline/runs.jsonl          run 한 번 = 한 줄 {run_id, version_id, outcome, why, active_before/after, failed_checks, report,
+                               extra_files, completeness_would_pass}
+  pipeline/reports/<run_id>.md|.json   사람용 보고서 (게이트 표 + 지도 완전성 카드 요약 + ACTIVE 대비 diff)
   <version_id>/                불변 버전 + labels/(추가만) + validation/<run_id>-path.json(kind=path_replay, 추가만)
+                               + build_metrics.json, completeness.json(추가 파일, content_hash 밖)
 maps/.staging/<run_id>/        run 도중에 생김. 빌드 → 검증 → (no-op이면 지움 / 아니면 maps/<site>/로 os.replace).
                                검증 오류·빌드 실패면 디버깅용으로 남는다(자동 정리 없음, 손으로 지움)
 axis.db                        서버 SQLite. sessions/step_events(기존) + drift_events(새 표)
 ```
+
+- **추가 파일 기록(2026-11-07, docs/map-completeness.md §9)**: 버전 manifest.json은 불변 + content_hash 대상이고 스키마가 `extra="forbid"`라
+  거기에 칸을 더하지 않았다. 대신 run 기록(보고서 json/md, runs.jsonl)의 `extra_files.completeness = {path: "<version_id>/completeness.json",
+  format: "axis-completeness/1", sha256(앞 16자), in_content_hash: false, gate_input: false}`와 `completeness` 요약(제안 문턱 통과 여부, 미달 검사,
+  도착 모름·예산 frontier·단어 '*'·entry 도달·상태·문서 로드·cap)을 남긴다. 게이트/게시는 이 값을 안 본다. 카드 만들기나 기록이 실패하면 로그만 남기고 계속.
 
 - `activations.jsonl`은 `schema/schema.md` §5-3의 L 항목(`{ts, version_id, by, reason}`)에 `action, prev, forced`를 더했다.
 - 이력 파일 없이 `ACTIVE`만 있던 사이트(지금 체크인된 mini-admin, govuk-demo)는 첫 publish 때 지금 ACTIVE를 `bootstrap` 줄로 먼저 남긴다(rollback이 돌아갈 곳).

@@ -199,7 +199,8 @@ def card(gv, metrics: dict | None = None) -> dict:
             "unknown": sum(a.risk.irreversible == "unknown" for a in trans),
             "risky_skipped": reasons.get("not_executed_risky", 0) + reasons.get("post_navigation", 0)}
     out = {"format": CARD_FORMAT, "site": gv.manifest.site, "version_id": gv.manifest.version_id,
-           "builder": {k: cfg.get(k) for k in ("depth", "max_states", "max_clicks", "max_page_loads", "loads", "safe_forms")}
+           "builder": {k: cfg.get(k) for k in ("depth", "max_states", "max_clicks", "max_page_loads", "loads", "safe_forms",
+                                               "word_templates")}
            | {"tool_version": gv.manifest.builder.tool_version},
            "frontier": frontier, "interaction": interaction, "templates": templates, "reach": reach_info,
            "risk": risk, "validator_unknown_dst_rate": vm.get("unknown_dst_rate")}
@@ -239,6 +240,27 @@ def write_card(vdir: str | Path) -> Path:
     p = vdir / "completeness.json"
     p.write_text(json.dumps(c, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return p
+
+
+def summary(c: dict) -> dict:
+    """파이프라인 실행 기록(pipeline/reports/<run_id>.json·.md, runs.jsonl)에 넣는 카드 요약. 게이트는 이 값을 안 본다."""
+    gp = c["gate_proposal"]
+    return {"format": c["format"], "would_pass_proposal": gp["would_pass"], "enforced": gp["enforced"],
+            "failed_proposal_checks": [r["check"] for r in gp["checks"] if not r["ok"]],
+            "unknown_rate_excl_offsite": c["frontier"]["unknown_rate_excl_offsite"],
+            "budget_frontier_share": c["frontier"]["budget_frontier_share"],
+            "suspect_template_share": c["templates"]["suspect_template_share"],
+            "interaction_unresolved_share": c["interaction"]["interaction_unresolved_share"],
+            "reachable_share": c["reach"]["reachable_share"], "states": c["reach"]["states"],
+            "doc_loads": c["reach"]["doc_loads"], "cap_hits": c["reach"]["cap_hits"]}
+
+
+def extra_file_entry(vdir: str | Path, p: str | Path) -> dict:
+    """버전 디렉터리 안 추가 파일 하나의 기록: 사이트 디렉터리 기준 상대 경로 + sha256(content_hash 밖이라 따로 고정)."""
+    import hashlib
+    vdir, p = Path(vdir), Path(p)
+    return {"path": f"{vdir.name}/{p.relative_to(vdir).as_posix()}", "format": CARD_FORMAT,
+            "sha256": hashlib.sha256(p.read_bytes()).hexdigest()[:16], "in_content_hash": False, "gate_input": False}
 
 
 def table(cards: list[dict]) -> str:
