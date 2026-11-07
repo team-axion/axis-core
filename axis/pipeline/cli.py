@@ -6,7 +6,8 @@
   rollback --site S [--to V]        drift-report --site S [--db axis.db] [--json]
   cron-line --site S [--launchd]    init-config --site S [--url U]
 읽기만 하는 명령: status, list, diff, drift-report, cron-line. 바꾸는 명령: run, publish, rollback, init-config.
-종료 코드: 0 = 성공/게시/no-op, 3 = 후보로 남음(게이트 실패) 또는 publish 거부, 2 = 실패, 1 = 사용법 오류.
+종료 코드: 0 = 성공/게시/no-op, 3 = 후보로 남음(게이트 실패) 또는 publish 거부, 2 = 실패, 1 = 사용법 오류,
+4 = 같은 사이트 run이 다른 프로세스에서 도는 중(run만, 아무것도 안 바꿈).
 """
 from __future__ import annotations
 
@@ -14,6 +15,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
+from typing import Optional
 
 from axis.build._paths import ROOT, models as M
 from axis.pipeline import config as C
@@ -26,7 +28,11 @@ def _site(a) -> Path:
     return R.site_dir(Path(a.out), a.site)
 
 
+EXIT_LOCKED = 4     # 같은 사이트 run이 이미 돌고 있음(다른 프로세스). 아무것도 안 하고 끝냄
+
+
 def cmd_run(a, extra: list[str]) -> int:
+    from axis.pipeline.lock import Locked, run_lock
     from axis.pipeline.run import EXIT, label_spec_for, run
     cfg = C.load_config(Path(a.out), a.site)
     url = a.url or cfg["url"]
@@ -36,8 +42,19 @@ def cmd_run(a, extra: list[str]) -> int:
     labels = [x for x in (a.label or ",".join(cfg["labels"])).split(",") if x]
     if a.label is None and "none" not in labels and "manual" not in labels and label_spec_for(a.site, cfg, a.label_spec):
         labels.append("manual")          # 수동 스펙이 있으면 휴리스틱에 더해 붙임 (데모 지도와 같은 구성)
-    rep = run(url, a.site, Path(a.out), cfg, list(cfg["builder_args"]) + extra, labels, a.label_spec,
-              replay=False if a.no_replay else None, headless=not a.headed)
+    # 사이트별 프로세스 사이 잠금(cron, 번들 스케줄러, 손 명령이 겹치지 않게, axis/pipeline/lock.py). 죽은 프로세스의 잠금은 커널이 풀어 줌
+    try:
+        lk = run_lock(_site(a)).acquire()
+    except Locked as e:
+        print(f"[skip] {e}", file=sys.stderr)
+        return EXIT_LOCKED
+    try:
+        if lk.stale:
+            print(f"[lock] 앞 run이 잠금을 놓지 않고 끝남(죽은 프로세스): {lk.stale} → 이어서 잡음", file=sys.stderr)
+        rep = run(url, a.site, Path(a.out), cfg, list(cfg["builder_args"]) + extra, labels, a.label_spec,
+                  replay=False if a.no_replay else None, headless=not a.headed)
+    finally:
+        lk.release()
     print(f"\n[{rep['outcome']}] {rep.get('why', '')}")
     for c in rep.get("checks", []):
         print(f"  {'PASS' if c['ok'] else 'FAIL'} {c['name']}: {c['detail']}")
@@ -86,31 +103,40 @@ def cmd_diff(a) -> int:
     return 0
 
 
-def cmd_publish(a) -> int:
-    """run 밖에서 올리기. 게이트의 정적 검사를 지금 ACTIVE 기준으로 다시 하고, replay는 버전 validation/의 마지막
-    path_replay 결과를 쓴다(없으면 replay 검사 실패). --force는 게이트를 넘기지만 검증기 오류는 못 넘김."""
-    sdir = _site(a)
-    cfg = C.load_config(Path(a.out), a.site)
-    gv = M.load_version(sdir / a.version)
+def publish_checked(sdir: Path, cfg: dict, version: str, force: bool = False, reason: Optional[str] = None) -> dict:
+    """run 밖에서 올리기(CLI publish와 번들 /admin/publish가 같이 씀). 게이트의 정적 검사를 지금 ACTIVE 기준으로 다시 하고,
+    replay는 버전 validation/의 마지막 path_replay 결과를 쓴다(없으면 replay 검사 실패). force는 게이트를 넘기지만 검증기 오류는 못 넘김.
+    -> {rc: 0|3, already, checks, failed, row}"""
+    gv = M.load_version(sdir / version)
     act = R.read_active(sdir)
-    if act == a.version:
-        print(f"{a.version}는 이미 ACTIVE")
-        return 0
+    if act == version:
+        return {"rc": 0, "already": True, "checks": [], "failed": [], "row": None}
     d = diff_versions(M.load_version(sdir / act), gv) if act else None
-    last = R.last_gate(sdir).get(a.version) or {}
+    last = R.last_gate(sdir).get(version) or {}
     label_errors = (["run에서 라벨 단계 실패 (보고서 " + str(last.get("report")) + ")"]
                     if "labels" in (last.get("failed_checks") or []) else [])
     checks = GATE.static_checks(gv, M.validate(gv), d, cfg["gate"], label_errors)
     checks.append(GATE.replay_check(GATE.stored_replay(gv), cfg["gate"]["replay"]))
     failed = [c for c in checks if not c["ok"]]
-    for c in checks:
+    if failed and not force:
+        return {"rc": 3, "already": False, "checks": checks, "failed": failed, "row": None}
+    row = R.publish(sdir, version, reason=reason or ("forced: " + ",".join(c["name"] for c in failed) if failed
+                                                     else "manual publish"), forced=bool(failed))
+    return {"rc": 0, "already": False, "checks": checks, "failed": failed, "row": row}
+
+
+def cmd_publish(a) -> int:
+    res = publish_checked(_site(a), C.load_config(Path(a.out), a.site), a.version, a.force, a.reason)
+    if res["already"]:
+        print(f"{a.version}는 이미 ACTIVE")
+        return 0
+    for c in res["checks"]:
         print(f"  {'PASS' if c['ok'] else 'FAIL'} {c['name']}: {c['detail']}")
-    if failed and not a.force:
-        print(f"게이트 실패({', '.join(c['name'] for c in failed)}) → 안 올림. 이유를 확인했으면 --force")
+    if res["rc"] == 3:
+        print(f"게이트 실패({', '.join(c['name'] for c in res['failed'])}) → 안 올림. 이유를 확인했으면 --force")
         return 3
-    row = R.publish(sdir, a.version, reason=a.reason or ("forced: " + ",".join(c["name"] for c in failed) if failed
-                                                         else "manual publish"), forced=bool(failed))
-    print(f"ACTIVE {row['prev']} -> {row['version_id']}" + (" (forced)" if failed else ""))
+    row = res["row"]
+    print(f"ACTIVE {row['prev']} -> {row['version_id']}" + (" (forced)" if res["failed"] else ""))
     return 0
 
 
