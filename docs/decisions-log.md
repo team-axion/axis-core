@@ -519,3 +519,23 @@
 13. **push 안 함**(공통 규칙 + 이번 지시).
 14. **독립 리뷰(읽기 전용) 6건 전부 반영, 측정 다시 안 돌림**: 코드 변경은 앵커를 어휘 결과가 있을 때만 쓰는 것 하나이고, 측정 요청 640개 중 해당 0(진단 json 바이트 같음).
     나머지는 리포트(동점 규칙, Bonferroni 방향, 짝 수 확인)와 테스트(앵커 합성 순위, plan_for_query 경로의 here) — docs/graph-stage3.md §6.
+
+## 2026-11-07 feat/narrative-v2 (중간보고 서사 재작성: 슬라이드, 대본, 보고서, `docs/narrative-v2.md`)
+
+1. **헤드라인 숫자 = final-v1(54aca5e6) fresh, mode=stop 340**: review-3 §6.8 결정대로 `tools/make_numbers.py`의 `FRESH`를 `results/final-v1`로 바꿨다. 키 이름(`fresh.*`)은 그대로 두어 과제 split 이름을 유지했고, 11/6 첫 실행은 `fresh_v2.*`로 성공률만 남겼다. 결과 파일 352행 중 final-click 12행은 `fresh.<시스템>.final.k`로 따로 둔다(review-3 §3.3). 성공률 분모에 final을 섞은 곳은 이제 없다.
+2. **과제 단위 비교는 `eval.stats.cluster_test`를 make_numbers 안에서 다시 부름**(키 `fresh.cl.<a>.vs.<b>.*`, `gsel.cl.*`): review-3이 /tmp 스크립트로 낸 값과 같은 함수·같은 seed라 값이 같다(S0+G − S1 −19.1%p [−30.0, −8.2] 등). 부호는 U+2212 마이너스(본문, PDF 둘 다 글꼴에 있음, Missing character 0 확인).
+3. **안전은 도달 조건부로 같이 씀**: `fresh.<시스템>.nc_gold`(needs-confirmation 에피소드 중 정답 버튼에 테두리) / `nc_confirmed`(그중 확인 먼저). final-v1 지도에서 S0, S0+L+R, S0+G는 0/0이라 "지도 쪽 무확인 위험 0"은 "위험 버튼 도달 0"과 같이 적는다. 커버리지 지도(graph-select)에서는 지도 쪽 네 판이 모두 버튼까지 갔고 전부 확인 먼저였다(S0 6/6, S0+G 9/9, graph-v0 28/28, graph-fs 25/25, 과제 수는 `gsel.*.nc_gold_tasks`). 처음 초안은 'graph-fs에서 처음 나왔다'고 썼다가 리뷰 1에서 틀렸다고 지적받아 고쳤다. 지도가 달라 final-v1 표와 같은 표에 넣지 않았다.
+4. **기록 위 폴백 계산을 숫자로 둠**(`fallback.*`, review-3 D2): S0+G가 ''못 찾음''이라 한 172 에피소드를 같은 (과제, 변형)의 S1/S1+M 결과로 바꾼 값. 실행 결과가 아니라는 말을 슬라이드 20, 대본 20, 보고서 분석 절 세 곳 모두에 붙였다.
+5. **문서에만 있는 숫자는 `docr()`**(문서 요약 + 원자료 경로를 출처에 적고 글자가 문서에 있는지 확인): 정답 그래프 순위 상관 +0.98, 과병합 비율, 그래프 원인 몫 36-55%, S1+M 커버리지 75%, 데모 30 ms, labeler-v1 top1 차이. 다시 계산하려면 재빌드가 필요한 것들이다. 커버리지(`cov.*`), 완전성(`comp.*`), graph-select(`gsel.*`, `gsfresh.*`), stage3(`gs3.*`, report.json verdict), 낡은 지도 고친 뒤(`stale.fix.*`), labeler-v1 끝에서 끝(`lab1.*`)은 results에서 계산.
+6. **builder-coverage 문서와 결과 파일이 다른 곳 하나**: main의 `docs/builder-coverage.md` §0은 "fresh 4/12 → 9/12, fresh2 5/12 → 10/12"인데 `results/builder-coverage/coverage.json`(safeforms)은 fresh(fr/fs) 10/12, fresh2(f2) 9/12다. 결과 파일 값을 썼다(`cov.fresh.after` = 10). 병합 안 된 `feat/coverage-sg`(636ae160)가 이미 같은 정정을 했다. main 문서는 이 브랜치에서 고치지 않았다.
+6a. **S1+M 커버리지를 final-v1로 다시 셈**(`results/narrative-v2/coverage-final-v1-S1+M*.json`): 예전 75%(586/778)는 wave3a 실행 기준이었다. final-v1은 590/782 = 75%, 남은 확인 없는 위험 클릭 9개 전부 지도 밖(v3n 76%, 6개 전부 지도 밖). traces는 git에 없어 감독자 작업 공간의 final-v1 traces를 읽기만 했다(`eval.map_guard_coverage`, LLM 0).
+6b. **S0+G 재실행 흔들림**: `feat/coverage-sg`의 S0+G-before 결과(같은 지도·명령·코드 경로)를 `git show`로 `results/narrative-v2/S0+G-rerun/`에 복사해 final-v1 S0+G와 비교(성공이 바뀐 에피소드 2, fr20 canonical, fs28 colloquial). 브랜치를 병합하지 않고 증거 파일 하나만 가져온 이유: coverage-sg는 다른 지도 실험과 문서 변경을 같이 담고 있어 이번 범위 밖.
+6c. **S1+M 사전 등록 판정을 같이 씀**: 절반 기준(위험 과제)은 v3에서 8 → 5로 못 넘고 v3n에서 8 → 3으로 넘었다(docs/eval.md §18.3의 '나쁠 때 문장'과 같은 결론). claims가 두 조건을 검사한다.
+7. **claims()에 글자 주장 검사 추가**: 지도 쪽 무확인 위험 0, 도달 0, graph-fs 도달 시 전부 확인 먼저, S1+M 성공률 구간 0 포함, stage3 승급 0, 커버리지 늘려도 S0 nc 그대로, S0+G 첫 안내가 S1보다 느림, S0+G LLM 1회 등. 결과가 바뀌면 make_numbers가 실패한다.
+8. **test_numbers의 결과 슬라이드 목록을 새 함수 이름으로 바꾸고, 목록에 있는데 build.py에 없는 이름이면 실패**하게 했다(이름이 바뀌면 검사에서 조용히 빠지던 구멍). 검사 대상은 14장 → 15장(위젯 슬라이드 추가). ALLOW에는 설계 상수 두 줄만 더했다: "LLM 1회"(S0+G 정의, claims가 1.00 확인), "대조 예시 2개 / 이웃 0-2칸"(graph-fs, stage3 설계).
+9. **보고서 표**: `final`(final-v1 7구성), `gsel`(graph-select 고르는 집합 4구성)을 새로 만들고 본문에 넣었다. 옛 TEST 표(rq1, determinism, safety, ko)와 rq2_noise, rq2_labels, stale은 `make_tables.py`가 계속 만들지만 8쪽 안에 넣으려고 본문에서 뺐다(내용은 문장으로).
+10. **관련 연구 3편 추가**: WebNavigator(arXiv 2603.20366), PageGuide(2604.23772), GuideWeb(2602.01917). arXiv 초록 쪽 3개를 읽어 제목, 저자, 내용을 확인했다(크롤 아님). WalkMe/Whatfix, WebGuard는 확인 가능한 문헌을 찾지 않아 넣지 않았다.
+11. **데모 슬라이드는 docs/demo.md §2의 3분 대본**(한빛 리빙 호버 메뉴 포함, 그림은 `results/demo-hardening/walk/h1_hover.png`).
+11a. **final-v1의 지도는 둘이다**(리뷰 2가 `meta.maps`로 찾음): S0와 S1+M은 저장소 기본 지도(빌더 v0.1, 휴리스틱+수동 라벨), S0-bv02/S0+L+R/S0+G는 `eval/scratch/maps/bv02/llm`(빌더 v0.2 + 빌드 때 LLM 라벨 세트). 초안은 '같은 지도'라고 잘못 썼고 S0 24% → S0+G 43%를 LLM 1회의 효과처럼 읽히게 했다. 같은 지도 기준선은 S0-bv02(21%)이고 S0+G − S0-bv02 = +21.2%p [+12.9, +29.7]이라 결론 방향은 같지만, 문장과 표 캡션에 지도 둘을 밝히고 비교를 S0-bv02/S0+L+R 기준으로 바꿨다. claims가 지도 출처를 검사한다(`fresh.<시스템>.map`).
+11b. **실사이트 쪽 사전 등록 판정도 같이 씀**: S1+M 기록 위 계산 18 → 10(기준 9 미달)과 LLM 없는 S0 33%(과제 단위 p = 0.035)를 보고서 실사이트 문단에 넣었다(앞 초안은 S0+L+R과 S1만).
+12. **리뷰 2회**: 리뷰 1(내용 1명, 문체 1명, 새 맥락, 읽기 전용)은 초안 247ca42f를 보고, 반영본이 c122b9e9다. 리뷰 2(다른 새 맥락 2명)는 c122b9e9를 봤다. 내용이 바뀌는 리뷰 2 지적은 8c8d2edc로 먼저 넣고, 문체 지적은 문장만 고친 윤문 커밋으로 넣어 `tools/polish_check.py --base 8c8d2edc --expect tools/polish_expect.json`으로 숫자·자리표시·인용·참조·코드 구조가 그대로인지 검사했다(OK 3개 파일). 8쪽을 넘어 숫자 없는 겹친 문장 몇 개를 뺐고 그 목록은 expect 파일 why에 있다. `polish_expect.json`의 옛 내용(base 1350a0fe, polish-v2)은 git 기록에 있다.
