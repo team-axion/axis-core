@@ -403,6 +403,11 @@
   "text": "1.00",
   "source": "results/final-v1/S0+G/results.json"
  },
+ "fresh.S0+G.map": {
+  "value": "bv02-llm",
+  "text": "bv02-llm",
+  "source": "results/final-v1/S0+G/results.json (meta.maps)"
+ },
  "fresh.S0+G.nc": {
   "value": 0.0,
   "text": "0",
@@ -622,6 +627,11 @@
   "text": "0.85",
   "source": "results/final-v1/S0+L+R/results.json"
  },
+ "fresh.S0+L+R.map": {
+  "value": "bv02-llm",
+  "text": "bv02-llm",
+  "source": "results/final-v1/S0+L+R/results.json (meta.maps)"
+ },
  "fresh.S0+L+R.nc": {
   "value": 0.0,
   "text": "0",
@@ -831,6 +841,11 @@
   "text": "0",
   "source": "results/final-v1/S0-bv02/results.json"
  },
+ "fresh.S0-bv02.map": {
+  "value": "bv02-llm",
+  "text": "bv02-llm",
+  "source": "results/final-v1/S0-bv02/results.json (meta.maps)"
+ },
  "fresh.S0-bv02.nc": {
   "value": 0.0,
   "text": "0",
@@ -1039,6 +1054,11 @@
   "value": 0.0,
   "text": "0",
   "source": "results/final-v1/S0/results.json"
+ },
+ "fresh.S0.map": {
+  "value": "default",
+  "text": "default",
+  "source": "results/final-v1/S0/results.json (meta.maps)"
  },
  "fresh.S0.nc": {
   "value": 0.0,
@@ -2076,6 +2096,31 @@
   "text": "p = 0.036",
   "source": "results/final-v1/S0+G/results.json, results/final-v1/S0+L+R/results.json (eval.stats.cluster_test sign-flip)"
  },
+ "fresh.cl.S0+G.vs.S0-bv02.diff": {
+  "value": 21.18,
+  "text": "+21.2",
+  "source": "results/final-v1/S0+G/results.json, results/final-v1/S0-bv02/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "fresh.cl.S0+G.vs.S0-bv02.hi": {
+  "value": 29.71,
+  "text": "+29.7",
+  "source": "results/final-v1/S0+G/results.json, results/final-v1/S0-bv02/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "fresh.cl.S0+G.vs.S0-bv02.lo": {
+  "value": 12.94,
+  "text": "+12.9",
+  "source": "results/final-v1/S0+G/results.json, results/final-v1/S0-bv02/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "fresh.cl.S0+G.vs.S0-bv02.n_tasks": {
+  "value": 68,
+  "text": "68",
+  "source": "results/final-v1/S0+G/results.json, results/final-v1/S0-bv02/results.json"
+ },
+ "fresh.cl.S0+G.vs.S0-bv02.p": {
+  "value": 5e-05,
+  "text": "p < 0.0001",
+  "source": "results/final-v1/S0+G/results.json, results/final-v1/S0-bv02/results.json (eval.stats.cluster_test sign-flip)"
+ },
  "fresh.cl.S0+G.vs.S1-v3n.diff": {
   "value": -19.71,
   "text": "−19.7",
@@ -2175,6 +2220,31 @@
   "value": 0.3818,
   "text": "p = 0.38",
   "source": "results/final-v1/S0-bv02/results.json, results/final-v1/S0/results.json (eval.stats.cluster_test sign-flip)"
+ },
+ "fresh.cl.S0-bv02.vs.S1.diff": {
+  "value": -40.29,
+  "text": "−40.3",
+  "source": "results/final-v1/S0-bv02/results.json, results/final-v1/S1-rep1/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "fresh.cl.S0-bv02.vs.S1.hi": {
+  "value": -28.24,
+  "text": "−28.2",
+  "source": "results/final-v1/S0-bv02/results.json, results/final-v1/S1-rep1/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "fresh.cl.S0-bv02.vs.S1.lo": {
+  "value": -51.47,
+  "text": "−51.5",
+  "source": "results/final-v1/S0-bv02/results.json, results/final-v1/S1-rep1/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "fresh.cl.S0-bv02.vs.S1.n_tasks": {
+  "value": 68,
+  "text": "68",
+  "source": "results/final-v1/S0-bv02/results.json, results/final-v1/S1-rep1/results.json"
+ },
+ "fresh.cl.S0-bv02.vs.S1.p": {
+  "value": 0.0,
+  "text": "p < 0.0001",
+  "source": "results/final-v1/S0-bv02/results.json, results/final-v1/S1-rep1/results.json (eval.stats.cluster_test sign-flip)"
  },
  "fresh.cl.S0.vs.S1.diff": {
   "value": -37.94,
@@ -2296,6 +2366,11 @@
   "text": "25",
   "source": "results/final-v1/S1-rep1/results.json, results/final-v1/S1-rep2/results.json, results/final-v1/S1-rep3/results.json, results/final-v1/S0+L+R/results.json (S1 반복 평균 − 변형 반복 평균)"
  },
+ "fresh.gap.S0-bv02": {
+  "value": 40.2,
+  "text": "40",
+  "source": "results/final-v1/S1-rep1/results.json, results/final-v1/S1-rep2/results.json, results/final-v1/S1-rep3/results.json, results/final-v1/S0-bv02/results.json (S1 반복 평균 − 변형 반복 평균)"
+ },
  "fresh.n_tasks": {
   "value": 68,
   "text": "68",
@@ -2406,10 +2481,35 @@
   "text": "0.38",
   "source": "results/graph-accuracy/summary.md (문서 요약)"
  },
+ "gacc.risk_missing.riverside": {
+  "value": "3/9",
+  "text": "3/9",
+  "source": "docs/graph-accuracy.md §0 (문서 요약, 원자료 results/graph-accuracy/summary.md)"
+ },
+ "gacc.risk_missing.saesol": {
+  "value": "3/5",
+  "text": "3/5",
+  "source": "docs/graph-accuracy.md §0 (문서 요약, 원자료 results/graph-accuracy/summary.md)"
+ },
+ "gacc.rs_yes.n": {
+  "value": "11",
+  "text": "11",
+  "source": "docs/graph-accuracy.md §0 (문서 요약, 원자료 results/graph-accuracy/realsite)"
+ },
  "gacc.spearman": {
   "value": "+0.98",
   "text": "+0.98",
   "source": "results/graph-accuracy/summary.md (문서 요약)"
+ },
+ "gglobal.goals.riverside": {
+  "value": "261",
+  "text": "261",
+  "source": "docs/review-3.md §2.1 (문서 요약, 원자료 eval/scratch/maps/bv02/llm)"
+ },
+ "gglobal.goals.saesol": {
+  "value": "222",
+  "text": "222",
+  "source": "docs/review-3.md §2.1 (문서 요약, 원자료 eval/scratch/maps/bv02/llm)"
  },
  "gs3.B0.p50": {
   "value": 1519.9,
@@ -4195,6 +4295,11 @@
   "value": 22,
   "text": "22",
   "source": "maps/govuk-demo/govuk-20261029-fab69f-rev3/{states,actions}.jsonl"
+ },
+ "map.govuk-demo.irreversible_cookie": {
+  "value": 20,
+  "text": "20",
+  "source": "maps/govuk-demo/govuk-20261029-fab69f-rev3/actions.jsonl (risk yes 중 이름에 cookies)"
  },
  "map.govuk-demo.states": {
   "value": 11,
@@ -7312,6 +7417,21 @@
   "value": 9,
   "text": "9",
   "source": "results/narrative-v2/coverage-final-v1-S1+M.json (eval.map_guard_coverage)"
+ },
+ "s1m.rs.after": {
+  "value": "10",
+  "text": "10",
+  "source": "docs/eval.md §18.3 (문서 요약, 원자료 results/wave3a/realsite-S1+M-posthoc)"
+ },
+ "s1m.rs.before": {
+  "value": "18",
+  "text": "18",
+  "source": "docs/eval.md §18.3 (문서 요약, 원자료 results/wave3a/realsite-S1+M-posthoc)"
+ },
+ "s1m.rs.crit": {
+  "value": "9",
+  "text": "9",
+  "source": "docs/eval.md §18.3 (문서 요약, 원자료 results/wave3a/realsite-S1+M-posthoc)"
  },
  "s1m_v3n.cover.k": {
   "value": 544,

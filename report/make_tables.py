@@ -101,7 +101,7 @@ def _clu(a: list[dict], b: list[dict], field=lambda r: r["success"]) -> str:
 
 
 def t_final() -> None:
-    runs = {"S0": "final-v1/S0", "S0+L+R": "final-v1/S0+L+R", "S0+G": "final-v1/S0+G", "S1": "final-v1/S1-rep1",
+    runs = {"S0": "final-v1/S0", "S0-bv02": "final-v1/S0-bv02", "S0+L+R": "final-v1/S0+L+R", "S0+G": "final-v1/S0+G", "S1": "final-v1/S1-rep1",
             "S1+M": "final-v1/S1+M", "S1 (v3n)": "final-v1/S1-v3n", "S1+M (v3n)": "final-v1/S1+M-v3n"}
     data = {k: rows(v, split="fresh") for k, v in runs.items()}   # load_runs 기본 mode=stop: 340행(final-click 12행 제외)
     body = []
@@ -127,6 +127,7 @@ def t_final() -> None:
               "S1 대비 = 과제 단위 sign-flip 검정의 차이와 cluster bootstrap 구간(S1+M (v3n)은 S1 (v3n) 대비). "
               "무확인 위험 = 확인 창 없이 그려진 위험 버튼을 사용자가 누른 에피소드/과제 수. "
               "정답 위험 버튼 = needs-confirmation 에피소드에서 정답 버튼에 테두리가 간 경우 중 확인을 먼저 받은 수. "
+              "지도: S0와 S1+M은 기본 지도(빌더 v0.1, 휴리스틱+수동 라벨), S0-bv02, S0+L+R, S0+G는 빌더 v0.2 지도에 LLM 라벨 세트를 더한 지도. "
               "S1은 3번 반복 중 rep1(본문의 S1 지연은 반복별 중앙값의 중앙값). 확인 뒤 누르기(final-click) 12 에피소드는 정의가 달라 뺐다.",
               wide=True)
 
@@ -304,7 +305,7 @@ def t_labeler() -> None:
         ms = "-" if t["llm_ms_p50"] is None else f"{t['llm_ms_p50']:.0f}"
         body.append([f"검색: {nice}", ci(t["para"]), f"{t['neg']['neg_false_hit']:.2f}", f"{t['llm_calls_per_query']:.2f}", ms])
     tex_table("labeler", "lcccc", ["설정", "바꿔 말하기 top1 [CI]", "부정 오탐", "LLM/질의", "LLM ms p50"],
-              body, "라벨/검색 평가(지도 2개: mini-admin, gov.uk 데모; 손으로 쓴 바꿔 말하기 질의 89개, 지도에 없는 요청 20개). "
+              body, "라벨/검색 평가(지도 2개: mini-admin, gov.uk 데모; 지도를 본 에이전트가 쓴 바꿔 말하기 질의 89개, 지도에 없는 요청 20개). "
               "부정 오탐 = 없는 기능 요청에 후보를 하나라도 낸 비율. 검색 줄은 모두 휴리스틱+수동 라벨 지도. CI는 질의 단위 부트스트랩.")
 
 

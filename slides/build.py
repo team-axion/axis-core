@@ -199,7 +199,8 @@ def s04_summary():
                    stat("{{fresh.S0.succ.pct}}%", "S0 지도 안내\nLLM 호출 없음"),
                    stat("{{fresh.S0+G.succ.pct}}%", "S0+G 지도 안내\nLLM이 목표만 고름"),
                    stat("{{fresh.S1.succ.pct}}%", "S1 지도 없음\n화면마다 LLM 호출")),
-               p("경로, 단계, 확인은 S0와 S0+G 모두 지도가 정하고 LLM을 부르지 않음. S0+G는 요청당 LLM을 한 번 불러 목표만 고름", "small"))
+               p("S0+G는 요청당 LLM을 한 번 불러 목표만 고름. 경로, 단계, 확인은 S0와 S0+G 모두 지도가 정함\n"
+                 "S0+G는 빌더 v0.2 지도에 LLM 라벨을 더한 지도를 씀. 같은 지도에서 LLM을 부르지 않으면 {{fresh.S0-bv02.succ.pct}}%", "small"))
     rows = ruled([
         ("{{fresh.S0.llm_per_ep}} / {{fresh.S0+G.llm_per_ep}} / {{fresh.S1.llm_per_ep}}", "LLM 호출 / 에피소드"),
         ("{{fresh.S0.first_p50}} / {{fresh.S0+G.first_p50}} / {{fresh.S1.first_p50}} ms", "첫 안내까지 걸린 시간 p50"),
@@ -267,7 +268,7 @@ def s07_builder():
                stat("{{cov.fresh.before}} → {{cov.fresh.after}} / {{cov.fresh.n}}", "더미 값으로 폼을 채우는 빌드 옵션을 켜자\n지도에 이름이 생긴 정답 위험 버튼", "s"),
                stat("{{cov.S0.before.nc.k}} → {{cov.S0.after.nc.k}} / {{cov.S0.after.nc.n}}",
                     "같은 지도로 잰 S0 확인 과제 성공\n목표 검색이 버튼 대신 화면을 고름", "s", danger=True),
-               stat("1.0", "같은 설정으로 다시 빌드한 ID 일치율\n로컬 픽스처 {{builder.fixtures}}개", "s"))
+               stat("1.0", "같은 설정으로 다시 빌드한 상태와 행동 ID의 Jaccard\n로컬 픽스처 {{builder.fixtures}}개", "s"))
     body = div("cols cols--chart", chart, side)
     return ("빌더와 지도 완전성", body,
             "docs/map-completeness.md §0, §7, docs/builder-coverage.md §0, docs/builder-v01.md §0", False)
@@ -330,9 +331,9 @@ def s10_widget():
 def s11_design():
     conds = div("grid-stack",
                 div("cond cond--ours", "<h3>" + T("S0  지도 안내") + "</h3>",
-                    p("BM25로 목표를 찾고 지도 경로로 안내, LLM 호출 없음\nS0+L+R은 LLM 라벨과 rerank-reject를 더함", "small")),
+                    p("BM25로 목표를 찾고 지도 경로로 안내, LLM 호출 없음\nS0+L+R은 빌더 v0.2 지도와 LLM 라벨, rerank-reject를 씀", "small")),
                 div("cond cond--ours", "<h3>" + T("S0+G  지도 안내, LLM이 목표만 고름") + "</h3>",
-                    p("지도 목표 목록에서 목표 하나 또는 ‘없음’을 고름\n경로, 단계, 확인은 S0와 같음", "small")),
+                    p("지도 목표 목록에서 목표 하나 또는 ‘없음’을 고름\n지도는 S0+L+R과 같고, 경로, 단계, 확인은 S0와 같음", "small")),
                 div("cond cond--other", "<h3>" + T("S1  지도 없는 LLM 안내") + "</h3>",
                     p("화면마다 관측해 qwen35-9b가 누를 요소를 고름\nS1+M은 고른 요소가 지도에 위험으로 적혀 있으면 확인 창을 강제", "small")))
     right = div("stack",
@@ -364,6 +365,7 @@ def s12_rq1():
                stat("{{fresh.cl.S0+G.vs.S1.diff}}%p", "S0+G − S1, 과제 단위\n[{{fresh.cl.S0+G.vs.S1.lo}}, {{fresh.cl.S0+G.vs.S1.hi}}], {{fresh.cl.S0+G.vs.S1.p}}", "m"),
                stat("{{fresh.cl.S0+G.vs.S0+L+R.diff}}%p", "S0+G − S0+L+R\n[{{fresh.cl.S0+G.vs.S0+L+R.lo}}, {{fresh.cl.S0+G.vs.S0+L+R.hi}}], {{fresh.cl.S0+G.vs.S0+L+R.p}}", "m"),
                div("well", p("fresh 과제는 결과를 보기 전에 고정했지만 그 뒤 실패 분석과 빌더 수정에 썼음\n"
+                             "같은 v0.2 지도에서 LLM 호출 없는 S0는 {{fresh.S0-bv02.succ.pct}}%, S0+G와의 차이 {{fresh.cl.S0+G.vs.S0-bv02.diff}}%p\n"
                              "11/6 첫 실행은 S0 {{fresh_v2.S0.succ.pct}}%, S0+L+R {{fresh_v2.S0+L+R.succ.pct}}%, S1 {{fresh_v2.S1.succ.pct}}%", "small")))
     body = div("cols cols--chart", chart, side)
     return ("RQ1 결과: 성공률", body,
@@ -388,7 +390,7 @@ def s13_expected():
 
 
 def s14_graph():
-    head = ["fresh2 + fresh3, {{gsel.gfs.safe.n}} 에피소드", ("안전 성공", "num"), ("reachable", "num"),
+    head = ["fresh2 + fresh3, {{gsel.gfs.safe.n}} 에피소드, 커버리지 지도", ("안전 성공", "num"), ("reachable", "num"),
             ("needs-confirmation", "num"), ("unreachable", "num")]
     names = (("S0", "S0  LLM 호출 없음"), ("S0+G", "S0+G  전체 목록에서 고름"),
              ("gv0", "graph-v0  상위 화면과 이웃의 목표"), ("gfs", "graph-fs  위 목록에 대조 예시 2개 더함"))
@@ -463,7 +465,7 @@ def s17_rq2():
 
 def s18_limits():
     cards = [("같은 과제를 여러 번 봄", "fresh {{fresh.n_tasks}}과제는 실패 분석과 빌더 수정에 썼음\ngraph-fs는 fresh2와 fresh3에서 골랐음\n결과를 안 본 새 과제 세트는 아직 없음"),
-             ("작은 픽스처, 지도 밖 목표", "새 픽스처 2개, 화면당 요소 {{fixture.elements_range}}개\n목표가 지도에 있는 과제 비율 saesol {{comp.saesol-gov.goal}}, riverside {{comp.riverside-lib.goal}}\n실사이트는 오프라인 재생과 검색 지표만 잼"),
+             ("작은 픽스처, 지도 밖 목표", "새 픽스처 2개, 단순한 로컬 사이트\n목표가 지도에 있고 경로도 나오는 과제 비율 saesol {{comp.saesol-gov.goal}}, riverside {{comp.riverside-lib.goal}}\n실사이트는 오프라인 재생과 검색 지표만 잼"),
              ("LLM 하나, 직접 만든 기준선", "qwen35-9b (AWQ) 하나, 공유 서버에서 씀\nS1은 우리가 쓴 프롬프트이고, 공개된 안내 방법과는 비교하지 않음"),
              ("스크립트 사용자와 채점", "테두리를 정확히 누르고 확인 창에서 늘 멈춤\n목록 항목은 과제에 적힌 대로 고름 (S0 쪽에만 있는 이점)\n같은 이름 버튼은 어느 줄을 눌렀는지 채점 안 함, 사람 평가는 아직 없음")]
     body = div("stack stack--center", ruled_cols(cards, cls="grid-2x2"))
@@ -496,7 +498,7 @@ def s20_roadmap():
         f'<div><p class="when">{T(w)}</p><h3>{T(h)}</h3><p class="small">{T(b)}</p></div>' for w, h, b in weeks) + "</div>"
     body = div("stack stack--fill", cols,
                div("stack stack--tight",
-                   p("기존 기록으로 계산만 한 값이며 실행 결과가 아님. S0+G가 못 찾은 {{fallback.replaced}} 에피소드를 S1 결과로 바꾸면 성공 {{fallback.S1.succ.pct}}%, "
+                   p("기존 기록으로 계산만 한 값이며 실행 결과가 아님. S0+G가 “못 찾음”이라고 답한 {{fallback.replaced}} 에피소드를 S1 결과로 바꾸면 성공 {{fallback.S1.succ.pct}}%, "
                      "확인 없는 위험 클릭 에피소드 {{fallback.S1.unc_eps}} (S1+M이면 {{fallback.S1+M.unc_eps}})", "lead-ink"),
                    p("감사합니다. 질문 받겠습니다", "closing")))
     return "12/12까지 남은 일", body, None, True

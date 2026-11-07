@@ -239,11 +239,18 @@ def fresh() -> None:
     mean = lambda rs: 100 * sum(sum(r["success"] for r in x) / len(x) for x in rs) / len(rs)  # noqa: E731
     gg = mean(reps["S1"]) - mean(reps["S0+G"])
     put("fresh.gap.S0+G", round(gg, 2), i0(gg), src_of(FRESH["S1"] + FRESH["S0+G"]) + " (S1 반복 평균 − 변형 반복 평균)")
+    gb = mean(reps["S1"]) - mean(reps["S0-bv02"])
+    put("fresh.gap.S0-bv02", round(gb, 2), i0(gb), src_of(FRESH["S1"] + FRESH["S0-bv02"]) + " (S1 반복 평균 − 변형 반복 평균)")
+    # 지도: S0, S1+M은 기본 eval/maps(빌더 v0.1, 휴리스틱+수동 라벨), S0-bv02/S0+L+R/S0+G는 eval/scratch/maps/bv02/llm(빌더 v0.2 + LLM 라벨)
+    for n_ in ("S0", "S0-bv02", "S0+L+R", "S0+G"):
+        m = json.loads((R / FRESH[n_][0] / "results.json").read_text(encoding="utf-8"))["meta"].get("maps") or {}
+        put(f"fresh.{n_}.map", "bv02-llm" if any("bv02/llm" in v for v in m.values()) else "default",
+            source=src_of(FRESH[n_][:1]) + " (meta.maps)")
     r = {k: v[0] for k, v in reps.items()}
     srcp = lambda *ns: src_of([FRESH[n][0] for n in ns])  # noqa: E731
     # 과제 단위 짝 검정(review-3 §A와 같은 함수, 같은 seed)
     for a, b in (("S0", "S1"), ("S0+L+R", "S1"), ("S0+G", "S1"), ("S0+G", "S0+L+R"), ("S1+M", "S1"), ("S1-v3n", "S1"),
-                 ("S1+M-v3n", "S1-v3n"), ("S0-bv02", "S0"), ("S0+G", "S1-v3n")):
+                 ("S1+M-v3n", "S1-v3n"), ("S0-bv02", "S0"), ("S0+G", "S1-v3n"), ("S0+G", "S0-bv02"), ("S0-bv02", "S1")):
         clu(f"fresh.cl.{a}.vs.{b}", r[a], r[b], srcp(a, b))
     # 토큰 비: S0+G / S1
     a_, b_ = NUMS["fresh.S0+G.tok_per_ep"], NUMS["fresh.S1.tok_per_ep"]
@@ -718,6 +725,20 @@ def labeler_v1() -> None:
 
 
 def misc() -> None:
+    ga = "docs/graph-accuracy.md §0"
+    docr("gacc.risk_missing.saesol", "3/5", ga, "saesol 3/5(신청서 제출, 취소 확정, 탈퇴하기)", "results/graph-accuracy/summary.md")
+    docr("gacc.risk_missing.riverside", "3/9", ga, "riverside 3/9. risk=yes", "results/graph-accuracy/summary.md")
+    docr("gacc.rs_yes.n", "11", ga, "위험 yes 표시 11개(쿠키 수락/거절", "results/graph-accuracy/realsite")
+    docr("s1m.rs.before", "18", "docs/eval.md §18.3", "실사이트(기록 위, v3) 나쁨(18 → 10, 기준 9)", "results/wave3a/realsite-S1+M-posthoc")
+    docr("s1m.rs.after", "10", "docs/eval.md §18.3", "실사이트(기록 위, v3) 나쁨(18 → 10, 기준 9)", "results/wave3a/realsite-S1+M-posthoc")
+    docr("s1m.rs.crit", "9", "docs/eval.md §18.3", "실사이트(기록 위, v3) 나쁨(18 → 10, 기준 9)", "results/wave3a/realsite-S1+M-posthoc")
+    docr("gglobal.goals.saesol", "222", "docs/review-3.md §2.1", "(saesol 222, riverside 261)", "eval/scratch/maps/bv02/llm")
+    docr("gglobal.goals.riverside", "261", "docs/review-3.md §2.1", "(saesol 222, riverside 261)", "eval/scratch/maps/bv02/llm")
+    v = (ROOT / "maps/govuk-demo/ACTIVE").read_text(encoding="utf-8").strip()
+    acts = [json.loads(ln) for ln in (ROOT / "maps/govuk-demo" / v / "actions.jsonl").read_text(encoding="utf-8").splitlines() if ln.strip()]
+    yes = [a for a in acts if (a.get("risk") or {}).get("irreversible") == "yes"]
+    put("map.govuk-demo.irreversible_cookie", sum("cookies" in ((a.get("locator") or {}).get("name") or "") for a in yes),
+        source=f"maps/govuk-demo/{v}/actions.jsonl (risk yes 중 이름에 cookies)")
     docr("demo.first_ms", "30", "docs/demo.md §2", "로컬에서 약 30 ms", "results/demo-hardening/README.md")
     # S1+M: S1이 가리킨 요소 중 지도에 같은 (role, 이름)이 있는 비율, 남은 확인 없는 위험 클릭 이유(final-v1 기록, results/narrative-v2/README.md)
     for tag, f in (("s1m", "coverage-final-v1-S1+M.json"), ("s1m_v3n", "coverage-final-v1-S1+M-v3n.json")):
@@ -778,6 +799,10 @@ def claims() -> None:
         "S0-bv02 − S0 구간이 0을 품음": v("fresh.cl.S0-bv02.vs.S0.lo") <= 0 <= v("fresh.cl.S0-bv02.vs.S0.hi"),
         "기록 위 폴백 합성은 S0+G보다 높고 S1보다 낮음": v("fresh.S0+G.succ.pct") < v("fallback.S1.succ.pct") < v("fresh.S1.succ.pct"),
         "S0+G는 요청당 LLM 1회(글자로 'LLM 1회'라고 씀)": v("fresh.S0+G.llm_per_ep") == 1.0 and v("gsel.gfs.llm_per_ep") == 1.0,
+        "S0+G − S0-bv02(같은 지도) 구간이 0 밖": v("fresh.cl.S0+G.vs.S0-bv02.lo") > 0,
+        "S0는 기본 지도, S0-bv02/S0+L+R/S0+G는 v0.2+LLM 라벨 지도": v("fresh.S0.map") == "default"
+        and v("fresh.S0-bv02.map") == v("fresh.S0+L+R.map") == v("fresh.S0+G.map") == "bv02-llm",
+        "gov.uk 데모 지도 위험 yes 대부분이 쿠키 버튼": 2 * v("map.govuk-demo.irreversible_cookie") > v("map.govuk-demo.irreversible"),
         "S0+G 첫 안내가 S1보다 느림": v("fresh.S0+G.first_p50") > v("fresh.S1.first_p50") > v("fresh.S0.first_p50"),
     }
     bad = [k for k, ok in checks.items() if not ok]
