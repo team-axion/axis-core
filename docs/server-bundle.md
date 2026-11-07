@@ -46,10 +46,11 @@ python -m axis.bundle serve            (= docker compose up)
 - 작업자는 하나(한 번에 run 하나). 같은 사이트가 큐/실행 중이면 또 안 넣는다. 자식 명령은 `python -m axis.pipeline run --site S --url <검사한 url> --out <maps>`. URL을 검사한 값으로 고정해서 넘긴다(검사와 실행 사이에 파일이 바뀌어도 그 URL).
 - **겹침 방지(프로세스 사이 잠금, `axis/pipeline/lock.py`)**: `run`이 `maps/<site>/pipeline/run.lock`을 `flock(LOCK_EX|LOCK_NB)`로 잡는다. 이미 잡혀 있으면 아무것도 안 하고 **exit 4**(새 종료 코드, 겹칠 때만 나옴). 커널이 프로세스가 죽으면(kill -9 포함) 잠금을 풀어서 "죽은 잠금이 영원히 남는" 일이 없다. 파일 안에 잡은 쪽 `{pid, host, started_at, what}`을 남기고 정상 해제 때 비운다 → 다음에 잡는 쪽이 내용이 남아 있는 것을 보면 앞 프로세스가 놓지 않고 죽었다고 알린다(stale 처리, 로그 한 줄). [측정] `test_server_bundle lock`: 자식이 잡은 상태에서 Locked(pid 일치), kill -9 뒤 바로 잡힘 + stale에 그 pid, CLI run은 잠겨 있으면 4, staging/runs.jsonl 안 생김.
   - ACTIVE 쓰기용 `.pipeline.lock`(기존)과 따로다. publish/rollback은 run 중에도 되고, run은 게시 직전 ACTIVE가 바뀌었으면 candidate로 남기는 기존 규칙 그대로.
+  - 스케줄러가 큐에 넣기 전 잠금 확인은 진짜 `flock`을 잠깐 잡아 본다(파일 내용만 보면 다른 호스트=옛 컨테이너의 죽은 기록에 영원히 막힘, 리뷰 M2). `run`은 SIGTERM을 받으면 `finally`로 잠금 내용을 비우고 143으로 끝난다.
   - 오래 멈춘 run은 잠금 문제가 아니라 시간 문제라서 스케줄러가 시간 상한(`AXIS_MAX_RUN_S`, 기본 3600초)에서 자식 프로세스 묶음을 SIGKILL 한다(빌더·브라우저까지, `start_new_session` + `killpg`). [측정] 1초 상한 → 1.3초에 `timeout_killed`.
 - **허용 목록 + 외부 수집 규칙(`check_site`)**: 사이트는 지도 루트의 `pipeline.json`에 있는 것만, URL은 그 파일 값만(요청으로 URL을 받는 길이 없음).
   - 출처가 loopback(127.0.0.0/8, ::1, localhost) = 로컬 픽스처 → 기본 허용. `--safe-forms`도 여기서만(빌더도 loopback이 아니면 거절).
-  - 그 밖의 출처는 `AXIS_ALLOW_ORIGINS`에 정확히 적었을 때만, 그리고 전부 지킬 때만: `builder_args --delay-ms ≥ 1000`, `gate.replay.delay_ms ≥ 1000`, `--max-page-loads ≤ AXIS_GUARD_CAP(150)`, `--ignore-robots`/`--safe-forms`/`--explore-search`(폼 채우기)/`--headed` 없음(argparse 줄임말 `--ignore`도 막음), `--account-role` 없음 또는 anon, siteguard 장부에 정지(429/403/captcha) 기록 없음.
+  - 그 밖의 출처는 `AXIS_ALLOW_ORIGINS`에 정확히 적었을 때만, 그리고 전부 지킬 때만: `--delay-ms ≥ 1000`, `gate.replay.delay_ms ≥ 1000`, `--max-page-loads ≤ AXIS_GUARD_CAP(150)`, robots 무시 안 함, `--safe-forms`·`--explore-search`(폼 채우기) 안 켬, headless, `--account-role anon`, siteguard 장부에 정지(429/403/captcha) 기록 없음. `builder_args`는 **빌더 자신의 argparse(`axis.build.cli.parser()`)로 해석한 값**으로 본다 — 줄임말(`--delay 0`, `--ig`, `--sa`, `--account admin`)과 "마지막 값이 이김"이 빌더와 똑같이 해석되고, 해석이 안 되면(모르는 옵션, 모호한 줄임말) 거부(독립 리뷰 M1).
   - 실사이트 작업은 `AXIS_SITE_GUARD`(live, 이 작업 장부 `pipeline/guard/ledger-sched-<시각>.jsonl`, 상한, 1초 간격, robots)를 켜고 돈다. 빌더와 replay 게이트가 같은 장부를 센다. 한 번 정지되면 사람이 장부를 치울 때까지 다시 안 돈다.
   - `pipeline.json`의 `schedule.command`(임의 셸 명령)는 쓰지 않는다. 자식 환경에서 관리 토큰/세션 키 변수는 뺀다.
   - [측정] `test_server_bundle sched`: 12가지 설정 중 loopback과 규칙을 다 지킨 실사이트(허용 목록에 있을 때)만 통과, 이유 문장 확인.
@@ -62,14 +63,14 @@ python -m axis.bundle serve            (= docker compose up)
 - **세션 고정**: `/session`이 그 순간의 SiteMap을 잡아 세션(`Guide.sm`)에 넣는다. 그 뒤 `/session/check·choose·state`, `/verify`, `/telemetry/drift`는 전부 `g.sm`을 쓴다. 그래서 안내 중에 ACTIVE가 바뀌어도 그 세션은 끝까지 옛 버전(경로·locator·where가 같은 지도)이고, drift 이벤트와 sessions 행의 version_id는 그 세션이 실제로 쓴 버전이다. 새 세션은 새 ACTIVE.
 - **옛 버전 메모리**: 따로 refcount 표를 두지 않았다. 옛 SiteMap은 그 버전에 고정된 세션 객체가 참조하는 동안만 살아 있고, 세션이 끝나거나(`/session/end`) 유휴 만료(30분, 정리 스레드가 1분마다 `sessions.gc()`)되면 파이썬이 치운다. = "세션이 끝나거나 TTL까지". 관리 화면 `pinned_sessions`가 버전별 고정 세션 수를 보인다.
 - **rollback**도 ACTIVE 파일이 바뀌는 것이라 같은 길이다. 
-- **깨진 새 버전**(지운 디렉터리, 검증 안 되는 파일)은 적재 실패 → 옛 지도 유지, `/readyz`의 `map_errors`에 이유, 다음 주기에 다시 시도. ACTIVE가 사라져도 마지막 지도 유지.
+- **깨진 새 버전**(지운 디렉터리, 검증 안 되는 파일)은 적재 실패 → 옛 지도 유지, 공개 `/readyz`의 `map_errors`에는 사이트 이름만(이유·경로는 `/admin/sites`), ACTIVE 파일이 다시 바뀔 때까지 다시 안 읽음. ACTIVE가 사라져도 마지막 지도 유지. 시작할 때 없는 지도 루트는 오류(경로 오타로 지도 0개 서버가 뜨지 않게).
 - 재시작 뒤(§5 세션 저장소) 세션은 저장한 version_id로 그 버전을 디스크에서 읽어 되살린다(버전 디렉터리는 불변, `LiveMaps.version`).
 - [측정] `test_server_bundle hotswap`: 세션 A(rev3) 안내 중 → publish(d00a70) → 0.22초 뒤 서버가 새 버전(주기 0.2초) → 새 세션 B = d00a70, A는 `/session/state`·`/session/check`(stay)가 rev3로 계속, drift 행 A=rev3·B=d00a70, rollback 뒤 세션 C = rev3, B는 d00a70 그대로, B 끝나면 d00a70 고정 0개, 깨진 ACTIVE에 옛 지도 유지 + readyz 오류 표시 후 복구. 지도 한 벌 다시 읽기 6-33 ms(사이트 7곳, mini-admin 6 ms, datago 33 ms).
 - 이 변경은 `python -m axis.serve`(기존 데모/평가 서버)에도 들어갔다: ACTIVE를 바꾸면 재시작 없이 바뀐다(`docs/pipeline.md` §12-8 해소). 평가 하네스는 실행 중에 ACTIVE를 안 바꾼다.
 
 ## 4. 관리 API (`axis/bundle/admin.py`, 기본 꺼짐)
 
-켜기: `AXIS_ADMIN=1` + `AXIS_ADMIN_TOKEN_FILE`(도커 secret) 또는 `AXIS_ADMIN_TOKEN`(32글자 이상, 짧으면 시작 안 함). 리스너는 공개 포트와 따로 `AXIS_ADMIN_BIND`(기본 `127.0.0.1:8766`).
+켜기: `AXIS_ADMIN=1` + `AXIS_ADMIN_TOKEN_FILE`(도커 secret) 또는 `AXIS_ADMIN_TOKEN`(32글자 이상, 짧으면 시작 안 함). 리스너는 공개 포트와 따로 `AXIS_ADMIN_BIND`(기본 `127.0.0.1:8766`). loopback이 아닌 주소에 묶으려면 `AXIS_ADMIN_BIND_ANY=1`이 따로 있어야 시작한다(compose는 컨테이너 안 0.0.0.0이라 이걸 켜고, 호스트 쪽 공개는 `127.0.0.1:8766`만. 같은 compose 네트워크의 다른 컨테이너는 닿으므로 이 compose에 다른 서비스를 넣지 않는다, 리뷰 M3).
 
 | 경로 | 하는 일 |
 |---|---|
@@ -142,10 +143,10 @@ legacy API(`/plan` 등)는 번들에서 켤 수 없다.
 
 ## 8. 배포 검사 (`scripts/check_release.py`, `scripts/pack_extension.py`, `axis/bundle/release.py`)
 
-- 확장: `config.js`의 설정에 `test` 칸이 (주석 밖에) 있으면 실패 — `test: true`(위젯 shadow root 열림, 자동 테스트 전용), `'test': …`, `"test": !0`, 코드로 `.test = …`/`['test'] = …`, `test: false`까지 전부. loopback이 아닌 서버 주소는 https만. manifest: `host_permissions`는 그 서버만(와일드카드 호스트, `<all_urls>` 금지), `permissions ⊆ {storage, activeTab}`, `externally_connectable` 없음, `all_frames: false`. 위젯/관측기 사본 동기화.
+- 확장: `config.js`에 (주석 밖) `test` 낱말이 있으면 실패 — `test: true`(위젯 shadow root 열림, 자동 테스트 전용), `'test': …`, `"test": !0`, `.test = …`, `test: false`까지 전부. 이름을 숨기는 길(`\u`/`\x` 이스케이프, `defineProperty`, `Reflect`, `Object.assign`, `eval`, `'te' + 'st'` 같은 계산된 이름)도 금지(리뷰 L1). 그리고 `pack_extension.py`는 zip 안의 `cs.js`에서 `test: c.test === true`를 `test: false`로 고정한다 = 설정과 상관없이 배포본은 테스트 훅이 꺼짐. loopback이 아닌 서버 주소는 https만. manifest: `host_permissions`는 그 서버만(와일드카드 호스트, `<all_urls>` 금지), `permissions ⊆ {storage, activeTab}`, `externally_connectable` 없음, `all_frames: false`. 위젯/관측기 사본 동기화.
 - `pack_extension.py`는 이 검사를 통과할 때만 `dist/axis-extension-<버전>.zip`을 만든다 = test 플래그가 든 확장은 이 길로 못 나간다. 자동 테스트는 예전처럼 임시 사본에 `test: true`를 넣는다(`tests/test_demo_e2e.ext_copy`, 레포 파일은 안 바뀜).
 - 비밀: git이 추적하는 `*.key`, `*.pem`, `.env`, `secrets/`, `session.key`, `admin_token` 없음, Dockerfile/compose에 `AXIS_ADMIN_TOKEN=값`·`AXIS_SESSION_KEY=값` 없음(`${…}`만), `.dockerignore`가 `.env, *.key, secrets, axis.db, .bundle-data, .venv`를 뺌.
-- [측정] `python -m tests.test_release_config` 7/7: 지금 레포 OK + zip(11파일), test 켠 사본 7가지 모양 전부 실패 + zip 안 만듦, manifest 넓히기 7가지 실패, http 서버 실패/https 통과, 비밀 5가지 실패, 번들 기본값(관리·스케줄러·LLM 꺼짐, 127.0.0.1)과 위험한 설정 6가지 거부.
+- [측정] `python -m tests.test_release_config` 7/7: 지금 레포 OK + zip(11파일), test 켠 사본 6가지 모양(테스트 도우미 줄, 따옴표 키, `!0`, `.test =`, `['test'] =`, `test: false`) 전부 실패 + zip 안 만듦, 주석 속 `test: true`는 통과, manifest 넓히기 7가지 실패, http 서버 실패/https 통과, 비밀 5가지 실패, 번들 기본값(관리·스케줄러·LLM 꺼짐, 127.0.0.1)과 위험한 설정 6가지 거부.
 
 ## 9. deploy: 무엇이 어디서 도나, 띄우는 법
 
@@ -173,6 +174,7 @@ python scripts/smoke_deploy.py --url http://127.0.0.1:8765 --admin-url http://12
 - 이미지: `python:3.12-slim` + `requirements-bundle.txt`(requirements.txt의 부분집합, fastembed 뺌) + 코드(허용 목록 `.dockerignore`: axis/, schema/models.py, observer/{observer.js,stability.py}, widget/, demo/, tests/fixtures/, maps/, eval 데모 지도 3곳). 비root(uid 10001), `HEALTHCHECK /healthz`, `ENTRYPOINT python -m axis.bundle`, `/data` 볼륨.
 - compose: 포트 전부 호스트 127.0.0.1에만(8765, 8766, 8000-8003), 컨테이너 안은 0.0.0.0. 읽기 전용 루트 + tmpfs /tmp, `cap_drop: ALL`, `no-new-privileges`, `init`, `shm_size 256mb`(chromium). 관리 토큰은 compose secret 파일(`/run/secrets/axis_admin_token`, git·이미지 밖). 세션 키는 처음 시작할 때 볼륨에 생김.
 - 첫 시작: `/data/maps`가 없으면 이미지의 `maps/`를 복사한다. 그 뒤 지도는 볼륨에 산다(이미지를 새로 만들어도 덮어쓰지 않음 — 레포의 새 지도를 넣으려면 §9.4 복원처럼 넣거나 볼륨을 새로).
+- 리눅스 호스트: compose secret 파일은 호스트 소유자·권한 그대로 바인드된다. 컨테이너 사용자(uid 10001)가 읽게 `sudo chown 10001 secrets/admin_token`(0600 유지)로 둔다(못 읽으면 `시작 안 함: … Permission denied`로 끝남). 도커 데스크톱(맥)은 그대로 됨 [추론: 리뷰 지적, 리눅스에서 안 해 봄].
 - 잠금은 flock이라 같은 커널 안에서만 확실하다. 파이프라인 명령은 컨테이너 안에서: `docker compose exec axis python -m axis.pipeline status` (호스트에서 볼륨 경로에 직접 돌리지 말 것).
 
 ### 9.3 작은 클라우드 VM / 학교 서버
@@ -226,4 +228,5 @@ python scripts/smoke_deploy.py --url http://127.0.0.1:8765 --admin-url http://12
 - 속도 제한 기본값(20/s, 버킷 100)과 관리 리스너(2/s, 버킷 10), 인증 실패 5번/60초는 감으로 정한 값이다. 학교 NAT 뒤 여러 사람이 한 IP면 20/s가 빡빡할 수 있다.
 - `/telemetry/drift`의 세션당 중복/개수 표는 메모리에만 있다(재시작하면 비워짐, 세션은 되살아남) → 재시작을 넘긴 세션은 drift를 50개 더 보낼 수 있다[판단: 영향 작음].
 - 세션 저장소에는 살아 있는 동안 요청문과 고른 행 이름이 평문으로 있다(0600 파일, 끝/만료면 지움). 암호화는 안 했다.
+- **독립 보안 리뷰**(security-reviewer 1회, 2026-11-08): Critical/High 0, Medium 3, Low 6. 전부 고쳤고(위 각 절, `docs/security.md` §11) 회귀 테스트를 더했다(`test_server_bundle sched`: 줄임말 8가지 거부·다른 호스트 죽은 잠금, `restore`: 끝난 세션 안 되살아남, `missing_root`, `test_release_config`: 이름 숨기기 4가지·zip cs.js·관리 bind). 남긴 것: 의존성 버전 고정·취약점 감사(`pip-audit`는 네트워크 필요, `requirements-bundle.txt`는 기존 requirements.txt처럼 `>=`), 리눅스 compose secret 파일 권한(아래 9.2).
 - 확인할 것: (1) 번들 기본 `store_text=0`과 `python -m axis.serve` 기본 True를 다르게 둔 것, (2) 공개 배포 시 데모 사이트를 끄는 것(`AXIS_DEMO_SITES=0`)을 기본 권장으로 둘지, (3) exit 4(겹친 run) 새 종료 코드를 cron 감시가 실패로 볼지.
