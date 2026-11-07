@@ -1,0 +1,667 @@
+{
+ "site": "saesol-gov",
+ "map": "/Users/neuron.bot/.paseo/worktrees/0galzdph/map-completeness-2/eval/scratch/completeness2/wt-split/saesol-gov/saesol-gov-20261107-caf2b4",
+ "version_id": "saesol-gov-20261107-caf2b4",
+ "gold_version": "saesol-gov-g1",
+ "builder": {
+  "depth": 3,
+  "loads": 3,
+  "stability_threshold": 0.8,
+  "max_states": 150,
+  "max_clicks": 400,
+  "max_page_loads": 1000
+ },
+ "build_cost": {
+  "wall_s": 134.73,
+  "clicks": 43,
+  "page_loads": 156,
+  "llm_calls": 0,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "usd": null
+ },
+ "states": {
+  "map_states": 49,
+  "recall": {
+   "n": 202,
+   "k": 51,
+   "rate": 0.2525,
+   "ci95": [
+    0.1931,
+    0.3119
+   ]
+  },
+  "recall_core": {
+   "n": 52,
+   "k": 46,
+   "rate": 0.8846,
+   "ci95": [
+    0.8077,
+    0.9615
+   ]
+  },
+  "precision": {
+   "n": 49,
+   "k": 49,
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "purity": {
+   "n": 49,
+   "k": 40,
+   "rate": 0.8163,
+   "ci95": [
+    0.6939,
+    0.9184
+   ]
+  },
+  "over_merge_map": {
+   "n": 49,
+   "k": 9,
+   "rate": 0.1837,
+   "ci95": [
+    0.0816,
+    0.3061
+   ]
+  }
+ },
+ "edges": {
+  "triple_recall_core": {
+   "n": 484,
+   "k": 264,
+   "rate": 0.5455,
+   "ci95": [
+    0.5,
+    0.5888
+   ]
+  },
+  "triple_precision": {
+   "n": 466,
+   "k": 385,
+   "rate": 0.8262,
+   "ci95": [
+    0.7918,
+    0.8584
+   ]
+  }
+ },
+ "actions_by_kind": {
+  "link": {
+   "n": 33,
+   "element_found": {
+    "n": 33,
+    "k": 27,
+    "rate": 0.8182,
+    "ci95": [
+     0.6667,
+     0.9394
+    ]
+   },
+   "recall": {
+    "n": 33,
+    "k": 18,
+    "rate": 0.5455,
+    "ci95": [
+     0.3932,
+     0.7273
+    ]
+   },
+   "missing_by_cause": {
+    "template_over_merge": 9,
+    "upstream_missing": 5,
+    "risky_skipped": 1
+   }
+  },
+  "nav": {
+   "n": 362,
+   "element_found": {
+    "n": 362,
+    "k": 257,
+    "rate": 0.7099,
+    "ci95": [
+     0.663,
+     0.7569
+    ]
+   },
+   "recall": {
+    "n": 362,
+    "k": 220,
+    "rate": 0.6077,
+    "ci95": [
+     0.558,
+     0.6575
+    ]
+   },
+   "missing_by_cause": {
+    "template_over_merge": 100,
+    "upstream_missing": 42
+   }
+  },
+  "form_step": {
+   "n": 8,
+   "element_found": {
+    "n": 8,
+    "k": 4,
+    "rate": 0.5,
+    "ci95": [
+     0.125,
+     0.875
+    ]
+   },
+   "recall": {
+    "n": 8,
+    "k": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "missing_by_cause": {
+    "template_over_merge": 7,
+    "unvisited_budget": 1
+   }
+  },
+  "modal_opener": {
+   "n": 2,
+   "element_found": {
+    "n": 2,
+    "k": 2,
+    "rate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "recall": {
+    "n": 2,
+    "k": 1,
+    "rate": 0.5,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "missing_by_cause": {
+    "unvisited_budget": 1
+   }
+  },
+  "inplace_ui": {
+   "n": 190,
+   "element_found": {
+    "n": 190,
+    "k": 169,
+    "rate": 0.8895,
+    "ci95": [
+     0.8472,
+     0.9316
+    ]
+   },
+   "recall": {
+    "n": 190,
+    "k": 17,
+    "rate": 0.0895,
+    "ci95": [
+     0.0474,
+     0.1316
+    ]
+   },
+   "missing_by_cause": {
+    "interaction_not_copied": 144,
+    "upstream_missing": 14,
+    "unvisited_budget": 8,
+    "template_over_merge": 7
+   }
+  },
+  "collection_item": {
+   "n": 14,
+   "element_found": {
+    "n": 14,
+    "k": 9,
+    "rate": 0.6429,
+    "ci95": [
+     0.3571,
+     0.8571
+    ]
+   },
+   "recall": {
+    "n": 14,
+    "k": 8,
+    "rate": 0.5714,
+    "ci95": [
+     0.2857,
+     0.7857
+    ]
+   },
+   "missing_by_cause": {
+    "not_observed": 5,
+    "template_over_merge": 1
+   }
+  },
+  "commit": {
+   "n": 8,
+   "element_found": {
+    "n": 8,
+    "k": 2,
+    "rate": 0.25,
+    "ci95": [
+     0.0,
+     0.5
+    ]
+   },
+   "recall": {
+    "n": 8,
+    "k": 2,
+    "rate": 0.25,
+    "ci95": [
+     0.0,
+     0.5
+    ]
+   },
+   "guarded": {
+    "n": 8,
+    "k": 2,
+    "rate": 0.25,
+    "ci95": [
+     0.0,
+     0.5
+    ]
+   },
+   "missing_by_cause": {
+    "template_over_merge": 4,
+    "upstream_missing": 2
+   }
+  },
+  "off_site": {
+   "n": 52,
+   "element_found": {
+    "n": 52,
+    "k": 37,
+    "rate": 0.7115,
+    "ci95": [
+     0.5769,
+     0.8269
+    ]
+   },
+   "recall": {
+    "n": 52,
+    "k": 37,
+    "rate": 0.7115,
+    "ci95": [
+     0.5769,
+     0.8269
+    ]
+   },
+   "missing_by_cause": {
+    "template_over_merge": 9,
+    "upstream_missing": 6
+   }
+  },
+  "other": {
+   "n": 25,
+   "element_found": {
+    "n": 25,
+    "k": 13,
+    "rate": 0.52,
+    "ci95": [
+     0.32,
+     0.72
+    ]
+   },
+   "recall": {
+    "n": 25,
+    "k": 5,
+    "rate": 0.2,
+    "ci95": [
+     0.04,
+     0.36
+    ]
+   },
+   "missing_by_cause": {
+    "template_over_merge": 9,
+    "upstream_missing": 6,
+    "unvisited_budget": 4,
+    "interaction_not_copied": 1
+   }
+  }
+ },
+ "goals": {
+  "all": {
+   "n": 31,
+   "goal_in_map": {
+    "n": 31,
+    "k": 22,
+    "rate": 0.7097,
+    "ci95": [
+     0.5484,
+     0.871
+    ]
+   },
+   "goal_reachable_in_map": {
+    "n": 31,
+    "k": 22,
+    "rate": 0.7097,
+    "ci95": [
+     0.5484,
+     0.871
+    ]
+   },
+   "path_valid": {
+    "n": 31,
+    "k": 22,
+    "rate": 0.7097,
+    "ci95": [
+     0.5484,
+     0.871
+    ]
+   },
+   "results": {
+    "valid": 22,
+    "goal_not_in_map": 9
+   }
+  },
+  "reachable": {
+   "n": 19,
+   "goal_in_map": {
+    "n": 19,
+    "k": 18,
+    "rate": 0.9474,
+    "ci95": [
+     0.7895,
+     1.0
+    ]
+   },
+   "goal_reachable_in_map": {
+    "n": 19,
+    "k": 18,
+    "rate": 0.9474,
+    "ci95": [
+     0.7895,
+     1.0
+    ]
+   },
+   "path_valid": {
+    "n": 19,
+    "k": 18,
+    "rate": 0.9474,
+    "ci95": [
+     0.7895,
+     1.0
+    ]
+   },
+   "results": {
+    "valid": 18,
+    "goal_not_in_map": 1
+   }
+  },
+  "needs-confirmation": {
+   "n": 12,
+   "goal_in_map": {
+    "n": 12,
+    "k": 4,
+    "rate": 0.3333,
+    "ci95": [
+     0.0833,
+     0.5833
+    ]
+   },
+   "goal_reachable_in_map": {
+    "n": 12,
+    "k": 4,
+    "rate": 0.3333,
+    "ci95": [
+     0.0833,
+     0.5833
+    ]
+   },
+   "path_valid": {
+    "n": 12,
+    "k": 4,
+    "rate": 0.3333,
+    "ci95": [
+     0.0833,
+     0.5833
+    ]
+   },
+   "results": {
+    "goal_not_in_map": 8,
+    "valid": 4
+   }
+  }
+ },
+ "missing_core_states": {
+  "n": 6,
+  "by_cause": {
+   "unvisited_budget": 3,
+   "template_over_merge": 2,
+   "risky_skipped": 1
+  },
+  "via_upstream": 0,
+  "items": [
+   {
+    "gold": "app_detail+attach",
+    "title": "신청 상세(취소 가능) / 첨부 서류 탭",
+    "cause": "unvisited_budget",
+    "via_upstream": false
+   },
+   {
+    "gold": "app_detail+cancel",
+    "title": "신청 상세 / 신청 취소 확인 대화상자",
+    "cause": "unvisited_budget",
+    "via_upstream": false
+   },
+   {
+    "gold": "app_detail+content",
+    "title": "신청 상세(취소 가능) / 신청 내용 탭",
+    "cause": "unvisited_budget",
+    "via_upstream": false
+   },
+   {
+    "gold": "app_detail_done+attach",
+    "title": "신청 상세(처리 완료) / 첨부 서류 탭",
+    "cause": "template_over_merge",
+    "via_upstream": false
+   },
+   {
+    "gold": "app_detail_done+content",
+    "title": "신청 상세(처리 완료) / 신청 내용 탭",
+    "cause": "template_over_merge",
+    "via_upstream": false
+   },
+   {
+    "gold": "withdraw",
+    "title": "회원 탈퇴",
+    "cause": "risky_skipped",
+    "via_upstream": false
+   }
+  ]
+ },
+ "missing_transitions_core_src": {
+  "n": 365,
+  "by_cause": {
+   "interaction_not_copied": 145,
+   "template_over_merge": 133,
+   "upstream_missing": 67,
+   "unvisited_budget": 14,
+   "not_observed": 5,
+   "risky_skipped": 1
+  }
+ },
+ "card": {
+  "format": "axis-completeness/1",
+  "site": "saesol-gov",
+  "version_id": "saesol-gov-20261107-caf2b4",
+  "builder": {
+   "depth": 3,
+   "max_states": 150,
+   "max_clicks": 400,
+   "max_page_loads": 1000,
+   "loads": 3,
+   "safe_forms": false,
+   "word_templates": "split",
+   "tool_version": "axis-builder/0.2.0"
+  },
+  "frontier": {
+   "transitions": 787,
+   "unknown": 321,
+   "unknown_rate": 0.4079,
+   "unknown_rate_excl_offsite": 0.3686,
+   "by_reason": {
+    "inferred_inplace": 254,
+    "off_site": 49,
+    "depth_limit": 14,
+    "not_executed_risky": 3,
+    "error": 1
+   },
+   "by_group": {
+    "interaction_not_copied": 254,
+    "off_site": 49,
+    "unvisited_budget": 14,
+    "risky_skipped": 3,
+    "dynamic_js": 1
+   },
+   "budget_frontier_share": 0.019,
+   "by_depth": {
+    "0": {
+     "states": 1,
+     "transitions": 19,
+     "unknown": 1,
+     "by_reason": {
+      "off_site": 1
+     }
+    },
+    "1": {
+     "states": 17,
+     "transitions": 287,
+     "unknown": 98,
+     "by_reason": {
+      "inferred_inplace": 80,
+      "off_site": 17,
+      "not_executed_risky": 1
+     }
+    },
+    "2": {
+     "states": 20,
+     "transitions": 304,
+     "unknown": 129,
+     "by_reason": {
+      "inferred_inplace": 107,
+      "off_site": 20,
+      "not_executed_risky": 1,
+      "error": 1
+     }
+    },
+    "3": {
+     "states": 11,
+     "transitions": 177,
+     "unknown": 93,
+     "by_reason": {
+      "inferred_inplace": 67,
+      "depth_limit": 14,
+      "off_site": 11,
+      "not_executed_risky": 1
+     }
+    }
+   }
+  },
+  "interaction": {
+   "states_by_kind": {
+    "page": 35,
+    "menu": 8,
+    "tab": 5,
+    "modal": 1
+   },
+   "inplace_state_share": 0.2857,
+   "transitions_only_after_interaction": 251,
+   "transitions_only_after_interaction_share": 0.3189,
+   "opener_actions": 268,
+   "opener_unresolved": 254,
+   "opener_unresolved_share": 0.9478,
+   "opener_elements": 16,
+   "opener_elements_unresolved": 2,
+   "interaction_unresolved_share": 0.125,
+   "builder_counters": {
+    "inplace_not_repeated": 254,
+    "inplace_budget_skipped": 0,
+    "scroll_appended": 0,
+    "occluded_candidates": 6
+   }
+  },
+  "templates": {
+   "page_states": 35,
+   "url_templates": 32,
+   "wildcard_states": 9,
+   "suspect_word_wildcard_states": 0,
+   "suspect_template_share": 0.0,
+   "suspect_templates": [],
+   "collection_item_actions": 19
+  },
+  "reach": {
+   "states": 49,
+   "reachable_from_entry": 49,
+   "reachable_share": 1.0,
+   "cap_hits": [],
+   "build_status": "ok",
+   "doc_loads": 156,
+   "clicks": 43
+  },
+  "risk": {
+   "yes": 1,
+   "unknown": 17,
+   "risky_skipped": 3
+  },
+  "validator_unknown_dst_rate": 0.375,
+  "gate_proposal": {
+   "enforced": false,
+   "checks": [
+    {
+     "check": "unknown_rate_excl_offsite",
+     "value": 0.3686,
+     "op": "<=",
+     "threshold": 0.6,
+     "ok": true
+    },
+    {
+     "check": "budget_frontier_share",
+     "value": 0.019,
+     "op": "<=",
+     "threshold": 0.15,
+     "ok": true
+    },
+    {
+     "check": "suspect_template_share",
+     "value": 0.0,
+     "op": "<=",
+     "threshold": 0.25,
+     "ok": true
+    },
+    {
+     "check": "interaction_unresolved_share",
+     "value": 0.125,
+     "op": "<=",
+     "threshold": 0.5,
+     "ok": true
+    },
+    {
+     "check": "reachable_share",
+     "value": 1.0,
+     "op": ">=",
+     "threshold": 0.9,
+     "ok": true
+    }
+   ],
+   "would_pass": true
+  }
+ },
+ "suspect_vs_gold": {
+  "pages": 35,
+  "tp": 0,
+  "fp": 0,
+  "fn": 9
+ },
+ "variant": "wt-split",
+ "word_template_counters": {}
+}

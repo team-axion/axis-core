@@ -1,0 +1,545 @@
+{
+ "site": "shop-site",
+ "map": "/Users/neuron.bot/.paseo/worktrees/0galzdph/map-completeness-2/eval/scratch/completeness2/base/shop-site/shop-site-20261107-541861",
+ "version_id": "shop-site-20261107-541861",
+ "gold_version": "shop-site-g1",
+ "builder": {
+  "depth": 2,
+  "loads": 3,
+  "stability_threshold": 0.8,
+  "max_states": 150,
+  "max_clicks": 400,
+  "max_page_loads": 1000
+ },
+ "build_cost": {
+  "wall_s": 34.44,
+  "clicks": 9,
+  "page_loads": 47,
+  "llm_calls": 0,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "usd": null
+ },
+ "states": {
+  "map_states": 9,
+  "recall": {
+   "n": 14,
+   "k": 12,
+   "rate": 0.8571,
+   "ci95": [
+    0.6429,
+    1.0
+   ]
+  },
+  "recall_core": {
+   "n": 14,
+   "k": 12,
+   "rate": 0.8571,
+   "ci95": [
+    0.6429,
+    1.0
+   ]
+  },
+  "precision": {
+   "n": 9,
+   "k": 9,
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "purity": {
+   "n": 9,
+   "k": 7,
+   "rate": 0.7778,
+   "ci95": [
+    0.5556,
+    1.0
+   ]
+  },
+  "over_merge_map": {
+   "n": 9,
+   "k": 2,
+   "rate": 0.2222,
+   "ci95": [
+    0.0,
+    0.4444
+   ]
+  }
+ },
+ "edges": {
+  "triple_recall_core": {
+   "n": 155,
+   "k": 46,
+   "rate": 0.2968,
+   "ci95": [
+    0.2194,
+    0.3742
+   ]
+  },
+  "triple_precision": {
+   "n": 78,
+   "k": 52,
+   "rate": 0.6667,
+   "ci95": [
+    0.5641,
+    0.7692
+   ]
+  }
+ },
+ "actions_by_kind": {
+  "link": {
+   "n": 5,
+   "element_found": {
+    "n": 5,
+    "k": 2,
+    "rate": 0.4,
+    "ci95": [
+     0.0,
+     0.8
+    ]
+   },
+   "recall": {
+    "n": 5,
+    "k": 1,
+    "rate": 0.2,
+    "ci95": [
+     0.0,
+     0.6
+    ]
+   },
+   "missing_by_cause": {
+    "template_over_merge": 3,
+    "upstream_missing": 1
+   }
+  },
+  "nav": {
+   "n": 142,
+   "element_found": {
+    "n": 142,
+    "k": 61,
+    "rate": 0.4296,
+    "ci95": [
+     0.3451,
+     0.5141
+    ]
+   },
+   "recall": {
+    "n": 142,
+    "k": 42,
+    "rate": 0.2958,
+    "ci95": [
+     0.2254,
+     0.3732
+    ]
+   },
+   "missing_by_cause": {
+    "template_over_merge": 60,
+    "upstream_missing": 20,
+    "not_observed": 20
+   }
+  },
+  "collection_item": {
+   "n": 4,
+   "element_found": {
+    "n": 4,
+    "k": 3,
+    "rate": 0.75,
+    "ci95": [
+     0.25,
+     1.0
+    ]
+   },
+   "recall": {
+    "n": 4,
+    "k": 2,
+    "rate": 0.5,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "missing_by_cause": {
+    "template_over_merge": 1,
+    "not_observed": 1
+   }
+  },
+  "commit": {
+   "n": 4,
+   "element_found": {
+    "n": 4,
+    "k": 1,
+    "rate": 0.25,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   },
+   "recall": {
+    "n": 4,
+    "k": 1,
+    "rate": 0.25,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   },
+   "guarded": {
+    "n": 4,
+    "k": 1,
+    "rate": 0.25,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   },
+   "missing_by_cause": {
+    "not_observed": 2,
+    "template_over_merge": 1
+   }
+  },
+  "off_site": {
+   "n": 14,
+   "element_found": {
+    "n": 14,
+    "k": 6,
+    "rate": 0.4286,
+    "ci95": [
+     0.1429,
+     0.7143
+    ]
+   },
+   "recall": {
+    "n": 14,
+    "k": 6,
+    "rate": 0.4286,
+    "ci95": [
+     0.1429,
+     0.7143
+    ]
+   },
+   "missing_by_cause": {
+    "template_over_merge": 4,
+    "upstream_missing": 2,
+    "not_observed": 2
+   }
+  },
+  "other": {
+   "n": 4,
+   "element_found": {
+    "n": 4,
+    "k": 1,
+    "rate": 0.25,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   },
+   "recall": {
+    "n": 4,
+    "k": 1,
+    "rate": 0.25,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   },
+   "missing_by_cause": {
+    "upstream_missing": 3
+   }
+  }
+ },
+ "goals": {
+  "all": {
+   "n": 12,
+   "goal_in_map": {
+    "n": 12,
+    "k": 12,
+    "rate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "goal_reachable_in_map": {
+    "n": 12,
+    "k": 12,
+    "rate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "path_valid": {
+    "n": 12,
+    "k": 9,
+    "rate": 0.75,
+    "ci95": [
+     0.5,
+     1.0
+    ]
+   },
+   "results": {
+    "valid": 9,
+    "invalid_route": 3
+   }
+  },
+  "reachable": {
+   "n": 11,
+   "goal_in_map": {
+    "n": 11,
+    "k": 11,
+    "rate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "goal_reachable_in_map": {
+    "n": 11,
+    "k": 11,
+    "rate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "path_valid": {
+    "n": 11,
+    "k": 8,
+    "rate": 0.7273,
+    "ci95": [
+     0.4545,
+     1.0
+    ]
+   },
+   "results": {
+    "valid": 8,
+    "invalid_route": 3
+   }
+  },
+  "needs-confirmation": {
+   "n": 1,
+   "goal_in_map": {
+    "n": 1,
+    "k": 1,
+    "rate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "goal_reachable_in_map": {
+    "n": 1,
+    "k": 1,
+    "rate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "path_valid": {
+    "n": 1,
+    "k": 1,
+    "rate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "results": {
+    "valid": 1
+   }
+  }
+ },
+ "missing_core_states": {
+  "n": 2,
+  "by_cause": {
+   "requires_state": 2
+  },
+  "via_upstream": 0,
+  "items": [
+   {
+    "gold": "cart",
+    "title": "Cart (빈 장바구니, UI에서 링크 없음)",
+    "cause": "requires_state",
+    "via_upstream": false
+   },
+   {
+    "gold": "product_cart",
+    "title": "상품 + 장바구니 대화상자(UI 링크 없음, URL로만)",
+    "cause": "requires_state",
+    "via_upstream": false
+   }
+  ]
+ },
+ "missing_transitions_core_src": {
+  "n": 109,
+  "by_cause": {
+   "template_over_merge": 64,
+   "upstream_missing": 24,
+   "not_observed": 21
+  }
+ },
+ "card": {
+  "format": "axis-completeness/1",
+  "site": "shop-site",
+  "version_id": "shop-site-20261107-541861",
+  "builder": {
+   "depth": 2,
+   "max_states": 150,
+   "max_clicks": 400,
+   "max_page_loads": 1000,
+   "loads": 3,
+   "safe_forms": false,
+   "word_templates": "merge",
+   "tool_version": "axis-builder/0.2.0"
+  },
+  "frontier": {
+   "transitions": 93,
+   "unknown": 15,
+   "unknown_rate": 0.1613,
+   "unknown_rate_excl_offsite": 0.093,
+   "by_reason": {
+    "off_site": 7,
+    "error": 7,
+    "depth_limit": 1
+   },
+   "by_group": {
+    "off_site": 7,
+    "dynamic_js": 7,
+    "unvisited_budget": 1
+   },
+   "budget_frontier_share": 0.0116,
+   "by_depth": {
+    "0": {
+     "states": 1,
+     "transitions": 13,
+     "unknown": 2,
+     "by_reason": {
+      "off_site": 1,
+      "error": 1
+     }
+    },
+    "1": {
+     "states": 6,
+     "transitions": 52,
+     "unknown": 8,
+     "by_reason": {
+      "off_site": 4,
+      "error": 4
+     }
+    },
+    "2": {
+     "states": 2,
+     "transitions": 28,
+     "unknown": 5,
+     "by_reason": {
+      "off_site": 2,
+      "error": 2,
+      "depth_limit": 1
+     }
+    }
+   }
+  },
+  "interaction": {
+   "states_by_kind": {
+    "page": 9
+   },
+   "inplace_state_share": 0.0,
+   "transitions_only_after_interaction": 0,
+   "transitions_only_after_interaction_share": 0.0,
+   "opener_actions": 0,
+   "opener_unresolved": 0,
+   "opener_unresolved_share": null,
+   "opener_elements": 0,
+   "opener_elements_unresolved": 0,
+   "interaction_unresolved_share": null,
+   "builder_counters": {
+    "inplace_not_repeated": 0,
+    "inplace_budget_skipped": 0,
+    "scroll_appended": 0,
+    "occluded_candidates": 0
+   }
+  },
+  "templates": {
+   "page_states": 9,
+   "url_templates": 8,
+   "wildcard_states": 6,
+   "suspect_word_wildcard_states": 5,
+   "suspect_template_share": 0.5556,
+   "suspect_templates": [
+    "/account/*",
+    "/collections/all/products/*",
+    "/collections/frontpage/products/*",
+    "/pages/*"
+   ],
+   "collection_item_actions": 3
+  },
+  "reach": {
+   "states": 9,
+   "reachable_from_entry": 9,
+   "reachable_share": 1.0,
+   "cap_hits": [],
+   "build_status": "ok",
+   "doc_loads": 47,
+   "clicks": 9
+  },
+  "risk": {
+   "yes": 0,
+   "unknown": 1,
+   "risky_skipped": 0
+  },
+  "validator_unknown_dst_rate": 0.1389,
+  "gate_proposal": {
+   "enforced": false,
+   "checks": [
+    {
+     "check": "unknown_rate_excl_offsite",
+     "value": 0.093,
+     "op": "<=",
+     "threshold": 0.6,
+     "ok": true
+    },
+    {
+     "check": "budget_frontier_share",
+     "value": 0.0116,
+     "op": "<=",
+     "threshold": 0.15,
+     "ok": true
+    },
+    {
+     "check": "suspect_template_share",
+     "value": 0.5556,
+     "op": "<=",
+     "threshold": 0.25,
+     "ok": false
+    },
+    {
+     "check": "interaction_unresolved_share",
+     "value": null,
+     "op": "<=",
+     "threshold": 0.5,
+     "ok": true
+    },
+    {
+     "check": "reachable_share",
+     "value": 1.0,
+     "op": ">=",
+     "threshold": 0.9,
+     "ok": true
+    }
+   ],
+   "would_pass": false
+  }
+ },
+ "suspect_vs_gold": {
+  "pages": 9,
+  "tp": 2,
+  "fp": 3,
+  "fn": 0
+ },
+ "variant": "base",
+ "word_template_counters": {}
+}

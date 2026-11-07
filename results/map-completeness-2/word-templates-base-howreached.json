@@ -1,0 +1,196 @@
+{
+ "mini-admin": [],
+ "shop-site": [
+  {
+   "tmpl": "/collections/frontpage/products/*",
+   "variant": "",
+   "coll_template": true,
+   "samples": 2,
+   "into": {
+    "group/slot(coll)": 1
+   }
+  },
+  {
+   "tmpl": "/pages/*",
+   "variant": "",
+   "coll_template": false,
+   "samples": 2,
+   "into": {
+    "href-first": 2,
+    "href-inferred": 4,
+    "copied": 12
+   }
+  },
+  {
+   "tmpl": "/account/*",
+   "variant": "89fdb9",
+   "coll_template": false,
+   "samples": 1,
+   "into": {
+    "href-first": 2,
+    "copied": 5
+   }
+  },
+  {
+   "tmpl": "/account/*",
+   "variant": "f706b8",
+   "coll_template": false,
+   "samples": 1,
+   "into": {
+    "href-first": 2,
+    "copied": 5
+   }
+  },
+  {
+   "tmpl": "/collections/all/products/*",
+   "variant": "",
+   "coll_template": true,
+   "samples": 2,
+   "into": {
+    "group/slot(coll)": 1
+   }
+  }
+ ],
+ "saesol-gov": [
+  {
+   "tmpl": "/minwon/apply/*",
+   "variant": "",
+   "coll_template": true,
+   "samples": 2,
+   "into": {
+    "group/slot(coll)": 7
+   }
+  },
+  {
+   "tmpl": "/life/*",
+   "variant": "",
+   "coll_template": true,
+   "samples": 1,
+   "into": {
+    "href-first": 2,
+    "copied": 4,
+    "click": 1
+   }
+  },
+  {
+   "tmpl": "/policy/*",
+   "variant": "",
+   "coll_template": true,
+   "samples": 2,
+   "into": {
+    "group/slot(coll)": 29
+   }
+  },
+  {
+   "tmpl": "/minwon/*",
+   "variant": "",
+   "coll_template": true,
+   "samples": 2,
+   "into": {
+    "group/slot(coll)": 2,
+    "href-inferred": 1
+   }
+  },
+  {
+   "tmpl": "/facility/*",
+   "variant": "",
+   "coll_template": false,
+   "samples": 2,
+   "into": {
+    "href-first": 2,
+    "href-inferred": 2
+   }
+  },
+  {
+   "tmpl": "/about/*",
+   "variant": "",
+   "coll_template": true,
+   "samples": 2,
+   "into": {
+    "group/slot(coll)": 2
+   }
+  },
+  {
+   "tmpl": "/life/*",
+   "variant": "",
+   "coll_template": true,
+   "samples": 1,
+   "into": {
+    "group/slot(coll)": 2
+   }
+  },
+  {
+   "tmpl": "/facility/*?f=*",
+   "variant": "",
+   "coll_template": false,
+   "samples": 1,
+   "into": {
+    "href-first": 1,
+    "href-inferred": 1
+   }
+  },
+  {
+   "tmpl": "/life/*",
+   "variant": "",
+   "coll_template": true,
+   "samples": 1,
+   "into": {
+    "click": 1
+   }
+  },
+  {
+   "tmpl": "/life/*",
+   "variant": "",
+   "coll_template": true,
+   "samples": 1,
+   "into": {
+    "click": 1
+   }
+  },
+  {
+   "tmpl": "/life/*",
+   "variant": "",
+   "coll_template": true,
+   "samples": 1,
+   "into": {
+    "click": 1
+   }
+  }
+ ],
+ "riverside-lib": [
+  {
+   "tmpl": "/visit/*",
+   "variant": "",
+   "coll_template": true,
+   "samples": 1,
+   "into": {
+    "group/slot(coll)": 1
+   }
+  },
+  {
+   "tmpl": "/visit/*",
+   "variant": "",
+   "coll_template": true,
+   "samples": 1,
+   "into": {}
+  },
+  {
+   "tmpl": "/visit/*",
+   "variant": "",
+   "coll_template": true,
+   "samples": 1,
+   "into": {
+    "click": 1
+   }
+  },
+  {
+   "tmpl": "/visit/*",
+   "variant": "",
+   "coll_template": true,
+   "samples": 1,
+   "into": {
+    "click": 1
+   }
+  }
+ ]
+}
