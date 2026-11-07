@@ -611,7 +611,7 @@ def test_csp_sri(browser):
             page.close()
     finally:
         hs.shutdown()
-    styled = "fixed rgb(29, 78, 216)"
+    styled = "fixed oklch(0.16 0.02 245)"   # 위젯 FAB 배경(잉크, feat/ui-redesign). 스타일시트가 적용됐는지 보는 값
     assert out["strict_csp"] == {"ready": "1", "style_violations": 0, "fab": styled, "preview": True}, out
     assert out["strict_csp_sri"] == out["strict_csp"] and out["sri_wrong"]["ready"] is None, out
     assert out["no_connect_src"]["ready"] == "1" and out["no_connect_src"]["preview"] is False, out
