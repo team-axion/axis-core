@@ -49,6 +49,7 @@ python -m eval.run --systems S0,S1 --split all --final-click --out results/fixtu
 python -m tests.test_eval_smoke                                             # 평가 스모크 5개 (LLM 꺼져 있으면 S1 SKIP)
 bash eval/rq_runs.sh dev|test|rq2|stale|extra && python -m tests.test_rq       # 지도 변형/노이즈/한국어 판 실험 (docs/eval.md §11-14)
 python -m tests.test_review_fixes                                           # 독립 리뷰 1에서 고친 것 회귀 9개, 브라우저 없음 (docs/review-1.md)
+python -m eval.leakcheck && python -m tests.test_leakcheck                      # 깨끗한 과제/질의 문장이 프롬프트·코드 낱말·손 라벨에 그대로 들어갔는지(알려진 누수는 KNOWN), 검사 8개
 python -m tests.test_map_fixes                                              # 지도 쪽(S0) 버그 고친 것 회귀 10개, 약 1분 (docs/eval.md §16)
 bash eval/rq_runs.sh fixes|fresh && python -m eval.fresh_report             # 고친 뒤 옛 TEST 재측정 + fresh held-out (docs/eval.md §16-17)
 python -m eval.realsite build|run|status ... && python -m tests.test_realsite   # 실사이트 평가(예의 장치 + HAR 오프라인 재생, docs/realsite.md)
