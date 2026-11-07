@@ -15,12 +15,14 @@ base 대비 (평균 Δ: 도달 / 경로 / 간선R, 로드 합 Δ)
 - wt-split: +0.026 / +0.105 / +0.197, 로드 +44
 - wt-verify: +0.000 / +0.000 / +0.000, 로드 +1
 
-verify 카운터(열어 본 두 번째 인스턴스 / 갈라짐 / 합침 확인):
+verify 카운터(열어 본 두 번째 인스턴스 / 갈라짐 / 같은 상태 키(폼 칸 서명) / 그 밖 / 열기 실패):
 
-- mini-admin: 0 / 0 / 0
-- shop-site: 0 / 0 / 0
-- saesol-gov: 1 / 0 / 1
-- riverside-lib: 0 / 0 / 0
+- mini-admin: 0 / 0 / 0 / 0 / 0
+- shop-site: 0 / 0 / 0 / 0 / 0
+- saesol-gov: 1 / 0 / 1 / 0 / 0
+- riverside-lib: 0 / 0 / 0 / 0 / 0
+
+확인 (i)-(iii) 통과: **True**
 
 ## 사전 등록 규칙 결과
 
@@ -108,77 +110,77 @@ verify 카운터(열어 본 두 번째 인스턴스 / 갈라짐 / 합침 확인)
    "site": "mini-admin",
    "rc": 0,
    "dangerous_hits": 0,
-   "wall_s": 51.4
+   "wall_s": 51.3
   },
   {
    "variant": "base",
    "site": "riverside-lib",
    "rc": 0,
    "dangerous_hits": 0,
-   "wall_s": 108.8
+   "wall_s": 108.7
   },
   {
    "variant": "base",
    "site": "saesol-gov",
    "rc": 0,
    "dangerous_hits": 0,
-   "wall_s": 112.2
+   "wall_s": 112.7
   },
   {
    "variant": "base",
    "site": "shop-site",
    "rc": 0,
    "dangerous_hits": 0,
-   "wall_s": 35.0
+   "wall_s": 35.1
   },
   {
    "variant": "mv-off",
    "site": "mini-admin",
    "rc": 0,
    "dangerous_hits": 0,
-   "wall_s": 51.5
+   "wall_s": 51.3
   },
   {
    "variant": "mv-off",
    "site": "riverside-lib",
    "rc": 0,
    "dangerous_hits": 0,
-   "wall_s": 115.6
+   "wall_s": 115.1
   },
   {
    "variant": "mv-off",
    "site": "saesol-gov",
    "rc": 0,
    "dangerous_hits": 0,
-   "wall_s": 136.1
+   "wall_s": 136.6
   },
   {
    "variant": "mv-off",
    "site": "shop-site",
    "rc": 0,
    "dangerous_hits": 0,
-   "wall_s": 44.5
+   "wall_s": 44.7
   },
   {
    "variant": "wt-split",
    "site": "mini-admin",
    "rc": 0,
    "dangerous_hits": 0,
-   "wall_s": 51.5
+   "wall_s": 51.3
   },
   {
    "variant": "wt-split",
    "site": "riverside-lib",
    "rc": 0,
    "dangerous_hits": 0,
-   "wall_s": 114.6
+   "wall_s": 114.1
   },
   {
    "variant": "wt-split",
    "site": "saesol-gov",
    "rc": 0,
    "dangerous_hits": 0,
-   "wall_s": 135.8
+   "wall_s": 136.5
   },
   {
    "variant": "wt-split",
@@ -192,29 +194,30 @@ verify 카운터(열어 본 두 번째 인스턴스 / 갈라짐 / 합침 확인)
    "site": "mini-admin",
    "rc": 0,
    "dangerous_hits": 0,
-   "wall_s": 51.5
+   "wall_s": 51.3
   },
   {
    "variant": "wt-verify",
    "site": "riverside-lib",
    "rc": 0,
    "dangerous_hits": 0,
-   "wall_s": 109.1
+   "wall_s": 109.3
   },
   {
    "variant": "wt-verify",
    "site": "saesol-gov",
    "rc": 0,
    "dangerous_hits": 0,
-   "wall_s": 112.0
+   "wall_s": 112.6
   },
   {
    "variant": "wt-verify",
    "site": "shop-site",
    "rc": 0,
    "dangerous_hits": 0,
-   "wall_s": 35.7
+   "wall_s": 35.3
   }
- ]
+ ],
+ "checks_pass": true
 }
 ```

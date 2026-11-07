@@ -398,3 +398,9 @@ base 지도의 낱말 칸 `*` 페이지 상태로 들어오는 행동을 경로�
 
 사전 등록(v1.1 재측정): wt-verify 4곳만 다시 빌드(`eval/scratch/completeness2/wt-verify` 지우고 같은 명령), 채점은 §9.2 그대로. 예측: 지표 전부 v1과 같음(가드만 바뀜), 문서 로드 ≤ v1(saesol 131 → 130 또는 131: 그 한 번이 컬렉션 템플릿이었으면 열지 않음). 다르면 다른 대로 적는다. base/mv-off/wt-split은 빌더 merge/split 경로가 안 바뀌므로 다시 안 빌드(리뷰도 merge 불변 확인) — 대신 테스트 전체를 고친 뒤 다시 돌린다.
 - (빌드 시작 전 추가) 고친 것 중 L9(`is_id_seg`)가 merge/split도 쓰는 `url_templates`를 건드려서, 사전 등록보다 넓게 **16 빌드 전부 다시** 빌드한다(줄이는 쪽이 아니라 늘리는 쪽). 확인 (i)(ii)로 merge/split 지도가 그대로인지 다시 본다. v1 결과는 `results/map-completeness-2/v1/`에 남김.
+
+### 9.9 v1.1 재측정 결과 (실행 뒤에 적음) [측정]
+
+- 16 빌드 전부 rc 0, 위험 요청 0, 확인 (i)-(iii) 통과(`checks.json` `checks_pass: true`): 고친 뒤에도 base = 커밋된 base, wt-split = mv-off(Jaccard 1.0).
+- **헤드라인 숫자가 v1과 한 칸도 안 다르다**(16 지도 × 도달/경로/간선R/상태 수/문서 로드). 예측대로 가드만 바뀜. saesol의 한 번은 컬렉션 템플릿이 아니라서 v1.1에서도 열렸다: `/facility/reserve?f=gym-a`(대표) 대 `?f=gym-b` → 같은 상태 키(확인). 404 같은 열기 실패, 다른 템플릿 결과는 4곳 모두 0.
+- 결론은 §9.3 그대로: **권할 판 없음, 기본 merge 유지.** 결과 `results/map-completeness-2/`(v1은 `v1/`).
