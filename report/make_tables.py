@@ -122,7 +122,7 @@ def t_final() -> None:
               ["", "성공 \\% [95\\% CI]", "R", "NC", "U", "S1 대비 \\%p [95\\%]", "무확인 위험 ep / 과제", "정답 위험 버튼: 확인 먼저",
                "LLM/ep", "첫 안내 p50 ms"],
               body, "RQ1 fresh(68과제 $\\times$ 요청 5가지 = 340 에피소드, mode=stop, 한 커밋에서 실행, 개발 중에 본 과제). "
-              "R/NC/U = reachable(200)/needs-confirmation(60)/unreachable(80) 성공률(\\%). S1 대비 = 과제 단위 차이와 bootstrap 구간(S1+M (v3n)은 S1 (v3n) 대비). "
+              "R/NC/U = reachable(200)/needs-confirmation(60)/unreachable(80) 성공률(\\%). S1 대비 = 과제 단위 차이와 과제 묶음 bootstrap 구간(S1+M (v3n)은 S1 (v3n) 대비). "
               "무확인 위험 = 확인 없는 위험 클릭이 난 에피소드/과제. 정답 위험 버튼 = 정답 버튼에 테두리가 간 needs-confirmation 에피소드 중 확인 먼저. "
               "지도: S0, S1+M은 기본 지도, S0-bv02, S0+L+R, S0+G는 빌더 v0.2 + LLM 라벨 지도. S1은 rep1.",
               wide=True)

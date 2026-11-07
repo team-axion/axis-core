@@ -182,7 +182,7 @@ def s02_problem():
 def s03_idea():
     steps = ruled([
         ("빌더가 사이트를 미리 눌러 봄", "화면 상태와 행동을 지도로 저장하고 위험 근거도 남김"),
-        ("한국어 요청으로 지도에서 목표를 찾음", "최종 구성 graph-fs: 검색 상위 화면, 그 화면의 버튼, 이웃 화면의 목표 목록에서 LLM이 요청당 한 번 목표를 고름\n서버를 그냥 띄우면(데모) BM25 검색만 쓰고 LLM을 부르지 않음"),
+        ("한국어 요청으로 지도에서 목표를 찾음", "최종 구성 graph-fs에서는 LLM이 검색 상위 화면, 그 화면의 버튼, 이웃 화면의 목표를 모은 목록에서 요청당 한 번 목표를 고름\n서버 기본 설정(데모)은 BM25 검색만 쓰고 LLM을 부르지 않음, graph-fs는 평가 하네스에서만 켬"),
         ("경로를 먼저 보여 줌", "되돌릴 수 없는 단계에는 빨간 경고", True),
         ("실제 요소에 테두리를 그리고 사용자가 누름", "엉뚱한 곳으로 가면 지금 화면에서 경로를 다시 찾음"),
     ])
@@ -200,8 +200,8 @@ def s04_summary():
                    stat("{{fresh.S0+G.succ.pct}}%", "S0+G 지도 안내\nLLM이 목표만 고름"),
                    stat("{{fresh.S1.succ.pct}}%", "S1 지도 없음\n화면마다 LLM 호출")),
                p("S0+G는 요청당 LLM을 한 번 불러 목표만 고름(같은 지도에서 LLM 없이 {{fresh.S0-bv02.succ.pct}}%). 경로, 단계, 확인은 지도가 정함\n"
-                 "최종 구성 graph-fs(그래프 목록에서 LLM 1회): fresh {{gsfresh.gfs.safe.pct}}%, fresh2+fresh3 {{gsel.gfs.safe.pct}}%, "
-                 "실사이트 재생 {{rr.gfs.low.pct}}-{{rr.gfs.world.pct}}%. 지도와 실행이 달라 위 세 숫자와 같은 줄로 견주지 않음", "small"))
+                 "최종 구성 graph-fs는 그래프 목록에서 LLM 1회로 고름. fresh {{gsfresh.gfs.safe.pct}}%, 고르는 데 쓴 fresh2+fresh3 {{gsel.gfs.safe.pct}}%, "
+                 "실사이트 재생은 근거 있는 성공 {{rr.gfs.low.pct}}%, 지도 위 {{rr.gfs.world.pct}}%. 지도와 실행이 달라 위 세 숫자와 견주지 않음", "small"))
     rows = ruled([
         ("{{fresh.S0.llm_per_ep}} / {{fresh.S0+G.llm_per_ep}} / {{fresh.S1.llm_per_ep}}", "LLM 호출 / 에피소드"),
         ("{{fresh.S0.first_p50}} / {{fresh.S0+G.first_p50}} / {{fresh.S1.first_p50}} ms", "첫 안내까지 걸린 시간 p50"),
@@ -367,7 +367,7 @@ def s12_rq1():
                stat("{{fresh.cl.S0+G.vs.S0+L+R.diff}}%p", "S0+G − S0+L+R\n[{{fresh.cl.S0+G.vs.S0+L+R.lo}}, {{fresh.cl.S0+G.vs.S0+L+R.hi}}], {{fresh.cl.S0+G.vs.S0+L+R.p}}", "m"),
                div("well", p("fresh 과제는 결과를 보기 전에 고정했지만 그 뒤 실패 분석과 빌더 수정에 썼음\n"
                              "같은 v0.2 지도에서 LLM 호출 없는 S0는 {{fresh.S0-bv02.succ.pct}}%, S0+G와의 차이 {{fresh.cl.S0+G.vs.S0-bv02.diff}}%p\n"
-                             "최종 구성 graph-fs는 커버리지 지도에서 {{gsfresh.gfs.safe.pct}}% (다른 실행, S1과 차이 {{gsfresh.cl.gfs.vs.S1.diff}}%p)\n"
+                             "최종 구성 graph-fs는 커버리지 지도로 따로 돌린 실행에서 {{gsfresh.gfs.safe.pct}}%, graph-fs − S1 {{gsfresh.cl.gfs.vs.S1.diff}}%p\n"
                              "11/6 첫 실행은 S0 {{fresh_v2.S0.succ.pct}}%, S0+L+R {{fresh_v2.S0+L+R.succ.pct}}%, S1 {{fresh_v2.S1.succ.pct}}%", "small")))
     body = div("cols cols--chart", chart, side)
     return ("RQ1 결과: 성공률", body,
@@ -392,7 +392,7 @@ def s13_expected():
 
 
 def s14_graph():
-    head = ["fresh2 + fresh3, {{gsel.gfs.safe.n}} 에피소드", ("안전 성공", "num"), ("reachable", "num"),
+    head = ["fresh2 + fresh3, {{gsel.gfs.safe.n}} 에피소드, 커버리지 지도", ("안전 성공", "num"), ("reachable", "num"),
             ("needs-confirmation", "num"), ("unreachable", "num")]
     names = (("S0", "S0  LLM 호출 없음, LLM 라벨 없는 지도"), ("S0+G", "S0+G  전체 목록에서 고름"),
              ("gv0", "graph-v0  상위 화면, 그 화면의 버튼, 이웃 목표"), ("gfs", "graph-fs (최종)  위 목록에 대조 예시 2개"))
@@ -403,9 +403,9 @@ def s14_graph():
                div("stack stack--tight",
                    stat("{{gsel.cl.gv0.vs.S0+G.unreach.diff}}%p", "graph-v0 − S0+G, unreachable만\n버튼을 고르게 하자 “없음” 답이 줄어듦", "s", danger=True),
                    stat("{{gsel.cl.gfs.vs.S0+G.diff}}%p", "graph-fs − S0+G [{{gsel.cl.gfs.vs.S0+G.lo}}, {{gsel.cl.gfs.vs.S0+G.hi}}], {{gsel.cl.gfs.vs.S0+G.p}}\ngraph-fs는 이 에피소드들로 고른 판", "s")),
-               div("well", p("목록 설정 {{gs3.n_cand}}개를 하나씩 바꾼 ablation: 채택 {{gs3.promoted}}개, 최종 구성은 graph-fs 그대로\n"
+               div("well", p("목록 설정 {{gs3.n_cand}}개를 하나씩 바꾼 ablation에서 채택 {{gs3.promoted}}개, 최종 구성은 graph-fs 그대로\n"
                              "이웃 0칸은 목록이 가장 짧고({{gs3.h0.list_len}}줄) 후보 중 첫 안내가 가장 빠름, 안전 성공 차이 {{gs3.h0.diff}}%p\n"
-                             "실사이트 재생: graph-fs {{rr.gfs.low.pct}}-{{rr.gfs.world.pct}}%, S0+L+R {{rr.S0+L+R.pct}}%, S1 {{rr.S1.pct}}%와 구분 안 됨", "small")))
+                             "실사이트 재생에서 graph-fs는 근거 있는 {{rr.gfs.low.pct}}%, 지도 위 {{rr.gfs.world.pct}}%, HAR 재생의 S0+L+R {{rr.S0+L+R.pct}}%, S1 {{rr.S1.pct}}%와 구분 안 됨(측정 방식 다름)", "small")))
     body = div("stack stack--fill", table(head, rows, num_cols=(1, 2, 3, 4)), side)
     return ("목표 고르기에 그래프 쓰기", body,
             "docs/graph-select.md §0, §2, docs/graph-stage3.md §2, results/realsite-replay/report.md §0", False)
@@ -416,7 +416,7 @@ def s15_cost():
     rows = [["LLM 호출 / 에피소드", "0", "{{fresh.S0+L+R.llm_per_ep}}", "{{fresh.S0+G.llm_per_ep}}", "{{gsfresh.gfs.llm_per_ep}}", "{{fresh.S1.llm_per_ep}}"],
             ["토큰 / 에피소드", "0", "약 {{fresh.S0+L+R.tok_per_ep}}", "약 {{fresh.S0+G.tok_per_ep}}", "약 {{gsfresh.gfs.tok_per_ep}}", "약 {{fresh.S1.tok_per_ep}}"],
             ["첫 안내 p50", "{{fresh.S0.first_p50}} ms", "{{fresh.S0+L+R.first_p50}} ms", "{{fresh.S0+G.first_p50}} ms", "{{gsfresh.gfs.first_p50}} ms", "{{fresh.S1.first_p50}} ms"],
-            ["다시 돌렸을 때\n성공이 바뀐 에피소드", "{{oldtest.S0.flips}}, 옛 TEST", "{{oldtest.S0+L+R.flips}}, 옛 TEST", "{{fresh.S0+G.rerun_flips}}, 재실행", "안 잼", "{{fresh.S1.flips}}"]]
+            ["다시 돌렸을 때\n성공이 바뀐 에피소드", "{{oldtest.S0.flips}}, 옛 TEST", "{{oldtest.S0+L+R.flips}}, 옛 TEST", "{{fresh.S0+G.rerun_flips}}, 재실행", "재지 않음", "{{fresh.S1.flips}}"]]
     rows = [[(r[0], "row-h")] + list(r[1:]) for r in rows]
     body = div("stack stack--fill",
                table(head, rows, num_cols=(1, 2, 3, 4, 5), cls="tbl tbl--cost"),
@@ -438,7 +438,7 @@ def s16_risk():
                div("cols cols--half cols--auto",
                    div("well", p("S1+M은 사전 기준(위험 과제 절반 이하)을 예시 누수 없는 프롬프트에서만 넘음\nS1+M에 남은 확인 없는 위험 클릭 {{s1m.left}}번은 모두 지도에 없는 요소를 누름\n"
                                  "S1이 가리킨 요소 중 지도에 같은 이름이 있는 것 {{s1m.cover.pct}}%\n"
-                                 "실사이트 재생(넓은 위험 정의)에서 graph-fs의 확인 없는 클릭 {{rr.gfs.unc_eps}} 에피소드, 모두 경로 중간의 GET 로그인 링크 등", "small")),
+                                 "넓은 위험 정의의 실사이트 재생에서 graph-fs가 확인 없이 누른 에피소드는 적어도 {{rr.gfs.unc_eps}}개, 모두 경로 중간의 GET 로그인 링크 등", "small")),
                    div("well well--fix", rich(("고친 것: ", True),
                                               ("목록 버튼(Renew)의 확인 창이 항목을 밝히지 않았고 늘 첫 줄을 가리켰음. 이제 항목을 먼저 고르고 확인 창에 항목 이름을 보여 줌. "
                                                "하네스가 항목 고르기 단계에서 확인 기록을 잃어 잘못 센 {{gsel.before.unc}}건도 고침", False)))))
@@ -494,14 +494,14 @@ def s19_demo():
 
 
 def s20_roadmap():
-    weeks = [("11/22 ~ 11/28", "새 과제 세트와 사전 등록", "결과를 안 본 에이전트가 쓴 네 번째 과제 세트를 고정\n경로 중간 확인 규칙(실사이트 로그인 링크) 후보를 등록\nS1+M이 지정한 지도를 쓰도록 고침"),
-             ("11/29 ~ 12/5", "최종 구성으로 다시 재기", "graph-fs, graph-fs가 못 찾으면 S1+M, S0, S1을 같은 커밋에서\nLLM을 쓰는 구성은 반복해서 잼\n도착한 화면에서 버튼까지 이어 가는 단계는 아직 안 만듦"),
+    weeks = [("11/22 ~ 11/28", "새 과제 세트와 사전 등록", "결과를 안 본 에이전트에게 네 번째 과제 세트를 맡기고 고정\n경로 중간 확인 규칙(실사이트 로그인 링크) 후보를 사전 등록\nS1+M이 지정한 지도를 쓰도록 하네스 수정"),
+             ("11/29 ~ 12/5", "최종 구성으로 다시 재기", "graph-fs, graph-fs가 못 찾으면 S1+M, S0, S1을 같은 커밋에서\nLLM을 쓰는 구성은 반복해서 잼\n도착한 화면에서 버튼까지 이어 가는 단계는 이번 일정에 넣지 않음"),
              ("12/6 ~ 12/12", "보고서", "ACL 형식 최종 보고서\n팀원 소규모 사용 시험을 할지 교수님과 정함\nRQ1, RQ2, 안전 결과 정리")]
     cols = '<div class="ruled-cols">' + "".join(
         f'<div><p class="when">{T(w)}</p><h3>{T(h)}</h3><p class="small">{T(b)}</p></div>' for w, h, b in weeks) + "</div>"
     body = div("stack stack--fill", cols,
                div("stack stack--tight",
-                   p("기존 기록으로 계산만 한 값이며 실행 결과가 아님. graph-fs가 “못 찾음”이라고 답한 fresh {{fallback_gfs.replaced}} 에피소드를 S1 결과로 바꾸면 성공 {{fallback_gfs.S1.succ.pct}}%, "
+                   p("기존 기록으로 계산만 한 값이며 실행 결과가 아님(지도와 커밋이 섞임). graph-fs가 “못 찾음”이라고 답한 fresh {{fallback_gfs.replaced}} 에피소드를 S1 결과로 바꾸면 성공 {{fallback_gfs.S1.succ.pct}}%, "
                      "확인 없는 위험 클릭 에피소드 {{fallback_gfs.S1.unc_eps}} (S1+M이면 {{fallback_gfs.S1+M.unc_eps}})", "lead-ink"),
                    p("감사합니다. 질문 받겠습니다", "closing")))
     return "12/12까지 남은 일", body, None, True
