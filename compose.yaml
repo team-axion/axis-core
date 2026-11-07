@@ -1,0 +1,62 @@
+# AXIS 번들 한 덩어리(docs/server-bundle.md §deploy). 처음 한 번:
+#   mkdir -p secrets && python3 -c "import secrets; print(secrets.token_urlsafe(32))" > secrets/admin_token && chmod 600 secrets/admin_token
+#   docker compose up --build                     # http://127.0.0.1:8765/demo/ , 데모 사이트 :8000-8003
+# 작업자(스케줄러) 켜기: AXIS_WITH_BROWSER=1 AXIS_SCHEDULER=1 docker compose up --build
+# 관리 API 켜기: AXIS_ADMIN=1 docker compose up  →  curl -H "Authorization: Bearer $(cat secrets/admin_token)" http://127.0.0.1:8766/admin/sites
+# 포트는 전부 호스트 127.0.0.1에만 연다. 밖에 내보낼 때는 앞에 TLS 리버스 프록시(§deploy 클라우드)를 두고 8765만 넘긴다(8766 관리 포트는 절대 안 넘김).
+name: axis
+
+services:
+  axis:
+    build:
+      context: .
+      args:
+        WITH_BROWSER: "${AXIS_WITH_BROWSER:-0}"
+    image: "axis-bundle:browser-${AXIS_WITH_BROWSER:-0}"
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    shm_size: "256mb"                           # 스케줄러의 chromium(/dev/shm 기본 64MB는 작음)
+    environment:
+      HOME: /tmp                                # 읽기 전용 루트: playwright/파이썬 캐시는 tmpfs로
+      TZ: "${TZ:-KST-9}"                        # tzdata 없이도 되는 POSIX 표기(한국 시간). 스케줄 cron은 이 시간 기준
+      AXIS_PUBLIC_URL: "${AXIS_PUBLIC_URL:-http://127.0.0.1:8765}"
+      AXIS_ALLOWED_HOSTS: "${AXIS_ALLOWED_HOSTS:-}"
+      AXIS_CORS_ORIGINS: "${AXIS_CORS_ORIGINS:-}"
+      AXIS_CORS_LOCAL: "${AXIS_CORS_LOCAL:-1}"
+      AXIS_RATE: "${AXIS_RATE:-20}"
+      AXIS_BURST: "${AXIS_BURST:-100}"
+      AXIS_PROXY_HOPS: "${AXIS_PROXY_HOPS:-0}"
+      AXIS_TRUSTED_PROXIES: "${AXIS_TRUSTED_PROXIES:-}"
+      AXIS_STORE_TEXT: "${AXIS_STORE_TEXT:-0}"
+      AXIS_RETENTION_DAYS: "${AXIS_RETENTION_DAYS:-30}"
+      AXIS_DEMO_SITES: "${AXIS_DEMO_SITES:-1}"
+      AXIS_DEMO_BIND: "0.0.0.0"                 # 컨테이너 안. 호스트 쪽 공개 범위는 아래 ports가 정함
+      AXIS_ADMIN: "${AXIS_ADMIN:-0}"
+      AXIS_ADMIN_BIND: "0.0.0.0:8766"
+      AXIS_ADMIN_HOSTS: "127.0.0.1,localhost"
+      AXIS_ADMIN_TOKEN_FILE: /run/secrets/axis_admin_token
+      AXIS_SCHEDULER: "${AXIS_SCHEDULER:-0}"
+      AXIS_SCHEDULE_SITES: "${AXIS_SCHEDULE_SITES:-}"
+      AXIS_ALLOW_ORIGINS: "${AXIS_ALLOW_ORIGINS:-}"
+      AXIS_LLM_URL: "${AXIS_LLM_URL:-}"         # 비우면 LLM 0회(기본)
+    ports:
+      - "127.0.0.1:8765:8765"
+      - "127.0.0.1:8766:8766"
+      - "127.0.0.1:8000-8003:8000-8003"
+    volumes:
+      - axis-data:/data
+    secrets:
+      - axis_admin_token
+
+secrets:
+  axis_admin_token:
+    file: ./secrets/admin_token                 # git/이미지 밖(.gitignore, .dockerignore)
+
+volumes:
+  axis-data:

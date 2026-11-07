@@ -1,0 +1,34 @@
+# 허용 목록 방식: 전부 빼고 이미지에 필요한 것만 다시 넣는다(Dockerfile COPY와 같은 목록). docs/server-bundle.md §deploy
+*
+!requirements-bundle.txt
+!axis/
+!schema/models.py
+!observer/observer.js
+!observer/stability.py
+!widget/
+!demo/
+!tests/__init__.py
+!tests/fixtures/
+!maps/
+!eval/maps/hanbit-living/
+!eval/maps/riverside-lib/
+!eval/maps/saesol-gov/
+
+# 위 안에 있어도 다시 뺌(비밀, 상태, 캐시, 실행 중 파일). scripts/check_release.py가 이 줄들을 검사한다
+**/.env
+**/*.key
+**/*.pem
+**/secrets
+**/axis.db
+**/*.db-wal
+**/*.db-shm
+**/.bundle-data
+**/.venv
+**/__pycache__
+**/*.pyc
+**/.DS_Store
+**/*.lock
+**/.ACTIVE.*.tmp
+**/.staging
+maps/*/pipeline/guard
+maps/*/pipeline/*.log
