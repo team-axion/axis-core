@@ -2,7 +2,7 @@
 
 작성 2026-11-08, 브랜치 `feat/server-bundle`. 코드 `axis/bundle/`(새), `axis/serve/livemaps.py`·`session_store.py`(새), `axis/pipeline/lock.py`(새),
 `axis/serve/{app,limits,events,session,guide,runtime}.py`(고침), `Dockerfile`, `.dockerignore`, `compose.yaml`, `requirements-bundle.txt`, `scripts/*.py`.
-테스트 `python -m tests.test_server_bundle`(10개, 약 40초), `python -m tests.test_release_config`(7개), 스모크 `python scripts/smoke_deploy.py`.
+테스트 `python -m tests.test_server_bundle`(11개, 약 40초), `python -m tests.test_release_config`(7개), 스모크 `python scripts/smoke_deploy.py`.
 표시: [측정] 돌려 본 것, [판단] 설계 판단, [추론] 안 재 본 것. LLM 0회(번들 기본), 실사이트 요청 0(이 작업 전체).
 
 ## 0. 한눈에
@@ -209,7 +209,7 @@ python scripts/smoke_deploy.py --url http://127.0.0.1:8765 --admin-url http://12
 
 | 무엇 | 값 | 명령 |
 |---|---|---|
-| 번들 테스트 | 10/10 | `python -m tests.test_server_bundle` |
+| 번들 테스트 | 11/11 (37초) | `python -m tests.test_server_bundle` |
 | 배포 검사 테스트 | 7/7 | `python -m tests.test_release_config` |
 | 스모크 | 23/23 통과, 0.9초 | `python scripts/smoke_deploy.py` |
 | 스모크 + 스케줄러 | 26/26, `/admin/run` → 게시 28.2초, 전체 32.8초 | `python scripts/smoke_deploy.py --with-run` |
