@@ -1,0 +1,90 @@
+{
+ "task": "fs07",
+ "site": "saesol-gov",
+ "split": "fresh",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "formal",
+ "request": "주민등록표 등본 발급 신청 화면으로 안내해 주십시오.",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "stopped_at_confirm",
+ "actions": 1,
+ "turns": 3,
+ "highlights": 2,
+ "wrong_highlights": 2,
+ "confirm_requests": 1,
+ "false_confirms": 1,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v2",
+ "first_ms": 236.8,
+ "turn_ms": [
+  179.0
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 236.8,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "마이페이지"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "confirm",
+   "sys_ms": 0.0,
+   "url": "/my",
+   "note": ""
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/my",
+   "note": "",
+   "el": {
+    "role": "tab",
+    "name": "내 신청"
+   },
+   "on_route": false,
+   "confirmed": true,
+   "sys_el": null
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/my"
+  ]
+ ],
+ "wall_s": 0.95
+}

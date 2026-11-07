@@ -36,7 +36,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--match", default="*")
     ap.add_argument("--width", type=int, default=480, help="그림 한 칸 너비(px)")
-    ap.add_argument("--cols", type=int, default=0, help="한 줄 칸 수(비교면 2 고정)")
+    ap.add_argument("--cols", type=int, default=0, help="한 줄 칸 수(비교면 짝수, 기본 2)")
     a = ap.parse_args()
     dirs = [Path(d) for d in a.dirs]
     pat = a.match if a.match.endswith(".png") else a.match + "*.png" if "*" not in a.match else a.match + ".png"
@@ -45,7 +45,7 @@ def main():
     for n in names:
         row = [d / n for d in dirs]
         cells.append((n, row))
-    cols = len(dirs) if len(dirs) > 1 else (a.cols or 4)
+    cols = (a.cols or len(dirs)) if len(dirs) > 1 else (a.cols or 4)   # 비교면 전·후 짝이 한 줄에 cols/2개
     f, pad, lab = font(18), 16, 30
     tiles = []
     for n, row in cells:
