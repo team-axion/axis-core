@@ -51,6 +51,7 @@ class SessionStore:
             os.close(os.open(self.path, os.O_CREAT | os.O_WRONLY, 0o600))
         self.conn = sqlite3.connect(self.path, check_same_thread=False)
         self.conn.execute("PRAGMA journal_mode=WAL")
+        self.conn.execute("PRAGMA synchronous=NORMAL")   # WAL에서는 손상 없이 마지막 쓰기만 잃을 수 있음(세션 한 단계, 괜찮음)
         self.conn.execute(DDL)
         self.conn.commit()
         self.lock = threading.Lock()

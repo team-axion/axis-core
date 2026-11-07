@@ -161,9 +161,12 @@ def create_admin_app(*, token: str, maps_root: Path, live, sessions, db_path: Pa
     def run(site: str = Query(pattern=SITE)):
         if scheduler is None:
             raise HTTPException(409, "scheduler/worker is disabled in this unit (AXIS_SCHEDULER=1)")
+        chk = scheduler.check(site)                   # 허용 목록/외부 수집 규칙 밖 = 403(이유 문장)
+        if not chk["ok"]:
+            raise HTTPException(403, chk["why"])
         ok, why = scheduler.enqueue(site, "admin")
-        if not ok:
-            raise HTTPException(409 if "실행 중" in why or "run 중" in why else 403, why)
+        if not ok:                                    # 이미 큐/실행 중, 다른 프로세스가 run 중
+            raise HTTPException(409, why)
         return {"ok": True, "queued": site}
 
     @app.post("/admin/publish", dependencies=[Depends(auth)])
