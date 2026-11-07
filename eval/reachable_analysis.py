@@ -40,6 +40,8 @@ SCRATCH = ROOT / "eval" / "scratch" / "ra" / "runs"          # <split>/<system>/
 MAPS = ROOT / "eval" / "scratch" / "maps" / "coverage"      # <base|llm>/<site>
 DEAD_LLM = "http://127.0.0.1:9/v1"                          # 캐시만 읽게(캐시 키에는 주소가 안 들어감)
 OUT = ROOT / "results" / "reachable-analysis"
+# 오라클 실행(eval.ra_oracle) 결과: results/reachable-analysis/oracle/<이름>/<split>/results.json -> 에피소드 열 oracle_<이름>
+ORACLES = ("goal", "goal_omap", "base_omap", "cands", "base_orig")
 
 
 # ───────────── 입력 ─────────────
@@ -110,14 +112,40 @@ def coverage_cause(kind: str, site: str, task_id: str) -> str | None:
     return Counter(causes).most_common(1)[0][0] if causes else None
 
 
+def gold_rep(st: dict, gv) -> str:
+    """정답이 지도에 어떻게 있나: absent(없음/경로 없음) | merged(이름이 다른 화면을 낱말 칸 *로 합친 상태, 정답 그래프 대조 weak/잘못된
+    경로 포함) | collection(ID 칸 * 컬렉션 템플릿: 이 항목은 따로 없고 다른 항목 제목이 붙은 상태 하나) | exact(정답만의 상태/행동)."""
+    if st["ga_result"] in ("goal_not_in_map", "no_path_in_map", "start_not_in_map") or st["gold_where"] == "absent":
+        return "absent"
+    if st["gold_merged"] or st["ga_weak"] or st["ga_result"] == "invalid_route":
+        return "merged"
+    sids = {gs or gv.actions[ga].src_state for gs, ga in st["gold_keys"]}
+    return "collection" if sids and all("*" in gv.states[x].url_template for x in sids) else "exact"
+
+
 def gold_static(task: dict, kind: str) -> dict:
     site = task["site"]
-    loc = T.locate_gold(task, site_map(kind, site).gv)
+    sm = site_map(kind, site)
+    loc = T.locate_gold(task, sm.gv)
     row = gold_graph(kind, site)["paths"].get(task["id"]) or {}
-    return {"gold_where": loc["where"], "gold_match": loc["match"], "gold_merged": loc["merged"],
-            "gold_keys": [tuple(k) for k in loc["keys"]], "last_step_in_map": loc["last_step_in_map"],
-            "ga_result": row.get("result"), "ga_weak": bool(row.get("graph_weak")), "ga_why": row.get("why"),
-            "cov_cause": coverage_cause(kind, site, task["id"]) if row.get("result") != "valid" else None}
+    st = {"gold_where": loc["where"], "gold_match": loc["match"], "gold_merged": loc["merged"],
+          "gold_keys": [tuple(k) for k in loc["keys"]], "last_step_in_map": loc["last_step_in_map"],
+          "ga_result": row.get("result"), "ga_weak": bool(row.get("graph_weak")), "ga_why": row.get("why"),
+          "cov_cause": coverage_cause(kind, site, task["id"]) if row.get("result") != "valid" else None}
+    st["gold_rep"] = gold_rep(st, sm.gv)
+    from axis.serve import store
+    docs = store._goal_docs(sm)
+    st["gold_doc"] = next((docs[k].text for k in st["gold_keys"] if k in docs), None)
+    st["gold_docs_all"] = [d.text for d in sm.docs if (d.goal_state, d.goal_action) in set(st["gold_keys"])]
+    return st
+
+
+def overlap(sm, query: str, texts: list[str]) -> int:
+    """요청 낱말 토큰(w:, 어미 뗀 단어)과 정답 목표 문서들의 낱말 토큰이 몇 개 겹치나(BM25와 같은 토큰화). 0 = 어휘 다리 없음."""
+    from axis.serve.search import tokenize
+    q = {t for t in tokenize(query, sm.bm25.lex) if t.startswith("w:")}
+    d = {t for x in texts for t in tokenize(x, sm.bm25.lex) if t.startswith("w:")}
+    return len(q & d)
 
 
 # ───────────── 2. 검색 다시 돌리기 ─────────────
@@ -274,21 +302,24 @@ def episodes(systems=SYSTEMS, splits=SPLITS, issues: dict | None = None, scratch
                 e["gold_rank_final"] = next((i + 1 for i, k in enumerate(rp["cands"]) if k in gold), None)
                 e["chosen_is_gold"] = rp["chosen"] in gold
                 e["picked_text"] = rp["shortlist_text"][rp["pick"] - 1] if rp["pick"] else None
+                e["req_gold_overlap"] = overlap(sm, r["request"], e.pop("gold_docs_all"))
                 e.update(trace_info(load_trace(system, split, r, scratch)))
                 # 재현 확인: 실행이 첫 안내에서 '못 찾음'이었으면 재현도 목표 없음이어야 함
                 e["replay_ok"] = (r["end"] == "not_found" and r["highlights"] == 0) == (rp["chosen"] is None)
                 e["task_issue"] = issues.get((r["task"], r["variant"])) or issues.get((r["task"], "*"))
                 if not r["success"]:
                     e["cls"], e["sub"] = classify(e)
+                    if e["cls"] in ("b", "c"):              # 뿌리 원인 표시: 정답 표현 + (b) 어휘 다리 없음
+                        e["sub"] += f"|{e['gold_rep']}" + ("|no_overlap" if e["cls"] == "b" and not e["req_gold_overlap"] else "")
                 out.append(e)
     return out
 
 
 CSV_COLS = ["episode", "split", "system", "task", "site", "ui_lang", "expected", "naming", "variant", "request", "success",
-            "end", "cls", "sub", "gold_where", "gold_match", "gold_merged", "ga_result", "ga_weak", "cov_cause",
-            "last_step_in_map", "gold_rank_shortlist", "shortlist_len", "pick", "picked_text", "llm_cached", "chosen_is_gold",
-            "chosen_text", "chosen_title", "gold_rank_final", "n_hl", "off_route", "hl_names", "picked", "pick_unmatched",
-            "last_url", "replay_ok", "task_issue", "oracle_goal_ok"]
+            "end", "cls", "sub", "gold_rep", "gold_where", "gold_match", "gold_merged", "ga_result", "ga_weak", "cov_cause",
+            "last_step_in_map", "gold_doc", "req_gold_overlap", "gold_rank_shortlist", "shortlist_len", "pick", "picked_text",
+            "llm_cached", "chosen_is_gold", "chosen_text", "chosen_title", "gold_rank_final", "n_hl", "off_route", "hl_names",
+            "picked", "pick_unmatched", "last_url", "replay_ok", "task_issue"] + [f"oracle_{k}" for k in ORACLES]
 
 
 def write_csv(rows: list[dict], path: Path) -> None:
@@ -312,6 +343,18 @@ def load_issues(path: Path) -> dict:
     return out
 
 
+def oracle_success(out: Path = OUT) -> dict:
+    """(오라클 이름, split, 과제, 변형) -> 성공 bool. 없는 실행은 빠짐."""
+    res = {}
+    for k in ORACLES:
+        for split in SPLITS:
+            p = out / "oracle" / k / split / "results.json"
+            if p.exists():
+                for r in json.loads(p.read_text(encoding="utf-8"))["rows"]:
+                    res[(k, split, r["task"], r["variant"])] = r["success"]
+    return res
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("cmd", choices=["episodes"])
@@ -319,11 +362,10 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     out = Path(a.out)
     rows = episodes(issues=load_issues(out / "task_review.csv"))
-    og = out / "oracle_goal.json"
-    if og.exists():
-        ok = json.loads(og.read_text(encoding="utf-8"))
-        for e in rows:
-            e["oracle_goal_ok"] = ok.get(f"{e['split']}/{e['task']}/{e['variant']}")
+    ok = oracle_success(out)
+    for e in rows:
+        for k in ORACLES:
+            e[f"oracle_{k}"] = ok.get((k, e["split"], e["task"], e["variant"]))
     write_csv(rows, out / "episodes.csv")
     fails = [e for e in rows if not e["success"]]
     print(f"episodes={len(rows)} failed={len(fails)} replay_ok={sum(e['replay_ok'] for e in rows)}/{len(rows)}",

@@ -39,7 +39,10 @@ def oracle_keys(tasks: list[dict], maps: dict) -> dict:
     sms = {s: load_site(Path(d)) for s, d in maps.items()}
     out: dict = {}
     for t, _, q in T.episodes(tasks, T.VARIANTS):
-        keys = [tuple(k) for k in T.locate_gold(t, sms[t["site"]].gv)["keys"]]
+        gv = sms[t["site"]].gv
+        # 정확한 상태(템플릿에 '*' 없음: 오라클 지도가 넣은 정답 화면) 먼저. plan_for_query는 경로가 나오는 첫 후보를 쓴다
+        keys = sorted((tuple(k) for k in T.locate_gold(t, gv)["keys"]),
+                      key=lambda k: "*" in gv.states[k[0] or gv.actions[k[1]].src_state].url_template)
         k = (t["site"], q)
         if k in out and out[k] != keys:
             raise ValueError(f"요청문 겹침(정답 다름): {k}")
