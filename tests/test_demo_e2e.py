@@ -573,6 +573,60 @@ def test_govuk(p, max_docs=15):
 
 
 # ───────────────────────── 실행 ─────────────────────────
+def test_demo_commands():
+    """docs/demo.md 준비 명령 그대로(하위 프로세스): 서버가 지도 루트 + 사이트 폴더(hanbit-living)를 같이 읽고,
+    한빛 리빙 픽스처가 운영자 <script>를 넣고, 저장된 실사이트 지도(govuk-demo)는 네트워크 없이 경로를 낸다. LLM 0."""
+    import subprocess
+    import urllib.request
+    from axis.serve.store import load_all
+    py, sp, hp = sys.executable, free_port(), free_port()
+    try:
+        load_all([ROOT / "maps", ROOT / "maps" / "mini-admin"])
+        raise AssertionError("같은 site id 두 번이면 ValueError여야 함")
+    except ValueError:
+        pass
+    procs = [subprocess.Popen([py, "-m", "axis.serve", "--maps", "maps", "eval/maps/hanbit-living", "--port", str(sp),
+                               "--db", str(TMP / "cmd.db")], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE),
+             subprocess.Popen([py, "-m", "tests.fixtures.widget_v2_site", "--port", str(hp),
+                               "--widget", f"http://127.0.0.1:{sp}/widget.js"], cwd=ROOT,
+                              stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)]
+
+    def get(url):
+        return urllib.request.urlopen(url, timeout=5).read().decode()
+
+    def post(path, body):
+        req = urllib.request.Request(f"http://127.0.0.1:{sp}{path}", data=json.dumps(body).encode(),
+                                     headers={"content-type": "application/json"})
+        return json.load(urllib.request.urlopen(req, timeout=10))
+    try:
+        for _ in range(60):
+            try:
+                health = json.loads(get(f"http://127.0.0.1:{sp}/health"))
+                html = get(f"http://127.0.0.1:{hp}/")
+                break
+            except OSError:
+                time.sleep(0.25)
+        else:
+            raise AssertionError(f"demo commands did not start: {[p.poll() for p in procs]}")
+        tag_html = f'<script src="http://127.0.0.1:{sp}/widget.js" data-site="hanbit-living" async></script>'
+        hb = post("/session", {"site": "hanbit-living", "query": "의자 보러 가고 싶어"})
+        gov = post("/session", {"site": "govuk-demo", "query": "연금 얼마 받는지 알고 싶어"})
+        out = {"sites": health["sites"], "tag_once": html.count(tag_html),
+               "hanbit_top": hb["candidates"][0]["text"], "hanbit_kinds": [s["kind"] for s in hb["plan"]["steps"]],
+               "govuk_top": gov["candidates"][0]["text"], "govuk_steps": [s["text"] for s in gov["plan"]["steps"]],
+               "llm_calls": hb["llm_calls"] + gov["llm_calls"]}
+        RESULTS["demo_commands"] = out
+        assert {"mini-admin", "govuk-demo", "hanbit-living"} <= set(out["sites"]), out
+        assert out["tag_once"] == 1, out
+        assert out["hanbit_top"] == "의자 화면 열기" and out["hanbit_kinds"][0] == "hover", out
+        assert out["govuk_top"] == "국가 연금 예상 수령액 확인하기" and "State Pension" in out["govuk_steps"][0], out
+        assert out["llm_calls"] == 0, out
+    finally:
+        for pr in procs:
+            pr.terminate()
+            pr.wait(timeout=10)
+
+
 def run(name, fn, *a):
     t = time.time()
     try:
@@ -611,6 +665,7 @@ def main():
     CTX["db_has"] = db_has
     print(f"maps={maps_root} server={CTX['server_url']} site={origin} db={TMP / 'axis.db'}")
     ok = run("static: widget has no click/dispatch/submit calls", test_static_no_click)
+    ok &= run("demo commands: --maps maps + hanbit-living, hanbit <script>, stored gov.uk map offline", test_demo_commands)
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=not a.headed)
         ctx = browser.new_context(viewport={"width": 1280, "height": 900})
