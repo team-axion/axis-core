@@ -592,7 +592,8 @@ def plan_for_query(sm: SiteMap, query: str, src: str, k: int = 5, lang: str = "k
     cfg=None이면 LLM 0회 BM25 base(기본)."""
     t0 = time.perf_counter()
     st = LLMStats()
-    cands = search_goals(sm, query, k, cfg, st, here=src)
+    # here는 graph_here일 때만 넘김(그 밖에는 예전 호출 모양 그대로: 테스트의 가짜 search_goals 등)
+    cands = search_goals(sm, query, k, cfg, st, here=src) if cfg is not None and cfg.graph_here else search_goals(sm, query, k, cfg, st)
     t1 = time.perf_counter()
     chosen, plan = None, None
     for i, c in enumerate(cands):
