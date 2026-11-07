@@ -695,3 +695,13 @@ S1 실패 133개 중 30개(seed 1):
 - 하네스 바뀐 점: `eval/systems/map_widget.py`가 고르기 뒤에도 확인을 이어 줌, `eval/executor.py`가 `pick_unmatched` 기록. 옛 결과의 '확인 없는 위험 클릭'은
   슬롯 목표가 있었던 S0+Gg 첫 측정 4건만 영향(다른 변형은 그런 순서가 없었음, `results/graph-select/before`) [측정].
 - 표: `results/graph-select/report.md`(`python -m eval.graph_select_report`). 명령: `bash eval/graph_select_runs.sh safety|fresh3|cands`.
+
+## 20. graph-stage3: graph-fs 목록 손잡이 ablation (2026-11-07) → `docs/graph-stage3.md`
+
+- 사전 등록(실행 전 커밋 3485a8e5, fresh 보정 850eb1f8): 기준선 `graph-fs`(지금 코드로 다시 돌림, 138/300 그대로) 대비 손잡이 하나씩 6개 — 상위 화면 3/8,
+  이웃 0/2칸, 현재 위치 prior, 앵커 텍스트(review-3 D3 일부). 고르는 집합 fresh2+fresh3 안전 성공, 과제 단위 짝 검정 아래 끝 > 0일 때만 승급.
+- **결과: 승급 없음** [측정]. 후보 − B0: s3 +0.3, s8 +0.3, h0 +1.0 [−1.3, +4.0], h2 −0.3, anchor 0.0%p(60과제), here +1.9%p [+0.0, +5.7](fresh3 중간 시작 21과제).
+  21개 실행 전부 확인 없는 위험 클릭 0, stop 서버 위험 요청 0, LLM 최대 1.
+- 진단(LLM 0): h2·anchor는 목록을 거의 안 바꿈(같은 목록 94% / 99.7%, 상한 60과 중복 어휘 탓), s3/s8/h0은 74-93% 바꿔도 결과가 같음 → 병목은 목록이 아니라
+  지도 커버리지(graph-select §3). h0은 첫 안내 p50 1520 → 1133 ms(판정 기준 아님).
+- 회귀 `tests/test_graph_stage3.py`(가짜 LLM으로 목록 모든 줄 × 손잡이 7개, 위험 마지막 단계 확인 누락 0/10,165). 표 `results/graph-stage3/report.md`.

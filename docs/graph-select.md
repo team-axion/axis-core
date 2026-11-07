@@ -142,6 +142,8 @@ reachable 요청을 '못 찾음'으로 끊었다. 낱말(`w:`)은 어미를 안 
 
 ## 4. 3단계(그래프 쓰는 다른 방법) — 안 돌림
 
+> 2026-11-07 뒤에 실행함: `docs/graph-stage3.md`(화면 수 3/8, 이웃 0/2칸, 현재 위치, 앵커 텍스트 — 승급 없음, graph-fs 그대로).
+
 시간이 없어 사전 등록 ablation(현재 위치 prior, 이웃 0/1/2칸, 상위 화면 3/5/8, 두 번 부르기)은 실행하지 않았다. 손잡이는 이미 있다
 (`SearchConfig.graph_states`, `graph_cap`). 할 때 명령(고르는 집합 fresh2 + fresh3, 비교 대상 graph-fs):
 

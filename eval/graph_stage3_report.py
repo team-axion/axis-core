@@ -55,7 +55,7 @@ def list_lengths(splits: list[str]) -> dict[str, float]:
             for line in Path(f"eval/tasks/{sp}_{site}.jsonl").read_text(encoding="utf-8").splitlines():
                 if line.strip():
                     t = json.loads(line)
-                    reqs += [(sid, v) for v in t["variants"].values()]
+                    reqs += [(sid, v) for v in [t["request"], *t["variants"].values()]]   # canonical = request
     out = {}
     for k in KEYS:
         if k == "here":
