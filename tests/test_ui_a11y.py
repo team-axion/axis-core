@@ -359,8 +359,17 @@ def test_copy_rules():
     vals = re.findall(r":\s*(['\"])(.*?)(?<!\\)\1", block)
     texts = [v for _, v in vals]
     bad = [x for x in texts if re.search(r"!|주세요|드려요|드릴게요|할게요|해 드|[\U0001F300-\U0001FAFF]|\bplease\b|\bI will\b|\bI'll\b", x, re.I)]
-    RESULTS["copy_rules"] = {"strings": len(texts), "bad": bad}
+    # 같은 언어 안에서 키가 두 번 나오면 뒤엣것이 앞엣것을 조용히 덮는다(2차에서 'back'이 그랬음)
+    dup = {}
+    for lang in ("ko", "en"):
+        part = block[block.index(f"    {lang}: {{"):]
+        part = part[:part.index("\n    }")] if lang == "ko" else part
+        part = re.sub(r"region:\s*\{[^}]*\}", "region: {}", part)   # 안쪽 객체(영역 이름표)의 키는 따로
+        keys = re.findall(r"(?:^|[{,]\s*)([A-Za-z_][A-Za-z0-9_]*):\s*['\"\[{]", part, re.M)
+        dup[lang] = sorted({k for k in keys if keys.count(k) > 1})
+    RESULTS["copy_rules"] = {"strings": len(texts), "bad": bad, "duplicate_keys": dup}
     assert len(texts) > 150 and not bad, bad
+    assert not dup["ko"] and not dup["en"], dup
 
 
 def run(name, fn, *a):
