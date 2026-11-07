@@ -1,0 +1,16 @@
+[PASS] demo-shop: files
+[PASS] demo-shop: overview counts/colors {'nodes': 7, 'edges': 9, 'risk_edges': 0, 'sinks': 2}
+[PASS] demo-shop: route overlay {'steps': 4, 'ends_irreversible': True}
+[PASS] demo-shop: graph.json
+       demo-shop figures: {'overview': '78 texts, overlaps 0', 'state_card': '82 texts, overlaps 0', 'route': '59 texts, overlaps 0'}; builder.method=manual (손으로 만든 예시) → 탐색 순서 없음, 그림 생략
+[PASS] demo-shop: trace skipped for manual map
+[PASS] mini-admin: files
+[PASS] mini-admin: overview counts/colors {'nodes': 13, 'edges': 96, 'risk_edges': 0, 'sinks': 4}
+[PASS] mini-admin: route overlay {'steps': 3, 'ends_irreversible': True}
+[PASS] mini-admin: graph.json
+       mini-admin figures: {'overview': '136 texts, overlaps 0', 'state_card': '127 texts, overlaps 0', 'trace': '78 texts, overlaps 0', 'route': '114 texts, overlaps 0'}
+[PASS] synthetic: risky action with known dst is drawn red {'red_edges': 1, 'edges': 96}
+[PASS] demo-shop: aggregate_independent == test count {'nodes': 7, 'edges': 9, 'risk_edges': 0, 'sinks': 2}
+[PASS] mini-admin: aggregate_independent == test count {'nodes': 13, 'edges': 96, 'risk_edges': 0, 'sinks': 4}
+
+12/12 passed

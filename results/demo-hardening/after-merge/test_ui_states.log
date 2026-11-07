@@ -1,0 +1,12 @@
+[PASS] inbox_a vs inbox_b: same (기대 same) — 메일 내용·개수·시각·광고만 다름 | jaccard score=1.0
+[PASS] inbox_a vs inbox_c: same (기대 same) — 메일 2개뿐인 받은메일함 | jaccard score=0.931
+[PASS] home_a vs home_b: same (기대 same) — 추천 영상 목록만 다름 | jaccard score=0.8947
+[PASS] watch_a vs watch_b: same (기대 same) — 다른 영상의 시청 페이지 | jaccard score=0.9091
+[PASS] inbox_a vs inbox_modal: different (기대 different) — 환경설정 모달 열림 | overlay overlay: dialog:환경설정; state: page>dialog:환경설정/dialog:환경설정
+[PASS] inbox_a vs inbox_menu: different (기대 different) — 계정 메뉴 펼침 | overlay overlay: menu:; state: page>banner/button:최환 님
+[PASS] inbox_a vs sent: different (기대 different) — 보낸메일함으로 이동 | state state: page>navigation:메일함/link:받은메일함 #, page>navigation:메일함/link:보낸메일함; selection: page>n
+[PASS] inbox_a vs login: different (기대 different) — 로그아웃 상태 로그인 페이지 | state state: page>navigation:메일함/link:받은메일함 #; selection: page>navigation:메일함/link:받은메일함 #
+[PASS] inbox_a vs inbox_empty: different (기대 different) — 빈 받은메일함 | main_collection page>main
+[PASS] home_a vs watch_a: different (기대 different) — 홈 vs 시청 페이지 | state state: page>main/tab:전체; selection: page>main/tab:전체
+
+10/10 passed

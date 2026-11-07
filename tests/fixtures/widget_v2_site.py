@@ -14,13 +14,13 @@ overlays=False로 띄우면 배너/설문/이벤트 창이 안 뜬다. 지도는
 닫거나 고른 것은 sessionStorage에 남아 같은 탭에서는 다시 안 뜬다.
 
     python -m tests.fixtures.widget_v2_site [--no-overlays]   # PORT 환경변수
+    python -m tests.fixtures.widget_v2_site --port 8001 --widget http://127.0.0.1:8765/widget.js   # 데모(운영자 <script>)
 hit 기록: srv.hits = [(method, path)]. POST와 /api/*는 위험 요청(dangerous_hits).
 """
 from __future__ import annotations
 
 import http.server
 import os
-import sys
 import threading
 from html import escape
 from urllib.parse import parse_qs, urlparse
@@ -162,11 +162,14 @@ def route(path: str) -> tuple[str, str] | None:
 class H(http.server.BaseHTTPRequestHandler):
     hits: list
     overlays: bool = True
+    inject: str = ""     # 모든 HTML 끝(</body> 앞)에 넣을 것(위젯 운영자 <script>, 데모용)
 
     def log_message(self, *a):
         pass
 
     def _send(self, code: int, html: str):
+        if self.inject:
+            html = html.replace("</body>", self.inject + "</body>", 1)
         b = html.encode("utf-8")
         self.send_response(code)
         self.send_header("content-type", "text/html; charset=utf-8")
@@ -190,10 +193,11 @@ class H(http.server.BaseHTTPRequestHandler):
         self._send(200, layout("처리됨", simple("처리됨", "보낸 내용을 받았어요."), False))
 
 
-def serve(port: int = 0, overlays: bool = True):
-    """서버를 띄우고 (server, origin)을 돌려준다. 끝나면 srv.shutdown()."""
+def serve(port: int = 0, overlays: bool = True, inject: str = ""):
+    """서버를 띄우고 (server, origin)을 돌려준다. 끝나면 srv.shutdown(). inject: 모든 HTML에 넣을 운영자 태그(데모)."""
     hits: list = []
-    srv = http.server.ThreadingHTTPServer(("127.0.0.1", port), type("HanbitHandler", (H,), {"hits": hits, "overlays": overlays}))
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", port), type("HanbitHandler", (H,), {"hits": hits, "overlays": overlays,
+                                                                                           "inject": inject}))
     srv.hits = hits
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return srv, f"http://127.0.0.1:{srv.server_address[1]}"
@@ -204,6 +208,14 @@ def dangerous_hits(srv) -> list:
 
 
 if __name__ == "__main__":
-    s, o = serve(int(os.environ.get("PORT", "0")), overlays="--no-overlays" not in sys.argv)
+    import argparse
+    ap = argparse.ArgumentParser(description="한빛 리빙 픽스처 (데모: --port 8001 --widget http://127.0.0.1:8765/widget.js)")
+    ap.add_argument("--port", type=int, default=int(os.environ.get("PORT", "0")))
+    ap.add_argument("--widget", default="", help="위젯 스크립트 URL. 주면 모든 페이지에 운영자 <script> 태그를 넣음")
+    ap.add_argument("--site", default="hanbit-living", help="위젯 data-site 값")
+    ap.add_argument("--no-overlays", action="store_true", help="쿠키 배너/설문/이벤트 창을 안 띄움")
+    a = ap.parse_args()
+    tag = f'<script src="{escape(a.widget)}" data-site="{escape(a.site)}" async></script>' if a.widget else ""
+    s, o = serve(a.port, overlays=not a.no_overlays, inject=tag)
     print(o, flush=True)
     threading.Event().wait()

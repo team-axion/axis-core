@@ -1,4 +1,4 @@
-"""python -m axis.serve [--maps maps] [--host 127.0.0.1] [--port 8765] [--db axis.db]
+"""python -m axis.serve [--maps maps [eval/maps/hanbit-living ...]] [--host 127.0.0.1] [--port 8765] [--db axis.db]
                        [--cors REGEX] [--rate 50 --burst 200] [--max-body 262144]
                        [--lex base] [--label-sets a,b] [--llm-rewrite max|concat] [--llm-rerank [--llm-rerank-reject]]
                        [--legacy-api]"""
@@ -17,7 +17,8 @@ from axis.serve.search import LEX, SearchConfig
 
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(prog="python -m axis.serve", description="AXIS 데모 서버 v0 (기본 LLM 0회)")
-    ap.add_argument("--maps", default=str(ROOT / "maps"))
+    ap.add_argument("--maps", nargs="+", default=[str(ROOT / "maps")],
+                    help="지도 루트(들). 사이트 폴더(ACTIVE 있음)를 바로 줘도 됨. 예: --maps maps eval/maps/hanbit-living")
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--db", default=str(ROOT / "axis.db"))
@@ -41,7 +42,7 @@ def main(argv=None) -> None:
                        rerank_reject=a.llm_rerank_reject, llm_url=a.llm_url, llm_model=a.llm_model,
                        llm_timeout=a.llm_timeout)
     sets = [x.strip() for x in a.label_sets.split(",") if x.strip()] if a.label_sets else None
-    uvicorn.run(create_app(Path(a.maps), Path(a.db), cors=a.cors, rate=a.rate, burst=a.burst,
+    uvicorn.run(create_app([Path(m) for m in a.maps], Path(a.db), cors=a.cors, rate=a.rate, burst=a.burst,
                            max_body=a.max_body, search=cfg, label_sets=sets,
                            legacy_api=a.legacy_api), host=a.host, port=a.port,
                 log_level="warning",

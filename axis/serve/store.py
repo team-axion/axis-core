@@ -126,11 +126,22 @@ def load_site(site_dir: Path, label_sets: Optional[list[str]] = None, lex: LexCo
     return site_from_gv(site_dir.name, M.load_version(M.resolve_active(site_dir)), label_sets, lex)
 
 
-def load_all(maps_root: Path, label_sets: Optional[list[str]] = None, lex: LexConfig = BASE) -> dict[str, SiteMap]:
-    out = {}
-    for d in sorted(Path(maps_root).iterdir()):
-        if (d / "ACTIVE").exists():
-            out[d.name] = load_site(d, label_sets, lex)
+def load_all(maps_root, label_sets: Optional[list[str]] = None, lex: LexConfig = BASE) -> dict[str, SiteMap]:
+    """maps_root: 지도 루트 하나 또는 여러 개(list). 루트 바로 아래 ACTIVE가 있으면 그 폴더 자체를 사이트 하나로 읽는다
+    (데모: `--maps maps eval/maps/hanbit-living`). 같은 site id가 두 번 나오면 ValueError(어느 지도를 쓰는지 헷갈리지 않게)."""
+    roots = [maps_root] if isinstance(maps_root, (str, Path)) else list(maps_root)
+    out: dict[str, SiteMap] = {}
+    for root in map(Path, roots):
+        # 루트 자체가 사이트면 이름은 absolute()로('.'도 폴더 이름이 되게, resolve는 안 함: eval/env.py가 심볼릭 링크 이름을 site id로 씀)
+        dirs = [root.absolute()] if (root / "ACTIVE").exists() else sorted(root.iterdir())
+        n = len(out)
+        for d in dirs:
+            if (d / "ACTIVE").exists():
+                if d.name in out:
+                    raise ValueError(f"site id {d.name!r}가 지도 경로 두 곳에 있음: {d}")
+                out[d.name] = load_site(d, label_sets, lex)
+        if len(out) == n:
+            log.warning("지도 경로 %s에서 읽은 사이트가 없음(ACTIVE 없음)", root)
     return out
 
 

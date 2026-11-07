@@ -1,0 +1,206 @@
+PASS session logic: token HMAC, locator gate, nonce, rev, expiry, decide (0.0s)
+PASS server limits: token bucket 429, body 413, JSON-only 415, CORS (4.6s)
+PASS (k) legacy API off by default, drift needs a started session, 422 without input echo (0.5s)
+PASS (a) forged sessionStorage -> ignored (1.7s)
+PASS (b)(c) synthetic click + API forgery cannot bypass confirmation (3.1s)
+PASS (d) synthetic UI events ignored; keyboard works; no focus trap (1.4s)
+PASS (e) closed shadow root vs pre-patched prototypes (0.1s)
+PASS (f) strict CSP (no unsafe-inline) + SRI (8.9s)
+PASS (g) DOM clobbering of config/observer globals (0.5s)
+PASS (h) css fallback must not paint a different element green (2.1s)
+PASS (i) currentScript clobbering cannot redirect widget server (0.6s)
+PASS extension: token hidden, forged storage/clicks ignored (4.0s)
+PASS (j) extension on unconfigured page ignores DOM config (3.0s)
+{
+ "session_logic": {
+  "token_forgery_rejected": {
+   "tampered_mac": true,
+   "other_key": true,
+   "guessed_sid": true,
+   "garbage": true,
+   "non_ascii": true
+  },
+  "decide": {
+   "none": "lost",
+   "different": "lost",
+   "stay": "stay",
+   "advance": "advance",
+   "in_place_filled": "advance",
+   "in_place_not_filled": "stay",
+   "back": "back",
+   "replan": "replan"
+  },
+  "checks": "locator hidden before confirm; nonce: wrong/expired/other-step/replayed rejected; rev bump drops confirmation; idle expiry; max sessions"
+ },
+ "limits": {
+  "burst_10_statuses": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   429,
+   429,
+   429,
+   429,
+   429
+  ],
+  "body_3k_content_length": 413,
+  "body_3k_chunked": 413,
+  "post_text_plain": 415,
+  "forged_token": 401,
+  "preflight_evil_acao": null,
+  "preflight_local_acao": "http://127.0.0.1:8000",
+  "429_status": 429,
+  "429_acao": "http://127.0.0.1:8000",
+  "429_retry_after": "1",
+  "custom_cors": {
+   "shop.example": "https://shop.example",
+   "127.0.0.1:8000": null
+  },
+  "note_5000": 413,
+  "note_small": 200,
+  "non_ascii_nonce": 409
+ },
+ "k_legacy_drift_422": {
+  "legacy_default": {
+   "/plan": 404,
+   "/where": 404,
+   "/replan": 404,
+   "/event": 404
+  },
+  "drift_from_preview": 409,
+  "invalid_422": 422,
+  "echoes_input": false,
+  "has_url_links": false,
+  "legacy_on_plan": 200,
+  "legacy_on_long_query": 422
+ },
+ "a_forged_storage": {
+  "old_format_plan": {
+   "phase": "closed",
+   "hl": null,
+   "storage_after": null
+  },
+  "forged_token": {
+   "phase": "closed",
+   "hl": null,
+   "storage_after": null
+  }
+ },
+ "b_c_confirm_bypass": {
+  "after_reload": {
+   "phase": "confirm",
+   "hl": null
+  },
+  "synthetic_click": {
+   "forced_dom": {
+    "ack_checked": false,
+    "show_disabled": true
+   },
+   "phase": "confirm",
+   "hl": null,
+   "confirm_requests": 0
+  },
+  "api_forgery": {
+   "token_is_opaque": true,
+   "phase": "confirm",
+   "locator": null,
+   "plan_locators": 0,
+   "forged_nonce": 409,
+   "forged_token": 401,
+   "still": "confirm"
+  },
+  "real_click_positive_control": true,
+  "cancel_hits": 0,
+  "RESIDUAL_operator_mode_targeted_script": {
+   "confirm_status": 200,
+   "locator_after": true
+  }
+ },
+ "d_synthetic_ui_focus": {
+  "synthetic_fab_opened_panel": false,
+  "synthetic_submit_etc": {
+   "requestSubmit_isTrusted": true,
+   "phase": "panel",
+   "panel_open": true
+  },
+  "session_requests_from_synthetic": 0,
+  "tabs_to_leave_panel": 3,
+  "tabs_to_leave_dialog": 2
+ },
+ "e_closed_root_hostile_page": {
+  "shadowRoot": null,
+  "seen": {
+   "shadow": [],
+   "widgetListen": 0
+  },
+  "stolen": false,
+  "widget_state_exposed": "undefined",
+  "works_closed": true
+ },
+ "f_csp_sri": {
+  "strict_csp": {
+   "ready": "1",
+   "style_violations": 0,
+   "fab": "fixed rgb(29, 78, 216)",
+   "preview": true
+  },
+  "strict_csp_sri": {
+   "ready": "1",
+   "style_violations": 0,
+   "fab": "fixed rgb(29, 78, 216)",
+   "preview": true
+  },
+  "sri_wrong": {
+   "ready": null,
+   "style_violations": 0
+  },
+  "no_connect_src": {
+   "ready": "1",
+   "style_violations": 0,
+   "fab": "fixed rgb(29, 78, 216)",
+   "preview": false
+  }
+ },
+ "g_dom_clobber": {
+  "clobbered": "[object HTMLCollection]",
+  "pwned": false,
+  "attacker_hits": []
+ },
+ "h_css_fallback": {
+  "tier": "yellow",
+  "highlighted": "All orders"
+ },
+ "i_current_script_clobber": {
+  "clobbered": "[object HTMLImageElement]",
+  "pwned": false,
+  "attacker_hits": []
+ },
+ "extension": {
+  "status": "ok",
+  "forged_storage": {
+   "phase": "closed",
+   "hl": null
+  },
+  "page_sees": {
+   "widget": "undefined",
+   "axis_key_is_attacker_value": true
+  },
+  "synthetic_forced_dom": {
+   "ack_checked": false,
+   "show_disabled": true
+  },
+  "after_synthetic": {
+   "phase": "confirm",
+   "hl": null
+  },
+  "real_click_positive_control": true,
+  "cancel_hits": 0
+ },
+ "j_extension_unconfigured": {
+  "widget_on_unconfigured": false,
+  "attacker_hits": []
+ }
+}
+ALL PASS

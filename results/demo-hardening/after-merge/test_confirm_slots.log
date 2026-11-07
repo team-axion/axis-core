@@ -1,0 +1,46 @@
+PASS test_1_plan_rule
+PASS test_2_session_view
+PASS test_3_widget_pick_then_confirm
+PASS test_4_harness_carry
+{
+ "plan": {
+  "checked_goal_actions": 79,
+  "bad": 0,
+  "slot_steps": [
+   [
+    "click",
+    "no",
+    false,
+    "masked"
+   ],
+   [
+    "click",
+    "yes",
+    true,
+    "slot"
+   ]
+  ]
+ },
+ "session": {
+  "before_confirm_locator": null,
+  "slot_list": true
+ },
+ "widget": {
+  "items": [
+   "작은 숲 이야기 — 반납일 11월 20일 상세 연장",
+   "빵 굽는 아침 — 반납일 11월 22일 상세 연장",
+   "파이썬 첫걸음 — 반납일 11월 25일 상세 연장",
+   "바다 새 도감 — 반납일 11월 28일 상세 연장"
+  ],
+  "dialog": "되돌릴 수 없는 단계예요\n\n이 단계는 되돌릴 수 없어요. 누르면 바로 처리되고 취소할 방법이 없을 수 있어요. 고른 항목: 빵 굽는 아침 — 반납일 11월 22일 상세 연장. (다음 단계: 목록에서 고른 줄의 버튼을 누르세요)\n\n되돌릴 수 없다는 걸 이해했어요\n버튼 위치 보기\n그만두기\n\n위젯은 버튼을 대신 누르지 않아요. 누를지는 직접 정하세요.",
+  "post": [
+   [
+    "POST",
+    "/api/loans/202/extend"
+   ]
+  ],
+  "repick_drops_confirm": true
+ },
+ "harness": "ok"
+}
+4/4 passed in 14s
