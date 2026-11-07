@@ -53,8 +53,12 @@ def _job(job: dict) -> dict:
 
 
 def gold_keys_by_task(tasks: list[dict], maps: dict | None = None) -> dict:
-    """S0 목표 검색 채점용 지도 키. 지도에 정답이 없으면(map_goal=null) None. maps = 사이트별 지도 디렉터리 바꾸기.
-    노이즈 지도에서 정답 상태/행동이 사라졌으면 빈 목록(검색 채점에서 '후보에 없음'으로 셈)."""
+    """S0 목표 검색 채점용 지도 키(-> 행의 has_map_gold, retrieval_rank). maps = 사이트별 지도 디렉터리 바꾸기.
+    - map_goal이 있으면 그것을 이 지도에서 푼다. 노이즈 지도에서 정답 상태/행동이 사라졌으면 빈 목록(검색 채점에서 '후보에 없음'으로 셈).
+    - map_goal이 null이고 작성자가 지도를 안 본 split(tasks.MAP_BLIND_SPLITS: fresh/fresh2/fresh3/widget)이면 보이는 정답(goal)을
+      이 지도에서 찾는다(tasks.locate_gold). 찾으면 그 키, 없으면 None. 예전에는 여기서 바로 None이라 fresh 계열 모든 행이
+      has_map_gold=False, retrieval_rank=None이었다(docs/reachable-analysis.md §측정 버그).
+    - 그 밖의 null(dev/test/realsite: 작성자가 '지도에 없음'으로 판정, docs/eval.md)과 unreachable은 None(검색 채점에서 빠짐)."""
     from axis.serve.store import load_site
     from eval.env import MAP_DIRS
     dirs = {**MAP_DIRS, **{k: Path(v) for k, v in (maps or {}).items()}}
@@ -63,7 +67,9 @@ def gold_keys_by_task(tasks: list[dict], maps: dict | None = None) -> dict:
         if t["site"] not in sms:
             sms[t["site"]] = load_site(dirs[t["site"]])
         if not t.get("map_goal"):
-            out[t["id"]] = None
+            blind = t.get("goal") and t.get("split") in T.MAP_BLIND_SPLITS
+            keys = T.locate_gold(t, sms[t["site"]].gv)["keys"] if blind else []
+            out[t["id"]] = [list(k) for k in keys] or None
             continue
         keys = []
         for mg in t["map_goal"]:          # 정답이 여럿이면 지도에 남은 것만(하나가 없어도 나머지는 살림)
