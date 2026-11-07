@@ -585,11 +585,12 @@ def test_demo_commands():
         raise AssertionError("같은 site id 두 번이면 ValueError여야 함")
     except ValueError:
         pass
+    assert list(load_all(ROOT / "eval" / "maps" / "hanbit-living")) == ["hanbit-living"]   # 사이트 폴더를 바로 줘도 됨
     procs = [subprocess.Popen([py, "-m", "axis.serve", "--maps", "maps", "eval/maps/hanbit-living", "--port", str(sp),
-                               "--db", str(TMP / "cmd.db")], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE),
+                               "--db", str(TMP / "cmd.db")], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL),
              subprocess.Popen([py, "-m", "tests.fixtures.widget_v2_site", "--port", str(hp),
                                "--widget", f"http://127.0.0.1:{sp}/widget.js"], cwd=ROOT,
-                              stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)]
+                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)]
 
     def get(url):
         return urllib.request.urlopen(url, timeout=5).read().decode()
@@ -624,7 +625,11 @@ def test_demo_commands():
     finally:
         for pr in procs:
             pr.terminate()
-            pr.wait(timeout=10)
+        for pr in procs:
+            try:
+                pr.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                pr.kill()
 
 
 def run(name, fn, *a):

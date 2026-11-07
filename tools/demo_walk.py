@@ -132,7 +132,8 @@ def s5_lost(page):
 
 def s5b_stop(page):
     page.locator("axis-help .stop").click()
-    return {}
+    page.wait_for_function(f"() => !{W}.hasAttribute('data-hl') && {W}.getAttribute('data-tier') !== 'red'")
+    return {"phase": phase(page)}
 
 
 def h1_hover(page):
@@ -164,6 +165,7 @@ def h3_arrive(page):
     page.wait_for_url("**/furniture/chairs/")
     wait_attr(page, "data-phase", "done")
     out = {"msg": page.locator("axis-help .bar .msg").inner_text(), "survey_shown": page.locator("#survey").count()}
+    assert "도착했어요" in out["msg"] and out["survey_shown"] == 1, out          # 설문 창은 픽스처가 띄움(대본에 적음)
     page.locator("axis-help .stop").click()
     return out
 

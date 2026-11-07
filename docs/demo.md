@@ -16,7 +16,7 @@ $PY -m tests.fixtures.mini_admin --port 8000 --widget http://127.0.0.1:8765/widg
 $PY -m tests.fixtures.widget_v2_site --port 8001 --widget http://127.0.0.1:8765/widget.js    # 3) 한빛 리빙 (한국어 쇼핑몰)
 ```
 
-- 1)은 `maps/` 아래 ACTIVE 지도 6개(mini-admin, govuk-demo, 그리고 평가용 실사이트 지도 datago, govuk, konkuk, sauce) + 한빛 리빙 지도 1개를 읽는다. `--maps`는 지도 루트를 여러 개 받고, ACTIVE가 있는 사이트 폴더를 바로 줘도 된다. 같은 site id가 두 곳에 있으면 시작하지 않는다(오류). `--maps` 없이 띄우면 예전처럼 `maps/`만 읽어서 한빛 리빙에서는 위젯이 지도를 못 찾는다.
+- 1)은 `maps/` 아래 ACTIVE 지도 6개(mini-admin, govuk-demo, 그리고 평가용 실사이트 지도 datago, govuk, konkuk, sauce) + 한빛 리빙 지도 1개를 읽는다. `--maps`는 지도 루트를 여러 개 받고, ACTIVE가 있는 사이트 폴더를 바로 줘도 된다. 같은 site id가 두 곳에 있으면 시작하지 않는다(오류). `--maps` 없이 띄우면 예전처럼 `maps/`만 읽어서 한빛 리빙에서 물으면 "서버와 연결이 안 돼요: unknown site hanbit-living"이 뜬다.
 - 2), 3)은 모든 페이지에 운영자 `<script>` 한 줄을 넣는다. 3)은 쿠키 배너, 설문 창(/furniture/ 아래), 호버 메뉴가 있는 픽스처다(`tests/fixtures/widget_v2_site.py`, 배너를 끄려면 `--no-overlays`). 한 번 닫은 배너는 같은 탭의 sessionStorage에 남아 다시 안 뜬다. 처음 상태로 보려면 새 탭.
 - 확장(gov.uk용): `chrome://extensions` → 개발자 모드 → "압축해제된 확장 프로그램 로드" → `extension/` 폴더. 확장은 127.0.0.1:8000(mini-admin)과 www.gov.uk에서만 위젯을 넣는다(`extension/config.js`). 운영자 태그가 이미 있는 페이지에서는 먼저 뜬 쪽 하나만 뜬다.
 - `demo/index.html`(= `http://127.0.0.1:8765/demo/`)은 태그 한 줄 예시와 링크가 있는 시작 페이지다. 이 페이지 자체는 지도에 없는 화면이라 여기서 물으면 빨간 "지도에 없는 화면" 안내가 나온다.
@@ -33,7 +33,7 @@ $PY -m tests.fixtures.widget_v2_site --port 8001 --widget http://127.0.0.1:8765/
 
 ## 2. 11/21 데모 대본 (3분)
 
-준비가 끝난 상태(§2.1)에서 시작한다. 크롬 탭 세 개를 새로 연다: ① `http://127.0.0.1:8000/` ② `http://127.0.0.1:8001/` ③ `https://www.gov.uk/`(인터넷이 될 때만). 화면 확대 125%. 아래 "화면" 칸은 `tools/demo_walk.py`가 찍은 화면(`results/demo-hardening/walk/*.png`)과 같다.
+준비가 끝난 상태(§2.1)에서 시작한다. 크롬 탭 세 개를 새로 연다: ① `http://127.0.0.1:8000/` ② `http://127.0.0.1:8001/` ③ `https://www.gov.uk/`(인터넷이 될 때만). 화면 확대 125%. 아래 "화면" 칸의 파일은 `tools/demo_walk.py`가 main 병합 뒤 코드로 찍은 화면이다(`results/demo-hardening/walk/*.png`, 커밋됨).
 
 | 시간 | 할 일(말할 것) | 화면에 나와야 하는 것 |
 |---|---|---|
@@ -69,7 +69,7 @@ curl -s -o /dev/null -w "%{http_code}\n" -m 5 https://www.gov.uk/    # 200이면
 ```
 
 - 리허설(`demo_walk.py`)은 떠 있는 서버에 세션을 몇 개 만든다(StepEvent가 `axis.db`에 남음). 깨끗한 기록이 필요하면 `--db`를 다른 파일로 서버를 띄운다.
-- 크롬(사람이 직접, 자동 점검이 못 하는 부분): `chrome://extensions`에서 AXIS 확장 새로고침(↻), 오류 없음 확인. 설치된 Google Chrome은 명령줄로 확장을 못 올려서 확장은 자동 점검이 Chromium에서만 했다(§10). 그래서 리허설 때 크롬에서 ③ 탭 대본 한 번(인터넷이 될 때)을 손으로 해 본다. 탭 세 개는 리허설 뒤 **새로** 연다(리허설한 탭은 쿠키 배너가 이미 닫혀 있음).
+- 크롬(사람이 직접, 자동 점검이 못 하는 부분): `chrome://extensions`에서 AXIS 확장 새로고침(↻), 오류 없음 확인. 설치된 Google Chrome은 명령줄로 확장을 못 올려서 확장은 자동 점검이 Chromium에서만 했다(§10). 그래서 리허설 때 확장을 켠 크롬에서 ① 탭 대본 한 번(127.0.0.1:8000은 운영자 태그와 확장이 둘 다 위젯을 넣으려 하고 먼저 뜬 쪽 하나만 남는다. 확장 쪽이 남는 경우는 자동 점검에 없음)과 ③ 탭 대본 한 번(인터넷이 될 때)을 손으로 해 본다. 탭 세 개는 리허설 뒤 **새로** 연다(리허설한 탭은 쿠키 배너가 이미 닫혀 있음).
 - 화면: 알림 끄기, 확대 125%, 터미널은 다른 데스크톱으로.
 - vLLM(학교 LLM, localhost:18001)은 대본에 필요 없다. 켜거나 끄지 않는다.
 
@@ -78,7 +78,7 @@ curl -s -o /dev/null -w "%{http_code}\n" -m 5 https://www.gov.uk/    # 200이면
 | 증상 | 확인 | 이렇게 한다 |
 |---|---|---|
 | 도움 버튼이 안 뜸 | `curl -s http://127.0.0.1:8765/health`가 안 되면 서버가 죽음 | 1) 서버를 다시 띄운다(§1 명령). 진행 중이던 안내는 끊긴다: 옛 토큰은 401이 되고 위젯은 닫힌 상태로 돌아온다. 페이지를 새로 고치고 **도움**부터 다시(`tools/demo_fallback_check.py` 3번이 확인) |
-| 한빛 리빙에서 "지도에 없는 화면" | `/health`의 sites에 hanbit-living이 없음 | 서버를 `--maps maps eval/maps/hanbit-living`으로 다시 띄운다 |
+| 한빛 리빙에서 물으면 "서버와 연결이 안 돼요: unknown site hanbit-living" | `/health`의 sites에 hanbit-living이 없음(서버를 `--maps` 없이 띄움) | 서버를 `--maps maps eval/maps/hanbit-living`으로 다시 띄운다 |
 | vLLM이 502 / 꺼짐 | `curl -s -o /dev/null -w "%{http_code}" http://localhost:18001/v1/models` | 대본은 LLM을 안 부르므로 그대로 진행. 서버를 `--llm-*`로 띄웠다면 요청마다 BM25로 물러나 후보와 경로는 같다(502 가짜 서버와 연결 거절 둘 다 확인, §10). 그래도 기본 명령(LLM 0회)으로 다시 띄운다. LLM 관련 숫자는 커밋된 결과(`results/numbers.json`, `test_numbers`가 최신인지 검사)로만 말하고 시연 중에 부르지 않는다 |
 | 인터넷 끊김 | `curl -m 5 https://www.gov.uk/` 실패 | ①② 탭과 서버는 전부 127.0.0.1이라 그대로 된다(리허설의 바깥 요청 0). ③ 대신 `open docs/figures/govuk-demo/route.png`(저장된 지도의 경로), 더 보여 줄 때 `open docs/figures/viewer.html`(지도 뷰어, 파일로 열림). 서버 응답을 직접 보일 때: `curl -s -X POST http://127.0.0.1:8765/session -H 'content-type: application/json' -d '{"site":"govuk-demo","query":"연금 얼마 받는지 알고 싶어"}'` → 후보 "국가 연금 예상 수령액 확인하기", 단계 "'Check your State Pension forecast' 링크를 누르세요", `llm_calls` 0 |
 | gov.uk는 열리는데 위젯이 안 뜸 | `chrome://extensions`에서 확장 오류, 서버가 :8765인지 | 확장 새로고침 → 탭 새로고침. 안 되면 위 route.png로 |

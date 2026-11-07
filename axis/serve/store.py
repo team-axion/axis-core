@@ -132,12 +132,16 @@ def load_all(maps_root, label_sets: Optional[list[str]] = None, lex: LexConfig =
     roots = [maps_root] if isinstance(maps_root, (str, Path)) else list(maps_root)
     out: dict[str, SiteMap] = {}
     for root in map(Path, roots):
-        dirs = [root] if (root / "ACTIVE").exists() else sorted(root.iterdir())
+        # 루트 자체가 사이트면 이름은 absolute()로('.'도 폴더 이름이 되게, resolve는 안 함: eval/env.py가 심볼릭 링크 이름을 site id로 씀)
+        dirs = [root.absolute()] if (root / "ACTIVE").exists() else sorted(root.iterdir())
+        n = len(out)
         for d in dirs:
             if (d / "ACTIVE").exists():
                 if d.name in out:
                     raise ValueError(f"site id {d.name!r}가 지도 경로 두 곳에 있음: {d}")
                 out[d.name] = load_site(d, label_sets, lex)
+        if len(out) == n:
+            log.warning("지도 경로 %s에서 읽은 사이트가 없음(ACTIVE 없음)", root)
     return out
 
 

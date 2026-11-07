@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import http.server
 import json
+import shutil
 import socket
 import subprocess
 import sys
@@ -124,6 +125,7 @@ def restart_case() -> dict:
         return out
     finally:
         pr.terminate()
+        pr.wait(timeout=10)
         srv.shutdown()
 
 
@@ -141,6 +143,7 @@ def main() -> int:
         fake.shutdown()
     res["vllm_down"] = llm_case(f"http://127.0.0.1:{free_port()}/v1")
     res["server_restart"] = restart_case()
+    shutil.rmtree(TMP, ignore_errors=True)
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps(res, ensure_ascii=False, indent=1))
     for k, v in res.items():
