@@ -83,6 +83,13 @@ SEARCH = {"base": None, "rerank": {"rerank": True}, "rerank-reject": {"rerank": 
           "graph-v1": {"graph_pick": True, "graph_prompt": "graph-v1", "graph_none_item": True},
           "graph-fs": {"graph_pick": True, "graph_prompt": "graph-v0fs"},
           "graph-gate": {"graph_pick": True, "graph_gate": True},
+          # graph-stage3 ablation(사전 등록 docs/graph-stage3.md §1): graph-fs에서 손잡이 하나씩
+          "graph-fs-s3": {"graph_pick": True, "graph_prompt": "graph-v0fs", "graph_states": 3},
+          "graph-fs-s8": {"graph_pick": True, "graph_prompt": "graph-v0fs", "graph_states": 8},
+          "graph-fs-h0": {"graph_pick": True, "graph_prompt": "graph-v0fs", "graph_hops": 0},
+          "graph-fs-h2": {"graph_pick": True, "graph_prompt": "graph-v0fs", "graph_hops": 2},
+          "graph-fs-here": {"graph_pick": True, "graph_prompt": "graph-v0fs", "graph_here": True},
+          "graph-fs-anchor": {"graph_pick": True, "graph_prompt": "graph-v0fs", "graph_anchor": True},
           # (labeler-v1) LLM 0회 다필드 BM25 / LLM 1회 rerank-reject에 negative 라벨을 보여 주는 판
           "mf-sum": {"fields": "mf-sum"}, "mf-req": {"fields": "mf-req"}, "mf-max": {"fields": "mf-max"},
           "neg": {"neg_reject": True}, "rerank-reject-v1": {"rerank": True, "rerank_reject": True, "rerank_prompt": "rerank-v1"}}

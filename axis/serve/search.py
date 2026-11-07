@@ -139,6 +139,10 @@ class SearchConfig:
     graph_prompt: str = "graph-v0"     # graph-v1 = 목록 끝에 [없음] 줄(graph_none_item), graph-v0fs = 다른 사이트 대조 예시 2개
     graph_none_item: bool = False      # 목록 끝에 '[없음] 요청을 이루는 목표가 목록에 없음'을 붙이고 그걸 고르면 0(없음)
     graph_gate: bool = False           # 어휘 관문: MIN_SCORE 넘는 목표가 없고 요청 낱말(w:)이 지도 문서와 하나도 안 겹치면 LLM 없이 없음
+    # (graph-stage3 ablation, 사전 등록 docs/graph-stage3.md §1, 전부 기본 = graph-select와 같음)
+    graph_hops: int = 1                # 이웃 칸 수: 0 = 상위 화면 목표만, 1 = 한 칸 이웃(예전), 2 = 두 칸 이웃까지
+    graph_here: bool = False           # 현재 화면(entry가 아니면)을 상위 화면 맨 앞에 끼움
+    graph_anchor: bool = False         # 화면 순위에 '들어오는 행동 이름' 앵커 문서 점수(max)를 씀(review-3 D3의 앵커 부분)
     llm_url: Optional[str] = None      # None이면 axis.llmclient 기본값
     llm_model: Optional[str] = None
     llm_timeout: float = 8.0
@@ -167,6 +171,9 @@ class SearchConfig:
                 **({"graph_prompt": self.graph_prompt} if self.graph_prompt != "graph-v0" else {}),
                 **({"graph_none_item": True} if self.graph_none_item else {}),
                 **({"graph_gate": True} if self.graph_gate else {}),
+                **({"graph_hops": self.graph_hops} if self.graph_pick and self.graph_hops != 1 else {}),
+                **({"graph_here": True} if self.graph_here else {}),
+                **({"graph_anchor": True} if self.graph_anchor else {}),
                 **extra, "llm": self.uses_llm}
 
 

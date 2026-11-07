@@ -38,3 +38,8 @@ results/builder-v02/fresh/*/cache/
 
 # demo-hardening 반복 실행 화면(로그와 walk.json만 커밋)
 results/demo-hardening/repeat/walk-run*/*.png
+# graph-stage3: LLM 캐시/트레이스는 git 밖(results.json, summary.md만 커밋)
+results/graph-stage3/*/*/cache/
+results/graph-stage3/*/*/traces/
+results/graph-stage3/*/*.log
+results/graph-stage3/run*.out
