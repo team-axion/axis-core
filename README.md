@@ -33,8 +33,8 @@ python -m tests.test_builder                                                 # �
 python -m axis.build --url <시작 URL> --site <id> --out <maps 루트> [--depth 2 --explore-search]   # 지도 만들기
 python -m axis.build.replay <버전 디렉터리> --site-url <URL> --sample 30                          # 지도 정확도(edge replay)
 python -m axis.serve --maps maps eval/maps/hanbit-living                     # 데모 서버 :8765 (docs/demo.md, --maps 없으면 maps/만)
-python -m tests.fixtures.mini_admin --port 8000 --widget http://127.0.0.1:8765/widget.js   # 위젯 태그가 들어간 데모 사이트
-python -m tests.fixtures.widget_v2_site --port 8001 --widget http://127.0.0.1:8765/widget.js   # 한빛 리빙(호버 메뉴, 쿠키 배너)
+python -m tests.fixtures.mini_admin --port 8000 --widget http://127.0.0.1:8765/widget.js --skin   # 위젯 태그가 들어간 데모 사이트(--skin = 데모 겉모습, CSS만)
+python -m tests.fixtures.widget_v2_site --port 8001 --widget http://127.0.0.1:8765/widget.js --skin   # 한빛 리빙(호버 메뉴, 쿠키 배너)
 python tools/demo_walk.py && python tools/demo_fallback_check.py             # 데모 리허설 14단계 + 물러나기 점검 3개 (docs/demo.md §2.1)
 python -m tests.test_demo_e2e [--govuk]                                      # 데모 e2e 13개 (운영자 모드 + 데모 명령 + 확장 + 선택 gov.uk)
 python -m axis.pipeline run --url <시작 URL> --site <id> [--depth 1 ...]   # 빌드 → 게이트 → ACTIVE 또는 candidate (docs/pipeline.md)
@@ -42,6 +42,7 @@ python -m axis.pipeline status | list --site <id> | rollback --site <id> | drift
 python -m tests.test_pipeline                                                # 파이프라인/drift/verify 9개 (약 3-4분)
 python tools/viz_map.py all && python -m tests.test_viz                     # 지도 그림 27장 → docs/figures, 검증 12개 (docs/viz.md)
 python -m tests.test_security && python -m tests.test_widget_polish        # 보안 10개 + 위젯 다듬기 3개 (docs/security.md)
+python -m tests.test_ui_a11y && python -m tests.test_demo_skins             # 위젯 접근성 6개 + 데모 스킨이 픽스처 DOM을 안 바꿨다는 증명 (docs/ui-redesign.md)
 python -m tests.test_label_llm                                               # LLM 라벨러/검색 설정 14개 (LLM 서버 꺼지면 1개 SKIP)
 python -m axis.label.llm <버전 디렉터리> --label-set ls-llm-v0                 # LLM 라벨(학교 서버 localhost:18001, docs/labeler.md)
 python -m eval.label.eval_labels && python -m eval.label.eval_search         # 라벨/검색 평가(캐시 있으면 LLM 0회)

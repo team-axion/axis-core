@@ -1,0 +1,88 @@
+/* Riverside Public Library 데모 스킨 2차 (docs/ui-redesign.md §8). DOM/글자는 그대로, 픽스처 기본 CSS 뒤에 붙는다.
+   크림빛 흰 바탕 + 남색 + 벽돌색 하나, 시스템 세리프 제목, 둥근 카드(16-20)와 알약 버튼, 부드러운 그림자.
+   메뉴 펼침(.sub absolute)은 그림자 있는 둥근 카드로(내용 위에 뜨는 층이라는 것이 보이게). 창(role=dialog)은 흐름 안 그대로. */
+:root {
+  --bg: #fbfaf6; --card: #fff; --well: #f3f1ea; --line: rgba(0, 0, 0, .08); --line-2: rgba(0, 0, 0, .14);
+  --ink: #1f2a44; --ink-2: #344055; --muted: #5a6273;
+  --accent: #b5462a; --accent-2: #963820; --accent-10: #f8e9e4; --navy: #1f2a44;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .05), 0 6px 20px rgba(20, 30, 60, .08);
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "Apple SD Gothic Neo", sans-serif;
+  color-scheme: light;
+}
+html { background: var(--bg); }
+body { margin: 0; font: 16px/1.6 var(--sans); color: var(--ink-2); background: var(--bg); -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+a { color: var(--ink); text-decoration-color: var(--accent); text-underline-offset: .18em; }
+a:hover { color: var(--accent-2); }
+
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 12px 32px; background: var(--card); box-shadow: 0 1px 0 var(--line), 0 2px 8px rgba(0, 0, 0, .04); }
+header > a:first-child { display: inline-flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 22px; font-weight: 700; color: var(--ink); text-decoration: none; }
+header > a:first-child::before { content: ""; width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(160deg, var(--navy) 55%, var(--accent) 55%); }
+header > a:last-child { padding: 8px 16px; border-radius: 999px; font-weight: 600; text-decoration: none; color: #fff; background: var(--navy); }
+header > a:last-child:hover { color: #fff; background: #2c3b5e; }
+header nav > ul { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.sub li { display: block; }
+.top { margin-right: 0; }
+.mbtn { min-height: 40px; padding: 0 14px; font: inherit; font-weight: 600; color: var(--ink-2); background: none; border: 0; border-radius: 999px; cursor: pointer; }
+.mbtn:hover, .mbtn[aria-expanded=true] { color: var(--ink); background: var(--well); }
+.sub { top: calc(100% + 6px); margin: 0; padding: 8px; list-style: none; min-width: 220px; background: var(--card); border: 0; border-radius: 16px; box-shadow: 0 0 0 1px var(--line), 0 16px 36px rgba(20, 30, 60, .18); }
+.sub a { display: block; padding: 9px 12px; border-radius: 10px; color: var(--ink); text-decoration: none; }
+.sub a:hover { background: var(--well); }
+header form[role=search] { display: flex; gap: 6px; margin-left: auto; padding: 3px 3px 3px 14px; border-radius: 999px; background: var(--well); box-shadow: inset 0 0 0 1px var(--line); }
+header input[type=search] { width: 220px; height: 36px; padding: 0; font: inherit; color: var(--ink); background: transparent; border: 0; }
+header input[type=search]:focus { outline: none; }
+header form[role=search]:focus-within { background: var(--card); box-shadow: inset 0 0 0 2px var(--accent); }
+header form[role=search] button { height: 36px; padding: 0 16px; font: inherit; font-weight: 700; color: #fff; background: var(--accent); border: 0; border-radius: 999px; cursor: pointer; }
+
+main { max-width: 1000px; margin: 0 auto; padding: 32px 32px 48px; }
+main h1 { margin: 0 0 18px; font-family: var(--serif); font-size: 36px; line-height: 1.15; font-weight: 700; color: var(--ink); }
+main h2 { margin: 0 0 10px; font-family: var(--serif); font-size: 22px; font-weight: 700; color: var(--ink); }
+/* 첫 화면: 제목 띠 + 둘째 줄 두 카드 */
+main:has(> section[aria-label=Featured]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+main:has(> section[aria-label=Featured]) > h1 { grid-column: 1 / -1; margin: 0; padding: 36px 32px; border-radius: 24px; color: #fff; background: radial-gradient(circle at 88% 30%, rgba(181, 70, 42, .55) 0 18%, transparent 18.5%), linear-gradient(135deg, var(--navy), #31446b); }
+main > section { padding: 22px 24px; border-radius: 20px; background: var(--card); box-shadow: var(--shadow); }
+main ul, main ol { padding-left: 0; list-style: none; margin: 0 0 8px; }
+main li { padding: 8px 0; box-shadow: 0 1px 0 var(--line); }
+main li:last-child { box-shadow: none; }
+main section > a { display: inline-flex; margin-top: 6px; font-weight: 600; }
+main p { max-width: 40em; }
+main button, main input[type=submit] { min-height: 40px; padding: 0 18px; font: inherit; font-weight: 600; color: var(--ink); background: var(--well); border: 0; border-radius: 999px; cursor: pointer; }
+main button:hover { background: #e9e5da; }
+main form { max-width: 600px; padding: 20px 24px; border-radius: 20px; background: var(--card); box-shadow: var(--shadow); }
+main label { display: block; margin: 12px 0 4px; font-weight: 600; color: var(--ink); }
+main input:not([type=checkbox]):not([type=radio]), main select, main textarea { min-height: 44px; padding: 8px 14px; font: inherit; color: var(--ink); background: var(--well); border: 0; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line); }
+main fieldset { margin: 12px 0; padding: 16px 20px; border: 0; border-radius: 16px; background: var(--well); }
+main legend { float: left; width: 100%; margin-bottom: 6px; padding: 0; font-family: var(--serif); font-size: 18px; font-weight: 700; color: var(--ink); }
+main ol[aria-label] { display: flex; gap: 8px; margin-bottom: 16px; }
+main ol[aria-label] li { padding: 6px 14px; border-radius: 999px; background: var(--well); box-shadow: none; font-size: 14px; font-weight: 600; }
+[role=tablist] { display: inline-flex; gap: 2px; padding: 4px; margin: 12px 0 0; border-radius: 12px; background: var(--well); }
+[role=tab] { min-height: 36px !important; border-radius: 9px !important; background: none !important; color: var(--muted) !important; }
+[role=tab][aria-selected=true] { color: var(--ink) !important; background: var(--card) !important; box-shadow: 0 1px 3px rgba(0, 0, 0, .1); }
+[role=tabpanel] { margin-top: 12px; padding: 16px 20px; border-radius: 16px; background: var(--card); box-shadow: var(--shadow); }
+[role=dialog] { margin: 16px 0; padding: 20px 24px; border-radius: 20px; background: var(--card); box-shadow: 0 0 0 2px var(--accent-10), var(--shadow); }
+.acc { width: 100%; justify-content: flex-start; text-align: left; border-radius: 12px !important; font-family: var(--serif); font-size: 18px; }
+[role=status] { color: var(--accent-2); font-weight: 600; }
+
+footer { margin-top: 0; padding: 28px 32px 40px; background: var(--well); border-top: 0; }
+footer > a { margin-right: 20px; font-weight: 600; }
+footer form { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; margin: 16px 0; }
+footer label { display: grid; gap: 4px; font-weight: 600; color: var(--ink); }
+footer input { height: 40px; padding: 0 14px; font: inherit; border: 0; border-radius: 999px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line-2); }
+footer button { height: 40px; padding: 0 18px; font: inherit; font-weight: 600; color: #fff; background: var(--navy); border: 0; border-radius: 999px; cursor: pointer; }
+footer p { margin: 0; color: var(--muted); font-size: 14px; }
+
+@media (max-width: 760px) {
+  header { padding: 12px 16px; }
+  header nav { order: 5; flex-basis: 100%; }
+  header nav > ul { flex-wrap: wrap; }
+  header form[role=search] { margin-left: 0; flex: 1 1 100%; order: 4; }
+  header input[type=search] { flex: 1; width: auto; min-width: 0; }
+  main { padding: 20px 16px; }
+  main h1 { font-size: 28px; }
+  main:has(> section[aria-label=Featured]) { grid-template-columns: minmax(0, 1fr); }
+  main:has(> section[aria-label=Featured]) > h1 { padding: 24px 20px; }
+  footer { padding: 24px 16px; }
+}
+/* 메뉴가 열리면 머리글이 메뉴 높이만큼 늘어나 본문이 아래로 비켜남(펼친 메뉴가 제목을 가리지 않게) */
+header:has(.mbtn[aria-expanded=true]) { padding-bottom: 150px; transition: padding-bottom 150ms cubic-bezier(.3, 0, 0, 1); }

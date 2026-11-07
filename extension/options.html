@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>AXIS 길 안내 · 사이트 설정</title><link rel="stylesheet" href="ext.css">
+<style>main { max-width: 720px; margin: 0 auto; padding: 0 0 48px; } .head { padding: 18px 24px 12px; } section { padding: 0 24px; }</style></head>
+<body>
+<main>
+  <div class="head"><h1>사이트 설정</h1><span class="ver" id="ver"></span></div>
+  <section>
+    <h2>도움 버튼이 뜨는 페이지</h2>
+    <table><thead><tr><th scope="col">페이지 주소</th><th scope="col">지도</th><th scope="col">언어</th></tr></thead><tbody id="sites"></tbody></table>
+    <p class="note">서버 <code id="server"></code>. 위에서부터 처음 맞는 줄을 씁니다. <code>*</code>는 아무 글자입니다.</p>
+    <h2>사이트를 더하려면</h2>
+    <ol class="steps">
+      <li><code>extension/config.js</code>의 <code>sites</code>에 주소 패턴과 지도 이름을 더합니다.</li>
+      <li><code>extension/manifest.json</code>의 <code>content_scripts.matches</code>에도 같은 주소를 더합니다.</li>
+      <li><code>chrome://extensions</code>에서 확장을 새로 고칩니다.</li>
+    </ol>
+    <p class="note">이 화면은 읽기만 합니다. 설정은 파일에만 있어서 확장 저장소에 아무것도 남기지 않습니다.</p>
+  </section>
+</main>
+<script src="config.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

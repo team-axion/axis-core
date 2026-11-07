@@ -25,6 +25,8 @@ import threading
 from html import escape
 from urllib.parse import parse_qs, urlparse
 
+from tests.fixtures import skin as SKIN
+
 os.environ.setdefault("NO_PROXY", "127.0.0.1,localhost")
 
 CATS = {"chairs": "의자", "desks": "책상", "lamps": "조명"}
@@ -163,11 +165,13 @@ class H(http.server.BaseHTTPRequestHandler):
     hits: list
     overlays: bool = True
     inject: str = ""     # 모든 HTML 끝(</body> 앞)에 넣을 것(위젯 운영자 <script>, 데모용)
+    skin: str | None = None   # 데모 스킨 이름(tests/fixtures/skins/hanbit.css). 기본 없음(평가/테스트 HTML 그대로)
 
     def log_message(self, *a):
         pass
 
     def _send(self, code: int, html: str):
+        html = SKIN.apply(html, self.skin)
         if self.inject:
             html = html.replace("</body>", self.inject + "</body>", 1)
         b = html.encode("utf-8")
@@ -193,11 +197,12 @@ class H(http.server.BaseHTTPRequestHandler):
         self._send(200, layout("처리됨", simple("처리됨", "보낸 내용을 받았어요."), False))
 
 
-def serve(port: int = 0, overlays: bool = True, inject: str = ""):
+def serve(port: int = 0, overlays: bool = True, inject: str = "", skin: bool = False):
     """서버를 띄우고 (server, origin)을 돌려준다. 끝나면 srv.shutdown(). inject: 모든 HTML에 넣을 운영자 태그(데모)."""
     hits: list = []
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", port), type("HanbitHandler", (H,), {"hits": hits, "overlays": overlays,
-                                                                                           "inject": inject}))
+                                                                                           "inject": inject,
+                                                                                           "skin": "hanbit" if skin else None}))
     srv.hits = hits
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return srv, f"http://127.0.0.1:{srv.server_address[1]}"
@@ -214,8 +219,9 @@ if __name__ == "__main__":
     ap.add_argument("--widget", default="", help="위젯 스크립트 URL. 주면 모든 페이지에 운영자 <script> 태그를 넣음")
     ap.add_argument("--site", default="hanbit-living", help="위젯 data-site 값")
     ap.add_argument("--no-overlays", action="store_true", help="쿠키 배너/설문/이벤트 창을 안 띄움")
+    ap.add_argument("--skin", action="store_true", help="데모 스킨(CSS만, DOM 그대로). docs/demo.md §1")
     a = ap.parse_args()
     tag = f'<script src="{escape(a.widget)}" data-site="{escape(a.site)}" async></script>' if a.widget else ""
-    s, o = serve(a.port, overlays=not a.no_overlays, inject=tag)
+    s, o = serve(a.port, overlays=not a.no_overlays, inject=tag, skin=a.skin)
     print(o, flush=True)
     threading.Event().wait()

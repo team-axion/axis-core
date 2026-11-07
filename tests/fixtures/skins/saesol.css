@@ -1,0 +1,90 @@
+/* 새솔시 민원 포털 데모 스킨 2차 (docs/ui-redesign.md §8). DOM/글자는 그대로, 픽스처 기본 CSS 뒤에 붙는다.
+   흰 바탕 + 공공 남청 하나, 둥근 카드(16-20)와 알약 버튼, 부드러운 그림자, 굵은 머리선 표. 정부 누리집처럼 차분하게.
+   메뉴 펼침(.sub absolute)은 그림자 있는 둥근 카드. 창(role=dialog)은 흐름 안 그대로. */
+:root {
+  --bg: #f7f8fa; --card: #fff; --well: #f1f3f7; --line: rgba(0, 0, 0, .08); --line-2: rgba(0, 0, 0, .14);
+  --ink: #1c2433; --ink-2: #333d4f; --muted: #576071;
+  --accent: #1f4fb4; --accent-2: #183f91; --accent-10: #e8eefb;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .05), 0 6px 20px rgba(20, 40, 90, .08);
+  --sans: "Pretendard", "Pretendard Std", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  color-scheme: light;
+}
+html { background: var(--bg); }
+body { margin: 0; font: 16px/1.65 var(--sans); color: var(--ink-2); background: var(--bg); -webkit-font-smoothing: antialiased; word-break: keep-all; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:hover { color: var(--accent-2); }
+
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 14px 40px 0; background: var(--card); box-shadow: 0 1px 0 var(--line), 0 2px 8px rgba(0, 0, 0, .04); }
+header > a:first-child { display: inline-flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 800; letter-spacing: -.03em; color: var(--ink); text-decoration: none; }
+header > a:first-child::before { content: ""; width: 28px; height: 28px; border-radius: 50%; background: conic-gradient(var(--accent) 0 50%, #3b82c4 50% 75%, #8fb3e8 75%); }
+header nav { flex-basis: 100%; order: 10; margin: 2px -12px 0; }
+header nav > ul { display: flex; gap: 2px; margin: 0; padding: 0 0 8px; list-style: none; }
+.sub li { display: block; }
+.top { margin-right: 0; }
+.mbtn { min-height: 44px; padding: 0 16px; font: inherit; font-size: 16px; font-weight: 700; color: var(--ink); background: none; border: 0; border-radius: 999px; cursor: pointer; }
+.mbtn:hover, .mbtn[aria-expanded=true] { color: var(--accent); background: var(--accent-10); }
+.sub { top: calc(100% + 4px); margin: 0; padding: 8px; list-style: none; min-width: 210px; background: var(--card); border: 0; border-radius: 16px; box-shadow: 0 0 0 1px var(--line), 0 16px 36px rgba(20, 40, 90, .18); }
+.sub a { display: block; padding: 9px 12px; border-radius: 10px; color: var(--ink); text-decoration: none; }
+.sub a:hover { background: var(--accent-10); color: var(--accent-2); }
+header form[role=search] { display: flex; gap: 6px; margin-left: auto; padding: 3px 3px 3px 16px; border-radius: 999px; background: var(--well); box-shadow: inset 0 0 0 1px var(--line); }
+header input[type=search] { width: 240px; height: 38px; padding: 0; font: inherit; color: var(--ink); background: transparent; border: 0; }
+header input[type=search]:focus { outline: none; }
+header form[role=search]:focus-within { background: var(--card); box-shadow: inset 0 0 0 2px var(--accent); }
+header form[role=search] button { height: 38px; padding: 0 18px; font: inherit; font-weight: 700; color: #fff; background: var(--accent); border: 0; border-radius: 999px; cursor: pointer; }
+header > a:not(:first-child) { font-size: 15px; font-weight: 600; color: var(--ink-2); text-decoration: none; padding: 6px 10px; border-radius: 999px; }
+header > a:not(:first-child):hover { background: var(--well); }
+
+main { max-width: 1040px; margin: 0 auto; padding: 32px 40px 48px; }
+main h1 { margin: 0 0 20px; font-size: 32px; line-height: 1.25; font-weight: 800; letter-spacing: -.03em; color: var(--ink); }
+main h2 { margin: 0 0 10px; font-size: 20px; font-weight: 700; color: var(--ink); }
+/* 첫 화면: 제목 띠 + 두 카드 */
+main:has(> section[aria-label="자주 찾는 서비스"]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+main:has(> section[aria-label="자주 찾는 서비스"]) > h1 { grid-column: 1 / -1; margin: 0; padding: 32px 32px; border-radius: 24px; color: #fff; background: radial-gradient(circle at 90% 20%, rgba(255, 255, 255, .18) 0 20%, transparent 20.5%), linear-gradient(135deg, var(--accent), #2f6fd0); }
+main > section { padding: 22px 24px; border-radius: 20px; background: var(--card); box-shadow: var(--shadow); }
+main ul, main ol { padding-left: 0; list-style: none; margin: 0 0 8px; }
+main li { padding: 10px 0; box-shadow: 0 1px 0 var(--line); }
+main li:last-child { box-shadow: none; }
+main > ul { padding: 8px 20px; border-radius: 20px; background: var(--card); box-shadow: var(--shadow); }
+main section > a { display: inline-flex; margin-top: 6px; font-weight: 600; }
+main p { max-width: 44em; }
+main table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 16px 0; overflow: hidden; border-radius: 16px; background: var(--card); box-shadow: var(--shadow); font-variant-numeric: tabular-nums; }
+main th { padding: 12px 14px; text-align: left; font-weight: 700; color: var(--ink); background: var(--well); }
+main td { padding: 12px 14px; box-shadow: 0 -1px 0 var(--line); }
+main button { min-height: 42px; padding: 0 18px; font: inherit; font-weight: 700; color: var(--accent); background: var(--accent-10); border: 0; border-radius: 999px; cursor: pointer; }
+main button:hover { background: #d9e3f8; }
+main form { max-width: 620px; padding: 20px 24px; border-radius: 20px; background: var(--card); box-shadow: var(--shadow); }
+main form[role=search], main form[aria-label="공지 검색"] { display: flex; gap: 8px; max-width: none; padding: 10px; margin-bottom: 16px; }
+main label { display: block; margin: 12px 0 4px; font-weight: 700; color: var(--ink); }
+main input:not([type=checkbox]):not([type=radio]), main select, main textarea { min-height: 44px; padding: 8px 14px; font: inherit; color: var(--ink); background: var(--well); border: 0; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line); }
+main form[aria-label="공지 검색"] input { flex: 1; }
+main fieldset { margin: 12px 0; padding: 16px 20px; border: 0; border-radius: 16px; background: var(--well); }
+main legend { float: left; width: 100%; margin-bottom: 6px; padding: 0; font-size: 18px; font-weight: 800; color: var(--ink); }
+[role=tablist] { display: inline-flex; gap: 2px; padding: 4px; margin: 12px 0 0; border-radius: 12px; background: var(--well); }
+[role=tab] { min-height: 36px !important; border-radius: 9px !important; background: none !important; color: var(--muted) !important; }
+[role=tab][aria-selected=true] { color: var(--ink) !important; background: var(--card) !important; box-shadow: 0 1px 3px rgba(0, 0, 0, .1); }
+[role=tabpanel] { margin-top: 12px; padding: 18px 20px; border-radius: 16px; background: var(--card); box-shadow: var(--shadow); }
+[role=dialog] { margin: 16px 0; padding: 22px 26px; border-radius: 20px; background: var(--card); box-shadow: 0 0 0 2px var(--accent-10), var(--shadow); }
+[role=status] { color: var(--accent-2); font-weight: 700; }
+
+footer { margin-top: 0; padding: 28px 40px 44px; background: #1f2735; color: #d3d8e2; border-top: 0; }
+footer a { margin-right: 18px; color: #fff; font-weight: 600; text-decoration: none; font-size: 15px; }
+footer a:first-child { color: #f6d77a; }
+footer a:hover { text-decoration: underline; }
+footer p { margin: 14px 0 0; font-size: 14px; }
+
+@media (max-width: 760px) {
+  header { padding: 12px 16px 0; }
+  header nav { margin: 2px -8px 0; }
+  header nav > ul { flex-wrap: wrap; }
+  header form[role=search] { margin-left: 0; flex: 1 1 100%; order: 4; }
+  header input[type=search] { flex: 1; width: auto; min-width: 0; }
+  .mbtn { padding: 0 12px; font-size: 15px; white-space: nowrap; }
+  main { padding: 20px 16px; }
+  main h1 { font-size: 26px; }
+  main:has(> section[aria-label="자주 찾는 서비스"]) { grid-template-columns: minmax(0, 1fr); }
+  main:has(> section[aria-label="자주 찾는 서비스"]) > h1 { padding: 24px 20px; }
+  footer { padding: 24px 16px 36px; }
+}
+/* 메뉴가 열리면 메뉴 줄이 펼친 메뉴 높이만큼 늘어나 본문이 아래로 비켜남(펼친 메뉴가 제목을 가리지 않게) */
+header:has(.mbtn[aria-expanded=true]) nav > ul { padding-bottom: 150px; }

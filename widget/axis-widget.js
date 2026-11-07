@@ -51,54 +51,61 @@
   var TEST = cfg.test === true;
 
   // ───────────── 말 (data-lang="ko"|"en", 기본 ko). 단계 문구는 서버가 lang에 맞춰 줌, 후보/힌트는 지도 라벨 그대로 ─────────────
+  // 문구 규칙(docs/ui-redesign.md §6): 해요체, 짧게, 상태와 다음 행동만. 느낌표·'주세요'·'드려요'·'할게요'·이모지 없음.
+  // 테스트/하네스가 비교하는 문구는 docs/ui-audit.md §4. '찾는 중…'(eval 하네스)과 '마우스를 올려'(executor HOVER_TEXT)는 그대로 둔다.
   var STR = {
     ko: {
-      fab: '도움', fabAria: '도움: 길 안내 열기', title: '무엇을 하고 싶으세요?', close: '닫기', closeAria: '안내 창 닫기',
-      askLabel: '하고 싶은 일을 적고 Enter를 누르세요', askPh: '예: 주문 취소하고 싶어', voice: '음성', voiceSoon: '준비 중',
-      voiceAria: '음성 입력 (준비 중)', find: '찾기', candsH: '이런 일을 찾았어요', previewH: '가는 길 미리보기', start: '안내 시작',
-      barAria: 'AXIS 단계 안내', stop: '그만하기', dlgTitle: '되돌릴 수 없는 단계예요', dlgTitleUnk: '결과를 되돌리지 못할 수도 있는 단계예요',
-      ack: '되돌릴 수 없다는 걸 이해했어요', ackUnk: '되돌리지 못할 수도 있다는 걸 이해했어요', show: '버튼 위치 보기', cancel: '그만두기',
-      dlgSmall: '위젯은 버튼을 대신 누르지 않아요. 누를지는 직접 정하세요.', dlgNext: ' (다음 단계: {0})', dlgPicked: '고른 항목: {0}. ',
-      timeout: '응답 시간 초과', noServer: '서버와 연결이 안 돼요: {0}', expired: '안내 세션이 끝났어요. 다시 물어봐 주세요.',
+      fab: '도움', fabAria: '도움: 길 안내 열기', title: '길 안내', close: '닫기', closeAria: '길 안내 닫기',
+      askLabel: '하려는 일', askPh: '예: 주문 취소', voice: '음성', voiceSoon: '음성 입력은 아직 없어요',
+      voiceAria: '음성 입력(아직 없음)', find: '찾기', candsH: '찾은 일', previewH: '가는 길', start: '안내 시작',
+      barAria: '단계 안내', stop: '그만하기', dlgTitle: '누르면 되돌릴 수 없어요', dlgTitleUnk: '누른 뒤 되돌리지 못할 수도 있어요',
+      ack: '되돌릴 수 없다는 것을 확인했어요', ackUnk: '되돌리지 못할 수도 있다는 것을 확인했어요', show: '버튼 위치 보기', cancel: '그만두기',
+      dlgSmall: '버튼은 직접 눌러요. 안내는 대신 누르지 않아요.', dlgNext: '다음 단계', dlgPicked: '고른 항목: {0}',
+      timeout: '응답 시간 초과', noServer: '서버에 연결하지 못했어요. ({0})', expired: '안내 세션이 끝났어요. 다시 찾으면 처음부터 안내해요.',
       lostNone: '지도에 없는 화면이에요. 여기서 다시 찾거나 시작 화면으로 가세요.',
       lostDiff: '예상한 화면과 많이 달라요. 여기서 다시 찾거나 시작 화면으로 가세요.',
       noRoute: '여기서 목표로 가는 길이 지도에 없어요.',
-      loop: '같은 곳을 맴돌고 있어요. 사이트가 지도와 달라졌을 수 있어요. 여기서 다시 찾거나 시작 화면으로 가세요.', replanned: '다른 화면으로 오셨네요. 여기서 가는 길을 다시 찾았어요.',
+      loop: '같은 곳을 맴돌고 있어요. 지도를 만든 뒤 사이트가 바뀌었을 수 있어요. 여기서 다시 찾거나 시작 화면으로 가세요.',
+      replanned: '다른 화면이라 여기서 가는 길을 다시 찾았어요.',
       restarted: '지금 화면에서 가는 길을 다시 찾았어요.',
-      restartNoRoute: '이 화면은 지도에 없어서 여기서는 길을 못 찾아요. "시작 화면으로 가기"를 눌러 주세요.',
-      back: '앞 단계 화면으로 돌아오셨어요. 여기서 이어서 안내할게요.', onTrack: '잘 가고 있어요.',
-      looksDiff: '화면이 조금 달라 보여요. 확인해 주세요.', checkPrefix: '확인해 주세요: ',
-      miss: '이 화면에서 안내할 요소를 찾지 못했어요. 화면을 확인하고 "다시 확인"을 눌러 주세요.',
-      similar: '지도와 이름이 조금 달라요. 비슷한 요소를 표시했어요. 맞는지 확인하고 누르세요.',
-      doneAction: '직접 누르셨어요. 결과는 사이트 화면에서 확인하세요. 안내를 마칩니다.', doneState: '도착했어요! 안내를 마칩니다.',
-      confirmAgain: '확인 시간이 지났어요. 확인 창에서 다시 눌러 주세요.',
-      polluted: '주의: 이 페이지가 브라우저 기본 기능을 바꿔 놓아서 안내가 틀릴 수 있어요.',
-      neutralized: '참고: 이 페이지가 브라우저 기본 기능 일부를 바꿨지만, 영향을 받지 않게 우회했어요.',
-      searching: '찾는 중…', notFound: '이 사이트 지도에서 찾지 못했어요. 다른 말로 적어 보세요.', routing: '경로 찾는 중…',
+      restartNoRoute: '이 화면은 지도에 없어서 여기서는 길을 찾지 못해요. 시작 화면으로 가서 다시 찾으세요.',
+      back: '앞 단계 화면이에요. 여기서 이어서 안내해요.', onTrack: '',
+      looksDiff: '화면이 지도와 조금 달라 보여요. 테두리가 맞는지 보고 누르세요.',
+      miss: '이 화면에서 안내할 요소를 찾지 못했어요. 화면을 확인한 뒤 "다시 확인"을 누르세요.',
+      similar: '지도와 이름이 조금 다른 요소를 표시했어요. 맞는지 보고 누르세요.',
+      doneAction: '직접 눌렀어요. 결과는 사이트 화면에서 확인하세요. 안내는 여기서 끝나요.', doneState: '도착했어요. 안내는 여기서 끝나요.',
+      confirmAgain: '확인 시간이 지났어요. 확인 창에서 다시 확인하세요.',
+      polluted: '이 페이지가 브라우저 기본 기능을 바꿔 놓아서 안내가 틀릴 수 있어요.',
+      neutralized: '이 페이지가 브라우저 기본 기능 일부를 바꿨지만, 안내에 영향이 없게 우회했어요.',
+      searching: '찾는 중…', notFound: '지도에서 맞는 일을 찾지 못했어요. 다른 낱말로 적어 보세요.', routing: '경로를 찾는 중…',
       chooseNoRoute: '여기서는 그 일로 가는 길이 지도에 없어요.', nSteps: '{0}단계', unreachable: '여기서 갈 수 없음',
       irrev: '되돌릴 수 없음', needConfirm: '확인 필요', unknownResult: '결과 모름', already: '이미 그 화면에 있어요.',
-      lastWarn: '마지막 단계 주의: {0} 그 단계에서는 확인을 먼저 받고, 버튼은 직접 누르셔야 해요.',
+      lastWarn: '마지막 단계는 확인을 받은 뒤에 버튼 위치를 보여 줘요. 버튼은 직접 눌러요.', screenOf: '{0} 화면',
       done: '안내 끝', lost: '길을 잃었어요', stepOf: '단계 {0} / {1}', closeBar: '닫기',
+      moreCands: '다른 후보 {0}개', lessCands: '후보 접기', goal: '목표', next: '다음',
+      toHome: '처음 화면으로', howH: '이렇게 안내해요', how1: '사이트 지도에서 길을 찾아 한 단계씩 표시해요', how2: '버튼은 직접 눌러요. 안내는 누르지 않아요',
+      how3: '되돌릴 수 없는 단계는 먼저 확인을 받아요', recentH: '최근에 찾은 일', min: '접기', minAria: '안내 카드 접기',
+      resumeAria: '안내 카드 펼치기, 단계 {0} / {1}', nextLast: '마지막 단계예요', goto: '테두리로 이동', gotoAria: '테두리 친 요소로 키보드 포커스 옮기기',
       restart: '여기서 다시 찾기', home: '시작 화면으로 가기', retry: '다시 확인', filled: '입력을 마쳤어요',
       imLost: '길을 모르겠어요', imLostAria: '길을 모르겠어요: 지금 화면에서 가는 길을 다시 찾기',
-      pickQ: '어느 항목인가요? 이름을 눌러 고르면 그 줄을 표시해 드려요.', pickFilterAria: '항목 이름으로 찾기',
+      pickQ: '어느 항목인가요? 고르면 그 줄에 테두리가 생겨요.', pickFilterAria: '항목 이름으로 찾기',
       pickFilterPh: '이름으로 찾기', pickNone: '맞는 항목이 없어요.',
-      tipPh: ' (입력칸 안내 문구: "{0}")', tipOpts: ' (고를 수 있는 값: {0})', noObserver: '관측기를 못 불러왔어요: {0}',
+      tipPh: ' 입력칸에는 "{0}"라고 적혀 있어요.', tipOpts: ' 고를 수 있는 값: {0}', noObserver: '페이지를 읽는 스크립트를 불러오지 못했어요. ({0})',
       // v2: 가림(창 닫기 우회), 호버 복합 단계, 반복 감지, 관문 안내
-      fixedCover: '안내할 곳이 화면에 붙어 있는 메뉴에 일부 가려져 있어요. 테두리 안의 보이는 부분을 누르거나 화면을 조금 움직여 보세요.',
-      detourTitle: '먼저 이 창을 닫으세요', detourTip: "'{0}' 버튼을 누르면 창이 닫혀요.", detourTipX: '창의 닫기 버튼({0})을 누르세요.',
-      escHint: ' Esc 키로도 닫힐 수 있어요.', detourThen: '창이 닫히면 이어서: {0}',
-      detourEsc: '창이 안내할 곳을 가리고 있어요. Esc 키를 눌러 창을 닫아 보세요. 닫히면 이어서 안내할게요.',
-      detourConsent: '쿠키·개인정보 동의 창이 안내할 곳을 가리고 있어요. 동의할지는 직접 고르세요(안내는 대신 고르지도, 고를 곳을 가리키지도 않아요). 고르고 나면 이어서 안내할게요.',
-      hoverTip: "'{0}' 위에 마우스를 올려 두세요. 메뉴가 펼쳐지면 다음 항목을 표시할게요.", hoverTipX: '표시된 메뉴 위에 마우스를 올려 두세요. 메뉴가 펼쳐지면 다음 항목을 표시할게요.',
-      hoverNoClick: ' 누르지 말고 올려만 두세요(누르면 다른 화면으로 가요).', hoverAgain: "메뉴가 닫혔어요. '{0}' 위에 다시 마우스를 올려 두세요.",
-      hoverAgainX: '메뉴가 닫혔어요. 표시된 메뉴 위에 다시 마우스를 올려 두세요.', hoverKeep: '메뉴 위에 마우스를 둔 채로',
-      kbOpen: '키보드로 메뉴 열기', kbHint: '메뉴에 커서를 옮겼어요. ↓ 키를 눌러 펼치세요.', kbHintEnter: ' Enter는 누르지 마세요(다른 화면으로 가요).',
-      direct: '바로 가기', directNote: '메뉴가 안 열리나요? "바로 가기"를 누르면 그 화면 주소로 바로 가요.',
-      repeatLost: '같은 단계를 3번 안내했는데 앞으로 못 갔어요. 화면이 지도와 다를 수 있어요. 아래에서 골라 주세요.',
+      fixedCover: '화면에 붙어 있는 메뉴가 안내할 곳을 일부 가려요. 테두리 안에서 보이는 부분을 누르거나 화면을 조금 움직이세요.',
+      detourTitle: '먼저 이 창을 닫으세요', detourTip: "'{0}' 버튼을 누르면 창이 닫혀요.", detourTipX: '창의 닫기 버튼을 누르세요. 위치는 {0}.',
+      escHint: ' Esc 키로도 닫힐 수 있어요.', detourThen: '창이 닫히면 이 단계로 돌아가요. {0}',
+      detourEsc: '창이 안내할 곳을 가리고 있어요. Esc 키를 눌러 창을 닫아 보세요. 닫히면 이어서 안내해요.',
+      detourConsent: '동의 창이 안내할 곳을 가리고 있어요. 동의할지는 직접 고르세요. 안내는 어느 버튼도 가리키지 않고, 고른 뒤에 이어서 안내해요.',
+      hoverTip: "'{0}' 위에 마우스를 올려 두세요. 메뉴가 열리면 다음 항목에 테두리가 생겨요.", hoverTipX: '표시된 메뉴 위에 마우스를 올려 두세요. 메뉴가 열리면 다음 항목에 테두리가 생겨요.',
+      hoverNoClick: ' 누르지 말고 올려만 두세요. 누르면 다른 화면으로 넘어가요.', hoverAgain: "메뉴가 닫혔어요. '{0}' 위에 다시 마우스를 올려 두세요.",
+      hoverAgainX: '메뉴가 닫혔어요. 표시된 메뉴 위에 다시 마우스를 올려 두세요.',
+      kbOpen: '키보드로 메뉴 열기', kbHint: '메뉴로 포커스를 옮겼어요. ↓ 키를 눌러 펼치세요.', kbHintEnter: ' Enter를 누르면 다른 화면으로 넘어가요.',
+      direct: '바로 가기', directNote: '메뉴가 열리지 않으면 "바로 가기"로 그 화면 주소를 바로 열 수 있어요.',
+      repeatLost: '같은 단계를 세 번 안내했는데 앞으로 가지 못했어요. 화면이 지도와 다를 수 있어요. 아래에서 고르세요.',
       routeShow: '가는 길 보기', routeHide: '가는 길 접기', routeNow: ' ← 지금', stopHere: '안내 그만하기', notSure: '길을 잃었어요',
       gateBadge_auth: '로그인 화면', gateBadge_apply: '신청 화면', gateBadge_pay: '결제 화면',
-      gate_auth: '누르면 로그인 화면으로 가요. 아이디·비밀번호는 직접 입력하세요(안내는 여기서 멈춰요).',
+      gate_auth: '누르면 로그인 화면으로 가요. 아이디와 비밀번호는 직접 입력하고, 안내는 거기서 멈춰요.',
       gate_apply: '누르면 신청서 화면으로 가요. 내용을 보내기 전에는 아무 일도 일어나지 않아요.',
       gate_pay: '누르면 결제 화면으로 가요. 결제 정보는 직접 입력하세요.',
       placeScreen: '화면 {0}', placeIn: ', {0} 안', placeIcon: '의 아이콘', placeTip: ' (이름 없는 요소: {0})',
@@ -107,55 +114,59 @@
         dialog: '창', alertdialog: '창', form: '입력 양식', region: '구역' }
     },
     en: {
-      fab: 'Help', fabAria: 'Help: open step-by-step guide', title: 'What would you like to do?', close: 'Close',
-      closeAria: 'Close the guide', askLabel: 'Describe what you want to do and press Enter',
-      askPh: 'e.g. I want to cancel my order', voice: 'Voice', voiceSoon: 'Coming soon', voiceAria: 'Voice input (coming soon)',
-      find: 'Search', candsH: 'Here is what I found', previewH: 'Route preview', start: 'Start guide',
-      barAria: 'AXIS step guide', stop: 'Stop', dlgTitle: 'This step cannot be undone',
-      dlgTitleUnk: 'The result of this step may not be reversible', ack: 'I understand this cannot be undone', ackUnk: 'I understand this may not be reversible',
-      show: 'Show me the button', cancel: 'Cancel',
-      dlgSmall: 'The guide never presses buttons for you. You decide whether to press it.', dlgNext: ' (next step: {0})', dlgPicked: 'Item you picked: {0}. ',
-      timeout: 'Request timed out', noServer: 'Cannot reach the server: {0}', expired: 'The guide session ended. Please ask again.',
+      fab: 'Help', fabAria: 'Help: open the step-by-step guide', title: 'Guide', close: 'Close',
+      closeAria: 'Close the guide', askLabel: 'What you want to do',
+      askPh: 'e.g. cancel an order', voice: 'Voice', voiceSoon: 'Voice input is not available yet', voiceAria: 'Voice input (not available)',
+      find: 'Search', candsH: 'Matches', previewH: 'Route', start: 'Start guide',
+      barAria: 'Step guide', stop: 'Stop', dlgTitle: 'This can’t be undone',
+      dlgTitleUnk: 'This may not be reversible', ack: 'I understand this cannot be undone', ackUnk: 'I understand this may not be reversible',
+      show: 'Show the button', cancel: 'Cancel',
+      dlgSmall: 'You press the button yourself. The guide never presses it for you.', dlgNext: 'Next step', dlgPicked: 'Selected item: {0}',
+      timeout: 'Request timed out', noServer: 'Could not reach the server. ({0})', expired: 'The guide session ended. Search again to start over.',
       lostNone: 'This page is not on the map. Search again from here or go to the start page.',
-      lostDiff: 'This page looks very different from what was expected. Search again from here or go to the start page.',
+      lostDiff: 'This page looks very different from the expected one. Search again from here or go to the start page.',
       noRoute: 'The map has no route from here to the goal.',
-      loop: 'We are going in circles. The site may have changed since the map was made. Search again from here or go to the start page.',
-      replanned: 'You are on a different page. I found a new route from here.',
-      restarted: 'I found a new route from this page.',
-      restartNoRoute: 'This page is not on the map, so I cannot find a route from here. Please use "Go to start page".',
-      back: 'You went back to an earlier step. I will continue from here.', onTrack: 'You are on track.',
-      looksDiff: 'This page looks a little different. Please check.', checkPrefix: 'Please check: ',
-      miss: 'I could not find the element to show on this page. Check the page and press "Check again".',
-      similar: 'The name differs a little from the map. I marked a similar element. Check it before you press it.',
-      doneAction: 'You pressed it yourself. Check the result on the site. The guide is finished.',
-      doneState: 'You have arrived! The guide is finished.',
-      confirmAgain: 'The confirmation timed out. Please press the button in the dialog again.',
-      polluted: 'Warning: this page changed built-in browser functions, so the guide may be wrong.',
-      neutralized: 'Note: this page changed some built-in browser functions, but the guide worked around it.',
-      searching: 'Searching…', notFound: 'Nothing found on this site map. Try different words.', routing: 'Finding a route…',
+      loop: 'The route is going in circles. The site may have changed since the map was made. Search again from here or go to the start page.',
+      replanned: 'This is a different page, so the route was found again from here.',
+      restarted: 'Found a new route from this page.',
+      restartNoRoute: 'This page is not on the map, so there is no route from here. Go to the start page and search again.',
+      back: 'This is an earlier step. The guide continues from here.', onTrack: '',
+      looksDiff: 'This page looks a little different from the map. Check the marked item before you press it.',
+      miss: 'The item for this step is not on this page. Check the page, then press "Check again".',
+      similar: 'The marked item has a slightly different name from the map. Check it before you press it.',
+      doneAction: 'You pressed it. Check the result on the site. The guide ends here.',
+      doneState: 'You have arrived. The guide ends here.',
+      confirmAgain: 'The confirmation expired. Confirm again in the dialog.',
+      polluted: 'This page changed built-in browser functions, so the guide may be wrong.',
+      neutralized: 'This page changed some built-in browser functions. The guide works around them.',
+      searching: 'Searching…', notFound: 'No match on this site map. Try other words.', routing: 'Finding a route…',
       chooseNoRoute: 'The map has no route from here to that task.', nSteps: '{0} steps', unreachable: 'Not reachable from here',
       irrev: 'Cannot be undone', needConfirm: 'Needs confirmation', unknownResult: 'Unknown result', already: 'You are already on that page.',
-      lastWarn: 'Last step warning: {0} You will be asked to confirm first, and you must press the button yourself.',
+      lastWarn: 'The last step is shown only after you confirm it. You press the button yourself.', screenOf: '{0} page',
       done: 'Guide finished', lost: 'Lost', stepOf: 'Step {0} of {1}', closeBar: 'Close',
-      restart: 'Search again from here', home: 'Go to start page', retry: 'Check again', filled: 'I have filled it in',
+      moreCands: '{0} more matches', lessCands: 'Show fewer', goal: 'Goal', next: 'Next',
+      toHome: 'Back to start', howH: 'How the guide works', how1: 'It finds a route on the site map and marks one step at a time',
+      how2: 'You press every button yourself', how3: 'Steps that can’t be undone ask you to confirm first', recentH: 'Recent',
+      min: 'Minimize', minAria: 'Minimize the guide card', resumeAria: 'Open the guide card, step {0} of {1}', nextLast: 'Last step', goto: 'Go to marked item', gotoAria: 'Move keyboard focus to the marked item',
+      restart: 'Search again from here', home: 'Go to start page', retry: 'Check again', filled: 'Done typing',
       imLost: "I'm lost", imLostAria: "I'm lost: find the route again from this page",
-      pickQ: 'Which item? Pick a name and I will show that row.', pickFilterAria: 'Find an item by name',
+      pickQ: 'Which item? The row you pick gets marked.', pickFilterAria: 'Find an item by name',
       pickFilterPh: 'Find by name', pickNone: 'No matching items.',
-      tipPh: ' (field hint: "{0}")', tipOpts: ' (possible values: {0})', noObserver: 'Could not load the observer: {0}',
-      fixedCover: 'Part of the marked item is covered by a menu fixed to the screen. Press the visible part inside the ring or scroll a little.',
-      detourTitle: 'Close this dialog first', detourTip: "Press '{0}' to close it.", detourTipX: 'Press the close button of the dialog ({0}).',
-      escHint: ' The Esc key may also close it.', detourThen: 'After it closes: {0}',
-      detourEsc: 'A dialog is covering the part of the page I want to show you. Try the Esc key to close it. I will continue when it is gone.',
-      detourConsent: 'A cookie / privacy consent banner is covering the page. You must choose yourself (the guide does not choose or point at a choice for you). I will continue after you choose.',
-      hoverTip: "Rest the mouse on '{0}'. When the menu opens I will show the next item.", hoverTipX: 'Rest the mouse on the marked menu. When it opens I will show the next item.',
-      hoverNoClick: ' Do not click it, just hover (clicking opens another page).', hoverAgain: "The menu closed. Rest the mouse on '{0}' again.",
-      hoverAgainX: 'The menu closed. Rest the mouse on the marked menu again.', hoverKeep: 'Keep the mouse on the menu',
-      kbOpen: 'Open the menu with the keyboard', kbHint: 'The menu has keyboard focus. Press the Down arrow to open it.', kbHintEnter: ' Do not press Enter (it opens another page).',
-      direct: 'Go there directly', directNote: 'Menu not opening? Press "Go there directly" to open that page by its address.',
-      repeatLost: 'I showed the same step 3 times and we did not move forward. The page may differ from the map. Please choose below.',
-      routeShow: 'Show route', routeHide: 'Hide route', routeNow: ' ← now', stopHere: 'Stop the guide', notSure: 'Not sure',
+      tipPh: ' The field says "{0}".', tipOpts: ' Possible values: {0}', noObserver: 'Could not load the page reader script. ({0})',
+      fixedCover: 'A menu fixed to the screen covers part of the marked item. Press the visible part inside the ring or scroll a little.',
+      detourTitle: 'Close this dialog first', detourTip: "Press '{0}' to close it.", detourTipX: 'Press the close button of the dialog, at the {0}.',
+      escHint: ' The Esc key may also close it.', detourThen: 'When it closes, the guide returns to this step. {0}',
+      detourEsc: 'A dialog covers the part of the page the guide points to. Press Esc to close it. The guide continues when it is gone.',
+      detourConsent: 'A consent banner covers the page. Choose yourself. The guide does not point at either button and continues after you choose.',
+      hoverTip: "Rest the mouse on '{0}'. When the menu opens, the next item gets marked.", hoverTipX: 'Rest the mouse on the marked menu. When it opens, the next item gets marked.',
+      hoverNoClick: ' Do not click it, just hover. Clicking opens another page.', hoverAgain: "The menu closed. Rest the mouse on '{0}' again.",
+      hoverAgainX: 'The menu closed. Rest the mouse on the marked menu again.',
+      kbOpen: 'Open the menu with the keyboard', kbHint: 'The menu has keyboard focus. Press the Down arrow to open it.', kbHintEnter: ' Enter opens another page.',
+      direct: 'Go there directly', directNote: 'Menu not opening? "Go there directly" opens that page by its address.',
+      repeatLost: 'The same step was shown 3 times without progress. The page may differ from the map. Choose below.',
+      routeShow: 'Show route', routeHide: 'Hide route', routeNow: ' ← now', stopHere: 'Stop the guide', notSure: 'Lost',
       gateBadge_auth: 'Sign-in page', gateBadge_apply: 'Application form', gateBadge_pay: 'Payment page',
-      gate_auth: 'This opens a sign-in page. Type your ID and password yourself (guidance stops there).',
+      gate_auth: 'This opens a sign-in page. Type your ID and password yourself. The guide stops there.',
       gate_apply: 'This opens an application form. Nothing is sent until you submit it.',
       gate_pay: 'This opens a payment page. Enter payment details yourself.',
       placeScreen: '{0} of the screen', placeIn: ', in the {0}', placeIcon: ', icon', placeTip: ' (unnamed element: {0})',
@@ -352,148 +363,218 @@
   host.setAttribute('data-lang', LANG);
   // closed: 페이지가 위젯 입력칸/버튼에 손대지 못하게. 테스트(data-axis-test / config.test)만 open
   var root = N.apply(N.attach, host, [{ mode: TEST ? 'open' : 'closed' }]);
+  // 모양(docs/ui-redesign.md, 2차 2026-11-07): 흰 바탕 + 부드러운 파랑 하나, 위험은 빨강 한 가지. 반경 8/12/16/20/32/44, 원형 50%.
+  // 전환 150/300ms cubic-bezier(.3,0,0,1). 떠 있는 표면은 흰 카드 + 얇은 검정 8% 선 + 그림자(흰 페이지에 묻히지 않게, 어두운 페이지에서도 흰 카드).
+  // 글자: 버튼·입력 16px 이상, 보조 글자 13px 이상, 대비 4.5:1 이상. 쌓임: 테두리 2147483644 < 말풍선 2147483645 < 버튼·패널·카드 2147483646 < 확인 창 2147483647.
   var CSS = [
-    // 글자 크기 16px 이상, 누르는 곳 44px 이상. 위젯 표면은 항상 불투명 흰색이라 어두운/밝은 페이지 둘 다에서 읽힌다.
-    ':host{all:initial;color-scheme:light}',
-    '*{box-sizing:border-box;font-family:"Pretendard",-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;letter-spacing:normal;text-transform:none;-webkit-font-smoothing:antialiased;word-break:keep-all}',
+    ':host{all:initial;color-scheme:light;' +
+      '--bg:#fff;--bg-2:#f5f5f7;--bg-3:#ebebee;--line:rgba(0,0,0,.08);--line-2:rgba(0,0,0,.15);' +
+      '--text:#242428;--text-2:#46474a;--muted:#5e5f64;' +
+      '--point:#3d5bd9;--point-2:#3049b8;--point-ink:#2f4bc0;--point-10:#eceffc;--point-20:#d9dffa;' +
+      '--danger:#d1343f;--danger-2:#b42a34;--danger-ink:#c12e39;--danger-10:#fcedee;' +
+      '--ok:#1f7a40;--warn:#a65300;--warn-ring:#e07400;--warn-10:#fdf1e3;' +
+      '--halo:#fff;--shadow:0 0 0 1px rgba(0,0,0,.08),0 2px 6px rgba(0,0,0,.08),0 12px 32px rgba(0,0,0,.15);' +
+      '--shadow-s:0 0 0 1px rgba(0,0,0,.08),0 4px 12px rgba(0,0,0,.12);' +
+      '--sans:"Pretendard","Pretendard Std",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;' +
+      '--r8:8px;--r12:12px;--r16:16px;--r20:20px;--r32:32px;--r44:44px;--d1:150ms;--d2:300ms;--ease:cubic-bezier(.3,0,0,1)}',
+    '*{box-sizing:border-box;font-family:var(--sans);letter-spacing:normal;text-transform:none;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}',
     '[hidden]{display:none!important}',
-    'button{font:inherit;font-size:16px;font-weight:650;line-height:1.25;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1.5px solid #8492a6;background:#fff;color:#0f172a;transition:background-color .12s,border-color .12s,box-shadow .12s}',
-    'button:hover{background:#f1f5f9;border-color:#64748b}',
-    'button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #c2410c;outline-offset:2px}',
-    'button[disabled],button[disabled]:hover{cursor:not-allowed;background:#eef1f5;border-color:#d5dbe3;color:#475569}',
-    'button.primary{background:#1d4ed8;color:#fff;border-color:#1d4ed8;box-shadow:0 1px 2px rgba(15,23,42,.18)}',
-    'button.primary:hover{background:#1e40af;border-color:#1e40af}',
-    'button.primary[disabled]{background:#e2e8f0;border-color:#e2e8f0;color:#475569;box-shadow:none}',
-    // FAB: 흰 테두리 그림자로 어두운 페이지에서도 보임
-    '.fab{position:fixed;right:24px;bottom:24px;z-index:2147483646;min-height:60px;padding:0 26px 0 18px;gap:10px;border:0;border-radius:999px;background:#1d4ed8;color:#fff;font-size:20px;font-weight:800;letter-spacing:.02em;box-shadow:0 0 0 3px #fff,0 10px 30px rgba(15,23,42,.38)}',
-    '.fab::before{content:"";width:28px;height:28px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%279.5%27/%3E%3Cpath d=%27M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.4-2.7 4%27/%3E%3Cpath d=%27M12 17.6v.2%27/%3E%3C/svg%3E") center/contain no-repeat}',
-    '.fab:hover{background:#1e40af;border:0}.fab[aria-expanded=true]{background:#1e3a8a}',
-    '.fab:focus-visible{outline:4px solid #c2410c;outline-offset:4px}','.head .x:focus-visible{outline-color:#fff}',
-    // 패널
-    '.panel{position:fixed;right:24px;bottom:100px;z-index:2147483646;width:min(440px,calc(100vw - 32px));max-height:calc(100vh - 124px);overflow:auto;overscroll-behavior:contain;background:#fff;color:#0f172a;border:1px solid #cbd5e1;border-radius:20px;padding:0 22px 22px;box-shadow:0 0 0 1px rgba(255,255,255,.35),0 24px 60px rgba(15,23,42,.38);font-size:17px;line-height:1.5}',
-    '.head{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 -22px 18px;padding:14px 14px 14px 22px;background:#1d4ed8;color:#fff;border-radius:19px 19px 0 0}',
-    '.panel h2{font-size:20px;font-weight:800;margin:0;line-height:1.3}',
-    '.head .x{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.45);color:#fff;padding:0 16px}',
-    '.head .x:hover{background:rgba(255,255,255,.26);border-color:#fff}',
-    '.panel h3{font-size:16px;font-weight:750;color:#334155;margin:22px 0 10px}',
-    '.row{display:flex;gap:8px;align-items:center;margin-top:8px}',
-    'label{font-size:16px;color:#334155;font-weight:600}',
-    'input[type=text]{flex:1;min-width:0;height:52px;font:inherit;font-size:18px;padding:0 14px;border:1.5px solid #64748b;border-radius:12px;color:#0f172a;background:#fff}',
-    'input[type=text]::placeholder{color:#64748b}',
-    'input[type=text]:focus-visible{outline:3px solid #c2410c;outline-offset:1px;border-color:#1d4ed8}',
-    '.ask .row button{min-height:52px}',
-    '.voice::before{content:"";width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Crect x=%279%27 y=%273%27 width=%276%27 height=%2711%27 rx=%273%27/%3E%3Cpath d=%27M5 11a7 7 0 0 0 14 0M12 18v3%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Crect x=%279%27 y=%273%27 width=%276%27 height=%2711%27 rx=%273%27/%3E%3Cpath d=%27M5 11a7 7 0 0 0 14 0M12 18v3%27/%3E%3C/svg%3E") center/contain no-repeat}',
-    '.status{margin:10px 0 0;font-size:16px;color:#334155}.status:empty{margin:0}',
-    'ul,ol{margin:0;padding-left:20px}',
-    // 후보
-    'ul.c{list-style:none;padding:0;display:grid;gap:8px}',
-    'ul.c button{width:100%;display:block;text-align:left;padding:12px 44px 12px 16px;border:1.5px solid #8492a6;border-radius:14px;color:#0f172a;background:#fff;position:relative;font-size:17px;font-weight:700}',
-    'ul.c button:hover{border-color:#93a4c3;background:#f8fafc}',
-    'ul.c button[aria-pressed=true]{border:2px solid #1d4ed8;background:#eff4ff}',
-    'ul.c button[aria-pressed=true]::after{content:"";position:absolute;right:14px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:#1d4ed8 url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27white%27 stroke-width=%273%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27m5 12.5 4.5 4.5L19 7.5%27/%3E%3C/svg%3E") center/14px no-repeat}',
-    'ul.c button[disabled]{opacity:.7}',
-    '.sub{display:block;margin-top:2px;font-size:16px;font-weight:500;color:#475569;line-height:1.45}',
-    // 가는 길: 번호 매긴 단계 + 세로 연결선
-    '.preview ol{list-style:none;padding:0;counter-reset:st}',
-    '.preview ol li{counter-increment:st;position:relative;margin:0;padding:4px 0 18px 48px;min-height:52px;font-size:17px;font-weight:600;color:#0f172a}',
-    '.preview ol li::before{content:counter(st);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#1d4ed8;color:#fff;font-size:16px;font-weight:800}',
-    '.preview ol li::after{content:"";position:absolute;left:16px;top:38px;bottom:2px;width:2px;background:#cbd5e1;border-radius:2px}',
-    '.preview ol li:last-child{padding-bottom:4px}.preview ol li:last-child::after{display:none}',
-    '.preview ol li:has(.badge:not(.unk))::before{background:#b91c1c;box-shadow:0 0 0 4px #fee2e2}',
+    '.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}',
+    // 따옴표 친 요소 이름은 글자를 그대로 두고(테스트/스크린리더) 따옴표만 안 보이게, 이름은 회색 칩으로
+    '.chip{display:inline-block;padding:0 7px;margin:0 1px;border-radius:var(--r8);background:var(--bg-3);color:var(--text);font-weight:600;line-height:1.45}',
+    '.q{font-size:0}',
+    // 버튼: 회색 채움(보조) / 파랑 채움(화면마다 하나). 포커스 = 파랑 2px + 흰 띠(어느 배경에서도 보임), 나타날 때 안 움직임
+    'button{font:inherit;font-size:16px;font-weight:600;line-height:1.25;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:var(--r12);border:0;background:var(--bg-3);color:var(--text);transition:background-color var(--d1) var(--ease),color var(--d1) var(--ease),transform var(--d1) var(--ease)}',
+    'button:hover{background:#e1e1e5}button:active{transform:scale(.98)}',
+    'button:focus-visible,input:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--point);outline-offset:2px;box-shadow:0 0 0 2px var(--halo),0 0 0 6px var(--halo)}',
+    'button[disabled],button[disabled]:hover,button[disabled]:active{cursor:not-allowed;background:var(--bg-2);color:var(--muted);transform:none}',
+    'button.primary{background:var(--point);color:#fff}button.primary:hover{background:var(--point-2)}',
+    'button.primary[disabled]{background:var(--bg-3);color:var(--muted)}',
+    'a.home{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--r12);background:var(--bg-3);color:var(--text);font-size:16px;font-weight:600;text-decoration:none}',
+    'a.home:hover{background:#e1e1e5}',
+    // 런처: 56px 원형 + 처음에는 짧은 라벨(10초 뒤 또는 스크롤하면 접힘). 안내 중 접으면 진행 점
+    '.fab{position:fixed;right:24px;bottom:24px;z-index:2147483646;height:56px;min-width:56px;padding:0 20px 0 16px;gap:8px;border-radius:var(--r44);background:var(--point);color:#fff;font-size:17px;font-weight:700;box-shadow:0 0 0 2px var(--halo),0 6px 16px rgba(0,0,0,.18),0 2px 4px rgba(0,0,0,.12);transition:padding var(--d2) var(--ease),background-color var(--d1) var(--ease),transform var(--d1) var(--ease)}',
+    '.fab:hover{background:var(--point-2)}.fab[aria-expanded=true]{background:var(--point-2)}',
+    '.fab:focus-visible{outline:2px solid var(--point);outline-offset:4px;box-shadow:0 0 0 4px var(--halo),0 0 0 8px var(--halo)}',
+    '.fi{width:26px;height:26px;flex:none;background:#fff;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z%27/%3E%3Cpath d=%27M9.5 10.2l1.8 1.8 3.2-3.4%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z%27/%3E%3Cpath d=%27M9.5 10.2l1.8 1.8 3.2-3.4%27/%3E%3C/svg%3E") center/contain no-repeat}',
+    '.fl{display:inline-block;max-width:120px;overflow:hidden;white-space:nowrap;transition:max-width var(--d2) var(--ease),opacity var(--d1) var(--ease)}',
+    ':host([data-fab=compact]) .fab{padding:0;width:56px}:host([data-fab=compact]) .fl{max-width:0;opacity:0}',
+    ':host([data-fabside=left]) .fab{right:auto;left:24px}',
+    '.fdot{position:absolute;top:-2px;right:-2px;min-width:22px;height:22px;padding:0 6px;border-radius:var(--r44);background:#fff;color:var(--point-ink);font-size:13px;font-weight:700;line-height:22px;box-shadow:0 0 0 1px var(--line-2)}',
+    // 패널(라운지): 흰 카드 반경 20. 첫 화면 = 하려는 일 pill + 안내 방식 세 줄 + 최근 찾은 일, 찾으면 같은 화면에서 결과(뒤로 = 첫 화면)
+    '.panel{position:fixed;right:24px;bottom:96px;z-index:2147483646;width:min(380px,calc(100vw - 32px));max-height:calc(100vh - 120px);overflow:auto;overscroll-behavior:contain;background:var(--bg);color:var(--text-2);border-radius:var(--r20);box-shadow:var(--shadow);font-size:15px;line-height:1.5;padding-bottom:20px;transform-origin:bottom right;animation:axis-in var(--d2) var(--ease)}',
+    '@keyframes axis-in{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}',
+    '.panel:has(.preview:not([hidden])){padding-bottom:0}',
+    '.head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:4px;padding:12px 10px 8px 20px;background:var(--bg)}',
+    '.head h2{flex:1;margin:0;font-size:18px;font-weight:700;color:var(--text);letter-spacing:-.01em}',
+    '.head .back + h2{margin-left:2px}',
+    '.ib{width:44px;padding:0;border-radius:50%;background:transparent}.ib:hover{background:var(--bg-2)}',
+    '.ib::before{content:"";width:20px;height:20px;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}',
+    '.x{--ic:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.2%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M6 6l12 12M18 6 6 18%27/%3E%3C/svg%3E")}',
+    '.back{--ic:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M15 5l-7 7 7 7%27/%3E%3C/svg%3E")}',
+    '.min{--ic:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.2%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M6 12h12%27/%3E%3C/svg%3E")}',
+    '.ask,.panel > .status,.panel > .integrity,.home,.cands,.preview{margin-left:20px;margin-right:20px}',
+    '.ask{padding-top:4px}',
+    'label{display:block;font-size:14px;font-weight:600;color:var(--text-2);margin:0 0 8px}',
+    '.row{display:flex;gap:8px;align-items:center}',
+    // pill 입력: 입력칸 + 음성(꺼짐) + 찾기(원형, 이 화면의 주 버튼)를 한 알약 안에
+    '.pill{display:flex;align-items:center;gap:4px;padding:4px 4px 4px 18px;border-radius:var(--r44);background:var(--bg-2);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow var(--d1) var(--ease),background-color var(--d1) var(--ease)}',
+    '.pill:focus-within{background:var(--bg);box-shadow:inset 0 0 0 2px var(--point)}',
+    'input[type=text]{flex:1;min-width:0;height:44px;font:inherit;font-size:16px;padding:0;border:0;background:transparent;color:var(--text)}',
+    'input[type=text]::placeholder{color:var(--muted)}',
+    '.pill input:focus-visible{outline:none;box-shadow:none}',
+    '.voice{width:44px;padding:0;border-radius:50%;background:transparent;color:var(--muted)}',
+    '.voice::before{content:"";width:20px;height:20px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27%3E%3Crect x=%279%27 y=%273%27 width=%276%27 height=%2711%27 rx=%273%27/%3E%3Cpath d=%27M5 11a7 7 0 0 0 14 0M12 18v3%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27%3E%3Crect x=%279%27 y=%273%27 width=%276%27 height=%2711%27 rx=%273%27/%3E%3Cpath d=%27M5 11a7 7 0 0 0 14 0M12 18v3%27/%3E%3C/svg%3E") center/contain no-repeat}',
+    '.voice[disabled]{background:transparent}',
+    '.go{width:44px;padding:0;border-radius:50%}',
+    '.go::before{content:"";width:20px;height:20px;background:#fff;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.4%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M5 12h13M13 6l6 6-6 6%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.4%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M5 12h13M13 6l6 6-6 6%27/%3E%3C/svg%3E") center/contain no-repeat}',
+    ':host([data-has-result]) .go{background:var(--bg-3)}:host([data-has-result]) .go::before{background:var(--text)}',
+    '.status{margin-top:10px;margin-bottom:0;font-size:14px;color:var(--muted)}.status:empty{display:none}',
+    '.note{margin:12px 0 0;padding:10px 12px;border-radius:var(--r12);background:var(--warn-10);font-size:14px;color:var(--text-2)}',
+    '.panel > .note{margin-left:20px;margin-right:20px}',
+    // 첫 화면 내용
+    '.home{margin-top:16px}',
+    '.home h3,.panel h3{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:20px 0 8px;font-size:14px;font-weight:700;color:var(--text-2)}',
+    '.home h3{margin-top:0}',
+    '.panel h3 .num{font-size:13px;font-weight:500;color:var(--muted)}',
+    '.how{margin:0;padding:6px 0;list-style:none;border-radius:var(--r16);background:var(--bg-2)}',
+    '.how li{display:flex;gap:10px;align-items:flex-start;padding:8px 16px;font-size:14px;color:var(--text-2)}',
+    '.how li::before{content:"";flex:none;width:8px;height:8px;margin-top:7px;border-radius:50%;background:var(--point)}',
+    '.how li.d::before{background:var(--danger)}',
+    '.recent{margin-top:14px}.recent button{max-width:100%;justify-content:flex-start;border-radius:var(--r44);font-weight:500;padding:0 16px}',
+    'ul,ol{margin:0;padding:0;list-style:none}',
+    // 찾은 일: 둥근 카드. 고른 것 하나 + '다른 후보 N개'
+    'ul.c{display:grid;gap:8px}',
+    'ul.c button{width:100%;display:block;text-align:left;min-height:56px;padding:10px 14px;border-radius:var(--r16);background:var(--bg);box-shadow:inset 0 0 0 1px var(--line-2);font-size:16px;font-weight:600;color:var(--text)}',
+    'ul.c button:hover{background:var(--bg-2)}',
+    'ul.c button[aria-pressed=true]{background:var(--point-10);box-shadow:inset 0 0 0 2px var(--point)}',
+    'ul.c button[disabled],ul.c button[disabled]:hover{background:var(--bg-2);box-shadow:none;color:var(--muted)}',
+    '.sub{display:block;margin-top:2px;font-size:13px;font-weight:400;color:var(--muted);line-height:1.45}',
+    '.irr{color:var(--danger-ink);font-weight:600}',
+    '.cands .more{width:100%;margin-top:8px;border-radius:var(--r12);background:transparent;color:var(--point-ink);font-size:16px}.cands .more:hover{background:var(--point-10)}',
+    // 가는 길: 둥근 숫자 + 세로 선. 되돌릴 수 없는 단계만 빨강
+    '.preview ol{counter-reset:st;position:relative}',
+    '.preview ol li{counter-increment:st;position:relative;padding:6px 0 14px 40px;font-size:15px;font-weight:600;color:var(--text)}',
+    '.preview ol li::before{content:counter(st);position:absolute;left:0;top:4px;width:28px;height:28px;border-radius:50%;background:var(--point-10);color:var(--point-ink);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}',
+    '.preview ol li::after{content:"";position:absolute;left:13px;top:36px;bottom:2px;width:2px;border-radius:2px;background:var(--bg-3)}',
+    '.preview ol li:last-child::after{display:none}',
+    '.preview ol li:has(.badge:not(.unk):not(.gate))::before{background:var(--danger);color:#fff}',
     '.preview .sub{margin-top:4px}',
-    '.badge{display:inline-flex;align-items:center;gap:4px;vertical-align:1px;background:#b91c1c;color:#fff;font-size:16px;font-weight:800;line-height:1;border-radius:999px;padding:5px 10px 5px 8px;margin-left:8px;white-space:nowrap}',
-    '.badge::before{content:"";width:14px;height:14px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12 3 2 20h20z%27/%3E%3Cpath d=%27M12 10v4.5M12 17.2v.3%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12 3 2 20h20z%27/%3E%3Cpath d=%27M12 10v4.5M12 17.2v.3%27/%3E%3C/svg%3E") center/contain no-repeat}',
-    '.badge.unk{background:#fef3c7;color:#78350f;box-shadow:inset 0 0 0 1px #d97706}',
-    '.warn{position:relative;background:#fef2f2;border:1px solid #fecaca;border-left:5px solid #b91c1c;color:#7f1d1d;border-radius:12px;padding:12px 14px 12px 46px;margin:14px 0 4px;font-size:16px;font-weight:550;line-height:1.5}',
-    '.warn::before{content:"";position:absolute;left:14px;top:13px;width:22px;height:22px;background:#b91c1c;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12 3 2 20h20z%27/%3E%3Cpath d=%27M12 10v4.5M12 17.2v.3%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12 3 2 20h20z%27/%3E%3Cpath d=%27M12 10v4.5M12 17.2v.3%27/%3E%3C/svg%3E") center/contain no-repeat}',
-    '.note{background:#fffbeb;border:1px solid #f59e0b;color:#713f12;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:16px;line-height:1.45}',
-    '.preview .start{width:100%;min-height:56px;font-size:19px;font-weight:800;margin-top:12px;border-radius:14px}',
-    // 아래 단계 막대: 위쪽 색 띠 = 신호등
-    '.bar{--tc:#1d4ed8;position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:2147483646;width:min(760px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;background:#fff;color:#0f172a;border:1px solid #cbd5e1;border-radius:18px;padding:16px 20px 18px;box-shadow:inset 0 5px 0 var(--tc),0 0 0 1px rgba(255,255,255,.35),0 18px 50px rgba(15,23,42,.38);font-size:17px;line-height:1.45}',
-    // 테두리 대상이 아래쪽에 있으면(바닥글, 쪽 번호) 막대를 위로 옮긴다(place → dockBar). 막대가 대상을 가리면 사용자 클릭이 위젯에 떨어진다
-    '.bar[data-dock=top]{top:16px;bottom:auto}',
-    '.bar[data-t=green]{--tc:#15803d}.bar[data-t=yellow]{--tc:#a16207}.bar[data-t=red]{--tc:#b91c1c;border-color:#fca5a5}',
-    '.bar-top{display:flex;align-items:center;gap:12px;margin-top:2px}',
-    '.count{font-weight:800;flex:1;font-size:16px;color:#334155}',
-    '.tier{width:16px;height:16px;border-radius:50%;background:#94a3b8;flex:none;box-shadow:0 0 0 4px #e2e8f0}',
-    '.tier[data-t=green]{background:#16a34a;box-shadow:0 0 0 4px #dcfce7}.tier[data-t=yellow]{background:#a16207;box-shadow:0 0 0 4px #fef9c3}.tier[data-t=red]{background:#dc2626;box-shadow:0 0 0 4px #fee2e2}',
+    '.badge{display:inline-block;vertical-align:1px;margin-left:6px;padding:1px 9px;border-radius:var(--r44);background:var(--danger-10);color:var(--danger-ink);font-size:13px;font-weight:700;line-height:1.5;white-space:nowrap}',
+    '.badge.unk{background:var(--warn-10);color:var(--warn)}.badge.gate{background:var(--point-10);color:var(--point-ink)}',
+    '.warn{margin:4px 0 0;padding:10px 12px;border-radius:var(--r12);background:var(--bg-2);font-size:14px;color:var(--text-2)}',
+    '.foot{position:sticky;bottom:0;z-index:1;margin:16px -20px 0;padding:12px 20px 20px;background:var(--bg);box-shadow:0 -1px 0 var(--line)}',
+    '.preview .start{width:100%;min-height:52px;border-radius:var(--r44);font-size:17px;font-weight:700}',
+    // 코치 카드(말풍선 모양): 지금 / 다음 / 목표를 한 카드 안에서. 모서리에 붙고, 테두리 대상과 겹치면 다른 모서리로(dockBar)
+    '.bar{--tc:var(--point);position:fixed;right:24px;bottom:24px;z-index:2147483646;width:min(372px,calc(100vw - 32px));max-height:min(64vh,calc(100vh - 48px));overflow:auto;overscroll-behavior:contain;background:var(--bg);color:var(--text-2);border-radius:var(--r20) var(--r20) 6px var(--r20);box-shadow:var(--shadow);padding:14px 16px 16px;font-size:15px;line-height:1.5;animation:axis-in var(--d2) var(--ease)}',
+    // 테두리 대상이 카드 자리에 있으면 다른 모서리로 옮긴다(place → dockBar). 카드가 대상을 가리면 사용자 클릭이 위젯에 떨어진다
+    '.bar[data-dock=tr]{top:24px;bottom:auto;border-radius:var(--r20) 6px var(--r20) var(--r20)}',
+    '.bar[data-dock=bl]{right:auto;left:24px;border-radius:var(--r20) var(--r20) var(--r20) 6px}',
+    '.bar[data-dock=tl]{right:auto;left:24px;top:24px;bottom:auto;border-radius:6px var(--r20) var(--r20) var(--r20)}',
+    '.bar[data-t=yellow]{--tc:var(--warn)}.bar[data-t=red]{--tc:var(--danger)}',
+    '.bar-top{display:flex;align-items:center;gap:6px;margin-right:-6px}',
+    '.tier{width:8px;height:8px;flex:none;border-radius:50%;background:var(--muted)}',
+    '.tier[data-t=green]{background:var(--ok)}.tier[data-t=yellow]{background:var(--warn-ring)}.tier[data-t=red]{background:var(--danger)}',
+    '.count{flex:1;font-size:14px;font-weight:700;color:var(--text-2);font-variant-numeric:tabular-nums;white-space:nowrap}',
+    '.bar-top .stop{padding:0 14px;border-radius:var(--r44)}',
+    '.bar-top .min{width:44px}',
     ':host([data-phase=lost]) .prog{display:none}',
-    '.prog{height:6px;margin:12px 0 4px;background:#e2e8f0;border-radius:6px;overflow:hidden}.prog i{display:block;height:100%;width:var(--p,0%);background:var(--tc);border-radius:6px;transition:width .25s}',
-    '.bar .text{margin:10px 0 4px;font-size:19px;font-weight:750;line-height:1.4;color:#0f172a}.bar .text:empty{display:none}',
-    '.bar .msg{margin:6px 0 0;font-size:16px;color:#14532d;border-radius:12px;padding:8px 12px;background:#f0fdf4;border:1px solid #bbf7d0}',
-    '.bar .msg:empty{padding:0;border:0;margin:0;background:none}',
-    '.bar[data-t=yellow] .msg{color:#713f12;background:#fefce8;border-color:#facc15}',
-    '.bar[data-t=red] .msg{color:#7f1d1d;background:#fef2f2;border-color:#fca5a5;font-weight:600}',
-    '.extra:empty{display:none}.extra{margin-top:10px}.extra .row{flex-wrap:wrap}.extra > .sub{margin:0 0 8px}',
-    '.extra .filter{width:100%;height:48px;font-size:17px}',
-    '.picks{max-height:228px;overflow:auto;margin-top:8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px;padding:2px}',
-    '.pick{width:100%;justify-content:flex-start;text-align:left;font-weight:650}',
-    '.pick:hover{border-color:#1d4ed8;background:#eff4ff}',
-    'a.home{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;border:1.5px solid #1d4ed8;color:#1d4ed8;font-size:16px;font-weight:700;text-decoration:none;background:#fff}',
-    'a.home:hover{background:#eff4ff}',
-    // 테두리: 요소 바깥에(가리지 않음) 파랑 + 흰 띠 + 진한 바깥선 → 밝은/어두운 페이지 둘 다 보임
-    '.ring{position:fixed;z-index:2147483645;pointer-events:none;border:3px solid #1d4ed8;border-radius:10px;box-shadow:0 0 0 2px #fff,0 0 0 5px #1e3a8a,0 8px 24px rgba(15,23,42,.3);transition:left .12s ease-out,top .12s ease-out,width .12s ease-out,height .12s ease-out}',
-    '.ring::after{content:"";position:absolute;inset:-8px;border-radius:15px;border:3px solid #3b82f6;opacity:0;animation:axis-pulse 1.6s ease-out infinite}',
-    '.ring.danger{border-color:#dc2626;box-shadow:0 0 0 2px #fff,0 0 0 5px #7f1d1d,0 8px 24px rgba(127,29,29,.35)}',
-    '.ring.danger::after{border-color:#ef4444}',
-    // v2: 호버 부모는 점선("올려 두세요"), 창 닫기 우회는 주황, 같이 그리는 둘째 테두리(호버 자식/부모)
-    '.ring.hover{border-style:dashed;border-color:#1e40af}.ring.hover::after{border-style:dashed}',
-    '.ring.detour{border-color:#c2410c;box-shadow:0 0 0 2px #fff,0 0 0 5px #7c2d12,0 8px 24px rgba(15,23,42,.3)}.ring.detour::after{border-color:#f97316}',
-    '.ring2{position:fixed;z-index:2147483645;pointer-events:none;border:3px solid #1d4ed8;border-radius:10px;box-shadow:0 0 0 2px #fff,0 0 0 5px #1e3a8a}',
-    '.ring2.hover{border-style:dashed;border-color:#475569;box-shadow:0 0 0 2px #fff}',
-    '.bar .gate{margin:8px 0 0;font-size:16px;color:#1e3a8a;background:#eff6ff;border:1px solid #93c5fd;border-radius:12px;padding:8px 12px}',
-    '.badge.gate{background:#dbeafe;color:#1e3a8a;box-shadow:inset 0 0 0 1px #3b82f6}.badge.gate::before{display:none}',
-    '.route{margin:8px 0 0;padding-left:22px;font-size:16px}.route li{margin:2px 0}.route .now{font-weight:800}',
-    '@keyframes axis-pulse{0%{opacity:.9;transform:scale(1)}70%{opacity:0;transform:scale(1.06)}100%{opacity:0;transform:scale(1.06)}}',
-    '.tip{position:fixed;z-index:2147483646;pointer-events:none;max-width:360px;background:#0f172a;color:#fff;font-size:16px;font-weight:600;line-height:1.45;border-radius:12px;padding:10px 14px;border:1px solid rgba(255,255,255,.35);box-shadow:0 10px 30px rgba(15,23,42,.35)}',
-    '.tip::before{content:"";position:absolute;left:var(--ax,20px);width:12px;height:12px;background:#0f172a;transform:rotate(45deg);border:1px solid rgba(255,255,255,.35)}',
-    '.tip[data-side=below]::before{top:-7px;border-right:0;border-bottom:0}.tip[data-side=above]::before{bottom:-7px;border-left:0;border-top:0}',
-    '.ring.danger + .tip{background:#7f1d1d}.ring.danger + .tip::before{background:#7f1d1d}',
-    // 확인 창: 그림자로 화면을 어둡게(클릭은 막지 않음 = 기존 동작 그대로)
-    '.dialog{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2147483647;width:min(480px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;background:#fff;color:#0f172a;border:0;border-top:6px solid #b91c1c;border-radius:20px;padding:24px;box-shadow:0 0 0 100vmax rgba(15,23,42,.5),0 24px 60px rgba(0,0,0,.4);font-size:17px;line-height:1.5}',
-    '.dialog h2{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:800;margin:0 0 10px;color:#991b1b;line-height:1.3}',
-    '.dialog h2::before{content:"";width:36px;height:36px;flex:none;border-radius:50%;background:#fee2e2 url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23b91c1c%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12 3 2 20h20z%27/%3E%3Cpath d=%27M12 10v4.5M12 17.2v.3%27/%3E%3C/svg%3E") center/20px no-repeat}',
-    '.dialog p{margin:0 0 14px}',
-    '.dialog label{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 14px;margin:4px 0 6px;border:1.5px solid #fca5a5;background:#fef2f2;border-radius:14px;color:#7f1d1d;font-size:17px;font-weight:700;cursor:pointer}',
-    '.dialog label:has(.ack:checked){border-color:#b91c1c}',
-    '.dialog .ack{width:24px;height:24px;margin:0;flex:none;accent-color:#b91c1c}',
-    '.dialog .row{margin-top:14px;flex-wrap:wrap}',
-    '.dialog .show{flex:1;background:#b91c1c;border-color:#b91c1c;color:#fff}.dialog .show:hover{background:#991b1b;border-color:#991b1b}',
-    '.dialog .show[disabled]{background:#e2e8f0;border-color:#e2e8f0;color:#475569}',
-    '.small{font-size:16px;color:#475569;margin:14px 0 0!important}',
-    // 넓은 화면: 후보(왼쪽)와 가는 길(오른쪽)을 한 번에 (DOM 순서 = 보이는 순서)
-    '@media (min-width:1100px) and (min-height:600px){.panel:has(.preview:not([hidden])){width:min(800px,calc(100vw - 48px));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:24px;align-items:start}',
-    ' .panel > *{grid-column:1/-1}.panel:has(.preview:not([hidden])) > .cands{grid-column:1;grid-row:10}.panel:has(.preview:not([hidden])) > .preview{grid-column:2;grid-row:10}}',
+    '.prog{height:4px;margin:10px 0 0;border-radius:4px;background:var(--bg-3);overflow:hidden}.prog i{display:block;height:100%;width:var(--p,0%);border-radius:4px;background:var(--tc);transition:width var(--d2) var(--ease)}',
+    '.bar .text{margin:12px 0 0;font-size:18px;font-weight:700;line-height:1.45;color:var(--text);letter-spacing:-.01em}.bar .text:empty{display:none}',
+    '.bar .text:focus{outline:none}.bar .text:focus-visible{outline:2px solid var(--point);outline-offset:2px;border-radius:var(--r8)}',
+    '.bar .hint{margin:4px 0 0;font-size:14px;color:var(--text-2)}.bar .hint:empty{display:none}',
+    '.facts{margin:12px 0 0;padding:4px 12px;border-radius:var(--r12);background:var(--bg-2)}.facts:empty{display:none}',
+    '.facts p{display:flex;gap:10px;margin:0;padding:6px 0;font-size:14px;color:var(--text-2)}.facts p + p{box-shadow:0 -1px 0 var(--line)}',
+    '.facts b{flex:none;min-width:2.6em;font-weight:600;color:var(--muted)}',
+    '.bar .gate{margin:10px 0 0;padding:10px 12px;border-radius:var(--r12);background:var(--point-10);font-size:14px;color:var(--point-ink)}',
+    '.bar .msg{margin:10px 0 0;padding:10px 12px;border-radius:var(--r12);background:var(--bg-2);font-size:14px;color:var(--text)}.bar .msg:empty{display:none}',
+    '.bar[data-t=yellow] .msg{background:var(--warn-10)}.bar[data-t=red] .msg{background:var(--danger-10)}',
+    '.extra:empty{display:none}.extra{margin-top:12px}.extra .row{flex-wrap:wrap}.extra > .sub{margin:0 0 8px;font-size:14px}',
+    '.extra button{border-radius:var(--r44)}',
+    '.extra .filter{width:100%;height:44px;padding:0 16px;margin-bottom:8px;border-radius:var(--r44);background:var(--bg-2);box-shadow:inset 0 0 0 1px var(--line);font-size:16px}',
+    '.picks{max-height:188px;overflow:auto;margin-top:4px;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px;padding:2px}',
+    '.pick{width:100%;justify-content:flex-start;text-align:left;border-radius:var(--r12);background:var(--bg-2);font-weight:600}',
+    '.pick:hover{background:var(--point-10);color:var(--point-ink)}',
+    '.route{margin:10px 0 0;counter-reset:rt}.route li{counter-increment:rt;position:relative;padding:4px 0 4px 28px;font-size:14px}',
+    '.route li::before{content:counter(rt);position:absolute;left:0;top:4px;width:20px;height:20px;border-radius:50%;background:var(--bg-3);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}.route .now{font-weight:700;color:var(--text)}',
+    // 테두리: 대상 반경 + 6px로 둥글게, 파랑 3px + 안팎 흰 띠. 위험 빨강, 호버 부모 점선, 창 닫기 우회 주황
+    '.ring{position:fixed;z-index:2147483644;pointer-events:none;border:3px solid var(--point);border-radius:12px;box-shadow:inset 0 0 0 2px var(--halo),0 0 0 2px var(--halo),0 0 0 6px rgba(61,91,217,.18);transition:left var(--d1) var(--ease),top var(--d1) var(--ease),width var(--d1) var(--ease),height var(--d1) var(--ease)}',
+    '.ring::after{content:"";position:absolute;inset:-3px;border:3px solid var(--point);border-radius:inherit;opacity:0;pointer-events:none}',
+    '.ring.arrive::after{animation:axis-arrive .45s var(--ease) 1}',
+    '@keyframes axis-arrive{from{opacity:.8;transform:scale(1.15)}to{opacity:0;transform:scale(1)}}',
+    '.ring.danger{border-color:var(--danger);box-shadow:inset 0 0 0 2px var(--halo),0 0 0 2px var(--halo),0 0 0 6px rgba(209,52,63,.2)}.ring.danger::after{border-color:var(--danger)}',
+    '.ring.hover{border-style:dashed}.ring.hover::after{border-style:dashed}',
+    '.ring.detour{border-color:var(--warn-ring);box-shadow:inset 0 0 0 2px var(--halo),0 0 0 2px var(--halo),0 0 0 6px rgba(224,116,0,.2)}.ring.detour::after{border-color:var(--warn-ring)}',
+    '.ring2{position:fixed;z-index:2147483644;pointer-events:none;border:3px solid var(--point);border-radius:12px;box-shadow:inset 0 0 0 2px var(--halo),0 0 0 2px var(--halo)}',
+    '.ring2.hover{border-style:dashed;border-color:var(--muted)}',
+    // 말풍선: 짙은 회색 둥근 상자 + 꼬리. 제목·버튼을 덜 가리는 쪽(아래/위/오른쪽/왼쪽)을 골라 놓음(placeTip)
+    '.tip{position:fixed;z-index:2147483645;pointer-events:none;max-width:300px;background:#2a2b2d;color:#fff;font-size:14px;font-weight:500;line-height:1.5;border-radius:var(--r12);padding:9px 13px;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 8px 20px rgba(0,0,0,.2)}',
+    '.tip .chip{background:rgba(255,255,255,.16);color:#fff}',
+    '.tip::before{content:"";position:absolute;left:var(--ax,20px);width:10px;height:10px;background:inherit;transform:rotate(45deg);border-radius:2px}',
+    '.tip[data-side=below]::before{top:-4px}.tip[data-side=above]::before{bottom:-4px}',
+    '.tip[data-side=right]::before{left:-4px;top:var(--ay,14px)}.tip[data-side=left]::before{left:auto;right:-4px;top:var(--ay,14px)}',
+    '.ring.danger + .tip{background:var(--danger)}',
+    // 확인 창: 둥근 카드, 위험 빨강 한 가지. 1 확인 → 2 위치 보기. 페이지를 어둡게 하지 않음(진짜 버튼이 보이게), 코치 카드 바로 위/아래
+    '.dialog{position:fixed;right:24px;bottom:24px;z-index:2147483647;width:min(372px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;background:var(--bg);color:var(--text-2);border-radius:var(--r20);box-shadow:0 0 0 2px var(--danger),0 12px 32px rgba(0,0,0,.2);padding:18px 18px 16px;font-size:15px;line-height:1.5;animation:axis-in var(--d2) var(--ease)}',
+    '.dialog[data-kind=unk]{box-shadow:0 0 0 2px var(--warn-ring),0 12px 32px rgba(0,0,0,.2)}',
+    '.dialog[data-place=center]{left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);animation:none}',
+    '.dialog h2{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:18px;font-weight:700;color:var(--text);line-height:1.35}',
+    '.dialog h2::before{content:"";flex:none;width:32px;height:32px;border-radius:50%;background:var(--danger-10) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23c12e39%27 stroke-width=%272.4%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M12 7v6M12 17v.2%27/%3E%3C/svg%3E") center/18px no-repeat}',
+    '.dialog[data-kind=unk] h2::before{background-color:var(--warn-10)}',
+    '.dialog p{margin:0 0 6px;font-size:15px}',
+    '.dlg-next{padding:8px 12px;border-radius:var(--r12);background:var(--bg-2);font-size:14px!important}',
+    '.dlg-next b{font-weight:600;color:var(--muted);margin-right:8px}',
+    '.parts{counter-reset:pt;margin:12px 0 0;display:grid;gap:8px}',
+    '.parts > li{counter-increment:pt;position:relative;padding:0 0 0 34px}',
+    '.parts > li::before{content:counter(pt);position:absolute;left:0;top:10px;width:24px;height:24px;border-radius:50%;background:var(--bg-3);color:var(--text-2);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}',
+    '.dialog label{display:flex;align-items:center;gap:12px;min-height:44px;margin:0;padding:0 14px;border-radius:var(--r12);background:var(--bg-2);font-size:16px;font-weight:600;color:var(--text);cursor:pointer}',
+    '.dialog label:has(.ack:checked){background:var(--danger-10)}',
+    '.dialog .ack{width:20px;height:20px;margin:0;flex:none;accent-color:var(--danger)}',
+    '.dialog .row{flex-wrap:nowrap}',
+    '.dialog .show{flex:1;border-radius:var(--r44);background:var(--danger);color:#fff}.dialog .show:hover{background:var(--danger-2)}',
+    '.dialog .show[disabled],.dialog .show[disabled]:hover{background:var(--bg-3);color:var(--muted)}',
+    '.dialog .cancel{border-radius:var(--r44)}',
+    '.small{font-size:13px;color:var(--muted);margin:12px 0 0!important}',
+    '.sr-live{position:fixed;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}',
     '@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.ring::after{display:none}}',
-    '@media (max-width:520px){.fab{right:16px;bottom:16px}.panel{right:16px;bottom:92px}}'
+    '@media (max-width:520px){.fab{right:16px;bottom:16px}.panel{left:8px;right:8px;width:auto;bottom:84px;max-height:calc(100vh - 100px)}' +
+      '.ask,.panel > .status,.panel > .integrity,.panel > .note,.home,.cands,.preview{margin-left:16px;margin-right:16px}.foot{margin:16px -16px 0;padding:12px 16px 16px}' +
+      '.bar,.dialog{left:8px;right:8px;width:auto}.bar,.bar[data-dock=bl]{bottom:8px;left:8px;right:8px;border-radius:var(--r20)}.bar[data-dock=tr],.bar[data-dock=tl]{top:8px;bottom:auto;left:8px;right:8px;border-radius:var(--r20)}' +
+      '.dialog{bottom:8px}.bar .text{font-size:17px}}'
   ].join('\n');
   root.innerHTML = [
-    '<button class="fab" type="button" aria-expanded="false" aria-controls="axis-panel" aria-label="' + esc(t('fabAria')) + '">' + esc(t('fab')) + '</button>',
+    '<button class="fab" type="button" aria-expanded="false" aria-controls="axis-panel" aria-label="' + esc(t('fabAria')) + '"><span class="fi" aria-hidden="true"></span><span class="fl">' + esc(t('fab')) + '</span></button>',
     '<section class="panel" id="axis-panel" role="dialog" aria-modal="false" aria-labelledby="axis-title" hidden>',
-    ' <div class="head"><h2 id="axis-title">' + esc(t('title')) + '</h2><button type="button" class="x" aria-label="' + esc(t('closeAria')) + '">' + esc(t('close')) + '</button></div>',
+    ' <div class="head"><button type="button" class="ib back" hidden><span class="sr">' + esc(t('toHome')) + '</span></button><h2 id="axis-title">' + esc(t('title')) + '</h2>',
+    '  <button type="button" class="ib x" aria-label="' + esc(t('closeAria')) + '"><span class="sr">' + esc(t('close')) + '</span></button></div>',
     ' <form class="ask"><label for="axis-q">' + esc(t('askLabel')) + '</label>',
-    '  <div class="row"><input id="axis-q" type="text" autocomplete="off" placeholder="' + esc(t('askPh')) + '">',
-    '  <span title="' + esc(t('voiceSoon')) + '"><button type="button" class="voice" disabled aria-disabled="true" aria-label="' + esc(t('voiceAria')) + '">' + esc(t('voice')) + '</button></span>',
-    '  <button type="submit" class="primary">' + esc(t('find')) + '</button></div></form>',
+    '  <div class="pill"><input id="axis-q" type="text" autocomplete="off" placeholder="' + esc(t('askPh')) + '">',
+    '  <span title="' + esc(t('voiceSoon')) + '"><button type="button" class="voice" disabled aria-disabled="true" aria-label="' + esc(t('voiceAria')) + '"></button></span>',
+    '  <button type="submit" class="primary go" aria-label="' + esc(t('find')) + '"><span class="sr">' + esc(t('find')) + '</span></button></div></form>',
     ' <p class="status" role="status" aria-live="polite"></p>',
     ' <p class="note integrity" hidden></p>',
-    ' <div class="cands" hidden><h3>' + esc(t('candsH')) + '</h3><ul class="c"></ul></div>',
-    ' <div class="preview" hidden><h3>' + esc(t('previewH')) + '</h3><ol></ol><p class="warn" hidden></p>',
-    '  <div class="row"><button type="button" class="start primary">' + esc(t('start')) + '</button></div></div>',
+    ' <div class="home"><h3>' + esc(t('howH')) + '</h3><ul class="how"><li>' + esc(t('how1')) + '</li><li>' + esc(t('how2')) + '</li><li class="d">' + esc(t('how3')) + '</li></ul>',
+    '  <div class="recent" hidden><h3>' + esc(t('recentH')) + '</h3><button type="button" class="again"></button></div></div>',
+    ' <div class="cands" hidden><h3>' + esc(t('candsH')) + ' <span class="num n-c"></span></h3><ul class="c"></ul></div>',
+    ' <div class="preview" hidden><h3>' + esc(t('previewH')) + ' <span class="num n-s"></span></h3><ol></ol><p class="warn" hidden></p>',
+    '  <div class="row foot"><button type="button" class="start primary">' + esc(t('start')) + '</button></div></div>',
     '</section>',
     '<section class="bar" role="region" aria-label="' + esc(t('barAria')) + '" hidden>',
     ' <div class="bar-top"><span class="tier" aria-hidden="true"></span><span class="count"></span>',
+    '  <button type="button" class="ib min" aria-label="' + esc(t('minAria')) + '"><span class="sr">' + esc(t('min')) + '</span></button>',
     '  <button type="button" class="stop">' + esc(t('stop')) + '</button></div>',
     ' <div class="prog" aria-hidden="true"><i></i></div>',
-    ' <p class="text"></p><p class="gate" hidden></p><p class="msg" role="status" aria-live="polite"></p><p class="note integrity" hidden></p><div class="extra"></div>',
+    ' <p class="text" tabindex="-1"></p><p class="hint"></p><div class="facts"><p class="next"></p><p class="goal"></p></div><p class="gate" hidden></p>',
+    ' <p class="msg" role="status" aria-live="polite"></p><p class="note integrity" hidden></p><div class="extra"></div>',
     '</section>',
-    '<div class="ring" hidden></div><div class="tip" hidden></div><div class="ring2" hidden></div>',
+    '<div class="ring" aria-hidden="true" hidden></div><div class="tip" hidden></div><div class="ring2" aria-hidden="true" hidden></div>',
     '<div class="dialog" role="alertdialog" aria-modal="false" aria-labelledby="axis-dlg-t" aria-describedby="axis-dlg-d" hidden>',
-    ' <h2 id="axis-dlg-t">' + esc(t('dlgTitle')) + '</h2><p id="axis-dlg-d"></p>',
-    ' <label><input type="checkbox" class="ack"> <span class="ack-t">' + esc(t('ack')) + '</span></label>',
-    ' <div class="row"><button type="button" class="show primary" disabled>' + esc(t('show')) + '</button><button type="button" class="cancel">' + esc(t('cancel')) + '</button></div>',
+    ' <h2 id="axis-dlg-t">' + esc(t('dlgTitle')) + '</h2><p id="axis-dlg-d"></p><p class="dlg-next"></p>',
+    ' <ol class="parts"><li><label><input type="checkbox" class="ack"> <span class="ack-t">' + esc(t('ack')) + '</span></label></li>',
+    ' <li><div class="row"><button type="button" class="show" disabled>' + esc(t('show')) + '</button><button type="button" class="cancel">' + esc(t('cancel')) + '</button></div></li></ol>',
     ' <p class="small">' + esc(t('dlgSmall')) + '</p>',
-    '</div>'
+    '</div>',
+    '<p class="sr-live" aria-live="polite" aria-atomic="true"></p>'
   ].join('\n');
   // 스타일: 만든 스타일시트(adoptedStyleSheets)는 CSP style-src 'unsafe-inline' 없이도 적용된다(측정).
   // 안 되는 환경이면 <style>로(엄격한 CSP에서는 모양 없이 동작만 함)
@@ -538,7 +619,7 @@
     on(document, 'pointerover', onPageOver, true);   // 호버 단계: 사용자가 부모에 마우스를 올렸나(isTrusted만)
     on(document, 'focusin', onPageOver, true);
     on(window, 'scroll', place, true);
-    on(window, 'resize', place);
+    on(window, 'resize', function () { place(); placeDialog(); });
     var href = location.href;
     timers.url = setInterval(function () { if (location.href !== href) { href = location.href; check('url'); } }, 400);
     mo = new MutationObserver(function (recs) {
@@ -676,7 +757,7 @@
           if (h1 && h1.length === 1) {
             S.picked[step.idx] = h1[0].label;
             sapi('/pick', { pos: S.pos, action_id: step.action_id, name: h1[0].label }).catch(noop);
-          } else { S.phase = 'pick'; S.pickConfirm = true; S.pickItems = its.map(function (e) { return e.label; }).slice(0, 50); }
+          } else { S.phase = 'pick'; S.pickConfirm = true; S.pickItems = its.map(function (e) { return e.label; }).slice(0, 50); pickEls = its.map(function (e) { return sn.nodes[e.i]; }); }
         }
       }
       render();
@@ -695,7 +776,7 @@
         if (!alreadyLogged) post(ev, lat, t0, note, 'ok');
         return;
       } else {
-        clearHl(); S.phase = 'pick'; S.pickItems = items.map(function (e) { return e.label; }).slice(0, 50);
+        clearHl(); S.phase = 'pick'; S.pickItems = items.map(function (e) { return e.label; }).slice(0, 50); pickEls = items.map(function (e) { return sn.nodes[e.i]; });
         render();
         if (!alreadyLogged) post(ev, lat, t0, note, 'ok');
         return;
@@ -832,7 +913,7 @@
     repReset();
     var q = S.query;
     S = fresh();
-    S.query = q;
+    S.query = q; S.lastQuery = q;
     render();
     $('.fab').focus();
   }
@@ -874,9 +955,12 @@
     return un ? tip + t('placeTip', un) : tip;
   }
   function drawRing(el, step, tip, cls) {
+    var isNew = hl.el !== el, ring = $('.ring');
     hl.el = el; hl.step = step; hl.target = null;
-    $('.ring').className = 'ring' + (cls ? ' ' + cls : '');
-    $('.tip').textContent = tip;
+    ring.className = 'ring' + (cls ? ' ' + cls : '');
+    if (isNew) { void ring.offsetWidth; ring.classList.add('arrive'); } else if (ringArrived) ring.classList.add('arrive');
+    ringArrived = true;
+    rich($('.tip'), tip);
     $('.ring').hidden = false; $('.tip').hidden = false;
     lastRect = '';
     place();
@@ -886,23 +970,38 @@
     }
     loop();
   }
+  var ringArrived = false;   // 같은 대상을 다시 그릴 때 className을 바꿔도 모이는 움직임을 다시 틀지 않게(arrive 유지)
   function clearRing() {
-    hl.el = null; hl.step = null;
+    hl.el = null; hl.step = null; ringArrived = false;
     host.removeAttribute('data-covered');
     $('.ring').hidden = true; $('.tip').hidden = true;
     cancelAnimationFrame(timers.raf);
   }
   function clearHl() { clearRing(); endDetour(); hoverStop(); }
-  // 단계 막대가 테두리와 겹치면 막대를 반대쪽(위/아래)으로. 양쪽 다 겹치면(아주 큰 요소, 낮은 창) 아래 그대로
+  // 코치 카드가 테두리와 겹치면 다른 모서리로: 아래 오른쪽 → 아래 왼쪽 → 위 오른쪽 → 위 왼쪽, 다 겹치면 가장 덜 겹치는 곳.
+  // 좁은 화면(카드가 전체 폭)은 아래/위만. 카드가 대상을 가리면 사용자 클릭이 위젯에 떨어진다
+  // 카드를 접은 동안 런처(오른쪽 아래)가 테두리 대상과 겹치면 왼쪽 아래로 옮긴다(런처가 사용자 클릭을 가로채지 않게)
+  function fabDodge(r) {
+    if (!S.min) { host.removeAttribute('data-fabside'); return; }
+    var W = vw(), gap = 12, s = 56, m = W <= 520 ? 16 : 24, x = W - m - s, y = innerHeight - m - s;
+    var hit = r.right + gap > x && r.left - gap < x + s && r.bottom + gap > y && r.top - gap < y + s;
+    if (hit) host.setAttribute('data-fabside', 'left'); else host.removeAttribute('data-fabside');
+  }
+  function vw() { return document.documentElement.clientWidth || innerWidth; }   // fixed 위치의 기준 폭(스크롤 막대 뺌)
   function dockBar(r) {
     var bar = $('.bar');
-    if (bar.hidden) return;
-    var m = 16, gap = 12, h = bar.offsetHeight, w = bar.offsetWidth, bl = (innerWidth - w) / 2;
-    var y0 = r.top - gap, y1 = r.bottom + gap;
-    var across = r.right + gap > bl && r.left - gap < bl + w;
-    function hits(top) { return across && y1 > top && y0 < top + h; }
-    var want = !hits(innerHeight - m - h) ? 'bottom' : !hits(m) ? 'top' : 'bottom';
-    if ((bar.getAttribute('data-dock') || 'bottom') !== want) bar.setAttribute('data-dock', want);
+    if (bar.hidden) return fabDodge(r);
+    var W = vw(), narrow = W <= 520, m = narrow ? 8 : 24, gap = 12, h = bar.offsetHeight, w = bar.offsetWidth;
+    var spots = narrow ? [['br', W - m - w, innerHeight - m - h], ['tr', W - m - w, m]]
+      : [['br', W - m - w, innerHeight - m - h], ['bl', m, innerHeight - m - h], ['tr', W - m - w, m], ['tl', m, m]];
+    var want = null, least = 1e12;
+    spots.forEach(function (sp) {
+      var ox = Math.max(0, Math.min(sp[1] + w, r.right + gap) - Math.max(sp[1], r.left - gap));
+      var oy = Math.max(0, Math.min(sp[2] + h, r.bottom + gap) - Math.max(sp[2], r.top - gap));
+      var a = ox * oy;
+      if (a < least) { least = a; want = sp[0]; }
+    });
+    if ((bar.getAttribute('data-dock') || 'br') !== want) bar.setAttribute('data-dock', want);
   }
   var lastRect = '';
   function place() {
@@ -919,12 +1018,71 @@
     ring.style.left = (r.left - pad) + 'px'; ring.style.top = (r.top - pad) + 'px';
     ring.style.width = (r.width + 2 * pad) + 'px'; ring.style.height = (r.height + 2 * pad) + 'px';
     host.setAttribute('data-hl-rect', [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)].join(','));
-    var below = r.bottom + 16 + tip.offsetHeight < innerHeight - 8;
-    var tl = Math.max(8, Math.min(r.left - pad, innerWidth - tip.offsetWidth - 8));
-    tip.style.left = tl + 'px';
-    tip.style.top = (below ? r.bottom + pad + 12 : Math.max(8, r.top - pad - 12 - tip.offsetHeight)) + 'px';
-    tip.setAttribute('data-side', below ? 'below' : 'above');   // 말풍선 꼬리 방향/위치 (모양만)
-    tip.style.setProperty('--ax', Math.max(12, Math.min(r.left + Math.min(r.width / 2, 28) - tl - 6, tip.offsetWidth - 24)) + 'px');
+    // 테두리 모서리를 대상 모서리에 맞춤(대상 반경 + 여백), 알약 모양 대상이면 반원까지
+    var br = 0;
+    try { br = parseFloat(getComputedStyle(hl.el).borderTopLeftRadius) || 0; } catch (e) { br = 0; }
+    ring.style.borderRadius = Math.max(8, Math.min(br + pad, (r.height + 2 * pad) / 2)) + 'px';
+    placeTip(r, pad, tip);
+  }
+  var pickEls = null;   // 항목 고르기 목록 요소(카드 자리 정할 때만, 상태 S에는 안 넣음: state()가 JSON으로 내보냄)
+  function unionRect(els) {
+    var r = null;
+    (els || []).forEach(function (e) {
+      if (!e || !e.isConnected) return;
+      var b = e.getBoundingClientRect();
+      if (!b.width || !b.height || b.bottom < 0 || b.top > innerHeight) return;
+      r = r ? { left: Math.min(r.left, b.left), top: Math.min(r.top, b.top), right: Math.max(r.right, b.right), bottom: Math.max(r.bottom, b.bottom) }
+        : { left: b.left, top: b.top, right: b.right, bottom: b.bottom };
+    });
+    return r;
+  }
+  // 말풍선 자리: 아래/위/오른쪽/왼쪽 중 페이지의 제목·버튼·입력·링크를 가장 덜 가리는 곳(같으면 이 순서). 대상 자신은 절대 안 가림.
+  // 호버 메뉴 안 단계는 아래 형제 항목을 가리기 쉬워서 오른쪽을 먼저 본다(docs/demo.md §10 9번)
+  var TIP_HIT = 'h1,h2,h3,h4,a[href],button,input,select,textarea,label,[role=button],[role=link],[role=tab],[role=menuitem]';
+  function placeTip(r, pad, tip) {
+    var w = tip.offsetWidth, h = tip.offsetHeight, g = 12, vw = innerWidth, vh = innerHeight;
+    var clampX = function (x) { return Math.max(8, Math.min(x, vw - w - 8)); }, clampY = function (y) { return Math.max(8, Math.min(y, vh - h - 8)); };
+    var xs = [r.left - pad, r.left + r.width / 2 - 24, r.right - 24].map(clampX);   // 아래/위는 꼬리가 대상에 닿는 가로 자리 세 가지
+    var yb = r.bottom + pad + g, ya = r.top - pad - g - h, ym = clampY(r.top + r.height / 2 - h / 2);
+    var cand = [];
+    xs.forEach(function (x, k) { cand.push({ side: 'below', x: x, y: yb, ok: yb + h <= vh - 8, rank: k }); });
+    xs.forEach(function (x, k) { cand.push({ side: 'above', x: x, y: ya, ok: ya >= 8, rank: 3 + k }); });
+    cand.push({ side: 'right', x: r.right + pad + g, y: ym, ok: r.right + pad + g + w <= vw - 8, rank: 6 });
+    cand.push({ side: 'left', x: r.left - pad - g - w, y: ym, ok: r.left - pad - g - w >= 8, rank: 7 });
+    var child = host.getAttribute('data-hover') === 'child';
+    var best = null, bestScore = 1e9;
+    cand.forEach(function (c) {
+      if (!c.ok) return;
+      var sc = tipCost(c.x, c.y, w, h) * 10 + (child && c.side === 'right' ? -1 : c.rank * 0.1);
+      if (sc < bestScore) { bestScore = sc; best = c; }
+    });
+    var c = best || { side: 'below', x: xs[0], y: clampY(yb) };
+    tip.style.left = c.x + 'px'; tip.style.top = c.y + 'px';
+    var best2 = c.side;
+    tip.setAttribute('data-side', best2);   // 꼬리 방향
+    if (best2 === 'below' || best2 === 'above') tip.style.setProperty('--ax', Math.max(12, Math.min(r.left + Math.min(r.width / 2, 28) - c.x - 5, w - 22)) + 'px');
+    else tip.style.setProperty('--ay', Math.max(10, Math.min(r.top + r.height / 2 - c.y - 5, h - 20)) + 'px');
+  }
+  function onText(e, px, py) {   // 제목 상자는 줄 전체 폭이라, 실제 글자 줄 사각형 안일 때만
+    try {
+      var rg = document.createRange(); rg.selectNodeContents(e);
+      var rs = rg.getClientRects();
+      for (var k = 0; k < rs.length; k++) if (px >= rs[k].left - 4 && px <= rs[k].right + 4 && py >= rs[k].top - 2 && py <= rs[k].bottom + 2) return true;
+    } catch (x) { return true; }
+    return false;
+  }
+  function tipCost(x, y, w, h) {   // 말풍선 자리 3x3 점 아래에 있는 페이지의 '중요한' 요소 수. 대상(또는 그 안)이면 크게
+    var n = 0;
+    for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) {
+      var e = document.elementFromPoint(x + w * (i + 0.5) / 3, y + h * (j + 0.5) / 3);
+      if (!e) continue;
+      if (e === host) { n += 3; continue; }   // 카드·런처 아래: 말풍선이 그 뒤에 가려 안 보임
+      if (hl.el && (hl.el === e || hl.el.contains(e))) { n += 5; continue; }
+      var hit = null;
+      try { hit = e.closest(TIP_HIT); } catch (x2) { hit = null; }
+      if (hit && (!/^(H[1-4]|LABEL)$/.test(hit.tagName) || onText(hit, x + w * (i + 0.5) / 3, y + h * (j + 0.5) / 3))) n++;
+    }
+    return n;
   }
   function loop() {
     cancelAnimationFrame(timers.raf);
@@ -1079,6 +1237,7 @@
     if (mode === 'parent') { hoverParent = el; hoverKey = step.action_id; hv.box = menuBox(el); hv.hidden0 = hiddenLinks(hv.box); }
     hv.timer = setInterval(hoverTick, 150);
     host.setAttribute('data-hover', mode);
+    lastRect = '';   // 말풍선 자리(호버 메뉴 안 단계는 오른쪽)를 다시 잼
   }
   function hoverStop() {
     if (hv) clearInterval(hv.timer);
@@ -1245,7 +1404,7 @@
     var my = epoch;
     if (S.token) sapi('/end', {}).catch(noop);   // 시작 안 한 이전 질문의 세션
     repReset();
-    S = Object.assign(fresh(), { phase: 'panel', query: q });
+    S = Object.assign(fresh(), { phase: 'panel', query: q, lastQuery: q });
     S.lat = { t_enter: performance.now() };
     setStatus(t('searching'));
     var sn = snap();
@@ -1269,7 +1428,7 @@
       if (!v.plan || v.chosen !== i) { setStatus(t('chooseNoRoute')); return; }
       S.result.chosen = i; apply(v);
       setStatus(''); render();
-    }).catch(function (err) { if (err.status === 401) return expired(); setStatus(t('noServer', err.message)); });
+    }).catch(function (err) { if (my !== epoch) return; if (err.status === 401) return expired(); setStatus(t('noServer', err.message)); });
   }
   function start() {
     bump();
@@ -1278,6 +1437,7 @@
     repReset();
     setTier('green', '');
     save(); render(); attach();
+    focusText();
     return check('start');
   }
 
@@ -1286,10 +1446,14 @@
   function setTier(t, msg) { S.tier = t; S.msg = msg; }
   function render() {
     var p = S.phase, guiding = ['guide', 'confirm', 'pick', 'lost', 'done'].indexOf(p) >= 0;
+    // 사용자가 봐야 하는 상태(확인, 고르기, 길 잃음, 끝, 창 닫기 우회, 노랑/빨강 메시지)는 접힌 카드를 다시 폄
+    if (['confirm', 'pick', 'lost', 'done'].indexOf(p) >= 0 || dt || S.tier === 'yellow' || S.tier === 'red') S.min = false;
+    if (!S.min) host.removeAttribute('data-fabside');
     $('.panel').hidden = !(p === 'panel' || p === 'preview');
     $('.fab').setAttribute('aria-expanded', String(!$('.panel').hidden));
-    $('.fab').hidden = guiding;
-    $('.bar').hidden = !guiding;
+    $('.fab').hidden = guiding && !S.min;
+    $('.bar').hidden = !guiding || !!S.min;
+    renderFab(guiding);
     var dlgWasHidden = $('.dialog').hidden, key = S.rev + ':' + S.pos + ':' + (S.step && S.picked[S.step.idx] || '');
     $('.dialog').hidden = p !== 'confirm';
     host.setAttribute('data-phase', p);
@@ -1308,33 +1472,72 @@
     renderPanel();
     if (guiding) renderBar();
     if (hl.el && guiding) dockBar(hl.el.getBoundingClientRect());
+    else if (p === 'pick' && pickEls) { var u = unionRect(pickEls); if (u) dockBar(u); }   // 고를 목록을 카드가 가리지 않게
     // 열려 있는 동안 다시 그리면 체크가 풀려서 같은 단계면 안 그림. 다른 확인 단계로 바뀌었으면(rev/pos) 반드시 새로 그림
     if (p === 'confirm' && (dlgWasHidden || dlgKey !== key)) renderDialog();
     dlgKey = p === 'confirm' ? key : null;
+    placeDialog();
+    announce();
   }
   var dlgKey = null;
+  // 런처: 안내 카드를 접으면 진행 점(단계 n/N)과 '펼치기' 이름
+  function renderFab(guiding) {
+    var fab = $('.fab'), dot = fab.querySelector('.fdot'), n = S.plan ? S.plan.steps.length : 0;
+    if (guiding && S.min) {
+      if (!dot) dot = fab.appendChild(el('span', { class: 'fdot', 'aria-hidden': 'true' }));
+      dot.textContent = (S.pos + 1) + '/' + n;
+      fab.setAttribute('aria-label', t('resumeAria', S.pos + 1, n));
+      host.setAttribute('data-fab', 'compact');
+    } else {
+      if (dot) dot.remove();
+      fab.setAttribute('aria-label', t('fabAria'));
+    }
+  }
   function renderPanel() {
     var r = S.result, cands = $('.cands'), prev = $('.preview');
+    // 라운지: 결과가 없으면 첫 화면(안내 방식 + 최근 찾은 일), 있으면 같은 화면에 결과와 '처음 화면으로'
+    var hasRes = !!(r && (r.candidates.length || S.plan));
+    $('.home').hidden = hasRes;
+    $('.back').hidden = !hasRes;
+    if (hasRes) host.setAttribute('data-has-result', ''); else host.removeAttribute('data-has-result');
+    var rec = $('.recent'), last = !hasRes && S.lastQuery && S.lastQuery !== S.query ? S.lastQuery : '';   // 방금 실패한 요청은 다시 안 보임
+    rec.hidden = !last;
+    if (last) $('.again').textContent = last;
     cands.hidden = !(r && r.candidates.length);
     prev.hidden = !(S.phase === 'preview' && S.plan);
     if (!cands.hidden) {
       var ul = cands.querySelector('ul');
       ul.textContent = '';
+      $('.n-c').textContent = String(r.candidates.length);
+      // 처음에는 고른 후보 하나만, 나머지는 '다른 후보 N개' 뒤에. 한 칸 패널에서 가는 길(되돌릴 수 없는 마지막 단계까지)이 같이 보이게
+      var TOP = 1, extra = r.candidates.length - TOP;
       r.candidates.forEach(function (c, i) {
         var b = el('button', { type: 'button', 'aria-pressed': String(i === r.chosen), 'data-i': String(i) });
         b.appendChild(el('span', {}, c.text));
-        b.appendChild(el('span', { class: 'sub' }, c.state_title + ' · ' + (c.reachable ? t('nSteps', c.n_steps) : t('unreachable')) +
-          (c.ends_irreversible ? ' · ' + t('irrev') : '')));
+        // 부제: 단계 수(또는 갈 수 없음) · 되돌릴 수 없음 · 목표가 있는 화면 이름(지도 예시 제목이라 맨 뒤에)
+        var sub = b.appendChild(el('span', { class: 'sub' }, c.reachable ? nSteps(c.n_steps) : t('unreachable')));
+        if (c.ends_irreversible) { sub.appendChild(document.createTextNode(' · ')); sub.appendChild(el('span', { class: 'irr' }, t('irrev'))); }
+        if (c.state_title) sub.appendChild(document.createTextNode(' · ' + t('screenOf', c.state_title)));
         if (!c.reachable) b.disabled = true;
         listen(b, 'click', function () { choose(i); });
-        ul.appendChild(el('li')).appendChild(b);
+        var li = ul.appendChild(el('li'));
+        li.appendChild(b);
+        if (i !== r.chosen && !S.allCands && !(r.chosen == null && i < TOP)) li.hidden = true;
       });
+      var more = cands.querySelector('.more');
+      if (more) more.remove();
+      if (extra > 0) {
+        more = cands.appendChild(el('button', { type: 'button', class: 'more', 'aria-expanded': String(!!S.allCands) },
+          S.allCands ? t('lessCands') : t('moreCands', extra)));
+        listen(more, 'click', function () { S.allCands = !S.allCands; render(); });
+      }
     }
     if (!prev.hidden) {
       var ol = prev.querySelector('ol');
       ol.textContent = '';
+      $('.n-s').textContent = nSteps(S.plan.steps.length);
       S.plan.steps.forEach(function (s) {
-        var li = el('li', {}, s.text);
+        var li = rich(el('li'), s.text);
         if (s.irreversible === 'yes') li.appendChild(el('span', { class: 'badge' }, t('irrev')));
         else if (s.confirm) li.appendChild(el('span', { class: 'badge unk' }, t('needConfirm')));
         else if (s.warning) li.appendChild(el('span', { class: 'badge unk' }, t('unknownResult')));
@@ -1343,10 +1546,37 @@
         ol.appendChild(li);
       });
       if (!S.plan.steps.length) ol.appendChild(el('li', {}, t('already')));
+      // 경고는 단계 줄(배지 + 손 라벨)에 한 번만. 아래 한 줄은 확인 규칙만 말한다(예전에는 같은 경고를 세 번 말함)
       var last = S.plan.steps[S.plan.steps.length - 1], warn = prev.querySelector('.warn');
       warn.hidden = !(last && last.warning);
-      warn.textContent = last && last.warning ? t('lastWarn', last.warning) : '';
+      // 확인을 받는 마지막 단계는 확인 규칙 한 줄, 확인 없이 경고만 있는 단계(결과 모르는 링크 등)는 서버 경고 그대로
+      warn.textContent = !(last && last.warning) ? '' : last.confirm || last.irreversible === 'yes' ? t('lastWarn') : last.warning;
     }
+  }
+  function nSteps(n) { return n === 1 && LANG === 'en' ? '1 step' : t('nSteps', n); }
+  function goalText() {
+    var r = S.result, c = r && r.candidates && r.candidates[r.chosen];
+    return c ? c.text : '';
+  }
+  function labelled(node, label, text) {   // <b>라벨</b> 글 (라벨도 읽히게 글자로 둠)
+    node.textContent = '';
+    if (!text) return;
+    node.appendChild(el('b', {}, label));
+    rich(node.appendChild(el('span')), text);
+  }
+  // 문장 안의 '요소 이름'은 칩으로 보이게. 글자(따옴표 포함)는 그대로 둔다: 테스트·하네스·스크린리더가 같은 문장을 읽음
+  function rich(node, text) {
+    node.textContent = '';
+    var re = /'([^']{1,80})'/g, i = 0, m;
+    text = String(text || '');
+    while ((m = re.exec(text))) {
+      if (m.index > i) node.appendChild(document.createTextNode(text.slice(i, m.index)));
+      var c = node.appendChild(el('span', { class: 'chip' }));
+      c.appendChild(el('span', { class: 'q' }, "'")); c.appendChild(document.createTextNode(m[1])); c.appendChild(el('span', { class: 'q' }, "'"));
+      i = m.index + m[0].length;
+    }
+    if (i < text.length) node.appendChild(document.createTextNode(text.slice(i)));
+    return node;
   }
   function renderBar() {
     var step = cur(), n = S.plan ? S.plan.steps.length : 0, bar = $('.bar'), extra = $('.extra');
@@ -1354,12 +1584,17 @@
     $('.tier').setAttribute('data-t', S.tier || '');
     $('.count').textContent = S.phase === 'done' ? t('done') : S.stuck ? t('notSure') : S.phase === 'lost' ? t('lost') : t('stepOf', S.pos + 1, n);
     $('.prog i').style.setProperty('--p', (S.phase === 'done' ? 100 : n ? Math.round(100 * Math.min(S.pos + 1, n) / n) : 0) + '%');
+    labelled($('.goal'), t('goal'), goalText());
+    var active = !(S.phase === 'done' || S.phase === 'lost' || !step);
     var un = step && hl.el && hl.step === step && !dt ? unnamedPlace(hl.el, step) : null;
-    $('.text').textContent = S.phase === 'done' || S.phase === 'lost' || !step ? '' : dt ? t('detourTitle')
-      : step.text + (un ? t('placeTip', un) : '') + (hintOf(step) ? ' — ' + hintOf(step) : '');
+    rich($('.text'), !active ? '' : dt ? t('detourTitle') : step.text + (un ? t('placeTip', un) : ''));
+    $('.hint').textContent = active && !dt && hintOf(step) ? hintOf(step) : '';
+    var nx = S.plan && S.plan.steps[S.pos + 1];
+    if (active && !dt && S.phase !== 'confirm' && nx) labelled($('.next'), t('next'), nx.text);
+    else labelled($('.next'), t('next'), active && !dt && S.phase !== 'confirm' ? t('nextLast') : '');
     var gn = S.phase === 'guide' && !dt ? gateNotice(step) : null;
     $('.bar .gate').textContent = gn || ''; $('.bar .gate').hidden = !gn;
-    $('.msg').textContent = (S.tier === 'yellow' ? t('checkPrefix') : '') + (S.msg || '');
+    $('.msg').textContent = S.msg || '';
     $('.stop').textContent = S.phase === 'done' ? t('closeBar') : t('stop');
     extra.textContent = '';
     if (S.phase === 'pick') renderPick(extra, step);
@@ -1375,6 +1610,8 @@
       var b = acts.appendChild(el('button', { type: 'button', class: 'retry' }, t('retry')));
       listen(b, 'click', function () { check('retry'); });
     }
+    // 호버 메뉴 안 단계는 포커스를 옮기면 메뉴가 닫혀서 안 보임(대신 '키보드로 메뉴 열기' 흐름)
+    if (S.phase === 'guide' && hl.el && !dt && step && step.kind !== 'hover' && host.getAttribute('data-hover') !== 'child' && focusable(hl.el)) renderGoto(acts);
     if (S.phase === 'guide' && step && step.in_place && (step.kind === 'type' || step.kind === 'select')) {
       var d = acts.appendChild(el('button', { type: 'button', class: 'filled' }, t('filled')));
       listen(d, 'click', function () { markFilled(); S.lastDid = 'followed'; check('filled'); });
@@ -1382,6 +1619,14 @@
     if (S.phase === 'guide' && hv && (hv.mode === 'parent' || hv.mode === 'reopen')) renderHover(acts, extra);
     if (S.phase === 'guide' || S.phase === 'pick') renderImLost(acts);
     if (acts.children.length) extra.appendChild(acts);
+  }
+  // 키보드 길: 테두리 친 요소로 포커스만 옮긴다(누르지 않음). 사용자가 Enter/Space로 직접 누른다
+  function focusable(e) {
+    try { return !e.disabled && (e.tabIndex >= 0 || e.matches('a[href],button,input,select,textarea,summary')); } catch (x) { return false; }
+  }
+  function renderGoto(acts) {
+    var g = acts.appendChild(el('button', { type: 'button', class: 'goto', 'aria-label': t('gotoAria') }, t('goto')));
+    listen(g, 'click', function () { if (hl.el) { try { hl.el.focus({ preventScroll: true }); } catch (e) { /* not focusable */ } } });
   }
   // v2 호버: 키보드 대안(부모에 포커스), 메뉴가 안 열리면 '바로 가기'(사용자가 눌러야 이동)
   function renderHover(acts, extra) {
@@ -1396,14 +1641,14 @@
   }
   // v2 반복으로 멈춤: 여기서 다시 찾기(위) / 가는 길 보기 / 안내 그만하기
   function renderStuck(row, extra) {
-    var r = row.appendChild(el('button', { type: 'button', class: 'route-toggle' }, S.showRoute ? t('routeHide') : t('routeShow')));
+    var r = row.appendChild(el('button', { type: 'button', class: 'route-toggle', 'aria-expanded': String(!!S.showRoute) }, S.showRoute ? t('routeHide') : t('routeShow')));
     listen(r, 'click', function () { S.showRoute = !S.showRoute; render(); });
     var x = row.appendChild(el('button', { type: 'button', class: 'stop2' }, t('stopHere')));
     listen(x, 'click', function () { stop(true); });
     if (S.showRoute && S.plan) {
       var ol = extra.appendChild(el('ol', { class: 'route' }));
       S.plan.steps.forEach(function (s, i) {
-        ol.appendChild(el('li', i === S.pos ? { class: 'now' } : {}, s.text + (i === S.pos ? t('routeNow') : '')));
+        ol.appendChild(rich(el('li', i === S.pos ? { class: 'now' } : {}), s.text + (i === S.pos ? t('routeNow') : '')));
       });
     }
   }
@@ -1427,13 +1672,14 @@
           if (S.pickConfirm) { S.pickConfirm = false; S.phase = 'confirm'; render(); return; }   // 이제 그 항목으로 확인 창
           S.phase = 'guide';
           if (step.confirm) {   // 확인 단계에서 확인 뒤 고름/바꿈: 서버가 (다른 항목이면) 확인을 지웠는지 물어본 뒤에만 그림
-            clearHl(); render();
+            clearHl(); render(); focusText();
             pr.then(function () { return check('pick'); });
             return;
           }
           var sn = snap(), t0 = performance.now();
           showStep(sn, { tier: S.tier, locate_verdict: 'same', user_did: 'followed' }, {}, t0,
             { plan_step: S.pos, reason: 'pick', decision: 'pick' }, false);
+          focusText();   // 고른 버튼이 목록과 같이 사라지므로 포커스를 막대로
         });
       });
       if (!box.children.length) box.appendChild(el('p', { class: 'sub' }, t('pickNone')));
@@ -1441,28 +1687,81 @@
     listen(f, 'input', fill);
     fill();
   }
+  // 확인 창 설명: 서버 경고가 늘 먼저, 손 라벨은 그 뒤 문장으로(띄어쓰기 지킴). 라벨은 지도(페이지 글자에서 온 LLM 라벨 포함)라
+  // '되돌릴 수 있어요' 같은 글이 경고를 대신하지 못하게 경고는 빼지 않는다(리뷰 2026-11-07, feat/ui-redesign)
+  function consequence(step) {
+    var w = (step.warning || '').trim(), h = (step.hint || '').trim();
+    return [w, h ? h.replace(/[.\s]*$/, '.') : ''].filter(Boolean).join(' ');
+  }
   function renderDialog() {
-    var step = cur();
-    $('#axis-dlg-t').textContent = step.irreversible === 'yes' ? t('dlgTitle') : t('dlgTitleUnk');
-    $('.ack-t').textContent = step.irreversible === 'yes' ? t('ack') : t('ackUnk');
+    var step = cur(), yes = step.irreversible === 'yes';
+    $('.dialog').setAttribute('data-kind', yes ? 'yes' : 'unk');
+    $('#axis-dlg-t').textContent = yes ? t('dlgTitle') : t('dlgTitleUnk');
+    $('.ack-t').textContent = yes ? t('ack') : t('ackUnk');
     var pk = S.picked[step.idx];
     // 경고 먼저, 고른 항목(페이지 글자)은 그 뒤에(페이지가 '취소 가능' 같은 글을 경고 앞에 끼우지 못하게, 리뷰 2026-11-07)
-    $('#axis-dlg-d').textContent = (step.warning || '') + (pk ? ' ' + t('dlgPicked', pk) : '') + (step.hint ? step.hint + '. ' : '') +
-      t('dlgNext', step.text);
+    $('#axis-dlg-d').textContent = consequence(step) + (pk ? ' ' + t('dlgPicked', pk) : '');
+    labelled($('.dlg-next'), t('dlgNext'), step.text);
+    $('.dialog').scrollTop = 0;
     var ack = $('.ack'), show = $('.show');
     ack.checked = false; show.disabled = true;
     setTimeout(function () { ack.focus(); }, 0);
   }
+  // 확인 창은 단계 막대 바로 위(막대가 위에 붙었으면 바로 아래)에 붙인다. 자리가 모자라면 화면 가운데
+  function placeDialog() {
+    var dlg = $('.dialog'), bar = $('.bar');
+    if (dlg.hidden) return;
+    dlg.style.top = ''; dlg.style.bottom = ''; dlg.style.left = ''; dlg.style.right = ''; dlg.removeAttribute('data-place');
+    function center() { dlg.style.left = ''; dlg.style.right = ''; dlg.style.top = ''; dlg.style.bottom = ''; dlg.setAttribute('data-place', 'center'); }
+    if (bar.hidden) { center(); return; }
+    // 들어오는 움직임(translate) 중에도 자리가 맞게 레이아웃 값(offset*)으로 잰다
+    var b = { top: bar.offsetTop, left: bar.offsetLeft, bottom: bar.offsetTop + bar.offsetHeight, right: bar.offsetLeft + bar.offsetWidth },
+      h = dlg.offsetHeight, gap = 8, dock = bar.getAttribute('data-dock') || 'br';
+    if (vw() > 520) {   // 카드와 같은 쪽(왼쪽/오른쪽)에 붙임
+      dlg.style.left = dock === 'bl' || dock === 'tl' ? b.left + 'px' : 'auto';
+      dlg.style.right = dock === 'bl' || dock === 'tl' ? 'auto' : (vw() - b.right) + 'px';
+    }
+    if (dock === 'tr' || dock === 'tl') {
+      if (b.bottom + gap + h <= innerHeight - 8) { dlg.style.top = (b.bottom + gap) + 'px'; dlg.style.bottom = 'auto'; }
+      else center();
+    } else if (b.top - gap - h >= 8) dlg.style.bottom = (innerHeight - b.top + gap) + 'px';
+    else center();
+  }
+  // 단계가 바뀔 때만 스크린리더에 알린다(같은 글을 다시 써서 되풀이해 읽히지 않게)
+  var lastSay = '';
+  function announce() {
+    var p = S.phase, step = cur(), s = '';
+    if (p === 'guide' && step) s = $('.count').textContent + '. ' + $('.text').textContent;
+    else if (p === 'pick' && step) s = $('.count').textContent + '. ' + step.text + ' ' + t('pickQ');
+    else if (p === 'confirm' && step) s = $('#axis-dlg-t').textContent + '. ' + $('#axis-dlg-d').textContent;
+    if (s && s !== lastSay) $('.sr-live').textContent = s;
+    lastSay = s;
+  }
+  function focusText() { try { $('.text').focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
   function restartHere() { clearHl(); S.stuck = false; S.showRoute = false; repReset(); return check('restart'); }
 
   // ───────────── 위젯 자체 버튼 (전부 listen = isTrusted만) ─────────────
   listen($('.fab'), 'click', function () {
+    host.setAttribute('data-fab', 'compact');
+    if (S.min) { S.min = false; render(); focusText(); return; }   // 접어 둔 안내 카드를 다시 폄
     if (S.phase === 'closed') S.phase = 'panel';
     else if (S.phase === 'panel' || S.phase === 'preview') S.phase = 'closed';
     render();
     if (!$('.panel').hidden) $('#axis-q').focus();
   });
   listen($('.x'), 'click', function () { S.phase = 'closed'; render(); $('.fab').focus(); });
+  listen($('.min'), 'click', function () { S.min = true; render(); $('.fab').focus(); });
+  // 결과 화면의 '처음 화면으로': 시작 안 한 세션을 끝내고 첫 화면(입력칸에 요청은 남김)
+  listen($('.back'), 'click', function () {
+    bump();
+    if (S.token) sapi('/end', {}).catch(noop);
+    var last = S.query || S.lastQuery;
+    S = fresh(); S.phase = 'panel'; S.lastQuery = last;
+    render();
+    $('#axis-q').focus();   // 입력칸은 다시 만들지 않으므로 적던 요청이 그대로 남아 있다
+  });
+  // 최근 찾은 일: 위젯 자기 입력칸(shadow root 안)의 기본값으로만 보여 주고 바로 다시 찾는다. 페이지 입력칸은 절대 건드리지 않음
+  listen($('.again'), 'click', function () { $('#axis-q').defaultValue = S.lastQuery || ''; ask(S.lastQuery); });
   // 제출은 항상 막고(페이지 이동 방지), 바로 앞에 진짜 사용자 입력(입력칸 Enter / 찾기 버튼 클릭)이 있을 때만 묻는다.
   // submit 이벤트 자체는 스크립트의 form.requestSubmit()에서도 isTrusted=true라서(측정, Chromium) 믿지 않는다
   var intent = 0;
@@ -1499,6 +1798,7 @@
       showStep(sn, { tier: 'green', locate_verdict: 'same', user_did: 'followed', expected_state: cur().src }, {}, performance.now(),
         { plan_step: S.pos, reason: 'confirm', decision: 'confirmed' }, false);
       attach();
+      focusText();
     }).catch(function (err) {
       if (my !== epoch) return;
       if (err.status === 401) return expired();
@@ -1533,8 +1833,15 @@
     render();
     return true;
   }
+  // 런처 라벨('도움')은 처음 10초만. 스크롤하면 바로 접는다(사이트 탐색을 가리지 않게)
+  function fabLabel() {
+    function fold() { host.setAttribute('data-fab', 'compact'); N.apply(N.unlisten, window, ['scroll', fold, true]); }
+    setTimeout(fold, 10000);
+    N.apply(N.listen, window, ['scroll', fold, { capture: true, passive: true }]);
+  }
   function mount() {
     document.documentElement.appendChild(host);
+    fabLabel();
     Promise.all([ensureObserver(), store.get(KEY), store.get(DONE_KEY), store.get(DID_KEY), store.get(REP_KEY)]).then(function (x) {
       showIntegrity(G.axisObserve.integrity ? G.axisObserve.integrity() : null);
       if (typeof x[1] === 'string' && typeof x[4] === 'string') repRestore(x[4]);

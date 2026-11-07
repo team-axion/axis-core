@@ -25,6 +25,8 @@ from html import escape
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
+from tests.fixtures import skin as SKIN
+
 os.environ.setdefault("NO_PROXY", "127.0.0.1,localhost")
 
 # 데모용 겉모습: 스타일 블록 하나만 <head>에 더한다(DOM/텍스트/속성은 그대로. tools/style_identity_check.py가 증명).
@@ -136,6 +138,7 @@ def simple(title: str, text: str) -> str:
 class H(http.server.BaseHTTPRequestHandler):
     hits: list  # 서버마다 serve()가 채움
     inject: str = ""  # 데모/위젯 테스트: 모든 HTML 응답의 </body> 앞(없으면 끝)에 넣을 HTML (예: 위젯 <script>)
+    skin: bool = False  # 데모 스킨(tests/fixtures/skins/mini_admin.css)이 기본 테마 블록 자리를 대신함. 기본 끔(평가/테스트 HTML 그대로)
 
     def _send(self, code: int, html: str, headers: dict | None = None):
         self.send_response(code)
@@ -143,6 +146,8 @@ class H(http.server.BaseHTTPRequestHandler):
         for k, v in (headers or {}).items():
             self.send_header(k, v)
         self.end_headers()
+        if self.skin and html:
+            html = html.replace(THEME, SKIN.block("mini_admin"), 1)
         if self.inject and html:
             html = html.replace("</body>", self.inject + "</body>") if "</body>" in html else html + self.inject
         self.wfile.write(html.encode())
@@ -180,11 +185,11 @@ class H(http.server.BaseHTTPRequestHandler):
         pass
 
 
-def serve(port: int = 0, inject: str = ""):
+def serve(port: int = 0, inject: str = "", skin: bool = False):
     """서버를 띄우고 (server, origin)을 돌려준다. srv.hits = [(method, path), ...]. 끝나면 srv.shutdown().
     inject: 모든 HTML 응답 끝에 넣을 HTML(위젯 운영자 <script> 흉내). srv.handler.inject로 실행 중에 바꿀 수 있다."""
     hits: list = []
-    handler = type("MiniAdminHandler", (H,), {"hits": hits, "inject": inject})
+    handler = type("MiniAdminHandler", (H,), {"hits": hits, "inject": inject, "skin": skin})
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", port), handler)
     srv.handler = handler
     srv.hits = hits
@@ -203,8 +208,9 @@ if __name__ == "__main__":
     ap.add_argument("--port", type=int, default=0)
     ap.add_argument("--widget", default="", help="위젯 스크립트 URL. 주면 모든 페이지에 운영자 <script> 태그를 넣음")
     ap.add_argument("--site", default="mini-admin", help="위젯 data-site 값")
+    ap.add_argument("--skin", action="store_true", help="데모 스킨(CSS만, DOM 그대로). docs/demo.md §1")
     a = ap.parse_args()
     tag = f'<script src="{a.widget}" data-site="{a.site}" async></script>' if a.widget else ""
-    s, o = serve(a.port, tag)
+    s, o = serve(a.port, tag, skin=a.skin)
     print(o, flush=True)
     threading.Event().wait()

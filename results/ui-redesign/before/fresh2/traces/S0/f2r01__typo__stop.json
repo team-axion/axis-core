@@ -1,0 +1,149 @@
+{
+ "task": "f2r01",
+ "site": "riverside-lib",
+ "split": "fresh2",
+ "expected": "needs-confirmation",
+ "naming": "direct",
+ "variant": "typo",
+ "request": "Mindful Mornigs 책 Place hlod 걸어줘 Westside로",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 5,
+ "turns": 7,
+ "highlights": 5,
+ "wrong_highlights": 5,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v2",
+ "first_ms": 212.1,
+ "turn_ms": [
+  190.9,
+  369.8,
+  352.2,
+  174.6,
+  323.8
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 212.1,
+   "url": "/lists/staff-picks",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "Riverside Public Library"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "button",
+    "name": "Visit"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "pick",
+   "sys_ms": 179.8,
+   "url": "/",
+   "note": "",
+   "picked": "Hours & locations",
+   "pick_unmatched": true
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 308.9,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "button",
+    "name": "Visit"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 173.0,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "Hours & locations"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/visit/hours",
+   "note": "",
+   "el": {
+    "role": "tab",
+    "name": "Westside"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 135.9,
+   "url": "/visit/hours",
+   "note": ""
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/lists/staff-picks"
+  ],
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/visit/hours"
+  ]
+ ],
+ "wall_s": 3.09
+}

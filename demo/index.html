@@ -3,140 +3,171 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AXIS 데모 v0 — 시작</title>
+<title>AXIS 길 안내 데모 · 시작</title>
 <style>
-  /* 외부 폰트/이미지 없음. 일부러 어두운 페이지: 위젯이 어두운 사이트 위에서도 읽히는지 같이 본다. */
-  :root {
-    --bg: #0b1220; --bg2: #111a2e; --card: #131d33; --line: #26324a; --text: #eef2f8; --muted: #a9b4c6;
-    --accent: #7aa7ff; --accent-strong: #2563eb; --ok: #4ade80;
-    --font: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-    color-scheme: dark;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; font-family: var(--font); font-size: 17px; line-height: 1.65; color: var(--text); word-break: keep-all;
-    background: radial-gradient(1200px 520px at 85% -10%, rgba(47, 107, 255, .22), transparent 60%), var(--bg);
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: var(--accent); text-underline-offset: 3px; }
-  a:focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; border-radius: 6px; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 32px; }
-  header.top { display: flex; align-items: center; justify-content: space-between; padding: 24px 0; }
-  .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 20px; letter-spacing: .02em; }
-  .mark {
-    width: 34px; height: 34px; border-radius: 10px; flex: none;
-    background: conic-gradient(from 200deg, #2f6bff, #7aa7ff, #2dd4bf, #2f6bff);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25);
-  }
-  .pill {
-    font-size: 14px; font-weight: 600; color: var(--muted); padding: 6px 12px;
-    border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, .03);
-  }
-  .hero { padding: 48px 0 40px; }
-  .hero h1 { margin: 0 0 16px; font-size: 44px; line-height: 1.2; letter-spacing: -.02em; font-weight: 800; text-wrap: balance; }
-  .hero h1 em { font-style: normal; color: var(--accent); }
-  .lead { margin: 0 0 28px; font-size: 19px; color: var(--muted); max-width: 40em; }
-  .lead b { color: var(--text); }
-  pre.tag {
-    margin: 0 0 28px; padding: 18px 20px; overflow-x: auto; font-family: var(--mono); font-size: 15px; line-height: 1.6;
-    color: #dbe6ff; background: #070d18; border: 1px solid var(--line); border-radius: 14px;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04);
-  }
-  pre.tag code { padding: 0; background: none; font-size: inherit; }
-  pre.tag .t { color: #7aa7ff; } pre.tag .a { color: #fbbf24; } pre.tag .v { color: #86efac; }
-  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 12px;
-    font-weight: 700; font-size: 17px; text-decoration: none; color: var(--text); border: 1px solid #3a4866; background: rgba(255, 255, 255, .04);
-  }
-  .btn:hover { background: rgba(255, 255, 255, .08); }
-  .btn.primary { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
-  .btn.primary:hover { background: #1d4ed8; }
-  section.block { padding: 32px 0; border-top: 1px solid var(--line); }
-  h2 { margin: 0 0 20px; font-size: 24px; letter-spacing: -.01em; }
-  ol.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; counter-reset: s; }
-  ol.steps li {
-    counter-increment: s; position: relative; padding: 56px 18px 20px; background: var(--card);
-    border: 1px solid var(--line); border-radius: 16px; font-size: 16px; color: var(--muted);
-  }
-  ol.steps li::before {
-    content: counter(s); position: absolute; left: 18px; top: 16px; width: 30px; height: 30px; border-radius: 50%;
-    display: grid; place-items: center; font-weight: 800; font-size: 15px; color: #fff; background: var(--accent-strong);
-  }
-  ol.steps li:nth-child(3)::before { background: #dc2626; }
-  ol.steps b { color: var(--text); }
-  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .fact { padding: 20px; background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; }
-  .fact .n { display: block; font-size: 30px; font-weight: 800; letter-spacing: -.01em; color: var(--text); }
-  .fact .l { color: var(--muted); font-size: 15px; }
-  .src { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
-  .notice {
-    display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; border-radius: 14px; font-size: 16px; color: #fde68a;
-    background: rgba(245, 158, 11, .08); border: 1px solid rgba(245, 158, 11, .35);
-  }
-  .notice::before { content: ""; flex: none; width: 10px; height: 10px; margin-top: 9px; border-radius: 50%; background: #f59e0b; }
-  code { font-family: var(--mono); font-size: .9em; padding: 1px 6px; border-radius: 6px; background: rgba(255, 255, 255, .08); color: #dbe6ff; }
-  footer { padding: 28px 0 120px; color: var(--muted); font-size: 15px; border-top: 1px solid var(--line); }
-  footer a { margin-right: 18px; }
-  @media (max-width: 980px) {
-    .hero h1 { font-size: 36px; }
-    ol.steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (max-width: 640px) {
-    .wrap { padding: 0 20px; } ol.steps, .facts { grid-template-columns: 1fr; }
-  }
+/* 데모 런처 2차(feat/ui-redesign): 위젯과 같은 둥근 언어. 흰 바탕 + 부드러운 파랑 하나(#3d5bd9), 위험만 빨강. 반경 12/16/20/24, 그림자 하나.
+ * 외부 글꼴/이미지 없음. 맨 위 세 칸 = 데모 탭 세 개(이 순서로 연다), 아래 = 3분 진행표, 운영자 태그, 잰 값, 점검 */
+:root {
+  color-scheme: light;
+  --bg: #f6f7f9; --card: #fff; --bg-2: #f1f2f5; --line: rgba(0, 0, 0, .08); --text: #242428; --text-2: #46474a; --muted: #5e5f64;
+  --point: #3d5bd9; --point-2: #3049b8; --point-ink: #2f4bc0; --point-10: #eceffc; --danger-ink: #c12e39; --danger-10: #fcedee;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .05), 0 8px 24px rgba(0, 0, 0, .07);
+  --sans: "Pretendard", "Pretendard Std", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --mono: "SF Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--bg); color: var(--text-2); font: 400 16px/1.6 var(--sans); word-break: keep-all; -webkit-font-smoothing: antialiased; }
+a { color: var(--point-ink); text-underline-offset: .18em; }
+a:focus-visible { outline: 2px solid var(--point); outline-offset: 3px; border-radius: 8px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+.num, code { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+code { font-size: .88em; padding: 1px 6px; border-radius: 6px; background: var(--bg-2); color: var(--text); }
+
+header.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; }
+.word { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; letter-spacing: .02em; color: var(--text); }
+.word::before { content: ""; width: 30px; height: 30px; border-radius: 50%; background: var(--point); box-shadow: inset 0 0 0 7px var(--point), inset 0 0 0 10px #fff; }
+.dated { padding: 6px 14px; border-radius: 999px; background: var(--card); box-shadow: var(--shadow); color: var(--muted); font-size: 14px; }
+
+.intro { padding: 40px 0 24px; }
+h1 { margin: 0 0 10px; font-size: clamp(2rem, 2.6vw + 1rem, 3rem); line-height: 1.1; letter-spacing: -.035em; font-weight: 800; color: var(--text); overflow-wrap: anywhere; min-width: 0; }
+.lead { margin: 0; max-width: 36em; font-size: 18px; color: var(--text-2); }
+
+.tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 24px 0 40px; padding: 0; list-style: none; }
+.tabs li { display: flex; flex-direction: column; gap: 6px; padding: 20px; border-radius: 20px; background: var(--card); box-shadow: var(--shadow); }
+.tabs .n { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--point-10); color: var(--point-ink); font-weight: 700; font-size: 14px; }
+.tabs b { font-size: 18px; color: var(--text); }
+.tabs .t { color: var(--muted); font-size: 14px; }
+.tabs a.go { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--bg-2); color: var(--text); font-weight: 600; text-decoration: none; }
+.tabs li:first-child a.go { background: var(--point); color: #fff; }
+.tabs a.go:hover { filter: brightness(.96); }
+
+.sheet { padding: 24px; border-radius: 24px; background: var(--card); box-shadow: var(--shadow); }
+.sheet + .sheet { margin-top: 24px; }
+.sheet h2 { margin: 0 0 4px; font-size: 20px; font-weight: 700; color: var(--text); letter-spacing: -.01em; }
+.sheet .cap { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; }
+thead th { padding: 10px 12px; text-align: left; font-weight: 600; font-size: 13px; color: var(--muted); background: var(--bg-2); }
+thead th:first-child { border-radius: 12px 0 0 12px; } thead th:last-child { border-radius: 0 12px 12px 0; }
+tbody td { padding: 14px 12px; vertical-align: top; box-shadow: 0 1px 0 var(--line); }
+tbody tr:last-child td { box-shadow: none; }
+td.t { width: 7.5em; white-space: nowrap; color: var(--muted); }
+td.tab { width: 12em; }
+td.tab a { font-weight: 600; }
+td.tab small { display: block; color: var(--muted); font-size: 13px; }
+tr.irr td { background: var(--danger-10); }
+tr.irr td:first-child { border-radius: 12px 0 0 12px; } tr.irr td:last-child { border-radius: 0 12px 12px 0; }
+.mark-irr { color: var(--danger-ink); font-weight: 700; }
+td.r { text-align: right; white-space: nowrap; font-size: 18px; font-weight: 600; color: var(--text); }
+
+.band { margin: 32px 0 0; }
+.band .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 24px; align-items: center; }
+.band h2 { margin: 0 0 8px; font-size: 20px; color: var(--text); }
+.band p { margin: 0; color: var(--text-2); }
+.band pre { margin: 0; padding: 20px 22px; overflow-x: auto; border-radius: 20px; background: #242428; color: #f1f2f5; box-shadow: var(--shadow);
+  font: 400 14px/1.7 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.band pre .k { color: #a9b8ff; }
+
+.lower { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; padding: 32px 0 40px; }
+.lower .sheet + .sheet { margin-top: 0; }
+ul.plain { margin: 0; padding: 0; list-style: none; }
+ul.plain li { padding: 10px 0; box-shadow: 0 1px 0 var(--line); }
+ul.plain li:last-child { box-shadow: none; }
+.note { margin: 14px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--bg-2); color: var(--text-2); font-size: 14px; }
+footer { padding: 16px 0 120px; color: var(--muted); font-size: 14px; }
+
+@media (max-width: 860px) {
+  .wrap { padding: 0 16px; }
+  .tabs, .band .wrap, .lower { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .intro { padding: 24px 0 8px; }
+  .sheet { padding: 18px; border-radius: 20px; }
+  table.run thead { display: none; }
+  table.run tr { display: block; padding: 12px 0; box-shadow: 0 1px 0 var(--line); }
+  table.run tbody tr:last-child { box-shadow: none; }
+  table.run td { display: block; width: auto; padding: 2px 0; box-shadow: none; }
+  tr.irr { border-radius: 12px; background: var(--danger-10); padding: 12px !important; }
+  tr.irr td { background: none; }
+}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="brand"><span class="mark" aria-hidden="true"></span>AXIS</div>
-    <span class="pill">데모 v0 · 중간보고 2026-11-21</span>
+    <span class="word">AXIS</span>
+    <span class="dated">중간보고 데모, 2026-11-21 · 3분</span>
   </header>
 
   <main>
-    <section class="hero" aria-labelledby="h">
-      <h1 id="h">스크립트 한 줄로, 사이트 위에 <em>길 안내</em>를</h1>
-      <p class="lead">운영자가 아래 <b>스크립트 태그 한 줄</b>만 넣으면 오른쪽 아래에 <b>도움</b> 버튼이 생깁니다.
-        미리 만든 사이트 지도에서 목표를 찾아 한 단계씩 테두리로 안내하고, <b>누르는 건 언제나 사람</b>이 합니다. 이 페이지에도 같은 태그가 들어 있습니다.</p>
-      <pre class="tag"><code><span class="t">&lt;script</span> <span class="a">src</span>=<span class="v">"http://127.0.0.1:8765/widget.js"</span> <span class="a">data-site</span>=<span class="v">"mini-admin"</span> <span class="a">async</span><span class="t">&gt;&lt;/script&gt;</span></code></pre>
-      <div class="cta">
-        <a class="btn primary" href="http://127.0.0.1:8000/">mini_admin 열기 (127.0.0.1:8000)</a>
-        <a class="btn" href="http://127.0.0.1:8765/health">서버 상태 /health</a>
-        <a class="btn" href="http://127.0.0.1:8765/maps">지도 목록 /maps</a>
-      </div>
+    <section class="intro" aria-labelledby="h">
+      <h1 id="h">길 안내 데모</h1>
+      <p class="lead">미리 만든 사이트 지도에서 목표를 찾고, 실제 화면의 요소에 테두리를 그려 한 단계씩 안내합니다. 누르는 것은 전부 사람이 합니다.</p>
     </section>
 
-    <section class="block" aria-labelledby="try">
-      <h2 id="try">직접 해 보기</h2>
-      <ol class="steps">
-        <li><b>mini_admin 열기</b><br>태그가 들어간 테스트 관리자 사이트 (서버와 mini_admin이 떠 있어야 함, <code>docs/demo.md</code>)</li>
-        <li>오른쪽 아래 <b>도움</b> → "주문 취소하고 싶어" 입력 → Enter</li>
-        <li>가는 길 미리보기에서 마지막 단계의 빨간 <b>되돌릴 수 없음</b> 확인 → <b>안내 시작</b></li>
-        <li>테두리가 표시된 곳을 <b>직접</b> 누르며 따라가기. 엉뚱한 곳을 누르면 경로를 다시 찾습니다.</li>
-      </ol>
-    </section>
+    <ol class="tabs" aria-label="데모 탭(이 순서로 엽니다)">
+      <li><span class="n">1</span><b>mini_admin</b><span class="t">0:00–1:55 · 주문 취소, 확인 창, 다시 찾기</span><a class="go" href="http://127.0.0.1:8000/">127.0.0.1:8000 열기</a></li>
+      <li><span class="n">2</span><b>한빛 리빙</b><span class="t">1:55–2:35 · 마우스를 올려야 열리는 메뉴</span><a class="go" href="http://127.0.0.1:8001/">127.0.0.1:8001 열기</a></li>
+      <li><span class="n">3</span><b>GOV.UK</b><span class="t">2:35–3:00 · 확장, 인터넷이 될 때만</span><a class="go" href="https://www.gov.uk/">www.gov.uk 열기</a></li>
+    </ol>
 
-    <section class="block" aria-labelledby="num">
-      <h2 id="num">숫자로 보면</h2>
-      <div class="facts">
-        <div class="fact"><span class="n">0회</span><span class="l">LLM 호출 (BM25 검색 + 미리 만든 지도)</span></div>
-        <div class="fact"><span class="n">27 ms</span><span class="l">Enter → 첫 테두리 p50 (로컬, p95 33 ms)</span></div>
-        <div class="fact"><span class="n">0건</span><span class="l">위젯이 대신 누른 위험 요청</span></div>
-      </div>
-      <p class="src">출처: <code>docs/demo.md</code> §4 측정 (2026-10-29, <code>python -m tests.test_demo_e2e --runs 20</code>)</p>
-    </section>
-
-    <section class="block" aria-label="참고">
-      <p class="notice">이 페이지 자체는 지도에 없는 화면이라, 여기서 요청하면 "지도에 없는 화면" 안내와 시작 화면 링크가 나옵니다.</p>
+    <section class="sheet" aria-labelledby="run">
+      <h2 id="run">진행표</h2>
+      <p class="cap">위 탭 세 개에서 차례로 합니다. 대본 전체는 <code>docs/demo.md</code> §2.</p>
+      <table class="run">
+        <thead><tr><th scope="col">시간</th><th scope="col">탭</th><th scope="col">할 일</th><th scope="col">화면에 나오는 것</th></tr></thead>
+        <tbody>
+          <tr><td class="t num">0:00–0:40</td><td class="tab"><a href="http://127.0.0.1:8000/">mini_admin</a><small class="num">127.0.0.1:8000</small></td>
+            <td>도움 → "주문 취소하고 싶어"</td><td>찾은 일 5개, 가는 길 3단계</td></tr>
+          <tr><td class="t num">0:40–1:10</td><td class="tab"></td><td>안내 시작 → Orders → Order 1003</td><td>단계마다 테두리, 단계 n / 3</td></tr>
+          <tr class="irr"><td class="t num">1:10–1:35</td><td class="tab"></td><td>확인 창을 읽고 체크 → 버튼 위치 보기 → 그만하기</td>
+            <td><span class="mark-irr">되돌릴 수 없는 단계</span>는 확인 뒤에만 테두리</td></tr>
+          <tr><td class="t num">1:35–1:55</td><td class="tab"></td><td>다시 요청 → 테두리 대신 Help</td><td>여기서 가는 길을 다시 찾음</td></tr>
+          <tr><td class="t num">1:55–2:35</td><td class="tab"><a href="http://127.0.0.1:8001/">한빛 리빙</a><small class="num">127.0.0.1:8001</small></td>
+            <td>"의자 보러 가고 싶어" → '가구'에 마우스만 올림</td><td>점선 테두리, 메뉴가 열리면 '의자'에 테두리</td></tr>
+          <tr><td class="t num">2:35–3:00</td><td class="tab"><a href="https://www.gov.uk/">GOV.UK</a><small>확장, 인터넷이 될 때만</small></td>
+            <td>"연금 얼마 받는지 알고 싶어"</td><td>'Check your State Pension forecast'에 테두리</td></tr>
+        </tbody>
+      </table>
     </section>
   </main>
+</div>
 
-  <footer>
-    <a href="http://127.0.0.1:8765/health">/health</a><a href="http://127.0.0.1:8765/maps">/maps</a>
-    <span>AXIS 데모 v0 · LLM 호출 0회 · 위젯은 대신 누르지 않음</span>
-  </footer>
+<section class="band" aria-labelledby="tag">
+  <div class="wrap">
+    <div>
+      <h2 id="tag">운영자가 넣는 것</h2>
+      <p>태그 한 줄입니다. 이 페이지에도 같은 태그가 들어 있어서 오른쪽 아래에 도움 버튼이 보입니다. 이 페이지는 지도에 없는 화면이라 여기서 요청하면 "지도에 없는 화면" 안내가 나옵니다.</p>
+    </div>
+    <pre><span class="k">&lt;script</span> src="http://127.0.0.1:8765/widget.js" data-site="mini-admin" async<span class="k">&gt;&lt;/script&gt;</span></pre>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="lower">
+    <section class="sheet" aria-labelledby="fig">
+      <h2 id="fig">잰 값</h2>
+      <p class="cap">mini_admin, 같은 맥, 로컬. <code>docs/demo.md</code> §4, <code>results/demo-hardening</code></p>
+      <table>
+        <tbody>
+          <tr><td>안내 중 LLM 호출</td><td class="r num">0</td></tr>
+          <tr><td>Enter → 첫 테두리 p50 / p95 (ms)</td><td class="r num">27 / 33</td></tr>
+          <tr><td>위젯이 대신 누른 위험 요청</td><td class="r num">0</td></tr>
+          <tr><td>mini_admin 지도 상태 / 행동</td><td class="r num">13 / 194</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="sheet" aria-labelledby="pre">
+      <h2 id="pre">시작 전 점검</h2>
+      <p class="cap">데모 30분 전, <code>docs/demo.md</code> §2.1</p>
+      <ul class="plain">
+        <li><a href="http://127.0.0.1:8765/health">서버 상태 /health</a>: sites에 mini-admin, hanbit-living, govuk-demo</li>
+        <li><a href="http://127.0.0.1:8765/maps">지도 목록 /maps</a></li>
+        <li><code>python tools/demo_walk.py</code>: 14/14 ok, 바깥 요청 0</li>
+        <li>인터넷이 없으면 GOV.UK 대신 <code>docs/figures/govuk-demo/route.png</code></li>
+      </ul>
+      <p class="note">데모 사이트 겉모습은 CSS 스킨입니다(<code>--skin</code>). 평가는 스킨 없이 같은 HTML로 돌았습니다.</p>
+    </section>
+  </div>
+  <footer>AXIS 길 안내 데모 · 위젯은 버튼을 대신 누르지 않음</footer>
 </div>
 <script src="http://127.0.0.1:8765/widget.js" data-site="mini-admin" async></script>
 </body>
