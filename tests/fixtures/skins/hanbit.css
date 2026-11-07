@@ -1,0 +1,85 @@
+/* 한빛 리빙 데모 스킨 (docs/ui-redesign.md §8). DOM/글자는 그대로, 픽스처 기본 CSS 뒤에 붙는다.
+   참나무빛 종이 + 숯색 잉크 + 짙은 녹색 하나, 모서리 0, 그림자 없음. 상품 칸의 색 네모는 사진 자리(글자 없음, 장식).
+   쿠키 배너(아래 fixed 190px), 설문 창(위 fixed 520px), 이벤트 창의 자리와 크기는 기본 CSS 그대로 둔다(가림 시나리오가 같게). */
+:root {
+  --paper: oklch(97% 0.01 85); --sheet: oklch(99.3% 0.004 85); --well: oklch(94% 0.014 80);
+  --ink: oklch(22% 0.012 60); --ink-2: oklch(32% 0.012 60); --muted: oklch(45% 0.012 60);
+  --rule: oklch(86% 0.012 75); --rule-2: oklch(26% 0.012 60);
+  --accent: oklch(40% 0.07 155); --accent-2: oklch(33% 0.06 155);
+  --oak: oklch(80% 0.06 75); --walnut: oklch(52% 0.06 50); --linen: oklch(90% 0.02 90); --slate: oklch(62% 0.02 240);
+  --sans: "Pretendard", "Pretendard Std", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  color-scheme: light;
+}
+html { background: var(--paper); }
+body { font: 16px/1.6 var(--sans); color: var(--ink-2); background: var(--paper); -webkit-font-smoothing: antialiased; word-break: keep-all; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+a { color: var(--ink); text-decoration-color: var(--accent); text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+
+header { gap: 32px; padding: 0 40px; min-height: 68px; background: var(--sheet); border-bottom: 2px solid var(--rule-2); }
+header .logo { font-size: 21px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); white-space: nowrap; }
+nav ul.top { gap: 0; }
+nav ul.top > li > a { padding: 22px 16px; font-weight: 600; font-size: 16px; color: var(--ink-2); white-space: nowrap; border-bottom: 2px solid transparent; margin-bottom: -2px; }
+nav ul.top > li > a:hover, .mega:hover > a, .mega:focus-within > a { color: var(--ink); border-bottom-color: var(--accent); }
+.mega .panel { min-width: 200px; padding: 6px 0; background: var(--sheet); border: 1px solid var(--rule-2); border-top: 2px solid var(--accent); box-shadow: none; }
+.mega .panel a { padding: 10px 18px; color: var(--ink); font-weight: 500; }
+.mega .panel a:hover { background: var(--well); }
+.icons { gap: 12px; align-items: center; }
+.icon-btn { width: 44px; height: 44px; border: 1px solid var(--rule-2); border-radius: 0; background: var(--sheet); }
+.icon-btn:hover { background: var(--well); }
+.icons > a { font-weight: 600; text-decoration: none; padding: 10px 4px; white-space: nowrap; }
+
+main { max-width: 1200px; margin: 0 auto; padding: 48px 40px; }
+main h1 { margin: 0 0 12px; font-size: 40px; line-height: 1.2; font-weight: 800; letter-spacing: -0.035em; color: var(--ink); }
+main > p:first-of-type { max-width: 38em; font-size: 18px; color: var(--ink-2); }
+main h2 { margin: 40px 0 8px; padding-top: 16px; border-top: 2px solid var(--rule-2); font-size: 20px; font-weight: 700; color: var(--ink); }
+main section { max-width: 720px; }
+
+.grid { gap: 32px 24px; margin-top: 32px; }
+.card { position: relative; min-height: 0; padding: 0 0 16px; border: 0; border-radius: 0; border-bottom: 1px solid var(--rule); }
+.card::before { content: ""; display: block; aspect-ratio: 4 / 3; margin-bottom: 14px; background: var(--oak); }
+.card:nth-child(4n+2)::before { background: var(--walnut); }
+.card:nth-child(4n+3)::before { background: var(--linen); }
+.card:nth-child(4n+4)::before { background: var(--slate); }
+.card a { font-size: 17px; font-weight: 700; color: var(--ink); text-decoration: none; }
+.card a:hover { text-decoration: underline; }
+.card p { margin: 4px 0 0; font-variant-numeric: tabular-nums; color: var(--muted); }
+
+form { display: grid; gap: 14px; max-width: 420px; margin-top: 24px; padding: 28px; background: var(--sheet); border: 1px solid var(--rule); border-top: 2px solid var(--rule-2); }
+form label { display: grid; gap: 6px; font-weight: 600; color: var(--ink); }
+form input { height: 46px; padding: 0 12px; font: inherit; border: 1px solid var(--muted); border-radius: 0; background: var(--sheet); }
+form button { justify-self: start; min-height: 46px; padding: 0 22px; font: inherit; font-weight: 700; color: var(--sheet); background: var(--accent); border: 0; border-radius: 0; cursor: pointer; }
+form button:hover { background: var(--accent-2); }
+
+footer { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 28px; padding: 28px 40px 40px; background: var(--well); border-top: 1px solid var(--rule); }
+footer a { margin-right: 0; font-weight: 600; text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+footer p { flex-basis: 100%; margin: 8px 0 0; color: var(--muted); font-size: 15px; }
+
+/* 쿠키 배너: 자리와 높이는 그대로, 모양만 */
+#cookie { background: var(--ink); color: var(--sheet); padding: 24px 72px 24px 40px; }
+#cookie p { max-width: 44em; margin: 0 0 16px; line-height: 1.6; }
+#cookie button { min-height: 44px; padding: 0 18px; font: inherit; font-weight: 700; border-radius: 0; cursor: pointer; }
+#cookie .acc { color: var(--ink); background: var(--sheet); border: 1px solid var(--sheet); }
+#cookie .rej, #cookie .later { color: var(--sheet); background: transparent; border: 1px solid oklch(80% 0.01 80); }
+#cookie .x { width: 44px; height: 44px; min-height: 0; padding: 0; color: var(--sheet); border: 1px solid oklch(80% 0.01 80); background: transparent; font-size: 22px; }
+#survey { background: var(--sheet); border: 1px solid var(--rule-2); border-top: 3px solid var(--accent); border-radius: 0; padding: 24px; box-shadow: 0 0 0 100vmax oklch(22% 0.012 60 / 0.4); }
+#survey h2 { margin: 0 0 8px; font-size: 22px; color: var(--ink); }
+#survey button { min-height: 44px; padding: 0 18px; font: inherit; font-weight: 600; border: 1px solid var(--ink); background: var(--sheet); border-radius: 0; cursor: pointer; }
+#evt { background: var(--sheet); border: 1px solid var(--rule-2); border-top: 3px solid var(--walnut); border-radius: 0; padding: 24px; }
+#evt h2 { margin: 0 0 8px; font-size: 24px; color: var(--ink); }
+
+@media (max-width: 760px) {
+  header { flex-wrap: wrap; gap: 0 16px; padding: 10px 16px 0; }
+  header .logo { font-size: 19px; }
+  nav { order: 3; flex-basis: 100%; overflow-x: auto; }
+  nav ul.top > li > a { padding: 12px 12px; }
+  .icons { margin-left: auto; }
+  main { padding: 32px 16px; }
+  main h1 { font-size: 30px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+  footer { padding: 24px 16px 32px; }
+  #cookie { padding: 18px 64px 18px 16px; }
+  #survey, #evt { padding: 24px 20px; }
+  #evt { width: calc(100vw - 32px); }
+}

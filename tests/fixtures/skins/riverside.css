@@ -1,0 +1,71 @@
+/* Riverside Public Library 데모 스킨 (docs/ui-redesign.md §8). DOM/글자는 그대로, 픽스처 기본 CSS 뒤에 붙는다.
+   크림빛 종이 + 남색 잉크 + 벽돌색 하나, 제목은 시스템 세리프(외부 글꼴 없음), 선 두 굵기, 모서리 0.
+   메뉴 펼침(.sub absolute)과 창(role=dialog, 흐름 안)은 기본처럼 둔다. */
+:root {
+  --paper: oklch(97.5% 0.008 90); --sheet: oklch(99.5% 0.003 90); --well: oklch(94.5% 0.012 85);
+  --ink: oklch(24% 0.04 255); --ink-2: oklch(32% 0.03 255); --muted: oklch(45% 0.02 255);
+  --rule: oklch(86% 0.01 80); --rule-2: oklch(26% 0.04 255);
+  --accent: oklch(45% 0.13 35); --accent-2: oklch(38% 0.12 35);
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "Apple SD Gothic Neo", sans-serif;
+  color-scheme: light;
+}
+html { background: var(--paper); }
+body { margin: 0; font: 16px/1.6 var(--sans); color: var(--ink-2); background: var(--paper); -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+a { color: var(--ink); text-decoration-color: var(--accent); text-underline-offset: 0.18em; }
+a:hover { color: var(--accent-2); text-decoration-thickness: 2px; }
+
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding: 18px 40px; background: var(--ink); color: var(--sheet); }
+header > a:first-child { font-family: var(--serif); font-size: 24px; font-weight: 700; color: var(--sheet); text-decoration: none; letter-spacing: -0.01em; }
+header > a:last-child { color: var(--sheet); font-weight: 600; text-decoration-color: oklch(75% 0.08 35); }
+header nav > ul { display: flex; margin: 0; padding: 0; list-style: none; }
+.sub li { display: block; }
+.top { margin-right: 0; }
+.mbtn { min-height: 44px; padding: 0 14px; font: inherit; font-weight: 600; color: var(--sheet); background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer; }
+.mbtn:hover, .mbtn[aria-expanded=true] { border-bottom-color: oklch(75% 0.08 35); }
+.sub { margin: 0; padding: 6px 0; list-style: none; min-width: 210px; background: var(--sheet); border: 1px solid var(--rule-2); border-top: 2px solid var(--accent); }
+.sub a { display: block; padding: 9px 16px; color: var(--ink); text-decoration: none; }
+.sub a:hover { background: var(--well); }
+header form[role=search] { display: flex; margin-left: auto; }
+header input[type=search] { width: 240px; height: 42px; padding: 0 12px; font: inherit; color: var(--ink); background: var(--sheet); border: 0; border-radius: 0; }
+header form[role=search] button { height: 42px; padding: 0 16px; font: inherit; font-weight: 700; color: var(--sheet); background: var(--accent); border: 0; border-radius: 0; cursor: pointer; }
+
+main { max-width: 960px; margin: 0 auto; padding: 48px 40px; }
+main h1 { margin: 0 0 16px; padding-bottom: 14px; border-bottom: 2px solid var(--rule-2); font-family: var(--serif); font-size: 40px; line-height: 1.15; font-weight: 700; color: var(--ink); }
+main h2 { margin: 32px 0 8px; font-family: var(--serif); font-size: 24px; font-weight: 700; color: var(--ink); }
+main ul, main ol { padding-left: 0; list-style: none; }
+main li { padding: 8px 0; border-bottom: 1px solid var(--rule); }
+main p { max-width: 40em; }
+main button, main input[type=submit] { min-height: 44px; padding: 0 18px; font: inherit; font-weight: 600; color: var(--ink); background: var(--sheet); border: 1px solid var(--ink); border-radius: 0; cursor: pointer; }
+main button:hover { background: var(--well); }
+main form { max-width: 560px; }
+main label { display: block; margin: 12px 0 4px; font-weight: 600; color: var(--ink); }
+main input:not([type=checkbox]):not([type=radio]), main select, main textarea { min-height: 44px; padding: 8px 12px; font: inherit; color: var(--ink); background: var(--sheet); border: 1px solid var(--muted); border-radius: 0; }
+main fieldset { margin: 16px 0; padding: 16px 20px; border: 1px solid var(--rule); border-top: 2px solid var(--rule-2); }
+main legend { padding: 0 6px; font-family: var(--serif); font-size: 18px; font-weight: 700; color: var(--ink); }
+[role=tablist] { display: flex; border-bottom: 1px solid var(--rule); margin: 16px 0 0; }
+[role=tab] { border: 0 !important; border-bottom: 2px solid transparent !important; background: none !important; color: var(--muted) !important; }
+[role=tab][aria-selected=true] { color: var(--ink) !important; border-bottom-color: var(--ink) !important; }
+[role=tabpanel] { padding: 16px 0; }
+[role=dialog] { margin: 16px 0; padding: 20px 24px; background: var(--sheet); border: 1px solid var(--rule-2); border-top: 3px solid var(--accent); }
+.acc { width: 100%; justify-content: flex-start; text-align: left; border: 0 !important; border-bottom: 1px solid var(--rule) !important; font-family: var(--serif); font-size: 18px; }
+[role=status] { color: var(--accent-2); font-weight: 600; }
+
+footer { margin-top: 0; padding: 28px 40px 40px; background: var(--well); border-top: 2px solid var(--rule-2); }
+footer > a { margin-right: 20px; font-weight: 600; }
+footer form { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; margin: 16px 0; }
+footer label { display: grid; gap: 4px; font-weight: 600; color: var(--ink); }
+footer input { height: 40px; padding: 0 10px; font: inherit; border: 1px solid var(--muted); border-radius: 0; background: var(--sheet); }
+footer button { height: 40px; padding: 0 16px; font: inherit; font-weight: 600; color: var(--sheet); background: var(--ink); border: 0; border-radius: 0; cursor: pointer; }
+footer p { margin: 0; color: var(--muted); font-size: 15px; }
+
+@media (max-width: 760px) {
+  header { padding: 14px 16px; }
+  header nav { order: 5; flex-basis: 100%; overflow-x: auto; }
+  header form[role=search] { margin-left: 0; flex: 1 1 100%; order: 4; }
+  header input[type=search] { flex: 1; width: auto; min-width: 0; }
+  main { padding: 32px 16px; }
+  main h1 { font-size: 30px; }
+  footer { padding: 24px 16px; }
+}
