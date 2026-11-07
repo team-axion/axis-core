@@ -35,3 +35,7 @@ results/wave3a/S1+M/cache/
 results/wave3a/S0+L+R/cache/
 # 빌더 v0.2 측정: rerank 캐시 사본(원본 results/fresh-v2/S0+L+R/cache와 같음)
 results/builder-v02/fresh/*/cache/
+# graph-stage3: LLM 캐시/트레이스는 git 밖(results.json, summary.md만 커밋)
+results/graph-stage3/*/*/cache/
+results/graph-stage3/*/*/traces/
+results/graph-stage3/*/*.log

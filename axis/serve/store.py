@@ -253,11 +253,12 @@ def _site_hint(sm: SiteMap) -> str:
 
 
 def search_goals(sm: SiteMap, query: str, k: int = 5, cfg: Optional[SearchConfig] = None,
-                 stats: Optional[LLMStats] = None, llm=None) -> list[dict]:
+                 stats: Optional[LLMStats] = None, llm=None, here: Optional[str] = None) -> list[dict]:
     """BM25 문서 점수 -> 목표(상태/행동)별 최고 점수로 모은다. 표시 문구는 한국어 수동 라벨 우선.
     cfg(기본 None = LLM 0회): rewrite면 LLM이 바꾼 질의들도 검색해서 목표별 최고 점수(max) 또는 한 질의로 이어 붙여(concat)
     검색, rerank면 상위 rerank_k 후보 중 LLM이 고른 것을 1위로 올린다. LLM이 실패하면 어휘 검색 결과 그대로.
-    stats에 LLM 호출 수/시간을 더한다. llm을 주면 그 클라이언트(평가용 캐시)를 쓴다."""
+    stats에 LLM 호출 수/시간을 더한다. llm을 주면 그 클라이언트(평가용 캐시)를 쓴다.
+    here = 사용자가 지금 있는 상태 id(계획 출발점). graph_here일 때만 쓴다."""
     cfg = cfg or SearchConfig()
     st = stats if stats is not None else LLMStats()
     if cfg.uses_llm and llm is None:
@@ -281,7 +282,7 @@ def search_goals(sm: SiteMap, query: str, k: int = 5, cfg: Optional[SearchConfig
     if cfg.global_pick:
         return _global_pick(sm, query, out, k, cfg, st, llm)
     if cfg.graph_pick:
-        return _graph_pick(sm, query, out, best, k, cfg, st, llm)
+        return _graph_pick(sm, query, out, best, k, cfg, st, llm, here)
     if cfg.rerank and (len(out) >= 2 or cfg.rerank_reject and out):
         top = out[:cfg.rerank_k]
         negs = [sm.negs.get(_cand_state(sm, c), []) for c in top] if cfg.rerank_prompt == "rerank-v1" else None
@@ -424,10 +425,12 @@ def _tag(sm: SiteMap, ga: Optional[str]) -> str:
     return {"yes": "되돌릴 수 없는 버튼", "unknown": "결과 모르는 버튼"}.get(irr, "누르기")
 
 
-def graph_list(sm: SiteMap, best: dict, n_states: int, cap: int) -> list[dict]:
+def graph_list(sm: SiteMap, best: dict, n_states: int, cap: int, hops: int = 1, here: Optional[str] = None) -> list[dict]:
     """그래프 두 단계 목록. 1단계: 어휘 검색 점수 순 목표에서 서로 다른 화면 n_states개. 2단계: 그 화면의 목표(화면 자신 + 거기서
     나가는 행동 목표), 이어서 그 화면에서 나가는 행동이 가는 한 칸 이웃 화면의 목표. cap개까지, 순서는 화면 순위 -> 화면, 행동 순.
-    어휘 검색 결과가 없으면(교차 언어 등) 빈 목록을 돌려주고 호출하는 쪽이 전체 목록으로 되돌린다."""
+    어휘 검색 결과가 없으면(교차 언어 등) 빈 목록을 돌려주고 호출하는 쪽이 전체 목록으로 되돌린다.
+    (graph-stage3) hops = 이웃 칸 수(0/1/2, 칸마다 앞 칸 화면에서 나가는 행동이 가는 화면), here = 현재 화면: entry가 아니고 상위 화면에
+    없으면 맨 앞에 끼운다(상위 화면 n_states개는 그대로)."""
     first = _goal_docs(sm)
     ranked = sorted(best.items(), key=lambda kv: -kv[1][0])
     states: list[str] = []
@@ -439,6 +442,8 @@ def graph_list(sm: SiteMap, best: dict, n_states: int, cap: int) -> list[dict]:
             break
     if not states:
         return []
+    if here and here != sm.entry and here in sm.gv.states and here not in states:
+        states.insert(0, here)
     by_state: dict[str, list[tuple]] = {}
     for key in first:
         gs, ga = key
@@ -455,10 +460,17 @@ def graph_list(sm: SiteMap, best: dict, n_states: int, cap: int) -> list[dict]:
 
     for sid in states:
         add(sid)
-    for sid in states:
-        for a in sm.gv.actions.values():
-            if a.src_state == sid and a.dst_state and a.dst_state != sid:
-                add(a.dst_state)
+    layer, done = list(states), set(states)
+    for _ in range(hops):
+        nxt: list[str] = []
+        for sid in layer:
+            for a in sm.gv.actions.values():
+                if a.src_state == sid and a.dst_state and a.dst_state != sid:
+                    add(a.dst_state)
+                    if a.dst_state not in done:
+                        done.add(a.dst_state)
+                        nxt.append(a.dst_state)
+        layer = nxt
     return [{**_cand(sm, gs, ga, 0.0, first[(gs, ga)]), "tag": _tag(sm, ga)} for gs, ga in order[:cap]]
 
 
@@ -477,10 +489,45 @@ def lexical_gate(sm: SiteMap, query: str) -> bool:
     return not (words & sm.cache["vocab"])
 
 
-def _graph_pick(sm: SiteMap, query: str, lexical: list[dict], best: dict, k: int, cfg: SearchConfig, st: LLMStats, llm) -> list[dict]:
+def anchor_scores(sm: SiteMap, query: str) -> dict[str, float]:
+    """(graph-stage3 anchor, review-3 D3의 앵커 부분) 화면마다 '들어오는 행동 이름'(다른 화면에서 이 화면으로 오는 행동의 이름, 중복 제거)
+    문서 하나. 지도 문서 + 앵커 문서를 한 BM25(같은 lex)로 매겨 앵커 문서 점수(MIN_SCORE 이상)만 돌려준다. LLM 0."""
+    from axis.serve.search import BM25
+    if "anchor" not in sm.cache:
+        names: dict[str, list[str]] = {}
+        for a in sm.gv.actions.values():
+            nm = a.locator.name if a.locator else None
+            if nm and a.dst_state and a.dst_state != a.src_state and a.kind not in ("type", "select"):
+                lst = names.setdefault(a.dst_state, [])
+                if nm not in lst:
+                    lst.append(nm)
+        sids = sorted(names)
+        texts = [d.text for d in sm.docs] + [" ".join(names[s]) for s in sids]
+        sm.cache["anchor"] = (sids, BM25(texts, lex=sm.bm25.lex), len(sm.docs))
+    sids, bm, n0 = sm.cache["anchor"]
+    sc = bm.scores(query)
+    return {s: float(sc[n0 + i]) for i, s in enumerate(sids) if float(sc[n0 + i]) >= MIN_SCORE}
+
+
+def _with_anchor(sm: SiteMap, query: str, best: dict) -> dict:
+    """화면 순위용 best 사본: 화면 목표 (sid, None) 점수 = max(원래, 앵커 점수). 화면 목표 문서가 없는 화면은 넣지 않는다."""
+    out = dict(best)
+    first = _goal_docs(sm)
+    for sid, s in anchor_scores(sm, query).items():
+        key = (sid, None)
+        if key not in first:
+            continue
+        if key not in out or s > out[key][0]:
+            out[key] = (s, first[key])
+    return out
+
+
+def _graph_pick(sm: SiteMap, query: str, lexical: list[dict], best: dict, k: int, cfg: SearchConfig, st: LLMStats, llm,
+                here: Optional[str] = None) -> list[dict]:
     """LLM 1회: graph_list(상위 화면 + 나가는 행동 + 이웃)에서 하나(0 = 없음). 어휘 결과가 없으면 지도 전체 목록(태그 포함)을 쓴다."""
     from axis.serve.search import graph_messages
-    gl = graph_list(sm, best, cfg.graph_states, cfg.graph_cap)
+    rank = _with_anchor(sm, query, best) if cfg.graph_anchor else best
+    gl = graph_list(sm, rank, cfg.graph_states, cfg.graph_cap, cfg.graph_hops, here if cfg.graph_here else None)
     if not gl:
         if cfg.graph_gate and lexical_gate(sm, query):
             st.gated = True
@@ -545,7 +592,7 @@ def plan_for_query(sm: SiteMap, query: str, src: str, k: int = 5, lang: str = "k
     cfg=None이면 LLM 0회 BM25 base(기본)."""
     t0 = time.perf_counter()
     st = LLMStats()
-    cands = search_goals(sm, query, k, cfg, st)
+    cands = search_goals(sm, query, k, cfg, st, here=src)
     t1 = time.perf_counter()
     chosen, plan = None, None
     for i, c in enumerate(cands):
