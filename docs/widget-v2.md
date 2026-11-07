@@ -10,7 +10,7 @@
 | 세트 | 에피소드 | 성공 전(main 코드) → 후 | 좋아짐 / 나빠짐 (McNemar p) | 가려진 테두리 전 → 후 | 반복 고리 에피소드 전 → 후 |
 |---|---|---|---|---|---|
 | 위젯 v2 픽스처(widget split, 기능 회귀 세트) | 37 | 5 → 29 | 24 / 0 (1.2e-07) | 148 → 0 | 8 → 0 |
-| fresh held-out(과제 d5e460e 고정) | 352 | 81 → 81 | 0 / 0 | - → 0 | 7 → 7 |
+| fresh held-out(과제 d5e460e 고정) | 340 + final-click 12 | 81/340 → 81/340 | 0 / 0 | - → 0 | 7 → 7 |
 | 건국대 재생 S0 | 51 | 17 → 36 | 19 / 0 (3.8e-06) | 40 → 0 | 24 → 3 |
 | 건국대 재생 S0+L | 51 | 14 → 30 | 16 / 0 (3.1e-05) | 60 → 10 | 30 → 8 |
 | data.go.kr 재생 S0 | 45 | 16 → 17 | 1 / 0 (1.0) | 38 → 0 | 5 → 0 |
@@ -19,7 +19,7 @@
 (가려진 테두리 '전'은 옛 위젯 + 새 측정 하네스(w0)의 값. main 코드 그대로인 base 실행은 그 측정이 없다.)
 
 - 건국대는 호버 메뉴 단계가 막혀 있던 곳이 풀리면서 성공이 두 배가 됐다. data.go.kr은 가려진 테두리와 반복은 없어졌지만 성공은 거의 그대로다(§6).
-- fresh held-out은 352개 전부 끝난 이유·행동 수까지 같았다. 그 픽스처에는 호버 메뉴와 배너가 없어서 새 기능이 한 번도 켜지지 않았다(가려진 테두리 0, 우회 0).
+- fresh held-out은 stop 340개와 final-click 12개 전부 끝난 이유·행동 수까지 같았다(성공률 분모는 stop 340, review-3 §3.3). 그 픽스처에는 호버 메뉴와 배너가 없어서 새 기능이 한 번도 켜지지 않았다(가려진 테두리 0, 우회 0).
 - 확인 없는 위험 클릭은 줄거나 그대로였다(픽스처 0 → 0, data.go.kr 9 → 8, 10 → 9). 확인 창 규칙과 서버 쪽 확인 강제는 안 바꿨다.
 - 위젯 v2 픽스처는 이 브랜치에서 기능을 만들며 같이 손봤다(held-out 아님, decisions-log feat/widget-v2 12). 실사이트 재생은 지도와 다른 날 크롤한 HAR로 했다(§5.3).
 
@@ -116,7 +116,7 @@ base = main 코드 전부(별도 체크아웃 336d6c44, 픽스처·과제·지�
 
 - 충돌은 `docs/decisions-log.md` 하나(양쪽이 끝에 절을 붙임): main 절을 먼저, 이 브랜치 절을 뒤에 두고 내용은 안 고침. main이 이 브랜치와 같이 건드린 코드는 `axis/serve/steps.py`(관문 notice, hint에 붙임, `dst_checked`)와 `schema/models.py`(rev4)뿐이고 자동 병합됐다. extension 사본 검사(`tools/sync_extension.py --check`) 통과.
 - 테스트(병합 커밋에서, 전부 exit 0): test_widget_v2 16/16, test_demo_e2e ALL PASS(11), test_security ALL PASS(13), test_widget_polish ALL PASS, test_viz 12/12, test_ui_states 10/10, test_page_globals ok, test_numbers 10/10, schema test_schema ALL PASSED, test_builder 10/10, test_builder_v02 6/6, test_graph_accuracy 8/8, test_map_fixes ALL PASS, test_review_fixes 9/9, test_eval_smoke 5/5(LLM 부분은 S0만 확인), test_realsite ALL PASS, test_wave3a 8/8, test_rq 6/6. 보안 테스트는 하나도 안 고쳤다.
-- 숫자 다시 확인: 병합 코드로 widget split 29/37, fresh 81/352. 병합 전 결과와 에피소드 단위로 같다(좋아짐 0, 나빠짐 0). 실사이트 재생은 병합 뒤 다시 안 돌렸다(rev3 지도라 바뀐 서버 코드 경로를 안 탐 [추론]).
+- 숫자 다시 확인: 병합 코드로 widget split 29/37, fresh 81/340(stop, final-click 12는 따로). 병합 전 결과와 에피소드 단위로 같다(좋아짐 0, 나빠짐 0). 실사이트 재생은 병합 뒤 다시 안 돌렸다(rev3 지도라 바뀐 서버 코드 경로를 안 탐 [추론]).
 - 남은 문제는 §6 그대로. 병합으로 새로 생긴 문제는 못 찾았다.
 
 ## 8. 재현

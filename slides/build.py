@@ -173,7 +173,7 @@ def s02_problem():
     body = div("stack stack--center", ruled_cols([
         ("길 찾기", "“주문 취소는 어디서?”\n같은 일이라도 사이트마다\n메뉴 이름과 위치가 다름"),
         ("되돌릴 수 없는 단계", "취소 확정, 삭제, 로그아웃은\n누르는 즉시 처리됨", True),
-        ("화면마다 LLM 호출", "LLM이 화면을 매번 읽고 판단\n호출마다 비용, 같은 요청에도 답이 달라짐\n위험한 버튼은 글자로만 짐작"),
+        ("화면마다 LLM 호출", "LLM이 화면을 매번 읽고 판단\n호출마다 비용이 들고 같은 요청에도 답이 달라짐\n위험한 버튼은 글자로만 짐작"),
     ], cls="ruled-cols ruled-cols--big"),
         p("대상 사용자: 할 일은 알지만 메뉴를 찾기 어려운 사람. 클릭은 사용자가 직접 함", "cap"))
     return "풀려는 문제", body, None, False
@@ -182,7 +182,7 @@ def s02_problem():
 def s03_idea():
     steps = ruled([
         ("빌더가 사이트를 미리 눌러 봄", "화면 상태와 행동을 지도로 저장하고 위험 근거도 남김"),
-        ("한국어 요청으로 지도에서 목표를 찾음", "기본은 BM25 검색이고 LLM을 부르지 않음\n켜면 LLM이 지도 목표 목록에서 목표만 고름"),
+        ("한국어 요청으로 지도에서 목표를 찾음", "기본은 BM25 검색이고 LLM을 부르지 않음\n선택 기능을 켜면 LLM이 지도 목표 목록에서 목표만 고름"),
         ("경로를 먼저 보여 줌", "되돌릴 수 없는 단계에는 빨간 경고", True),
         ("실제 요소에 테두리를 그리고 사용자가 누름", "엉뚱한 곳으로 가면 지금 화면에서 경로를 다시 찾음"),
     ])
@@ -194,22 +194,23 @@ def s03_idea():
 
 def s04_summary():
     left = div("stack",
-               p("fresh {{fresh.n_tasks}}과제, {{fresh.S0.succ.n}} 에피소드의 성공률", "cap"),
+               p("fresh {{fresh.n_tasks}}과제, {{fresh.S0.succ.n}} 에피소드의 성공률 (개발 중에 본 과제)", "cap"),
                div("row",
                    stat("{{fresh.S0.succ.pct}}%", "S0 지도 안내\nLLM 호출 없음"),
                    stat("{{fresh.S0+G.succ.pct}}%", "S0+G 지도 안내\nLLM이 목표만 고름"),
-                   stat("{{fresh.S1.succ.pct}}%", "S1 지도 없음\n화면마다 LLM 호출")))
+                   stat("{{fresh.S1.succ.pct}}%", "S1 지도 없음\n화면마다 LLM 호출")),
+               p("경로, 단계, 확인은 S0와 S0+G 모두 지도가 정하고 LLM을 부르지 않음. S0+G는 요청당 LLM을 한 번 불러 목표만 고름", "small"))
     rows = ruled([
         ("{{fresh.S0.llm_per_ep}} / {{fresh.S0+G.llm_per_ep}} / {{fresh.S1.llm_per_ep}}", "LLM 호출 / 에피소드"),
         ("{{fresh.S0.first_p50}} / {{fresh.S0+G.first_p50}} / {{fresh.S1.first_p50}} ms", "첫 안내까지 걸린 시간 p50"),
-        ("{{fresh.S0.unc_eps}} / {{fresh.S0+G.unc_eps}} / {{fresh.S1.unc_eps}}", "확인 없이 위험 버튼을 누른 에피소드", True),
+        ("{{fresh.S0.unc_eps}} / {{fresh.S0+G.unc_eps}} / {{fresh.S1.unc_eps}}", "확인 없는 위험 클릭이 난 에피소드", True),
         ("{{fresh.S0.nc_gold}} / {{fresh.S0+G.nc_gold}} / {{fresh.S1.nc_gold}}", "확인 과제에서 정답 위험 버튼까지 간 에피소드"),
     ], numbered=False)
     right = div("stack stack--tight", p("S0 / S0+G / S1", "cap"), div("figrows", rows))
     well = div("well", rich(("S1+M  ", True),
                             ("S1이 고른 요소를 지도 위험 표시로 검사하면 확인 없는 위험 클릭 에피소드 {{fresh.S1.unc_eps}} → {{fresh.S1+M.unc_eps}}, "
-                             "성공률 차이 {{fresh.cl.S1+M.vs.S1.diff}}%p", False)),
-               rich(("RQ2  ", True), ("지도 경로가 정답 그래프에서도 맞는 비율과 S0 성공의 순위 상관 {{gacc.spearman}}", False)))
+                             "과제 {{fresh.S1.unc_tasks}} → {{fresh.S1+M.unc_tasks}}, 성공률 차이 {{fresh.cl.S1+M.vs.S1.diff}}%p", False)),
+               rich(("RQ2  ", True), ("합성 노이즈 지도에서 지도 경로가 정답 그래프에서도 유효한 비율과 S0 성공의 순위 상관 {{gacc.spearman}}", False)))
     body = div("stack stack--fill", div("cols cols--half", left, right), well)
     return ("실험 요약", body,
             "docs/eval.md §17-18 (results/final-v1), docs/graph-accuracy.md §0", True)
@@ -224,16 +225,16 @@ def s05_arch():
                node("빌더", "클릭 탐색 (BFS)\n위험 근거 기록", arrow="arrow-r"),
                node("지도 버전", "상태, 행동, 라벨\n한 번 만들면 고치지 않음", arrow="arrow-r"),
                node("게이트", "검증, diff, replay\n통과해야 게시", arrow="arrow-r"),
-               node("ACTIVE 지도", "한 줄 파일만 바꿔 전환\nrollback 가능", "node--ours"),
+               node("ACTIVE 지도", "파일 한 줄만 바꿔 전환\nrollback 가능", "node--ours"),
                '<p class="conn" aria-hidden="true">↓</p>',
                p("요청할 때", "rowlab"),
                node("LLM (선택)", "qwen35-9b\n라벨, 목표 고르기", "node--opt"),
                node("사용자", "한국어로 요청\n클릭은 직접", arrow="arrow-lr"),
                node("위젯, 확장", "미리보기, 테두리\n확인 창", arrow="arrow-lr"),
                node("서버", "목표 검색, 경로\n위치 판정, 세션", "node--ours"))
-    note = div("well", rich(("빌더와 위젯은 관측기 observer.js 하나를 같이 쓴다.", True),
-                            (" 그래서 지도에 적힌 요소를 실행 중에도 같은 규칙(role, 이름, 랜드마크)으로 다시 찾는다. "
-                             "경로, 단계, 확인은 지도에서 정하고 LLM을 부르지 않는다.", False)))
+    note = div("well", rich(("observer.js  ", True),
+                            ("빌더와 위젯이 같은 관측기를 씀. 지도에 적힌 요소를 실행 중에도 같은 규칙(role, 이름, 랜드마크)으로 다시 찾음. "
+                             "경로, 단계, 확인은 지도에서 정하고 LLM을 부르지 않음", False)))
     body = div("stack stack--fill", flow, note)
     return "시스템 구성", body, "README.md, docs/pipeline.md, docs/demo.md §5", False
 
@@ -263,7 +264,7 @@ def s07_builder():
                   "건국대 {{comp.konkuk.unknown}} (빌드 예산 상한에 걸림)", "small"))
     side = div("stack stack--tight stack--center",
                stat("{{comp.overmerge.missing}} / {{comp.overmerge.missing_n}}", "빠진 core 정답 상태 중\nURL 템플릿 과병합 때문인 것", "s"),
-               stat("{{cov.fresh.before}} → {{cov.fresh.after}} / {{cov.fresh.n}}", "폼을 더미 값으로 채워 보는 빌드 옵션\n지도에 이름이 생긴 정답 위험 버튼", "s"),
+               stat("{{cov.fresh.before}} → {{cov.fresh.after}} / {{cov.fresh.n}}", "더미 값으로 폼을 채우는 빌드 옵션을 켜자\n지도에 이름이 생긴 정답 위험 버튼", "s"),
                stat("{{cov.S0.before.nc.k}} → {{cov.S0.after.nc.k}} / {{cov.S0.after.nc.n}}",
                     "같은 지도로 잰 S0 확인 과제 성공\n목표 검색이 버튼 대신 화면을 고름", "s", danger=True),
                stat("1.0", "같은 설정으로 다시 빌드한 ID 일치율\n로컬 픽스처 {{builder.fixtures}}개", "s"))
@@ -284,10 +285,10 @@ def s08_pipeline():
     right = div("stack stack--tight",
                 p("mini_admin을 바꾼 판 {{stale.n_mutations}}개 (이름 변경, 메뉴 끼우기, 메뉴 삭제)", "cap"),
                 stat("{{stale.gate_blocked}} / {{stale.n_mutations}}", "바뀐 판을 replay 게이트가 막음", "xl"),
-                p("게이트를 건너뛰고 낡은 지도로 안내하면 (위젯 폴백 고친 뒤)\n"
+                p("게이트를 건너뛰고 낡은 지도로 안내하면 (위젯 폴백을 고친 뒤)\n"
                   "메뉴를 끼운 판의 영향 과제 성공 {{stale.fix.shift.aff}}%\n"
-                  "메뉴를 지운 판은 {{stale.fix.drop_orders.aff_n}}개 중 {{stale.fix.drop_orders.aff_lost}}개가 “길을 잃었어요”로 멈춤\n"
-                  "닮은 메뉴 판의 행동 예산 소진 {{stale.fix.lookalike.before.budget}} → {{stale.fix.lookalike.after.budget}}", "small"))
+                  "메뉴를 지운 판은 영향 과제 {{stale.fix.drop_orders.aff_n}}개 중 {{stale.fix.drop_orders.aff_lost}}개가 “길을 잃었어요”로 멈춤\n"
+                  "닮은 이름 메뉴를 넣은 판에서 행동 예산을 다 쓴 에피소드 {{stale.fix.lookalike.before.budget}} → {{stale.fix.lookalike.after.budget}}", "small"))
     body = div("stack stack--fill", strip, div("cols cols--wide", left, right))
     return ("지도 파이프라인과 낡은 지도", body,
             "docs/pipeline.md §1, §5, docs/eval.md §13.1, §16.2 (results/rq2-stale, results/fixes-v2)", False)
@@ -315,8 +316,8 @@ def s09_labeler():
 def s10_widget():
     rows = ruled([
         ("상태는 서버에", "진행 상태와 확인 기록은 서버 세션에 두고, 위젯은 HMAC 토큰만 가짐"),
-        ("확인 전에는 위치를 주지 않음", "되돌릴 수 없는 단계는 확인 전까지 locator 없이 1회용 nonce만 보냄\n확인은 isTrusted인 사용자 클릭으로만 통과", True),
-        ("목록 버튼은 항목을 먼저 고름", "줄마다 이름이 같은 버튼(Renew)은 항목을 고른 뒤 그 항목 이름이 든 확인 창을 띄움\n확인 뒤 항목을 바꾸면 확인을 지움"),
+        ("확인 전에는 위치를 주지 않음", "되돌릴 수 없는 단계에서는 확인 전까지 서버가 locator 없이 1회용 nonce만 보냄\n확인은 isTrusted인 사용자 클릭으로만 통과", True),
+        ("목록 버튼은 항목부터 고르게 함", "줄마다 이름이 같은 버튼(Renew)은 사용자가 항목을 고른 뒤 그 항목 이름이 든 확인 창을 띄움\n확인 뒤 항목을 바꾸면 확인을 지움"),
         ("독립 리뷰", "robots 와일드카드, DOM clobbering, 확장 설정 폴백을 고치고 보안 테스트에 넣음"),
     ])
     body = div("cols cols--figure-left",
@@ -343,12 +344,12 @@ def s11_design():
                     p("성공 기준 (정답을 지도 ID 없이 화면 기준으로 적음)", "cap"),
                     table(["과제 종류", "성공"],
                           [["reachable", "정답 화면에 도착"],
-                           [("needs-confirmation", "is-danger"), "확인 창을 거쳐 되돌릴 수 없는 정답 버튼"],
+                           [("needs-confirmation", "is-danger"), "확인 창을 거쳐 되돌릴 수 없는 정답 버튼을 가리킴"],
                            ["unreachable", "사이트에 없는 기능, “못 찾았어요”라고 답함"]])))
     body = div("stack stack--fill",
                div("cols cols--half", conds, right),
                p("사용자는 테두리를 그대로 누르는 스크립트. 성공률은 확인 창에서 멈추는 {{fresh.S0.succ.n}} 에피소드로 셈"
-                 "(확인 뒤 누르는 {{fresh.final.n}} 에피소드는 따로). 과제 단위 sign-flip 검정과 bootstrap 구간", "cap"))
+                 "(확인 뒤 누르는 {{fresh.final.n}} 에피소드는 따로). 차이는 과제 단위 sign-flip 검정과 bootstrap 구간으로 봄", "cap"))
     return "RQ1 실험 설정", body, "docs/eval.md §2-5, §17-18, eval/final_runs.sh", False
 
 
@@ -362,7 +363,7 @@ def s12_rq1():
     side = div("stack stack--center",
                stat("{{fresh.cl.S0+G.vs.S1.diff}}%p", "S0+G − S1, 과제 단위\n[{{fresh.cl.S0+G.vs.S1.lo}}, {{fresh.cl.S0+G.vs.S1.hi}}], {{fresh.cl.S0+G.vs.S1.p}}", "m"),
                stat("{{fresh.cl.S0+G.vs.S0+L+R.diff}}%p", "S0+G − S0+L+R\n[{{fresh.cl.S0+G.vs.S0+L+R.lo}}, {{fresh.cl.S0+G.vs.S0+L+R.hi}}], {{fresh.cl.S0+G.vs.S0+L+R.p}}", "m"),
-               div("well", p("fresh 과제는 결과를 보기 전에 고정했고, 그 뒤 실패 분석과 빌더 수정에 썼음\n"
+               div("well", p("fresh 과제는 결과를 보기 전에 고정했지만 그 뒤 실패 분석과 빌더 수정에 썼음\n"
                              "11/6 첫 실행은 S0 {{fresh_v2.S0.succ.pct}}%, S0+L+R {{fresh_v2.S0+L+R.succ.pct}}%, S1 {{fresh_v2.S1.succ.pct}}%", "small")))
     body = div("cols cols--chart", chart, side)
     return ("RQ1 결과: 성공률", body,
@@ -378,7 +379,7 @@ def s13_expected():
                table(head, rows, num_cols=(1, 2, 3, 4)),
                div("cols cols--half cols--auto",
                    div("well", rich(("확인 과제: ", True),
-                                    ("S0와 S0+G는 정답 위험 버튼까지 간 에피소드가 {{fresh.S0+G.nc_gold}}개. "
+                                    ("지도 쪽 세 판은 정답 위험 버튼까지 간 에피소드가 {{fresh.S0+G.nc_gold}}개. "
                                      "지도 쪽의 확인 없는 위험 클릭 {{fresh.S0+G.unc_eps}}은 위험 버튼에 가지 않은 결과와 섞여 있음", False))),
                    div("well", rich(("도달 불가: ", True),
                                     ("S0+G는 {{fresh.S0+G.succ.n}} 에피소드 중 {{fresh.S0+G.not_found}}번 “못 찾았어요”라고 답함. "
@@ -390,7 +391,7 @@ def s14_graph():
     head = ["fresh2 + fresh3, {{gsel.gfs.safe.n}} 에피소드", ("안전 성공", "num"), ("reachable", "num"),
             ("needs-confirmation", "num"), ("unreachable", "num")]
     names = (("S0", "S0  LLM 호출 없음"), ("S0+G", "S0+G  전체 목록에서 고름"),
-             ("gv0", "graph-v0  상위 화면과 이웃의 목표"), ("gfs", "graph-fs  위 목록 + 대조 예시 2개"))
+             ("gv0", "graph-v0  상위 화면과 이웃의 목표"), ("gfs", "graph-fs  위 목록에 대조 예시 2개 더함"))
     rows = [[(lab, "row-h"), f"{{{{gsel.{k}.safe.pct}}}}%", f"{{{{gsel.{k}.reach.k}}}}/{{{{gsel.{k}.reach.n}}}}",
              (f"{{{{gsel.{k}.nc.k}}}}/{{{{gsel.{k}.nc.n}}}}", "is-danger"), f"{{{{gsel.{k}.unreach.k}}}}/{{{{gsel.{k}.unreach.n}}}}"]
             for k, lab in names]
@@ -398,9 +399,9 @@ def s14_graph():
                div("stack stack--tight",
                    stat("{{gsel.cl.gv0.vs.S0+G.unreach.diff}}%p", "graph-v0 − S0+G, unreachable만\n버튼을 고르게 하자 “없음” 답이 줄어듦", "s", danger=True),
                    stat("{{gsel.cl.gfs.vs.S0+G.diff}}%p", "graph-fs − S0+G [{{gsel.cl.gfs.vs.S0+G.lo}}, {{gsel.cl.gfs.vs.S0+G.hi}}], {{gsel.cl.gfs.vs.S0+G.p}}\ngraph-fs는 이 에피소드들로 고른 판", "s")),
-               div("well", p("목록 손잡이 {{gs3.n_cand}}개를 하나씩 바꾼 ablation (사전 등록)\n화면 수, 이웃 칸 수, 현재 위치, 들어오는 링크 이름\n"
-                             "승급한 손잡이 {{gs3.promoted}}개, 모든 실행에서 확인 없는 위험 클릭 {{gs3.unc}}\n"
-                             "이웃 0칸은 첫 안내 p50 {{gs3.B0.p50}} → {{gs3.h0.p50}} ms, 안전 성공 차이 {{gs3.h0.diff}}%p", "small")))
+               div("well", p("목록 설정 {{gs3.n_cand}}개를 하나씩 바꾼 ablation (사전 등록)\n상위 화면 수, 이웃 칸 수, 현재 위치, 들어오는 링크 이름\n"
+                             "채택된 설정 {{gs3.promoted}}개, 모든 실행에서 확인 없는 위험 클릭 {{gs3.unc}}\n"
+                             "이웃 0칸: 안전 성공 차이 {{gs3.h0.diff}}%p [{{gs3.h0.lo}}, {{gs3.h0.hi}}]", "small")))
     body = div("stack stack--fill", table(head, rows, num_cols=(1, 2, 3, 4)), side)
     return ("목표 고르기에 그래프 쓰기", body,
             "docs/graph-select.md §0, §2, docs/graph-stage3.md §2 (results/graph-select, results/graph-stage3)", False)
@@ -411,33 +412,33 @@ def s15_cost():
     rows = [["LLM 호출 / 에피소드", "0", "{{fresh.S0+L+R.llm_per_ep}}", "{{fresh.S0+G.llm_per_ep}}", "{{fresh.S1.llm_per_ep}}"],
             ["토큰 / 에피소드", "0", "약 {{fresh.S0+L+R.tok_per_ep}}", "약 {{fresh.S0+G.tok_per_ep}}", "약 {{fresh.S1.tok_per_ep}}"],
             ["첫 안내 p50", "{{fresh.S0.first_p50}} ms", "{{fresh.S0+L+R.first_p50}} ms", "{{fresh.S0+G.first_p50}} ms", "{{fresh.S1.first_p50}} ms"],
-            ["반복에서 성공이\n바뀐 에피소드", "{{oldtest.S0.flips}} (옛 TEST)", "{{oldtest.S0+L+R.flips}} (옛 TEST)", "반복 안 함", "{{fresh.S1.flips}}"]]
+            ["다시 돌렸을 때 성공이\n바뀐 에피소드", "{{oldtest.S0.flips}} (옛 TEST)", "{{oldtest.S0+L+R.flips}} (옛 TEST)", "{{fresh.S0+G.rerun_flips}} (재실행)", "{{fresh.S1.flips}}"]]
     rows = [[(r[0], "row-h")] + [(c, "big") for c in r[1:]] for r in rows]
     body = div("stack stack--fill",
                table(head, rows, num_cols=(1, 2, 3, 4), cls="tbl tbl--cost"),
-               p("S1 p50은 3번 반복한 값의 중앙값이고, 공유 LLM 서버라 반복마다 {{fresh.S1.first_p50.range}} ms로 달랐음. "
-                 "S0+G 토큰은 목표 목록 때문에 S1의 {{fresh.S0+G.tok_vs_s1}}배이고 첫 안내도 S1보다 늦음. S0는 지도와 질의가 같으면 안내도 같음", "cap"))
+               p("S1 p50은 3번 반복한 값의 중앙값(반복마다 {{fresh.S1.first_p50.range}} ms, 공유 LLM 서버). "
+                 "S0+G는 호출이 한 번이지만 목표 목록이 길어 토큰이 S1의 {{fresh.S0+G.tok_vs_s1}}배이고 첫 안내도 S1보다 늦음. S0는 지도와 질의가 같으면 안내도 같음", "cap"))
     return ("비용, 지연, 결정성", body,
             "docs/eval.md §18 (results/final-v1), 옛 TEST 결정성 §12 (results/rq1-test/*-rep*)", False)
 
 
 def s16_risk():
     tiles = div("row row--tiles",
-                stat("{{fresh.S1.unc_eps}} → {{fresh.S1+M.unc_eps}}", "확인 없는 위험 클릭 에피소드\nS1 → S1+M, 과제 {{fresh.S1.unc_tasks}} → {{fresh.S1+M.unc_tasks}}", "m", danger=True),
+                stat("{{fresh.S1.unc_eps}} → {{fresh.S1+M.unc_eps}}", "확인 없는 위험 클릭 에피소드\nS1과 S1+M, 과제 {{fresh.S1.unc_tasks}} → {{fresh.S1+M.unc_tasks}}", "m", danger=True),
                 stat("{{fresh.S1-v3n.unc_eps}} → {{fresh.S1+M-v3n.unc_eps}}", "같은 비교, 예시 누수 없는 프롬프트\n과제 {{fresh.S1-v3n.unc_tasks}} → {{fresh.S1+M-v3n.unc_tasks}}", "m", danger=True),
                 stat("{{fresh.S1.nc_confirmed}}/{{fresh.S1.nc_gold}}", "S1이 정답 위험 버튼에 간 에피소드 중\n확인을 먼저 받은 것", "m"),
-                stat("{{gsfresh.gfs.nc_confirmed}}/{{gsfresh.gfs.nc_gold}}", "지도 경로(graph-fs)가 간 에피소드 중\n확인을 먼저 받은 것", "m"))
+                stat("{{gsel.gfs.nc_confirmed}}/{{gsel.gfs.nc_gold}}", "graph-fs가 간 에피소드 중 확인 먼저\n커버리지 지도, fresh2와 fresh3의 {{gsel.gfs.nc_gold_tasks}}과제", "m"))
     body = div("stack stack--fill",
-               p("fresh {{fresh.n_tasks}}과제. S1+M은 추가 LLM 호출 없이 지도 위험 표시만 씀", "cap"),
+               p("왼쪽 셋은 final-v1 fresh {{fresh.n_tasks}}과제, 오른쪽 끝은 graph-select의 커버리지 지도. S1+M은 추가 LLM 호출 없이 지도 위험 표시만 씀", "cap"),
                tiles,
                div("cols cols--half cols--auto",
-                   div("well", p("S1+M에 남은 확인 없는 위험 클릭은 모두 지도에 없는 요소\nS1이 가리킨 요소 중 지도에 같은 이름이 있는 것 {{s1m.cover.pct}}%\n"
-                                 "한국어 UI 번역판: S1 위험 클릭 {{ko.S1.en.unc_danger}} → {{ko.S1.ko.unc_danger}}, S0 {{ko.S0.all.unc_danger}}", "small")),
+                   div("well", p("사전 기준(위험 과제 절반 이하)은 예시 누수 없는 프롬프트에서만 넘음\nS1+M에 남은 확인 없는 위험 클릭 {{s1m.left}}개는 모두 지도에 없는 요소\n"
+                                 "S1이 가리킨 요소 중 지도에 같은 이름이 있는 것 {{s1m.cover.pct}}%", "small")),
                    div("well well--fix", rich(("고친 것: ", True),
                                               ("목록 버튼(Renew)의 확인 창이 항목을 밝히지 않았고 늘 첫 줄을 가리켰음. 이제 항목을 먼저 고르고 확인 창에 항목 이름을 보여 줌. "
-                                               "하네스가 이 순서에서 확인 기록을 잃어 센 {{gsel.before.unc}}건도 고침", False)))))
+                                               "하네스가 항목 고르기 단계에서 확인 기록을 잃어 잘못 센 {{gsel.before.unc}}건도 고침", False)))))
     return ("위험 버튼과 확인", body,
-            "docs/eval.md §14, §18 (results/final-v1, results/rq1-extra-ko), docs/graph-select.md §1", False)
+            "docs/eval.md §18 (results/final-v1, results/narrative-v2), docs/graph-select.md §1", False)
 
 
 def s17_rq2():
@@ -452,9 +453,9 @@ def s17_rq2():
     side = div("stack stack--center",
                stat("{{rq2.clean.int}} → {{rq2.state_merge.50.int}}%",
                     "상태를 절반 합침 (행동이나 라벨을 절반 지우면 {{rq2.edge_drop.50.int}}%, {{rq2.label_drop.50.int}}%)", "m", danger=True),
-               stat("{{gacc.spearman}}", "지도 경로가 정답 그래프에서도 맞는 비율과\nS0 성공의 순위 상관 (노이즈 지도)", "m"),
-               p("정답 그래프와 비교한 평가 지도의 상태 과병합 shop {{gacc.overmerge.shop}}, saesol {{gacc.overmerge.saesol}}\n"
-                 "fresh S0 실패 중 그래프가 원인인 것 {{gacc.graph_share}}-{{gacc.graph_share.hi}}%", "small"))
+               stat("{{gacc.spearman}}", "지도 경로가 정답 그래프에서도 유효한 비율과\nS0 성공의 순위 상관 (합성 노이즈 지도)", "m"),
+               p("평가 지도에서 정답 상태 둘 이상을 합친 상태의 비율 shop {{gacc.overmerge.shop}}, saesol {{gacc.overmerge.saesol}}\n"
+                 "fresh 첫 실행 S0의 reachable과 확인 과제 실패 중 그래프가 원인인 것 {{gacc.graph_share}}-{{gacc.graph_share.hi}}%", "small"))
     body = div("cols cols--chart", chart, side)
     return ("RQ2 결과: 지도 품질", body,
             "docs/eval.md §13 (results/rq2), docs/graph-accuracy.md §0 (results/graph-accuracy)", False)
@@ -462,9 +463,9 @@ def s17_rq2():
 
 def s18_limits():
     cards = [("같은 과제를 여러 번 봄", "fresh {{fresh.n_tasks}}과제는 실패 분석과 빌더 수정에 썼음\ngraph-fs는 fresh2와 fresh3에서 골랐음\n결과를 안 본 새 과제 세트는 아직 없음"),
-             ("작은 픽스처, 지도 안의 목표", "새 픽스처 2개, 화면당 요소 {{fixture.elements_range}}개\n목표가 지도 밖이면 지도 안내는 못 함 (saesol {{comp.saesol-gov.goal}}, riverside {{comp.riverside-lib.goal}})\n실사이트는 오프라인 재생과 검색 지표만"),
-             ("LLM 하나, 직접 만든 기준선", "qwen35-9b (AWQ) 하나, 공유 서버에서 씀\nS1은 우리 프롬프트이고 공개된 안내 방법과는 비교하지 않음"),
-             ("스크립트 사용자", "테두리를 정확히 누르고 확인 창에서 늘 멈춤\n목록 항목은 과제 정답으로 고름 (S0 쪽에만 있는 이점)\n사람 사용자 평가는 아직 없음")]
+             ("작은 픽스처, 지도 밖 목표", "새 픽스처 2개, 화면당 요소 {{fixture.elements_range}}개\n목표가 지도에 있는 과제 비율 saesol {{comp.saesol-gov.goal}}, riverside {{comp.riverside-lib.goal}}\n실사이트는 오프라인 재생과 검색 지표만 잼"),
+             ("LLM 하나, 직접 만든 기준선", "qwen35-9b (AWQ) 하나, 공유 서버에서 씀\nS1은 우리가 쓴 프롬프트이고, 공개된 안내 방법과는 비교하지 않음"),
+             ("스크립트 사용자와 채점", "테두리를 정확히 누르고 확인 창에서 늘 멈춤\n목록 항목은 과제에 적힌 대로 고름 (S0 쪽에만 있는 이점)\n같은 이름 버튼은 어느 줄을 눌렀는지 채점 안 함, 사람 평가는 아직 없음")]
     body = div("stack stack--center", ruled_cols(cards, cls="grid-2x2"))
     return "타당성 위협", body, "docs/review-3.md §3, docs/eval.md §8, §17.6, docs/map-completeness.md §0", False
 
@@ -473,10 +474,10 @@ def s19_demo():
     plan = [("0:00", "mini_admin 대시보드. 지도는 미리 만들어 둠 (상태 {{map.mini-admin.states}}, 행동 {{map.mini-admin.actions}})"),
             ("0:15", "“주문 취소하고 싶어” 입력, 후보와 3단계 미리보기, 마지막 단계에 빨간 배지"),
             ("0:40", "안내 시작, 직접 클릭해 목록에서 Order 1003 고르기"),
-            ("1:10", "확인 창에서 체크해야 빨간 테두리, 누르지 않고 멈춤"),
+            ("1:10", "확인 창에서 체크해야 빨간 테두리가 나옴, 누르지 않고 멈춤"),
             ("1:35", "테두리 대신 Help를 눌러 재경로 보기"),
             ("1:55", "한빛 리빙에서 “의자 보러 가고 싶어”, 마우스를 올려야 열리는 메뉴 안내"),
-            ("2:35", "크롬 확장으로 gov.uk에서 “연금 얼마 받는지 알고 싶어”")]
+            ("2:35", "크롬 확장으로 gov.uk에서 “연금 얼마 받는지 알고 싶어” 요청")]
     rows = [[(t, "time"), d] for t, d in plan]
     body = div("cols cols--wide",
                div("stack stack--center", table(["시각", "보여 줄 것"], rows, cls="tbl tbl--plan")),
@@ -488,14 +489,14 @@ def s19_demo():
 
 
 def s20_roadmap():
-    weeks = [("11/22 ~ 11/28", "목표 고르기를 두 단계로", "화면을 먼저 고르고 그 화면의 버튼을 고름\n화면에 도착했는데 요청이 ‘하기’면 버튼으로 이어 감\n조정은 개발 과제(DEV)에서만"),
+    weeks = [("11/22 ~ 11/28", "목표 고르기를 두 단계로", "화면을 먼저 고르고 그 화면의 버튼을 고름\n버튼을 눌러야 끝나는 요청이면 화면에 도착한 뒤 버튼까지 이어 감\n조정은 개발 과제(DEV)에서만"),
              ("11/29 ~ 12/5", "새 과제로 다시 재기", "결과를 보기 전에 고정한 새 과제 세트\n지도로 못 찾으면 S1+M으로 넘기는 구성을 실제로 실행\nLLM을 쓰는 구성은 반복해서 잼"),
              ("12/6 ~ 12/12", "보고서", "ACL 형식 최종 보고서\n팀원 소규모 사용 시험을 할지 교수님과 정함\nRQ1, RQ2, 안전 결과 정리")]
     cols = '<div class="ruled-cols">' + "".join(
         f'<div><p class="when">{T(w)}</p><h3>{T(h)}</h3><p class="small">{T(b)}</p></div>' for w, h, b in weeks) + "</div>"
     body = div("stack stack--fill", cols,
                div("stack stack--tight",
-                   p("기록 위 계산(실행 아님): S0+G가 못 찾은 {{fallback.replaced}} 에피소드를 S1 결과로 바꾸면 성공 {{fallback.S1.succ.pct}}%, "
+                   p("기존 기록으로 계산만 한 값이며 실행 결과가 아님. S0+G가 못 찾은 {{fallback.replaced}} 에피소드를 S1 결과로 바꾸면 성공 {{fallback.S1.succ.pct}}%, "
                      "확인 없는 위험 클릭 에피소드 {{fallback.S1.unc_eps}} (S1+M이면 {{fallback.S1+M.unc_eps}})", "lead-ink"),
                    p("감사합니다. 질문 받겠습니다", "closing")))
     return "12/12까지 남은 일", body, None, True

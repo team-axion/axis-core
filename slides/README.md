@@ -31,30 +31,32 @@ python slides/check.py        # (선택) 검사만, 파일은 안 씀
 
 - 결과 숫자는 손으로 적지 않는다: `build.py`는 `F("{{키}}")`/`V("키")`, 차트 행에는 키 이름, 대본은 `{{키}}`로 `results/numbers.json`(`tools/make_numbers.py`가 `results/`에서 계산, 키마다 출처)을 쓴다. `python -m tests.test_numbers`가 결과 슬라이드와 대본에 키가 아닌 숫자가 있거나, 차트 값 자리에 숫자를 손으로 적었거나, `deck/index.html`·`midterm.pptx`가 지금 numbers.json으로 빌드되지 않았으면 실패한다. 데모 슬라이드(19)는 `docs/demo.md` §2 대본. 슬라이드마다 아래 '출처' 줄은 사람이 읽는 위치 안내.
 - 그림은 `docs/figures/*.png`, `docs/demo-assets/*.png` 그대로(`deck/index.html`에서 상대 경로 `../../docs/...`).
-- 결과는 측정값 그대로 쓴다. 성공률은 지도 없는 LLM(S1)이 지도(S0, S0+L+R)보다 높고(주 결과는 fresh held-out, 키 `fresh.*.succ.pct`), LLM 호출/지연/반복 간 변동/위험 표시는 S0 쪽이 작거나 낫다. 승패 말(이긴다/진다)과 장마다 붙이는 구호형 제목은 쓰지 않는다(문체 규칙: `docs/polish-v2.md`).
-- 대본이 가리키는 자리를 지킨다: 3장·7장 그림은 오른쪽, 10장 확인 창 그림은 왼쪽.
+- 결과는 측정값 그대로 쓴다. 주 결과는 final-v1 fresh(키 `fresh.*`, stop 340 에피소드): 성공률은 지도 없는 LLM(S1)이 지도 쪽(S0, S0+L+R, S0+G)보다 높고, LLM 호출과 지연은 LLM을 부르지 않는 S0가 작다. 지도 쪽 위험 클릭 0은 정답 위험 버튼 도달 0과 같이 적는다(키 `fresh.*.nc_gold`). 승패 말(이긴다/진다)과 장마다 붙이는 구호형 제목은 쓰지 않는다(문체 규칙: `docs/polish-v2.md`).
+- 대본이 가리키는 자리를 지킨다: 3장 그림은 오른쪽, 10장 확인 창 그림은 왼쪽, 16장 고친 것 상자는 오른쪽.
 
 ## 슬라이드 순서
+
+2026-11-07 narrative-v2에서 다시 짰다(헤드라인 = final-v1 fresh, 하이브리드 서사, 조건부 주장). 결정과 이유는 `docs/decisions-log.md` feat/narrative-v2.
 
 | # | 제목 | 주 출처 |
 |---|---|---|
 | 1 | 표지 | - |
-| 2 | 문제 | - |
-| 3 | 아이디어 (지도는 미리, 클릭은 사람이) | demo-assets/w1 |
-| 4 | 한 장 요약 | eval §0, §12-14 |
-| 5 | 구성 | README, pipeline, demo §5 |
-| 6 | 스키마 axis-graph/1 | figures/before_after.png |
-| 7 | 빌더 v0.1 | builder-v01 §0, §3, §4 |
-| 8 | 파이프라인/게이트 | pipeline §1, §5, eval §13.1 |
-| 9 | 라벨러 + 검색 | labeler §3.2, §3.4, §3.5 |
-| 10 | 위젯/보안 | review-1 §0, §4, §9 |
-| 11 | RQ1 평가 설계 | eval §2-5, §11 |
-| 12 | RQ1 성공률 | eval §11.2 |
-| 13 | RQ1 실패 분석 | eval §7, §11.2 |
-| 14 | 비용/지연/결정성 | eval §12 |
-| 15 | 위험 표시 (한국어 UI) | eval §14, review-1 §3.1a |
-| 16 | RQ2 노이즈 | eval §13 |
-| 17 | RQ2 낡은 지도 | eval §13.1 |
-| 18 | 타당성 위협 | eval §8, §15, review-1 §3 |
-| 19 | 라이브 데모 계획 | demo §2 |
-| 20 | 12/12까지 | eval §15 |
+| 2 | 풀려는 문제 | - |
+| 3 | 동작 방식 | demo-assets/w1 |
+| 4 | 실험 요약 | eval §17-18 (final-v1), graph-accuracy §0 |
+| 5 | 시스템 구성 | README, pipeline, demo §5 |
+| 6 | 지도 스키마 axis-graph/1 | figures/before_after.png |
+| 7 | 빌더와 지도 완전성 | map-completeness §0, §7, builder-coverage §0 |
+| 8 | 지도 파이프라인과 낡은 지도 | pipeline §1, §5, eval §13.1, §16.2 |
+| 9 | 라벨 방법과 검색 정확도 | labeler §3, labeler-v1 §0 |
+| 10 | 위젯과 보안 | security, graph-select §1 |
+| 11 | RQ1 실험 설정 | eval §2-5, §17-18 |
+| 12 | RQ1 결과: 성공률 | eval §18 (final-v1), §17 (fresh-v2) |
+| 13 | 기대 결과별 성공률 | review-3 §0, §3.4 |
+| 14 | 목표 고르기에 그래프 쓰기 | graph-select §0, §2, graph-stage3 §2 |
+| 15 | 비용, 지연, 결정성 | eval §18, §12 |
+| 16 | 위험 버튼과 확인 | eval §14, §18, graph-select §1 |
+| 17 | RQ2 결과: 지도 품질 | eval §13, graph-accuracy §0 |
+| 18 | 타당성 위협 | review-3 §3, eval §8, §17.6 |
+| 19 | 라이브 데모 (3분) | demo §2 |
+| 20 | 12/12까지 남은 일 | review-3 §5 |

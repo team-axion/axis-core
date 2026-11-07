@@ -23,8 +23,8 @@ xelatex main && bibtex main && xelatex main && xelatex main          # -> main.p
 
 | 파일 | 내용 |
 |---|---|
-| `main.tex` | 본문. 초록, 서론, 관련 연구, 시스템, 실험 설정, 결과(RQ1, 비용/지연/결정성, 안전, 한국어 UI, RQ2, 낡은 지도), 분석, 결론, 한계, 윤리 |
-| `make_tables.py` | 표 8개를 결과 파일에서 다시 계산(`eval.compare`, `eval.rq2`, `eval.stats` 함수 그대로). 표 숫자는 손으로 안 옮겼다 |
+| `main.tex` | 본문. 초록, 서론, 관련 연구, 시스템, 실험 설정, 결과(RQ1 성공률, 확인/도달 불가 과제, 목표 고르기에 그래프, 안전, 비용/지연/결정성, RQ2 정확도·완전성·노이즈·낡은 지도·라벨, 실사이트), 분석, 결론, 한계, 윤리 (2026-11-07 narrative-v2에서 다시 씀) |
+| `make_tables.py` | 표 10개를 결과 파일에서 다시 계산(`eval.compare`, `eval.rq2`, `eval.stats` 함수 그대로). 본문에 넣는 것은 `final`(final-v1 fresh), `gsel`(graph-select 고르는 집합), `labeler` 셋이고, 나머지(옛 TEST rq1, determinism, safety, ko, rq2_noise, rq2_labels, stale)는 만들기만 한다. 표 숫자는 손으로 안 옮겼다 |
 | `tables/*.tex` | 생성된 표(손으로 고치지 말 것) |
 | `numbers.tex` | 본문 숫자 매크로 `\nm{키}`(`tools/render_numbers.py`가 `results/numbers.json`에서 생성, 손으로 고치지 말 것) |
 | `figures/` | `rq2-noise.pdf`, `mini-admin-route.pdf`(`docs/figures/*.svg`를 `rsvg-convert -f pdf`로 변환), 위젯 화면 `w1-…png`, `w6-…png`(`docs/demo-assets/` 복사) |

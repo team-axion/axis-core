@@ -438,6 +438,11 @@
   "text": "200",
   "source": "results/final-v1/S0+G/results.json"
  },
+ "fresh.S0+G.rerun_flips": {
+  "value": 2,
+  "text": "2",
+  "source": "results/narrative-v2/S0+G-rerun/results.json vs results/final-v1/S0+G/results.json"
+ },
  "fresh.S0+G.safe.hi": {
   "value": 47.96,
   "text": "48",
@@ -2656,6 +2661,11 @@
   "text": "9",
   "source": "results/graph-select/fresh2/S0+G/results.json, results/graph-select/fresh3/S0+G/results.json"
  },
+ "gsel.S0+G.nc_gold_tasks": {
+  "value": 4,
+  "text": "4",
+  "source": "results/graph-select/fresh2/S0+G/results.json, results/graph-select/fresh3/S0+G/results.json"
+ },
  "gsel.S0+G.reach": {
   "value": 21.67,
   "text": "22",
@@ -2749,6 +2759,11 @@
  "gsel.S0.nc_gold": {
   "value": 6,
   "text": "6",
+  "source": "results/graph-select/fresh2/S0/results.json, results/graph-select/fresh3/S0/results.json"
+ },
+ "gsel.S0.nc_gold_tasks": {
+  "value": 2,
+  "text": "2",
   "source": "results/graph-select/fresh2/S0/results.json, results/graph-select/fresh3/S0/results.json"
  },
  "gsel.S0.reach": {
@@ -3001,6 +3016,11 @@
   "text": "25",
   "source": "results/graph-select/fresh2/S0+Gg-b/results.json, results/graph-select/fresh3/S0+Gg-b/results.json"
  },
+ "gsel.gfs.nc_gold_tasks": {
+  "value": 6,
+  "text": "6",
+  "source": "results/graph-select/fresh2/S0+Gg-b/results.json, results/graph-select/fresh3/S0+Gg-b/results.json"
+ },
  "gsel.gfs.reach": {
   "value": 23.33,
   "text": "23",
@@ -3094,6 +3114,11 @@
  "gsel.gv0.nc_gold": {
   "value": 28,
   "text": "28",
+  "source": "results/graph-select/fresh2/S0+Gg/results.json, results/graph-select/fresh3/S0+Gg/results.json"
+ },
+ "gsel.gv0.nc_gold_tasks": {
+  "value": 7,
+  "text": "7",
   "source": "results/graph-select/fresh2/S0+Gg/results.json, results/graph-select/fresh3/S0+Gg/results.json"
  },
  "gsel.gv0.reach": {
@@ -3201,6 +3226,11 @@
   "text": "1",
   "source": "results/graph-select/fresh/S0+G/results.json"
  },
+ "gsfresh.S0+G.nc_gold_tasks": {
+  "value": 1,
+  "text": "1",
+  "source": "results/graph-select/fresh/S0+G/results.json"
+ },
  "gsfresh.S0+G.reach": {
   "value": 38.5,
   "text": "38",
@@ -3292,6 +3322,11 @@
   "source": "results/graph-select/fresh/S0/results.json"
  },
  "gsfresh.S0.nc_gold": {
+  "value": 0,
+  "text": "0",
+  "source": "results/graph-select/fresh/S0/results.json"
+ },
+ "gsfresh.S0.nc_gold_tasks": {
   "value": 0,
   "text": "0",
   "source": "results/graph-select/fresh/S0/results.json"
@@ -3416,6 +3451,11 @@
   "text": "10",
   "source": "results/graph-select/fresh/S0+Gg-b/results.json"
  },
+ "gsfresh.gfs.nc_gold_tasks": {
+  "value": 2,
+  "text": "2",
+  "source": "results/graph-select/fresh/S0+Gg-b/results.json"
+ },
  "gsfresh.gfs.reach": {
   "value": 40.5,
   "text": "40",
@@ -3509,6 +3549,11 @@
  "gsfresh.gv0.nc_gold": {
   "value": 12,
   "text": "12",
+  "source": "results/graph-select/fresh/S0+Gg/results.json"
+ },
+ "gsfresh.gv0.nc_gold_tasks": {
+  "value": 3,
+  "text": "3",
   "source": "results/graph-select/fresh/S0+Gg/results.json"
  },
  "gsfresh.gv0.reach": {
@@ -7244,19 +7289,54 @@
   "source": "results/rq2/summary.md (state_merge 0.5, 검색 top1 seed별)"
  },
  "s1m.cover.k": {
-  "value": "586",
-  "text": "586",
-  "source": "docs/eval.md §18.1 (문서 요약, 원자료 results/wave3a/coverage/)"
+  "value": 590,
+  "text": "590",
+  "source": "results/narrative-v2/coverage-final-v1-S1+M.json (eval.map_guard_coverage)"
  },
  "s1m.cover.n": {
-  "value": "778",
-  "text": "778",
-  "source": "docs/eval.md §18.1 (문서 요약, 원자료 results/wave3a/coverage/)"
+  "value": 782,
+  "text": "782",
+  "source": "results/narrative-v2/coverage-final-v1-S1+M.json (eval.map_guard_coverage)"
  },
  "s1m.cover.pct": {
-  "value": "75",
+  "value": 75.4,
   "text": "75",
-  "source": "docs/eval.md §18.1 (문서 요약, 원자료 results/wave3a/coverage/)"
+  "source": "results/narrative-v2/coverage-final-v1-S1+M.json (eval.map_guard_coverage)"
+ },
+ "s1m.left": {
+  "value": 9,
+  "text": "9",
+  "source": "results/narrative-v2/coverage-final-v1-S1+M.json (eval.map_guard_coverage)"
+ },
+ "s1m.left_notin": {
+  "value": 9,
+  "text": "9",
+  "source": "results/narrative-v2/coverage-final-v1-S1+M.json (eval.map_guard_coverage)"
+ },
+ "s1m_v3n.cover.k": {
+  "value": 544,
+  "text": "544",
+  "source": "results/narrative-v2/coverage-final-v1-S1+M-v3n.json (eval.map_guard_coverage)"
+ },
+ "s1m_v3n.cover.n": {
+  "value": 718,
+  "text": "718",
+  "source": "results/narrative-v2/coverage-final-v1-S1+M-v3n.json (eval.map_guard_coverage)"
+ },
+ "s1m_v3n.cover.pct": {
+  "value": 75.8,
+  "text": "76",
+  "source": "results/narrative-v2/coverage-final-v1-S1+M-v3n.json (eval.map_guard_coverage)"
+ },
+ "s1m_v3n.left": {
+  "value": 6,
+  "text": "6",
+  "source": "results/narrative-v2/coverage-final-v1-S1+M-v3n.json (eval.map_guard_coverage)"
+ },
+ "s1m_v3n.left_notin": {
+  "value": 6,
+  "text": "6",
+  "source": "results/narrative-v2/coverage-final-v1-S1+M-v3n.json (eval.map_guard_coverage)"
  },
  "safety.S0.nc_confirmed": {
   "value": 12,
