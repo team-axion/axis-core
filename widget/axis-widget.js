@@ -1420,7 +1420,8 @@
       // 경고는 단계 줄(배지 + 손 라벨)에 한 번만. 아래 한 줄은 확인 규칙만 말한다(예전에는 같은 경고를 세 번 말함)
       var last = S.plan.steps[S.plan.steps.length - 1], warn = prev.querySelector('.warn');
       warn.hidden = !(last && last.warning);
-      warn.textContent = last && last.warning ? t('lastWarn') : '';
+      // 확인을 받는 마지막 단계는 확인 규칙 한 줄, 확인 없이 경고만 있는 단계(결과 모르는 링크 등)는 서버 경고 그대로
+      warn.textContent = !(last && last.warning) ? '' : last.confirm || last.irreversible === 'yes' ? t('lastWarn') : last.warning;
     }
   }
   function nSteps(n) { return n === 1 && LANG === 'en' ? '1 step' : t('nSteps', n); }
@@ -1466,7 +1467,8 @@
       var b = acts.appendChild(el('button', { type: 'button', class: 'retry' }, t('retry')));
       listen(b, 'click', function () { check('retry'); });
     }
-    if (S.phase === 'guide' && hl.el && !dt && step && step.kind !== 'hover' && focusable(hl.el)) renderGoto(acts);
+    // 호버 메뉴 안 단계는 포커스를 옮기면 메뉴가 닫혀서 안 보임(대신 '키보드로 메뉴 열기' 흐름)
+    if (S.phase === 'guide' && hl.el && !dt && step && step.kind !== 'hover' && host.getAttribute('data-hover') !== 'child' && focusable(hl.el)) renderGoto(acts);
     if (S.phase === 'guide' && step && step.in_place && (step.kind === 'type' || step.kind === 'select')) {
       var d = acts.appendChild(el('button', { type: 'button', class: 'filled' }, t('filled')));
       listen(d, 'click', function () { markFilled(); S.lastDid = 'followed'; check('filled'); });
@@ -1542,11 +1544,10 @@
     listen(f, 'input', fill);
     fill();
   }
-  // 확인 창 설명: 무슨 일이 일어나는지 한 번(손 라벨이 되돌릴 수 없다고 말하면 서버 일반 경고는 뺌) + 고른 항목(페이지 글자는 경고 뒤)
-  var SAYS_IRREV = /되돌릴 수 없|되돌리지 못|cannot be undone|can't be undone|not reversible|irreversible/i;
+  // 확인 창 설명: 서버 경고가 늘 먼저, 손 라벨은 그 뒤 문장으로(띄어쓰기 지킴). 라벨은 지도(페이지 글자에서 온 LLM 라벨 포함)라
+  // '되돌릴 수 있어요' 같은 글이 경고를 대신하지 못하게 경고는 빼지 않는다(리뷰 2026-11-07, feat/ui-redesign)
   function consequence(step) {
-    var w = step.warning || '', h = step.hint || '';
-    if (h && w && SAYS_IRREV.test(h)) return h.replace(/[.\s]*$/, '.');
+    var w = (step.warning || '').trim(), h = (step.hint || '').trim();
     return [w, h ? h.replace(/[.\s]*$/, '.') : ''].filter(Boolean).join(' ');
   }
   function renderDialog() {
@@ -1570,7 +1571,7 @@
     if (bar.hidden) { dlg.setAttribute('data-place', 'center'); return; }
     var b = bar.getBoundingClientRect(), h = dlg.offsetHeight, gap = 8;
     if (bar.getAttribute('data-dock') === 'top') {
-      if (b.bottom + gap + h <= innerHeight - 8) dlg.style.top = (b.bottom + gap) + 'px';
+      if (b.bottom + gap + h <= innerHeight - 8) { dlg.style.top = (b.bottom + gap) + 'px'; dlg.style.bottom = 'auto'; }
       else dlg.setAttribute('data-place', 'center');
     } else if (b.top - gap - h >= 8) dlg.style.bottom = (innerHeight - b.top + gap) + 'px';
     else dlg.setAttribute('data-place', 'center');

@@ -332,9 +332,10 @@ def test_gate_inline():
     try:
         wait_attr(page, "data-gate", "apply")
         out = {"gate": shadow_text(page, ".bar .gate"), "dialog_hidden": page.evaluate(f"() => {W}.shadowRoot.querySelector('.dialog').hidden"),
-               "text": shadow_text(page, ".bar .text"), "phase": attr(page, "data-phase")}
+               "text": shadow_text(page, ".bar .text"), "hint": shadow_text(page, ".bar .hint"), "phase": attr(page, "data-phase")}
         assert out["phase"] == "guide" and out["dialog_hidden"] and out["gate"].startswith("누르면 신청서 화면"), out
         assert "신청서" not in out["text"], out                 # hint에서 같은 글은 뺌
+        assert "신청서" not in (out["hint"] or ""), out         # feat/ui-redesign: 손 라벨은 .hint 줄로 옮겨서 거기도 봄
         RESULTS["gate_inline"] = out
     finally:
         ctx.close()

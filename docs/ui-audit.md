@@ -110,7 +110,7 @@
 | 131 | en doneState | You have arrived! | 느낌표 |
 | 118 | en expired | Please ask again. | please |
 
-서버 단계 문구(`axis/serve/steps.py` L22-47, L149-163)는 "'Orders' 링크를 누르세요"처럼 짧은 지시문이라 그대로 둔다. 다만 `WARN_IRREVERSIBLE`과 손 라벨 hint가 확인 창에서 이어 붙는 중복은 위젯 쪽에서 하나만 보이게 고친다(§ui-redesign 확인 창).
+서버 단계 문구(`axis/serve/steps.py` L22-47, L149-163)는 "'Orders' 링크를 누르세요"처럼 짧은 지시문이라 그대로 둔다. 다만 `WARN_IRREVERSIBLE`과 손 라벨 hint가 확인 창에서 이어 붙는 문장은 위젯 쪽에서 띄어쓰기와 순서(서버 경고 먼저)를 고친다(ui-redesign §3 확인 창).
 
 ## 4. 지켜야 하는 것 (리디자인 범위 밖)
 
