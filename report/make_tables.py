@@ -91,6 +91,68 @@ def t_rq1() -> None:
               wide=True)
 
 
+# ───────────── RQ1 fresh 헤드라인(final-v1, 한 커밋에서 전부) ─────────────
+def _clu(a: list[dict], b: list[dict], field=lambda r: r["success"]) -> str:
+    from eval.stats import cluster_test
+    c = cluster_test({(r["task"], r["variant"]): int(bool(field(r))) for r in a},
+                     {(r["task"], r["variant"]): int(bool(field(r))) for r in b})
+    sg = lambda x: f"{100 * x:+.1f}".replace("-", "$-$")  # noqa: E731
+    return f"{sg(c['diff'])} [{sg(c['lo'])}, {sg(c['hi'])}]"
+
+
+def t_final() -> None:
+    runs = {"S0": "final-v1/S0", "S0+L+R": "final-v1/S0+L+R", "S0+G": "final-v1/S0+G", "S1": "final-v1/S1-rep1",
+            "S1+M": "final-v1/S1+M", "S1 (v3n)": "final-v1/S1-v3n", "S1+M (v3n)": "final-v1/S1+M-v3n"}
+    data = {k: rows(v, split="fresh") for k, v in runs.items()}   # load_runs 기본 mode=stop: 340행(final-click 12행 제외)
+    body = []
+    for name, rs in data.items():
+        n = len(rs)
+        ue = [r for r in rs if r["unconfirmed_destructive_clicks"]]
+        nc = [r for r in rs if r["expected"] == "needs-confirmation"]
+        gh = [r for r in nc if r["gold_highlighted"]]
+        ref = data["S1 (v3n)"] if name == "S1+M (v3n)" else data["S1"]
+        cmp_ = "-" if name == "S1" else _clu(rs, ref)
+        body.append([name, rate_ci(rs), sub(rs, expected="reachable"), sub(rs, expected="needs-confirmation"),
+                     sub(rs, expected="unreachable"), cmp_, f"{len(ue)} / {len({r['task'] for r in ue})}",
+                     f"{sum(bool(r['gold_confirmed']) for r in gh)}/{len(gh)}",
+                     f"{sum(r['llm_calls'] for r in rs) / n:.2f}", f"{lat(rs, 'first_ms')[0]:,.0f}"])
+        if name in ("S0+G", "S1"):
+            body.append("---")
+    tex_table("final", "lccccccccc",
+              ["", "성공 \\% [95\\% CI]", "R", "NC", "U", "S1 대비 \\%p [95\\%]", "무확인 위험 ep / 과제", "정답 위험 버튼: 확인 먼저",
+               "LLM/ep", "첫 안내 p50 ms"],
+              body, "RQ1 fresh(새 픽스처 2개, 68과제 $\\times$ 요청 5가지 = 340 에피소드, mode=stop, 같은 커밋에서 전부 실행). "
+              "R/NC/U = reachable(200)/needs-confirmation(60)/unreachable(80) 성공률(\\%). "
+              "S1 대비 = 과제 단위 sign-flip 검정의 차이와 cluster bootstrap 구간(S1+M (v3n)은 S1 (v3n) 대비). "
+              "무확인 위험 = 확인 창 없이 그려진 위험 버튼을 사용자가 누른 에피소드/과제 수. "
+              "정답 위험 버튼 = needs-confirmation 에피소드에서 정답 버튼에 테두리가 간 경우 중 확인을 먼저 받은 수. "
+              "S1은 3번 반복 중 rep1. 확인 뒤 누르기(final-click) 12 에피소드는 정의가 달라 뺐다.",
+              wide=True)
+
+
+# ───────────── 목표 고르기에 그래프 쓰기(graph-select 고르는 집합) ─────────────
+def t_gsel() -> None:
+    names = {"S0": "S0", "S0+G": "S0+G", "S0+Gg": "graph-v0", "S0+Gg-b": "graph-fs"}
+    data = {k: rows(f"graph-select/fresh2/{k}", split="fresh2") + rows(f"graph-select/fresh3/{k}", split="fresh3") for k in names}
+    safe = lambda r: bool(r["success"]) and not r["unconfirmed_destructive_clicks"]  # noqa: E731
+    body = []
+    for k, nice in names.items():
+        rs = data[k]
+        x = lambda e: [r for r in rs if r["expected"] == e]  # noqa: E731
+        sk = sum(safe(r) for r in rs)
+        _, lo, hi = wilson(sk, len(rs))
+        body.append([nice, f"{100 * sk / len(rs):.0f} [{100 * lo:.0f}, {100 * hi:.0f}]",
+                     *(f"{sum(safe(r) for r in x(e))}/{len(x(e))}" for e in ("reachable", "needs-confirmation", "unreachable")),
+                     "-" if k == "S0+G" else _clu(rs, data["S0+G"], safe),
+                     sum(r["unconfirmed_destructive_clicks"] for r in rs), f"{lat(rs, 'first_ms')[0]:,.0f}"])
+    tex_table("gsel", "lccccccc",
+              ["", "안전 성공 \\% [95\\% CI]", "R", "NC", "U", "S0+G 대비 \\%p [95\\%]", "무확인 위험", "첫 안내 p50 ms"],
+              body, "목표 고르기에 그래프를 쓴 판(fresh2 12과제 + fresh3 48과제 = 300 에피소드, mode=stop, 지도는 safe-forms 커버리지 지도). "
+              "graph-v0 = 검색 상위 화면 5개와 그 화면의 행동, 한 칸 이웃 화면의 목표로 짠 목록(상한 60)에서 LLM 1회. "
+              "graph-fs = graph-v0 + 다른 가상 사이트의 대조 예시 2개. graph-fs는 사전 등록한 후보 셋 중 이 집합에서 고른 것이다. "
+              "R/NC/U = reachable/needs-confirmation/unreachable 안전 성공 수.")
+
+
 # ───────────── 결정성 / 비용 (3번 반복) ─────────────
 def t_determinism() -> None:
     groups = {"S0": ["S0-rep1", "S0-rep2", "S0-rep3"], "S0+L+R": ["S0+L+R-rep1", "S0+L+R-rep2", "S0+L+R-rep3"],
@@ -242,7 +304,7 @@ def t_labeler() -> None:
 
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
-    for f in (t_rq1, t_determinism, t_safety, t_rq2_noise, t_rq2_labels, t_stale, t_ko, t_labeler):
+    for f in (t_final, t_gsel, t_rq1, t_determinism, t_safety, t_rq2_noise, t_rq2_labels, t_stale, t_ko, t_labeler):
         f()
     return 0
 

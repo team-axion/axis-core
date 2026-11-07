@@ -63,7 +63,7 @@ python -m eval.completeness2_runs build|score && python -m tests.test_builder_wo
 
 ## 상태 (2026-10-29, 헤드라인은 2026-11-06)
 <!-- numbers:readme-status (tools/render_numbers.py가 tools/numbers_blocks/readme-status.md로 채움, 블록 안은 손으로 고치지 말 것) -->
-- 지금 헤드라인(2026-11-06, `results/numbers.json`에서 생성): fresh held-out 새 과제 68개(340 에피소드/시스템, 결과 전 고정 d5e460e) S0 22% [18, 27], S0+L+R 34% [29, 39], S1 61% [56, 66], 확인 없는 위험 클릭 0 / 0 / 15-16, 첫 안내 p50 231 / 544 / 1,136 ms(S1은 3번 반복의 중앙값). 실사이트 4곳 59과제 오프라인 재생 204 에피소드: S0+L+R 43% vs S1 47%(p = 0.33). `docs/eval.md` §17, `docs/realsite.md` §0
+- 지금 헤드라인(2026-11-06, `results/numbers.json`에서 생성): fresh held-out 새 과제 68개(340 에피소드/시스템, 결과 전 고정 d5e460e) S0 24% [20, 29], S0+L+R 36% [32, 42], S1 62% [56, 67], 확인 없는 위험 클릭 0 / 0 / 15, 첫 안내 p50 337 / 534 / 942 ms(S1은 3번 반복의 중앙값). 실사이트 4곳 59과제 오프라인 재생 204 에피소드: S0+L+R 43% vs S1 47%(p = 0.33). `docs/eval.md` §17, `docs/realsite.md` §0
 <!-- /numbers -->
 - 있음: 스키마, 예제 지도, 관측기(CDP 대비 요소 재현율 99.7%, 정밀도 100%, 50페이지 측정), 안정성 헬퍼
 - 있음(v0): 빌더 `axis/build` — 로컬 픽스처 3개에서 검증 오류 0, 위험/POST 엔드포인트 hit 0, 같은 픽스처 재빌드 state/action ID Jaccard 1.0, replay 30/30. 실사이트는 sauce-demo 스모크 1회(depth 1, 상태 8, 검증 오류 0, 문서 로드 37)뿐(`docs/builder.md` §7-10에 스키마 구멍, 한계, 정할 것)

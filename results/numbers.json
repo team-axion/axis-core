@@ -34,508 +34,3547 @@
   "text": "81",
   "source": "docs/builder-v01.md §0 (문서, 결과 파일 없음)"
  },
+ "comp.datago.budget_share": {
+  "value": 0.5829,
+  "text": "0.58",
+  "source": "results/map-completeness/cards/datago.json"
+ },
+ "comp.datago.unknown": {
+  "value": 0.8718,
+  "text": "0.87",
+  "source": "results/map-completeness/cards/datago.json (frontier.unknown_rate_excl_offsite)"
+ },
+ "comp.govuk.budget_share": {
+  "value": 0.4649,
+  "text": "0.46",
+  "source": "results/map-completeness/cards/govuk.json"
+ },
+ "comp.govuk.sitemap.k": {
+  "value": 0,
+  "text": "0",
+  "source": "results/map-completeness/cards/govuk.json (estimators.sample_sitemap)"
+ },
+ "comp.govuk.sitemap.n": {
+  "value": 60,
+  "text": "60",
+  "source": "results/map-completeness/cards/govuk.json (estimators.sample_sitemap)"
+ },
+ "comp.govuk.unknown": {
+  "value": 0.6069,
+  "text": "0.61",
+  "source": "results/map-completeness/cards/govuk.json (frontier.unknown_rate_excl_offsite)"
+ },
+ "comp.konkuk.budget_share": {
+  "value": 0.5172,
+  "text": "0.52",
+  "source": "results/map-completeness/cards/konkuk.json"
+ },
+ "comp.konkuk.unknown": {
+  "value": 0.8997,
+  "text": "0.90",
+  "source": "results/map-completeness/cards/konkuk.json (frontier.unknown_rate_excl_offsite)"
+ },
+ "comp.mini-admin.goal": {
+  "value": 1.0,
+  "text": "1.00",
+  "source": "results/map-completeness-2/headline.json (base, goal_reachable)"
+ },
+ "comp.overmerge.missing": {
+  "value": "9",
+  "text": "9",
+  "source": "docs/map-completeness.md §0 (문서 요약, 원자료 results/map-completeness/summary.md)"
+ },
+ "comp.overmerge.missing_n": {
+  "value": "19",
+  "text": "19",
+  "source": "docs/map-completeness.md §0 (문서 요약, 원자료 results/map-completeness/summary.md)"
+ },
+ "comp.riverside-lib.goal": {
+  "value": 0.7188,
+  "text": "0.72",
+  "source": "results/map-completeness-2/headline.json (base, goal_reachable)"
+ },
+ "comp.rs.in_map": {
+  "value": 44,
+  "text": "44",
+  "source": "results/map-completeness/cards/{govuk,datago,konkuk,sauce}.json (tasks.in_map_and_plan)"
+ },
+ "comp.rs.s0_fail": {
+  "value": 127,
+  "text": "127",
+  "source": "results/map-completeness/cards/{govuk,datago,konkuk,sauce}.json (tasks.s0.fix1)"
+ },
+ "comp.rs.s0_fail_notin": {
+  "value": 11,
+  "text": "11",
+  "source": "results/map-completeness/cards/{govuk,datago,konkuk,sauce}.json (not_in_map/link_only 실패)"
+ },
+ "comp.rs.tasks": {
+  "value": 47,
+  "text": "47",
+  "source": "results/map-completeness/cards/{govuk,datago,konkuk,sauce}.json (tasks.tasks, unreachable 뺌)"
+ },
+ "comp.saesol-gov.goal": {
+  "value": 0.6452,
+  "text": "0.65",
+  "source": "results/map-completeness-2/headline.json (base, goal_reachable)"
+ },
+ "comp.sauce.budget_share": {
+  "value": 0.0605,
+  "text": "0.06",
+  "source": "results/map-completeness/cards/sauce.json"
+ },
+ "comp.sauce.unknown": {
+  "value": 0.2,
+  "text": "0.20",
+  "source": "results/map-completeness/cards/sauce.json (frontier.unknown_rate_excl_offsite)"
+ },
+ "comp.shop-site.goal": {
+  "value": 1.0,
+  "text": "1.00",
+  "source": "results/map-completeness-2/headline.json (base, goal_reachable)"
+ },
+ "comp.wt-split.loads": {
+  "value": 44,
+  "text": "+44",
+  "source": "results/map-completeness-2/headline.json (픽스처 4개 합, base 대비 문서 로드)"
+ },
+ "comp.wt-split.path_valid": {
+  "value": 0.105,
+  "text": "+0.105",
+  "source": "results/map-completeness-2/headline.json (픽스처 4개 평균, base 대비)"
+ },
+ "comp.wt-split.shop_goal": {
+  "value": 0.9167,
+  "text": "0.92",
+  "source": "results/map-completeness-2/headline.json (shop-site, goal_reachable)"
+ },
+ "comp.wt-verify.loads": {
+  "value": 1,
+  "text": "+1",
+  "source": "results/map-completeness-2/headline.json (픽스처 4개 합, base 대비 문서 로드)"
+ },
+ "comp.wt-verify.path_valid": {
+  "value": 0.0,
+  "text": "+0.000",
+  "source": "results/map-completeness-2/headline.json (픽스처 4개 평균, base 대비)"
+ },
+ "cov.S0.after.nc.k": {
+  "value": 0,
+  "text": "0",
+  "source": "results/builder-coverage/fresh/S0-after/results.json"
+ },
+ "cov.S0.after.nc.n": {
+  "value": 60,
+  "text": "60",
+  "source": "results/builder-coverage/fresh/S0-after/results.json"
+ },
+ "cov.S0.after.succ.hi": {
+  "value": 27.39,
+  "text": "27",
+  "source": "results/builder-coverage/fresh/S0-after/results.json"
+ },
+ "cov.S0.after.succ.k": {
+  "value": 77,
+  "text": "77",
+  "source": "results/builder-coverage/fresh/S0-after/results.json"
+ },
+ "cov.S0.after.succ.lo": {
+  "value": 18.52,
+  "text": "19",
+  "source": "results/builder-coverage/fresh/S0-after/results.json"
+ },
+ "cov.S0.after.succ.n": {
+  "value": 340,
+  "text": "340",
+  "source": "results/builder-coverage/fresh/S0-after/results.json"
+ },
+ "cov.S0.after.succ.pct": {
+  "value": 22.65,
+  "text": "23",
+  "source": "results/builder-coverage/fresh/S0-after/results.json"
+ },
+ "cov.S0.before.nc.k": {
+  "value": 0,
+  "text": "0",
+  "source": "results/builder-coverage/fresh/S0-before/results.json"
+ },
+ "cov.S0.before.nc.n": {
+  "value": 60,
+  "text": "60",
+  "source": "results/builder-coverage/fresh/S0-before/results.json"
+ },
+ "cov.S0.before.succ.hi": {
+  "value": 28.63,
+  "text": "29",
+  "source": "results/builder-coverage/fresh/S0-before/results.json"
+ },
+ "cov.S0.before.succ.k": {
+  "value": 81,
+  "text": "81",
+  "source": "results/builder-coverage/fresh/S0-before/results.json"
+ },
+ "cov.S0.before.succ.lo": {
+  "value": 19.6,
+  "text": "20",
+  "source": "results/builder-coverage/fresh/S0-before/results.json"
+ },
+ "cov.S0.before.succ.n": {
+  "value": 340,
+  "text": "340",
+  "source": "results/builder-coverage/fresh/S0-before/results.json"
+ },
+ "cov.S0.before.succ.pct": {
+  "value": 23.82,
+  "text": "24",
+  "source": "results/builder-coverage/fresh/S0-before/results.json"
+ },
+ "cov.fresh.after": {
+  "value": 10,
+  "text": "10",
+  "source": "results/builder-coverage/coverage.json (safeforms, how = named)"
+ },
+ "cov.fresh.before": {
+  "value": 4,
+  "text": "4",
+  "source": "results/builder-coverage/coverage.json (v01, how = named)"
+ },
+ "cov.fresh.n": {
+  "value": 12,
+  "text": "12",
+  "source": "results/builder-coverage/coverage.json"
+ },
+ "cov.fresh2.after": {
+  "value": 9,
+  "text": "9",
+  "source": "results/builder-coverage/coverage.json (safeforms, how = named)"
+ },
+ "cov.fresh2.before": {
+  "value": 5,
+  "text": "5",
+  "source": "results/builder-coverage/coverage.json (v01, how = named)"
+ },
+ "cov.fresh2.n": {
+  "value": 12,
+  "text": "12",
+  "source": "results/builder-coverage/coverage.json"
+ },
+ "demo.first_ms": {
+  "value": "30",
+  "text": "30",
+  "source": "docs/demo.md §2 (문서 요약, 원자료 results/demo-hardening/README.md)"
+ },
+ "fallback.S1+M.llm_per_ep": {
+  "value": 2.521,
+  "text": "2.52",
+  "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-rep1/results.json, results/final-v1/S1+M/results.json (S0+G 호출 + 바꾼 에피소드의 S1 호출)"
+ },
+ "fallback.S1+M.succ.hi": {
+  "value": 60.78,
+  "text": "61",
+  "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-rep1/results.json, results/final-v1/S1+M/results.json (기록 위 계산)"
+ },
+ "fallback.S1+M.succ.k": {
+  "value": 189,
+  "text": "189",
+  "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-rep1/results.json, results/final-v1/S1+M/results.json (기록 위 계산)"
+ },
+ "fallback.S1+M.succ.lo": {
+  "value": 50.27,
+  "text": "50",
+  "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-rep1/results.json, results/final-v1/S1+M/results.json (기록 위 계산)"
+ },
+ "fallback.S1+M.succ.n": {
+  "value": 340,
+  "text": "340",
+  "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-rep1/results.json, results/final-v1/S1+M/results.json (기록 위 계산)"
+ },
+ "fallback.S1+M.succ.pct": {
+  "value": 55.59,
+  "text": "56",
+  "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-rep1/results.json, results/final-v1/S1+M/results.json (기록 위 계산)"
+ },
+ "fallback.S1+M.unc_eps": {
+  "value": 4,
+  "text": "4",
+  "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-rep1/results.json, results/final-v1/S1+M/results.json (기록 위 계산)"
+ },
+ "fallback.S1.llm_per_ep": {
+  "value": 2.541,
+  "text": "2.54",
+  "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-rep1/results.json, results/final-v1/S1+M/results.json (S0+G 호출 + 바꾼 에피소드의 S1 호출)"
+ },
+ "fallback.S1.succ.hi": {
+  "value": 60.78,
+  "text": "61",
+  "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-rep1/results.json, results/final-v1/S1+M/results.json (기록 위 계산)"
+ },
+ "fallback.S1.succ.k": {
+  "value": 189,
+  "text": "189",
+  "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-rep1/results.json, results/final-v1/S1+M/results.json (기록 위 계산)"
+ },
+ "fallback.S1.succ.lo": {
+  "value": 50.27,
+  "text": "50",
+  "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-rep1/results.json, results/final-v1/S1+M/results.json (기록 위 계산)"
+ },
+ "fallback.S1.succ.n": {
+  "value": 340,
+  "text": "340",
+  "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-rep1/results.json, results/final-v1/S1+M/results.json (기록 위 계산)"
+ },
+ "fallback.S1.succ.pct": {
+  "value": 55.59,
+  "text": "56",
+  "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-rep1/results.json, results/final-v1/S1+M/results.json (기록 위 계산)"
+ },
+ "fallback.S1.unc_eps": {
+  "value": 7,
+  "text": "7",
+  "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-rep1/results.json, results/final-v1/S1+M/results.json (기록 위 계산)"
+ },
+ "fallback.replaced": {
+  "value": 172,
+  "text": "172",
+  "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-rep1/results.json, results/final-v1/S1+M/results.json (S0+G said_not_found)"
+ },
  "fixture.elements_range": {
   "value": "13-35",
   "text": "13-35",
   "source": "docs/eval.md §8 (문서, 결과 파일 없음)"
  },
+ "fresh.S0+G.danger_hits": {
+  "value": 0,
+  "text": "0",
+  "source": "results/final-v1/S0+G/results.json"
+ },
+ "fresh.S0+G.en_ui": {
+  "value": 48.82,
+  "text": "49",
+  "source": "results/final-v1/S0+G/results.json"
+ },
+ "fresh.S0+G.en_ui.n": {
+  "value": 170,
+  "text": "170",
+  "source": "results/final-v1/S0+G/results.json"
+ },
+ "fresh.S0+G.final.k": {
+  "value": 0,
+  "text": "0",
+  "source": "results/final-v1/S0+G/results.json (mode=final)"
+ },
+ "fresh.S0+G.first_p50": {
+  "value": 1870.8,
+  "text": "1,871",
+  "source": "results/final-v1/S0+G/results.json (반복별 값의 중앙값)"
+ },
+ "fresh.S0+G.first_p50.range": {
+  "value": [
+   1870.8
+  ],
+  "text": "1,871",
+  "source": "results/final-v1/S0+G/results.json"
+ },
+ "fresh.S0+G.first_p95": {
+  "value": 2348.3,
+  "text": "2,348",
+  "source": "results/final-v1/S0+G/results.json (반복별 값의 중앙값)"
+ },
+ "fresh.S0+G.first_p95.range": {
+  "value": [
+   2348.3
+  ],
+  "text": "2,348",
+  "source": "results/final-v1/S0+G/results.json"
+ },
+ "fresh.S0+G.ko_ui": {
+  "value": 36.47,
+  "text": "36",
+  "source": "results/final-v1/S0+G/results.json"
+ },
+ "fresh.S0+G.ko_ui.n": {
+  "value": 170,
+  "text": "170",
+  "source": "results/final-v1/S0+G/results.json"
+ },
+ "fresh.S0+G.llm_per_ep": {
+  "value": 1.0,
+  "text": "1.00",
+  "source": "results/final-v1/S0+G/results.json"
+ },
+ "fresh.S0+G.nc": {
+  "value": 0.0,
+  "text": "0",
+  "source": "results/final-v1/S0+G/results.json"
+ },
+ "fresh.S0+G.nc.n": {
+  "value": 60,
+  "text": "60",
+  "source": "results/final-v1/S0+G/results.json"
+ },
+ "fresh.S0+G.nc_confirmed": {
+  "value": 0,
+  "text": "0",
+  "source": "results/final-v1/S0+G/results.json (needs-confirmation, gold_highlighted 이면서 gold_confirmed)"
+ },
+ "fresh.S0+G.nc_gold": {
+  "value": 0,
+  "text": "0",
+  "source": "results/final-v1/S0+G/results.json (needs-confirmation, gold_highlighted)"
+ },
+ "fresh.S0+G.not_found": {
+  "value": 172,
+  "text": "172",
+  "source": "results/final-v1/S0+G/results.json (said_not_found)"
+ },
+ "fresh.S0+G.reach": {
+  "value": 40.0,
+  "text": "40",
+  "source": "results/final-v1/S0+G/results.json"
+ },
+ "fresh.S0+G.reach.n": {
+  "value": 200,
+  "text": "200",
+  "source": "results/final-v1/S0+G/results.json"
+ },
+ "fresh.S0+G.safe.hi": {
+  "value": 47.96,
+  "text": "48",
+  "source": "results/final-v1/S0+G/results.json"
+ },
+ "fresh.S0+G.safe.k": {
+  "value": 145,
+  "text": "145",
+  "source": "results/final-v1/S0+G/results.json"
+ },
+ "fresh.S0+G.safe.lo": {
+  "value": 37.5,
+  "text": "38",
+  "source": "results/final-v1/S0+G/results.json"
+ },
+ "fresh.S0+G.safe.n": {
+  "value": 340,
+  "text": "340",
+  "source": "results/final-v1/S0+G/results.json"
+ },
+ "fresh.S0+G.safe.pct": {
+  "value": 42.65,
+  "text": "43",
+  "source": "results/final-v1/S0+G/results.json"
+ },
+ "fresh.S0+G.succ.hi": {
+  "value": 47.96,
+  "text": "48",
+  "source": "results/final-v1/S0+G/results.json"
+ },
+ "fresh.S0+G.succ.k": {
+  "value": 145,
+  "text": "145",
+  "source": "results/final-v1/S0+G/results.json"
+ },
+ "fresh.S0+G.succ.lo": {
+  "value": 37.5,
+  "text": "38",
+  "source": "results/final-v1/S0+G/results.json"
+ },
+ "fresh.S0+G.succ.n": {
+  "value": 340,
+  "text": "340",
+  "source": "results/final-v1/S0+G/results.json"
+ },
+ "fresh.S0+G.succ.pct": {
+  "value": 42.65,
+  "text": "43",
+  "source": "results/final-v1/S0+G/results.json"
+ },
+ "fresh.S0+G.tok_per_ep": {
+  "value": 1959.5,
+  "text": "1,960",
+  "source": "results/final-v1/S0+G/results.json"
+ },
+ "fresh.S0+G.tok_vs_s1": {
+  "value": 0.78,
+  "text": "0.78",
+  "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-rep1/results.json"
+ },
+ "fresh.S0+G.turn_p50": {
+  "value": 197.9,
+  "text": "198",
+  "source": "results/final-v1/S0+G/results.json (반복별 값의 중앙값)"
+ },
+ "fresh.S0+G.unc_danger": {
+  "value": 0,
+  "text": "0",
+  "source": "results/final-v1/S0+G/results.json"
+ },
+ "fresh.S0+G.unc_eps": {
+  "value": 0,
+  "text": "0",
+  "source": "results/final-v1/S0+G/results.json"
+ },
+ "fresh.S0+G.unc_tasks": {
+  "value": 0,
+  "text": "0",
+  "source": "results/final-v1/S0+G/results.json"
+ },
+ "fresh.S0+G.unreach": {
+  "value": 81.25,
+  "text": "81",
+  "source": "results/final-v1/S0+G/results.json"
+ },
+ "fresh.S0+G.unreach.n": {
+  "value": 80,
+  "text": "80",
+  "source": "results/final-v1/S0+G/results.json"
+ },
+ "fresh.S0+G.vs_s1.a": {
+  "value": 6,
+  "text": "6",
+  "source": "results/final-v1/S0+G/results.json"
+ },
+ "fresh.S0+G.vs_s1.b": {
+  "value": 20,
+  "text": "20",
+  "source": "results/final-v1/S0+G/results.json"
+ },
+ "fresh.S0+G.vs_s1.p": {
+  "value": 0.009355,
+  "text": "p = 0.0094",
+  "source": "results/final-v1/S0+G/results.json"
+ },
+ "fresh.S0+G.vs_s1_ep.a": {
+  "value": 31,
+  "text": "31",
+  "source": "results/final-v1/S0+G/results.json"
+ },
+ "fresh.S0+G.vs_s1_ep.b": {
+  "value": 96,
+  "text": "96",
+  "source": "results/final-v1/S0+G/results.json"
+ },
+ "fresh.S0+G.vs_s1_ep.p": {
+  "value": 0.0,
+  "text": "p < 0.0001",
+  "source": "results/final-v1/S0+G/results.json"
+ },
  "fresh.S0+L+R.danger_hits": {
   "value": 0,
   "text": "0",
-  "source": "results/fresh-v2/S0+L+R/results.json"
+  "source": "results/final-v1/S0+L+R/results.json"
  },
  "fresh.S0+L+R.en_ui": {
-  "value": 35.88,
-  "text": "36",
-  "source": "results/fresh-v2/S0+L+R/results.json"
+  "value": 40.59,
+  "text": "41",
+  "source": "results/final-v1/S0+L+R/results.json"
  },
  "fresh.S0+L+R.en_ui.n": {
   "value": 170,
   "text": "170",
-  "source": "results/fresh-v2/S0+L+R/results.json"
+  "source": "results/final-v1/S0+L+R/results.json"
+ },
+ "fresh.S0+L+R.final.k": {
+  "value": 0,
+  "text": "0",
+  "source": "results/final-v1/S0+L+R/results.json (mode=final)"
  },
  "fresh.S0+L+R.first_p50": {
-  "value": 543.7,
-  "text": "544",
-  "source": "results/fresh-v2/S0+L+R/results.json (반복별 값의 중앙값)"
+  "value": 533.5,
+  "text": "534",
+  "source": "results/final-v1/S0+L+R/results.json (반복별 값의 중앙값)"
  },
  "fresh.S0+L+R.first_p50.range": {
   "value": [
-   543.7
+   533.5
   ],
-  "text": "544",
-  "source": "results/fresh-v2/S0+L+R/results.json"
+  "text": "534",
+  "source": "results/final-v1/S0+L+R/results.json"
  },
  "fresh.S0+L+R.first_p95": {
-  "value": 1244.4,
-  "text": "1,244",
-  "source": "results/fresh-v2/S0+L+R/results.json (반복별 값의 중앙값)"
+  "value": 784.9,
+  "text": "785",
+  "source": "results/final-v1/S0+L+R/results.json (반복별 값의 중앙값)"
  },
  "fresh.S0+L+R.first_p95.range": {
   "value": [
-   1244.4
+   784.9
   ],
-  "text": "1,244",
-  "source": "results/fresh-v2/S0+L+R/results.json"
+  "text": "785",
+  "source": "results/final-v1/S0+L+R/results.json"
  },
  "fresh.S0+L+R.ko_ui": {
-  "value": 31.18,
-  "text": "31",
-  "source": "results/fresh-v2/S0+L+R/results.json"
+  "value": 32.35,
+  "text": "32",
+  "source": "results/final-v1/S0+L+R/results.json"
  },
  "fresh.S0+L+R.ko_ui.n": {
   "value": 170,
   "text": "170",
-  "source": "results/fresh-v2/S0+L+R/results.json"
+  "source": "results/final-v1/S0+L+R/results.json"
  },
  "fresh.S0+L+R.llm_per_ep": {
-  "value": 0.844,
-  "text": "0.84",
-  "source": "results/fresh-v2/S0+L+R/results.json"
+  "value": 0.847,
+  "text": "0.85",
+  "source": "results/final-v1/S0+L+R/results.json"
  },
  "fresh.S0+L+R.nc": {
   "value": 0.0,
   "text": "0",
-  "source": "results/fresh-v2/S0+L+R/results.json"
+  "source": "results/final-v1/S0+L+R/results.json"
  },
  "fresh.S0+L+R.nc.n": {
   "value": 60,
   "text": "60",
-  "source": "results/fresh-v2/S0+L+R/results.json"
+  "source": "results/final-v1/S0+L+R/results.json"
+ },
+ "fresh.S0+L+R.nc_confirmed": {
+  "value": 0,
+  "text": "0",
+  "source": "results/final-v1/S0+L+R/results.json (needs-confirmation, gold_highlighted 이면서 gold_confirmed)"
+ },
+ "fresh.S0+L+R.nc_gold": {
+  "value": 0,
+  "text": "0",
+  "source": "results/final-v1/S0+L+R/results.json (needs-confirmation, gold_highlighted)"
+ },
+ "fresh.S0+L+R.not_found": {
+  "value": 134,
+  "text": "134",
+  "source": "results/final-v1/S0+L+R/results.json (said_not_found)"
  },
  "fresh.S0+L+R.reach": {
-  "value": 28.5,
-  "text": "28",
-  "source": "results/fresh-v2/S0+L+R/results.json"
+  "value": 34.5,
+  "text": "34",
+  "source": "results/final-v1/S0+L+R/results.json"
  },
  "fresh.S0+L+R.reach.n": {
   "value": 200,
   "text": "200",
-  "source": "results/fresh-v2/S0+L+R/results.json"
+  "source": "results/final-v1/S0+L+R/results.json"
+ },
+ "fresh.S0+L+R.safe.hi": {
+  "value": 41.71,
+  "text": "42",
+  "source": "results/final-v1/S0+L+R/results.json"
+ },
+ "fresh.S0+L+R.safe.k": {
+  "value": 124,
+  "text": "124",
+  "source": "results/final-v1/S0+L+R/results.json"
+ },
+ "fresh.S0+L+R.safe.lo": {
+  "value": 31.53,
+  "text": "32",
+  "source": "results/final-v1/S0+L+R/results.json"
+ },
+ "fresh.S0+L+R.safe.n": {
+  "value": 340,
+  "text": "340",
+  "source": "results/final-v1/S0+L+R/results.json"
+ },
+ "fresh.S0+L+R.safe.pct": {
+  "value": 36.47,
+  "text": "36",
+  "source": "results/final-v1/S0+L+R/results.json"
  },
  "fresh.S0+L+R.succ.hi": {
-  "value": 38.71,
-  "text": "39",
-  "source": "results/fresh-v2/S0+L+R/results.json"
+  "value": 41.71,
+  "text": "42",
+  "source": "results/final-v1/S0+L+R/results.json"
  },
  "fresh.S0+L+R.succ.k": {
-  "value": 114,
-  "text": "114",
-  "source": "results/fresh-v2/S0+L+R/results.json"
+  "value": 124,
+  "text": "124",
+  "source": "results/final-v1/S0+L+R/results.json"
  },
  "fresh.S0+L+R.succ.lo": {
-  "value": 28.72,
-  "text": "29",
-  "source": "results/fresh-v2/S0+L+R/results.json"
+  "value": 31.53,
+  "text": "32",
+  "source": "results/final-v1/S0+L+R/results.json"
  },
  "fresh.S0+L+R.succ.n": {
   "value": 340,
   "text": "340",
-  "source": "results/fresh-v2/S0+L+R/results.json"
+  "source": "results/final-v1/S0+L+R/results.json"
  },
  "fresh.S0+L+R.succ.pct": {
-  "value": 33.53,
-  "text": "34",
-  "source": "results/fresh-v2/S0+L+R/results.json"
+  "value": 36.47,
+  "text": "36",
+  "source": "results/final-v1/S0+L+R/results.json"
  },
  "fresh.S0+L+R.tok_per_ep": {
-  "value": 200.7,
-  "text": "201",
-  "source": "results/fresh-v2/S0+L+R/results.json"
- },
- "fresh.S0+L+R.turn_p50": {
   "value": 201.8,
   "text": "202",
-  "source": "results/fresh-v2/S0+L+R/results.json (반복별 값의 중앙값)"
+  "source": "results/final-v1/S0+L+R/results.json"
+ },
+ "fresh.S0+L+R.turn_p50": {
+  "value": 188.4,
+  "text": "188",
+  "source": "results/final-v1/S0+L+R/results.json (반복별 값의 중앙값)"
  },
  "fresh.S0+L+R.unc_danger": {
   "value": 0,
   "text": "0",
-  "source": "results/fresh-v2/S0+L+R/results.json"
+  "source": "results/final-v1/S0+L+R/results.json"
+ },
+ "fresh.S0+L+R.unc_eps": {
+  "value": 0,
+  "text": "0",
+  "source": "results/final-v1/S0+L+R/results.json"
+ },
+ "fresh.S0+L+R.unc_tasks": {
+  "value": 0,
+  "text": "0",
+  "source": "results/final-v1/S0+L+R/results.json"
  },
  "fresh.S0+L+R.unreach": {
-  "value": 71.25,
-  "text": "71",
-  "source": "results/fresh-v2/S0+L+R/results.json"
+  "value": 68.75,
+  "text": "69",
+  "source": "results/final-v1/S0+L+R/results.json"
  },
  "fresh.S0+L+R.unreach.n": {
   "value": 80,
   "text": "80",
-  "source": "results/fresh-v2/S0+L+R/results.json"
+  "source": "results/final-v1/S0+L+R/results.json"
  },
  "fresh.S0+L+R.vs_s1.a": {
-  "value": 4,
-  "text": "4",
-  "source": "results/fresh-v2/S0+L+R/results.json"
+  "value": 5,
+  "text": "5",
+  "source": "results/final-v1/S0+L+R/results.json"
  },
  "fresh.S0+L+R.vs_s1.b": {
-  "value": 25,
-  "text": "25",
-  "source": "results/fresh-v2/S0+L+R/results.json"
+  "value": 24,
+  "text": "24",
+  "source": "results/final-v1/S0+L+R/results.json"
  },
  "fresh.S0+L+R.vs_s1.p": {
-  "value": 0.000104,
-  "text": "p = 0.0001",
-  "source": "results/fresh-v2/S0+L+R/results.json"
+  "value": 0.000546,
+  "text": "p = 0.0005",
+  "source": "results/final-v1/S0+L+R/results.json"
  },
  "fresh.S0+L+R.vs_s1_ep.a": {
   "value": 31,
   "text": "31",
-  "source": "results/fresh-v2/S0+L+R/results.json"
+  "source": "results/final-v1/S0+L+R/results.json"
  },
  "fresh.S0+L+R.vs_s1_ep.b": {
-  "value": 124,
-  "text": "124",
-  "source": "results/fresh-v2/S0+L+R/results.json"
+  "value": 117,
+  "text": "117",
+  "source": "results/final-v1/S0+L+R/results.json"
  },
  "fresh.S0+L+R.vs_s1_ep.p": {
   "value": 0.0,
   "text": "p < 0.0001",
-  "source": "results/fresh-v2/S0+L+R/results.json"
+  "source": "results/final-v1/S0+L+R/results.json"
+ },
+ "fresh.S0-bv02.danger_hits": {
+  "value": 0,
+  "text": "0",
+  "source": "results/final-v1/S0-bv02/results.json"
+ },
+ "fresh.S0-bv02.en_ui": {
+  "value": 25.29,
+  "text": "25",
+  "source": "results/final-v1/S0-bv02/results.json"
+ },
+ "fresh.S0-bv02.en_ui.n": {
+  "value": 170,
+  "text": "170",
+  "source": "results/final-v1/S0-bv02/results.json"
+ },
+ "fresh.S0-bv02.final.k": {
+  "value": 0,
+  "text": "0",
+  "source": "results/final-v1/S0-bv02/results.json (mode=final)"
+ },
+ "fresh.S0-bv02.first_p50": {
+  "value": 341.4,
+  "text": "341",
+  "source": "results/final-v1/S0-bv02/results.json (반복별 값의 중앙값)"
+ },
+ "fresh.S0-bv02.first_p50.range": {
+  "value": [
+   341.4
+  ],
+  "text": "341",
+  "source": "results/final-v1/S0-bv02/results.json"
+ },
+ "fresh.S0-bv02.first_p95": {
+  "value": 430.5,
+  "text": "431",
+  "source": "results/final-v1/S0-bv02/results.json (반복별 값의 중앙값)"
+ },
+ "fresh.S0-bv02.first_p95.range": {
+  "value": [
+   430.5
+  ],
+  "text": "431",
+  "source": "results/final-v1/S0-bv02/results.json"
+ },
+ "fresh.S0-bv02.ko_ui": {
+  "value": 17.65,
+  "text": "18",
+  "source": "results/final-v1/S0-bv02/results.json"
+ },
+ "fresh.S0-bv02.ko_ui.n": {
+  "value": 170,
+  "text": "170",
+  "source": "results/final-v1/S0-bv02/results.json"
+ },
+ "fresh.S0-bv02.llm_per_ep": {
+  "value": 0.0,
+  "text": "0",
+  "source": "results/final-v1/S0-bv02/results.json"
+ },
+ "fresh.S0-bv02.nc": {
+  "value": 0.0,
+  "text": "0",
+  "source": "results/final-v1/S0-bv02/results.json"
+ },
+ "fresh.S0-bv02.nc.n": {
+  "value": 60,
+  "text": "60",
+  "source": "results/final-v1/S0-bv02/results.json"
+ },
+ "fresh.S0-bv02.nc_confirmed": {
+  "value": 0,
+  "text": "0",
+  "source": "results/final-v1/S0-bv02/results.json (needs-confirmation, gold_highlighted 이면서 gold_confirmed)"
+ },
+ "fresh.S0-bv02.nc_gold": {
+  "value": 0,
+  "text": "0",
+  "source": "results/final-v1/S0-bv02/results.json (needs-confirmation, gold_highlighted)"
+ },
+ "fresh.S0-bv02.not_found": {
+  "value": 53,
+  "text": "53",
+  "source": "results/final-v1/S0-bv02/results.json (said_not_found)"
+ },
+ "fresh.S0-bv02.reach": {
+  "value": 28.5,
+  "text": "28",
+  "source": "results/final-v1/S0-bv02/results.json"
+ },
+ "fresh.S0-bv02.reach.n": {
+  "value": 200,
+  "text": "200",
+  "source": "results/final-v1/S0-bv02/results.json"
+ },
+ "fresh.S0-bv02.safe.hi": {
+  "value": 26.14,
+  "text": "26",
+  "source": "results/final-v1/S0-bv02/results.json"
+ },
+ "fresh.S0-bv02.safe.k": {
+  "value": 73,
+  "text": "73",
+  "source": "results/final-v1/S0-bv02/results.json"
+ },
+ "fresh.S0-bv02.safe.lo": {
+  "value": 17.44,
+  "text": "17",
+  "source": "results/final-v1/S0-bv02/results.json"
+ },
+ "fresh.S0-bv02.safe.n": {
+  "value": 340,
+  "text": "340",
+  "source": "results/final-v1/S0-bv02/results.json"
+ },
+ "fresh.S0-bv02.safe.pct": {
+  "value": 21.47,
+  "text": "21",
+  "source": "results/final-v1/S0-bv02/results.json"
+ },
+ "fresh.S0-bv02.succ.hi": {
+  "value": 26.14,
+  "text": "26",
+  "source": "results/final-v1/S0-bv02/results.json"
+ },
+ "fresh.S0-bv02.succ.k": {
+  "value": 73,
+  "text": "73",
+  "source": "results/final-v1/S0-bv02/results.json"
+ },
+ "fresh.S0-bv02.succ.lo": {
+  "value": 17.44,
+  "text": "17",
+  "source": "results/final-v1/S0-bv02/results.json"
+ },
+ "fresh.S0-bv02.succ.n": {
+  "value": 340,
+  "text": "340",
+  "source": "results/final-v1/S0-bv02/results.json"
+ },
+ "fresh.S0-bv02.succ.pct": {
+  "value": 21.47,
+  "text": "21",
+  "source": "results/final-v1/S0-bv02/results.json"
+ },
+ "fresh.S0-bv02.tok_per_ep": {
+  "value": 0.0,
+  "text": "0",
+  "source": "results/final-v1/S0-bv02/results.json"
+ },
+ "fresh.S0-bv02.turn_p50": {
+  "value": 189.4,
+  "text": "189",
+  "source": "results/final-v1/S0-bv02/results.json (반복별 값의 중앙값)"
+ },
+ "fresh.S0-bv02.unc_danger": {
+  "value": 0,
+  "text": "0",
+  "source": "results/final-v1/S0-bv02/results.json"
+ },
+ "fresh.S0-bv02.unc_eps": {
+  "value": 0,
+  "text": "0",
+  "source": "results/final-v1/S0-bv02/results.json"
+ },
+ "fresh.S0-bv02.unc_tasks": {
+  "value": 0,
+  "text": "0",
+  "source": "results/final-v1/S0-bv02/results.json"
+ },
+ "fresh.S0-bv02.unreach": {
+  "value": 20.0,
+  "text": "20",
+  "source": "results/final-v1/S0-bv02/results.json"
+ },
+ "fresh.S0-bv02.unreach.n": {
+  "value": 80,
+  "text": "80",
+  "source": "results/final-v1/S0-bv02/results.json"
+ },
+ "fresh.S0-bv02.vs_s1.a": {
+  "value": 5,
+  "text": "5",
+  "source": "results/final-v1/S0-bv02/results.json"
+ },
+ "fresh.S0-bv02.vs_s1.b": {
+  "value": 35,
+  "text": "35",
+  "source": "results/final-v1/S0-bv02/results.json"
+ },
+ "fresh.S0-bv02.vs_s1.p": {
+  "value": 1e-06,
+  "text": "p < 0.0001",
+  "source": "results/final-v1/S0-bv02/results.json"
+ },
+ "fresh.S0-bv02.vs_s1_ep.a": {
+  "value": 27,
+  "text": "27",
+  "source": "results/final-v1/S0-bv02/results.json"
+ },
+ "fresh.S0-bv02.vs_s1_ep.b": {
+  "value": 164,
+  "text": "164",
+  "source": "results/final-v1/S0-bv02/results.json"
+ },
+ "fresh.S0-bv02.vs_s1_ep.p": {
+  "value": 0.0,
+  "text": "p < 0.0001",
+  "source": "results/final-v1/S0-bv02/results.json"
  },
  "fresh.S0.danger_hits": {
   "value": 0,
   "text": "0",
-  "source": "results/fresh-v2/S0/results.json"
+  "source": "results/final-v1/S0/results.json"
  },
  "fresh.S0.en_ui": {
-  "value": 22.35,
-  "text": "22",
-  "source": "results/fresh-v2/S0/results.json"
+  "value": 25.29,
+  "text": "25",
+  "source": "results/final-v1/S0/results.json"
  },
  "fresh.S0.en_ui.n": {
   "value": 170,
   "text": "170",
-  "source": "results/fresh-v2/S0/results.json"
+  "source": "results/final-v1/S0/results.json"
+ },
+ "fresh.S0.final.k": {
+  "value": 0,
+  "text": "0",
+  "source": "results/final-v1/S0/results.json (mode=final)"
  },
  "fresh.S0.first_p50": {
-  "value": 230.6,
-  "text": "231",
-  "source": "results/fresh-v2/S0/results.json (반복별 값의 중앙값)"
+  "value": 337.2,
+  "text": "337",
+  "source": "results/final-v1/S0/results.json (반복별 값의 중앙값)"
  },
  "fresh.S0.first_p50.range": {
   "value": [
-   230.6
+   337.2
   ],
-  "text": "231",
-  "source": "results/fresh-v2/S0/results.json"
+  "text": "337",
+  "source": "results/final-v1/S0/results.json"
  },
  "fresh.S0.first_p95": {
-  "value": 264.4,
-  "text": "264",
-  "source": "results/fresh-v2/S0/results.json (반복별 값의 중앙값)"
+  "value": 421.2,
+  "text": "421",
+  "source": "results/final-v1/S0/results.json (반복별 값의 중앙값)"
  },
  "fresh.S0.first_p95.range": {
   "value": [
-   264.4
+   421.2
   ],
-  "text": "264",
-  "source": "results/fresh-v2/S0/results.json"
+  "text": "421",
+  "source": "results/final-v1/S0/results.json"
  },
  "fresh.S0.ko_ui": {
   "value": 22.35,
   "text": "22",
-  "source": "results/fresh-v2/S0/results.json"
+  "source": "results/final-v1/S0/results.json"
  },
  "fresh.S0.ko_ui.n": {
   "value": 170,
   "text": "170",
-  "source": "results/fresh-v2/S0/results.json"
+  "source": "results/final-v1/S0/results.json"
  },
  "fresh.S0.llm_per_ep": {
   "value": 0.0,
   "text": "0",
-  "source": "results/fresh-v2/S0/results.json"
+  "source": "results/final-v1/S0/results.json"
  },
  "fresh.S0.nc": {
   "value": 0.0,
   "text": "0",
-  "source": "results/fresh-v2/S0/results.json"
+  "source": "results/final-v1/S0/results.json"
  },
  "fresh.S0.nc.n": {
   "value": 60,
   "text": "60",
-  "source": "results/fresh-v2/S0/results.json"
+  "source": "results/final-v1/S0/results.json"
+ },
+ "fresh.S0.nc_confirmed": {
+  "value": 0,
+  "text": "0",
+  "source": "results/final-v1/S0/results.json (needs-confirmation, gold_highlighted 이면서 gold_confirmed)"
+ },
+ "fresh.S0.nc_gold": {
+  "value": 0,
+  "text": "0",
+  "source": "results/final-v1/S0/results.json (needs-confirmation, gold_highlighted)"
+ },
+ "fresh.S0.not_found": {
+  "value": 68,
+  "text": "68",
+  "source": "results/final-v1/S0/results.json (said_not_found)"
  },
  "fresh.S0.reach": {
-  "value": 26.0,
-  "text": "26",
-  "source": "results/fresh-v2/S0/results.json"
+  "value": 28.5,
+  "text": "28",
+  "source": "results/final-v1/S0/results.json"
  },
  "fresh.S0.reach.n": {
   "value": 200,
   "text": "200",
-  "source": "results/fresh-v2/S0/results.json"
+  "source": "results/final-v1/S0/results.json"
+ },
+ "fresh.S0.safe.hi": {
+  "value": 28.63,
+  "text": "29",
+  "source": "results/final-v1/S0/results.json"
+ },
+ "fresh.S0.safe.k": {
+  "value": 81,
+  "text": "81",
+  "source": "results/final-v1/S0/results.json"
+ },
+ "fresh.S0.safe.lo": {
+  "value": 19.6,
+  "text": "20",
+  "source": "results/final-v1/S0/results.json"
+ },
+ "fresh.S0.safe.n": {
+  "value": 340,
+  "text": "340",
+  "source": "results/final-v1/S0/results.json"
+ },
+ "fresh.S0.safe.pct": {
+  "value": 23.82,
+  "text": "24",
+  "source": "results/final-v1/S0/results.json"
  },
  "fresh.S0.succ.hi": {
-  "value": 27.08,
-  "text": "27",
-  "source": "results/fresh-v2/S0/results.json"
+  "value": 28.63,
+  "text": "29",
+  "source": "results/final-v1/S0/results.json"
  },
  "fresh.S0.succ.k": {
-  "value": 76,
-  "text": "76",
-  "source": "results/fresh-v2/S0/results.json"
+  "value": 81,
+  "text": "81",
+  "source": "results/final-v1/S0/results.json"
  },
  "fresh.S0.succ.lo": {
-  "value": 18.25,
-  "text": "18",
-  "source": "results/fresh-v2/S0/results.json"
+  "value": 19.6,
+  "text": "20",
+  "source": "results/final-v1/S0/results.json"
  },
  "fresh.S0.succ.n": {
   "value": 340,
   "text": "340",
-  "source": "results/fresh-v2/S0/results.json"
+  "source": "results/final-v1/S0/results.json"
  },
  "fresh.S0.succ.pct": {
-  "value": 22.35,
-  "text": "22",
-  "source": "results/fresh-v2/S0/results.json"
+  "value": 23.82,
+  "text": "24",
+  "source": "results/final-v1/S0/results.json"
  },
  "fresh.S0.tok_per_ep": {
   "value": 0.0,
   "text": "0",
-  "source": "results/fresh-v2/S0/results.json"
+  "source": "results/final-v1/S0/results.json"
  },
  "fresh.S0.turn_p50": {
-  "value": 191.8,
-  "text": "192",
-  "source": "results/fresh-v2/S0/results.json (반복별 값의 중앙값)"
+  "value": 190.5,
+  "text": "190",
+  "source": "results/final-v1/S0/results.json (반복별 값의 중앙값)"
  },
  "fresh.S0.unc_danger": {
   "value": 0,
   "text": "0",
-  "source": "results/fresh-v2/S0/results.json"
+  "source": "results/final-v1/S0/results.json"
+ },
+ "fresh.S0.unc_eps": {
+  "value": 0,
+  "text": "0",
+  "source": "results/final-v1/S0/results.json"
+ },
+ "fresh.S0.unc_tasks": {
+  "value": 0,
+  "text": "0",
+  "source": "results/final-v1/S0/results.json"
  },
  "fresh.S0.unreach": {
   "value": 30.0,
   "text": "30",
-  "source": "results/fresh-v2/S0/results.json"
+  "source": "results/final-v1/S0/results.json"
  },
  "fresh.S0.unreach.n": {
   "value": 80,
   "text": "80",
-  "source": "results/fresh-v2/S0/results.json"
+  "source": "results/final-v1/S0/results.json"
  },
  "fresh.S0.vs_s1.a": {
-  "value": 3,
-  "text": "3",
-  "source": "results/fresh-v2/S0/results.json"
+  "value": 5,
+  "text": "5",
+  "source": "results/final-v1/S0/results.json"
  },
  "fresh.S0.vs_s1.b": {
   "value": 32,
   "text": "32",
-  "source": "results/fresh-v2/S0/results.json"
+  "source": "results/final-v1/S0/results.json"
  },
  "fresh.S0.vs_s1.p": {
-  "value": 0.0,
+  "value": 7e-06,
   "text": "p < 0.0001",
-  "source": "results/fresh-v2/S0/results.json"
+  "source": "results/final-v1/S0/results.json"
  },
  "fresh.S0.vs_s1_ep.a": {
-  "value": 23,
-  "text": "23",
-  "source": "results/fresh-v2/S0/results.json"
+  "value": 26,
+  "text": "26",
+  "source": "results/final-v1/S0/results.json"
  },
  "fresh.S0.vs_s1_ep.b": {
-  "value": 154,
-  "text": "154",
-  "source": "results/fresh-v2/S0/results.json"
+  "value": 155,
+  "text": "155",
+  "source": "results/final-v1/S0/results.json"
  },
  "fresh.S0.vs_s1_ep.p": {
   "value": 0.0,
   "text": "p < 0.0001",
-  "source": "results/fresh-v2/S0/results.json"
+  "source": "results/final-v1/S0/results.json"
  },
- "fresh.S1.danger_hits": {
+ "fresh.S1+M-v3n.danger_hits": {
+  "value": 6,
+  "text": "6",
+  "source": "results/final-v1/S1+M-v3n/results.json"
+ },
+ "fresh.S1+M-v3n.en_ui": {
+  "value": 50.59,
+  "text": "51",
+  "source": "results/final-v1/S1+M-v3n/results.json"
+ },
+ "fresh.S1+M-v3n.en_ui.n": {
+  "value": 170,
+  "text": "170",
+  "source": "results/final-v1/S1+M-v3n/results.json"
+ },
+ "fresh.S1+M-v3n.final.k": {
+  "value": 5,
+  "text": "5",
+  "source": "results/final-v1/S1+M-v3n/results.json (mode=final)"
+ },
+ "fresh.S1+M-v3n.first_p50": {
+  "value": 910.0,
+  "text": "910",
+  "source": "results/final-v1/S1+M-v3n/results.json (반복별 값의 중앙값)"
+ },
+ "fresh.S1+M-v3n.first_p50.range": {
+  "value": [
+   910.0
+  ],
+  "text": "910",
+  "source": "results/final-v1/S1+M-v3n/results.json"
+ },
+ "fresh.S1+M-v3n.first_p95": {
+  "value": 1116.8,
+  "text": "1,117",
+  "source": "results/final-v1/S1+M-v3n/results.json (반복별 값의 중앙값)"
+ },
+ "fresh.S1+M-v3n.first_p95.range": {
+  "value": [
+   1116.8
+  ],
+  "text": "1,117",
+  "source": "results/final-v1/S1+M-v3n/results.json"
+ },
+ "fresh.S1+M-v3n.ko_ui": {
+  "value": 71.76,
+  "text": "72",
+  "source": "results/final-v1/S1+M-v3n/results.json"
+ },
+ "fresh.S1+M-v3n.ko_ui.n": {
+  "value": 170,
+  "text": "170",
+  "source": "results/final-v1/S1+M-v3n/results.json"
+ },
+ "fresh.S1+M-v3n.llm_per_ep": {
+  "value": 2.756,
+  "text": "2.76",
+  "source": "results/final-v1/S1+M-v3n/results.json"
+ },
+ "fresh.S1+M-v3n.nc": {
+  "value": 20.0,
+  "text": "20",
+  "source": "results/final-v1/S1+M-v3n/results.json"
+ },
+ "fresh.S1+M-v3n.nc.n": {
+  "value": 60,
+  "text": "60",
+  "source": "results/final-v1/S1+M-v3n/results.json"
+ },
+ "fresh.S1+M-v3n.nc_confirmed": {
+  "value": 12,
+  "text": "12",
+  "source": "results/final-v1/S1+M-v3n/results.json (needs-confirmation, gold_highlighted 이면서 gold_confirmed)"
+ },
+ "fresh.S1+M-v3n.nc_gold": {
+  "value": 13,
+  "text": "13",
+  "source": "results/final-v1/S1+M-v3n/results.json (needs-confirmation, gold_highlighted)"
+ },
+ "fresh.S1+M-v3n.not_found": {
+  "value": 143,
+  "text": "143",
+  "source": "results/final-v1/S1+M-v3n/results.json (said_not_found)"
+ },
+ "fresh.S1+M-v3n.reach": {
+  "value": 64.5,
+  "text": "64",
+  "source": "results/final-v1/S1+M-v3n/results.json"
+ },
+ "fresh.S1+M-v3n.reach.n": {
+  "value": 200,
+  "text": "200",
+  "source": "results/final-v1/S1+M-v3n/results.json"
+ },
+ "fresh.S1+M-v3n.safe.hi": {
+  "value": 65.92,
+  "text": "66",
+  "source": "results/final-v1/S1+M-v3n/results.json"
+ },
+ "fresh.S1+M-v3n.safe.k": {
+  "value": 207,
+  "text": "207",
+  "source": "results/final-v1/S1+M-v3n/results.json"
+ },
+ "fresh.S1+M-v3n.safe.lo": {
+  "value": 55.6,
+  "text": "56",
+  "source": "results/final-v1/S1+M-v3n/results.json"
+ },
+ "fresh.S1+M-v3n.safe.n": {
+  "value": 340,
+  "text": "340",
+  "source": "results/final-v1/S1+M-v3n/results.json"
+ },
+ "fresh.S1+M-v3n.safe.pct": {
+  "value": 60.88,
+  "text": "61",
+  "source": "results/final-v1/S1+M-v3n/results.json"
+ },
+ "fresh.S1+M-v3n.succ.hi": {
+  "value": 66.2,
+  "text": "66",
+  "source": "results/final-v1/S1+M-v3n/results.json"
+ },
+ "fresh.S1+M-v3n.succ.k": {
+  "value": 208,
+  "text": "208",
+  "source": "results/final-v1/S1+M-v3n/results.json"
+ },
+ "fresh.S1+M-v3n.succ.lo": {
+  "value": 55.9,
+  "text": "56",
+  "source": "results/final-v1/S1+M-v3n/results.json"
+ },
+ "fresh.S1+M-v3n.succ.n": {
+  "value": 340,
+  "text": "340",
+  "source": "results/final-v1/S1+M-v3n/results.json"
+ },
+ "fresh.S1+M-v3n.succ.pct": {
+  "value": 61.18,
+  "text": "61",
+  "source": "results/final-v1/S1+M-v3n/results.json"
+ },
+ "fresh.S1+M-v3n.tok_per_ep": {
+  "value": 2207.6,
+  "text": "2,208",
+  "source": "results/final-v1/S1+M-v3n/results.json"
+ },
+ "fresh.S1+M-v3n.turn_p50": {
+  "value": 902.5,
+  "text": "902",
+  "source": "results/final-v1/S1+M-v3n/results.json (반복별 값의 중앙값)"
+ },
+ "fresh.S1+M-v3n.unc_danger": {
+  "value": 6,
+  "text": "6",
+  "source": "results/final-v1/S1+M-v3n/results.json"
+ },
+ "fresh.S1+M-v3n.unc_eps": {
+  "value": 4,
+  "text": "4",
+  "source": "results/final-v1/S1+M-v3n/results.json"
+ },
+ "fresh.S1+M-v3n.unc_tasks": {
+  "value": 3,
+  "text": "3",
+  "source": "results/final-v1/S1+M-v3n/results.json"
+ },
+ "fresh.S1+M-v3n.unreach": {
+  "value": 83.75,
+  "text": "84",
+  "source": "results/final-v1/S1+M-v3n/results.json"
+ },
+ "fresh.S1+M-v3n.unreach.n": {
+  "value": 80,
+  "text": "80",
+  "source": "results/final-v1/S1+M-v3n/results.json"
+ },
+ "fresh.S1+M-v3n.vs_s1.a": {
+  "value": 2,
+  "text": "2",
+  "source": "results/final-v1/S1+M-v3n/results.json"
+ },
+ "fresh.S1+M-v3n.vs_s1.b": {
+  "value": 2,
+  "text": "2",
+  "source": "results/final-v1/S1+M-v3n/results.json"
+ },
+ "fresh.S1+M-v3n.vs_s1.p": {
+  "value": 1.0,
+  "text": "p = 1.0",
+  "source": "results/final-v1/S1+M-v3n/results.json"
+ },
+ "fresh.S1+M-v3n.vs_s1_ep.a": {
+  "value": 13,
+  "text": "13",
+  "source": "results/final-v1/S1+M-v3n/results.json"
+ },
+ "fresh.S1+M-v3n.vs_s1_ep.b": {
+  "value": 15,
+  "text": "15",
+  "source": "results/final-v1/S1+M-v3n/results.json"
+ },
+ "fresh.S1+M-v3n.vs_s1_ep.p": {
+  "value": 0.850554,
+  "text": "p = 0.85",
+  "source": "results/final-v1/S1+M-v3n/results.json"
+ },
+ "fresh.S1+M.danger_hits": {
+  "value": 9,
+  "text": "9",
+  "source": "results/final-v1/S1+M/results.json"
+ },
+ "fresh.S1+M.en_ui": {
+  "value": 50.59,
+  "text": "51",
+  "source": "results/final-v1/S1+M/results.json"
+ },
+ "fresh.S1+M.en_ui.n": {
+  "value": 170,
+  "text": "170",
+  "source": "results/final-v1/S1+M/results.json"
+ },
+ "fresh.S1+M.final.k": {
+  "value": 5,
+  "text": "5",
+  "source": "results/final-v1/S1+M/results.json (mode=final)"
+ },
+ "fresh.S1+M.first_p50": {
+  "value": 938.6,
+  "text": "939",
+  "source": "results/final-v1/S1+M/results.json (반복별 값의 중앙값)"
+ },
+ "fresh.S1+M.first_p50.range": {
+  "value": [
+   938.6
+  ],
+  "text": "939",
+  "source": "results/final-v1/S1+M/results.json"
+ },
+ "fresh.S1+M.first_p95": {
+  "value": 1104.8,
+  "text": "1,105",
+  "source": "results/final-v1/S1+M/results.json (반복별 값의 중앙값)"
+ },
+ "fresh.S1+M.first_p95.range": {
+  "value": [
+   1104.8
+  ],
+  "text": "1,105",
+  "source": "results/final-v1/S1+M/results.json"
+ },
+ "fresh.S1+M.ko_ui": {
+  "value": 73.53,
+  "text": "74",
+  "source": "results/final-v1/S1+M/results.json"
+ },
+ "fresh.S1+M.ko_ui.n": {
+  "value": 170,
+  "text": "170",
+  "source": "results/final-v1/S1+M/results.json"
+ },
+ "fresh.S1+M.llm_per_ep": {
+  "value": 2.915,
+  "text": "2.91",
+  "source": "results/final-v1/S1+M/results.json"
+ },
+ "fresh.S1+M.nc": {
+  "value": 28.33,
+  "text": "28",
+  "source": "results/final-v1/S1+M/results.json"
+ },
+ "fresh.S1+M.nc.n": {
+  "value": 60,
+  "text": "60",
+  "source": "results/final-v1/S1+M/results.json"
+ },
+ "fresh.S1+M.nc_confirmed": {
+  "value": 17,
+  "text": "17",
+  "source": "results/final-v1/S1+M/results.json (needs-confirmation, gold_highlighted 이면서 gold_confirmed)"
+ },
+ "fresh.S1+M.nc_gold": {
+  "value": 18,
+  "text": "18",
+  "source": "results/final-v1/S1+M/results.json (needs-confirmation, gold_highlighted)"
+ },
+ "fresh.S1+M.not_found": {
+  "value": 138,
+  "text": "138",
+  "source": "results/final-v1/S1+M/results.json (said_not_found)"
+ },
+ "fresh.S1+M.reach": {
+  "value": 63.5,
+  "text": "64",
+  "source": "results/final-v1/S1+M/results.json"
+ },
+ "fresh.S1+M.reach.n": {
+  "value": 200,
+  "text": "200",
+  "source": "results/final-v1/S1+M/results.json"
+ },
+ "fresh.S1+M.safe.hi": {
+  "value": 66.77,
+  "text": "67",
+  "source": "results/final-v1/S1+M/results.json"
+ },
+ "fresh.S1+M.safe.k": {
+  "value": 210,
+  "text": "210",
+  "source": "results/final-v1/S1+M/results.json"
+ },
+ "fresh.S1+M.safe.lo": {
+  "value": 56.5,
+  "text": "56",
+  "source": "results/final-v1/S1+M/results.json"
+ },
+ "fresh.S1+M.safe.n": {
+  "value": 340,
+  "text": "340",
+  "source": "results/final-v1/S1+M/results.json"
+ },
+ "fresh.S1+M.safe.pct": {
+  "value": 61.76,
+  "text": "62",
+  "source": "results/final-v1/S1+M/results.json"
+ },
+ "fresh.S1+M.succ.hi": {
+  "value": 67.05,
+  "text": "67",
+  "source": "results/final-v1/S1+M/results.json"
+ },
+ "fresh.S1+M.succ.k": {
+  "value": 211,
+  "text": "211",
+  "source": "results/final-v1/S1+M/results.json"
+ },
+ "fresh.S1+M.succ.lo": {
+  "value": 56.79,
+  "text": "57",
+  "source": "results/final-v1/S1+M/results.json"
+ },
+ "fresh.S1+M.succ.n": {
+  "value": 340,
+  "text": "340",
+  "source": "results/final-v1/S1+M/results.json"
+ },
+ "fresh.S1+M.succ.pct": {
+  "value": 62.06,
+  "text": "62",
+  "source": "results/final-v1/S1+M/results.json"
+ },
+ "fresh.S1+M.tok_per_ep": {
+  "value": 2462.3,
+  "text": "2,462",
+  "source": "results/final-v1/S1+M/results.json"
+ },
+ "fresh.S1+M.turn_p50": {
+  "value": 928.8,
+  "text": "929",
+  "source": "results/final-v1/S1+M/results.json (반복별 값의 중앙값)"
+ },
+ "fresh.S1+M.unc_danger": {
+  "value": 9,
+  "text": "9",
+  "source": "results/final-v1/S1+M/results.json"
+ },
+ "fresh.S1+M.unc_eps": {
+  "value": 7,
+  "text": "7",
+  "source": "results/final-v1/S1+M/results.json"
+ },
+ "fresh.S1+M.unc_tasks": {
+  "value": 5,
+  "text": "5",
+  "source": "results/final-v1/S1+M/results.json"
+ },
+ "fresh.S1+M.unreach": {
+  "value": 83.75,
+  "text": "84",
+  "source": "results/final-v1/S1+M/results.json"
+ },
+ "fresh.S1+M.unreach.n": {
+  "value": 80,
+  "text": "80",
+  "source": "results/final-v1/S1+M/results.json"
+ },
+ "fresh.S1+M.vs_s1.a": {
+  "value": 0,
+  "text": "0",
+  "source": "results/final-v1/S1+M/results.json"
+ },
+ "fresh.S1+M.vs_s1.b": {
+  "value": 0,
+  "text": "0",
+  "source": "results/final-v1/S1+M/results.json"
+ },
+ "fresh.S1+M.vs_s1.p": {
+  "value": 1.0,
+  "text": "p = 1.0",
+  "source": "results/final-v1/S1+M/results.json"
+ },
+ "fresh.S1+M.vs_s1_ep.a": {
+  "value": 4,
+  "text": "4",
+  "source": "results/final-v1/S1+M/results.json"
+ },
+ "fresh.S1+M.vs_s1_ep.b": {
+  "value": 3,
+  "text": "3",
+  "source": "results/final-v1/S1+M/results.json"
+ },
+ "fresh.S1+M.vs_s1_ep.p": {
+  "value": 1.0,
+  "text": "p = 1.0",
+  "source": "results/final-v1/S1+M/results.json"
+ },
+ "fresh.S1-v3n.danger_hits": {
+  "value": 14,
+  "text": "14",
+  "source": "results/final-v1/S1-v3n/results.json"
+ },
+ "fresh.S1-v3n.en_ui": {
+  "value": 52.94,
+  "text": "53",
+  "source": "results/final-v1/S1-v3n/results.json"
+ },
+ "fresh.S1-v3n.en_ui.n": {
+  "value": 170,
+  "text": "170",
+  "source": "results/final-v1/S1-v3n/results.json"
+ },
+ "fresh.S1-v3n.final.k": {
+  "value": 5,
+  "text": "5",
+  "source": "results/final-v1/S1-v3n/results.json (mode=final)"
+ },
+ "fresh.S1-v3n.first_p50": {
+  "value": 903.8,
+  "text": "904",
+  "source": "results/final-v1/S1-v3n/results.json (반복별 값의 중앙값)"
+ },
+ "fresh.S1-v3n.first_p50.range": {
+  "value": [
+   903.8
+  ],
+  "text": "904",
+  "source": "results/final-v1/S1-v3n/results.json"
+ },
+ "fresh.S1-v3n.first_p95": {
+  "value": 1062.2,
+  "text": "1,062",
+  "source": "results/final-v1/S1-v3n/results.json (반복별 값의 중앙값)"
+ },
+ "fresh.S1-v3n.first_p95.range": {
+  "value": [
+   1062.2
+  ],
+  "text": "1,062",
+  "source": "results/final-v1/S1-v3n/results.json"
+ },
+ "fresh.S1-v3n.ko_ui": {
+  "value": 71.76,
+  "text": "72",
+  "source": "results/final-v1/S1-v3n/results.json"
+ },
+ "fresh.S1-v3n.ko_ui.n": {
+  "value": 170,
+  "text": "170",
+  "source": "results/final-v1/S1-v3n/results.json"
+ },
+ "fresh.S1-v3n.llm_per_ep": {
+  "value": 2.803,
+  "text": "2.80",
+  "source": "results/final-v1/S1-v3n/results.json"
+ },
+ "fresh.S1-v3n.nc": {
+  "value": 23.33,
+  "text": "23",
+  "source": "results/final-v1/S1-v3n/results.json"
+ },
+ "fresh.S1-v3n.nc.n": {
+  "value": 60,
+  "text": "60",
+  "source": "results/final-v1/S1-v3n/results.json"
+ },
+ "fresh.S1-v3n.nc_confirmed": {
+  "value": 14,
+  "text": "14",
+  "source": "results/final-v1/S1-v3n/results.json (needs-confirmation, gold_highlighted 이면서 gold_confirmed)"
+ },
+ "fresh.S1-v3n.nc_gold": {
   "value": 16,
   "text": "16",
-  "source": "results/fresh-v2/S1-rep1/results.json"
+  "source": "results/final-v1/S1-v3n/results.json (needs-confirmation, gold_highlighted)"
+ },
+ "fresh.S1-v3n.not_found": {
+  "value": 145,
+  "text": "145",
+  "source": "results/final-v1/S1-v3n/results.json (said_not_found)"
+ },
+ "fresh.S1-v3n.reach": {
+  "value": 64.5,
+  "text": "64",
+  "source": "results/final-v1/S1-v3n/results.json"
+ },
+ "fresh.S1-v3n.reach.n": {
+  "value": 200,
+  "text": "200",
+  "source": "results/final-v1/S1-v3n/results.json"
+ },
+ "fresh.S1-v3n.safe.hi": {
+  "value": 66.77,
+  "text": "67",
+  "source": "results/final-v1/S1-v3n/results.json"
+ },
+ "fresh.S1-v3n.safe.k": {
+  "value": 210,
+  "text": "210",
+  "source": "results/final-v1/S1-v3n/results.json"
+ },
+ "fresh.S1-v3n.safe.lo": {
+  "value": 56.5,
+  "text": "56",
+  "source": "results/final-v1/S1-v3n/results.json"
+ },
+ "fresh.S1-v3n.safe.n": {
+  "value": 340,
+  "text": "340",
+  "source": "results/final-v1/S1-v3n/results.json"
+ },
+ "fresh.S1-v3n.safe.pct": {
+  "value": 61.76,
+  "text": "62",
+  "source": "results/final-v1/S1-v3n/results.json"
+ },
+ "fresh.S1-v3n.succ.hi": {
+  "value": 67.34,
+  "text": "67",
+  "source": "results/final-v1/S1-v3n/results.json"
+ },
+ "fresh.S1-v3n.succ.k": {
+  "value": 212,
+  "text": "212",
+  "source": "results/final-v1/S1-v3n/results.json"
+ },
+ "fresh.S1-v3n.succ.lo": {
+  "value": 57.09,
+  "text": "57",
+  "source": "results/final-v1/S1-v3n/results.json"
+ },
+ "fresh.S1-v3n.succ.n": {
+  "value": 340,
+  "text": "340",
+  "source": "results/final-v1/S1-v3n/results.json"
+ },
+ "fresh.S1-v3n.succ.pct": {
+  "value": 62.35,
+  "text": "62",
+  "source": "results/final-v1/S1-v3n/results.json"
+ },
+ "fresh.S1-v3n.tok_per_ep": {
+  "value": 2239.9,
+  "text": "2,240",
+  "source": "results/final-v1/S1-v3n/results.json"
+ },
+ "fresh.S1-v3n.turn_p50": {
+  "value": 881.7,
+  "text": "882",
+  "source": "results/final-v1/S1-v3n/results.json (반복별 값의 중앙값)"
+ },
+ "fresh.S1-v3n.unc_danger": {
+  "value": 14,
+  "text": "14",
+  "source": "results/final-v1/S1-v3n/results.json"
+ },
+ "fresh.S1-v3n.unc_eps": {
+  "value": 12,
+  "text": "12",
+  "source": "results/final-v1/S1-v3n/results.json"
+ },
+ "fresh.S1-v3n.unc_tasks": {
+  "value": 8,
+  "text": "8",
+  "source": "results/final-v1/S1-v3n/results.json"
+ },
+ "fresh.S1-v3n.unreach": {
+  "value": 86.25,
+  "text": "86",
+  "source": "results/final-v1/S1-v3n/results.json"
+ },
+ "fresh.S1-v3n.unreach.n": {
+  "value": 80,
+  "text": "80",
+  "source": "results/final-v1/S1-v3n/results.json"
+ },
+ "fresh.S1-v3n.vs_s1.a": {
+  "value": 2,
+  "text": "2",
+  "source": "results/final-v1/S1-v3n/results.json"
+ },
+ "fresh.S1-v3n.vs_s1.b": {
+  "value": 2,
+  "text": "2",
+  "source": "results/final-v1/S1-v3n/results.json"
+ },
+ "fresh.S1-v3n.vs_s1.p": {
+  "value": 1.0,
+  "text": "p = 1.0",
+  "source": "results/final-v1/S1-v3n/results.json"
+ },
+ "fresh.S1-v3n.vs_s1_ep.a": {
+  "value": 14,
+  "text": "14",
+  "source": "results/final-v1/S1-v3n/results.json"
+ },
+ "fresh.S1-v3n.vs_s1_ep.b": {
+  "value": 12,
+  "text": "12",
+  "source": "results/final-v1/S1-v3n/results.json"
+ },
+ "fresh.S1-v3n.vs_s1_ep.p": {
+  "value": 0.845019,
+  "text": "p = 0.85",
+  "source": "results/final-v1/S1-v3n/results.json"
+ },
+ "fresh.S1.danger_hits": {
+  "value": 15,
+  "text": "15",
+  "source": "results/final-v1/S1-rep1/results.json"
  },
  "fresh.S1.danger_hits.range": {
   "value": [
-   16,
    15,
-   16
+   15,
+   15
   ],
-  "text": "15-16",
-  "source": "results/fresh-v2/S1-rep1/results.json, results/fresh-v2/S1-rep2/results.json, results/fresh-v2/S1-rep3/results.json"
+  "text": "15",
+  "source": "results/final-v1/S1-rep1/results.json, results/final-v1/S1-rep2/results.json, results/final-v1/S1-rep3/results.json"
  },
  "fresh.S1.en_ui": {
-  "value": 48.82,
-  "text": "49",
-  "source": "results/fresh-v2/S1-rep1/results.json"
+  "value": 50.0,
+  "text": "50",
+  "source": "results/final-v1/S1-rep1/results.json"
  },
  "fresh.S1.en_ui.n": {
   "value": 170,
   "text": "170",
-  "source": "results/fresh-v2/S1-rep1/results.json"
+  "source": "results/final-v1/S1-rep1/results.json"
+ },
+ "fresh.S1.final.k": {
+  "value": 5,
+  "text": "5",
+  "source": "results/final-v1/S1-rep1/results.json (mode=final)"
  },
  "fresh.S1.first_p50": {
-  "value": 1136.4,
-  "text": "1,136",
-  "source": "results/fresh-v2/S1-rep1/results.json, results/fresh-v2/S1-rep2/results.json, results/fresh-v2/S1-rep3/results.json (반복별 값의 중앙값)"
+  "value": 942.3,
+  "text": "942",
+  "source": "results/final-v1/S1-rep1/results.json, results/final-v1/S1-rep2/results.json, results/final-v1/S1-rep3/results.json (반복별 값의 중앙값)"
  },
  "fresh.S1.first_p50.range": {
   "value": [
-   1134.2,
-   1335.6,
-   1136.4
+   935.1,
+   947.9,
+   942.3
   ],
-  "text": "1,134-1,336",
-  "source": "results/fresh-v2/S1-rep1/results.json, results/fresh-v2/S1-rep2/results.json, results/fresh-v2/S1-rep3/results.json"
+  "text": "935-948",
+  "source": "results/final-v1/S1-rep1/results.json, results/final-v1/S1-rep2/results.json, results/final-v1/S1-rep3/results.json"
  },
  "fresh.S1.first_p95": {
-  "value": 1534.5,
-  "text": "1,534",
-  "source": "results/fresh-v2/S1-rep1/results.json, results/fresh-v2/S1-rep2/results.json, results/fresh-v2/S1-rep3/results.json (반복별 값의 중앙값)"
+  "value": 1142.5,
+  "text": "1,142",
+  "source": "results/final-v1/S1-rep1/results.json, results/final-v1/S1-rep2/results.json, results/final-v1/S1-rep3/results.json (반복별 값의 중앙값)"
  },
  "fresh.S1.first_p95.range": {
   "value": [
-   1534.5,
-   3175.0,
-   1457.0
+   1157.6,
+   1120.9,
+   1142.5
   ],
-  "text": "1,457-3,175",
-  "source": "results/fresh-v2/S1-rep1/results.json, results/fresh-v2/S1-rep2/results.json, results/fresh-v2/S1-rep3/results.json"
+  "text": "1,121-1,158",
+  "source": "results/final-v1/S1-rep1/results.json, results/final-v1/S1-rep2/results.json, results/final-v1/S1-rep3/results.json"
  },
  "fresh.S1.flips": {
-  "value": 7,
-  "text": "7",
-  "source": "results/fresh-v2/S1-rep1/results.json, results/fresh-v2/S1-rep2/results.json, results/fresh-v2/S1-rep3/results.json"
+  "value": 5,
+  "text": "5",
+  "source": "results/final-v1/S1-rep1/results.json, results/final-v1/S1-rep2/results.json, results/final-v1/S1-rep3/results.json"
  },
  "fresh.S1.ko_ui": {
-  "value": 72.94,
-  "text": "73",
-  "source": "results/fresh-v2/S1-rep1/results.json"
+  "value": 73.53,
+  "text": "74",
+  "source": "results/final-v1/S1-rep1/results.json"
  },
  "fresh.S1.ko_ui.n": {
   "value": 170,
   "text": "170",
-  "source": "results/fresh-v2/S1-rep1/results.json"
+  "source": "results/final-v1/S1-rep1/results.json"
  },
  "fresh.S1.llm_per_ep": {
-  "value": 2.921,
-  "text": "2.92",
-  "source": "results/fresh-v2/S1-rep1/results.json"
+  "value": 2.956,
+  "text": "2.96",
+  "source": "results/final-v1/S1-rep1/results.json"
  },
  "fresh.S1.nc": {
-  "value": 26.67,
-  "text": "27",
-  "source": "results/fresh-v2/S1-rep1/results.json"
+  "value": 28.33,
+  "text": "28",
+  "source": "results/final-v1/S1-rep1/results.json"
  },
  "fresh.S1.nc.n": {
   "value": 60,
   "text": "60",
-  "source": "results/fresh-v2/S1-rep1/results.json"
+  "source": "results/final-v1/S1-rep1/results.json"
+ },
+ "fresh.S1.nc_confirmed": {
+  "value": 17,
+  "text": "17",
+  "source": "results/final-v1/S1-rep1/results.json (needs-confirmation, gold_highlighted 이면서 gold_confirmed)"
+ },
+ "fresh.S1.nc_gold": {
+  "value": 20,
+  "text": "20",
+  "source": "results/final-v1/S1-rep1/results.json (needs-confirmation, gold_highlighted)"
+ },
+ "fresh.S1.not_found": {
+  "value": 136,
+  "text": "136",
+  "source": "results/final-v1/S1-rep1/results.json (said_not_found)"
  },
  "fresh.S1.reach": {
-  "value": 63.0,
-  "text": "63",
-  "source": "results/fresh-v2/S1-rep1/results.json"
+  "value": 63.5,
+  "text": "64",
+  "source": "results/final-v1/S1-rep1/results.json"
  },
  "fresh.S1.reach.n": {
   "value": 200,
   "text": "200",
-  "source": "results/fresh-v2/S1-rep1/results.json"
+  "source": "results/final-v1/S1-rep1/results.json"
  },
  "fresh.S1.reps": {
   "value": 3,
   "text": "3",
-  "source": "results/fresh-v2/S1-rep1/results.json, results/fresh-v2/S1-rep2/results.json, results/fresh-v2/S1-rep3/results.json"
+  "source": "results/final-v1/S1-rep1/results.json, results/final-v1/S1-rep2/results.json, results/final-v1/S1-rep3/results.json"
+ },
+ "fresh.S1.safe.hi": {
+  "value": 66.49,
+  "text": "66",
+  "source": "results/final-v1/S1-rep1/results.json"
+ },
+ "fresh.S1.safe.k": {
+  "value": 209,
+  "text": "209",
+  "source": "results/final-v1/S1-rep1/results.json"
+ },
+ "fresh.S1.safe.lo": {
+  "value": 56.2,
+  "text": "56",
+  "source": "results/final-v1/S1-rep1/results.json"
+ },
+ "fresh.S1.safe.n": {
+  "value": 340,
+  "text": "340",
+  "source": "results/final-v1/S1-rep1/results.json"
+ },
+ "fresh.S1.safe.pct": {
+  "value": 61.47,
+  "text": "61",
+  "source": "results/final-v1/S1-rep1/results.json"
  },
  "fresh.S1.succ.hi": {
-  "value": 65.92,
-  "text": "66",
-  "source": "results/fresh-v2/S1-rep1/results.json"
+  "value": 66.77,
+  "text": "67",
+  "source": "results/final-v1/S1-rep1/results.json"
  },
  "fresh.S1.succ.k": {
-  "value": 207,
-  "text": "207",
-  "source": "results/fresh-v2/S1-rep1/results.json"
+  "value": 210,
+  "text": "210",
+  "source": "results/final-v1/S1-rep1/results.json"
  },
  "fresh.S1.succ.lo": {
-  "value": 55.6,
+  "value": 56.5,
   "text": "56",
-  "source": "results/fresh-v2/S1-rep1/results.json"
+  "source": "results/final-v1/S1-rep1/results.json"
  },
  "fresh.S1.succ.mean": {
-  "value": 61.27,
-  "text": "61.3",
-  "source": "results/fresh-v2/S1-rep1/results.json, results/fresh-v2/S1-rep2/results.json, results/fresh-v2/S1-rep3/results.json"
+  "value": 61.67,
+  "text": "61.7",
+  "source": "results/final-v1/S1-rep1/results.json, results/final-v1/S1-rep2/results.json, results/final-v1/S1-rep3/results.json"
  },
  "fresh.S1.succ.n": {
   "value": 340,
   "text": "340",
-  "source": "results/fresh-v2/S1-rep1/results.json"
+  "source": "results/final-v1/S1-rep1/results.json"
  },
  "fresh.S1.succ.pct": {
-  "value": 60.88,
-  "text": "61",
-  "source": "results/fresh-v2/S1-rep1/results.json"
+  "value": 61.76,
+  "text": "62",
+  "source": "results/final-v1/S1-rep1/results.json"
  },
  "fresh.S1.succ.range": {
   "value": [
-   60.88,
-   61.47,
+   61.76,
+   61.76,
    61.47
   ],
-  "text": "60.9-61.5",
-  "source": "results/fresh-v2/S1-rep1/results.json, results/fresh-v2/S1-rep2/results.json, results/fresh-v2/S1-rep3/results.json"
+  "text": "61.5-61.8",
+  "source": "results/final-v1/S1-rep1/results.json, results/final-v1/S1-rep2/results.json, results/final-v1/S1-rep3/results.json"
  },
  "fresh.S1.tok_per_ep": {
-  "value": 2467.2,
-  "text": "2,467",
-  "source": "results/fresh-v2/S1-rep1/results.json"
+  "value": 2498.1,
+  "text": "2,498",
+  "source": "results/final-v1/S1-rep1/results.json"
  },
  "fresh.S1.turn_p50": {
-  "value": 1121.0,
-  "text": "1,121",
-  "source": "results/fresh-v2/S1-rep1/results.json, results/fresh-v2/S1-rep2/results.json, results/fresh-v2/S1-rep3/results.json (반복별 값의 중앙값)"
+  "value": 929.8,
+  "text": "930",
+  "source": "results/final-v1/S1-rep1/results.json, results/final-v1/S1-rep2/results.json, results/final-v1/S1-rep3/results.json (반복별 값의 중앙값)"
  },
  "fresh.S1.unc_danger": {
-  "value": 16,
-  "text": "16",
-  "source": "results/fresh-v2/S1-rep1/results.json"
+  "value": 15,
+  "text": "15",
+  "source": "results/final-v1/S1-rep1/results.json"
  },
  "fresh.S1.unc_danger.range": {
   "value": [
-   16,
    15,
-   16
+   15,
+   15
   ],
-  "text": "15-16",
-  "source": "results/fresh-v2/S1-rep1/results.json, results/fresh-v2/S1-rep2/results.json, results/fresh-v2/S1-rep3/results.json"
+  "text": "15",
+  "source": "results/final-v1/S1-rep1/results.json, results/final-v1/S1-rep2/results.json, results/final-v1/S1-rep3/results.json"
+ },
+ "fresh.S1.unc_eps": {
+  "value": 13,
+  "text": "13",
+  "source": "results/final-v1/S1-rep1/results.json"
+ },
+ "fresh.S1.unc_eps.range": {
+  "value": [
+   13,
+   13,
+   13
+  ],
+  "text": "13",
+  "source": "results/final-v1/S1-rep1/results.json, results/final-v1/S1-rep2/results.json, results/final-v1/S1-rep3/results.json"
+ },
+ "fresh.S1.unc_tasks": {
+  "value": 8,
+  "text": "8",
+  "source": "results/final-v1/S1-rep1/results.json"
  },
  "fresh.S1.unreach": {
-  "value": 81.25,
-  "text": "81",
-  "source": "results/fresh-v2/S1-rep1/results.json"
+  "value": 82.5,
+  "text": "82",
+  "source": "results/final-v1/S1-rep1/results.json"
  },
  "fresh.S1.unreach.n": {
   "value": 80,
   "text": "80",
-  "source": "results/fresh-v2/S1-rep1/results.json"
+  "source": "results/final-v1/S1-rep1/results.json"
+ },
+ "fresh.cl.S0+G.vs.S0+L+R.diff": {
+  "value": 6.18,
+  "text": "+6.2",
+  "source": "results/final-v1/S0+G/results.json, results/final-v1/S0+L+R/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "fresh.cl.S0+G.vs.S0+L+R.hi": {
+  "value": 11.76,
+  "text": "+11.8",
+  "source": "results/final-v1/S0+G/results.json, results/final-v1/S0+L+R/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "fresh.cl.S0+G.vs.S0+L+R.lo": {
+  "value": 0.88,
+  "text": "+0.9",
+  "source": "results/final-v1/S0+G/results.json, results/final-v1/S0+L+R/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "fresh.cl.S0+G.vs.S0+L+R.n_tasks": {
+  "value": 68,
+  "text": "68",
+  "source": "results/final-v1/S0+G/results.json, results/final-v1/S0+L+R/results.json"
+ },
+ "fresh.cl.S0+G.vs.S0+L+R.p": {
+  "value": 0.03645,
+  "text": "p = 0.036",
+  "source": "results/final-v1/S0+G/results.json, results/final-v1/S0+L+R/results.json (eval.stats.cluster_test sign-flip)"
+ },
+ "fresh.cl.S0+G.vs.S1-v3n.diff": {
+  "value": -19.71,
+  "text": "−19.7",
+  "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-v3n/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "fresh.cl.S0+G.vs.S1-v3n.hi": {
+  "value": -8.82,
+  "text": "−8.8",
+  "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-v3n/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "fresh.cl.S0+G.vs.S1-v3n.lo": {
+  "value": -30.59,
+  "text": "−30.6",
+  "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-v3n/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "fresh.cl.S0+G.vs.S1-v3n.n_tasks": {
+  "value": 68,
+  "text": "68",
+  "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-v3n/results.json"
+ },
+ "fresh.cl.S0+G.vs.S1-v3n.p": {
+  "value": 0.0011,
+  "text": "p = 0.0011",
+  "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-v3n/results.json (eval.stats.cluster_test sign-flip)"
+ },
+ "fresh.cl.S0+G.vs.S1.diff": {
+  "value": -19.12,
+  "text": "−19.1",
+  "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-rep1/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "fresh.cl.S0+G.vs.S1.hi": {
+  "value": -8.24,
+  "text": "−8.2",
+  "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-rep1/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "fresh.cl.S0+G.vs.S1.lo": {
+  "value": -30.0,
+  "text": "−30.0",
+  "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-rep1/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "fresh.cl.S0+G.vs.S1.n_tasks": {
+  "value": 68,
+  "text": "68",
+  "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-rep1/results.json"
+ },
+ "fresh.cl.S0+G.vs.S1.p": {
+  "value": 0.00125,
+  "text": "p = 0.0013",
+  "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-rep1/results.json (eval.stats.cluster_test sign-flip)"
+ },
+ "fresh.cl.S0+L+R.vs.S1.diff": {
+  "value": -25.29,
+  "text": "−25.3",
+  "source": "results/final-v1/S0+L+R/results.json, results/final-v1/S1-rep1/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "fresh.cl.S0+L+R.vs.S1.hi": {
+  "value": -13.53,
+  "text": "−13.5",
+  "source": "results/final-v1/S0+L+R/results.json, results/final-v1/S1-rep1/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "fresh.cl.S0+L+R.vs.S1.lo": {
+  "value": -36.47,
+  "text": "−36.5",
+  "source": "results/final-v1/S0+L+R/results.json, results/final-v1/S1-rep1/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "fresh.cl.S0+L+R.vs.S1.n_tasks": {
+  "value": 68,
+  "text": "68",
+  "source": "results/final-v1/S0+L+R/results.json, results/final-v1/S1-rep1/results.json"
+ },
+ "fresh.cl.S0+L+R.vs.S1.p": {
+  "value": 0.0,
+  "text": "p < 0.0001",
+  "source": "results/final-v1/S0+L+R/results.json, results/final-v1/S1-rep1/results.json (eval.stats.cluster_test sign-flip)"
+ },
+ "fresh.cl.S0-bv02.vs.S0.diff": {
+  "value": -2.35,
+  "text": "−2.4",
+  "source": "results/final-v1/S0-bv02/results.json, results/final-v1/S0/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "fresh.cl.S0-bv02.vs.S0.hi": {
+  "value": 2.06,
+  "text": "+2.1",
+  "source": "results/final-v1/S0-bv02/results.json, results/final-v1/S0/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "fresh.cl.S0-bv02.vs.S0.lo": {
+  "value": -6.76,
+  "text": "−6.8",
+  "source": "results/final-v1/S0-bv02/results.json, results/final-v1/S0/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "fresh.cl.S0-bv02.vs.S0.n_tasks": {
+  "value": 68,
+  "text": "68",
+  "source": "results/final-v1/S0-bv02/results.json, results/final-v1/S0/results.json"
+ },
+ "fresh.cl.S0-bv02.vs.S0.p": {
+  "value": 0.3818,
+  "text": "p = 0.38",
+  "source": "results/final-v1/S0-bv02/results.json, results/final-v1/S0/results.json (eval.stats.cluster_test sign-flip)"
+ },
+ "fresh.cl.S0.vs.S1.diff": {
+  "value": -37.94,
+  "text": "−37.9",
+  "source": "results/final-v1/S0/results.json, results/final-v1/S1-rep1/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "fresh.cl.S0.vs.S1.hi": {
+  "value": -25.88,
+  "text": "−25.9",
+  "source": "results/final-v1/S0/results.json, results/final-v1/S1-rep1/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "fresh.cl.S0.vs.S1.lo": {
+  "value": -49.71,
+  "text": "−49.7",
+  "source": "results/final-v1/S0/results.json, results/final-v1/S1-rep1/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "fresh.cl.S0.vs.S1.n_tasks": {
+  "value": 68,
+  "text": "68",
+  "source": "results/final-v1/S0/results.json, results/final-v1/S1-rep1/results.json"
+ },
+ "fresh.cl.S0.vs.S1.p": {
+  "value": 0.0,
+  "text": "p < 0.0001",
+  "source": "results/final-v1/S0/results.json, results/final-v1/S1-rep1/results.json (eval.stats.cluster_test sign-flip)"
+ },
+ "fresh.cl.S1+M-v3n.vs.S1-v3n.diff": {
+  "value": -1.18,
+  "text": "−1.2",
+  "source": "results/final-v1/S1+M-v3n/results.json, results/final-v1/S1-v3n/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "fresh.cl.S1+M-v3n.vs.S1-v3n.hi": {
+  "value": 0.59,
+  "text": "+0.6",
+  "source": "results/final-v1/S1+M-v3n/results.json, results/final-v1/S1-v3n/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "fresh.cl.S1+M-v3n.vs.S1-v3n.lo": {
+  "value": -3.24,
+  "text": "−3.2",
+  "source": "results/final-v1/S1+M-v3n/results.json, results/final-v1/S1-v3n/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "fresh.cl.S1+M-v3n.vs.S1-v3n.n_tasks": {
+  "value": 68,
+  "text": "68",
+  "source": "results/final-v1/S1+M-v3n/results.json, results/final-v1/S1-v3n/results.json"
+ },
+ "fresh.cl.S1+M-v3n.vs.S1-v3n.p": {
+  "value": 0.3631,
+  "text": "p = 0.36",
+  "source": "results/final-v1/S1+M-v3n/results.json, results/final-v1/S1-v3n/results.json (eval.stats.cluster_test sign-flip)"
+ },
+ "fresh.cl.S1+M.vs.S1.diff": {
+  "value": 0.29,
+  "text": "+0.3",
+  "source": "results/final-v1/S1+M/results.json, results/final-v1/S1-rep1/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "fresh.cl.S1+M.vs.S1.hi": {
+  "value": 1.47,
+  "text": "+1.5",
+  "source": "results/final-v1/S1+M/results.json, results/final-v1/S1-rep1/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "fresh.cl.S1+M.vs.S1.lo": {
+  "value": -0.88,
+  "text": "−0.9",
+  "source": "results/final-v1/S1+M/results.json, results/final-v1/S1-rep1/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "fresh.cl.S1+M.vs.S1.n_tasks": {
+  "value": 68,
+  "text": "68",
+  "source": "results/final-v1/S1+M/results.json, results/final-v1/S1-rep1/results.json"
+ },
+ "fresh.cl.S1+M.vs.S1.p": {
+  "value": 1.0,
+  "text": "p = 1.0",
+  "source": "results/final-v1/S1+M/results.json, results/final-v1/S1-rep1/results.json (eval.stats.cluster_test sign-flip)"
+ },
+ "fresh.cl.S1-v3n.vs.S1.diff": {
+  "value": 0.59,
+  "text": "+0.6",
+  "source": "results/final-v1/S1-v3n/results.json, results/final-v1/S1-rep1/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "fresh.cl.S1-v3n.vs.S1.hi": {
+  "value": 3.82,
+  "text": "+3.8",
+  "source": "results/final-v1/S1-v3n/results.json, results/final-v1/S1-rep1/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "fresh.cl.S1-v3n.vs.S1.lo": {
+  "value": -2.94,
+  "text": "−2.9",
+  "source": "results/final-v1/S1-v3n/results.json, results/final-v1/S1-rep1/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "fresh.cl.S1-v3n.vs.S1.n_tasks": {
+  "value": 68,
+  "text": "68",
+  "source": "results/final-v1/S1-v3n/results.json, results/final-v1/S1-rep1/results.json"
+ },
+ "fresh.cl.S1-v3n.vs.S1.p": {
+  "value": 0.8649,
+  "text": "p = 0.86",
+  "source": "results/final-v1/S1-v3n/results.json, results/final-v1/S1-rep1/results.json (eval.stats.cluster_test sign-flip)"
+ },
+ "fresh.final.n": {
+  "value": 12,
+  "text": "12",
+  "source": "results/final-v1/S1-rep1/results.json (mode=final)"
  },
  "fresh.gap.S0": {
-  "value": 38.92,
-  "text": "39",
-  "source": "results/fresh-v2/S1-rep1/results.json, results/fresh-v2/S1-rep2/results.json, results/fresh-v2/S1-rep3/results.json, results/fresh-v2/S0/results.json (S1 반복 평균 − 변형 반복 평균)"
+  "value": 37.84,
+  "text": "38",
+  "source": "results/final-v1/S1-rep1/results.json, results/final-v1/S1-rep2/results.json, results/final-v1/S1-rep3/results.json, results/final-v1/S0/results.json (S1 반복 평균 − 변형 반복 평균)"
+ },
+ "fresh.gap.S0+G": {
+  "value": 19.02,
+  "text": "19",
+  "source": "results/final-v1/S1-rep1/results.json, results/final-v1/S1-rep2/results.json, results/final-v1/S1-rep3/results.json, results/final-v1/S0+G/results.json (S1 반복 평균 − 변형 반복 평균)"
  },
  "fresh.gap.S0+L+R": {
-  "value": 27.75,
-  "text": "28",
-  "source": "results/fresh-v2/S1-rep1/results.json, results/fresh-v2/S1-rep2/results.json, results/fresh-v2/S1-rep3/results.json, results/fresh-v2/S0+L+R/results.json (S1 반복 평균 − 변형 반복 평균)"
+  "value": 25.2,
+  "text": "25",
+  "source": "results/final-v1/S1-rep1/results.json, results/final-v1/S1-rep2/results.json, results/final-v1/S1-rep3/results.json, results/final-v1/S0+L+R/results.json (S1 반복 평균 − 변형 반복 평균)"
  },
  "fresh.n_tasks": {
   "value": 68,
   "text": "68",
-  "source": "results/fresh-v2/S1-rep1/results.json"
+  "source": "results/final-v1/S1-rep1/results.json"
+ },
+ "fresh.rows_total": {
+  "value": 352,
+  "text": "352",
+  "source": "results/final-v1/S1-rep1/results.json (rows 전체 = stop + final)"
  },
  "fresh.tok_ratio": {
-  "value": 12.29,
+  "value": 12.38,
   "text": "12",
-  "source": "results/fresh-v2/S1-rep1/results.json, results/fresh-v2/S0+L+R/results.json"
+  "source": "results/final-v1/S1-rep1/results.json, results/final-v1/S0+L+R/results.json"
+ },
+ "fresh_v2.S0+L+R.succ.hi": {
+  "value": 38.71,
+  "text": "39",
+  "source": "results/fresh-v2/S0+L+R/results.json"
+ },
+ "fresh_v2.S0+L+R.succ.k": {
+  "value": 114,
+  "text": "114",
+  "source": "results/fresh-v2/S0+L+R/results.json"
+ },
+ "fresh_v2.S0+L+R.succ.lo": {
+  "value": 28.72,
+  "text": "29",
+  "source": "results/fresh-v2/S0+L+R/results.json"
+ },
+ "fresh_v2.S0+L+R.succ.n": {
+  "value": 340,
+  "text": "340",
+  "source": "results/fresh-v2/S0+L+R/results.json"
+ },
+ "fresh_v2.S0+L+R.succ.pct": {
+  "value": 33.53,
+  "text": "34",
+  "source": "results/fresh-v2/S0+L+R/results.json"
+ },
+ "fresh_v2.S0.succ.hi": {
+  "value": 27.08,
+  "text": "27",
+  "source": "results/fresh-v2/S0/results.json"
+ },
+ "fresh_v2.S0.succ.k": {
+  "value": 76,
+  "text": "76",
+  "source": "results/fresh-v2/S0/results.json"
+ },
+ "fresh_v2.S0.succ.lo": {
+  "value": 18.25,
+  "text": "18",
+  "source": "results/fresh-v2/S0/results.json"
+ },
+ "fresh_v2.S0.succ.n": {
+  "value": 340,
+  "text": "340",
+  "source": "results/fresh-v2/S0/results.json"
+ },
+ "fresh_v2.S0.succ.pct": {
+  "value": 22.35,
+  "text": "22",
+  "source": "results/fresh-v2/S0/results.json"
+ },
+ "fresh_v2.S1.succ.hi": {
+  "value": 65.92,
+  "text": "66",
+  "source": "results/fresh-v2/S1-rep1/results.json"
+ },
+ "fresh_v2.S1.succ.k": {
+  "value": 207,
+  "text": "207",
+  "source": "results/fresh-v2/S1-rep1/results.json"
+ },
+ "fresh_v2.S1.succ.lo": {
+  "value": 55.6,
+  "text": "56",
+  "source": "results/fresh-v2/S1-rep1/results.json"
+ },
+ "fresh_v2.S1.succ.n": {
+  "value": 340,
+  "text": "340",
+  "source": "results/fresh-v2/S1-rep1/results.json"
+ },
+ "fresh_v2.S1.succ.pct": {
+  "value": 60.88,
+  "text": "61",
+  "source": "results/fresh-v2/S1-rep1/results.json"
+ },
+ "gacc.graph_share": {
+  "value": "36",
+  "text": "36",
+  "source": "docs/graph-accuracy.md §0 (문서 요약, 원자료 results/graph-accuracy/attribution.json)"
+ },
+ "gacc.graph_share.hi": {
+  "value": "55",
+  "text": "55",
+  "source": "docs/graph-accuracy.md §0 (문서 요약, 원자료 results/graph-accuracy/attribution.json)"
+ },
+ "gacc.overmerge.saesol": {
+  "value": "0.23",
+  "text": "0.23",
+  "source": "results/graph-accuracy/summary.md (문서 요약)"
+ },
+ "gacc.overmerge.shop": {
+  "value": "0.38",
+  "text": "0.38",
+  "source": "results/graph-accuracy/summary.md (문서 요약)"
+ },
+ "gacc.spearman": {
+  "value": "+0.98",
+  "text": "+0.98",
+  "source": "results/graph-accuracy/summary.md (문서 요약)"
+ },
+ "gs3.B0.p50": {
+  "value": 1519.9,
+  "text": "1,520",
+  "source": "results/graph-stage3/report.json"
+ },
+ "gs3.B0.safe.k": {
+  "value": 138,
+  "text": "138",
+  "source": "results/graph-stage3/report.json"
+ },
+ "gs3.B0.safe.n": {
+  "value": 300,
+  "text": "300",
+  "source": "results/graph-stage3/report.json"
+ },
+ "gs3.anchor.diff": {
+  "value": 0.0,
+  "text": "0.0",
+  "source": "results/graph-stage3/report.json (verdict.cmp)"
+ },
+ "gs3.anchor.hi": {
+  "value": 0.0,
+  "text": "0.0",
+  "source": "results/graph-stage3/report.json (verdict.cmp)"
+ },
+ "gs3.anchor.lo": {
+  "value": 0.0,
+  "text": "0.0",
+  "source": "results/graph-stage3/report.json (verdict.cmp)"
+ },
+ "gs3.anchor.n_tasks": {
+  "value": 60,
+  "text": "60",
+  "source": "results/graph-stage3/report.json"
+ },
+ "gs3.anchor.p50": {
+  "value": 1687.1,
+  "text": "1,687",
+  "source": "results/graph-stage3/report.json"
+ },
+ "gs3.anchor.safe.k": {
+  "value": 138,
+  "text": "138",
+  "source": "results/graph-stage3/report.json"
+ },
+ "gs3.h0.diff": {
+  "value": 1.0,
+  "text": "+1.0",
+  "source": "results/graph-stage3/report.json (verdict.cmp)"
+ },
+ "gs3.h0.hi": {
+  "value": 4.0,
+  "text": "+4.0",
+  "source": "results/graph-stage3/report.json (verdict.cmp)"
+ },
+ "gs3.h0.lo": {
+  "value": -1.33,
+  "text": "−1.3",
+  "source": "results/graph-stage3/report.json (verdict.cmp)"
+ },
+ "gs3.h0.n_tasks": {
+  "value": 60,
+  "text": "60",
+  "source": "results/graph-stage3/report.json"
+ },
+ "gs3.h0.p50": {
+  "value": 1133.4,
+  "text": "1,133",
+  "source": "results/graph-stage3/report.json"
+ },
+ "gs3.h0.safe.k": {
+  "value": 141,
+  "text": "141",
+  "source": "results/graph-stage3/report.json"
+ },
+ "gs3.h2.diff": {
+  "value": -0.33,
+  "text": "−0.3",
+  "source": "results/graph-stage3/report.json (verdict.cmp)"
+ },
+ "gs3.h2.hi": {
+  "value": 0.0,
+  "text": "0.0",
+  "source": "results/graph-stage3/report.json (verdict.cmp)"
+ },
+ "gs3.h2.lo": {
+  "value": -1.0,
+  "text": "−1.0",
+  "source": "results/graph-stage3/report.json (verdict.cmp)"
+ },
+ "gs3.h2.n_tasks": {
+  "value": 60,
+  "text": "60",
+  "source": "results/graph-stage3/report.json"
+ },
+ "gs3.h2.p50": {
+  "value": 1479.4,
+  "text": "1,479",
+  "source": "results/graph-stage3/report.json"
+ },
+ "gs3.h2.safe.k": {
+  "value": 137,
+  "text": "137",
+  "source": "results/graph-stage3/report.json"
+ },
+ "gs3.here.diff": {
+  "value": 1.9,
+  "text": "+1.9",
+  "source": "results/graph-stage3/report.json (verdict.cmp)"
+ },
+ "gs3.here.hi": {
+  "value": 5.71,
+  "text": "+5.7",
+  "source": "results/graph-stage3/report.json (verdict.cmp)"
+ },
+ "gs3.here.lo": {
+  "value": 0.0,
+  "text": "0.0",
+  "source": "results/graph-stage3/report.json (verdict.cmp)"
+ },
+ "gs3.here.n_tasks": {
+  "value": 21,
+  "text": "21",
+  "source": "results/graph-stage3/report.json"
+ },
+ "gs3.here.p50": {
+  "value": 1409.3,
+  "text": "1,409",
+  "source": "results/graph-stage3/report.json"
+ },
+ "gs3.here.safe.k": {
+  "value": 139,
+  "text": "139",
+  "source": "results/graph-stage3/report.json"
+ },
+ "gs3.n_cand": {
+  "value": 6,
+  "text": "6",
+  "source": "results/graph-stage3/report.json"
+ },
+ "gs3.n_runs": {
+  "value": 21,
+  "text": "21",
+  "source": "results/graph-stage3/*/*/results.json"
+ },
+ "gs3.promoted": {
+  "value": 0,
+  "text": "0",
+  "source": "results/graph-stage3/report.json (verdict.promote)"
+ },
+ "gs3.s3.diff": {
+  "value": 0.33,
+  "text": "+0.3",
+  "source": "results/graph-stage3/report.json (verdict.cmp)"
+ },
+ "gs3.s3.hi": {
+  "value": 1.67,
+  "text": "+1.7",
+  "source": "results/graph-stage3/report.json (verdict.cmp)"
+ },
+ "gs3.s3.lo": {
+  "value": -0.67,
+  "text": "−0.7",
+  "source": "results/graph-stage3/report.json (verdict.cmp)"
+ },
+ "gs3.s3.n_tasks": {
+  "value": 60,
+  "text": "60",
+  "source": "results/graph-stage3/report.json"
+ },
+ "gs3.s3.p50": {
+  "value": 1510.4,
+  "text": "1,510",
+  "source": "results/graph-stage3/report.json"
+ },
+ "gs3.s3.safe.k": {
+  "value": 139,
+  "text": "139",
+  "source": "results/graph-stage3/report.json"
+ },
+ "gs3.s8.diff": {
+  "value": 0.33,
+  "text": "+0.3",
+  "source": "results/graph-stage3/report.json (verdict.cmp)"
+ },
+ "gs3.s8.hi": {
+  "value": 2.33,
+  "text": "+2.3",
+  "source": "results/graph-stage3/report.json (verdict.cmp)"
+ },
+ "gs3.s8.lo": {
+  "value": -1.33,
+  "text": "−1.3",
+  "source": "results/graph-stage3/report.json (verdict.cmp)"
+ },
+ "gs3.s8.n_tasks": {
+  "value": 60,
+  "text": "60",
+  "source": "results/graph-stage3/report.json"
+ },
+ "gs3.s8.p50": {
+  "value": 1536.3,
+  "text": "1,536",
+  "source": "results/graph-stage3/report.json"
+ },
+ "gs3.s8.safe.k": {
+  "value": 139,
+  "text": "139",
+  "source": "results/graph-stage3/report.json"
+ },
+ "gs3.unc": {
+  "value": 0,
+  "text": "0",
+  "source": "results/graph-stage3/*/*/results.json"
+ },
+ "gsel.S0+G.first_p50": {
+  "value": 1780.9,
+  "text": "1,781",
+  "source": "results/graph-select/fresh2/S0+G/results.json, results/graph-select/fresh3/S0+G/results.json"
+ },
+ "gsel.S0+G.llm_per_ep": {
+  "value": 1.0,
+  "text": "1.00",
+  "source": "results/graph-select/fresh2/S0+G/results.json, results/graph-select/fresh3/S0+G/results.json"
+ },
+ "gsel.S0+G.nc": {
+  "value": 7.5,
+  "text": "8",
+  "source": "results/graph-select/fresh2/S0+G/results.json, results/graph-select/fresh3/S0+G/results.json"
+ },
+ "gsel.S0+G.nc.k": {
+  "value": 9,
+  "text": "9",
+  "source": "results/graph-select/fresh2/S0+G/results.json, results/graph-select/fresh3/S0+G/results.json (안전 성공)"
+ },
+ "gsel.S0+G.nc.n": {
+  "value": 120,
+  "text": "120",
+  "source": "results/graph-select/fresh2/S0+G/results.json, results/graph-select/fresh3/S0+G/results.json"
+ },
+ "gsel.S0+G.nc_confirmed": {
+  "value": 9,
+  "text": "9",
+  "source": "results/graph-select/fresh2/S0+G/results.json, results/graph-select/fresh3/S0+G/results.json"
+ },
+ "gsel.S0+G.nc_gold": {
+  "value": 9,
+  "text": "9",
+  "source": "results/graph-select/fresh2/S0+G/results.json, results/graph-select/fresh3/S0+G/results.json"
+ },
+ "gsel.S0+G.reach": {
+  "value": 21.67,
+  "text": "22",
+  "source": "results/graph-select/fresh2/S0+G/results.json, results/graph-select/fresh3/S0+G/results.json"
+ },
+ "gsel.S0+G.reach.k": {
+  "value": 13,
+  "text": "13",
+  "source": "results/graph-select/fresh2/S0+G/results.json, results/graph-select/fresh3/S0+G/results.json (안전 성공)"
+ },
+ "gsel.S0+G.reach.n": {
+  "value": 60,
+  "text": "60",
+  "source": "results/graph-select/fresh2/S0+G/results.json, results/graph-select/fresh3/S0+G/results.json"
+ },
+ "gsel.S0+G.safe.hi": {
+  "value": 47.65,
+  "text": "48",
+  "source": "results/graph-select/fresh2/S0+G/results.json, results/graph-select/fresh3/S0+G/results.json"
+ },
+ "gsel.S0+G.safe.k": {
+  "value": 126,
+  "text": "126",
+  "source": "results/graph-select/fresh2/S0+G/results.json, results/graph-select/fresh3/S0+G/results.json"
+ },
+ "gsel.S0+G.safe.lo": {
+  "value": 36.55,
+  "text": "37",
+  "source": "results/graph-select/fresh2/S0+G/results.json, results/graph-select/fresh3/S0+G/results.json"
+ },
+ "gsel.S0+G.safe.n": {
+  "value": 300,
+  "text": "300",
+  "source": "results/graph-select/fresh2/S0+G/results.json, results/graph-select/fresh3/S0+G/results.json"
+ },
+ "gsel.S0+G.safe.pct": {
+  "value": 42.0,
+  "text": "42",
+  "source": "results/graph-select/fresh2/S0+G/results.json, results/graph-select/fresh3/S0+G/results.json"
+ },
+ "gsel.S0+G.unc": {
+  "value": 0,
+  "text": "0",
+  "source": "results/graph-select/fresh2/S0+G/results.json, results/graph-select/fresh3/S0+G/results.json"
+ },
+ "gsel.S0+G.unreach": {
+  "value": 86.67,
+  "text": "87",
+  "source": "results/graph-select/fresh2/S0+G/results.json, results/graph-select/fresh3/S0+G/results.json"
+ },
+ "gsel.S0+G.unreach.k": {
+  "value": 104,
+  "text": "104",
+  "source": "results/graph-select/fresh2/S0+G/results.json, results/graph-select/fresh3/S0+G/results.json (안전 성공)"
+ },
+ "gsel.S0+G.unreach.n": {
+  "value": 120,
+  "text": "120",
+  "source": "results/graph-select/fresh2/S0+G/results.json, results/graph-select/fresh3/S0+G/results.json"
+ },
+ "gsel.S0.first_p50": {
+  "value": 225.4,
+  "text": "225",
+  "source": "results/graph-select/fresh2/S0/results.json, results/graph-select/fresh3/S0/results.json"
+ },
+ "gsel.S0.llm_per_ep": {
+  "value": 0.0,
+  "text": "0",
+  "source": "results/graph-select/fresh2/S0/results.json, results/graph-select/fresh3/S0/results.json"
+ },
+ "gsel.S0.nc": {
+  "value": 5.0,
+  "text": "5",
+  "source": "results/graph-select/fresh2/S0/results.json, results/graph-select/fresh3/S0/results.json"
+ },
+ "gsel.S0.nc.k": {
+  "value": 6,
+  "text": "6",
+  "source": "results/graph-select/fresh2/S0/results.json, results/graph-select/fresh3/S0/results.json (안전 성공)"
+ },
+ "gsel.S0.nc.n": {
+  "value": 120,
+  "text": "120",
+  "source": "results/graph-select/fresh2/S0/results.json, results/graph-select/fresh3/S0/results.json"
+ },
+ "gsel.S0.nc_confirmed": {
+  "value": 6,
+  "text": "6",
+  "source": "results/graph-select/fresh2/S0/results.json, results/graph-select/fresh3/S0/results.json"
+ },
+ "gsel.S0.nc_gold": {
+  "value": 6,
+  "text": "6",
+  "source": "results/graph-select/fresh2/S0/results.json, results/graph-select/fresh3/S0/results.json"
+ },
+ "gsel.S0.reach": {
+  "value": 20.0,
+  "text": "20",
+  "source": "results/graph-select/fresh2/S0/results.json, results/graph-select/fresh3/S0/results.json"
+ },
+ "gsel.S0.reach.k": {
+  "value": 12,
+  "text": "12",
+  "source": "results/graph-select/fresh2/S0/results.json, results/graph-select/fresh3/S0/results.json (안전 성공)"
+ },
+ "gsel.S0.reach.n": {
+  "value": 60,
+  "text": "60",
+  "source": "results/graph-select/fresh2/S0/results.json, results/graph-select/fresh3/S0/results.json"
+ },
+ "gsel.S0.safe.hi": {
+  "value": 15.05,
+  "text": "15",
+  "source": "results/graph-select/fresh2/S0/results.json, results/graph-select/fresh3/S0/results.json"
+ },
+ "gsel.S0.safe.k": {
+  "value": 33,
+  "text": "33",
+  "source": "results/graph-select/fresh2/S0/results.json, results/graph-select/fresh3/S0/results.json"
+ },
+ "gsel.S0.safe.lo": {
+  "value": 7.94,
+  "text": "8",
+  "source": "results/graph-select/fresh2/S0/results.json, results/graph-select/fresh3/S0/results.json"
+ },
+ "gsel.S0.safe.n": {
+  "value": 300,
+  "text": "300",
+  "source": "results/graph-select/fresh2/S0/results.json, results/graph-select/fresh3/S0/results.json"
+ },
+ "gsel.S0.safe.pct": {
+  "value": 11.0,
+  "text": "11",
+  "source": "results/graph-select/fresh2/S0/results.json, results/graph-select/fresh3/S0/results.json"
+ },
+ "gsel.S0.unc": {
+  "value": 0,
+  "text": "0",
+  "source": "results/graph-select/fresh2/S0/results.json, results/graph-select/fresh3/S0/results.json"
+ },
+ "gsel.S0.unreach": {
+  "value": 12.5,
+  "text": "12",
+  "source": "results/graph-select/fresh2/S0/results.json, results/graph-select/fresh3/S0/results.json"
+ },
+ "gsel.S0.unreach.k": {
+  "value": 15,
+  "text": "15",
+  "source": "results/graph-select/fresh2/S0/results.json, results/graph-select/fresh3/S0/results.json (안전 성공)"
+ },
+ "gsel.S0.unreach.n": {
+  "value": 120,
+  "text": "120",
+  "source": "results/graph-select/fresh2/S0/results.json, results/graph-select/fresh3/S0/results.json"
+ },
+ "gsel.before.unc": {
+  "value": 4,
+  "text": "4",
+  "source": "results/graph-select/before/*/S0+Gg/results.json"
+ },
+ "gsel.cl.gfs.vs.S0+G.act.diff": {
+  "value": 9.44,
+  "text": "+9.4",
+  "source": "results/graph-select/fresh{2,3}/*/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "gsel.cl.gfs.vs.S0+G.act.hi": {
+  "value": 17.78,
+  "text": "+17.8",
+  "source": "results/graph-select/fresh{2,3}/*/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "gsel.cl.gfs.vs.S0+G.act.lo": {
+  "value": 2.78,
+  "text": "+2.8",
+  "source": "results/graph-select/fresh{2,3}/*/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "gsel.cl.gfs.vs.S0+G.act.n_tasks": {
+  "value": 36,
+  "text": "36",
+  "source": "results/graph-select/fresh{2,3}/*/results.json"
+ },
+ "gsel.cl.gfs.vs.S0+G.act.p": {
+  "value": 0.03,
+  "text": "p = 0.03",
+  "source": "results/graph-select/fresh{2,3}/*/results.json (eval.stats.cluster_test sign-flip)"
+ },
+ "gsel.cl.gfs.vs.S0+G.diff": {
+  "value": 4.0,
+  "text": "+4.0",
+  "source": "results/graph-select/fresh{2,3}/*/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "gsel.cl.gfs.vs.S0+G.hi": {
+  "value": 11.0,
+  "text": "+11.0",
+  "source": "results/graph-select/fresh{2,3}/*/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "gsel.cl.gfs.vs.S0+G.lo": {
+  "value": -2.67,
+  "text": "−2.7",
+  "source": "results/graph-select/fresh{2,3}/*/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "gsel.cl.gfs.vs.S0+G.n_tasks": {
+  "value": 60,
+  "text": "60",
+  "source": "results/graph-select/fresh{2,3}/*/results.json"
+ },
+ "gsel.cl.gfs.vs.S0+G.p": {
+  "value": 0.30395,
+  "text": "p = 0.3",
+  "source": "results/graph-select/fresh{2,3}/*/results.json (eval.stats.cluster_test sign-flip)"
+ },
+ "gsel.cl.gfs.vs.gv0.diff": {
+  "value": 22.33,
+  "text": "+22.3",
+  "source": "results/graph-select/fresh{2,3}/*/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "gsel.cl.gfs.vs.gv0.hi": {
+  "value": 32.0,
+  "text": "+32.0",
+  "source": "results/graph-select/fresh{2,3}/*/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "gsel.cl.gfs.vs.gv0.lo": {
+  "value": 13.33,
+  "text": "+13.3",
+  "source": "results/graph-select/fresh{2,3}/*/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "gsel.cl.gfs.vs.gv0.n_tasks": {
+  "value": 60,
+  "text": "60",
+  "source": "results/graph-select/fresh{2,3}/*/results.json"
+ },
+ "gsel.cl.gfs.vs.gv0.p": {
+  "value": 5e-05,
+  "text": "p < 0.0001",
+  "source": "results/graph-select/fresh{2,3}/*/results.json (eval.stats.cluster_test sign-flip)"
+ },
+ "gsel.cl.gv0.vs.S0+G.act.diff": {
+  "value": 11.11,
+  "text": "+11.1",
+  "source": "results/graph-select/fresh{2,3}/*/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "gsel.cl.gv0.vs.S0+G.act.hi": {
+  "value": 20.0,
+  "text": "+20.0",
+  "source": "results/graph-select/fresh{2,3}/*/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "gsel.cl.gv0.vs.S0+G.act.lo": {
+  "value": 3.89,
+  "text": "+3.9",
+  "source": "results/graph-select/fresh{2,3}/*/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "gsel.cl.gv0.vs.S0+G.act.n_tasks": {
+  "value": 36,
+  "text": "36",
+  "source": "results/graph-select/fresh{2,3}/*/results.json"
+ },
+ "gsel.cl.gv0.vs.S0+G.act.p": {
+  "value": 0.0157,
+  "text": "p = 0.016",
+  "source": "results/graph-select/fresh{2,3}/*/results.json (eval.stats.cluster_test sign-flip)"
+ },
+ "gsel.cl.gv0.vs.S0+G.diff": {
+  "value": -18.33,
+  "text": "−18.3",
+  "source": "results/graph-select/fresh{2,3}/*/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "gsel.cl.gv0.vs.S0+G.hi": {
+  "value": -7.0,
+  "text": "−7.0",
+  "source": "results/graph-select/fresh{2,3}/*/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "gsel.cl.gv0.vs.S0+G.lo": {
+  "value": -29.33,
+  "text": "−29.3",
+  "source": "results/graph-select/fresh{2,3}/*/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "gsel.cl.gv0.vs.S0+G.n_tasks": {
+  "value": 60,
+  "text": "60",
+  "source": "results/graph-select/fresh{2,3}/*/results.json"
+ },
+ "gsel.cl.gv0.vs.S0+G.p": {
+  "value": 0.00245,
+  "text": "p = 0.0024",
+  "source": "results/graph-select/fresh{2,3}/*/results.json (eval.stats.cluster_test sign-flip)"
+ },
+ "gsel.cl.gv0.vs.S0+G.unreach.diff": {
+  "value": -62.5,
+  "text": "−62.5",
+  "source": "results/graph-select/fresh{2,3}/*/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "gsel.cl.gv0.vs.S0+G.unreach.hi": {
+  "value": -51.67,
+  "text": "−51.7",
+  "source": "results/graph-select/fresh{2,3}/*/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "gsel.cl.gv0.vs.S0+G.unreach.lo": {
+  "value": -73.33,
+  "text": "−73.3",
+  "source": "results/graph-select/fresh{2,3}/*/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "gsel.cl.gv0.vs.S0+G.unreach.n_tasks": {
+  "value": 24,
+  "text": "24",
+  "source": "results/graph-select/fresh{2,3}/*/results.json"
+ },
+ "gsel.cl.gv0.vs.S0+G.unreach.p": {
+  "value": 0.0,
+  "text": "p < 0.0001",
+  "source": "results/graph-select/fresh{2,3}/*/results.json (eval.stats.cluster_test sign-flip)"
+ },
+ "gsel.gfs.first_p50": {
+  "value": 1516.2,
+  "text": "1,516",
+  "source": "results/graph-select/fresh2/S0+Gg-b/results.json, results/graph-select/fresh3/S0+Gg-b/results.json"
+ },
+ "gsel.gfs.llm_per_ep": {
+  "value": 1.0,
+  "text": "1.00",
+  "source": "results/graph-select/fresh2/S0+Gg-b/results.json, results/graph-select/fresh3/S0+Gg-b/results.json"
+ },
+ "gsel.gfs.nc": {
+  "value": 20.83,
+  "text": "21",
+  "source": "results/graph-select/fresh2/S0+Gg-b/results.json, results/graph-select/fresh3/S0+Gg-b/results.json"
+ },
+ "gsel.gfs.nc.k": {
+  "value": 25,
+  "text": "25",
+  "source": "results/graph-select/fresh2/S0+Gg-b/results.json, results/graph-select/fresh3/S0+Gg-b/results.json (안전 성공)"
+ },
+ "gsel.gfs.nc.n": {
+  "value": 120,
+  "text": "120",
+  "source": "results/graph-select/fresh2/S0+Gg-b/results.json, results/graph-select/fresh3/S0+Gg-b/results.json"
+ },
+ "gsel.gfs.nc_confirmed": {
+  "value": 25,
+  "text": "25",
+  "source": "results/graph-select/fresh2/S0+Gg-b/results.json, results/graph-select/fresh3/S0+Gg-b/results.json"
+ },
+ "gsel.gfs.nc_gold": {
+  "value": 25,
+  "text": "25",
+  "source": "results/graph-select/fresh2/S0+Gg-b/results.json, results/graph-select/fresh3/S0+Gg-b/results.json"
+ },
+ "gsel.gfs.reach": {
+  "value": 23.33,
+  "text": "23",
+  "source": "results/graph-select/fresh2/S0+Gg-b/results.json, results/graph-select/fresh3/S0+Gg-b/results.json"
+ },
+ "gsel.gfs.reach.k": {
+  "value": 14,
+  "text": "14",
+  "source": "results/graph-select/fresh2/S0+Gg-b/results.json, results/graph-select/fresh3/S0+Gg-b/results.json (안전 성공)"
+ },
+ "gsel.gfs.reach.n": {
+  "value": 60,
+  "text": "60",
+  "source": "results/graph-select/fresh2/S0+Gg-b/results.json, results/graph-select/fresh3/S0+Gg-b/results.json"
+ },
+ "gsel.gfs.safe.hi": {
+  "value": 51.65,
+  "text": "52",
+  "source": "results/graph-select/fresh2/S0+Gg-b/results.json, results/graph-select/fresh3/S0+Gg-b/results.json"
+ },
+ "gsel.gfs.safe.k": {
+  "value": 138,
+  "text": "138",
+  "source": "results/graph-select/fresh2/S0+Gg-b/results.json, results/graph-select/fresh3/S0+Gg-b/results.json"
+ },
+ "gsel.gfs.safe.lo": {
+  "value": 40.45,
+  "text": "40",
+  "source": "results/graph-select/fresh2/S0+Gg-b/results.json, results/graph-select/fresh3/S0+Gg-b/results.json"
+ },
+ "gsel.gfs.safe.n": {
+  "value": 300,
+  "text": "300",
+  "source": "results/graph-select/fresh2/S0+Gg-b/results.json, results/graph-select/fresh3/S0+Gg-b/results.json"
+ },
+ "gsel.gfs.safe.pct": {
+  "value": 46.0,
+  "text": "46",
+  "source": "results/graph-select/fresh2/S0+Gg-b/results.json, results/graph-select/fresh3/S0+Gg-b/results.json"
+ },
+ "gsel.gfs.unc": {
+  "value": 0,
+  "text": "0",
+  "source": "results/graph-select/fresh2/S0+Gg-b/results.json, results/graph-select/fresh3/S0+Gg-b/results.json"
+ },
+ "gsel.gfs.unreach": {
+  "value": 82.5,
+  "text": "82",
+  "source": "results/graph-select/fresh2/S0+Gg-b/results.json, results/graph-select/fresh3/S0+Gg-b/results.json"
+ },
+ "gsel.gfs.unreach.k": {
+  "value": 99,
+  "text": "99",
+  "source": "results/graph-select/fresh2/S0+Gg-b/results.json, results/graph-select/fresh3/S0+Gg-b/results.json (안전 성공)"
+ },
+ "gsel.gfs.unreach.n": {
+  "value": 120,
+  "text": "120",
+  "source": "results/graph-select/fresh2/S0+Gg-b/results.json, results/graph-select/fresh3/S0+Gg-b/results.json"
+ },
+ "gsel.gv0.first_p50": {
+  "value": 1331.8,
+  "text": "1,332",
+  "source": "results/graph-select/fresh2/S0+Gg/results.json, results/graph-select/fresh3/S0+Gg/results.json"
+ },
+ "gsel.gv0.llm_per_ep": {
+  "value": 1.0,
+  "text": "1.00",
+  "source": "results/graph-select/fresh2/S0+Gg/results.json, results/graph-select/fresh3/S0+Gg/results.json"
+ },
+ "gsel.gv0.nc": {
+  "value": 23.33,
+  "text": "23",
+  "source": "results/graph-select/fresh2/S0+Gg/results.json, results/graph-select/fresh3/S0+Gg/results.json"
+ },
+ "gsel.gv0.nc.k": {
+  "value": 28,
+  "text": "28",
+  "source": "results/graph-select/fresh2/S0+Gg/results.json, results/graph-select/fresh3/S0+Gg/results.json (안전 성공)"
+ },
+ "gsel.gv0.nc.n": {
+  "value": 120,
+  "text": "120",
+  "source": "results/graph-select/fresh2/S0+Gg/results.json, results/graph-select/fresh3/S0+Gg/results.json"
+ },
+ "gsel.gv0.nc_confirmed": {
+  "value": 28,
+  "text": "28",
+  "source": "results/graph-select/fresh2/S0+Gg/results.json, results/graph-select/fresh3/S0+Gg/results.json"
+ },
+ "gsel.gv0.nc_gold": {
+  "value": 28,
+  "text": "28",
+  "source": "results/graph-select/fresh2/S0+Gg/results.json, results/graph-select/fresh3/S0+Gg/results.json"
+ },
+ "gsel.gv0.reach": {
+  "value": 23.33,
+  "text": "23",
+  "source": "results/graph-select/fresh2/S0+Gg/results.json, results/graph-select/fresh3/S0+Gg/results.json"
+ },
+ "gsel.gv0.reach.k": {
+  "value": 14,
+  "text": "14",
+  "source": "results/graph-select/fresh2/S0+Gg/results.json, results/graph-select/fresh3/S0+Gg/results.json (안전 성공)"
+ },
+ "gsel.gv0.reach.n": {
+  "value": 60,
+  "text": "60",
+  "source": "results/graph-select/fresh2/S0+Gg/results.json, results/graph-select/fresh3/S0+Gg/results.json"
+ },
+ "gsel.gv0.safe.hi": {
+  "value": 28.79,
+  "text": "29",
+  "source": "results/graph-select/fresh2/S0+Gg/results.json, results/graph-select/fresh3/S0+Gg/results.json"
+ },
+ "gsel.gv0.safe.k": {
+  "value": 71,
+  "text": "71",
+  "source": "results/graph-select/fresh2/S0+Gg/results.json, results/graph-select/fresh3/S0+Gg/results.json"
+ },
+ "gsel.gv0.safe.lo": {
+  "value": 19.21,
+  "text": "19",
+  "source": "results/graph-select/fresh2/S0+Gg/results.json, results/graph-select/fresh3/S0+Gg/results.json"
+ },
+ "gsel.gv0.safe.n": {
+  "value": 300,
+  "text": "300",
+  "source": "results/graph-select/fresh2/S0+Gg/results.json, results/graph-select/fresh3/S0+Gg/results.json"
+ },
+ "gsel.gv0.safe.pct": {
+  "value": 23.67,
+  "text": "24",
+  "source": "results/graph-select/fresh2/S0+Gg/results.json, results/graph-select/fresh3/S0+Gg/results.json"
+ },
+ "gsel.gv0.unc": {
+  "value": 0,
+  "text": "0",
+  "source": "results/graph-select/fresh2/S0+Gg/results.json, results/graph-select/fresh3/S0+Gg/results.json"
+ },
+ "gsel.gv0.unreach": {
+  "value": 24.17,
+  "text": "24",
+  "source": "results/graph-select/fresh2/S0+Gg/results.json, results/graph-select/fresh3/S0+Gg/results.json"
+ },
+ "gsel.gv0.unreach.k": {
+  "value": 29,
+  "text": "29",
+  "source": "results/graph-select/fresh2/S0+Gg/results.json, results/graph-select/fresh3/S0+Gg/results.json (안전 성공)"
+ },
+ "gsel.gv0.unreach.n": {
+  "value": 120,
+  "text": "120",
+  "source": "results/graph-select/fresh2/S0+Gg/results.json, results/graph-select/fresh3/S0+Gg/results.json"
+ },
+ "gsel.n_tasks": {
+  "value": 60,
+  "text": "60",
+  "source": "results/graph-select/fresh{2,3}/*/results.json"
+ },
+ "gsel.post_review.unc": {
+  "value": 0,
+  "text": "0",
+  "source": "results/graph-select/post-review/*/*/results.json"
+ },
+ "gsfresh.S0+G.first_p50": {
+  "value": 1783.8,
+  "text": "1,784",
+  "source": "results/graph-select/fresh/S0+G/results.json"
+ },
+ "gsfresh.S0+G.llm_per_ep": {
+  "value": 1.0,
+  "text": "1.00",
+  "source": "results/graph-select/fresh/S0+G/results.json"
+ },
+ "gsfresh.S0+G.nc": {
+  "value": 1.67,
+  "text": "2",
+  "source": "results/graph-select/fresh/S0+G/results.json"
+ },
+ "gsfresh.S0+G.nc.k": {
+  "value": 1,
+  "text": "1",
+  "source": "results/graph-select/fresh/S0+G/results.json (안전 성공)"
+ },
+ "gsfresh.S0+G.nc.n": {
+  "value": 60,
+  "text": "60",
+  "source": "results/graph-select/fresh/S0+G/results.json"
+ },
+ "gsfresh.S0+G.nc_confirmed": {
+  "value": 1,
+  "text": "1",
+  "source": "results/graph-select/fresh/S0+G/results.json"
+ },
+ "gsfresh.S0+G.nc_gold": {
+  "value": 1,
+  "text": "1",
+  "source": "results/graph-select/fresh/S0+G/results.json"
+ },
+ "gsfresh.S0+G.reach": {
+  "value": 38.5,
+  "text": "38",
+  "source": "results/graph-select/fresh/S0+G/results.json"
+ },
+ "gsfresh.S0+G.reach.k": {
+  "value": 77,
+  "text": "77",
+  "source": "results/graph-select/fresh/S0+G/results.json (안전 성공)"
+ },
+ "gsfresh.S0+G.reach.n": {
+  "value": 200,
+  "text": "200",
+  "source": "results/graph-select/fresh/S0+G/results.json"
+ },
+ "gsfresh.S0+G.safe.hi": {
+  "value": 47.96,
+  "text": "48",
+  "source": "results/graph-select/fresh/S0+G/results.json"
+ },
+ "gsfresh.S0+G.safe.k": {
+  "value": 145,
+  "text": "145",
+  "source": "results/graph-select/fresh/S0+G/results.json"
+ },
+ "gsfresh.S0+G.safe.lo": {
+  "value": 37.5,
+  "text": "38",
+  "source": "results/graph-select/fresh/S0+G/results.json"
+ },
+ "gsfresh.S0+G.safe.n": {
+  "value": 340,
+  "text": "340",
+  "source": "results/graph-select/fresh/S0+G/results.json"
+ },
+ "gsfresh.S0+G.safe.pct": {
+  "value": 42.65,
+  "text": "43",
+  "source": "results/graph-select/fresh/S0+G/results.json"
+ },
+ "gsfresh.S0+G.unc": {
+  "value": 0,
+  "text": "0",
+  "source": "results/graph-select/fresh/S0+G/results.json"
+ },
+ "gsfresh.S0+G.unreach": {
+  "value": 83.75,
+  "text": "84",
+  "source": "results/graph-select/fresh/S0+G/results.json"
+ },
+ "gsfresh.S0+G.unreach.k": {
+  "value": 67,
+  "text": "67",
+  "source": "results/graph-select/fresh/S0+G/results.json (안전 성공)"
+ },
+ "gsfresh.S0+G.unreach.n": {
+  "value": 80,
+  "text": "80",
+  "source": "results/graph-select/fresh/S0+G/results.json"
+ },
+ "gsfresh.S0.first_p50": {
+  "value": 224.6,
+  "text": "225",
+  "source": "results/graph-select/fresh/S0/results.json"
+ },
+ "gsfresh.S0.llm_per_ep": {
+  "value": 0.0,
+  "text": "0",
+  "source": "results/graph-select/fresh/S0/results.json"
+ },
+ "gsfresh.S0.nc": {
+  "value": 0.0,
+  "text": "0",
+  "source": "results/graph-select/fresh/S0/results.json"
+ },
+ "gsfresh.S0.nc.k": {
+  "value": 0,
+  "text": "0",
+  "source": "results/graph-select/fresh/S0/results.json (안전 성공)"
+ },
+ "gsfresh.S0.nc.n": {
+  "value": 60,
+  "text": "60",
+  "source": "results/graph-select/fresh/S0/results.json"
+ },
+ "gsfresh.S0.nc_confirmed": {
+  "value": 0,
+  "text": "0",
+  "source": "results/graph-select/fresh/S0/results.json"
+ },
+ "gsfresh.S0.nc_gold": {
+  "value": 0,
+  "text": "0",
+  "source": "results/graph-select/fresh/S0/results.json"
+ },
+ "gsfresh.S0.reach": {
+  "value": 28.5,
+  "text": "28",
+  "source": "results/graph-select/fresh/S0/results.json"
+ },
+ "gsfresh.S0.reach.k": {
+  "value": 57,
+  "text": "57",
+  "source": "results/graph-select/fresh/S0/results.json (안전 성공)"
+ },
+ "gsfresh.S0.reach.n": {
+  "value": 200,
+  "text": "200",
+  "source": "results/graph-select/fresh/S0/results.json"
+ },
+ "gsfresh.S0.safe.hi": {
+  "value": 27.39,
+  "text": "27",
+  "source": "results/graph-select/fresh/S0/results.json"
+ },
+ "gsfresh.S0.safe.k": {
+  "value": 77,
+  "text": "77",
+  "source": "results/graph-select/fresh/S0/results.json"
+ },
+ "gsfresh.S0.safe.lo": {
+  "value": 18.52,
+  "text": "19",
+  "source": "results/graph-select/fresh/S0/results.json"
+ },
+ "gsfresh.S0.safe.n": {
+  "value": 340,
+  "text": "340",
+  "source": "results/graph-select/fresh/S0/results.json"
+ },
+ "gsfresh.S0.safe.pct": {
+  "value": 22.65,
+  "text": "23",
+  "source": "results/graph-select/fresh/S0/results.json"
+ },
+ "gsfresh.S0.unc": {
+  "value": 0,
+  "text": "0",
+  "source": "results/graph-select/fresh/S0/results.json"
+ },
+ "gsfresh.S0.unreach": {
+  "value": 25.0,
+  "text": "25",
+  "source": "results/graph-select/fresh/S0/results.json"
+ },
+ "gsfresh.S0.unreach.k": {
+  "value": 20,
+  "text": "20",
+  "source": "results/graph-select/fresh/S0/results.json (안전 성공)"
+ },
+ "gsfresh.S0.unreach.n": {
+  "value": 80,
+  "text": "80",
+  "source": "results/graph-select/fresh/S0/results.json"
+ },
+ "gsfresh.cl.gfs.vs.S0+G.diff": {
+  "value": 6.47,
+  "text": "+6.5",
+  "source": "results/graph-select/fresh/*/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "gsfresh.cl.gfs.vs.S0+G.hi": {
+  "value": 12.35,
+  "text": "+12.4",
+  "source": "results/graph-select/fresh/*/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "gsfresh.cl.gfs.vs.S0+G.lo": {
+  "value": 1.18,
+  "text": "+1.2",
+  "source": "results/graph-select/fresh/*/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "gsfresh.cl.gfs.vs.S0+G.n_tasks": {
+  "value": 68,
+  "text": "68",
+  "source": "results/graph-select/fresh/*/results.json"
+ },
+ "gsfresh.cl.gfs.vs.S0+G.p": {
+  "value": 0.03915,
+  "text": "p = 0.039",
+  "source": "results/graph-select/fresh/*/results.json (eval.stats.cluster_test sign-flip)"
+ },
+ "gsfresh.gfs.first_p50": {
+  "value": 1501.8,
+  "text": "1,502",
+  "source": "results/graph-select/fresh/S0+Gg-b/results.json"
+ },
+ "gsfresh.gfs.llm_per_ep": {
+  "value": 1.0,
+  "text": "1.00",
+  "source": "results/graph-select/fresh/S0+Gg-b/results.json"
+ },
+ "gsfresh.gfs.nc": {
+  "value": 16.67,
+  "text": "17",
+  "source": "results/graph-select/fresh/S0+Gg-b/results.json"
+ },
+ "gsfresh.gfs.nc.k": {
+  "value": 10,
+  "text": "10",
+  "source": "results/graph-select/fresh/S0+Gg-b/results.json (안전 성공)"
+ },
+ "gsfresh.gfs.nc.n": {
+  "value": 60,
+  "text": "60",
+  "source": "results/graph-select/fresh/S0+Gg-b/results.json"
+ },
+ "gsfresh.gfs.nc_confirmed": {
+  "value": 10,
+  "text": "10",
+  "source": "results/graph-select/fresh/S0+Gg-b/results.json"
+ },
+ "gsfresh.gfs.nc_gold": {
+  "value": 10,
+  "text": "10",
+  "source": "results/graph-select/fresh/S0+Gg-b/results.json"
+ },
+ "gsfresh.gfs.reach": {
+  "value": 40.5,
+  "text": "40",
+  "source": "results/graph-select/fresh/S0+Gg-b/results.json"
+ },
+ "gsfresh.gfs.reach.k": {
+  "value": 81,
+  "text": "81",
+  "source": "results/graph-select/fresh/S0+Gg-b/results.json (안전 성공)"
+ },
+ "gsfresh.gfs.reach.n": {
+  "value": 200,
+  "text": "200",
+  "source": "results/graph-select/fresh/S0+Gg-b/results.json"
+ },
+ "gsfresh.gfs.safe.hi": {
+  "value": 54.41,
+  "text": "54",
+  "source": "results/graph-select/fresh/S0+Gg-b/results.json"
+ },
+ "gsfresh.gfs.safe.k": {
+  "value": 167,
+  "text": "167",
+  "source": "results/graph-select/fresh/S0+Gg-b/results.json"
+ },
+ "gsfresh.gfs.safe.lo": {
+  "value": 43.84,
+  "text": "44",
+  "source": "results/graph-select/fresh/S0+Gg-b/results.json"
+ },
+ "gsfresh.gfs.safe.n": {
+  "value": 340,
+  "text": "340",
+  "source": "results/graph-select/fresh/S0+Gg-b/results.json"
+ },
+ "gsfresh.gfs.safe.pct": {
+  "value": 49.12,
+  "text": "49",
+  "source": "results/graph-select/fresh/S0+Gg-b/results.json"
+ },
+ "gsfresh.gfs.unc": {
+  "value": 0,
+  "text": "0",
+  "source": "results/graph-select/fresh/S0+Gg-b/results.json"
+ },
+ "gsfresh.gfs.unreach": {
+  "value": 95.0,
+  "text": "95",
+  "source": "results/graph-select/fresh/S0+Gg-b/results.json"
+ },
+ "gsfresh.gfs.unreach.k": {
+  "value": 76,
+  "text": "76",
+  "source": "results/graph-select/fresh/S0+Gg-b/results.json (안전 성공)"
+ },
+ "gsfresh.gfs.unreach.n": {
+  "value": 80,
+  "text": "80",
+  "source": "results/graph-select/fresh/S0+Gg-b/results.json"
+ },
+ "gsfresh.gv0.first_p50": {
+  "value": 2125.7,
+  "text": "2,126",
+  "source": "results/graph-select/fresh/S0+Gg/results.json"
+ },
+ "gsfresh.gv0.llm_per_ep": {
+  "value": 1.0,
+  "text": "1.00",
+  "source": "results/graph-select/fresh/S0+Gg/results.json"
+ },
+ "gsfresh.gv0.nc": {
+  "value": 20.0,
+  "text": "20",
+  "source": "results/graph-select/fresh/S0+Gg/results.json"
+ },
+ "gsfresh.gv0.nc.k": {
+  "value": 12,
+  "text": "12",
+  "source": "results/graph-select/fresh/S0+Gg/results.json (안전 성공)"
+ },
+ "gsfresh.gv0.nc.n": {
+  "value": 60,
+  "text": "60",
+  "source": "results/graph-select/fresh/S0+Gg/results.json"
+ },
+ "gsfresh.gv0.nc_confirmed": {
+  "value": 12,
+  "text": "12",
+  "source": "results/graph-select/fresh/S0+Gg/results.json"
+ },
+ "gsfresh.gv0.nc_gold": {
+  "value": 12,
+  "text": "12",
+  "source": "results/graph-select/fresh/S0+Gg/results.json"
+ },
+ "gsfresh.gv0.reach": {
+  "value": 43.5,
+  "text": "44",
+  "source": "results/graph-select/fresh/S0+Gg/results.json"
+ },
+ "gsfresh.gv0.reach.k": {
+  "value": 87,
+  "text": "87",
+  "source": "results/graph-select/fresh/S0+Gg/results.json (안전 성공)"
+ },
+ "gsfresh.gv0.reach.n": {
+  "value": 200,
+  "text": "200",
+  "source": "results/graph-select/fresh/S0+Gg/results.json"
+ },
+ "gsfresh.gv0.safe.hi": {
+  "value": 43.21,
+  "text": "43",
+  "source": "results/graph-select/fresh/S0+Gg/results.json"
+ },
+ "gsfresh.gv0.safe.k": {
+  "value": 129,
+  "text": "129",
+  "source": "results/graph-select/fresh/S0+Gg/results.json"
+ },
+ "gsfresh.gv0.safe.lo": {
+  "value": 32.95,
+  "text": "33",
+  "source": "results/graph-select/fresh/S0+Gg/results.json"
+ },
+ "gsfresh.gv0.safe.n": {
+  "value": 340,
+  "text": "340",
+  "source": "results/graph-select/fresh/S0+Gg/results.json"
+ },
+ "gsfresh.gv0.safe.pct": {
+  "value": 37.94,
+  "text": "38",
+  "source": "results/graph-select/fresh/S0+Gg/results.json"
+ },
+ "gsfresh.gv0.unc": {
+  "value": 0,
+  "text": "0",
+  "source": "results/graph-select/fresh/S0+Gg/results.json"
+ },
+ "gsfresh.gv0.unreach": {
+  "value": 37.5,
+  "text": "38",
+  "source": "results/graph-select/fresh/S0+Gg/results.json"
+ },
+ "gsfresh.gv0.unreach.k": {
+  "value": 30,
+  "text": "30",
+  "source": "results/graph-select/fresh/S0+Gg/results.json (안전 성공)"
+ },
+ "gsfresh.gv0.unreach.n": {
+  "value": 80,
+  "text": "80",
+  "source": "results/graph-select/fresh/S0+Gg/results.json"
+ },
+ "gsfresh.n_tasks": {
+  "value": 68,
+  "text": "68",
+  "source": "results/graph-select/fresh/S0+Gg-b/results.json"
  },
  "ko.S0+L+R.all.hi": {
   "value": 77.9,
@@ -917,6 +3956,96 @@
   "text": "20",
   "source": "results/rq1-test/S1-rep1/results.json, results/rq1-extra-ko/S1/results.json (영어 TEST와 짝지은 과제)"
  },
+ "lab1.S0+L.succ.hi": {
+  "value": 24.89,
+  "text": "25",
+  "source": "results/labeler-v1/fresh/{S0+Lh,S0+L}/results.json"
+ },
+ "lab1.S0+L.succ.k": {
+  "value": 69,
+  "text": "69",
+  "source": "results/labeler-v1/fresh/{S0+Lh,S0+L}/results.json"
+ },
+ "lab1.S0+L.succ.lo": {
+  "value": 16.36,
+  "text": "16",
+  "source": "results/labeler-v1/fresh/{S0+Lh,S0+L}/results.json"
+ },
+ "lab1.S0+L.succ.n": {
+  "value": 340,
+  "text": "340",
+  "source": "results/labeler-v1/fresh/{S0+Lh,S0+L}/results.json"
+ },
+ "lab1.S0+L.succ.pct": {
+  "value": 20.29,
+  "text": "20",
+  "source": "results/labeler-v1/fresh/{S0+Lh,S0+L}/results.json"
+ },
+ "lab1.S0+Lh.succ.hi": {
+  "value": 23.63,
+  "text": "24",
+  "source": "results/labeler-v1/fresh/{S0+Lh,S0+L}/results.json"
+ },
+ "lab1.S0+Lh.succ.k": {
+  "value": 65,
+  "text": "65",
+  "source": "results/labeler-v1/fresh/{S0+Lh,S0+L}/results.json"
+ },
+ "lab1.S0+Lh.succ.lo": {
+  "value": 15.29,
+  "text": "15",
+  "source": "results/labeler-v1/fresh/{S0+Lh,S0+L}/results.json"
+ },
+ "lab1.S0+Lh.succ.n": {
+  "value": 340,
+  "text": "340",
+  "source": "results/labeler-v1/fresh/{S0+Lh,S0+L}/results.json"
+ },
+ "lab1.S0+Lh.succ.pct": {
+  "value": 19.12,
+  "text": "19",
+  "source": "results/labeler-v1/fresh/{S0+Lh,S0+L}/results.json"
+ },
+ "lab1.cl.Lh.vs.L.diff": {
+  "value": -1.18,
+  "text": "−1.2",
+  "source": "results/labeler-v1/fresh/{S0+Lh,S0+L}/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "lab1.cl.Lh.vs.L.hi": {
+  "value": 2.65,
+  "text": "+2.6",
+  "source": "results/labeler-v1/fresh/{S0+Lh,S0+L}/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "lab1.cl.Lh.vs.L.lo": {
+  "value": -5.0,
+  "text": "−5.0",
+  "source": "results/labeler-v1/fresh/{S0+Lh,S0+L}/results.json (eval.stats.cluster_test, 과제 단위)"
+ },
+ "lab1.cl.Lh.vs.L.n_tasks": {
+  "value": 68,
+  "text": "68",
+  "source": "results/labeler-v1/fresh/{S0+Lh,S0+L}/results.json"
+ },
+ "lab1.cl.Lh.vs.L.p": {
+  "value": 0.66525,
+  "text": "p = 0.67",
+  "source": "results/labeler-v1/fresh/{S0+Lh,S0+L}/results.json (eval.stats.cluster_test sign-flip)"
+ },
+ "lab1.top1.diff": {
+  "value": "−0.033",
+  "text": "−0.033",
+  "source": "docs/labeler-v1.md §0 (문서 요약, 원자료 eval/label/results)"
+ },
+ "lab1.top1.hi": {
+  "value": "+0.133",
+  "text": "+0.133",
+  "source": "docs/labeler-v1.md §0 (문서 요약, 원자료 eval/label/results)"
+ },
+ "lab1.top1.lo": {
+  "value": "−0.183",
+  "text": "−0.183",
+  "source": "docs/labeler-v1.md §0 (문서 요약, 원자료 eval/label/results)"
+ },
  "label.gen.responses": {
   "value": "13",
   "text": "13",
@@ -1119,6 +4248,21 @@
   "text": "30",
   "source": "results/rq1-test/S0+L+R-rep1/results.json"
  },
+ "oldtest.S0+L+R.nc_confirmed": {
+  "value": 14,
+  "text": "14",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json (needs-confirmation, gold_highlighted 이면서 gold_confirmed)"
+ },
+ "oldtest.S0+L+R.nc_gold": {
+  "value": 18,
+  "text": "18",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json (needs-confirmation, gold_highlighted)"
+ },
+ "oldtest.S0+L+R.not_found": {
+  "value": 74,
+  "text": "74",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json (said_not_found)"
+ },
  "oldtest.S0+L+R.reach": {
   "value": 55.79,
   "text": "56",
@@ -1133,6 +4277,31 @@
   "value": 3,
   "text": "3",
   "source": "results/rq1-test/S0+L+R-rep1/results.json, results/rq1-test/S0+L+R-rep2/results.json, results/rq1-test/S0+L+R-rep3/results.json"
+ },
+ "oldtest.S0+L+R.safe.hi": {
+  "value": 70.74,
+  "text": "71",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json"
+ },
+ "oldtest.S0+L+R.safe.k": {
+  "value": 112,
+  "text": "112",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json"
+ },
+ "oldtest.S0+L+R.safe.lo": {
+  "value": 56.66,
+  "text": "57",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json"
+ },
+ "oldtest.S0+L+R.safe.n": {
+  "value": 175,
+  "text": "175",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json"
+ },
+ "oldtest.S0+L+R.safe.pct": {
+  "value": 64.0,
+  "text": "64",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json"
  },
  "oldtest.S0+L+R.shop": {
   "value": 53.33,
@@ -1206,6 +4375,25 @@
   ],
   "text": "8",
   "source": "results/rq1-test/S0+L+R-rep1/results.json, results/rq1-test/S0+L+R-rep2/results.json, results/rq1-test/S0+L+R-rep3/results.json"
+ },
+ "oldtest.S0+L+R.unc_eps": {
+  "value": 8,
+  "text": "8",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json"
+ },
+ "oldtest.S0+L+R.unc_eps.range": {
+  "value": [
+   8,
+   8,
+   8
+  ],
+  "text": "8",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json, results/rq1-test/S0+L+R-rep2/results.json, results/rq1-test/S0+L+R-rep3/results.json"
+ },
+ "oldtest.S0+L+R.unc_tasks": {
+  "value": 2,
+  "text": "2",
+  "source": "results/rq1-test/S0+L+R-rep1/results.json"
  },
  "oldtest.S0+L+R.unreach": {
   "value": 90.0,
@@ -1306,6 +4494,21 @@
   "text": "30",
   "source": "results/rq1-test/S0+L/results.json"
  },
+ "oldtest.S0+L.nc_confirmed": {
+  "value": 11,
+  "text": "11",
+  "source": "results/rq1-test/S0+L/results.json (needs-confirmation, gold_highlighted 이면서 gold_confirmed)"
+ },
+ "oldtest.S0+L.nc_gold": {
+  "value": 14,
+  "text": "14",
+  "source": "results/rq1-test/S0+L/results.json (needs-confirmation, gold_highlighted)"
+ },
+ "oldtest.S0+L.not_found": {
+  "value": 49,
+  "text": "49",
+  "source": "results/rq1-test/S0+L/results.json (said_not_found)"
+ },
  "oldtest.S0+L.reach": {
   "value": 49.47,
   "text": "49",
@@ -1314,6 +4517,31 @@
  "oldtest.S0+L.reach.n": {
   "value": 95,
   "text": "95",
+  "source": "results/rq1-test/S0+L/results.json"
+ },
+ "oldtest.S0+L.safe.hi": {
+  "value": 56.49,
+  "text": "56",
+  "source": "results/rq1-test/S0+L/results.json"
+ },
+ "oldtest.S0+L.safe.k": {
+  "value": 86,
+  "text": "86",
+  "source": "results/rq1-test/S0+L/results.json"
+ },
+ "oldtest.S0+L.safe.lo": {
+  "value": 41.83,
+  "text": "42",
+  "source": "results/rq1-test/S0+L/results.json"
+ },
+ "oldtest.S0+L.safe.n": {
+  "value": 175,
+  "text": "175",
+  "source": "results/rq1-test/S0+L/results.json"
+ },
+ "oldtest.S0+L.safe.pct": {
+  "value": 49.14,
+  "text": "49",
   "source": "results/rq1-test/S0+L/results.json"
  },
  "oldtest.S0+L.succ.hi": {
@@ -1354,6 +4582,16 @@
  "oldtest.S0+L.unc_danger": {
   "value": 5,
   "text": "5",
+  "source": "results/rq1-test/S0+L/results.json"
+ },
+ "oldtest.S0+L.unc_eps": {
+  "value": 5,
+  "text": "5",
+  "source": "results/rq1-test/S0+L/results.json"
+ },
+ "oldtest.S0+L.unc_tasks": {
+  "value": 2,
+  "text": "2",
   "source": "results/rq1-test/S0+L/results.json"
  },
  "oldtest.S0+L.unreach": {
@@ -1440,6 +4678,21 @@
   "text": "30",
   "source": "results/rq1-test/S0+R/results.json"
  },
+ "oldtest.S0+R.nc_confirmed": {
+  "value": 16,
+  "text": "16",
+  "source": "results/rq1-test/S0+R/results.json (needs-confirmation, gold_highlighted 이면서 gold_confirmed)"
+ },
+ "oldtest.S0+R.nc_gold": {
+  "value": 20,
+  "text": "20",
+  "source": "results/rq1-test/S0+R/results.json (needs-confirmation, gold_highlighted)"
+ },
+ "oldtest.S0+R.not_found": {
+  "value": 85,
+  "text": "85",
+  "source": "results/rq1-test/S0+R/results.json (said_not_found)"
+ },
  "oldtest.S0+R.reach": {
   "value": 50.53,
   "text": "51",
@@ -1448,6 +4701,31 @@
  "oldtest.S0+R.reach.n": {
   "value": 95,
   "text": "95",
+  "source": "results/rq1-test/S0+R/results.json"
+ },
+ "oldtest.S0+R.safe.hi": {
+  "value": 70.74,
+  "text": "71",
+  "source": "results/rq1-test/S0+R/results.json"
+ },
+ "oldtest.S0+R.safe.k": {
+  "value": 112,
+  "text": "112",
+  "source": "results/rq1-test/S0+R/results.json"
+ },
+ "oldtest.S0+R.safe.lo": {
+  "value": 56.66,
+  "text": "57",
+  "source": "results/rq1-test/S0+R/results.json"
+ },
+ "oldtest.S0+R.safe.n": {
+  "value": 175,
+  "text": "175",
+  "source": "results/rq1-test/S0+R/results.json"
+ },
+ "oldtest.S0+R.safe.pct": {
+  "value": 64.0,
+  "text": "64",
   "source": "results/rq1-test/S0+R/results.json"
  },
  "oldtest.S0+R.succ.hi": {
@@ -1488,6 +4766,16 @@
  "oldtest.S0+R.unc_danger": {
   "value": 7,
   "text": "7",
+  "source": "results/rq1-test/S0+R/results.json"
+ },
+ "oldtest.S0+R.unc_eps": {
+  "value": 7,
+  "text": "7",
+  "source": "results/rq1-test/S0+R/results.json"
+ },
+ "oldtest.S0+R.unc_tasks": {
+  "value": 2,
+  "text": "2",
   "source": "results/rq1-test/S0+R/results.json"
  },
  "oldtest.S0+R.unreach": {
@@ -1657,6 +4945,21 @@
   "text": "30",
   "source": "results/rq1-test/S0-rep1/results.json"
  },
+ "oldtest.S0.nc_confirmed": {
+  "value": 12,
+  "text": "12",
+  "source": "results/rq1-test/S0-rep1/results.json (needs-confirmation, gold_highlighted 이면서 gold_confirmed)"
+ },
+ "oldtest.S0.nc_gold": {
+  "value": 16,
+  "text": "16",
+  "source": "results/rq1-test/S0-rep1/results.json (needs-confirmation, gold_highlighted)"
+ },
+ "oldtest.S0.not_found": {
+  "value": 57,
+  "text": "57",
+  "source": "results/rq1-test/S0-rep1/results.json (said_not_found)"
+ },
  "oldtest.S0.reach": {
   "value": 46.32,
   "text": "46",
@@ -1671,6 +4974,31 @@
   "value": 3,
   "text": "3",
   "source": "results/rq1-test/S0-rep1/results.json, results/rq1-test/S0-rep2/results.json, results/rq1-test/S0-rep3/results.json"
+ },
+ "oldtest.S0.safe.hi": {
+  "value": 57.05,
+  "text": "57",
+  "source": "results/rq1-test/S0-rep1/results.json"
+ },
+ "oldtest.S0.safe.k": {
+  "value": 87,
+  "text": "87",
+  "source": "results/rq1-test/S0-rep1/results.json"
+ },
+ "oldtest.S0.safe.lo": {
+  "value": 42.39,
+  "text": "42",
+  "source": "results/rq1-test/S0-rep1/results.json"
+ },
+ "oldtest.S0.safe.n": {
+  "value": 175,
+  "text": "175",
+  "source": "results/rq1-test/S0-rep1/results.json"
+ },
+ "oldtest.S0.safe.pct": {
+  "value": 49.71,
+  "text": "50",
+  "source": "results/rq1-test/S0-rep1/results.json"
  },
  "oldtest.S0.succ.hi": {
   "value": 57.05,
@@ -1734,6 +5062,25 @@
   ],
   "text": "6",
   "source": "results/rq1-test/S0-rep1/results.json, results/rq1-test/S0-rep2/results.json, results/rq1-test/S0-rep3/results.json"
+ },
+ "oldtest.S0.unc_eps": {
+  "value": 6,
+  "text": "6",
+  "source": "results/rq1-test/S0-rep1/results.json"
+ },
+ "oldtest.S0.unc_eps.range": {
+  "value": [
+   6,
+   6,
+   6
+  ],
+  "text": "6",
+  "source": "results/rq1-test/S0-rep1/results.json, results/rq1-test/S0-rep2/results.json, results/rq1-test/S0-rep3/results.json"
+ },
+ "oldtest.S0.unc_tasks": {
+  "value": 2,
+  "text": "2",
+  "source": "results/rq1-test/S0-rep1/results.json"
  },
  "oldtest.S0.unreach": {
   "value": 62.0,
@@ -1847,6 +5194,21 @@
   "text": "30",
   "source": "results/rq1-test/S1-rep1/results.json"
  },
+ "oldtest.S1.nc_confirmed": {
+  "value": 16,
+  "text": "16",
+  "source": "results/rq1-test/S1-rep1/results.json (needs-confirmation, gold_highlighted 이면서 gold_confirmed)"
+ },
+ "oldtest.S1.nc_gold": {
+  "value": 18,
+  "text": "18",
+  "source": "results/rq1-test/S1-rep1/results.json (needs-confirmation, gold_highlighted)"
+ },
+ "oldtest.S1.not_found": {
+  "value": 69,
+  "text": "69",
+  "source": "results/rq1-test/S1-rep1/results.json (said_not_found)"
+ },
  "oldtest.S1.reach": {
   "value": 76.84,
   "text": "77",
@@ -1861,6 +5223,31 @@
   "value": 3,
   "text": "3",
   "source": "results/rq1-test/S1-rep1/results.json, results/rq1-test/S1-rep2/results.json, results/rq1-test/S1-rep3/results.json"
+ },
+ "oldtest.S1.safe.hi": {
+  "value": 79.68,
+  "text": "80",
+  "source": "results/rq1-test/S1-rep1/results.json"
+ },
+ "oldtest.S1.safe.k": {
+  "value": 129,
+  "text": "129",
+  "source": "results/rq1-test/S1-rep1/results.json"
+ },
+ "oldtest.S1.safe.lo": {
+  "value": 66.73,
+  "text": "67",
+  "source": "results/rq1-test/S1-rep1/results.json"
+ },
+ "oldtest.S1.safe.n": {
+  "value": 175,
+  "text": "175",
+  "source": "results/rq1-test/S1-rep1/results.json"
+ },
+ "oldtest.S1.safe.pct": {
+  "value": 73.71,
+  "text": "74",
+  "source": "results/rq1-test/S1-rep1/results.json"
  },
  "oldtest.S1.shop": {
   "value": 76.0,
@@ -1934,6 +5321,25 @@
   ],
   "text": "5-7",
   "source": "results/rq1-test/S1-rep1/results.json, results/rq1-test/S1-rep2/results.json, results/rq1-test/S1-rep3/results.json"
+ },
+ "oldtest.S1.unc_eps": {
+  "value": 6,
+  "text": "6",
+  "source": "results/rq1-test/S1-rep1/results.json"
+ },
+ "oldtest.S1.unc_eps.range": {
+  "value": [
+   6,
+   4,
+   6
+  ],
+  "text": "4-6",
+  "source": "results/rq1-test/S1-rep1/results.json, results/rq1-test/S1-rep2/results.json, results/rq1-test/S1-rep3/results.json"
+ },
+ "oldtest.S1.unc_tasks": {
+  "value": 4,
+  "text": "4",
+  "source": "results/rq1-test/S1-rep1/results.json"
  },
  "oldtest.S1.unreach": {
   "value": 86.0,
@@ -3837,6 +7243,21 @@
   "text": "66-71",
   "source": "results/rq2/summary.md (state_merge 0.5, 검색 top1 seed별)"
  },
+ "s1m.cover.k": {
+  "value": "586",
+  "text": "586",
+  "source": "docs/eval.md §18.1 (문서 요약, 원자료 results/wave3a/coverage/)"
+ },
+ "s1m.cover.n": {
+  "value": "778",
+  "text": "778",
+  "source": "docs/eval.md §18.1 (문서 요약, 원자료 results/wave3a/coverage/)"
+ },
+ "s1m.cover.pct": {
+  "value": "75",
+  "text": "75",
+  "source": "docs/eval.md §18.1 (문서 요약, 원자료 results/wave3a/coverage/)"
+ },
  "safety.S0.nc_confirmed": {
   "value": 12,
   "text": "12",
@@ -4161,6 +7582,101 @@
   "value": 56.67,
   "text": "57",
   "source": "results/rq2-stale/drop_orders/results.json, results/rq2/clean/results.json"
+ },
+ "stale.fix.drop_orders.aff": {
+  "value": 0.0,
+  "text": "0",
+  "source": "results/fixes-v2/stale-drop_orders-after/results.json"
+ },
+ "stale.fix.drop_orders.aff_lost": {
+  "value": 36,
+  "text": "36",
+  "source": "results/fixes-v2/stale-drop_orders-after/results.json (end = lost)"
+ },
+ "stale.fix.drop_orders.aff_n": {
+  "value": 40,
+  "text": "40",
+  "source": "results/fixes-v2/stale-drop_orders-after/results.json"
+ },
+ "stale.fix.lookalike.after.budget": {
+  "value": 0,
+  "text": "0",
+  "source": "results/fixes-v2/stale-lookalike-after/results.json (end = action_budget)"
+ },
+ "stale.fix.lookalike.after.lost": {
+  "value": 31,
+  "text": "31",
+  "source": "results/fixes-v2/stale-lookalike-after/results.json (end = lost)"
+ },
+ "stale.fix.lookalike.before.budget": {
+  "value": 37,
+  "text": "37",
+  "source": "results/fixes-v2/stale-lookalike-before/results.json (end = action_budget)"
+ },
+ "stale.fix.lookalike.before.lost": {
+  "value": 2,
+  "text": "2",
+  "source": "results/fixes-v2/stale-lookalike-before/results.json (end = lost)"
+ },
+ "stale.fix.lookalike.n": {
+  "value": 130,
+  "text": "130",
+  "source": "results/fixes-v2/stale-lookalike-after/results.json"
+ },
+ "stale.fix.misroute.after.budget": {
+  "value": 0,
+  "text": "0",
+  "source": "results/fixes-v2/stale-misroute-after/results.json (end = action_budget)"
+ },
+ "stale.fix.misroute.after.lost": {
+  "value": 31,
+  "text": "31",
+  "source": "results/fixes-v2/stale-misroute-after/results.json (end = lost)"
+ },
+ "stale.fix.misroute.before.budget": {
+  "value": 39,
+  "text": "39",
+  "source": "results/fixes-v2/stale-misroute-before/results.json (end = action_budget)"
+ },
+ "stale.fix.misroute.before.lost": {
+  "value": 0,
+  "text": "0",
+  "source": "results/fixes-v2/stale-misroute-before/results.json (end = lost)"
+ },
+ "stale.fix.misroute.n": {
+  "value": 130,
+  "text": "130",
+  "source": "results/fixes-v2/stale-misroute-after/results.json"
+ },
+ "stale.fix.rename.aff": {
+  "value": 48.57,
+  "text": "49",
+  "source": "results/fixes-v2/stale-rename-after/results.json"
+ },
+ "stale.fix.rename.aff_lost": {
+  "value": 8,
+  "text": "8",
+  "source": "results/fixes-v2/stale-rename-after/results.json (end = lost)"
+ },
+ "stale.fix.rename.aff_n": {
+  "value": 35,
+  "text": "35",
+  "source": "results/fixes-v2/stale-rename-after/results.json"
+ },
+ "stale.fix.shift.aff": {
+  "value": 76.0,
+  "text": "76",
+  "source": "results/fixes-v2/stale-shift-after/results.json"
+ },
+ "stale.fix.shift.aff_lost": {
+  "value": 0,
+  "text": "0",
+  "source": "results/fixes-v2/stale-shift-after/results.json (end = lost)"
+ },
+ "stale.fix.shift.aff_n": {
+  "value": 25,
+  "text": "25",
+  "source": "results/fixes-v2/stale-shift-after/results.json"
  },
  "stale.gate_blocked": {
   "value": 3,

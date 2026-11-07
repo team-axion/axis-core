@@ -1,0 +1,20 @@
+% 자동 생성: python report/make_tables.py (gsel). 손으로 고치지 말 것.
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{lccccccc}
+\toprule
+ & 안전 성공 \% [95\% CI] & R & NC & U & S0+G 대비 \%p [95\%] & 무확인 위험 & 첫 안내 p50 ms \\
+\midrule
+S0 & 11 [8, 15] & 12/60 & 6/120 & 15/120 & $-$31.0 [$-$41.0, $-$21.0] & 0 & 225 \\
+S0+G & 42 [37, 48] & 13/60 & 9/120 & 104/120 & - & 0 & 1,781 \\
+graph-v0 & 24 [19, 29] & 14/60 & 28/120 & 29/120 & $-$18.3 [$-$29.3, $-$7.0] & 0 & 1,332 \\
+graph-fs & 46 [40, 52] & 14/60 & 25/120 & 99/120 & +4.0 [$-$2.7, +11.0] & 0 & 1,516 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption{목표 고르기에 그래프를 쓴 판(fresh2 12과제 + fresh3 48과제 = 300 에피소드, mode=stop, 지도는 safe-forms 커버리지 지도). graph-v0 = 검색 상위 화면 5개와 그 화면의 행동, 한 칸 이웃 화면의 목표로 짠 목록(상한 60)에서 LLM 1회. graph-fs = graph-v0 + 다른 가상 사이트의 대조 예시 2개. graph-fs는 사전 등록한 후보 셋 중 이 집합에서 고른 것이다. R/NC/U = reachable/needs-confirmation/unreachable 안전 성공 수.}
+\label{tab:gsel}
+\end{table}

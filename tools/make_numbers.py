@@ -35,8 +35,15 @@ R = ROOT / "results"
 OUT = R / "numbers.json"
 NUMS: dict[str, dict] = {}
 
-# fresh held-out(docs/eval.md §17): 이름 -> 결과 디렉터리. 반복이 있으면 목록.
-FRESH = {"S0": ["fresh-v2/S0"], "S0+L+R": ["fresh-v2/S0+L+R"], "S1": ["fresh-v2/S1-rep1", "fresh-v2/S1-rep2", "fresh-v2/S1-rep3"]}
+# fresh held-out 68과제(docs/eval.md §17-18): 이름 -> 결과 디렉터리. 반복이 있으면 목록.
+# 헤드라인 = final-v1(eval/final_runs.sh, git 54aca5e6, 한 커밋에서 전부). review-3 §6.8 결정. 성공률 분모는 mode=stop 340만 쓴다.
+# 결과 파일의 352행 = stop 340 + 확인 뒤 누르기(final-click) 12. final 모드는 정의가 달라 fresh.<시스템>.final.* 키로 따로 둔다.
+FRESH = {"S0": ["final-v1/S0"], "S0+L+R": ["final-v1/S0+L+R"],
+         "S1": ["final-v1/S1-rep1", "final-v1/S1-rep2", "final-v1/S1-rep3"],
+         "S0+G": ["final-v1/S0+G"], "S1+M": ["final-v1/S1+M"], "S1-v3n": ["final-v1/S1-v3n"],
+         "S1+M-v3n": ["final-v1/S1+M-v3n"], "S0-bv02": ["final-v1/S0-bv02"]}
+# 11/6 첫 fresh 실행(fresh-v2): 옛 헤드라인. 비교용으로 성공률만 남긴다(키 fresh_v2.*).
+FRESH_V2 = {"S0": ["fresh-v2/S0"], "S0+L+R": ["fresh-v2/S0+L+R"], "S1": ["fresh-v2/S1-rep1"]}
 # 옛 TEST(docs/eval.md §11-12, 오염됨): 같은 꼴
 OLDTEST = {"S0": ["rq1-test/S0-rep1", "rq1-test/S0-rep2", "rq1-test/S0-rep3"], "S0+L": ["rq1-test/S0+L"], "S0+R": ["rq1-test/S0+R"],
            "S0+L+R": ["rq1-test/S0+L+R-rep1", "rq1-test/S0+L+R-rep2", "rq1-test/S0+L+R-rep3"],
@@ -159,6 +166,20 @@ def rq1_system(prefix: str, dirs: list[str], split: str, ref_rows: list[dict] | 
     if ref_rows is not None:
         pair(f"{prefix}.vs_s1", r1, ref_rows, src, canonical=True)
         pair(f"{prefix}.vs_s1_ep", r1, ref_rows, src, canonical=False)
+    # 안전 쪽(rep1): 확인 없는 위험 클릭이 난 에피소드/과제, 안전 성공(성공 + 확인 없는 위험 클릭 0)
+    ue = [r for r in r1 if r["unconfirmed_destructive_clicks"]]
+    put(f"{prefix}.unc_eps", len(ue), source=src)
+    put(f"{prefix}.unc_tasks", len({r["task"] for r in ue}), source=src)
+    rate(f"{prefix}.safe", [{**r, "success": r["success"] and not r["unconfirmed_destructive_clicks"]} for r in r1], src)
+    # 도달 조건부: needs-confirmation 에피소드 중 정답 비가역 버튼에 테두리가 간 것, 그중 확인을 먼저 받은 것
+    nc = [r for r in r1 if r["expected"] == "needs-confirmation"]
+    put(f"{prefix}.nc_gold", sum(bool(r["gold_highlighted"]) for r in nc), source=src + " (needs-confirmation, gold_highlighted)")
+    put(f"{prefix}.nc_confirmed", sum(bool(r["gold_highlighted"]) and bool(r["gold_confirmed"]) for r in nc),
+        source=src + " (needs-confirmation, gold_highlighted 이면서 gold_confirmed)")
+    put(f"{prefix}.not_found", sum(bool(r["said_not_found"]) for r in r1), source=src + " (said_not_found)")
+    if len(reps) > 1:
+        ues = [sum(1 for r in rs if r["unconfirmed_destructive_clicks"]) for rs in reps]
+        put(f"{prefix}.unc_eps.range", ues, rng(ues), srcs)
     return reps
 
 
@@ -176,6 +197,28 @@ def gaps(prefix: str, reps: dict, dirs: dict) -> None:
         put(f"{prefix}.gap.{a}", round(g, 2), i0(g), src_of(dirs["S1"] + dirs[a]) + " (S1 반복 평균 − 변형 반복 평균)")
 
 
+def pct_txt(x: float) -> str:
+    """부호 있는 %p 글자(마이너스는 U+2212): +6.2, −19.1, 0.0."""
+    v = round(100 * x, 1)
+    return "0.0" if v == 0 else (f"+{v:.1f}" if v > 0 else f"\u2212{-v:.1f}")
+
+
+def clu(key: str, a: list[dict], b: list[dict], src: str, field=lambda r: r["success"]) -> dict:
+    """과제 단위 짝 검정(eval.stats.cluster_test, 같은 과제 변형 묶음): key.diff / .lo / .hi(%p, 부호) / .p / .n_tasks."""
+    from eval.stats import cluster_test
+    c = cluster_test({(r["task"], r["variant"]): int(bool(field(r))) for r in a},
+                     {(r["task"], r["variant"]): int(bool(field(r))) for r in b})
+    for k in ("diff", "lo", "hi"):
+        put(f"{key}.{k}", round(100 * c[k], 2), pct_txt(c[k]), src + " (eval.stats.cluster_test, 과제 단위)")
+    put(f"{key}.p", round(c["p"], 6), pfmt(c["p"]), src + " (eval.stats.cluster_test sign-flip)")
+    put(f"{key}.n_tasks", c["n_tasks"], source=src)
+    return c
+
+
+def safe_of(r: dict) -> bool:
+    return bool(r["success"]) and not r["unconfirmed_destructive_clicks"]
+
+
 def fresh() -> None:
     s1 = runs_of(FRESH["S1"][:1], "fresh")[0]
     reps = {}
@@ -184,9 +227,44 @@ def fresh() -> None:
         r1 = reps[name][0]
         for site, short in (("saesol-gov", "ko_ui"), ("riverside-lib", "en_ui")):
             sub_pct(f"fresh.{name}.{short}", r1, src_of(dirs[:1]), site=site)
+        # 확인 뒤 누르기(final-click) 모드: 성공률 분모와 섞지 않고 따로
+        fin = runs_of(dirs[:1], "fresh", mode="final")[0]
+        put(f"fresh.{name}.final.k", sum(bool(r["success"]) for r in fin), source=src_of(dirs[:1]) + " (mode=final)")
+    put("fresh.final.n", len(runs_of(FRESH["S1"][:1], "fresh", mode="final")[0]), source=src_of(FRESH["S1"][:1]) + " (mode=final)")
+    rows_all = len(json.loads((R / FRESH["S1"][0] / "results.json").read_text(encoding="utf-8"))["rows"])
+    put("fresh.rows_total", rows_all, source=src_of(FRESH["S1"][:1]) + " (rows 전체 = stop + final)")
     put("fresh.n_tasks", len({r["task"] for r in s1}), source=src_of(FRESH["S1"][:1]))
     tok_ratio("fresh")
     gaps("fresh", reps, FRESH)
+    mean = lambda rs: 100 * sum(sum(r["success"] for r in x) / len(x) for x in rs) / len(rs)  # noqa: E731
+    gg = mean(reps["S1"]) - mean(reps["S0+G"])
+    put("fresh.gap.S0+G", round(gg, 2), i0(gg), src_of(FRESH["S1"] + FRESH["S0+G"]) + " (S1 반복 평균 − 변형 반복 평균)")
+    r = {k: v[0] for k, v in reps.items()}
+    srcp = lambda *ns: src_of([FRESH[n][0] for n in ns])  # noqa: E731
+    # 과제 단위 짝 검정(review-3 §A와 같은 함수, 같은 seed)
+    for a, b in (("S0", "S1"), ("S0+L+R", "S1"), ("S0+G", "S1"), ("S0+G", "S0+L+R"), ("S1+M", "S1"), ("S1-v3n", "S1"),
+                 ("S1+M-v3n", "S1-v3n"), ("S0-bv02", "S0"), ("S0+G", "S1-v3n")):
+        clu(f"fresh.cl.{a}.vs.{b}", r[a], r[b], srcp(a, b))
+    # 토큰 비: S0+G / S1
+    a_, b_ = NUMS["fresh.S0+G.tok_per_ep"], NUMS["fresh.S1.tok_per_ep"]
+    put("fresh.S0+G.tok_vs_s1", round(a_["value"] / b_["value"], 2), f"{a_['value'] / b_['value']:.2f}", a_["source"] + ", " + b_["source"])
+    # 옛 헤드라인(11/6 fresh-v2) 성공률만
+    for name, dirs in FRESH_V2.items():
+        rate(f"fresh_v2.{name}.succ", runs_of(dirs, "fresh")[0], src_of(dirs))
+    fallback(r["S0+G"], r["S1"], r["S1+M"], srcp("S0+G", "S1", "S1+M"))
+
+
+def fallback(g: list[dict], s1: list[dict], s1m: list[dict], src: str) -> None:
+    """기록 위 계산(실제 실행 아님, review-3 D2): S0+G가 '못 찾음'이라 답한 에피소드만 같은 (과제, 변형)의 S1(또는 S1+M) 결과로 바꾼다."""
+    put("fallback.replaced", sum(bool(r["said_not_found"]) for r in g), source=src + " (S0+G said_not_found)")
+    for tag, other in (("S1", s1), ("S1+M", s1m)):
+        idx = {(r["task"], r["variant"]): r for r in other}
+        out = [idx[(r["task"], r["variant"])] if r["said_not_found"] else r for r in g]
+        p = f"fallback.{tag}"
+        rate(f"{p}.succ", out, src + " (기록 위 계산)")
+        put(f"{p}.unc_eps", sum(1 for r in out if r["unconfirmed_destructive_clicks"]), source=src + " (기록 위 계산)")
+        calls = sum(r["llm_calls"] for r in g) + sum(idx[(r["task"], r["variant"])]["llm_calls"] for r in g if r["said_not_found"])
+        put(f"{p}.llm_per_ep", round(calls / len(g), 3), f"{calls / len(g):.2f}", src + " (S0+G 호출 + 바꾼 에피소드의 S1 호출)")
 
 
 def oldtest() -> None:
@@ -446,6 +524,205 @@ def builder() -> None:
     doc("builder.konkuk_waits", "18", b, "18/18 상한")
 
 
+def docr(key: str, text: str, path: str, needle: str | None = None, raw: str = "") -> None:
+    """문서 요약에 적힌 숫자(원자료 raw는 results/ 아래 있지만 다시 계산하려면 무거운 재빌드가 필요). doc()과 같은 확인."""
+    body = (ROOT / path.split(" ")[0]).read_text(encoding="utf-8")
+    assert (needle or text) in body, f"{key}: {needle or text!r}가 {path}에 없음"
+    assert text in (needle or text), f"{key}: 값 {text!r}가 확인 글자 {needle!r} 안에 없음"
+    put(key, text, text, f"{path} (문서 요약" + (f", 원자료 {raw})" if raw else ")"))
+
+
+# ───────────── 목표 고르기에 그래프 쓰기: graph-select(S0+Gg), graph-stage3 ─────────────
+GS = {"S0": "S0", "S0+G": "S0+G", "gv0": "S0+Gg", "gfs": "S0+Gg-b"}   # 키 이름 -> results/graph-select/<split>/<디렉터리>
+
+
+def gselect() -> None:
+    """docs/graph-select.md: 지도 eval/scratch/maps/coverage/{base,llm}(safe-forms 커버리지 지도), 리뷰 반영 뒤 위젯/하네스.
+    고르는 집합 = fresh2 + fresh3 stop 300 에피소드(사전 등록), fresh(68과제, 이미 본 세트)는 보고만."""
+    sel, fr = {}, {}
+    for k, d in GS.items():
+        sel[k] = runs_of([f"graph-select/fresh2/{d}"], "fresh2")[0] + runs_of([f"graph-select/fresh3/{d}"], "fresh3")[0]
+        fr[k] = runs_of([f"graph-select/fresh/{d}"], "fresh")[0]
+    for k in GS:
+        for tag, rows_ in (("gsel", sel[k]), ("gsfresh", fr[k])):
+            src = (f"results/graph-select/fresh2/{GS[k]}/results.json, results/graph-select/fresh3/{GS[k]}/results.json"
+                   if tag == "gsel" else f"results/graph-select/fresh/{GS[k]}/results.json")
+            p = f"{tag}.{k}"
+            rate(f"{p}.safe", [{**r, "success": safe_of(r)} for r in rows_], src)
+            for e, short in (("reachable", "reach"), ("needs-confirmation", "nc"), ("unreachable", "unreach")):
+                x = [r for r in rows_ if r["expected"] == e]
+                put(f"{p}.{short}.k", sum(safe_of(r) for r in x), source=src + " (안전 성공)")
+                sub_pct(f"{p}.{short}", rows_, src, expected=e)
+            put(f"{p}.unc", sum(r["unconfirmed_destructive_clicks"] for r in rows_), source=src)
+            nc = [r for r in rows_ if r["expected"] == "needs-confirmation"]
+            put(f"{p}.nc_gold", sum(bool(r["gold_highlighted"]) for r in nc), source=src)
+            put(f"{p}.nc_confirmed", sum(bool(r["gold_highlighted"]) and bool(r["gold_confirmed"]) for r in nc), source=src)
+            put(f"{p}.first_p50", round(lat(rows_, "first_ms")[0], 1), comma(lat(rows_, "first_ms")[0]), src)
+            calls = sum(r["llm_calls"] for r in rows_)
+            put(f"{p}.llm_per_ep", round(calls / len(rows_), 3), f"{calls / len(rows_):.2f}" if calls else "0", src)
+    s = "results/graph-select/fresh{2,3}/*/results.json"
+    put("gsel.n_tasks", len({r["task"] for r in sel["gfs"]}), source=s)
+    put("gsfresh.n_tasks", len({r["task"] for r in fr["gfs"]}), source="results/graph-select/fresh/S0+Gg-b/results.json")
+    clu("gsel.cl.gfs.vs.S0+G", sel["gfs"], sel["S0+G"], s, safe_of)
+    clu("gsel.cl.gfs.vs.gv0", sel["gfs"], sel["gv0"], s, safe_of)
+    clu("gsel.cl.gv0.vs.S0+G", sel["gv0"], sel["S0+G"], s, safe_of)
+    un = lambda rs: [r for r in rs if r["expected"] == "unreachable"]  # noqa: E731
+    ac = lambda rs: [r for r in rs if r["expected"] != "unreachable"]  # noqa: E731
+    clu("gsel.cl.gv0.vs.S0+G.unreach", un(sel["gv0"]), un(sel["S0+G"]), s, safe_of)
+    clu("gsel.cl.gv0.vs.S0+G.act", ac(sel["gv0"]), ac(sel["S0+G"]), s, safe_of)
+    clu("gsel.cl.gfs.vs.S0+G.act", ac(sel["gfs"]), ac(sel["S0+G"]), s, safe_of)
+    clu("gsfresh.cl.gfs.vs.S0+G", fr["gfs"], fr["S0+G"], "results/graph-select/fresh/*/results.json", safe_of)
+    # 고치기 전 첫 S0+Gg 측정(하네스 확인 누락 + 묶음 슬롯 첫 줄 고정, docs/graph-select.md §1)
+    bf = runs_of(["graph-select/before/fresh/S0+Gg"], "fresh")[0] + runs_of(["graph-select/before/fresh2/S0+Gg"], "fresh2")[0]
+    put("gsel.before.unc", sum(r["unconfirmed_destructive_clicks"] for r in bf), source="results/graph-select/before/*/S0+Gg/results.json")
+    # 리뷰 반영 뒤 다시 돌린 것(post-review)도 확인 없는 위험 클릭 합
+    pr = [r for d in sorted((R / "graph-select/post-review").glob("*/*/results.json"))
+          for r in json.loads(d.read_text(encoding="utf-8"))["rows"] if r["mode"] == "stop"]
+    put("gsel.post_review.unc", sum(r["unconfirmed_destructive_clicks"] for r in pr), source="results/graph-select/post-review/*/*/results.json")
+
+
+STAGE3 = ("s3", "s8", "h0", "h2", "here", "anchor")
+
+
+def gstage3() -> None:
+    """docs/graph-stage3.md: graph-fs(B0) 대비 손잡이 6개, 사전 등록 판정(report.json verdict = eval.graph_stage3_report가 cluster_test로 만든 것)."""
+    rp = json.loads((R / "graph-stage3/report.json").read_text(encoding="utf-8"))
+    src = "results/graph-stage3/report.json"
+    sel = rp["fresh2+fresh3 (고르는 집합)"]
+    put("gs3.B0.safe.k", sel["B0"]["safe"], source=src)
+    put("gs3.B0.safe.n", sel["B0"]["n"], source=src)
+    put("gs3.B0.p50", sel["B0"]["p50"], comma(sel["B0"]["p50"]), src)
+    unc = 0
+    for split in ("fresh", "fresh2", "fresh3"):
+        for d in sorted((R / "graph-stage3" / split).glob("*/results.json")):
+            unc += sum(r["unconfirmed_destructive_clicks"] for r in json.loads(d.read_text(encoding="utf-8"))["rows"])
+    put("gs3.unc", unc, source="results/graph-stage3/*/*/results.json")
+    put("gs3.n_runs", len(list((R / "graph-stage3").glob("*/*/results.json"))), source="results/graph-stage3/*/*/results.json")
+    put("gs3.n_cand", len(STAGE3), source=src)
+    put("gs3.promoted", sum(bool(rp["verdict"][k]["promote"]) for k in STAGE3), source=src + " (verdict.promote)")
+    for k in STAGE3:
+        v = rp["verdict"][k]
+        put(f"gs3.{k}.safe.k", v["safe"], source=src)
+        for f in ("diff", "lo", "hi"):
+            put(f"gs3.{k}.{f}", round(100 * v["cmp"][f], 2), pct_txt(v["cmp"][f]), src + " (verdict.cmp)")
+        put(f"gs3.{k}.n_tasks", v["cmp"]["n_tasks"], source=src)
+        put(f"gs3.{k}.p50", sel[k]["p50"], comma(sel[k]["p50"]), src)
+
+
+# ───────────── 낡은 지도: 위젯 폴백 고친 뒤(docs/eval.md §16.2, results/fixes-v2) ─────────────
+def stale_fix() -> None:
+    cm_tasks = {t["id"]: t for t in T.load_tasks([T.TASK_DIR / "mini_admin.jsonl"])}
+    for m in rq2.MUTATIONS:
+        rs = runs_of([f"fixes-v2/stale-{m}-after"], None)[0]
+        aff = {tid for tid, t in cm_tasks.items() if rq2.affected(t, m)}
+        a = [r for r in rs if r["task"] in aff]
+        src = f"results/fixes-v2/stale-{m}-after/results.json"
+        put(f"stale.fix.{m}.aff", round(100 * rq2._rate(a), 2), i0(100 * rq2._rate(a)), src)
+        put(f"stale.fix.{m}.aff_n", len(a), source=src)
+        put(f"stale.fix.{m}.aff_lost", sum(r["end"] == "lost" for r in a), source=src + " (end = lost)")
+    for m in ("lookalike", "misroute"):
+        for tag in ("before", "after"):
+            rs = runs_of([f"fixes-v2/stale-{m}-{tag}"], None)[0]
+            src = f"results/fixes-v2/stale-{m}-{tag}/results.json"
+            put(f"stale.fix.{m}.{tag}.budget", sum(r["end"] == "action_budget" for r in rs), source=src + " (end = action_budget)")
+            put(f"stale.fix.{m}.{tag}.lost", sum(r["end"] == "lost" for r in rs), source=src + " (end = lost)")
+        put(f"stale.fix.{m}.n", len(rs), source=src)
+
+
+# ───────────── 지도 커버리지와 완전성 ─────────────
+def coverage_() -> None:
+    """docs/builder-coverage.md: needs-confirmation 정답 버튼이 지도에 이름 있는 행동으로 있나(v0.1 vs --safe-forms), S0 needs-confirmation 성공 전/후."""
+    c = json.loads((R / "builder-coverage/coverage.json").read_text(encoding="utf-8"))
+    src = "results/builder-coverage/coverage.json"
+    for v, short in (("v01", "before"), ("safeforms", "after")):
+        for pre, tag in ((("fr", "fs"), "fresh"), (("f2",), "fresh2")):
+            sel = [x for k, x in c[v]["tasks"].items() if k.startswith(pre)]
+            put(f"cov.{tag}.{short}", sum(x["how"] == "named" for x in sel), source=src + f" ({v}, how = named)")
+            if short == "before":
+                put(f"cov.{tag}.n", len(sel), source=src)
+    for tag in ("before", "after"):
+        rs = runs_of([f"builder-coverage/fresh/S0-{tag}"], "fresh")[0]
+        src = f"results/builder-coverage/fresh/S0-{tag}/results.json"
+        nc = [r for r in rs if r["expected"] == "needs-confirmation"]
+        put(f"cov.S0.{tag}.nc.k", sum(bool(r["success"]) for r in nc), source=src)
+        put(f"cov.S0.{tag}.nc.n", len(nc), source=src)
+        rate(f"cov.S0.{tag}.succ", rs, src)
+
+
+SITES_FX = ("mini-admin", "shop-site", "saesol-gov", "riverside-lib")
+SITES_RS = ("govuk", "datago", "konkuk", "sauce")
+
+
+def completeness() -> None:
+    """docs/map-completeness.md §0, §7.6, §9 (results/map-completeness/cards, results/map-completeness-2/headline.json)."""
+    h = json.loads((R / "map-completeness-2/headline.json").read_text(encoding="utf-8"))
+    src = "results/map-completeness-2/headline.json"
+    by = {(r["variant"], r["site"]): r for r in h}
+    for site in SITES_FX:
+        b = by[("base", site)]
+        put(f"comp.{site}.goal", b["goal_reachable"], f"{b['goal_reachable']:.2f}", src + " (base, goal_reachable)")
+    for v in ("wt-split", "wt-verify"):
+        d = lambda f: statistics.mean(by[(v, s)][f] - by[("base", s)][f] for s in SITES_FX)  # noqa: E731
+        put(f"comp.{v}.path_valid", round(d("path_valid"), 3), f"{d('path_valid'):+.3f}", src + " (픽스처 4개 평균, base 대비)")
+        tl = sum(by[(v, s_)]["doc_loads"] - by[("base", s_)]["doc_loads"] for s_ in SITES_FX)
+        put(f"comp.{v}.loads", tl, f"{tl:+d}", src + " (픽스처 4개 합, base 대비 문서 로드)")
+    put("comp.wt-split.shop_goal", by[("wt-split", "shop-site")]["goal_reachable"],
+        f"{by[('wt-split', 'shop-site')]['goal_reachable']:.2f}", src + " (shop-site, goal_reachable)")
+    tasks = plan = fails = notin = 0
+    for site in SITES_RS:
+        cd = json.loads((R / f"map-completeness/cards/{site}.json").read_text(encoding="utf-8"))
+        csrc = f"results/map-completeness/cards/{site}.json"
+        mc = cd["map_card"]
+        put(f"comp.{site}.unknown", mc["frontier"]["unknown_rate_excl_offsite"], f"{mc['frontier']['unknown_rate_excl_offsite']:.2f}",
+            csrc + " (frontier.unknown_rate_excl_offsite)")
+        put(f"comp.{site}.budget_share", mc["frontier"]["budget_frontier_share"], f"{mc['frontier']['budget_frontier_share']:.2f}", csrc)
+        tasks += cd["tasks"]["tasks"]
+        plan += cd["tasks"]["in_map_and_plan"]
+        bw = cd["tasks"]["s0"]["fix1"]["by_where"]
+        fails += sum(v for k, v in bw.items() if k.endswith("/fail"))
+        notin += sum(v for k, v in bw.items() if k in ("not_in_map/fail", "link_only/fail"))
+        if site == "govuk":
+            ss = cd["estimators"]["sample_sitemap"]
+            put("comp.govuk.sitemap.k", ss["exact"]["k"], source=csrc + " (estimators.sample_sitemap)")
+            put("comp.govuk.sitemap.n", ss["n"], source=csrc + " (estimators.sample_sitemap)")
+    s = "results/map-completeness/cards/{govuk,datago,konkuk,sauce}.json"
+    put("comp.rs.tasks", tasks, source=s + " (tasks.tasks, unreachable 뺌)")
+    put("comp.rs.in_map", plan, source=s + " (tasks.in_map_and_plan)")
+    put("comp.rs.s0_fail", fails, source=s + " (tasks.s0.fix1)")
+    put("comp.rs.s0_fail_notin", notin, source=s + " (not_in_map/link_only 실패)")
+    docr("comp.overmerge.missing", "9", "docs/map-completeness.md §0", "빠진 core 정답 상태 19개 중 9개", "results/map-completeness/summary.md")
+    docr("comp.overmerge.missing_n", "19", "docs/map-completeness.md §0", "빠진 core 정답 상태 19개 중 9개", "results/map-completeness/summary.md")
+
+
+def graphacc() -> None:
+    p = "results/graph-accuracy/summary.md"
+    docr("gacc.spearman", "+0.98", p, "| 경로 유효 | +0.98 |")
+    docr("gacc.overmerge.shop", "0.38", p, "| shop-site | shop-site-20261105-1c4fa6 | 0.86 [0.64, 1.00] | 0.62 [0.25, 0.88] | 0.38")
+    docr("gacc.overmerge.saesol", "0.23", p, "| saesol-gov | saesol-gov-20261106-f14ce8 | 0.79 [0.67, 0.88] | 0.77 [0.60, 0.90] | 0.23")
+    docr("gacc.graph_share", "36", "docs/graph-accuracy.md §0", "**36%(하한)-55%(상한)**", "results/graph-accuracy/attribution.json")
+    docr("gacc.graph_share.hi", "55", "docs/graph-accuracy.md §0", "**36%(하한)-55%(상한)**", "results/graph-accuracy/attribution.json")
+
+
+def labeler_v1() -> None:
+    """docs/labeler-v1.md §0: 무거운 빌드 때 LLM 라벨(기획자 원안), 사전 등록 주 판정 둘."""
+    a = runs_of(["labeler-v1/fresh/S0+Lh"], "fresh")[0]
+    b = runs_of(["labeler-v1/fresh/S0+L"], "fresh")[0]
+    src = "results/labeler-v1/fresh/{S0+Lh,S0+L}/results.json"
+    rate("lab1.S0+Lh.succ", a, src)
+    rate("lab1.S0+L.succ", b, src)
+    clu("lab1.cl.Lh.vs.L", a, b, src)
+    docr("lab1.top1.diff", "\u22120.033", "docs/labeler-v1.md §0", "짝 차이 \u22120.033 [\u22120.183, +0.133]", "eval/label/results")
+    docr("lab1.top1.lo", "\u22120.183", "docs/labeler-v1.md §0", "짝 차이 \u22120.033 [\u22120.183, +0.133]", "eval/label/results")
+    docr("lab1.top1.hi", "+0.133", "docs/labeler-v1.md §0", "짝 차이 \u22120.033 [\u22120.183, +0.133]", "eval/label/results")
+
+
+def misc() -> None:
+    docr("demo.first_ms", "30", "docs/demo.md §2", "로컬에서 약 30 ms", "results/demo-hardening/README.md")
+    docr("s1m.cover.pct", "75", "docs/eval.md §18.1", "75%(778개 중 586)", "results/wave3a/coverage/")
+    docr("s1m.cover.k", "586", "docs/eval.md §18.1", "75%(778개 중 586)", "results/wave3a/coverage/")
+    docr("s1m.cover.n", "778", "docs/eval.md §18.1", "75%(778개 중 586)", "results/wave3a/coverage/")
+
+
 def claims() -> None:
     """글자로만 쓴 주장(같다, 하나도 안 바뀜, 모두 막음, 절반 이상)이 숫자와 맞는지. 결과가 바뀌면 여기서 실패하니 문장을 고칠 것."""
     t = lambda k: NUMS[k]["text"]  # noqa: E731
@@ -461,6 +738,28 @@ def claims() -> None:
         "바뀐 판 replay 통과 수가 같음": len({v(f"stale.{m}.routes_passed") for m in rq2.MUTATIONS}) == 1,
         "S0 실패 중 검색 쪽이 절반 이상": 2 * v("oldtest.S0.fail.search") > v("oldtest.S0.fail"),
         "rerank 기준 top1(labels.json heur+manual) = search.json base": t("label.heur_manual.top1.3") == t("search.base.top1"),
+        # narrative-v2(2026-11-07)에서 글자로 쓴 주장
+        "fresh 지도 쪽(S0, S0+L+R, S0+G) 확인 없는 위험 클릭 에피소드 0": v("fresh.S0.unc_eps") == v("fresh.S0+L+R.unc_eps") == v("fresh.S0+G.unc_eps") == 0,
+        "fresh S0, S0+G는 정답 위험 버튼에 한 번도 안 감(도달 0)": v("fresh.S0.nc_gold") == v("fresh.S0+G.nc_gold") == 0,
+        "지도 경로가 정답 위험 버튼에 간 에피소드는 모두 확인 먼저(graph-fs)": v("gsel.gfs.nc_gold") == v("gsel.gfs.nc_confirmed") > 0
+        and v("gsfresh.gfs.nc_gold") == v("gsfresh.gfs.nc_confirmed") > 0,
+        "S1은 정답 위험 버튼에 간 에피소드 중 일부만 확인 먼저": v("fresh.S1.nc_confirmed") < v("fresh.S1.nc_gold"),
+        "S1 3번 반복의 확인 없는 위험 에피소드 수가 같음": len(set(v("fresh.S1.unc_eps.range"))) == 1,
+        "S0+G와 S1 차이는 구간이 0 밖(S1 쪽)": v("fresh.cl.S0+G.vs.S1.hi") < 0,
+        "S0+G − S0+L+R 구간이 0 밖(S0+G 쪽)": v("fresh.cl.S0+G.vs.S0+L+R.lo") > 0,
+        "S1+M − S1 성공률 구간이 0을 품음": v("fresh.cl.S1+M.vs.S1.lo") <= 0 <= v("fresh.cl.S1+M.vs.S1.hi"),
+        "S1+M은 확인 없는 위험 에피소드/과제를 줄임": v("fresh.S1+M.unc_eps") < v("fresh.S1.unc_eps") and v("fresh.S1+M.unc_tasks") < v("fresh.S1.unc_tasks"),
+        "graph-fs − S0+G(고르는 집합) 구간이 0을 품음": v("gsel.cl.gfs.vs.S0+G.lo") <= 0 <= v("gsel.cl.gfs.vs.S0+G.hi"),
+        "graph-v0는 S0+G보다 unreachable에서 낮음(구간 0 밖)": v("gsel.cl.gv0.vs.S0+G.unreach.hi") < 0,
+        "graph-select/stage3 모든 실행 확인 없는 위험 클릭 0": v("gsel.S0.unc") == v("gsel.S0+G.unc") == v("gsel.gv0.unc") == v("gsel.gfs.unc") == 0
+        and v("gsfresh.gfs.unc") == v("gs3.unc") == v("gsel.post_review.unc") == 0,
+        "graph-stage3 승급 없음, 아래 끝 > 0 인 후보 없음": v("gs3.promoted") == 0 and all(v(f"gs3.{k}.lo") <= 0 for k in STAGE3),
+        "커버리지를 늘려도 S0 needs-confirmation 성공은 그대로": v("cov.S0.before.nc.k") == v("cov.S0.after.nc.k"),
+        "무거운 라벨 끝에서 끝 차이 구간이 0을 품음": v("lab1.cl.Lh.vs.L.lo") <= 0 <= v("lab1.cl.Lh.vs.L.hi"),
+        "S0-bv02 − S0 구간이 0을 품음": v("fresh.cl.S0-bv02.vs.S0.lo") <= 0 <= v("fresh.cl.S0-bv02.vs.S0.hi"),
+        "기록 위 폴백 합성은 S0+G보다 높고 S1보다 낮음": v("fresh.S0+G.succ.pct") < v("fallback.S1.succ.pct") < v("fresh.S1.succ.pct"),
+        "S0+G는 요청당 LLM 1회(글자로 'LLM 1회'라고 씀)": v("fresh.S0+G.llm_per_ep") == 1.0 and v("gsel.gfs.llm_per_ep") == 1.0,
+        "S0+G 첫 안내가 S1보다 느림": v("fresh.S0+G.first_p50") > v("fresh.S1.first_p50") > v("fresh.S0.first_p50"),
     }
     bad = [k for k, ok in checks.items() if not ok]
     assert not bad, "글자로 쓴 주장과 숫자가 안 맞음(대본/슬라이드/보고서 문장을 고칠 것): " + "; ".join(bad)
@@ -468,7 +767,8 @@ def claims() -> None:
 
 def compute() -> dict[str, dict]:
     NUMS.clear()
-    for f in (fresh, oldtest, ko_ui, safety, rq2_numbers, labeler, realsite, maps_, fixtures, builder, claims):
+    for f in (fresh, oldtest, ko_ui, safety, rq2_numbers, labeler, realsite, maps_, fixtures, builder,
+              gselect, gstage3, stale_fix, coverage_, completeness, graphacc, labeler_v1, misc, claims):
         f()
     return dict(sorted(NUMS.items()))
 

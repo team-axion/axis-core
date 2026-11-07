@@ -36,8 +36,8 @@ def _tool(name: str):
 MK = _tool("make_numbers")
 RN = _tool("render_numbers")
 
-RESULT_SLIDES = ("s04_summary", "s07_builder", "s08_pipeline", "s09_labeler", "s11_design", "s12_rq1", "s13_failures",
-                 "s14_cost", "s15_risk", "s16_rq2", "s17_stale", "s18_limits", "s19_demo", "s20_roadmap")
+RESULT_SLIDES = ("s04_summary", "s07_builder", "s08_pipeline", "s09_labeler", "s10_widget", "s11_design", "s12_rq1",
+                 "s13_expected", "s14_graph", "s15_cost", "s16_risk", "s17_rq2", "s18_limits", "s19_demo", "s20_roadmap")
 TOKEN = re.compile(r"(?<![A-Za-z0-9_.\\])\d+(?:[.,]\d+)*(?![A-Za-z0-9_])")
 UNIT = re.compile(r"(\d)(ms|s)\b")   # 1136ms처럼 단위가 붙은 숫자도 잡게 띄운다
 # 결과가 아닌 숫자(지우고 나서 검사). 결과 모양 숫자를 가리지 않게 설계 문구 그대로 적는다. (패턴, 이유)
@@ -62,6 +62,8 @@ ALLOW = [
     (r"\\S\d+(\.\d+)?|§\d+(-\d+)?(\.\d+)?", "문서 절 번호"),
     (r"^(0|25|50)%$", "RQ2 노이즈 비율 축(설계)"),
     (r"Jaccard[^\n]{0,4}1\.0|재빌드 ID 일치", "결정성 1.0은 '같다'의 뜻"),
+    (r"LLM 1회", "S0+G의 정의(요청당 LLM 1회, make_numbers.claims가 fresh.S0+G.llm_per_ep = 1.00을 확인)"),
+    (r"대조 예시 2개|이웃 [0-2]칸", "graph-select/graph-stage3 설계(graph-fs 프롬프트 예시 수, 이웃 칸 손잡이 값, docs/graph-stage3.md §1.2)"),
 ]
 # build.py 문자열 전체가 이것이면 통과: s07 재빌드 ID 일치 1.0(=완전히 같음), s04·s20 쪽 번호, 차트 숫자 서식, s11 과제 45개·요청 5가지
 ALLOW_BUILD_EXACT = {"1.0", "4", "20", "0.00", '0"%"', "45", "5"}
@@ -92,6 +94,9 @@ def _regions_tex(src: str) -> list[str]:
 
 def _build_strings() -> list[tuple[str, str]]:
     tree = ast.parse((ROOT / "slides" / "build.py").read_text(encoding="utf-8"))
+    names = {fn.name for fn in tree.body if isinstance(fn, ast.FunctionDef)}
+    missing = set(RESULT_SLIDES) - names
+    assert not missing, f"RESULT_SLIDES에 있는데 build.py에 없는 슬라이드 함수(이름이 바뀌었으면 목록도 고칠 것): {missing}"
     out = []
     for fn in tree.body:
         if isinstance(fn, ast.FunctionDef) and fn.name in RESULT_SLIDES:
