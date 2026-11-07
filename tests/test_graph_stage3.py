@@ -99,10 +99,27 @@ def test_1_knobs():
             sc = store.anchor_scores(sm, nm)
             if a.dst_state not in sc:
                 continue
-            rank = store._with_anchor(sm, nm, store._lexical(sm, nm))
+            lex = store._lexical(sm, nm)
+            if not lex:
+                continue
+            rank = store._with_anchor(sm, nm, lex)
+            # 앵커 점수가 순위 사전에 max로 들어감
+            assert rank[(a.dst_state, None)][0] >= sc[a.dst_state] - 1e-9, (sm.gv.manifest.site, nm)
+            # 앵커 없이 상위 5 화면 밖이고, 앵커 점수가 5번째 화면 점수보다 높으면 앵커를 켜면 상위 화면에 든다
+            def top5(r):
+                st: dict = {}
+                for (gs, ga), (v, _) in sorted(r.items(), key=lambda kv: -kv[1][0]):
+                    x = gs or sm.gv.actions[ga].src_state
+                    st.setdefault(x, v)
+                return list(st.items())[:5]
+            before = top5(lex)
+            after = {x for x, _ in top5(rank)}
+            if a.dst_state not in dict(before) and len(before) == 5 and sc[a.dst_state] > before[-1][1]:
+                assert a.dst_state in after, (sm.gv.manifest.site, nm)
+                RESULTS.setdefault("anchor_entered", 0)
+                RESULTS["anchor_entered"] += 1
             gl = store.graph_list(sm, rank, 5, 60, 0)
-            if (a.dst_state, None) in store._goal_docs(sm):
-                assert a.dst_state in {sid_of(sm, c) for c in gl} or len({sid_of(sm, c) for c in gl}) == 5, (sm.gv.manifest.site, nm)
+            assert {x for x in after} == {sid_of(sm, c) for c in gl}, (sm.gv.manifest.site, nm)
             hit += 1
             if hit >= 20:
                 break
@@ -111,7 +128,45 @@ def test_1_knobs():
     c = SearchConfig(graph_pick=True)
     assert (c.graph_hops, c.graph_here, c.graph_anchor) == (1, False, False)
     assert "graph_hops" not in c.describe() and "graph_here" not in c.describe()
-    RESULTS["knobs"] = {"queries": n_q, "anchor_checked": hit}
+    # 합성: 다른 화면 5개가 낮은 점수(MIN_SCORE)로만 걸린 순위에 앵커 점수가 더 높은 화면을 넣으면 그 화면이 상위 5에 든다(실제 요청에서는 0번이라 따로)
+    synth = 0
+    for sm in sms:
+        first = store._goal_docs(sm)
+        for a in sm.gv.actions.values():
+            nm = a.locator.name if a.locator else None
+            if not nm or not a.dst_state or a.dst_state == a.src_state or (a.dst_state, None) not in first:
+                continue
+            sc = store.anchor_scores(sm, nm).get(a.dst_state, 0.0)
+            if sc <= store.MIN_SCORE + 0.01:
+                continue
+            others = [x for x in sm.gv.states if x != a.dst_state and (x, None) in first][:5]
+            fake = {(x, None): (store.MIN_SCORE, first[(x, None)]) for x in others}
+            assert a.dst_state not in {sid_of(sm, c) for c in store.graph_list(sm, fake, 5, 60, 0)}
+            gl = store.graph_list(sm, store._with_anchor(sm, nm, fake), 5, 60, 0)
+            assert sid_of(sm, gl[0]) == a.dst_state, (sm.gv.manifest.site, nm)      # 점수가 가장 높아 첫 화면
+            synth += 1
+            break
+    assert synth >= 2, synth
+    # 앵커가 어휘 결과 없는 요청을 '목록 있음'으로 바꾸지 않음(전체 목록 물러남/관문 그대로)
+    for sm in sms:
+        cfg = cfg_of("graph-fs-anchor")
+        assert store._graph_pick(sm, "zzqx 없는말", [], {}, 5, cfg, store.LLMStats(), PickLLM(0)) == []
+    # plan_for_query가 graph_here일 때 현재 화면을 search_goals에 넘김(평가는 app.py -> plan_for_query 경로)
+    sm = sms[0]
+    cfg = cfg_of("graph-fs-here")
+    q = next(q for q in QUERIES if store._lexical(sm, q))
+    top = {sid_of(sm, c) for c in store.graph_list(sm, store._lexical(sm, q), cfg.graph_states, cfg.graph_cap, cfg.graph_hops)}
+    mid = next(s for s in sm.gv.states if s != sm.entry and s not in top)
+    orig = store._llm_for
+    store._llm_for = lambda c: PickLLM(1)
+    try:
+        cands, _, _, lat = store.plan_for_query(sm, q, mid, cfg=cfg)
+        base_c, _, _, _ = store.plan_for_query(sm, q, mid, cfg=cfg_of("graph-fs"))
+    finally:
+        store._llm_for = orig
+    assert lat["llm_calls"] == 1 and sid_of(sm, cands[0]) == mid, (cands[:1], mid)
+    assert sid_of(sm, base_c[0]) != mid                    # 손잡이 끄면 현재 화면이 1번 줄이 아님
+    RESULTS["knobs"] = {"queries": n_q, "anchor_checked": hit, "anchor_entered": RESULTS.get("anchor_entered", 0), "anchor_synth": synth}
 
 
 # ───────── 2 안전 ─────────

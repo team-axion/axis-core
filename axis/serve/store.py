@@ -526,7 +526,7 @@ def _graph_pick(sm: SiteMap, query: str, lexical: list[dict], best: dict, k: int
                 here: Optional[str] = None) -> list[dict]:
     """LLM 1회: graph_list(상위 화면 + 나가는 행동 + 이웃)에서 하나(0 = 없음). 어휘 결과가 없으면 지도 전체 목록(태그 포함)을 쓴다."""
     from axis.serve.search import graph_messages
-    rank = _with_anchor(sm, query, best) if cfg.graph_anchor else best
+    rank = _with_anchor(sm, query, best) if cfg.graph_anchor and best else best   # 어휘 결과 없으면 B0처럼 전체 목록/관문(리뷰 LOW)
     gl = graph_list(sm, rank, cfg.graph_states, cfg.graph_cap, cfg.graph_hops, here if cfg.graph_here else None)
     if not gl:
         if cfg.graph_gate and lexical_gate(sm, query):

@@ -190,3 +190,19 @@ python -m eval.graph_stage3_diag && python -m eval.graph_stage3_diag --splits fr
 
 지도 `eval/scratch/maps/coverage/llm/*`(git 밖)는 graph-select 작업 공간 사본, B0 LLM 캐시는 graph-select (b) 캐시 사본을 `results/graph-stage3/<split>/B0/cache`에 둔다.
 결과 디렉터리의 cache/, traces/, *.log는 git 무시(results.json, summary.md만 커밋).
+
+## 6. 독립 코드 리뷰 (읽기 전용 1회, 결과 뒤) 와 반영
+
+CRITICAL/HIGH 0, MEDIUM 2, LOW 4. §1.2 정의와 코드가 맞고, 기본값은 graph-select와 순서까지 같으며, 판정 방향/부분 집합이 맞다는 확인. 전부 반영했다:
+
+| 지적 | 반영 | 이번 숫자 영향 |
+|---|---|---|
+| MEDIUM 승급 후보 여럿일 때 동점 규칙이 §1.3과 다름(1 에피소드 이내 → 오답 테두리 → p95) | 리포트가 §1.3대로 고름 | 없음(승급 0) |
+| MEDIUM 앵커 테스트가 `or len(top)==5`로 늘 통과 | 순위 사전에 앵커 점수가 max로 들어가는지 + 합성 순위(다른 화면 5개 낮은 점수)에서 앵커 화면이 첫 화면이 되는지 시험. `_with_anchor`를 no-op로 바꾸면 실패 확인 | 없음 |
+| LOW 어휘 결과가 없을 때 앵커가 전체 목록 물러남/관문을 건너뛸 수 있음 | `graph_anchor and best`일 때만 앵커. 측정 요청 640개 중 해당 0개(리뷰어 확인, 진단 json 바이트 같음) | 없음 |
+| LOW Bonferroni 칸이 방향을 안 봄 | '좋은 쪽'만 '남음' | 없음 |
+| LOW 실행이 덜 끝나도 판정 | 짝 수가 B0와 같아야 승급, 표에 짝 수 표시(전부 300/300, here 105/105) | 없음 |
+| LOW plan_for_query가 here를 넘기는지 시험 없음 | `_llm_for`를 가짜 LLM으로 바꿔 plan_for_query 경로에서 현재 화면이 1번 줄인지 시험. here를 떨어뜨리면 실패 확인 | 없음 |
+
+열린 질문(안 고침, 사전 등록 정의 그대로): 앵커 점수는 앵커 문서를 더한 BM25(IDF가 조금 다름)라 원래 점수와 엄밀히 같은 척도가 아님. 후보 LLM 캐시는 빈 채로
+시작했는데 anchor가 99.7% 같은 목록에서 결과가 B0와 에피소드 단위로 같아, 서버 답이 사실상 결정적이었다 [측정 + 추론].
