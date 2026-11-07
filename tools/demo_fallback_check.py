@@ -3,7 +3,7 @@
 
     python tools/demo_fallback_check.py [--out results/demo-hardening/fallback.json]
 
-1. vLLM이 502만 냄(가짜 서버) + 서버 --llm-rerank  -> /session 200, BM25 후보 그대로, note.llm.errors >= 1
+1. vLLM이 502만 냄(가짜 서버) + 서버 --llm-rerank  -> /session 200, BM25 후보 그대로, 응답 llm.errors >= 1
 2. vLLM 자리에 아무것도 없음(연결 거절) + --llm-rerank -> 위와 같음
 3. 안내 중 서버 재시작 -> 새로 고친 페이지에서 위젯이 닫힌 상태(옛 토큰 401), 다시 물으면 미리보기
 판정 기준은 results/demo-hardening/prereg.md B. 하나라도 어긋나면 exit 1.
@@ -81,7 +81,7 @@ def llm_case(llm_url: str) -> dict:
     try:
         r, secs = session(port, "mini-admin", "주문 취소하고 싶어")
         out = {"top3": [c["text"] for c in r["candidates"][:3]], "secs": round(secs, 2),
-               "llm_errors": (r.get("note") or {}).get("llm", {}).get("errors"), "llm_calls_field": r["llm_calls"],
+               "llm_errors": (r.get("llm") or {}).get("errors"), "llm_calls_field": r["llm_calls"],
                "steps": len(r["plan"]["steps"])}
         out["ok"] = out["top3"][:1] == ["주문 취소하기"] and (out["llm_errors"] or 0) >= 1 and secs < 10 and out["steps"] == 3
         return out

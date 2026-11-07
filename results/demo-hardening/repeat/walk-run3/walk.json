@@ -1,0 +1,151 @@
+{
+ "s0_ready": {
+  "ok": true,
+  "sites": [
+   "datago",
+   "govuk",
+   "govuk-demo",
+   "hanbit-living",
+   "konkuk",
+   "mini-admin",
+   "sauce"
+  ],
+  "fab": true,
+  "secs": 0.07
+ },
+ "s1_ask": {
+  "ok": true,
+  "top3": [
+   "주문 취소하기",
+   "주문 목록 보기",
+   "주문 상세 보기"
+  ],
+  "steps": [
+   "'Orders' 링크를 누르세요",
+   "목록에서 원하는 항목을 고르세요",
+   "'Confirm cancel' 버튼을 누르세요되돌릴 수 없음이 버튼을 누"
+  ],
+  "last_badge": "되돌릴 수 없음",
+  "secs": 0.08
+ },
+ "s2_follow": {
+  "ok": true,
+  "first_msg": "잘 가고 있어요.",
+  "trail": [
+   [
+    "guide",
+    0,
+    3
+   ],
+   [
+    "pick",
+    1,
+    3
+   ],
+   [
+    "guide",
+    1,
+    3
+   ],
+   [
+    "confirm",
+    2,
+    3
+   ]
+  ],
+  "secs": 0.35
+ },
+ "s3_confirm": {
+  "ok": true,
+  "show_disabled_before_ack": true,
+  "ring_before_ack": null,
+  "ring_on_confirm_cancel": true,
+  "secs": 0.16
+ },
+ "s3b_stop": {
+  "ok": true,
+  "phase": "closed",
+  "secs": 0.03
+ },
+ "s4_replan": {
+  "ok": true,
+  "msg": "다른 화면으로 오셨네요. 여기서 가는 길을 다시 찾았어요.",
+  "pos": "0",
+  "n": "3",
+  "secs": 0.25
+ },
+ "s5_lost": {
+  "ok": true,
+  "phase": "lost",
+  "msg": "지도에 없는 화면이에요. 여기서 다시 찾거나 시작 화면으로 가세요.",
+  "secs": 0.03
+ },
+ "s5b_stop": {
+  "ok": true,
+  "secs": 0.02
+ },
+ "h1_hover": {
+  "ok": true,
+  "top3": [
+   "의자 화면 열기",
+   "오크 의자 화면 열기",
+   "의자 목록으로"
+  ],
+  "steps": [
+   "'가구' 메뉴에 마우스를 올려 펼치세요",
+   "목록에서 '의자' 항목을 고르세요"
+  ],
+  "kind": "hover",
+  "tip": "'가구' 위에 마우스를 올려 두세요. 메뉴가 펼쳐지면 다음 항목을 표시할게요. 누르지 말고 올려만 두세요(누르면 다른 화면으로 가요).",
+  "secs": 0.18
+ },
+ "h2_hover_child": {
+  "ok": true,
+  "ring2": true,
+  "secs": 0.09
+ },
+ "h3_arrive": {
+  "ok": true,
+  "msg": "도착했어요! 안내를 마칩니다.",
+  "survey_shown": 1,
+  "secs": 0.13
+ },
+ "h4_cookie": {
+  "ok": true,
+  "text": "먼저 이 창을 닫으세요",
+  "tip": "'닫기' 버튼을 누르면 창이 닫혀요.",
+  "ring_on_close_x": true,
+  "banner_still_there": true,
+  "secs": 0.99
+ },
+ "h5_cookie_closed": {
+  "ok": true,
+  "text": "'매장 찾기' 링크를 누르세요",
+  "secs": 0.18
+ },
+ "g1_govuk_offline": {
+  "ok": true,
+  "연금 얼마 받는지 알고 싶어": {
+   "top": [
+    "국가 연금 예상 수령액 확인하기",
+    "연금 받는 나이 확인하기"
+   ],
+   "steps": [
+    "'Check your State Pension forecast' 링크를 누르세요"
+   ],
+   "llm_calls": 0
+  },
+  "자동차세 내고 싶어": {
+   "top": [
+    "자동차세 내기",
+    "자동차 정기검사(MOT) 이력 조회하기"
+   ],
+   "steps": [
+    "'Tax your vehicle' 링크를 누르세요"
+   ],
+   "llm_calls": 0
+  },
+  "secs": 0.04
+ },
+ "_foreign_requests": []
+}

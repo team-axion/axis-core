@@ -2,7 +2,7 @@
 """데모 리허설: 이미 떠 있는 데모 서버(:8765) + mini_admin(:8000) + 한빛 리빙(:8001)을 docs/demo.md §2 대본 순서대로
 헤드리스 Chromium으로 따라가고, 단계마다 화면을 찍는다. 외부 접속 0(gov.uk는 저장된 지도에 /session만), LLM 0.
 
-    python tools/demo_walk.py [--out results/demo-hardening/walk] [--headed]
+    python tools/demo_walk.py [--out results/demo-hardening/walk] [--headed] [--channel chrome]   # chrome = 설치된 Google Chrome
 
 먼저 띄울 것(docs/demo.md §1):
     python -m axis.serve --maps maps eval/maps/hanbit-living
@@ -217,12 +217,14 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(ROOT / "results" / "demo-hardening" / "walk"))
     ap.add_argument("--headed", action="store_true")
+    ap.add_argument("--channel", help="chrome이면 Playwright Chromium 대신 이 맥에 설치된 Google Chrome")
     a = ap.parse_args()
     out_dir = Path(a.out)
     out_dir.mkdir(parents=True, exist_ok=True)
     res, foreign = {}, []
     with sync_playwright() as p:
-        b = p.chromium.launch(headless=not a.headed)
+        b = p.chromium.launch(headless=not a.headed, channel=a.channel)
+        print("browser", b.version, flush=True)
         ctx = b.new_context(viewport={"width": 1280, "height": 860}, locale="ko-KR")
         ctx.add_init_script(HOOK)
         ctx.on("request", lambda r: foreign.append(r.url)

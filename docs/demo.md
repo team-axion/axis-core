@@ -29,7 +29,7 @@ $PY -m tests.fixtures.widget_v2_site --port 8001 --widget http://127.0.0.1:8765/
   `$PY -m tests.test_demo_e2e --rebuild`가 이 과정을 임시 폴더에서 한다. 한빛 리빙 지도는 `$PY -m eval.widget_v2 build`(배너 없이 빌드, 휴리스틱 라벨만).
 - 위젯/관측기를 고치면 `$PY tools/sync_extension.py`로 확장 사본을 맞춘다(테스트가 다르면 실패시킴).
 - 서버 옵션: `--maps`, `--port`, `--db`(기본 `axis.db`, git 무시). 요청마다 `latency_ms`, `llm_calls`가 응답에 있고 로그에도 찍힌다(기본 0).
-- 검색 옵션(2026-11-06, `feat/llm-labeler`, 측정은 `docs/labeler.md` §3.4): `--lex base|strip|tri|strip+tri|strip+tri+word2`(기본 base), `--label-sets a,b`, `--llm-rerank`(상위 5개를 학교 서버 LLM이 다시 고름, 요청당 0-1회), `--llm-rerank-reject`, `--llm-rewrite max|concat`. **데모 기본은 전부 끔(LLM 0회)**. 켜면 `/plan`과 위젯 `/session` 시작 둘 다에 적용되고, LLM이 실패(502, 연결 거절, 8초 초과)하면 그 요청은 BM25 결과로 물러난다(응답 `note.llm.errors`, §2.2에서 확인).
+- 검색 옵션(2026-11-06, `feat/llm-labeler`, 측정은 `docs/labeler.md` §3.4): `--lex base|strip|tri|strip+tri|strip+tri+word2`(기본 base), `--label-sets a,b`, `--llm-rerank`(상위 5개를 학교 서버 LLM이 다시 고름, 요청당 0-1회), `--llm-rerank-reject`, `--llm-rewrite max|concat`. **데모 기본은 전부 끔(LLM 0회)**. 켜면 `/plan`과 위젯 `/session` 시작 둘 다에 적용되고, LLM이 실패(502, 연결 거절, 8초 초과)하면 그 요청은 BM25 결과로 물러난다(응답 `llm.errors`, StepEvent `note.llm_errors`, §2.2에서 확인).
 
 ## 2. 11/21 데모 대본 (3분)
 
@@ -46,7 +46,8 @@ $PY -m tests.fixtures.widget_v2_site --port 8001 --widget http://127.0.0.1:8765/
 | 2:35-3:00 | ③ 탭(확장). **도움** → "연금 얼마 받는지 알고 싶어" → 안내 시작. 마무리: "안내하는 동안 LLM 호출은 0번, Enter에서 첫 테두리까지 로컬에서 약 30 ms." | 후보 1위 "국가 연금 예상 수령액 확인하기", 'Check your State Pension forecast' 링크에 테두리. **인터넷이 안 되면** ③ 대신 `docs/figures/govuk-demo/route.png`를 연다: 저장된 gov.uk 지도(2026-10-29 빌드, 상태 11)에서 같은 요청의 경로 1단계(`g1_govuk_offline.png`, §2.2) |
 
 - 시간이 남거나 질문이 오면: ② 탭 새 탭에서 "매장 찾기" → 시작하면 테두리 대상(바닥글 '매장 찾기')을 쿠키 배너가 가려서 막대 "먼저 이 창을 닫으세요", 배너의 × 버튼에 주황 테두리. '모두 동의'/'거부'는 가리키지 않는다(`h4_cookie.png`). ×를 누르면 '매장 찾기'에 테두리(`h5_cookie_closed.png`). ① 탭 주소창에 `/no-such-page` → 빨간 막대 "지도에 없는 화면이에요" + "여기서 다시 찾기"/"시작 화면으로 가기"(`s5_lost.png`).
-- 숫자를 말할 때: 위 30 ms는 2026-11-07 `tests.test_demo_e2e`의 Enter→첫 테두리 p50 29 ms / p95 33 ms(20회, 같은 맥, 사람이 시작을 누르는 시간 제외). 평가 숫자(성공률 등)는 슬라이드의 `results/numbers.json` 값만 쓰고 데모 중에 새로 재지 않는다.
+- 0:15-0:40 후보 부제의 "Order 2021"은 지도를 만들 때 본 예시 화면 제목이다. 실제로 고르는 주문(1003)과 달라도 맞는 동작이다. 물으면 그렇게 답한다.
+- 숫자를 말할 때: 위 30 ms는 2026-11-07 `tests.test_demo_e2e` 4번 실행의 Enter→첫 테두리 p50 25.5-29.0 ms / p95 33.4-37.5 ms(각 20회, 같은 맥, 사람이 시작을 누르는 시간 제외, `results/demo-hardening/README.md`). 평가 숫자(성공률 등)는 슬라이드의 `results/numbers.json` 값만 쓰고 데모 중에 새로 재지 않는다.
 - LLM을 켠 시연은 대본에 없다. 대본 전체가 LLM 없이 돈다.
 
 ### 2.1 데모 전 점검 (당일, 시작 30분 전)
@@ -68,7 +69,7 @@ curl -s -o /dev/null -w "%{http_code}\n" -m 5 https://www.gov.uk/    # 200이면
 ```
 
 - 리허설(`demo_walk.py`)은 떠 있는 서버에 세션을 몇 개 만든다(StepEvent가 `axis.db`에 남음). 깨끗한 기록이 필요하면 `--db`를 다른 파일로 서버를 띄운다.
-- 크롬: `chrome://extensions`에서 AXIS 확장 새로고침(↻), 오류 없음 확인. 탭 세 개는 리허설 뒤 **새로** 연다(리허설한 탭은 쿠키 배너가 이미 닫혀 있음).
+- 크롬(사람이 직접, 자동 점검이 못 하는 부분): `chrome://extensions`에서 AXIS 확장 새로고침(↻), 오류 없음 확인. 설치된 Google Chrome은 명령줄로 확장을 못 올려서 확장은 자동 점검이 Chromium에서만 했다(§10). 그래서 리허설 때 크롬에서 ③ 탭 대본 한 번(인터넷이 될 때)을 손으로 해 본다. 탭 세 개는 리허설 뒤 **새로** 연다(리허설한 탭은 쿠키 배너가 이미 닫혀 있음).
 - 화면: 알림 끄기, 확대 125%, 터미널은 다른 데스크톱으로.
 - vLLM(학교 LLM, localhost:18001)은 대본에 필요 없다. 켜거나 끄지 않는다.
 
@@ -193,3 +194,26 @@ curl -s -o /dev/null -w "%{http_code}\n" -m 5 https://www.gov.uk/    # 200이면
 - **대비**: `python tools/contrast_report.py` — 픽스처/위젯/랜딩 89쌍, AA 미달 0(일반 글자 4.5, 큰 글자/UI 경계/포커스 3.0, 손으로 옮겨 적은 쌍).
 - **시작 페이지**: `demo/index.html`을 어두운 랜딩으로(태그 예시, 따라 하기 4단계, §4 숫자). 일부러 어둡게 해서 위젯이 어두운 사이트 위에서 어떤지 같이 본다.
 - 스크린샷 다시 찍기: `python tools/demo_screens.py`(포트 8765/8000을 직접 띄우니 비어 있어야 함).
+
+## 10. 데모 점검 (2026-11-07, `feat/demo-hardening`)
+
+사전 등록 `results/demo-hardening/prereg.md`, 결과 `results/demo-hardening/README.md`. LLM 호출 0, gov.uk 접속 0, 새 크롤링 0.
+
+찾은 것과 처리:
+
+| # | 무엇 | 데모 영향 | 처리 |
+|---|---|---|---|
+| 1 | 한빛 리빙을 띄울 데모 명령이 없음: 서버는 `maps/`만 읽고(한빛 리빙 지도는 `eval/maps/`), 픽스처에 위젯 태그/포트 옵션이 없음 | 깨짐(②탭 장면 불가) | 고침: 서버 `--maps` 여러 개, 픽스처 `--port/--widget/--site/--no-overlays`. 회귀 검사 `test_demo_e2e` "demo commands"(main 코드에서는 실패 확인) |
+| 2 | 문서가 서버가 지도 2개를 읽는다고 함(실제 6개, 이제 7개) | 없음 | §1 고침 |
+| 3 | gov.uk 장면에 인터넷이 없을 때 쓸 길이 없었음(예전 문서는 10-29 테스트 출력을 보라고만 함) | 인터넷 끊기면 깨짐 | §2.2: 저장된 지도 경로 그림, 뷰어, `/session` curl(네트워크 없이 같은 후보와 단계, 리허설 g1이 확인) |
+| 4 | 안내 중 서버가 다시 켜지면 진행이 끊김(세션이 메모리, 키가 바뀜) | 그 안내만 다시 | 그대로 둠(결정 기록 feat/widget-hardening 2). 위젯은 401을 받고 닫힌 상태로 돌아오고 다시 물으면 됨(점검 도구 3번). §2.2에 적음 |
+| 5 | vLLM 502/꺼짐 + `--llm-rerank`: BM25로 물러나 결과 같음, 0.02초. 다만 응답 `llm_calls`가 1(실패한 시도도 셈) | 없음(대본은 LLM 안 씀) | 그대로 둠, §2.2에 적음 |
+| 6 | 설치된 Google Chrome 157은 명령줄 `--load-extension`을 무시해서 확장은 자동 점검이 Chromium 156에서만 됨 | 모름(사람 확인 필요) | §2.1에 사람이 할 확인으로 적음. 운영자 모드는 크롬 157에서 리허설 14/14 |
+| 7 | 공개 출처 페이지 → 127.0.0.1 직접 요청은 Local Network Access에 막힘(Chromium 156에서 봄) | 없음: 운영자 모드는 127.0.0.1끼리, 확장은 백그라운드가 대신 요청(가짜 gov.uk 페이지에서 후보가 돌아옴) | 그대로. 운영자 태그를 공개 사이트에 넣는 시연은 하지 말 것 |
+| 8 | 확인 창 설명이 경고 문장을 거의 두 번 말함("…되돌릴 수 없어요. 이 단계는 되돌릴 수 없어요. 누르면 바로 처리되고…") | 모양만 | 안 고침(손 라벨 hint `axis/label/specs/mini-admin.json` + 서버 경고 `steps.WARN_IRREVERSIBLE`가 이어 붙음). 발표 뒤에 정리 |
+| 9 | 한빛 리빙 호버 메뉴에서 '의자' 말풍선이 아래 메뉴 항목(책상, 조명)을 가림 | 모양만(대본은 의자만 누름) | 안 고침 |
+| 10 | 후보 부제 "Order 2021"(지도 예시 제목)이 고르는 주문 1003과 다름 | 질문이 나올 수 있음 | §2에 답을 적음 |
+
+흔들림: 기준선 1번 + 반복 3번 동안 test_demo_e2e, test_widget_v2, test_security, 리허설(14단계)에서 실행마다 결과가 달라진 항목 없음.
+안 한 것: gov.uk 실제 접속(`--govuk`, 새 접속을 안 하기로 함), 크롬 157에서 확장 수동 확인(사람이 해야 함), LLM을 켠 시연(대본에 없음).
+

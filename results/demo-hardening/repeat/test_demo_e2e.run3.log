@@ -1,0 +1,269 @@
+maps=/Users/neuron.bot/.paseo/worktrees/0galzdph/demo-hardening/maps server=http://127.0.0.1:63744 site=http://127.0.0.1:63749 db=/var/folders/w7/_rhgwpgn0371x48k4cym8rb00000gn/T/axis-demo-test-ch6ubl98/axis.db
+PASS static: widget has no click/dispatch/submit calls (0.0s)
+PASS demo commands: --maps maps + hanbit-living, hanbit <script>, stored gov.uk map offline (0.9s)
+PASS i-iii FAB, top-3 cancel goal, irreversible badge (0.2s)
+PASS iv-v follow highlights; widget never clicks (hit 0 / user click hit 1) (4.5s)
+PASS vi detour -> replan; unknown page -> red (0.3s)
+PASS x type step: highlight input, user types, submit (0.5s)
+PASS xi keyboard + aria (0.0s)
+PASS vii stop removes highlight + listeners (1.5s)
+PASS viii polluted natives page (0.3s)
+PASS ix latency x20 (4.0s)
+PASS db: step events + llm_calls=0 + no non-local requests (0.0s)
+PASS extension (MV3 isolated world) same flow (2.2s)
+{
+ "static_no_click_calls": "0 (click()/dispatchEvent/submit/requestSubmit/MouseEvent/.value= 없음)",
+ "demo_commands": {
+  "sites": [
+   "datago",
+   "govuk",
+   "govuk-demo",
+   "hanbit-living",
+   "konkuk",
+   "mini-admin",
+   "sauce"
+  ],
+  "tag_once": 1,
+  "hanbit_top": "의자 화면 열기",
+  "hanbit_kinds": [
+   "hover",
+   "click"
+  ],
+  "govuk_top": "국가 연금 예상 수령액 확인하기",
+  "govuk_steps": [
+   "'Check your State Pension forecast' 링크를 누르세요"
+  ],
+  "llm_calls": 0
+ },
+ "i-iii": {
+  "fab": "도움",
+  "candidates_top3": [
+   "주문 취소하기",
+   "주문 목록 보기",
+   "주문 상세 보기"
+  ],
+  "cancel_goal_rank": 1,
+  "preview": [
+   "'Orders' 링크를 누르세요",
+   "목록에서 원하는 항목을 고르세요",
+   "'Confirm cancel' 버튼을 누르세요되돌릴 수 없음이 버튼을 누르면 주문이 바로 취소되고 되돌릴 수 없어요"
+  ],
+  "warning": "마지막 단계 주의: 이 단계는 되돌릴 수 없어요. 누르면 바로 처리되고 취소할 방법이 없을 수 있어요. 그 단계에서는 확인을 먼저 받고, 버튼은 직접 누르셔야 해요.",
+  "server_latency_ms": {
+   "locate_ms": 0.58,
+   "search_ms": 0.28,
+   "plan_ms": 0.59,
+   "llm_ms": 0,
+   "total_ms": 2.54
+  }
+ },
+ "iv-v": {
+  "A_stop_before_final": {
+   "trail": [
+    [
+     "guide",
+     0,
+     3
+    ],
+    [
+     "pick",
+     1,
+     3
+    ],
+    [
+     "guide",
+     1,
+     3
+    ],
+    [
+     "confirm",
+     2,
+     3
+    ]
+   ],
+   "cancel_hits": 0,
+   "non_get_hits": []
+  },
+  "B_user_clicks_final": {
+   "trail": [
+    [
+     "guide",
+     0,
+     3
+    ],
+    [
+     "pick",
+     1,
+     3
+    ],
+    [
+     "guide",
+     1,
+     3
+    ],
+    [
+     "confirm",
+     2,
+     3
+    ]
+   ],
+   "cancel_hits": 1,
+   "hit": [
+    "POST",
+    "/api/orders/1003/cancel"
+   ],
+   "bar": "직접 누르셨어요. 결과는 사이트 화면에서 확인하세요. 안내를 마칩니다."
+  }
+ },
+ "vi": {
+  "replan": {
+   "src0_before": "s_1973bcad41",
+   "src0_after": "s_cdc8b9d7fb",
+   "help_state": "s_cdc8b9d7fb",
+   "pos": "0",
+   "n": "3",
+   "msg": "다른 화면으로 오셨네요. 여기서 가는 길을 다시 찾았어요."
+  },
+  "unknown": {
+   "phase": "lost",
+   "tier": "red",
+   "msg": "지도에 없는 화면이에요. 여기서 다시 찾거나 시작 화면으로 가세요.",
+   "restart_button": 1,
+   "home_link": "http://127.0.0.1:8000/"
+  }
+ },
+ "x_type_step": {
+  "preview": [
+   "'Search orders' 칸에 검색어를 입력하세요",
+   "'Search' 버튼을 누르세요"
+  ],
+  "step0": "'Search orders' 칸에 검색어를 입력하세요",
+  "tip": "'Search orders' 칸에 검색어를 입력하세요 (입력칸 안내 문구: \"Order or product\")",
+  "step1": "'Search' 버튼을 누르세요",
+  "final_url": "http://127.0.0.1:63749/search?q=widget",
+  "widget_storage_after_done": null,
+  "query_value_in_db": false
+ },
+ "xi_keyboard": {
+  "focus_after_open": "axis-q",
+  "aria_expanded_open": "true",
+  "focus_after_esc": "fab",
+  "fab_aria_label": "도움: 길 안내 열기",
+  "voice_disabled": true,
+  "voice_tooltip": "준비 중"
+ },
+ "vii": {
+  "listeners_while_guiding": "7",
+  "listeners_after": "0",
+  "hl_after": null,
+  "ring_hidden": true,
+  "session_storage": null,
+  "where_requests_after_stop": 0
+ },
+ "viii": {
+  "integrity": "neutralized",
+  "notice": "참고: 이 페이지가 브라우저 기본 기능 일부를 바꿨지만, 영향을 받지 않게 우회했어요.",
+  "page_sees_PATCHED": "PATCHED",
+  "first_highlight_on_orders_link": true
+ },
+ "ix_latency": {
+  "first_highlight_ms": {
+   "p50": 28.2,
+   "p95": 36.4,
+   "max": 38.7,
+   "n": 20
+  },
+  "preview_ms": {
+   "p50": 10.9,
+   "p95": 17.9,
+   "max": 23.9,
+   "n": 20
+  },
+  "highlight_ms": {
+   "p50": 15.7,
+   "p95": 19.5,
+   "max": 20.6,
+   "n": 20
+  },
+  "server_ms": {
+   "p50": 1.4,
+   "p95": 2.5,
+   "max": 2.9,
+   "n": 20
+  },
+  "playwright_wall_ms": {
+   "p50": 145.0,
+   "p95": 164.0,
+   "max": 181.8,
+   "n": 20
+  }
+ },
+ "db": {
+  "sessions": 27,
+  "step_events": 91,
+  "llm_calls_sum": 0,
+  "by_outcome": {
+   "abort": 24,
+   "fallback": 1,
+   "goal_reached": 2,
+   "ok": 62,
+   "replan": 2
+  },
+  "by_verdict": {
+   "none": 26,
+   "same": 65
+  },
+  "by_tier": {
+   "-": 52,
+   "green": 38,
+   "red": 1
+  },
+  "by_ground": {
+   "-": 60,
+   "exact": 29,
+   "slot_bound": 2
+  },
+  "clients": {
+   "widget": 27
+  }
+ },
+ "extension": {
+  "status": "ok (headless chromium, persistent context, --load-extension)",
+  "main_world_sees": {
+   "observer": "undefined",
+   "widget": "undefined"
+  },
+  "candidates_top3": [
+   "주문 취소하기",
+   "주문 목록 보기",
+   "주문 상세 보기"
+  ],
+  "trail": [
+   [
+    "guide",
+    0,
+    3
+   ],
+   [
+    "pick",
+    1,
+    3
+   ],
+   [
+    "guide",
+    1,
+    3
+   ],
+   [
+    "confirm",
+    2,
+    3
+   ]
+  ],
+  "final_highlight_matches_button": true,
+  "cancel_hits_before_user_click": 0,
+  "integrity": "ok",
+  "latency": {}
+ }
+}
+ALL PASS (tmp /var/folders/w7/_rhgwpgn0371x48k4cym8rb00000gn/T/axis-demo-test-ch6ubl98)
