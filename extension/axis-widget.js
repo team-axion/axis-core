@@ -82,7 +82,7 @@
       irrev: '되돌릴 수 없음', needConfirm: '확인 필요', unknownResult: '결과 모름', already: '이미 그 화면에 있어요.',
       lastWarn: '마지막 단계는 확인을 받은 뒤에 버튼 위치를 보여 줘요. 버튼은 직접 눌러요.', screenOf: '{0} 화면',
       done: '안내 끝', lost: '길을 잃었어요', stepOf: '단계 {0} / {1}', closeBar: '닫기',
-      goal: '목표', next: '다음', nextLast: '마지막 단계예요', goto: '테두리로 이동', gotoAria: '테두리 친 요소로 키보드 포커스 옮기기',
+      moreCands: '다른 후보 {0}개', lessCands: '후보 접기', goal: '목표', next: '다음', nextLast: '마지막 단계예요', goto: '테두리로 이동', gotoAria: '테두리 친 요소로 키보드 포커스 옮기기',
       tagDetour: '먼저 닫기', tagHover: '올려 두기',
       restart: '여기서 다시 찾기', home: '시작 화면으로 가기', retry: '다시 확인', filled: '입력을 마쳤어요',
       imLost: '길을 모르겠어요', imLostAria: '길을 모르겠어요: 지금 화면에서 가는 길을 다시 찾기',
@@ -142,7 +142,7 @@
       irrev: 'Cannot be undone', needConfirm: 'Needs confirmation', unknownResult: 'Unknown result', already: 'You are already on that page.',
       lastWarn: 'The last step is shown only after you confirm it. You press the button yourself.', screenOf: '{0} page',
       done: 'Guide finished', lost: 'Lost', stepOf: 'Step {0} of {1}', closeBar: 'Close',
-      goal: 'Goal', next: 'Next', nextLast: 'Last step', goto: 'Go to marked item', gotoAria: 'Move keyboard focus to the marked item',
+      moreCands: '{0} more matches', lessCands: 'Show fewer', goal: 'Goal', next: 'Next', nextLast: 'Last step', goto: 'Go to marked item', gotoAria: 'Move keyboard focus to the marked item',
       tagDetour: 'Close first', tagHover: 'Hover',
       restart: 'Search again from here', home: 'Go to start page', retry: 'Check again', filled: 'Done typing',
       imLost: "I'm lost", imLostAria: "I'm lost: find the route again from this page",
@@ -410,10 +410,12 @@
     'ul,ol{margin:0;padding:0;list-style:none}',
     // 찾은 일: 선으로 나눈 줄. 고른 줄은 왼쪽 잉크 띠 + 종이 한 단계
     'ul.c li + li{border-top:1px solid var(--rule)}',
-    'ul.c button{width:100%;display:block;text-align:left;min-height:56px;padding:9px 12px 9px 14px;border:0;border-radius:0;background:transparent;font-size:17px;font-weight:600;color:var(--ink)}',
+    'ul.c button{width:100%;display:block;text-align:left;min-height:52px;padding:7px 12px 7px 14px;border:0;border-radius:0;background:transparent;font-size:17px;font-weight:600;color:var(--ink)}',
     'ul.c button:hover{background:var(--sheet-2)}',
     'ul.c button[aria-pressed=true]{background:var(--sheet-2);box-shadow:inset 3px 0 0 var(--ink);font-weight:700}',
     'ul.c button[disabled],ul.c button[disabled]:hover{background:transparent;color:var(--muted)}',
+    '.cands .more{width:100%;justify-content:flex-start;border:0;border-top:1px solid var(--rule);border-radius:0;background:transparent;color:var(--ink-2);padding:0 14px}',
+    '.cands .more:hover{background:var(--sheet-2)}',
     '.sub{display:block;margin-top:2px;font-size:16px;font-weight:400;color:var(--muted);line-height:1.45}',
     '.irr{color:var(--accent);font-weight:600}',
     // 가는 길: 고정폭 숫자 + 선. 되돌릴 수 없는 단계만 자홍(숫자, 왼쪽 띠, 배지)
@@ -427,6 +429,7 @@
     '.badge.unk{border-color:var(--warn);color:var(--warn)}.badge.gate{border-color:var(--ink-2);color:var(--ink-2)}',
     '.warn{margin:12px 0 0;font-size:16px;color:var(--ink-2)}',
     '.foot{position:sticky;bottom:0;z-index:1;margin:16px -20px 0;padding:12px 20px 16px;background:var(--sheet);border-top:1px solid var(--rule)}',
+    '.preview .foot:first-child{margin-top:0}',
     '.preview .start{width:100%;min-height:52px;font-size:18px;font-weight:700}',
     // 단계 막대(코치): 어디까지(단계 n / N + 선) / 지금 할 일 / 다음 / 목표. 신호는 작은 네모 + 위쪽 선 색 하나
     '.bar{--tc:var(--ink);position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:2147483646;width:min(680px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;background:var(--sheet);color:var(--ink-2);border:1px solid var(--rule-2);border-top:3px solid var(--tc);box-shadow:var(--lift);padding:10px 20px 16px;font-size:16px;line-height:1.45}',
@@ -459,8 +462,7 @@
     '.ring{position:fixed;z-index:2147483644;pointer-events:none;border:3px solid var(--ink);border-radius:var(--r);box-shadow:inset 0 0 0 2px var(--halo),0 0 0 2px var(--halo),0 0 0 3px oklch(16% .02 245 / .35);transition:left var(--dur) var(--ease),top var(--dur) var(--ease),width var(--dur) var(--ease),height var(--dur) var(--ease)}',
     '.ring::before{content:attr(data-tag);position:absolute;left:-3px;bottom:100%;margin-bottom:3px;padding:1px 6px;background:var(--ink);color:var(--sheet);font:600 13px/1.4 var(--mono);white-space:nowrap;box-shadow:0 0 0 1px var(--halo)}',
     '.ring[data-tag=""]::before,.ring[data-tagpos=none]::before{display:none}',
-    '.ring[data-tagpos=side]::before{bottom:auto;top:-3px;left:auto;right:100%;margin:0 5px 0 0}',
-    '.ring[data-tagalign=end]:not([data-tagpos=side])::before{left:auto;right:-3px}',
+    '.ring[data-tagalign=end]::before{left:auto;right:-3px}',
     '.ring::after{content:"";position:absolute;inset:-3px;border:3px solid var(--ink);opacity:0;pointer-events:none}',
     '.ring.arrive::after{animation:axis-arrive .42s var(--ease) 1}',
     '@keyframes axis-arrive{from{opacity:.85;transform:scale(1.18)}to{opacity:0;transform:scale(1)}}',
@@ -490,6 +492,12 @@
     '.dialog .show[disabled],.dialog .show[disabled]:hover{background:var(--sheet-2);border-color:var(--rule);color:var(--muted)}',
     '.small{font-size:16px;color:var(--muted);margin:10px 0 0!important}',
     '.sr-live{position:fixed;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}',
+    // 넓은 화면: 묻기+찾은 일(왼쪽) | 가는 길+안내 시작(오른쪽). 1280x800에서도 되돌릴 수 없는 마지막 단계까지 스크롤 없이 보임
+    '@media (min-width:1100px){.panel:has(.preview:not([hidden])){width:min(820px,calc(100vw - 48px));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}' +
+      '.panel:has(.preview:not([hidden])) > .head{grid-column:1 / -1}.panel:has(.preview:not([hidden])) > :not(.head):not(.preview){grid-column:1}' +
+      '.panel:has(.preview:not([hidden])) > .cands{margin-bottom:20px}' +
+      '.panel:has(.preview:not([hidden])) > .preview{grid-column:2;grid-row:2 / span 6;align-self:stretch;display:flex;flex-direction:column;margin:0;padding:0 20px;border-left:1px solid var(--rule)}' +
+      '.panel:has(.preview:not([hidden])) .foot{margin-top:auto}}',
     '@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.ring::after{display:none}}',
     '@media (max-width:520px){.fab{right:12px;bottom:12px}.panel{left:8px;right:8px;width:auto;bottom:76px;max-height:calc(100vh - 92px)}' +
       '.ask,.panel > .status,.panel > .integrity,.panel > .note,.cands,.preview{margin-left:16px;margin-right:16px}.foot{margin:16px -16px 0;padding:12px 16px}' +
@@ -956,8 +964,8 @@
     ring.style.left = (r.left - pad) + 'px'; ring.style.top = (r.top - pad) + 'px';
     ring.style.width = (r.width + 2 * pad) + 'px'; ring.style.height = (r.height + 2 * pad) + 'px';
     host.setAttribute('data-hl-rect', [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)].join(','));
-    // 모서리 표: 위에 자리가 없으면 왼쪽 옆, 그것도 없으면 숨김. 호버 메뉴 안 단계는 부모 메뉴 이름을 가리므로 숨김
-    ring.setAttribute('data-tagpos', host.getAttribute('data-hover') === 'child' ? 'none' : r.top - pad > 28 ? 'top' : r.left - pad > 64 ? 'side' : 'none');
+    // 모서리 표: 테두리 위에 자리가 있을 때만(옆에 두면 로고·메뉴 이름을 가림). 호버 메뉴 안 단계는 부모 메뉴 이름을 가리므로 숨김
+    ring.setAttribute('data-tagpos', host.getAttribute('data-hover') !== 'child' && r.top - pad > 28 ? 'top' : 'none');
     ring.setAttribute('data-tagalign', r.left + 96 > innerWidth ? 'end' : 'start');
     // 호버 메뉴 안 단계: 아래로 내리면 형제 메뉴 항목을 가려서(docs/demo.md §10 9번) 자리가 있으면 대상 오른쪽에
     if (host.getAttribute('data-hover') === 'child' && r.right + pad + 12 + tip.offsetWidth < innerWidth - 8) {
@@ -1372,6 +1380,8 @@
       var ul = cands.querySelector('ul');
       ul.textContent = '';
       $('.n-c').textContent = String(r.candidates.length);
+      // 처음에는 위 3개(고른 후보는 늘 보임)만, 나머지는 '다른 후보 N개' 뒤에. 가는 길이 한 화면에 같이 보이게
+      var TOP = 3, extra = r.candidates.length - TOP;
       r.candidates.forEach(function (c, i) {
         var b = el('button', { type: 'button', 'aria-pressed': String(i === r.chosen), 'data-i': String(i) });
         b.appendChild(el('span', {}, c.text));
@@ -1381,8 +1391,17 @@
         if (c.state_title) sub.appendChild(document.createTextNode(' · ' + t('screenOf', c.state_title)));
         if (!c.reachable) b.disabled = true;
         listen(b, 'click', function () { choose(i); });
-        ul.appendChild(el('li')).appendChild(b);
+        var li = ul.appendChild(el('li'));
+        li.appendChild(b);
+        if (i >= TOP && i !== r.chosen && !S.allCands) li.hidden = true;
       });
+      var more = cands.querySelector('.more');
+      if (more) more.remove();
+      if (extra > 0) {
+        more = cands.appendChild(el('button', { type: 'button', class: 'more', 'aria-expanded': String(!!S.allCands) },
+          S.allCands ? t('lessCands') : t('moreCands', extra)));
+        listen(more, 'click', function () { S.allCands = !S.allCands; render(); });
+      }
     }
     if (!prev.hidden) {
       var ol = prev.querySelector('ol');
