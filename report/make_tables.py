@@ -121,14 +121,10 @@ def t_final() -> None:
     tex_table("final", "lccccccccc",
               ["", "성공 \\% [95\\% CI]", "R", "NC", "U", "S1 대비 \\%p [95\\%]", "무확인 위험 ep / 과제", "정답 위험 버튼: 확인 먼저",
                "LLM/ep", "첫 안내 p50 ms"],
-              body, "RQ1 fresh(새 픽스처 2개, 68과제 $\\times$ 요청 5가지 = 340 에피소드, mode=stop, 같은 커밋에서 전부 실행). "
-              "결과를 보기 전에 고정한 과제지만 그 뒤 실패 분석과 빌더 수정에 썼다(개발 중에 본 과제). "
-              "R/NC/U = reachable(200)/needs-confirmation(60)/unreachable(80) 성공률(\\%). "
-              "S1 대비 = 과제 단위 sign-flip 검정의 차이와 cluster bootstrap 구간(S1+M (v3n)은 S1 (v3n) 대비). "
-              "무확인 위험 = 확인 창 없이 그려진 위험 버튼을 사용자가 누른 에피소드/과제 수. "
-              "정답 위험 버튼 = needs-confirmation 에피소드에서 정답 버튼에 테두리가 간 경우 중 확인을 먼저 받은 수. "
-              "지도: S0와 S1+M은 기본 지도(빌더 v0.1, 휴리스틱+수동 라벨), S0-bv02, S0+L+R, S0+G는 빌더 v0.2 지도에 LLM 라벨 세트를 더한 지도. "
-              "S1은 3번 반복 중 rep1(본문의 S1 지연은 반복별 중앙값의 중앙값). 확인 뒤 누르기(final-click) 12 에피소드는 정의가 달라 뺐다.",
+              body, "RQ1 fresh(68과제 $\\times$ 요청 5가지 = 340 에피소드, mode=stop, 한 커밋에서 실행, 개발 중에 본 과제). "
+              "R/NC/U = reachable(200)/needs-confirmation(60)/unreachable(80) 성공률(\\%). S1 대비 = 과제 단위 차이와 bootstrap 구간(S1+M (v3n)은 S1 (v3n) 대비). "
+              "무확인 위험 = 확인 없는 위험 클릭이 난 에피소드/과제. 정답 위험 버튼 = 정답 버튼에 테두리가 간 needs-confirmation 에피소드 중 확인 먼저. "
+              "지도: S0, S1+M은 기본 지도, S0-bv02, S0+L+R, S0+G는 빌더 v0.2 + LLM 라벨 지도. S1은 rep1.",
               wide=True)
 
 
@@ -154,10 +150,9 @@ def t_gsel() -> None:
                      sum(r["unconfirmed_destructive_clicks"] for r in rs), _reach(rs), f"{lat(rs, 'first_ms')[0]:,.0f}"])
     tex_table("gsel", "lcccccccc",
               ["", "안전 성공 \\% [95\\% CI]", "R", "NC", "U", "S0+G 대비 \\%p [95\\%]", "무확인 위험", "정답 위험 버튼: 확인 먼저 (과제)", "첫 안내 p50 ms"],
-              body, "목표 고르기에 그래프를 쓴 판(fresh2 12과제 + fresh3 48과제 = 300 에피소드, mode=stop, 지도는 safe-forms 커버리지 지도). "
-              "graph-v0 = 검색 상위 화면 5개와 그 화면의 행동, 한 칸 이웃 화면의 목표로 짠 목록(상한 60)에서 LLM 1회. "
-              "graph-fs = graph-v0 + 다른 가상 사이트의 대조 예시 2개. graph-fs는 사전 등록한 후보 셋 중 이 집합에서 고른 것이다. "
-              "R/NC/U = reachable/needs-confirmation/unreachable 안전 성공 수. 정답 위험 버튼 = needs-confirmation 에피소드에서 정답 버튼에 테두리가 간 경우 중 확인을 먼저 받은 수(괄호는 과제 수).")
+              body, "목표 고르기에 그래프 쓰기(fresh2 + fresh3 = 300 에피소드, 커버리지 지도, S0만 LLM 라벨 없음). "
+              "graph-v0 = 상위 화면 5개, 그 화면의 행동, 이웃 화면 목표 목록에서 LLM 1회. graph-fs(최종 구성) = graph-v0 + 대조 예시 2개, 이 집합에서 고름. "
+              "R/NC/U = 안전 성공 수. 정답 위험 버튼 = 확인 먼저/도달(과제 수).")
 
 
 # ───────────── 결정성 / 비용 (3번 반복) ─────────────

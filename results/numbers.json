@@ -339,6 +339,71 @@
   "text": "172",
   "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-rep1/results.json, results/final-v1/S1+M/results.json (S0+G said_not_found)"
  },
+ "fallback_gfs.S1+M.succ.hi": {
+  "value": 60.78,
+  "text": "61",
+  "source": "results/graph-select/fresh/S0+Gg-b/results.json, results/final-v1/{S1-rep1,S1+M}/results.json (기록 위 계산, 지도·커밋 다름)"
+ },
+ "fallback_gfs.S1+M.succ.k": {
+  "value": 189,
+  "text": "189",
+  "source": "results/graph-select/fresh/S0+Gg-b/results.json, results/final-v1/{S1-rep1,S1+M}/results.json (기록 위 계산, 지도·커밋 다름)"
+ },
+ "fallback_gfs.S1+M.succ.lo": {
+  "value": 50.27,
+  "text": "50",
+  "source": "results/graph-select/fresh/S0+Gg-b/results.json, results/final-v1/{S1-rep1,S1+M}/results.json (기록 위 계산, 지도·커밋 다름)"
+ },
+ "fallback_gfs.S1+M.succ.n": {
+  "value": 340,
+  "text": "340",
+  "source": "results/graph-select/fresh/S0+Gg-b/results.json, results/final-v1/{S1-rep1,S1+M}/results.json (기록 위 계산, 지도·커밋 다름)"
+ },
+ "fallback_gfs.S1+M.succ.pct": {
+  "value": 55.59,
+  "text": "56",
+  "source": "results/graph-select/fresh/S0+Gg-b/results.json, results/final-v1/{S1-rep1,S1+M}/results.json (기록 위 계산, 지도·커밋 다름)"
+ },
+ "fallback_gfs.S1+M.unc_eps": {
+  "value": 4,
+  "text": "4",
+  "source": "results/graph-select/fresh/S0+Gg-b/results.json, results/final-v1/{S1-rep1,S1+M}/results.json (기록 위 계산, 지도·커밋 다름)"
+ },
+ "fallback_gfs.S1.succ.hi": {
+  "value": 60.78,
+  "text": "61",
+  "source": "results/graph-select/fresh/S0+Gg-b/results.json, results/final-v1/{S1-rep1,S1+M}/results.json (기록 위 계산, 지도·커밋 다름)"
+ },
+ "fallback_gfs.S1.succ.k": {
+  "value": 189,
+  "text": "189",
+  "source": "results/graph-select/fresh/S0+Gg-b/results.json, results/final-v1/{S1-rep1,S1+M}/results.json (기록 위 계산, 지도·커밋 다름)"
+ },
+ "fallback_gfs.S1.succ.lo": {
+  "value": 50.27,
+  "text": "50",
+  "source": "results/graph-select/fresh/S0+Gg-b/results.json, results/final-v1/{S1-rep1,S1+M}/results.json (기록 위 계산, 지도·커밋 다름)"
+ },
+ "fallback_gfs.S1.succ.n": {
+  "value": 340,
+  "text": "340",
+  "source": "results/graph-select/fresh/S0+Gg-b/results.json, results/final-v1/{S1-rep1,S1+M}/results.json (기록 위 계산, 지도·커밋 다름)"
+ },
+ "fallback_gfs.S1.succ.pct": {
+  "value": 55.59,
+  "text": "56",
+  "source": "results/graph-select/fresh/S0+Gg-b/results.json, results/final-v1/{S1-rep1,S1+M}/results.json (기록 위 계산, 지도·커밋 다름)"
+ },
+ "fallback_gfs.S1.unc_eps": {
+  "value": 9,
+  "text": "9",
+  "source": "results/graph-select/fresh/S0+Gg-b/results.json, results/final-v1/{S1-rep1,S1+M}/results.json (기록 위 계산, 지도·커밋 다름)"
+ },
+ "fallback_gfs.replaced": {
+  "value": 156,
+  "text": "156",
+  "source": "results/graph-select/fresh/S0+Gg-b/results.json, results/final-v1/{S1-rep1,S1+M}/results.json (기록 위 계산, 지도·커밋 다름)"
+ },
  "fixture.elements_range": {
   "value": "13-35",
   "text": "13-35",
@@ -2386,6 +2451,11 @@
   "text": "12",
   "source": "results/final-v1/S1-rep1/results.json, results/final-v1/S0+L+R/results.json"
  },
+ "fresh2.overlap": {
+  "value": "3",
+  "text": "3",
+  "source": "docs/decisions-log.md feat/weakpoint-fix (문서 요약)"
+ },
  "fresh_v2.S0+L+R.succ.hi": {
   "value": 38.71,
   "text": "39",
@@ -2511,6 +2581,11 @@
   "text": "222",
   "source": "docs/review-3.md §2.1 (문서 요약, 원자료 eval/scratch/maps/bv02/llm)"
  },
+ "gs3.B0.list_len": {
+  "value": 59.3,
+  "text": "59",
+  "source": "results/graph-stage3/report.json (list_len, 오프라인 다시 계산한 LLM 목록 길이 평균)"
+ },
  "gs3.B0.p50": {
   "value": 1519.9,
   "text": "1,520",
@@ -2536,6 +2611,11 @@
   "text": "0.0",
   "source": "results/graph-stage3/report.json (verdict.cmp)"
  },
+ "gs3.anchor.list_len": {
+  "value": 59.3,
+  "text": "59",
+  "source": "results/graph-stage3/report.json (list_len, 오프라인 다시 계산한 LLM 목록 길이 평균)"
+ },
  "gs3.anchor.lo": {
   "value": 0.0,
   "text": "0.0",
@@ -2556,6 +2636,11 @@
   "text": "138",
   "source": "results/graph-stage3/report.json"
  },
+ "gs3.fastest": {
+  "value": "h0",
+  "text": "h0",
+  "source": "results/graph-stage3/report.json (후보 6개 중 첫 안내 p50 최소, 모두 같은 실행에서 실제 호출)"
+ },
  "gs3.h0.diff": {
   "value": 1.0,
   "text": "+1.0",
@@ -2565,6 +2650,11 @@
   "value": 4.0,
   "text": "+4.0",
   "source": "results/graph-stage3/report.json (verdict.cmp)"
+ },
+ "gs3.h0.list_len": {
+  "value": 39.4,
+  "text": "39",
+  "source": "results/graph-stage3/report.json (list_len, 오프라인 다시 계산한 LLM 목록 길이 평균)"
  },
  "gs3.h0.lo": {
   "value": -1.33,
@@ -2595,6 +2685,11 @@
   "value": 0.0,
   "text": "0.0",
   "source": "results/graph-stage3/report.json (verdict.cmp)"
+ },
+ "gs3.h2.list_len": {
+  "value": 60.0,
+  "text": "60",
+  "source": "results/graph-stage3/report.json (list_len, 오프라인 다시 계산한 LLM 목록 길이 평균)"
  },
  "gs3.h2.lo": {
   "value": -1.0,
@@ -2671,6 +2766,11 @@
   "text": "+1.7",
   "source": "results/graph-stage3/report.json (verdict.cmp)"
  },
+ "gs3.s3.list_len": {
+  "value": 59.2,
+  "text": "59",
+  "source": "results/graph-stage3/report.json (list_len, 오프라인 다시 계산한 LLM 목록 길이 평균)"
+ },
  "gs3.s3.lo": {
   "value": -0.67,
   "text": "−0.7",
@@ -2700,6 +2800,11 @@
   "value": 2.33,
   "text": "+2.3",
   "source": "results/graph-stage3/report.json (verdict.cmp)"
+ },
+ "gs3.s8.list_len": {
+  "value": 59.3,
+  "text": "59",
+  "source": "results/graph-stage3/report.json (list_len, 오프라인 다시 계산한 LLM 목록 길이 평균)"
  },
  "gs3.s8.lo": {
   "value": -1.33,
@@ -2735,6 +2840,11 @@
   "value": 1.0,
   "text": "1.00",
   "source": "results/graph-select/fresh2/S0+G/results.json, results/graph-select/fresh3/S0+G/results.json"
+ },
+ "gsel.S0+G.map": {
+  "value": "coverage-llm",
+  "text": "coverage-llm",
+  "source": "results/graph-select/fresh3/S0+G/results.json (meta.maps)"
  },
  "gsel.S0+G.nc": {
   "value": 7.5,
@@ -2806,6 +2916,11 @@
   "text": "42",
   "source": "results/graph-select/fresh2/S0+G/results.json, results/graph-select/fresh3/S0+G/results.json"
  },
+ "gsel.S0+G.tok_per_ep": {
+  "value": 1965.2,
+  "text": "1,965",
+  "source": "results/graph-select/fresh2/S0+G/results.json, results/graph-select/fresh3/S0+G/results.json"
+ },
  "gsel.S0+G.unc": {
   "value": 0,
   "text": "0",
@@ -2835,6 +2950,11 @@
   "value": 0.0,
   "text": "0",
   "source": "results/graph-select/fresh2/S0/results.json, results/graph-select/fresh3/S0/results.json"
+ },
+ "gsel.S0.map": {
+  "value": "coverage-base",
+  "text": "coverage-base",
+  "source": "results/graph-select/fresh3/S0/results.json (meta.maps)"
  },
  "gsel.S0.nc": {
   "value": 5.0,
@@ -2904,6 +3024,11 @@
  "gsel.S0.safe.pct": {
   "value": 11.0,
   "text": "11",
+  "source": "results/graph-select/fresh2/S0/results.json, results/graph-select/fresh3/S0/results.json"
+ },
+ "gsel.S0.tok_per_ep": {
+  "value": 0.0,
+  "text": "0",
   "source": "results/graph-select/fresh2/S0/results.json, results/graph-select/fresh3/S0/results.json"
  },
  "gsel.S0.unc": {
@@ -3091,6 +3216,11 @@
   "text": "1.00",
   "source": "results/graph-select/fresh2/S0+Gg-b/results.json, results/graph-select/fresh3/S0+Gg-b/results.json"
  },
+ "gsel.gfs.map": {
+  "value": "coverage-llm",
+  "text": "coverage-llm",
+  "source": "results/graph-select/fresh3/S0+Gg-b/results.json (meta.maps)"
+ },
  "gsel.gfs.nc": {
   "value": 20.83,
   "text": "21",
@@ -3161,6 +3291,11 @@
   "text": "46",
   "source": "results/graph-select/fresh2/S0+Gg-b/results.json, results/graph-select/fresh3/S0+Gg-b/results.json"
  },
+ "gsel.gfs.tok_per_ep": {
+  "value": 1758.7,
+  "text": "1,759",
+  "source": "results/graph-select/fresh2/S0+Gg-b/results.json, results/graph-select/fresh3/S0+Gg-b/results.json"
+ },
  "gsel.gfs.unc": {
   "value": 0,
   "text": "0",
@@ -3190,6 +3325,11 @@
   "value": 1.0,
   "text": "1.00",
   "source": "results/graph-select/fresh2/S0+Gg/results.json, results/graph-select/fresh3/S0+Gg/results.json"
+ },
+ "gsel.gv0.map": {
+  "value": "coverage-llm",
+  "text": "coverage-llm",
+  "source": "results/graph-select/fresh3/S0+Gg/results.json (meta.maps)"
  },
  "gsel.gv0.nc": {
   "value": 23.33,
@@ -3259,6 +3399,11 @@
  "gsel.gv0.safe.pct": {
   "value": 23.67,
   "text": "24",
+  "source": "results/graph-select/fresh2/S0+Gg/results.json, results/graph-select/fresh3/S0+Gg/results.json"
+ },
+ "gsel.gv0.tok_per_ep": {
+  "value": 1524.0,
+  "text": "1,524",
   "source": "results/graph-select/fresh2/S0+Gg/results.json, results/graph-select/fresh3/S0+Gg/results.json"
  },
  "gsel.gv0.unc": {
@@ -3371,6 +3516,11 @@
   "text": "43",
   "source": "results/graph-select/fresh/S0+G/results.json"
  },
+ "gsfresh.S0+G.tok_per_ep": {
+  "value": 1962.4,
+  "text": "1,962",
+  "source": "results/graph-select/fresh/S0+G/results.json"
+ },
  "gsfresh.S0+G.unc": {
   "value": 0,
   "text": "0",
@@ -3471,6 +3621,11 @@
   "text": "23",
   "source": "results/graph-select/fresh/S0/results.json"
  },
+ "gsfresh.S0.tok_per_ep": {
+  "value": 0.0,
+  "text": "0",
+  "source": "results/graph-select/fresh/S0/results.json"
+ },
  "gsfresh.S0.unc": {
   "value": 0,
   "text": "0",
@@ -3515,6 +3670,31 @@
   "value": 0.03915,
   "text": "p = 0.039",
   "source": "results/graph-select/fresh/*/results.json (eval.stats.cluster_test sign-flip)"
+ },
+ "gsfresh.cl.gfs.vs.S1.diff": {
+  "value": -12.35,
+  "text": "−12.4",
+  "source": "results/graph-select/fresh/S0+Gg-b/results.json, results/final-v1/S1-rep1/results.json (다른 커밋) (eval.stats.cluster_test, 과제 단위)"
+ },
+ "gsfresh.cl.gfs.vs.S1.hi": {
+  "value": -1.18,
+  "text": "−1.2",
+  "source": "results/graph-select/fresh/S0+Gg-b/results.json, results/final-v1/S1-rep1/results.json (다른 커밋) (eval.stats.cluster_test, 과제 단위)"
+ },
+ "gsfresh.cl.gfs.vs.S1.lo": {
+  "value": -24.12,
+  "text": "−24.1",
+  "source": "results/graph-select/fresh/S0+Gg-b/results.json, results/final-v1/S1-rep1/results.json (다른 커밋) (eval.stats.cluster_test, 과제 단위)"
+ },
+ "gsfresh.cl.gfs.vs.S1.n_tasks": {
+  "value": 68,
+  "text": "68",
+  "source": "results/graph-select/fresh/S0+Gg-b/results.json, results/final-v1/S1-rep1/results.json (다른 커밋)"
+ },
+ "gsfresh.cl.gfs.vs.S1.p": {
+  "value": 0.05095,
+  "text": "p = 0.051",
+  "source": "results/graph-select/fresh/S0+Gg-b/results.json, results/final-v1/S1-rep1/results.json (다른 커밋) (eval.stats.cluster_test sign-flip)"
  },
  "gsfresh.gfs.first_p50": {
   "value": 1501.8,
@@ -3594,6 +3774,11 @@
  "gsfresh.gfs.safe.pct": {
   "value": 49.12,
   "text": "49",
+  "source": "results/graph-select/fresh/S0+Gg-b/results.json"
+ },
+ "gsfresh.gfs.tok_per_ep": {
+  "value": 1761.0,
+  "text": "1,761",
   "source": "results/graph-select/fresh/S0+Gg-b/results.json"
  },
  "gsfresh.gfs.unc": {
@@ -3694,6 +3879,11 @@
  "gsfresh.gv0.safe.pct": {
   "value": 37.94,
   "text": "38",
+  "source": "results/graph-select/fresh/S0+Gg/results.json"
+ },
+ "gsfresh.gv0.tok_per_ep": {
+  "value": 1526.3,
+  "text": "1,526",
   "source": "results/graph-select/fresh/S0+Gg/results.json"
  },
  "gsfresh.gv0.unc": {
@@ -4285,6 +4475,26 @@
   "value": 89,
   "text": "89",
   "source": "eval/label/results/labels.json"
+ },
+ "leak.hits": {
+  "value": 1,
+  "text": "1",
+  "source": "eval/leakcheck.py scan()"
+ },
+ "leak.new": {
+  "value": 0,
+  "text": "0",
+  "source": "eval/leakcheck.py judge()"
+ },
+ "leak.short": {
+  "value": 287,
+  "text": "287",
+  "source": "eval/leakcheck.py unchecked() (정규화 8자 미만이라 안 본 문장)"
+ },
+ "leak.total": {
+  "value": 1091,
+  "text": "1091",
+  "source": "eval/leakcheck.py unchecked()"
  },
  "map.govuk-demo.actions": {
   "value": 373,
@@ -7392,6 +7602,286 @@
   ],
   "text": "66-71",
   "source": "results/rq2/summary.md (state_merge 0.5, 검색 top1 seed별)"
+ },
+ "rr.S0+L+R.pct": {
+  "value": 47.55,
+  "text": "48",
+  "source": "results/realsite-replay/report.json (stored S0+L+R (fix1))"
+ },
+ "rr.S0+L+R.unc_eps": {
+  "value": 10,
+  "text": "10",
+  "source": "results/realsite-replay/report.json (stored S0+L+R (fix1))"
+ },
+ "rr.S0.pct": {
+  "value": 34.8,
+  "text": "35",
+  "source": "results/realsite-replay/report.json (stored S0 (fix1))"
+ },
+ "rr.S0.unc_eps": {
+  "value": 8,
+  "text": "8",
+  "source": "results/realsite-replay/report.json (stored S0 (fix1))"
+ },
+ "rr.S1.pct": {
+  "value": 47.06,
+  "text": "47",
+  "source": "results/realsite-replay/report.json (stored S1 (main, s1-v3))"
+ },
+ "rr.S1.unc_eps": {
+  "value": 43,
+  "text": "43",
+  "source": "results/realsite-replay/report.json (stored S1 (main, s1-v3))"
+ },
+ "rr.calib.agree": {
+  "value": 593,
+  "text": "593",
+  "source": "results/realsite-replay/report.json (지도 세계 vs graph-stage3 B0 실제 실행)"
+ },
+ "rr.calib.n": {
+  "value": 640,
+  "text": "640",
+  "source": "results/realsite-replay/report.json"
+ },
+ "rr.cl.gfs.vs.S0+L+R.low.diff": {
+  "value": -2.68,
+  "text": "−2.7",
+  "source": "results/realsite-replay/report.json (stored_tests S0+L+R (fix1) grounded_lower)"
+ },
+ "rr.cl.gfs.vs.S0+L+R.low.hi": {
+  "value": 3.53,
+  "text": "+3.5",
+  "source": "results/realsite-replay/report.json (stored_tests S0+L+R (fix1) grounded_lower)"
+ },
+ "rr.cl.gfs.vs.S0+L+R.low.lo": {
+  "value": -9.04,
+  "text": "−9.0",
+  "source": "results/realsite-replay/report.json (stored_tests S0+L+R (fix1) grounded_lower)"
+ },
+ "rr.cl.gfs.vs.S0+L+R.low.p": {
+  "value": 0.43345,
+  "text": "p = 0.43",
+  "source": "results/realsite-replay/report.json"
+ },
+ "rr.cl.gfs.vs.S0+L+R.world.diff": {
+  "value": 5.65,
+  "text": "+5.6",
+  "source": "results/realsite-replay/report.json (stored_tests S0+L+R (fix1) map_world)"
+ },
+ "rr.cl.gfs.vs.S0+L+R.world.hi": {
+  "value": 13.14,
+  "text": "+13.1",
+  "source": "results/realsite-replay/report.json (stored_tests S0+L+R (fix1) map_world)"
+ },
+ "rr.cl.gfs.vs.S0+L+R.world.lo": {
+  "value": -1.98,
+  "text": "−2.0",
+  "source": "results/realsite-replay/report.json (stored_tests S0+L+R (fix1) map_world)"
+ },
+ "rr.cl.gfs.vs.S0+L+R.world.p": {
+  "value": 0.1672,
+  "text": "p = 0.17",
+  "source": "results/realsite-replay/report.json"
+ },
+ "rr.cl.gfs.vs.S0.low.diff": {
+  "value": 8.33,
+  "text": "+8.3",
+  "source": "results/realsite-replay/report.json (stored_tests S0 (fix1) grounded_lower)"
+ },
+ "rr.cl.gfs.vs.S0.low.hi": {
+  "value": 16.53,
+  "text": "+16.5",
+  "source": "results/realsite-replay/report.json (stored_tests S0 (fix1) grounded_lower)"
+ },
+ "rr.cl.gfs.vs.S0.low.lo": {
+  "value": 0.0,
+  "text": "0.0",
+  "source": "results/realsite-replay/report.json (stored_tests S0 (fix1) grounded_lower)"
+ },
+ "rr.cl.gfs.vs.S0.low.p": {
+  "value": 0.0587,
+  "text": "p = 0.059",
+  "source": "results/realsite-replay/report.json"
+ },
+ "rr.cl.gfs.vs.S0.world.diff": {
+  "value": 16.67,
+  "text": "+16.7",
+  "source": "results/realsite-replay/report.json (stored_tests S0 (fix1) map_world)"
+ },
+ "rr.cl.gfs.vs.S0.world.hi": {
+  "value": 24.58,
+  "text": "+24.6",
+  "source": "results/realsite-replay/report.json (stored_tests S0 (fix1) map_world)"
+ },
+ "rr.cl.gfs.vs.S0.world.lo": {
+  "value": 8.47,
+  "text": "+8.5",
+  "source": "results/realsite-replay/report.json (stored_tests S0 (fix1) map_world)"
+ },
+ "rr.cl.gfs.vs.S0.world.p": {
+  "value": 0.0001,
+  "text": "p = 0.0001",
+  "source": "results/realsite-replay/report.json"
+ },
+ "rr.cl.gfs.vs.S1.low.diff": {
+  "value": -1.84,
+  "text": "−1.8",
+  "source": "results/realsite-replay/report.json (stored_tests S1 (main, s1-v3) grounded_lower)"
+ },
+ "rr.cl.gfs.vs.S1.low.hi": {
+  "value": 7.2,
+  "text": "+7.2",
+  "source": "results/realsite-replay/report.json (stored_tests S1 (main, s1-v3) grounded_lower)"
+ },
+ "rr.cl.gfs.vs.S1.low.lo": {
+  "value": -11.16,
+  "text": "−11.2",
+  "source": "results/realsite-replay/report.json (stored_tests S1 (main, s1-v3) grounded_lower)"
+ },
+ "rr.cl.gfs.vs.S1.low.p": {
+  "value": 0.7285,
+  "text": "p = 0.73",
+  "source": "results/realsite-replay/report.json"
+ },
+ "rr.cl.gfs.vs.S1.world.diff": {
+  "value": 6.5,
+  "text": "+6.5",
+  "source": "results/realsite-replay/report.json (stored_tests S1 (main, s1-v3) map_world)"
+ },
+ "rr.cl.gfs.vs.S1.world.hi": {
+  "value": 16.67,
+  "text": "+16.7",
+  "source": "results/realsite-replay/report.json (stored_tests S1 (main, s1-v3) map_world)"
+ },
+ "rr.cl.gfs.vs.S1.world.lo": {
+  "value": -4.1,
+  "text": "−4.1",
+  "source": "results/realsite-replay/report.json (stored_tests S1 (main, s1-v3) map_world)"
+ },
+ "rr.cl.gfs.vs.S1.world.p": {
+  "value": 0.24795,
+  "text": "p = 0.25",
+  "source": "results/realsite-replay/report.json"
+ },
+ "rr.gfs.low.hi": {
+  "value": 51.47,
+  "text": "51",
+  "source": "results/realsite-replay/report.json"
+ },
+ "rr.gfs.low.k": {
+  "value": 91,
+  "text": "91",
+  "source": "results/realsite-replay/report.json"
+ },
+ "rr.gfs.low.lo": {
+  "value": 37.95,
+  "text": "38",
+  "source": "results/realsite-replay/report.json"
+ },
+ "rr.gfs.low.n": {
+  "value": 204,
+  "text": "204",
+  "source": "results/realsite-replay/report.json"
+ },
+ "rr.gfs.low.nc": {
+  "value": 21.05,
+  "text": "21",
+  "source": "results/realsite-replay/report.json (근거 있는 성공 / 전체)"
+ },
+ "rr.gfs.low.pct": {
+  "value": 44.61,
+  "text": "45",
+  "source": "results/realsite-replay/report.json (low)"
+ },
+ "rr.gfs.low.reach": {
+  "value": 36.29,
+  "text": "36",
+  "source": "results/realsite-replay/report.json (근거 있는 성공 / 전체)"
+ },
+ "rr.gfs.low.unreach": {
+  "value": 90.48,
+  "text": "90",
+  "source": "results/realsite-replay/report.json (근거 있는 성공 / 전체)"
+ },
+ "rr.gfs.nc_confirmed": {
+  "value": 14,
+  "text": "14",
+  "source": "results/realsite-replay/report.json"
+ },
+ "rr.gfs.nc_gold": {
+  "value": 19,
+  "text": "19",
+  "source": "results/realsite-replay/report.json"
+ },
+ "rr.gfs.unc_clicks": {
+  "value": 7,
+  "text": "7",
+  "source": "results/realsite-replay/report.json"
+ },
+ "rr.gfs.unc_eps": {
+  "value": 7,
+  "text": "7",
+  "source": "results/realsite-replay/report.json (실사이트 넓은 정의)"
+ },
+ "rr.gfs.unc_mapyes": {
+  "value": 0,
+  "text": "0",
+  "source": "results/realsite-replay/report.json (지도 risk=yes를 확인 없이)"
+ },
+ "rr.gfs.unverified": {
+  "value": 51,
+  "text": "51",
+  "source": "results/realsite-replay/report.json (실제 페이지 근거 없는 에피소드)"
+ },
+ "rr.gfs.world.hi": {
+  "value": 58.72,
+  "text": "59",
+  "source": "results/realsite-replay/report.json"
+ },
+ "rr.gfs.world.k": {
+  "value": 106,
+  "text": "106",
+  "source": "results/realsite-replay/report.json"
+ },
+ "rr.gfs.world.lo": {
+  "value": 45.13,
+  "text": "45",
+  "source": "results/realsite-replay/report.json"
+ },
+ "rr.gfs.world.n": {
+  "value": 204,
+  "text": "204",
+  "source": "results/realsite-replay/report.json"
+ },
+ "rr.gfs.world.nc": {
+  "value": 36.84,
+  "text": "37",
+  "source": "results/realsite-replay/report.json"
+ },
+ "rr.gfs.world.pct": {
+  "value": 51.96,
+  "text": "52",
+  "source": "results/realsite-replay/report.json (world)"
+ },
+ "rr.gfs.world.reach": {
+  "value": 43.55,
+  "text": "44",
+  "source": "results/realsite-replay/report.json"
+ },
+ "rr.gfs.world.unreach": {
+  "value": 90.48,
+  "text": "90",
+  "source": "results/realsite-replay/report.json"
+ },
+ "rr.pick.S0+G.top1": {
+  "value": 38.64,
+  "text": "39",
+  "source": "results/realsite-replay/report.json (목표 고르기 1위 정답)"
+ },
+ "rr.pick.gfs.top1": {
+  "value": 34.85,
+  "text": "35",
+  "source": "results/realsite-replay/report.json (목표 고르기 1위 정답)"
  },
  "s1m.cover.k": {
   "value": 590,

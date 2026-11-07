@@ -340,3 +340,7 @@ $PY -m eval.realsite status --out results/realsite/live/politeness.json
 ```
 HAR(`eval/cache/realsite/<site>/har/`)는 git에 없다. 다른 사람이 오프라인 재생을 하려면 사이트를 다시 크롤해야 하고, 그러면 사이트 내용이 바뀌어 숫자가 달라질 수 있다.
 결과 trace(`results/realsite/{main,live,fix1}/*/traces`)는 커밋했다(요소 이름·경로만, 본문 없음). RQ2 trace는 커밋 안 함.
+
+## 후속: 최종 구성 graph-fs 실사이트 점검 (2026-11-07)
+
+`results/realsite-replay/report.md`(feat/realsite-replay): HAR 파일이 없어 브라우저 재생 대신, 저장된 실사이트 지도 위에서 서버 함수 그대로 graph-fs 계획을 걷고 위 fix1 트레이스와 단계를 맞췄다. 성공은 근거 있는 아래 끝 45%에서 지도 위 52% 사이, 같은 에피소드의 S0+L+R(fix1)·S1과 구분 안 됨. 넓은 정의로 확인 없는 클릭 7 에피소드(모두 경로 중간 GET 로그인 링크 등). gov.uk 과제 rs-gv03·rs-gv13은 쇼케이스 gv03·gv04와 같은 문장이다(decisions-log feat/weakpoint-fix 5(c)).

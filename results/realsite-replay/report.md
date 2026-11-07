@@ -1,6 +1,6 @@
 # 실사이트 재생 점검: 최종 방법 graph-fs (2026-11-07)
 
-브랜치 `feat/realsite-replay` (main `dd9adccc`에서 갈라짐, main에 안 합침). 최종 방법 = graph 모드 `--search graph-fs`
+브랜치 `feat/realsite-replay` (main `dd9adccc`에서 갈라짐, 2026-11-07 main에 병합됨). 최종 방법 = graph 모드 `--search graph-fs`
 (graph-stage3에서 승급 없이 그대로 둔 기준선 B0: 상위 화면 5, 한 칸 이웃, 목록 상한 60, 프롬프트 `graph-v0fs`, 요청당 LLM 1회).
 표기: [측정] 이번에 돌리거나 저장 파일에서 다시 셈 / [추론] 근거는 있지만 실제 브라우저로 안 재 봄 / [판단].
 표 원본: `report_tables.md`, `report.json` (`python -m eval.realsite_replay_report`가 rows.json에서 만듦).

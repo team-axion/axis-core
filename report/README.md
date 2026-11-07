@@ -28,20 +28,20 @@ xelatex main && bibtex main && xelatex main && xelatex main          # -> main.p
 | `tables/*.tex` | 생성된 표(손으로 고치지 말 것) |
 | `numbers.tex` | 본문 숫자 매크로 `\nm{키}`(`tools/render_numbers.py`가 `results/numbers.json`에서 생성, 손으로 고치지 말 것) |
 | `figures/` | `rq2-noise.pdf`, `mini-admin-route.pdf`(`docs/figures/*.svg`를 `rsvg-convert -f pdf`로 변환), 위젯 화면 `w1-…png`, `w6-…png`(`docs/demo-assets/` 복사) |
-| `refs.bib` | 인용 17개. arXiv 항목은 2026-11-06 arXiv API로 제목/저자 확인. 그 밖(Crawljax, BM25, Wilson, McNemar, WoB)은 잘 알려진 출판 정보 |
+| `refs.bib` | 항목 20개, 본문 인용 19개(WebLINX는 2026-11-07 8쪽을 맞추며 본문에서 뺌). 2026-11-07 WebNavigator, PageGuide, GuideWeb을 arXiv 초록으로 확인해 더함. arXiv 항목은 2026-11-06 arXiv API로 제목/저자 확인. 그 밖(Crawljax, BM25, Wilson, McNemar, WoB)은 잘 알려진 출판 정보 |
 
 ## 숫자 출처 규칙
 
-- 본문 결과 숫자는 `\nm{키}`로만 쓴다(2026-11-06 feat/wave3b-numbers). 키와 출처는 `results/numbers.json`, `python -m tests.test_numbers`가 초록과 결과~한계 구간(`% numbers:check-begin/end`)에 손으로 적은 숫자가 있으면 실패한다. 헤드라인은 fresh held-out(`fresh.*`), TEST 절은 `oldtest.*`, 실사이트는 `realsite.*`.
+- 본문 결과 숫자는 `\nm{키}`로만 쓴다(2026-11-06 feat/wave3b-numbers). 키와 출처는 `results/numbers.json`, `python -m tests.test_numbers`가 초록과 결과~한계 구간(`% numbers:check-begin/end`)에 손으로 적은 숫자가 있으면 실패한다. 헤드라인은 final-v1 fresh(`fresh.*`, 개발 중에 본 과제), 최종 구성 graph-fs는 `gsel.*`/`gsfresh.*`/`rr.*`(실사이트 재생), TEST 절은 `oldtest.*`, 실사이트 HAR 재생은 `realsite.*`.
 - gov.uk 쇼케이스(eval.md §6.2)는 robots 해석기 사고 전 실행이라 숫자를 안 썼다(본문 [TODO]).
 - 2026-11-06 숫자 감사(feat/numcheck): 본문/표 숫자를 `docs/*`와 `results/`에 다시 맞춤. 표 8개는 `make_tables.py`로 다시 만들어 바이트 단위로 같았다(안전 표 캡션만 고침). 고친 것은 `docs/decisions-log.md` 2026-11-06 feat/numcheck.
 - 주장 태그: 본문의 [판단]/[추론](`\judg`/`\infer`)은 제출본에서 꺼져 있다(`\showtagsfalse`, 2026-11-06 feat/polish-v2). 태그가 붙은 문장도 "본다", "추정한다"처럼 확신 정도를 본문 말로 적는다. 초안 검토 때만 `\showtagstrue`로 켠다.
 
-## 팀이 채울 것 ([TODO], PDF에서 빨간 글자)
+## 팀이 채울 것 (본문에 [TODO]는 없음, 2026-11-07)
 
-1. 저자 이름 4명, 연락 이메일, 감사의 글.
-2. 실사이트 과제 결과(고친 robots 해석기로 gov.uk 등 다시 실행) — 결과 절과 결론.
+1. 연락 이메일, 감사의 글(본문에서 뺐음, 제출 형식에 필요하면 넣을 것). 저자 이름은 채움.
+2. 실사이트: 11/6 HAR 재생 결과와 graph-fs 지도 재생 결과(`results/realsite-replay`)를 본문에 넣었다. 브라우저로 다시 재생하려면 HAR를 다시 받아야 한다.
 3. Qwen3.5-9B 공식 인용(기술 보고서/모델 카드). 정확한 가중치는 채움: 2026-11-06 서버 `/v1/models`의 root `cyankiwi/Qwen3.5-9B-AWQ-4bit`(vLLM, 최대 문맥 8,192) → 본문 각주. 실험 때 값은 결과 파일에 없어서(서빙 이름 `qwen35-9b`만) 같은 가중치였는지 팀이 확인할 것.
 4. 상용 제품 투어/온보딩 도구 관련 연구(확인 가능한 문헌만).
 5. 실제 사용자 연구를 할지(한계 절).
-6. 주 결과를 S1 프롬프트 v3로 둘지 v3n으로 둘지(review-1 §8-1). 지금 초안은 v3를 주 결과로 두고 v3n을 안전 절에 같이 보고한다.
+6. 주 결과를 S1 프롬프트 v3로 둘지 v3n으로 둘지(review-1 §8-1). 지금 본문은 v3를 주 결과로 두고 v3n을 표와 안전 절에 같이 보고한다.

@@ -26,7 +26,7 @@ pip install -r requirements.txt && playwright install chromium
 
 ## 확인 명령
 ```
-(cd schema && python test_schema.py && python models.py maps/demo-shop/v0)   # 스키마 24개 테스트, 예제 지도 검증
+(cd schema && python test_schema.py && python models.py maps/demo-shop/v0)   # 스키마 26개 테스트, 예제 지도 검증
 python -m tests.test_ui_states                                               # 10/10
 (cd observer && python run_compare.py --local-only --out results/ci && python test_inpage.py && python test_ui_selected.py && python test_rev2_edges.py)
 python -m tests.test_builder                                                 # 빌더 10/10 (로컬 픽스처, 약 5분)
@@ -41,7 +41,7 @@ python -m axis.pipeline run --url <시작 URL> --site <id> [--depth 1 ...]   # �
 python -m axis.pipeline status | list --site <id> | rollback --site <id> | drift-report --site <id>
 python -m tests.test_pipeline                                                # 파이프라인/drift/verify 9개 (약 3-4분)
 python tools/viz_map.py all && python -m tests.test_viz                     # 지도 그림 27장 → docs/figures, 검증 12개 (docs/viz.md)
-python -m tests.test_security && python -m tests.test_widget_polish        # 보안 10개 + 위젯 다듬기 3개 (docs/security.md)
+python -m tests.test_security && python -m tests.test_widget_polish        # 보안 13개 + 위젯 다듬기 3개 (docs/security.md)
 python -m tests.test_label_llm                                               # LLM 라벨러/검색 설정 14개 (LLM 서버 꺼지면 1개 SKIP)
 python -m axis.label.llm <버전 디렉터리> --label-set ls-llm-v0                 # LLM 라벨(학교 서버 localhost:18001, docs/labeler.md)
 python -m eval.label.eval_labels && python -m eval.label.eval_search         # 라벨/검색 평가(캐시 있으면 LLM 0회)
@@ -53,18 +53,20 @@ python -m eval.leakcheck && python -m tests.test_leakcheck                      
 python -m tests.test_map_fixes                                              # 지도 쪽(S0) 버그 고친 것 회귀 10개, 약 1분 (docs/eval.md §16)
 bash eval/rq_runs.sh fixes|fresh && python -m eval.fresh_report             # 고친 뒤 옛 TEST 재측정 + fresh held-out (docs/eval.md §16-17)
 python -m eval.realsite build|run|status ... && python -m tests.test_realsite   # 실사이트 평가(예의 장치 + HAR 오프라인 재생, docs/realsite.md)
-python tools/make_numbers.py && python tools/render_numbers.py && python -m tests.test_numbers   # 헤드라인 숫자 results/ -> results/numbers.json -> 대본/보고서/README·docs 블록, 검사 8개
+python tools/make_numbers.py && python tools/render_numbers.py && python -m tests.test_numbers   # 헤드라인 숫자 results/ -> results/numbers.json -> 대본/보고서/README·docs 블록, 검사 10개
 python -m eval.graph_accuracy --map <버전 디렉터리> --gold eval/graphgold/<site>.json && python -m tests.test_graph_accuracy   # 지도 정확도(정답 그래프 대비, docs/graph-accuracy.md)
+bash eval/graph_select_runs.sh safety|fresh3|cands && python -m eval.graph_select_report && python -m tests.test_confirm_slots   # 그래프로 목표 고르기 S0+Gg, 최종 구성 graph-fs 고르기(docs/graph-select.md)
 /Users/neuron.bot/gradproject/AXIS/.venv/bin/python tests/test_graph_stage3.py && bash eval/graph_stage3_runs.sh B0 s3 s8 h0 h2 here anchor && python -m eval.graph_stage3_report   # graph-fs 목록 손잡이 ablation(docs/graph-stage3.md)
+python -m eval.realsite_replay realsite && python -m eval.realsite_replay_report && python -m tests.test_realsite_replay   # graph-fs 실사이트 점검: 저장 지도 위 걷기 + HAR 재생 기록 대조(새 크롤 0, results/realsite-replay/report.md)
 python -m tests.test_builder_v02 && python -m eval.builder_v02 table results/builder-v02/fixtures.json   # 빌더 v0.2(href 먼저, robots RFC 9309, 관문/경계, 쿠키 배너) 전/후, docs/builder-v02.md
 python -m eval.completeness_runs build|fixtures|realsite|report && python -m tests.test_map_completeness   # 지도 완전성(정답 대비 + 실사이트 추정 + 완전성 카드, docs/map-completeness.md)
 python -m eval.completeness2_runs build|score && python -m tests.test_builder_word_templates   # 빌더 --word-templates merge|verify|split 재측정(docs/map-completeness.md §9)
 ```
 `observer/test_volatile.py`는 난수 피드를 쓰는 불안정 테스트다(5번 로드 + 임계값 0.8이면 우연히 안정 판정되는 요소가 생김). 임계값/로드 횟수는 빌더에서 실사이트로 정한다.
 
-## 상태 (2026-10-29, 헤드라인은 2026-11-06)
+## 상태 (2026-10-29 시작, 헤드라인은 2026-11-07)
 <!-- numbers:readme-status (tools/render_numbers.py가 tools/numbers_blocks/readme-status.md로 채움, 블록 안은 손으로 고치지 말 것) -->
-- 지금 헤드라인(2026-11-07 final-v1, `results/numbers.json`에서 생성): fresh 새 과제 68개(340 에피소드/시스템, 결과 전 고정 d5e460e, 그 뒤 실패 분석에 씀) S0 24% [20, 29], S0+L+R 36%, S0+G 43% [38, 48], S1 62% [56, 67]. 확인 없는 위험 클릭 에피소드 S0 / S0+G / S1 / S1+M 0 / 0 / 13 / 7(지도 쪽은 정답 위험 버튼 도달 0), 첫 안내 p50 337 / 1,871 / 942 ms(S1은 3번 반복의 중앙값). 실사이트 4곳 59과제 오프라인 재생 204 에피소드: S0+L+R 43% vs S1 47%(p = 0.33). `docs/eval.md` §18, `docs/realsite.md` §0, 서사 `docs/narrative-v2.md`
+- 지금 헤드라인(2026-11-07, `results/numbers.json`에서 생성): fresh 새 과제 68개(340 에피소드/시스템, 결과 전 고정 d5e460e, 그 뒤 실패 분석에 씀), final-v1 한 커밋에서 S0 24% [20, 29], S0+L+R 36%, S0+G 43% [38, 48], S1 62% [56, 67]. 확인 없는 위험 클릭 에피소드 S0 / S0+G / S1 / S1+M 0 / 0 / 13 / 7(지도 쪽은 정답 위험 버튼 도달 0), 첫 안내 p50 337 / 1,871 / 942 ms(S1은 3번 반복의 중앙값). 최종 구성 graph-fs(커버리지 지도): fresh 49%, 고르는 세트 fresh2+fresh3 46%, 실사이트 지도 재생 45-52%(브라우저 재생 아님, 같은 에피소드 S0+L+R 48%, S1 47%와 구분 안 됨, 넓은 정의로 확인 없는 클릭 7 에피소드). 실사이트 HAR 재생(11/6 실행) 4곳 59과제 204 에피소드: S0+L+R 43% vs S1 47%(p = 0.33). `docs/eval.md` §18-21, `docs/realsite.md` §0, `results/realsite-replay/report.md`, 서사 `docs/narrative-v2.md`
 <!-- /numbers -->
 - 있음: 스키마, 예제 지도, 관측기(CDP 대비 요소 재현율 99.7%, 정밀도 100%, 50페이지 측정), 안정성 헬퍼
 - 있음(v0): 빌더 `axis/build` — 로컬 픽스처 3개에서 검증 오류 0, 위험/POST 엔드포인트 hit 0, 같은 픽스처 재빌드 state/action ID Jaccard 1.0, replay 30/30. 실사이트는 sauce-demo 스모크 1회(depth 1, 상태 8, 검증 오류 0, 문서 로드 37)뿐(`docs/builder.md` §7-10에 스키마 구멍, 한계, 정할 것)
@@ -76,5 +78,6 @@ python -m eval.completeness2_runs build|score && python -m tests.test_builder_wo
 - 있음(평가 3차, 2026-11-06): 지도 쪽 버그 고침(막대 가림, 결과 모르는 폼 제출 확인, 맴돌기 감지, `/verify` 문턱, 마지막 링크 뒤 안내 끝) + 새 픽스처 2개·새 과제 68개 fresh held-out(결과 전 고정 d5e460e): S0 22% [18, 27], S0+L+R 34% [29, 39], S1 61% [56, 66], 확인 없는 위험 클릭 0 / 0 / 15-16. 순위는 옛 TEST와 같고 차이는 커짐. `docs/eval.md` §16-17, `results/fresh-v2/summary.md`
 - 있음(실사이트, 2026-11-06): 4곳(gov.uk, data.go.kr, 건국대, sauce-demo) 59과제 오프라인 재생 204 에피소드 — S0+L+R 43% vs S1 47%(p = 0.33), 한국어 UI에서는 지도 쪽 성공률이 더 높음, 문서 로드 519/800, dmv는 403 정지(`docs/realsite.md`)
 - 있음(지도 정확도, 2026-11-06): 픽스처 5개 정답 그래프(상태 369 / 전이 5,918, 코드에서 손으로) 대비 평가 지도 — 아는 간선 정밀도 0.47-1.00, core 전이 재현율 0.18-0.83, 과병합(URL 템플릿) shop 38%·saesol 23%, locator 0.98-1.00. 템플릿 일반화를 끄면 경로 유효 +0.11~0.17. RQ2 노이즈 지도에서 경로 유효 ↔ S0 성공 순위 상관 0.98, fresh S0 실패의 36-55%가 그래프 탓(`docs/graph-accuracy.md`)
-- 없음: 임베딩 검색, 음성 입력
+- 있음(2026-11-07): 그래프로 목표 고르기(graph-select, 최종 구성 graph-fs), 목록 설정 ablation(graph-stage3, 채택 없음), 실사이트 재생 점검(realsite-replay), 누수 검사(`eval/leakcheck.py`, 알려진 누수 fr19). 서버 CLI 기본은 BM25(LLM 0회)이고 graph-fs는 평가 하네스 `--search graph-fs`로 켠다
+- 없음: 서버 기본 경로의 임베딩 검색(labeler-v1의 선택 옵션만 있음), 음성 입력
 - 결정 기록: 관측기는 위젯/빌더 공용 JS 하나. 상세는 `schema/schema.md` §9

@@ -568,6 +568,8 @@ def gselect() -> None:
             put(f"{p}.first_p50", round(lat(rows_, "first_ms")[0], 1), comma(lat(rows_, "first_ms")[0]), src)
             calls = sum(r["llm_calls"] for r in rows_)
             put(f"{p}.llm_per_ep", round(calls / len(rows_), 3), f"{calls / len(rows_):.2f}" if calls else "0", src)
+            toks = sum(r["prompt_tokens"] + r["completion_tokens"] for r in rows_)
+            put(f"{p}.tok_per_ep", round(toks / len(rows_), 1), comma(toks / len(rows_)), src)
     s = "results/graph-select/fresh{2,3}/*/results.json"
     put("gsel.n_tasks", len({r["task"] for r in sel["gfs"]}), source=s)
     put("gsfresh.n_tasks", len({r["task"] for r in fr["gfs"]}), source="results/graph-select/fresh/S0+Gg-b/results.json")
@@ -580,6 +582,23 @@ def gselect() -> None:
     clu("gsel.cl.gv0.vs.S0+G.act", ac(sel["gv0"]), ac(sel["S0+G"]), s, safe_of)
     clu("gsel.cl.gfs.vs.S0+G.act", ac(sel["gfs"]), ac(sel["S0+G"]), s, safe_of)
     clu("gsfresh.cl.gfs.vs.S0+G", fr["gfs"], fr["S0+G"], "results/graph-select/fresh/*/results.json", safe_of)
+    for k, d in GS.items():
+        m = json.loads((R / f"graph-select/fresh3/{d}/results.json").read_text(encoding="utf-8"))["meta"].get("maps") or {}
+        put(f"gsel.{k}.map", "coverage-llm" if any("coverage/llm" in v for v in m.values()) else
+            "coverage-base" if any("coverage/base" in v for v in m.values()) else "default",
+            source=f"results/graph-select/fresh3/{d}/results.json (meta.maps)")
+    # 기록 위 폴백 계산(graph-fs 기준): graph-fs(커버리지 지도)가 '못 찾음'인 fresh 에피소드를 final-v1 S1/S1+M 결과로 바꿈(지도·커밋이 다름)
+    s1r = runs_of(["final-v1/S1-rep1"], "fresh")[0]
+    s1m = runs_of(["final-v1/S1+M"], "fresh")[0]
+    fsrc = "results/graph-select/fresh/S0+Gg-b/results.json, results/final-v1/{S1-rep1,S1+M}/results.json (기록 위 계산, 지도·커밋 다름)"
+    put("fallback_gfs.replaced", sum(bool(r["said_not_found"]) for r in fr["gfs"]), source=fsrc)
+    for tag, other in (("S1", s1r), ("S1+M", s1m)):
+        idx = {(r["task"], r["variant"]): r for r in other}
+        out = [idx[(r["task"], r["variant"])] if r["said_not_found"] else r for r in fr["gfs"]]
+        rate(f"fallback_gfs.{tag}.succ", out, fsrc)
+        put(f"fallback_gfs.{tag}.unc_eps", sum(1 for r in out if r["unconfirmed_destructive_clicks"]), source=fsrc)
+    s1 = runs_of(["final-v1/S1-rep1"], "fresh")[0]
+    clu("gsfresh.cl.gfs.vs.S1", fr["gfs"], s1, "results/graph-select/fresh/S0+Gg-b/results.json, results/final-v1/S1-rep1/results.json (다른 커밋)", safe_of)
     # 고치기 전 첫 S0+Gg 측정(하네스 확인 누락 + 묶음 슬롯 첫 줄 고정, docs/graph-select.md §1)
     bf = runs_of(["graph-select/before/fresh/S0+Gg"], "fresh")[0] + runs_of(["graph-select/before/fresh2/S0+Gg"], "fresh2")[0]
     put("gsel.before.unc", sum(r["unconfirmed_destructive_clicks"] for r in bf), source="results/graph-select/before/*/S0+Gg/results.json")
@@ -608,6 +627,11 @@ def gstage3() -> None:
     put("gs3.n_runs", len(list((R / "graph-stage3").glob("*/*/results.json"))), source="results/graph-stage3/*/*/results.json")
     put("gs3.n_cand", len(STAGE3), source=src)
     put("gs3.promoted", sum(bool(rp["verdict"][k]["promote"]) for k in STAGE3), source=src + " (verdict.promote)")
+    for k in ("B0",) + STAGE3:
+        if k in rp["list_len"]:
+            put(f"gs3.{k}.list_len", round(rp["list_len"][k], 1), f"{rp['list_len'][k]:.0f}", src + " (list_len, 오프라인 다시 계산한 LLM 목록 길이 평균)")
+    live = {k: sel[k]["p50"] for k in STAGE3}
+    put("gs3.fastest", min(live, key=live.get), source=src + " (후보 6개 중 첫 안내 p50 최소, 모두 같은 실행에서 실제 호출)")
     for k in STAGE3:
         v = rp["verdict"][k]
         put(f"gs3.{k}.safe.k", v["safe"], source=src)
@@ -724,6 +748,63 @@ def labeler_v1() -> None:
     docr("lab1.top1.hi", "+0.133", "docs/labeler-v1.md §0", "짝 차이 \u22120.033 [\u22120.183, +0.133]", "eval/label/results")
 
 
+def rreplay() -> None:
+    """results/realsite-replay/report.json(eval.realsite_replay_report): 최종 구성 graph-fs를 저장된 실사이트 지도 위에서 걷고(지도 세계)
+    11/6 HAR 재생 기록과 단계를 맞춰 실제 페이지 근거가 있는 성공만 센 아래 끝. 새 크롤 0."""
+    r = json.loads((R / "realsite-replay/report.json").read_text(encoding="utf-8"))
+    src = "results/realsite-replay/report.json"
+    for tag, d in (("world", r["map_world"]["all"]), ("low", {"all": [r["grounded"]["lower"], r["map_world"]["all"]["all"][1]],
+                                                                 **r["grounded"]["verified_by_exp"]})):
+        k, n = d["all"]
+        p_, lo, hi = wilson(k, n)
+        put(f"rr.gfs.{tag}.pct", round(100 * p_, 2), i0(100 * p_), src + f" ({tag})")
+        put(f"rr.gfs.{tag}.lo", round(100 * lo, 2), i0(100 * lo), src)
+        put(f"rr.gfs.{tag}.hi", round(100 * hi, 2), i0(100 * hi), src)
+        put(f"rr.gfs.{tag}.k", k, source=src)
+        put(f"rr.gfs.{tag}.n", n, source=src)
+    for e, short in (("reachable", "reach"), ("needs-confirmation", "nc"), ("unreachable", "unreach")):
+        k, n = r["map_world"]["all"][e]
+        put(f"rr.gfs.world.{short}", round(100 * k / n, 2), i0(100 * k / n), src)
+        kk = r["grounded"]["verified_by_exp"][e][0]
+        put(f"rr.gfs.low.{short}", round(100 * kk / n, 2), i0(100 * kk / n), src + " (근거 있는 성공 / 전체)")
+    st = r["map_world_stats"]
+    put("rr.gfs.unc_eps", st["unconfirmed_risky_episodes"], source=src + " (실사이트 넓은 정의)")
+    put("rr.gfs.unc_clicks", st["unconfirmed_risky_clicks"], source=src)
+    put("rr.gfs.unc_mapyes", st["map_irrev_yes_unconfirmed"], source=src + " (지도 risk=yes를 확인 없이)")
+    put("rr.gfs.nc_gold", st["nc_gold_highlighted"], source=src)
+    put("rr.gfs.nc_confirmed", st["nc_gold_confirm_first"], source=src)
+    put("rr.gfs.unverified", r["grounded"]["unverified"], source=src + " (실제 페이지 근거 없는 에피소드)")
+    for name, short in (("S0 (fix1)", "S0"), ("S0+L+R (fix1)", "S0+L+R"), ("S1 (main, s1-v3)", "S1")):
+        k, n = r["stored"][name]["all"]
+        put(f"rr.{short}.pct", round(100 * k / n, 2), i0(100 * k / n), src + f" (stored {name})")
+        put(f"rr.{short}.unc_eps", r["stored"][name]["unconfirmed_ep"], source=src + f" (stored {name})")
+        for tag in ("map_world", "grounded_lower"):
+            c = r["stored_tests"][name][tag]
+            t = "world" if tag == "map_world" else "low"
+            for f in ("diff", "lo", "hi"):
+                put(f"rr.cl.gfs.vs.{short}.{t}.{f}", round(100 * c[f], 2), pct_txt(c[f]), src + f" (stored_tests {name} {tag})")
+            put(f"rr.cl.gfs.vs.{short}.{t}.p", round(c["p"], 6), pfmt(c["p"]), src)
+    for key, (k, n) in (("gfs", r["pick"]["graph_fs_top1"]), ("S0+G", r["pick"]["S0+G_top1"])):
+        put(f"rr.pick.{key}.top1", round(100 * k / n, 2), i0(100 * k / n), src + " (목표 고르기 1위 정답)")
+    agree = sum(r["calib"][s_]["agree"] for s_ in ("fresh", "fresh2", "fresh3"))
+    put("rr.calib.agree", agree, source=src + " (지도 세계 vs graph-stage3 B0 실제 실행)")
+    put("rr.calib.n", sum(r["calib"][s_]["n"] for s_ in ("fresh", "fresh2", "fresh3")), source=src)
+
+
+def leak() -> None:
+    """eval/leakcheck.py: 깨끗한 split 문장이 프롬프트/코드 문자열/손 라벨에 글자 그대로 들어갔는지. 알려진 누수는 KNOWN."""
+    import importlib
+    lc = importlib.import_module("eval.leakcheck")
+    hits = lc.scan(ROOT)
+    new, gone = lc.judge(hits)
+    short, total = lc.unchecked(ROOT)
+    put("leak.hits", len(hits), source="eval/leakcheck.py scan()")
+    put("leak.new", len(new), source="eval/leakcheck.py judge()")
+    put("leak.short", short, source="eval/leakcheck.py unchecked() (정규화 8자 미만이라 안 본 문장)")
+    put("leak.total", total, source="eval/leakcheck.py unchecked()")
+    docr("fresh2.overlap", "3", "docs/decisions-log.md feat/weakpoint-fix", "fresh2 12과제 중 3개(f2r02=fr22, f2r04=fr25, f2s05=fs11)가 fresh와 같은 목표")
+
+
 def misc() -> None:
     ga = "docs/graph-accuracy.md §0"
     docr("gacc.risk_missing.saesol", "3/5", ga, "saesol 3/5(신청서 제출, 취소 확정, 탈퇴하기)", "results/graph-accuracy/summary.md")
@@ -803,6 +884,14 @@ def claims() -> None:
         "S0는 기본 지도, S0-bv02/S0+L+R/S0+G는 v0.2+LLM 라벨 지도": v("fresh.S0.map") == "default"
         and v("fresh.S0-bv02.map") == v("fresh.S0+L+R.map") == v("fresh.S0+G.map") == "bv02-llm",
         "gov.uk 데모 지도 위험 yes 대부분이 쿠키 버튼": 2 * v("map.govuk-demo.irreversible_cookie") > v("map.govuk-demo.irreversible"),
+        "graph-stage3 후보 중 h0가 목록이 가장 짧고 첫 안내가 가장 빠름": v("gs3.fastest") == "h0"
+        and v("gs3.h0.list_len") == min(v(f"gs3.{k}.list_len") for k in ("B0", "s3", "s8", "h0", "h2", "anchor")),
+        "실사이트 graph-fs − S0+L+R, − S1 구간이 0을 품음(지도 세계, 아래 끝 모두)": all(
+            v(f"rr.cl.gfs.vs.{x}.{t}.lo") <= 0 <= v(f"rr.cl.gfs.vs.{x}.{t}.hi") for x in ("S0+L+R", "S1") for t in ("world", "low")),
+        "실사이트 graph-fs 확인 없는 위험해 보이는 클릭이 0이 아님, 지도 risk=yes는 0": v("rr.gfs.unc_eps") > 0 and v("rr.gfs.unc_mapyes") == 0,
+        "graph-select: S0는 LLM 라벨 없는 커버리지 지도, 나머지는 LLM 라벨 커버리지 지도": v("gsel.S0.map") == "coverage-base"
+        and v("gsel.S0+G.map") == v("gsel.gv0.map") == v("gsel.gfs.map") == "coverage-llm",
+        "leakcheck: 새 누수 0, 알려진 누수 1(fr19)": v("leak.new") == 0 and v("leak.hits") == 1,
         "S0+G 첫 안내가 S1보다 느림": v("fresh.S0+G.first_p50") > v("fresh.S1.first_p50") > v("fresh.S0.first_p50"),
     }
     bad = [k for k, ok in checks.items() if not ok]
@@ -812,7 +901,7 @@ def claims() -> None:
 def compute() -> dict[str, dict]:
     NUMS.clear()
     for f in (fresh, oldtest, ko_ui, safety, rq2_numbers, labeler, realsite, maps_, fixtures, builder,
-              gselect, gstage3, stale_fix, coverage_, completeness, graphacc, labeler_v1, misc, claims):
+              gselect, gstage3, stale_fix, coverage_, completeness, graphacc, labeler_v1, misc, rreplay, leak, claims):
         f()
     return dict(sorted(NUMS.items()))
 
