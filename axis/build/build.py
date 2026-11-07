@@ -75,7 +75,7 @@ async def abuild_graph(url: str, site: str, out: str | Path, *, depth: int = 2, 
                        href_first: bool = True, prioritize: bool = True, split_budget: bool = True,
                        max_inplace_states: int = 0, inplace_load_share: float = 0.35, infer_href: bool = True,
                        hide_banners: bool = True, gates: bool = True, polite: bool | None = None,
-                       safe_forms: bool = False, form_steps: int = 4,
+                       safe_forms: bool = False, form_steps: int = 4, word_templates: str = "merge",
                        log=print) -> BuildResult:
     from playwright.async_api import async_playwright
 
@@ -91,7 +91,8 @@ async def abuild_graph(url: str, site: str, out: str | Path, *, depth: int = 2, 
                  explore_search=explore_search, page_budget_s=page_budget_s, hover=hover, max_hovers=max_hovers,
                  scroll=scroll, frames=frames, href_first=href_first, prioritize=prioritize, split_budget=split_budget,
                  max_inplace_states=max_inplace_states, inplace_load_share=inplace_load_share, infer_href=infer_href,
-                 hide_banners=hide_banners, gates=gates, polite=polite, safe_forms=safe_forms, form_steps=form_steps)
+                 hide_banners=hide_banners, gates=gates, polite=polite, safe_forms=safe_forms, form_steps=form_steps,
+                 word_templates=word_templates)
     rules = RiskRules(block_regex or [], skip_regex or [])
     robots = Robots(url, respect_robots, log)
     if not robots.allowed(url):

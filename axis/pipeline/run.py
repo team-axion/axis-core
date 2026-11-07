@@ -119,6 +119,14 @@ def write_report(sdir: Path, run_id: str, rep: dict, d: Optional[dict]) -> Path:
         L += ["## 게이트", "", "| 검사 | 통과 | 내용 |", "|---|---|---|"]
         L += [f"| {c['name']} | {'O' if c['ok'] else 'X'} | {c['detail'].replace('|', '/')} |" for c in rep["checks"]]
         L.append("")
+    ef = (rep.get("extra_files") or {}).get("completeness")
+    if rep.get("completeness") and ef:
+        c = rep["completeness"]
+        L += ["## 지도 완전성 카드 (추가 파일, 게이트 아님)", "",
+              f"- 파일: `{ef['path']}` (sha256 {ef['sha256']}, content_hash 밖)",
+              f"- 제안 문턱(docs/map-completeness.md §5, 강제 안 함): {'통과' if c['would_pass_proposal'] else '미달 ' + ', '.join(c['failed_proposal_checks'])}",
+              f"- 도착 모름(사이트 안) {c['unknown_rate_excl_offsite']}, 예산 frontier {c['budget_frontier_share']}, "
+              f"단어 '*' 상태 {c['suspect_template_share']}, entry 도달 {c['reachable_share']}, cap {c['cap_hits'] or '-'}", ""]
     if d is not None:
         L.append(to_markdown(d, title="ACTIVE 대비 diff"))
     md.write_text("\n".join(L) + "\n", encoding="utf-8")
@@ -169,7 +177,9 @@ def run(url: str, site: str, maps_root: Path, cfg: dict, builder_args: list[str]
         vbuilt.replace(vdir)
         shutil.rmtree(staging, ignore_errors=True)
         _rmdir_quiet(staging.parent)
-        write_completeness(vdir, log)
+        cpath = write_completeness(vdir, log)
+        if cpath is not None:       # 추가 파일 기록: 실행 기록(pipeline/reports/<run_id>.json·.md, runs.jsonl)에 경로·해시·요약
+            rep.update(completeness_record(vdir, cpath, log))
         rep["label_errors"] = label(vdir, labels, spec, log)
         gv = M.load_version(vdir)
         if d is not None:
@@ -215,6 +225,17 @@ def write_completeness(vdir: Path, log=print) -> Optional[Path]:
         return None
 
 
+def completeness_record(vdir: Path, cpath: Path, log=print) -> dict:
+    """{'extra_files': {'completeness': {path, format, sha256, ...}}, 'completeness': 요약}. 실패하면 빈 dict(파이프라인 계속)."""
+    try:
+        from axis.pipeline.completeness import extra_file_entry, summary
+        return {"extra_files": {"completeness": extra_file_entry(vdir, cpath)},
+                "completeness": summary(json.loads(Path(cpath).read_text(encoding="utf-8")))}
+    except Exception as e:  # noqa: BLE001
+        log(f"[completeness] 기록 못 만듦(무시): {type(e).__name__}: {e}")
+        return {}
+
+
 def _rmdir_quiet(p: Path) -> None:
     try:
         p.rmdir()                      # maps/.staging가 비었을 때만
@@ -228,6 +249,7 @@ def _finish(sdir: Path, rep: dict, d: Optional[dict], t0: float) -> dict:
     rep["active_after"] = R.read_active(sdir)
     rep["report"] = str(write_report(sdir, rep["run_id"], rep, d))
     R.record_run(sdir, {k: rep.get(k) for k in ("run_id", "site", "version_id", "outcome", "why", "active_before",
-                                                "active_after", "wall_s", "finished_at", "report")}
+                                                "active_after", "wall_s", "finished_at", "report", "extra_files")}
+                 | {"completeness_would_pass": (rep.get("completeness") or {}).get("would_pass_proposal")}
                  | {"failed_checks": [c["name"] for c in rep["checks"] if not c["ok"]] if rep.get("checks") else None})
     return rep

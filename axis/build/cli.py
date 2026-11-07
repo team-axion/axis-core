@@ -57,6 +57,10 @@ def main(argv: list[str] | None = None) -> int:
                          "values, advance next/continue steps and confirm-dialog openers past the depth limit, record final "
                          "buttons as irreversible without pressing them (docs/builder-coverage.md)")
     ap.add_argument("--form-steps", type=int, default=4, help="safe-forms: max chain of form steps / dialog openers")
+    ap.add_argument("--word-templates", choices=("merge", "verify", "split"), default="merge",
+                    help="URL sibling generalization for word path segments (not IDs): merge = /pages/about|terms|faq -> "
+                         "/pages/* (default), verify = open one more instance per such template and split if its state "
+                         "key differs, split = never merge word segments (docs/map-completeness.md §9)")
     ap.add_argument("--quiet", action="store_true", help="less progress output")
     a = ap.parse_args(argv)
     if a.form_steps < 0:
@@ -71,6 +75,7 @@ def main(argv: list[str] | None = None) -> int:
                       prioritize=a.prioritize, split_budget=a.split_budget, max_inplace_states=a.max_inplace_states,
                       inplace_load_share=a.inplace_load_share, infer_href=a.infer_href, hide_banners=a.hide_banners,
                       gates=a.gates, safe_forms=a.safe_forms, form_steps=a.form_steps,
+                      word_templates=a.word_templates,
                       log=(lambda *_: None) if a.quiet else print)
     print(summary(res))
     for e in res.metrics["validator_errors"]:

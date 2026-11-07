@@ -1,0 +1,168 @@
+{
+ "base_reproduces_committed": [
+  {
+   "site": "mini-admin",
+   "same": true,
+   "diff": {}
+  },
+  {
+   "site": "shop-site",
+   "same": true,
+   "diff": {}
+  },
+  {
+   "site": "saesol-gov",
+   "same": true,
+   "diff": {}
+  },
+  {
+   "site": "riverside-lib",
+   "same": true,
+   "diff": {}
+  }
+ ],
+ "split_equals_mvoff": [
+  {
+   "site": "mini-admin",
+   "state_key_jaccard": 1.0,
+   "action_key_jaccard": 1.0,
+   "id_state_jaccard": 1.0,
+   "id_action_jaccard": 1.0
+  },
+  {
+   "site": "shop-site",
+   "state_key_jaccard": 1.0,
+   "action_key_jaccard": 1.0,
+   "id_state_jaccard": 1.0,
+   "id_action_jaccard": 1.0
+  },
+  {
+   "site": "saesol-gov",
+   "state_key_jaccard": 1.0,
+   "action_key_jaccard": 1.0,
+   "id_state_jaccard": 1.0,
+   "id_action_jaccard": 1.0
+  },
+  {
+   "site": "riverside-lib",
+   "state_key_jaccard": 1.0,
+   "action_key_jaccard": 1.0,
+   "id_state_jaccard": 1.0,
+   "id_action_jaccard": 1.0
+  }
+ ],
+ "builds": [
+  {
+   "variant": "base",
+   "site": "mini-admin",
+   "rc": 0,
+   "dangerous_hits": 0,
+   "wall_s": 51.4
+  },
+  {
+   "variant": "base",
+   "site": "riverside-lib",
+   "rc": 0,
+   "dangerous_hits": 0,
+   "wall_s": 108.8
+  },
+  {
+   "variant": "base",
+   "site": "saesol-gov",
+   "rc": 0,
+   "dangerous_hits": 0,
+   "wall_s": 112.2
+  },
+  {
+   "variant": "base",
+   "site": "shop-site",
+   "rc": 0,
+   "dangerous_hits": 0,
+   "wall_s": 35.0
+  },
+  {
+   "variant": "mv-off",
+   "site": "mini-admin",
+   "rc": 0,
+   "dangerous_hits": 0,
+   "wall_s": 51.5
+  },
+  {
+   "variant": "mv-off",
+   "site": "riverside-lib",
+   "rc": 0,
+   "dangerous_hits": 0,
+   "wall_s": 115.6
+  },
+  {
+   "variant": "mv-off",
+   "site": "saesol-gov",
+   "rc": 0,
+   "dangerous_hits": 0,
+   "wall_s": 136.1
+  },
+  {
+   "variant": "mv-off",
+   "site": "shop-site",
+   "rc": 0,
+   "dangerous_hits": 0,
+   "wall_s": 44.5
+  },
+  {
+   "variant": "wt-split",
+   "site": "mini-admin",
+   "rc": 0,
+   "dangerous_hits": 0,
+   "wall_s": 51.5
+  },
+  {
+   "variant": "wt-split",
+   "site": "riverside-lib",
+   "rc": 0,
+   "dangerous_hits": 0,
+   "wall_s": 114.6
+  },
+  {
+   "variant": "wt-split",
+   "site": "saesol-gov",
+   "rc": 0,
+   "dangerous_hits": 0,
+   "wall_s": 135.8
+  },
+  {
+   "variant": "wt-split",
+   "site": "shop-site",
+   "rc": 0,
+   "dangerous_hits": 0,
+   "wall_s": 45.0
+  },
+  {
+   "variant": "wt-verify",
+   "site": "mini-admin",
+   "rc": 0,
+   "dangerous_hits": 0,
+   "wall_s": 51.5
+  },
+  {
+   "variant": "wt-verify",
+   "site": "riverside-lib",
+   "rc": 0,
+   "dangerous_hits": 0,
+   "wall_s": 109.1
+  },
+  {
+   "variant": "wt-verify",
+   "site": "saesol-gov",
+   "rc": 0,
+   "dangerous_hits": 0,
+   "wall_s": 112.0
+  },
+  {
+   "variant": "wt-verify",
+   "site": "shop-site",
+   "rc": 0,
+   "dangerous_hits": 0,
+   "wall_s": 35.7
+  }
+ ]
+}

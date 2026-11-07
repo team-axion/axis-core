@@ -5,6 +5,7 @@
 1-3 카드(지도만): 사유 합 = 모르는 수, 깊이 상한/예산 나눔, 단어 칸 '*', 게이트 제안은 enforced=false
 4-6 픽스처 정답: 비가역 행동을 지우면 commit 발견 ↓, 목표 상태를 지우면 목표 커버리지 ↓ + 빠진 원인, 위험 건너뜀 원인
 7   파이프라인 연결: completeness.json만 남고, 실패해도 예외 안 냄
+7b  파이프라인 실행 기록: extra_files(경로·sha256·게이트 입력 아님) + 요약이 보고서 json/md와 runs.jsonl에 남음 (map-completeness §9)
 8-9 실사이트 추정: Chapman/Wilson 숫자, 표본 맞춤(정확/템플릿/넓은 템플릿), 같은 지도 안정성 1.0, 과제 목표 분류
 10  받기 예의 장치(로컬 서버): 상한, robots 와일드카드, 다른 호스트 리다이렉트 안 따라감, 429 정지 후 다시 안 엶, 요청 간격
 11  포화 곡선(가짜 크롤)
@@ -140,6 +141,44 @@ def test_pipeline_hook():
         assert write_completeness(Path(td) / "missing", logs.append) is None and "무시" in logs[-1]
 
 
+def test_pipeline_record():
+    import hashlib
+    from axis.pipeline import registry as R
+    from axis.pipeline.run import _finish, completeness_record, write_completeness
+    with tempfile.TemporaryDirectory() as td:
+        sdir = Path(td) / "mini-admin"
+        v = sdir / MINI.name
+        shutil.copytree(MINI, v)
+        logs = []
+        cpath = write_completeness(v, logs.append)
+        rec = completeness_record(v, cpath, logs.append)
+        ef = rec["extra_files"]["completeness"]
+        assert ef["path"] == f"{MINI.name}/completeness.json" and (sdir / ef["path"]).exists()
+        assert ef["sha256"] == hashlib.sha256(cpath.read_bytes()).hexdigest()[:16]
+        assert ef["in_content_hash"] is False and ef["gate_input"] is False and ef["format"] == PC.CARD_FORMAT
+        card = json.loads(cpath.read_text())
+        c = rec["completeness"]
+        assert c["would_pass_proposal"] == card["gate_proposal"]["would_pass"] and c["enforced"] is False
+        assert c["states"] == len(M.load_version(v).state_list)
+        assert set(c["failed_proposal_checks"]) == {r["check"] for r in card["gate_proposal"]["checks"] if not r["ok"]}
+        rep = {"run_id": "r1", "site": "mini-admin", "version_id": MINI.name, "outcome": "candidate", "why": "test",
+               "active_before": None, **rec}
+        out = _finish(sdir, rep, None, time.monotonic())
+        js = json.loads(Path(out["report"]).with_suffix(".json").read_text())
+        assert js["extra_files"]["completeness"] == ef and js["completeness"] == c
+        md = Path(out["report"]).read_text()
+        assert "지도 완전성 카드" in md and ef["path"] in md and "게이트 아님" in md
+        row = R.runs(sdir)[-1]
+        assert row["extra_files"]["completeness"]["sha256"] == ef["sha256"]
+        assert row["completeness_would_pass"] == c["would_pass_proposal"]
+        # 카드가 깨졌으면 기록은 빈 dict(파이프라인 계속), 보고서에 카드 절 없음
+        (v / "completeness.json").write_text("{not json")
+        assert completeness_record(v, v / "completeness.json", logs.append) == {} and "무시" in logs[-1]
+        out2 = _finish(sdir, {"run_id": "r2", "site": "mini-admin", "outcome": "failed", "why": "x"}, None, time.monotonic())
+        assert "지도 완전성 카드" not in Path(out2["report"]).read_text()
+        assert R.runs(sdir)[-1]["extra_files"] is None
+
+
 def test_estimators_numbers():
     c = CR.chapman(10, 10, 5)
     assert abs(c["N_hat"] - 19.2) < 0.05 and c["ci95"][0] >= 15
@@ -252,7 +291,7 @@ def test_saturation_curve():
 
 
 TESTS = [test_card_counts, test_refined_reason, test_word_wildcard, test_entry_overlay_is_page, test_gold_commit_kind, test_gold_goal_and_missing_cause,
-         test_pipeline_hook, test_estimators_numbers, test_stability_and_tasks, test_fetcher_politeness, test_saturation_curve]
+         test_pipeline_hook, test_pipeline_record, test_estimators_numbers, test_stability_and_tasks, test_fetcher_politeness, test_saturation_curve]
 
 if __name__ == "__main__":
     ok = 0

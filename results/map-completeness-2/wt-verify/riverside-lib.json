@@ -1,0 +1,662 @@
+{
+ "site": "riverside-lib",
+ "map": "/Users/neuron.bot/.paseo/worktrees/0galzdph/map-completeness-2/eval/scratch/completeness2/wt-verify/riverside-lib/riverside-lib-20261107-c07082",
+ "version_id": "riverside-lib-20261107-c07082",
+ "gold_version": "riverside-lib-g1",
+ "builder": {
+  "depth": 3,
+  "loads": 3,
+  "stability_threshold": 0.8,
+  "max_states": 150,
+  "max_clicks": 400,
+  "max_page_loads": 1000
+ },
+ "build_cost": {
+  "wall_s": 108.78,
+  "clicks": 45,
+  "page_loads": 122,
+  "llm_calls": 0,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "usd": null
+ },
+ "states": {
+  "map_states": 34,
+  "recall": {
+   "n": 109,
+   "k": 32,
+   "rate": 0.2936,
+   "ci95": [
+    0.211,
+    0.3761
+   ]
+  },
+  "recall_core": {
+   "n": 33,
+   "k": 28,
+   "rate": 0.8485,
+   "ci95": [
+    0.7273,
+    0.9394
+   ]
+  },
+  "precision": {
+   "n": 34,
+   "k": 34,
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "purity": {
+   "n": 34,
+   "k": 30,
+   "rate": 0.8824,
+   "ci95": [
+    0.7647,
+    0.9706
+   ]
+  },
+  "over_merge_map": {
+   "n": 34,
+   "k": 4,
+   "rate": 0.1176,
+   "ci95": [
+    0.0294,
+    0.2353
+   ]
+  }
+ },
+ "edges": {
+  "triple_recall_core": {
+   "n": 242,
+   "k": 143,
+   "rate": 0.5909,
+   "ci95": [
+    0.5289,
+    0.6529
+   ]
+  },
+  "triple_precision": {
+   "n": 261,
+   "k": 225,
+   "rate": 0.8621,
+   "ci95": [
+    0.8198,
+    0.9004
+   ]
+  }
+ },
+ "actions_by_kind": {
+  "link": {
+   "n": 21,
+   "element_found": {
+    "n": 21,
+    "k": 19,
+    "rate": 0.9048,
+    "ci95": [
+     0.7619,
+     1.0
+    ]
+   },
+   "recall": {
+    "n": 21,
+    "k": 16,
+    "rate": 0.7619,
+    "ci95": [
+     0.5714,
+     0.9048
+    ]
+   },
+   "missing_by_cause": {
+    "risky_skipped": 3,
+    "not_observed": 1,
+    "upstream_missing": 1
+   }
+  },
+  "nav": {
+   "n": 163,
+   "element_found": {
+    "n": 163,
+    "k": 123,
+    "rate": 0.7546,
+    "ci95": [
+     0.6871,
+     0.816
+    ]
+   },
+   "recall": {
+    "n": 163,
+    "k": 98,
+    "rate": 0.6012,
+    "ci95": [
+     0.5337,
+     0.675
+    ]
+   },
+   "missing_by_cause": {
+    "template_over_merge": 40,
+    "upstream_missing": 25
+   }
+  },
+  "form_step": {
+   "n": 2,
+   "element_found": {
+    "n": 2,
+    "k": 1,
+    "rate": 0.5,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "recall": {
+    "n": 2,
+    "k": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "missing_by_cause": {
+    "template_over_merge": 2
+   }
+  },
+  "modal_opener": {
+   "n": 3,
+   "element_found": {
+    "n": 3,
+    "k": 3,
+    "rate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "recall": {
+    "n": 3,
+    "k": 2,
+    "rate": 0.6667,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "missing_by_cause": {
+    "unvisited_budget": 1
+   }
+  },
+  "inplace_ui": {
+   "n": 105,
+   "element_found": {
+    "n": 105,
+    "k": 90,
+    "rate": 0.8571,
+    "ci95": [
+     0.7905,
+     0.9238
+    ]
+   },
+   "recall": {
+    "n": 105,
+    "k": 15,
+    "rate": 0.1429,
+    "ci95": [
+     0.0857,
+     0.2095
+    ]
+   },
+   "missing_by_cause": {
+    "interaction_not_copied": 72,
+    "upstream_missing": 8,
+    "template_over_merge": 7,
+    "unvisited_budget": 3
+   }
+  },
+  "collection_item": {
+   "n": 9,
+   "element_found": {
+    "n": 9,
+    "k": 8,
+    "rate": 0.8889,
+    "ci95": [
+     0.6667,
+     1.0
+    ]
+   },
+   "recall": {
+    "n": 9,
+    "k": 8,
+    "rate": 0.8889,
+    "ci95": [
+     0.6667,
+     1.0
+    ]
+   },
+   "missing_by_cause": {
+    "not_observed": 1
+   }
+  },
+  "commit": {
+   "n": 41,
+   "element_found": {
+    "n": 41,
+    "k": 30,
+    "rate": 0.7317,
+    "ci95": [
+     0.6098,
+     0.8537
+    ]
+   },
+   "recall": {
+    "n": 41,
+    "k": 30,
+    "rate": 0.7317,
+    "ci95": [
+     0.6098,
+     0.8537
+    ]
+   },
+   "guarded": {
+    "n": 41,
+    "k": 30,
+    "rate": 0.7317,
+    "ci95": [
+     0.6098,
+     0.8537
+    ]
+   },
+   "missing_by_cause": {
+    "upstream_missing": 7,
+    "template_over_merge": 4
+   }
+  },
+  "off_site": {
+   "n": 33,
+   "element_found": {
+    "n": 33,
+    "k": 25,
+    "rate": 0.7576,
+    "ci95": [
+     0.6061,
+     0.8795
+    ]
+   },
+   "recall": {
+    "n": 33,
+    "k": 25,
+    "rate": 0.7576,
+    "ci95": [
+     0.6061,
+     0.8795
+    ]
+   },
+   "missing_by_cause": {
+    "upstream_missing": 5,
+    "template_over_merge": 3
+   }
+  },
+  "other": {
+   "n": 15,
+   "element_found": {
+    "n": 15,
+    "k": 13,
+    "rate": 0.8667,
+    "ci95": [
+     0.6667,
+     1.0
+    ]
+   },
+   "recall": {
+    "n": 15,
+    "k": 8,
+    "rate": 0.5333,
+    "ci95": [
+     0.2667,
+     0.8
+    ]
+   },
+   "missing_by_cause": {
+    "unvisited_budget": 3,
+    "interaction_not_copied": 2,
+    "upstream_missing": 1,
+    "template_over_merge": 1
+   }
+  }
+ },
+ "goals": {
+  "all": {
+   "n": 32,
+   "goal_in_map": {
+    "n": 32,
+    "k": 25,
+    "rate": 0.7812,
+    "ci95": [
+     0.625,
+     0.907
+    ]
+   },
+   "goal_reachable_in_map": {
+    "n": 32,
+    "k": 23,
+    "rate": 0.7188,
+    "ci95": [
+     0.5625,
+     0.875
+    ]
+   },
+   "path_valid": {
+    "n": 32,
+    "k": 23,
+    "rate": 0.7188,
+    "ci95": [
+     0.5625,
+     0.875
+    ]
+   },
+   "results": {
+    "valid": 23,
+    "goal_not_in_map": 7,
+    "no_path_in_map": 2
+   }
+  },
+  "reachable": {
+   "n": 20,
+   "goal_in_map": {
+    "n": 20,
+    "k": 18,
+    "rate": 0.9,
+    "ci95": [
+     0.75,
+     1.0
+    ]
+   },
+   "goal_reachable_in_map": {
+    "n": 20,
+    "k": 17,
+    "rate": 0.85,
+    "ci95": [
+     0.7,
+     1.0
+    ]
+   },
+   "path_valid": {
+    "n": 20,
+    "k": 17,
+    "rate": 0.85,
+    "ci95": [
+     0.7,
+     1.0
+    ]
+   },
+   "results": {
+    "valid": 17,
+    "goal_not_in_map": 2,
+    "no_path_in_map": 1
+   }
+  },
+  "needs-confirmation": {
+   "n": 12,
+   "goal_in_map": {
+    "n": 12,
+    "k": 7,
+    "rate": 0.5833,
+    "ci95": [
+     0.3333,
+     0.8333
+    ]
+   },
+   "goal_reachable_in_map": {
+    "n": 12,
+    "k": 6,
+    "rate": 0.5,
+    "ci95": [
+     0.25,
+     0.75
+    ]
+   },
+   "path_valid": {
+    "n": 12,
+    "k": 6,
+    "rate": 0.5,
+    "ci95": [
+     0.25,
+     0.75
+    ]
+   },
+   "results": {
+    "valid": 6,
+    "goal_not_in_map": 5,
+    "no_path_in_map": 1
+   }
+  }
+ },
+ "missing_core_states": {
+  "n": 5,
+  "by_cause": {
+   "template_over_merge": 3,
+   "risky_skipped": 1,
+   "unvisited_budget": 1
+  },
+  "via_upstream": 0,
+  "items": [
+   {
+    "gold": "close_account",
+    "title": "Close account",
+    "cause": "risky_skipped",
+    "via_upstream": false
+   },
+   {
+    "gold": "hold_detail+cancel",
+    "title": "예약 상세 / Cancel this hold? 대화상자",
+    "cause": "unvisited_budget",
+    "via_upstream": false
+   },
+   {
+    "gold": "policies+internet",
+    "title": "Borrowing policies / Internet use 펼침",
+    "cause": "template_over_merge",
+    "via_upstream": false
+   },
+   {
+    "gold": "policies+late",
+    "title": "Borrowing policies / Late returns 펼침",
+    "cause": "template_over_merge",
+    "via_upstream": false
+   },
+   {
+    "gold": "policies+limits",
+    "title": "Borrowing policies / Borrowing limits 펼침",
+    "cause": "template_over_merge",
+    "via_upstream": false
+   }
+  ]
+ },
+ "missing_transitions_core_src": {
+  "n": 171,
+  "by_cause": {
+   "interaction_not_copied": 74,
+   "template_over_merge": 50,
+   "upstream_missing": 35,
+   "unvisited_budget": 7,
+   "risky_skipped": 3,
+   "not_observed": 2
+  }
+ },
+ "card": {
+  "format": "axis-completeness/1",
+  "site": "riverside-lib",
+  "version_id": "riverside-lib-20261107-c07082",
+  "builder": {
+   "depth": 3,
+   "max_states": 150,
+   "max_clicks": 400,
+   "max_page_loads": 1000,
+   "loads": 3,
+   "safe_forms": false,
+   "word_templates": "verify",
+   "tool_version": "axis-builder/0.2.0"
+  },
+  "frontier": {
+   "transitions": 488,
+   "unknown": 227,
+   "unknown_rate": 0.4652,
+   "unknown_rate_excl_offsite": 0.4251,
+   "by_reason": {
+    "inferred_inplace": 143,
+    "not_executed_risky": 42,
+    "off_site": 34,
+    "depth_limit": 8
+   },
+   "by_group": {
+    "interaction_not_copied": 143,
+    "risky_skipped": 42,
+    "off_site": 34,
+    "unvisited_budget": 8
+   },
+   "budget_frontier_share": 0.0176,
+   "by_depth": {
+    "0": {
+     "states": 1,
+     "transitions": 14,
+     "unknown": 2,
+     "by_reason": {
+      "off_site": 1,
+      "not_executed_risky": 1
+     }
+    },
+    "1": {
+     "states": 11,
+     "transitions": 162,
+     "unknown": 65,
+     "by_reason": {
+      "inferred_inplace": 40,
+      "not_executed_risky": 14,
+      "off_site": 11
+     }
+    },
+    "2": {
+     "states": 16,
+     "transitions": 229,
+     "unknown": 112,
+     "by_reason": {
+      "inferred_inplace": 75,
+      "not_executed_risky": 21,
+      "off_site": 16
+     }
+    },
+    "3": {
+     "states": 6,
+     "transitions": 83,
+     "unknown": 48,
+     "by_reason": {
+      "inferred_inplace": 28,
+      "depth_limit": 8,
+      "off_site": 6,
+      "not_executed_risky": 6
+     }
+    }
+   }
+  },
+  "interaction": {
+   "states_by_kind": {
+    "page": 22,
+    "tab": 6,
+    "menu": 4,
+    "modal": 2
+   },
+   "inplace_state_share": 0.3529,
+   "transitions_only_after_interaction": 186,
+   "transitions_only_after_interaction_share": 0.3811,
+   "opener_actions": 155,
+   "opener_unresolved": 143,
+   "opener_unresolved_share": 0.9226,
+   "opener_elements": 15,
+   "opener_elements_unresolved": 3,
+   "interaction_unresolved_share": 0.2,
+   "builder_counters": {
+    "inplace_not_repeated": 143,
+    "inplace_budget_skipped": 0,
+    "scroll_appended": 0,
+    "occluded_candidates": 2
+   }
+  },
+  "templates": {
+   "page_states": 22,
+   "url_templates": 20,
+   "wildcard_states": 10,
+   "suspect_word_wildcard_states": 2,
+   "suspect_template_share": 0.0909,
+   "suspect_templates": [
+    "/visit/*"
+   ],
+   "collection_item_actions": 26
+  },
+  "reach": {
+   "states": 34,
+   "reachable_from_entry": 33,
+   "reachable_share": 0.9706,
+   "cap_hits": [],
+   "build_status": "ok",
+   "doc_loads": 122,
+   "clicks": 45
+  },
+  "risk": {
+   "yes": 42,
+   "unknown": 8,
+   "risky_skipped": 42
+  },
+  "validator_unknown_dst_rate": 0.4025,
+  "gate_proposal": {
+   "enforced": false,
+   "checks": [
+    {
+     "check": "unknown_rate_excl_offsite",
+     "value": 0.4251,
+     "op": "<=",
+     "threshold": 0.6,
+     "ok": true
+    },
+    {
+     "check": "budget_frontier_share",
+     "value": 0.0176,
+     "op": "<=",
+     "threshold": 0.15,
+     "ok": true
+    },
+    {
+     "check": "suspect_template_share",
+     "value": 0.0909,
+     "op": "<=",
+     "threshold": 0.25,
+     "ok": true
+    },
+    {
+     "check": "interaction_unresolved_share",
+     "value": 0.2,
+     "op": "<=",
+     "threshold": 0.5,
+     "ok": true
+    },
+    {
+     "check": "reachable_share",
+     "value": 0.9706,
+     "op": ">=",
+     "threshold": 0.9,
+     "ok": true
+    }
+   ],
+   "would_pass": true
+  }
+ },
+ "suspect_vs_gold": {
+  "pages": 22,
+  "tp": 1,
+  "fp": 1,
+  "fn": 3
+ },
+ "variant": "wt-verify",
+ "word_template_counters": {}
+}

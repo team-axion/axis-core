@@ -20,6 +20,7 @@
   둘 다 +72 로드에 목표 +0.130·경로 유효 +0.209(saesol 0.65 → 0.97, riverside 0.72 → 1.00). 마지막 ~95 로드(상한 80 → 무제한)는 100 로드당 +0.084.
 - **완전성 카드**(`axis/pipeline/completeness.py`, 지도만): 파이프라인이 버전마다 `completeness.json`을 추가 파일로 남긴다(게이트/게시 안 바뀜). 카드의 '단어 칸 `*`' 표시는 정답 과병합을 정밀도 0.66 / 재현율 0.70으로 맞혔다 [측정].
   게이트 문턱 제안(§5)으로 보면 gov.uk·data.go.kr·건국대·DMV 지도는 미달, sauce와 mini-admin·riverside는 통과, shop·saesol은 과병합 노출로 미달 — 정답이 있는 픽스처에서 미달 둘은 실제로 과병합이 큰 둘이다.
+- **후속(§9, feat/map-completeness-2)**: 순위 2위(mv-off)를 빌더 플래그 `--word-templates split`으로 옮기고(eval 몽키패치와 같은 지도, Jaccard 1.0), 좁힌 판 `verify`를 사전 등록으로 쟀다. split은 경로 유효 +0.105 / 로드 +44지만 shop 목표 도달 −0.08이라 규칙상 탈락, verify는 이득 0(4곳에서 한 번만 걸림) → 기본값 그대로 [측정]. 과병합의 주된 길은 '형제를 안 열어 봄'이 아니라 **묶음(컬렉션) 규칙이 서명을 무시하는 것**이었다 [사후 분석]. 완전성 카드는 파이프라인 run 기록에 추가 파일(경로·sha256·요약)로 남는다.
 - **보고서 문장**: "지도 안내의 성공은 목표가 지도 안에 있을 때의 이야기다." 사용자 쪽 주장은 '지도 커버리지 안의 기능'으로 조건을 달고, 카드 숫자(도착 모름, 예산 frontier, 템플릿 노출, 독립 표본 커버리지)를 같이 낸다(§6.3).
 
 ## 1. 실행
@@ -31,7 +32,9 @@ $PY -m eval.completeness_runs fixtures              # 정답 대비(52 지도 = 
 $PY -m eval.completeness_runs realsite [--fetch]    # 실사이트 추정. --fetch 없으면 네트워크 0(캐시 eval/cache/completeness, git 무시)
 $PY -m eval.completeness_runs report                # results/map-completeness/summary.md, cards/<site>.json, docs/figures/completeness-*.svg
 $PY -m axis.pipeline.completeness maps/govuk [--write]   # 지도 하나의 카드(지도만)
-$PY -m tests.test_map_completeness                  # 10개, 몇 초, 브라우저/실사이트/LLM 0
+$PY -m tests.test_map_completeness                  # 12개, 몇 초, 브라우저/실사이트/LLM 0
+$PY -m eval.completeness2_runs build && $PY -m eval.completeness2_runs score   # §9: --word-templates 픽스처 16 빌드 + 채점 → results/map-completeness-2/
+$PY -m tests.test_builder_word_templates            # §9: 4개, 약 1분(로컬 빌드 4번)
 ```
 
 - 빌드 감싸개 `eval/completeness_build.py`는 `axis.build` CLI를 그대로 부르고 `Explorer.arrive/candidates/run`을 감싸 (문서 로드, 상태 수, 본 URL)만 기록한다. 빌더 코드는 안 바꿨다. 48 빌드 전부 rc 0, 픽스처 위험 요청 0 [측정, `build-log.txt`].
@@ -304,3 +307,100 @@ JS 0, 폼 0, 사이트 사이 60 s. 테스트(`test_fetcher_politeness`): 로컬
 - **스키마 구멍**: (1) `dst_unknown_reason`에 깊이 상한/정책 건너뜀/JS 이동 안 반복이 따로 없어 카드가 깊이·note 글자로 나눈다(note 문구가 바뀌면 깨짐) → `depth_limit`, `policy_skip` 같은 값을 rev5 후보로. (2) 행동에 href가 없어서 실사이트 독립 표본을 지도의 frontier 링크와 직접 맞출 수 없다(HTML을 다시 받아야 했음). (3) 빌드 발견 기록(문서 로드 대비 상태)이 버전에 안 남아 게시된 지도로 포화를 볼 수 없다 → build_metrics에 곡선 몇 점을 남기는 것을 제안. (4) 같은 URL 단계 폼은 (URL, ui)로 못 가르고 variant로만 갈라져 정답 매처/런타임 where_am_i가 단계를 구분 못 한다(graph-accuracy와 같은 구멍).
 - **독립 리뷰(읽기 전용 code-reviewer 1회) 반영**: 차단 문제 없음(예의 장치: 상한·간격·robots·다른 호스트 리다이렉트·정지 유지 확인, 파이프라인 훅은 결과를 안 바꿈). 고친 것: (a) entry/URL 이동 상태를 ui만 보고 '상호작용 뒤'로 세던 것(data.go.kr 첫 화면 설문, 건국대 기본 탭) → `inplace_ids`, 실사이트 표본 맞춤도 모든 상태와, (b) 캐시 재실행이 robots.txt를 다시 요청할 수 있던 것(장부에서 robots 상태를 읽음), (c) 리다이렉트 뒤 링크를 끝 URL 기준으로 풂, (d) 사이트맵 URL 정규화, (e) 새 프로세스의 첫 요청도 장부 마지막 시각부터 간격, (f) robots 묶음에 실제 UA 이름 `AXIS-completeness`도, (g) 비가역 버튼 뒤에만 있는 상태의 원인은 risky_skipped. 숫자가 바뀐 것은 카드의 상호작용/템플릿 몫과 '단어 칸 *' 정밀도(0.76 → 0.66)뿐, 정답 지표·표본 커버리지는 같음. 안 고친 것: 빠진 비core 부모에서 원인 물려받기(지금 정답에 해당 없음), `auth_boundary`를 off_site처럼 분모에서 빼는 것(다른 호스트 로그인이라 그대로 둠).
 - **push 안 함**: 공통 규칙(push 금지)과 과제 문장(push)이 충돌 → 공통 규칙(decisions-log builder-coverage 12와 같음).
+
+## 9. 후속(feat/map-completeness-2): 낱말 칸 템플릿 플래그 + 카드를 파이프라인 기록에
+
+작성 2026-11-07, 브랜치 `feat/map-completeness-2`(main b19e136d 위). 크롤 0(픽스처 로컬 서버만), LLM 0(vLLM 안 씀, 기다릴 LLM 단계 없음).
+
+### 9.1 무엇을 고르나 [판단]
+
+§6.2 순위에서 '빌더를 바꿔야 하는 것' 중 가장 싼 높은 이득은 2위 **템플릿 형제 일반화 끄기(mv-off)**다. 1위 `--loads 1`은 이미 있는 CLI 값이라 바꿀 코드가 없고(픽스처 이득 0), 3위 safe-forms는 이미 플래그이고 로컬 전용이다.
+mv-off는 지금 빌더 플래그가 아니라 `eval/completeness_build.py`가 `url_templates`를 몽키패치해서만 켤 수 있다 → 파이프라인/실사이트 빌드에서 못 씀.
+과제 문장의 예('제자리 결과를 다른 화면에 복사')는 순위표에 없다: 메뉴/탭 결과는 다른 화면에서 열어 봐야 그 화면의 상태(URL이 다름)가 생기므로 '복사'는 관측 없이 상태를 지어내거나(안 함) 화면마다 다시 여는 것(문서 로드가 드는 것, 싸지 않음)이고,
+§2.2대로 목표 도달/경로에는 거의 안 보인다(같은 메뉴를 처음 연 화면으로 가면 됨). 그래서 이번에는 고르지 않았다.
+
+플래그 하나 `--word-templates {merge,verify,split}`(기본 merge = 지금 동작):
+- **split** = mv-off를 빌더 옵션으로(낱말 칸 형제를 `*`로 안 묶음, ID/숫자 칸은 그대로 `*`). §6.2 2위 그대로.
+- **verify**(좁힌 판, 새 규칙): 낱말 칸 `*` 템플릿으로 가는 href 먼저 링크는 첫 인스턴스로 바로 채우지 않고 **두 번째 인스턴스를 한 번만 주소로 열어 본다**(템플릿당 1회, 예산 있을 때만). 도착 상태 키(내용 서명 포함, v0.1 규칙)가 같으면 그대로 합치고, 다르면 variant로 갈라지며 그 뒤 형제는 기존 규칙(템플릿에 상태가 둘 이상이면 열어 봐야 앎)대로 연다.
+  근거: graph-accuracy §8의 과병합은 대부분 '형제를 안 열어서' 생겼다(`/minwon/apply/*` 신청서 종류, riverside `/visit/*` 문의 폼). 진짜 모음(상품)은 묶음 클릭으로 와서 컬렉션 템플릿(서명 무시)이라 안 갈라진다.
+  예상 한계: 폼 없는 정적 형제(About/Terms/Shipping, `/policy/*`)는 서명이 같아서 계속 합쳐진다.
+
+### 9.2 사전 등록 (빌드 전에 적음)
+
+- **지도**: 픽스처 4곳(mini-admin, shop, saesol, riverside) × {base(다시 빌드), mv-off(몽키패치), wt-split, wt-verify} = 16 빌드. 설정은 §1의 평가 지도 설정(depth 2/3, loads 3, 문턱 0.8, `--explore-search`)에서 하나만 바꿈. 정답·과제·매처는 그대로(`eval/completeness_gold.py`), 결과는 `results/map-completeness-2/`.
+- **확인(통과해야 숫자를 씀)**: (i) 새 base가 커밋된 base(§2.1)와 상태 수·문서 로드·지표가 같다, (ii) wt-split이 mv-off와 같은 지도(상태/행동 키 Jaccard 1.0), (iii) 16 빌드 전부 rc 0, 위험 요청 0.
+- **주 지표**(4곳 평균, base 대비): 목표 도달(plan() 됨), 경로 유효, core 간선 재현율(triple), 문서 로드. 보조: core 상태 재현율, 과병합(지도), 상태 수, 사이트별 목표 도달.
+- **고르는 규칙**(실사이트 파이프라인에 권할 판, 기본값은 이 브랜치에서 안 바꿈): 후보는 경로 유효 평균 이득 > 0이고 어떤 픽스처에서도 목표 도달이 안 떨어져야 함. 둘 다 되면 경로 유효 이득이 0.02 이내면 문서 로드가 적은 쪽, 아니면 이득이 큰 쪽. 둘 다 안 되면 '권하지 않음'.
+- **예측(적어 둠)**: wt-split = mv-off 숫자 재현(목표 +0.027, 경로 +0.105, 간선 +0.197, 로드 +44, shop 목표 도달 1.00 → 0.92라 규칙상 탈락). wt-verify는 saesol/riverside에서 split보다 작은 이득, shop 손실 없음, 추가 로드 split보다 적음.
+- 이 픽스처들은 전부 이미 본 사이트다(held-out 아님). 규칙은 graph-accuracy §8 원인 분석에서 정했고 이 측정을 보고 고치지 않는다. 고치면 새 판으로 따로 적는다.
+
+### 9.3 결과 (실행 뒤에 적음) [측정]
+
+명령: `$PY -m eval.completeness2_runs build && $PY -m eval.completeness2_runs score` → `results/map-completeness-2/summary.md`(자동 생성), `headline.json`, `checks.json`, 사이트별 `<변형>/<site>.json`. 16 빌드 약 12분(작업자 3), 채점 몇 초. LLM 0, 실사이트 요청 0.
+
+확인 셋 다 통과: (i) 새 base = 커밋된 base(4곳 모두 상태 수·문서 로드·지표 같음), (ii) wt-split = mv-off(4곳 모두 상태/행동 키 Jaccard 1.0, ID Jaccard 1.0), (iii) 16 빌드 rc 0, 위험 요청 0.
+
+목표 도달 / 경로 유효 / core 간선R / core 상태R / 과병합 (상태 수, 문서 로드):
+
+| 설정 | mini-admin | shop | saesol | riverside | 4곳 평균 도달 / 경로 / 간선R, 로드 합 |
+|---|---|---|---|---|---|
+| base | 1.00 / 1.00 / 0.83 / 0.92 / 0.00 (13, 59) | 1.00 / 0.75 / 0.30 / 0.86 / 0.22 (9, 47) | 0.65 / 0.58 / 0.18 / 0.79 / 0.23 (30, 130) | 0.72 / 0.72 / 0.59 / 0.85 / 0.12 (34, 122) | 0.84 / 0.76 / 0.48, 358 |
+| wt-split (= mv-off) | 같음 | **0.92** / 0.92 / 0.65 / 0.79 / 0.00 (17, 57) | 0.71 / 0.71 / 0.55 / 0.88 / 0.18 (49, 156) | 0.84 / 0.84 / 0.67 / 0.94 / 0.08 (38, 130) | 0.87 / 0.87 / 0.67, 402 |
+| wt-verify | 같음 | 같음 | 같음 (30, **131**) | 같음 | 0.84 / 0.76 / 0.48, 359 |
+
+- base 대비 평균 Δ(도달 / 경로 / 간선R, 로드): **wt-split +0.026 / +0.105 / +0.197, +44**(§6.2의 mv-off 숫자 그대로), **wt-verify 0 / 0 / 0, +1**.
+- verify 카운터(열어 본 두 번째 인스턴스 / 갈라짐 / 합침 확인): mini-admin 0/0/0, shop 0/0/0, saesol 1/0/1, riverside 0/0/0. 4곳 합쳐 한 번 열었고 그것도 같은 화면이었다.
+- **사전 등록 규칙 결과: 권할 판 없음.** wt-split은 경로 유효 +0.105지만 shop 목표 도달이 1.00 → 0.92(과제 12개 중 1개)라 탈락(예측대로), wt-verify는 이득 0이라 탈락. 빌더 기본값은 merge 그대로. 플래그는 남겨 둔다: split은 실사이트 파이프라인에서 `builder_args`로 켜 볼 수 있게(지금까지는 eval 몽키패치로만 됐음), verify는 아래 한계 때문에 지금 형태로는 쓸모가 거의 없다.
+
+### 9.4 왜 verify가 거의 안 걸렸나 (사후 분석, 규칙은 안 고침) [측정 + 판단]
+
+base 지도의 낱말 칸 `*` 페이지 상태로 들어오는 행동을 경로별로 셌다(`results/map-completeness-2/word-templates-base-howreached.json`):
+
+| 사이트 | 낱말 `*` 템플릿 | 들어오는 길 |
+|---|---|---|
+| shop | `/pages/*` | href 먼저 2(about-us, terms를 각각 따로 열었고 **끝에 writer가 다시 템플릿을 씌울 때** 서명이 같아(둘 다 폼 없음) 합쳐짐), 같은 주소 추론 4, 다른 화면 복사 12 |
+| shop | `/account/*` | href 먼저 → 이미 variant 둘(로그인/가입, 서명이 다름) — v0.1 서명 규칙이 이미 가름 |
+| saesol | `/minwon/apply/*`, `/policy/*`, `/minwon/*`, `/about/*`, `/life/*` | **묶음/슬롯 클릭(컬렉션 항목) 7 / 29 / 2 / 2 / 2** — 컬렉션 템플릿이라 서명을 안 봄 |
+| saesol | `/facility/*` | href 먼저 2(이미 두 인스턴스를 엶, 서명 같음), 추론 2 |
+| riverside | `/visit/*` | 묶음 클릭 / 클릭(컬렉션 템플릿) |
+
+- [판단] 과병합의 주된 길은 '형제를 안 열어 봄'이 아니라 **묶음 규칙**이다: 같은 영역(ctx)에 같은 href 템플릿 링크가 3개 이상이면 빌더가 컬렉션 항목으로 보고 2개만 눌러 본 뒤 그 템플릿을 컬렉션으로 표시한다(`coll_urls`). 컬렉션 템플릿은 내용 서명을 무시하므로(상품 상세처럼 항목마다 옵션이 달라도 같은 화면이라는 rev3 §3 규칙) 신청서 종류가 달라도 하나가 된다. verify는 href 먼저로 가는 그냥 링크에만 적용해서 이 길을 못 건드렸다.
+- 두 번째 길은 **서명이 같은 정적 형제**(About/Terms, `/facility/*`)다: 이미 둘 다 열어 봤지만 폼 칸이 없어 서명이 같고 writer가 끝에 합친다. §9.1에서 적은 예상 한계 그대로이고, 내용 서명(폼 칸)으로는 원리상 못 가른다.
+- 단위 테스트 사이트를 만들다가 본 것(빌더 쪽 기존 문제, 이번에 안 고침): 한 목록에 템플릿이 다른 묶음 둘(`/pages/*` 4개, `/docs/*` 3개)이 섞여 있으면 묶음 css(`:nth-of-type`만 지운 공통 css)가 다른 묶음 항목까지 맞아서 `docs_item` 클릭이 `/pages/*`로 도착했다고 기록됐다. graph-accuracy §8의 '합쳐진 출발 상태 위에서 다른 형제의 목록을 붙임'과 같은 계열로 보임 [추론]. 테스트 사이트는 영역마다 같은 템플릿 링크를 2개 이하로 두게 바꿨다(그래야 href 먼저 경로를 잼).
+
+### 9.5 다음에 할 것 (여기서는 안 돌림)
+
+- **묶음 확인(verify-coll, 후보)**: 낱말 칸 `*` 컬렉션 템플릿이면 이미 눌러 본 두 표본의 내용 서명을 비교해서, 다르면 그 템플릿을 컬렉션으로 표시하지 않음(서명으로 가름). 추가 문서 로드 0(표본은 원래 2개 누름). 이 측정을 보고 떠올린 규칙이라 **이 픽스처 4곳에서 재면 본 데이터로 고르는 것**이 된다 → 사전 등록 후 다른 사이트(예: 새 픽스처나 실사이트 HAR 재빌드)에서 잴 것.
+- **정적 형제**: 서명(폼 칸)이 아닌 신호가 필요하다(제목/h1, 본문 랜드마크 구조). 상품 상세(같은 화면)와 About/Terms(다른 화면)를 정답이 어떻게 가르는지(graph-accuracy §10의 '엄격/관대' 판단)부터 정해야 한다.
+- **split을 실사이트에 쓸 때**: 같은 예산(문서 110, 상태 20, 클릭 45)에서 상태가 늘어 덜 펼친다(§6.2). 다음 크롤 때 같은 HAR에서 merge/split 재빌드를 사전 등록해서 잴 것(`eval.realsite rebuild`, 이번 과제는 새 크롤 금지라 안 함).
+
+### 9.6 완전성 카드를 파이프라인 기록에
+
+- 버전 manifest.json은 불변이고 content_hash와 스키마(`extra="forbid"`) 대상이라 칸을 더하지 않았다(스키마 변경 = rev 올림). 대신 **run 기록**에 추가 파일로 남긴다: `pipeline/reports/<run_id>.json`·`.md`, `pipeline/runs.jsonl`에
+  `extra_files.completeness = {path: "<version_id>/completeness.json", format: "axis-completeness/1", sha256(앞 16자), in_content_hash: false, gate_input: false}` + `completeness` 요약(제안 문턱 통과 여부·미달 검사, 도착 모름·예산 frontier·단어 `*`·여는 요소 결과 못 봄·entry 도달, 상태, 문서 로드, cap). runs.jsonl에는 `completeness_would_pass`도.
+- 보고서 md에 '지도 완전성 카드 (추가 파일, 게이트 아님)' 절. 게이트/게시는 이 값을 안 본다(§5 제안 그대로). 카드나 기록이 실패하면 로그만 남기고 계속(기록 없음).
+- 카드 `builder`에 `word_templates`를 더했다(옛 지도는 null).
+- 테스트: `test_map_completeness.test_pipeline_record`(기록 경로·해시·요약이 카드와 같음, 보고서 json/md·runs.jsonl에 남음, 카드가 깨지면 빈 기록), `test_pipeline` 9개(실제 run).
+
+### 9.7 테스트
+
+`tests/test_builder_word_templates.py`(새, 4개, 약 1분): 템플릿 도우미(낱말/ID 칸, split/merge), eval 몽키패치 호환(`min_vary=None`이면 패치가 먹고 명시 값은 패치보다 우선), 설정 검사(모르는 모드 거절, CLI 선택지), 작은 로컬 사이트 빌드 merge/verify/split(상태 4/6/9, 문서 로드 10/16/20, verify가 폼 칸이 다른 형제는 가르고 같은 모양 형제는 합침 확인, ID 칸 `/orders/*`는 셋 다 하나, 같은 모드 재빌드 ID 같음, non-GET 0).
+
+### 9.8 독립 리뷰 반영 → verify v1.1 사전 등록 (고치기 전에 적음)
+
+읽기 전용 code-reviewer 1회: 차단 문제 0(CRITICAL/HIGH 0). merge 기본 동작 그대로, verify가 위험/robots/다른 출처/예산 검사를 못 건너뜀, 파이프라인 기록 실패가 `_finish`를 안 깸을 확인. 고칠 것(동작 쪽):
+- **M1** verify에서 두 번째 인스턴스 주소 열기가 실패(goto 예외, HTTP ≥ 400)하면 클릭으로 넘어감(merge면 추론만 하고 문서 로드/클릭 0) → 실패하면 merge처럼 대표 상태로 추론하고 클릭 안 함(`word_template_probe_failed`).
+- **M2** 컬렉션 템플릿(`coll_urls`)이면 서명을 안 봐서 확인이 항상 '같음' = 로드 낭비 → 안 엶. 'confirmed'는 '폼 칸 서명이 같음'이라는 뜻으로 적음.
+- **L1** 갈라짐 셈은 같은 템플릿의 이동 결과일 때만(로그인 리다이렉트/관문/다른 템플릿은 `word_template_other`).
+- **L2** safe-forms 확인 화면 입구 링크(`pre`)에는 안 씀. **L3** 대표 상태가 이미 서로 다른 URL 2개를 봤으면(합침이 이미 관측됨) 안 엶.
+- 그 밖: L5(보고서가 기록 키 하나만 있어도 안 깨지게), L7(채점 스크립트 None 방어 + 확인 통과 여부를 요약에 `checks_pass`로), L9(ID 칸 규칙을 `axis/crawl/urls.is_id_seg` 하나로), L8(테스트의 정확한 카운터 단언을 순서에 덜 민감하게 + 실패한 인스턴스 열기가 클릭으로 안 넘어가는 빌드 테스트).
+- **M3는 안 고침**(문서만): 한 번 갈라지면 그 템플릿의 나머지 형제를 전부 연다(기존 nav_state_for 규칙). 큰 실사이트 템플릿(형제 수백)이면 예산을 거기에 쓸 수 있다 → verify를 실사이트에 권하기 전에 템플릿당 열기 상한이 필요. 지금은 권하지 않으므로 손잡이를 더 만들지 않음.
+
+사전 등록(v1.1 재측정): wt-verify 4곳만 다시 빌드(`eval/scratch/completeness2/wt-verify` 지우고 같은 명령), 채점은 §9.2 그대로. 예측: 지표 전부 v1과 같음(가드만 바뀜), 문서 로드 ≤ v1(saesol 131 → 130 또는 131: 그 한 번이 컬렉션 템플릿이었으면 열지 않음). 다르면 다른 대로 적는다. base/mv-off/wt-split은 빌더 merge/split 경로가 안 바뀌므로 다시 안 빌드(리뷰도 merge 불변 확인) — 대신 테스트 전체를 고친 뒤 다시 돌린다.
+- (빌드 시작 전 추가) 고친 것 중 L9(`is_id_seg`)가 merge/split도 쓰는 `url_templates`를 건드려서, 사전 등록보다 넓게 **16 빌드 전부 다시** 빌드한다(줄이는 쪽이 아니라 늘리는 쪽). 확인 (i)(ii)로 merge/split 지도가 그대로인지 다시 본다. v1 결과는 `results/map-completeness-2/v1/`에 남김.
+
+### 9.9 v1.1 재측정 결과 (실행 뒤에 적음) [측정]
+
+- 16 빌드 전부 rc 0, 위험 요청 0, 확인 (i)-(iii) 통과(`checks.json` `checks_pass: true`): 고친 뒤에도 base = 커밋된 base, wt-split = mv-off(Jaccard 1.0).
+- **헤드라인 숫자가 v1과 한 칸도 안 다르다**(16 지도 × 도달/경로/간선R/상태 수/문서 로드). 예측대로 가드만 바뀜. saesol의 한 번은 컬렉션 템플릿이 아니라서 v1.1에서도 열렸다: `/facility/reserve?f=gym-a`(대표) 대 `?f=gym-b` → 같은 상태 키(확인). 404 같은 열기 실패, 다른 템플릿 결과는 4곳 모두 0.
+- 결론은 §9.3 그대로: **권할 판 없음, 기본 merge 유지.** 결과 `results/map-completeness-2/`(v1은 `v1/`).

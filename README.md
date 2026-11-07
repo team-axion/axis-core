@@ -56,6 +56,7 @@ python tools/make_numbers.py && python tools/render_numbers.py && python -m test
 python -m eval.graph_accuracy --map <버전 디렉터리> --gold eval/graphgold/<site>.json && python -m tests.test_graph_accuracy   # 지도 정확도(정답 그래프 대비, docs/graph-accuracy.md)
 python -m tests.test_builder_v02 && python -m eval.builder_v02 table results/builder-v02/fixtures.json   # 빌더 v0.2(href 먼저, robots RFC 9309, 관문/경계, 쿠키 배너) 전/후, docs/builder-v02.md
 python -m eval.completeness_runs build|fixtures|realsite|report && python -m tests.test_map_completeness   # 지도 완전성(정답 대비 + 실사이트 추정 + 완전성 카드, docs/map-completeness.md)
+python -m eval.completeness2_runs build|score && python -m tests.test_builder_word_templates   # 빌더 --word-templates merge|verify|split 재측정(docs/map-completeness.md §9)
 ```
 `observer/test_volatile.py`는 난수 피드를 쓰는 불안정 테스트다(5번 로드 + 임계값 0.8이면 우연히 안정 판정되는 요소가 생김). 임계값/로드 횟수는 빌더에서 실사이트로 정한다.
 

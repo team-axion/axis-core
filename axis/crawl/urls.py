@@ -77,6 +77,11 @@ class Scope:
         return h == self.base or (self.sub and h.endswith("." + self.base))
 
 
+def is_id_seg(s: str) -> bool:
+    """ID처럼 생긴 경로 칸(숫자·해시·긴 토큰, 숫자 3자리 이상 포함): url_templates가 형제 수와 상관없이 항상 *로 둔다."""
+    return bool(_ID_SEG.match(s) or re.search(r"\d{3,}", s))
+
+
 def url_templates(urls: list[str], min_vary: int = 3) -> dict[str, str]:
     """값만 바뀌는 경로 위치를 *로 바꾼 템플릿.
     /products/grey-jacket, /products/noir-jacket, /products/striped-top → /products/*
@@ -92,7 +97,7 @@ def url_templates(urls: list[str], min_vary: int = 3) -> dict[str, str]:
     variable: dict[str, set[int]] = defaultdict(set)
     for u, (_, segs, _) in parsed.items():
         for i, s in enumerate(segs):
-            if _ID_SEG.match(s) or re.search(r"\d{3,}", s):
+            if is_id_seg(s):
                 variable[u].add(i)
     changed = True
     while changed:                       # 한 위치를 *로 바꾸면 다른 위치의 묶음이 새로 생길 수 있어 반복
