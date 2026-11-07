@@ -218,10 +218,12 @@ python scripts/smoke_deploy.py --url http://127.0.0.1:8765 --admin-url http://12
 | 지도 한 벌 적재 | 6-33 ms(사이트 7곳), 번들 시작 때 9곳 173 ms | 손 측정, 시작 로그 |
 | 도커 dry-run | 빌드 문맥 291 파일 6.4 MB, 금지 파일 0, import 미해결 0, 시뮬레이션 시작 2.8초, healthz/readyz 200, 데모 태그, 관리 401/200, 첫 시작 지도 복사, 키 0600, SIGTERM rc 0 | `python scripts/docker_dryrun.py` |
 | 시간 상한 kill | 1초 상한 → 1.3초 | `test_server_bundle sched` |
+| 진짜 도커 빌드(브라우저 없음) | 빌드 22.5초, 이미지 125.6 MB, 컨테이너 healthz/readyz 200 | `python scripts/docker_dryrun.py --build` |
+| 기존 테스트 전부 | security, widget_v2, widget_polish, confirm_slots, demo_e2e, pipeline 9/9, ui_a11y, ui_states, numbers, page_globals, viz, builder 10/10·v01 9/9·v02 6/6·coverage 6/6·word_templates 4/4, schema 통과 | 최종 보고 |
 
 ## 11. 안 한 것, 한계, 이율원 확인할 것
 
-- **도커 이미지 빌드는 이 작업에서 돌리지 않았다** — `scripts/docker_dryrun.py --build`가 진짜 빌드 + 컨테이너 /healthz까지 하는 길은 있다(도커 데몬 29.5.2가 이 맥에 떠 있음). 레지스트리에서 `python:3.12-slim`(로그인 필요 없음)을 받고 이미지 안에서 pip/playwright를 내려받는다. 결과는 최종 보고 참고. `WITH_BROWSER=1` 이미지(`playwright install --with-deps chromium`, 수백 MB)는 안 만들어 봤다 [추론: 그 명령은 Playwright 공식 방법].
+- **도커 이미지는 `WITH_BROWSER=0`만 실제로 만들어 봤다** [측정]: `python scripts/docker_dryrun.py --build` → 빌드 rc 0(22.5초, 이 맥 도커 29.5.2, 레이어 캐시 있음), 이미지 125.6 MB, `--read-only --tmpfs /tmp --cap-drop ALL`로 띄운 컨테이너의 `/healthz`·`/readyz` 200. `WITH_BROWSER=1` 이미지(`playwright install --with-deps chromium`, 수백 MB)와 compose 전체(`docker compose up`, secret 파일, 포트 8000-8003)는 안 해 봤다 [추론: 같은 Dockerfile, 공식 설치 명령].
 - 여러 인스턴스/로드 밸런서: 안 함(세션이 메모리 + 파일 SQLite). 인스턴스 하나를 잠금으로 강제.
 - 스케줄러는 놓친 시각을 따라잡지 않고, drift-report 권고로 자동 run을 거는 것(`rebuild_recommended`)도 안 했다(권고는 관리 화면 `/admin/drift`에서 사람이 보고 `/admin/run`).
 - 실사이트 스케줄은 코드 경로와 규칙만 테스트했고(설정 검사, siteguard 설정 파일) 실제로 실사이트를 빌드하지 않았다(작업 규칙: 실사이트 요청 0).
