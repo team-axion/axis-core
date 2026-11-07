@@ -164,8 +164,8 @@ def s01_title():
                div("", '<h1>AXIS</h1>', p("미리 만든 사이트 지도로\n사용자를 한 단계씩 안내하기", "lead"),
                    div("meta", p("중간보고, 2026-11-21"), p("건국대학교 컴퓨터공학부 졸업프로젝트 4팀"),
                        p("최환, 김민수, 엄정석, 이율원"))),
-               shot(f"{SHOT}/w2-guide-step1-highlight.png", "위젯이 Orders 메뉴에 테두리를 그린 안내 1단계 화면",
-                    "안내 1단계 화면. 위젯이 ‘Orders’에 테두리를 그린 모습"))
+               shot(f"{SHOT}/w2-guide-step1-highlight.png", "안내 1단계 화면: Orders 메뉴에 파란 둥근 테두리와 말풍선, 오른쪽 아래 코치 카드",
+                    "안내 1단계 화면. ‘Orders’에 테두리와 말풍선, 오른쪽 아래 코치 카드가 지금 할 일과 다음 단계를 보여 줌"))
     return None, body, None, True
 
 
@@ -184,11 +184,11 @@ def s03_idea():
         ("빌더가 사이트를 미리 눌러 봄", "화면 상태와 행동을 지도로 저장하고 위험 근거도 남김"),
         ("한국어 요청으로 지도에서 목표를 찾음", "최종 구성 graph-fs에서는 LLM이 검색 상위 화면, 그 화면의 버튼, 이웃 화면의 목표를 모은 목록에서 요청당 한 번 목표를 고름\n서버 기본 설정(데모)은 BM25 검색만 쓰고 LLM을 부르지 않음, graph-fs는 평가 하네스에서만 켬"),
         ("경로를 먼저 보여 줌", "되돌릴 수 없는 단계에는 빨간 경고", True),
-        ("실제 요소에 테두리를 그리고 사용자가 누름", "엉뚱한 곳으로 가면 지금 화면에서 경로를 다시 찾음"),
+        ("실제 요소에 테두리를 그리고 사용자가 누름", "모서리의 코치 카드가 지금 할 일, 다음 단계, 목표를 보여 줌\n엉뚱한 곳으로 가면 지금 화면에서 경로를 다시 찾음"),
     ])
     body = div("cols cols--figure", div("stack stack--center", steps),
                div("stack stack--center", shot(f"{SHOT}/w1-panel-candidates-preview.png",
-                                               "위젯 패널: 후보 목록과 3단계 경로 미리보기, 마지막 단계에 되돌릴 수 없음 배지")))
+                                               "길 안내 패널: 고른 후보 하나와 다른 후보 보기, 가는 길 세 단계, 마지막 단계에 되돌릴 수 없음 배지와 안내 시작 버튼")))
     return "동작 방식", body, "docs/demo-assets/w1-panel-candidates-preview.png (mini_admin 데모)", False
 
 
@@ -232,7 +232,7 @@ def s05_arch():
                p("요청할 때", "rowlab"),
                node("LLM (선택)", "qwen35-9b\n라벨, rerank, 목표 고르기", "node--opt"),
                node("사용자", "한국어로 요청\n클릭은 직접", arrow="arrow-lr"),
-               node("위젯, 확장", "미리보기, 테두리\n확인 창", arrow="arrow-lr"),
+               node("위젯, 확장", "길 안내 패널, 코치 카드\n테두리, 확인 창", arrow="arrow-lr"),
                node("서버", "목표 검색, 경로\n위치 판정, 세션", "node--ours"))
     note = div("well", rich(("observer.js  ", True),
                             ("빌더와 위젯이 같은 관측기를 씀. 지도에 적힌 요소를 실행 중에도 같은 규칙(role, 이름, 랜드마크)으로 다시 찾음. "
@@ -318,12 +318,12 @@ def s09_labeler():
 def s10_widget():
     rows = ruled([
         ("상태는 서버에", "진행 상태와 확인 기록은 서버 세션에 두고, 위젯은 HMAC 토큰만 가짐"),
-        ("확인 전에는 위치를 주지 않음", "되돌릴 수 없는 단계에서는 서버가 locator 없이 1회용 nonce만 보냄\n확인은 isTrusted인 사용자 클릭으로만 통과", True),
+        ("확인 전에는 위치를 주지 않음", "되돌릴 수 없는 단계에서는 서버가 locator 없이 1회용 nonce만 보냄\n카드 위 확인 창에서 먼저 체크해야 버튼 위치 보기가 켜지고, 확인은 isTrusted인 사용자 클릭으로만 통과", True),
         ("목록 버튼은 항목부터 고르게 함", "줄마다 이름이 같은 버튼(Renew)은 사용자가 항목을 고른 뒤 그 항목 이름이 든 확인 창을 띄움\n확인 뒤 항목을 바꾸면 확인을 지움"),
         ("독립 리뷰", "robots 와일드카드, DOM clobbering, 확장 설정 폴백을 고치고 보안 테스트에 넣음"),
     ])
     body = div("cols cols--figure-left",
-               div("stack stack--center", shot(f"{SHOT}/w5-confirm-dialog.png", "되돌릴 수 없는 단계의 확인 창: 체크 전에는 버튼 위치 보기가 꺼져 있음")),
+               div("stack stack--center", shot(f"{SHOT}/w5-confirm-dialog.png", "코치 카드 바로 위의 확인 창: 되돌릴 수 없다는 것을 먼저 체크해야 버튼 위치 보기가 켜짐, 테두리는 아직 없음")),
                div("stack stack--center", rows))
     return ("위젯과 보안", body,
             "docs/demo-assets/w5-confirm-dialog.png, docs/security.md, docs/graph-select.md §1", False)
@@ -476,10 +476,10 @@ def s18_limits():
 
 
 def s19_demo():
-    plan = [("0:00", "mini_admin 대시보드. 지도는 미리 만들어 둠 (상태 {{map.mini-admin.states}}, 행동 {{map.mini-admin.actions}})"),
-            ("0:15", "“주문 취소하고 싶어” 입력, 후보와 3단계 미리보기, 마지막 단계에 빨간 배지"),
-            ("0:40", "안내 시작, 직접 클릭해 목록에서 Order 1003 고르기"),
-            ("1:10", "확인 창에서 체크해야 빨간 테두리가 나옴, 누르지 않고 멈춤"),
+    plan = [("0:00", "mini_admin 대시보드와 오른쪽 아래 둥근 도움 런처. 지도는 미리 만들어 둠 (상태 {{map.mini-admin.states}}, 행동 {{map.mini-admin.actions}})"),
+            ("0:15", "“주문 취소하고 싶어” 입력, 길 안내 패널에 고른 후보와 가는 길 3단계, 마지막 단계에 빨간 배지"),
+            ("0:40", "안내 시작, 코치 카드를 보며 직접 클릭하고 카드의 목록에서 Order 1003 고르기"),
+            ("1:10", "카드 위 확인 창에서 체크해야 버튼 위치 보기가 켜지고 빨간 테두리가 나옴, 누르지 않고 멈춤"),
             ("1:35", "테두리 대신 Help를 눌러 재경로 보기"),
             ("1:55", "한빛 리빙에서 “의자 보러 가고 싶어”, 마우스를 올려야 열리는 메뉴 안내"),
             ("2:35", "크롬 확장으로 gov.uk에서 “연금 얼마 받는지 알고 싶어” 요청")]
@@ -487,7 +487,7 @@ def s19_demo():
     body = div("cols cols--wide",
                div("stack stack--center", table(["시각", "보여 줄 것"], rows, cls="tbl tbl--plan")),
                div("stack stack--center",
-                   shot(f"{WALK}/h1_hover.png", "한빛 리빙: '가구' 메뉴에 점선 테두리와 '올려만 두세요' 말풍선", size=(1280, 860)),
+                   shot(f"{WALK}/h1_hover.png", "한빛 리빙: '가구' 메뉴에 둥근 점선 테두리와 '올려만 두세요' 말풍선, 아래 쿠키 배너", size=(1280, 860)),
                    p("데모는 서버 기본 설정(BM25, LLM 호출 없음)으로 돌림, Enter에서 첫 테두리까지 약 {{demo.first_ms}} ms. 인터넷이 안 되면 gov.uk는 저장한 지도의 경로 그림으로 대신", "cap")))
     return ("라이브 데모 (3분)", body,
             "docs/demo.md §2 대본, 화면 results/demo-hardening/walk/h1_hover.png", False)
