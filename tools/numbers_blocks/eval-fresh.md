@@ -10,4 +10,4 @@
 
 final-v1(54aca5e6, mode=stop {{fresh.S0.succ.n}} 에피소드, 확인 뒤 누르기 {{fresh.final.n}} 에피소드는 따로). 지연: 반복이 있으면 반복별 p50의 중앙값(괄호는 범위). LLM 서버를 여러 작업이 같이 써서 S1 지연은 실행 시각마다 흔들린다.
 
-최종 구성 graph-fs는 다른 실행(커버리지 지도, `results/graph-select/fresh`)이라 위 표에 넣지 않았다: fresh {{gsfresh.gfs.safe.pct}}%, LLM {{gsfresh.gfs.llm_per_ep}}회, 토큰 약 {{gsfresh.gfs.tok_per_ep}}, 첫 안내 p50 {{gsfresh.gfs.first_p50}} ms, S1 rep1과 과제 단위 차이 {{gsfresh.cl.gfs.vs.S1.diff}}%p [{{gsfresh.cl.gfs.vs.S1.lo}}, {{gsfresh.cl.gfs.vs.S1.hi}}](다른 커밋). §19-21.
+최종 구성 graph-fs는 다른 실행(커버리지 지도, `results/graph-select/fresh`)이라 위 표에 넣지 않았다: fresh {{gsfresh.gfs.safe.pct}}%, LLM {{gsfresh.gfs.llm_per_ep}}회, 토큰 약 {{gsfresh.gfs.tok_per_ep}}, 첫 안내 p50 {{gsfresh.gfs.first_p50}} ms, S1 rep1과 과제 단위 차이 {{gsfresh.cl.gfs.vs.S1.diff}}%p [{{gsfresh.cl.gfs.vs.S1.lo}}, {{gsfresh.cl.gfs.vs.S1.hi}}], {{gsfresh.cl.gfs.vs.S1.p}}(다른 커밋). §19-21.

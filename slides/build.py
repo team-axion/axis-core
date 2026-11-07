@@ -371,7 +371,7 @@ def s12_rq1():
                              "11/6 첫 실행은 S0 {{fresh_v2.S0.succ.pct}}%, S0+L+R {{fresh_v2.S0+L+R.succ.pct}}%, S1 {{fresh_v2.S1.succ.pct}}%", "small")))
     body = div("cols cols--chart", chart, side)
     return ("RQ1 결과: 성공률", body,
-            "docs/eval.md §18 (results/final-v1), 첫 실행 §17 (results/fresh-v2)", False)
+            "docs/eval.md §18 (results/final-v1), 첫 실행 §17 (results/fresh-v2), graph-fs docs/graph-select.md §2", False)
 
 
 def s13_expected():
@@ -423,7 +423,7 @@ def s15_cost():
                p("S1 p50은 3번 반복의 중앙값(반복마다 {{fresh.S1.first_p50.range}} ms, 공유 LLM 서버). graph-fs는 커버리지 지도로 따로 돌린 fresh 실행\n"
                  "S0+G는 호출이 한 번이지만 목표 목록이 길어 토큰이 S1의 {{fresh.S0+G.tok_vs_s1}}배. S0는 지도와 질의가 같으면 안내도 같음", "cap"))
     return ("비용, 지연, 결정성", body,
-            "docs/eval.md §18 (results/final-v1), 옛 TEST 결정성 §12 (results/rq1-test/*-rep*)", False)
+            "docs/eval.md §18 (results/final-v1), 옛 TEST 결정성 §12 (results/rq1-test/*-rep*), graph-fs docs/graph-select.md §2", False)
 
 
 def s16_risk():
@@ -443,7 +443,7 @@ def s16_risk():
                                               ("목록 버튼(Renew)의 확인 창이 항목을 밝히지 않았고 늘 첫 줄을 가리켰음. 이제 항목을 먼저 고르고 확인 창에 항목 이름을 보여 줌. "
                                                "하네스가 항목 고르기 단계에서 확인 기록을 잃어 잘못 센 {{gsel.before.unc}}건도 고침", False)))))
     return ("위험 버튼과 확인", body,
-            "docs/eval.md §18 (results/final-v1, results/narrative-v2), docs/graph-select.md §1", False)
+            "docs/eval.md §18 (results/final-v1, results/narrative-v2), docs/graph-select.md §1, results/realsite-replay/report.md §3.3", False)
 
 
 def s17_rq2():
@@ -472,7 +472,7 @@ def s18_limits():
              ("LLM 하나, 직접 만든 기준선", "qwen35-9b (AWQ) 하나, 공유 서버에서 씀\nS1은 우리가 쓴 프롬프트이고, 공개된 안내 방법과는 비교하지 않음"),
              ("스크립트 사용자와 채점", "테두리를 정확히 누르고 확인 창에서 늘 멈춤\n목록 항목은 과제에 적힌 대로 고름 (S0 쪽에만 있는 이점)\n같은 이름 버튼은 어느 줄을 눌렀는지 채점 안 함\n사람 평가는 아직 없음")]
     body = div("stack stack--center", ruled_cols(cards, cls="grid-2x2"))
-    return "타당성 위협", body, "docs/decisions-log.md feat/weakpoint-fix, results/realsite-replay/report.md §5, docs/map-completeness.md §0", False
+    return "타당성 위협", body, "docs/decisions-log.md feat/weakpoint-fix, results/realsite-replay/report.md §5, docs/review-3.md §3, docs/eval.md §8, docs/map-completeness.md §0", False
 
 
 def s19_demo():
