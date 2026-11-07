@@ -300,7 +300,7 @@
 | fresh2 | `fresh2_saesol.jsonl fresh2_riverside.jsonl --split fresh2 --final-click` | 72 | **0** | 2/60 → 2/60 | 1/12 → 1/12 |
 | widget | `widget_v2.jsonl --split widget --final-click` | 37 | **0** | 29/36 → 29/36 | 0/1 → 0/1 |
 
-- 위젯 리디자인 중간 코드(커밋 59bc385c, 위젯은 89574c51)로 한 번, 마지막 코드로 한 번 돌렸고 둘 다 다른 에피소드 0이었다.
+- 위젯 리디자인 중간 코드(커밋 59bc385c, 위젯은 89574c51), 문서 전 코드(71b7162a), 리뷰 반영 코드(be8a99b2)로 세 번 돌렸고 셋 다 다른 에피소드 0이었다. 표와 `results/ui-redesign/after/`, `compare.txt`는 마지막 실행.
 - `results/final-v1/S0`(git 54aca5e6)와 견주면 fresh에서 6개 에피소드가 다르다(fr21 ×3, fr23 ×2, fr31 ×1: final-v1은 `done`, 지금은 `stopped_at_confirm`, 확인 요청 0 → 1). **이 브랜치의 '전'에서도 똑같이 다르므로 위젯 리디자인 탓이 아니다.** final-v1 뒤 main에 들어온 8943565d("마지막 단계 risk yes/unknown이면 확인")가 그 과제들의 마지막 단계에 확인 창을 띄운 결과다. 성공 수(81/340)는 final-v1과 같다.
 
 ### 11.2 테스트 (전부 exit 0)
@@ -327,7 +327,7 @@ BUILDER_ROWS |
 
 ### 11.3 데모 리허설
 
-- 문서 명령(§1, `--skin`)으로 띄운 :8765/:8000/:8001에 `python tools/demo_walk.py`: **14/14 ok, 바깥 요청 0**을 네 번(Playwright Chromium 156 세 번, `--channel chrome` 설치된 Google Chrome 157 한 번). 처음 한 번은 h3_arrive가 실패했고(§8 한빛 메뉴 높이) 고친 뒤 넷 다 통과.
+- 문서 명령(§1, `--skin`)으로 띄운 :8765/:8000/:8001에 `python tools/demo_walk.py`: **14/14 ok, 바깥 요청 0**을 다섯 번(Playwright Chromium 156 네 번, `--channel chrome` 설치된 Google Chrome 157 한 번, 마지막 한 번은 리뷰 반영 위젯 be8a99b2). 처음 한 번은 h3_arrive가 실패했고(§8 한빛 메뉴 높이) 고친 뒤 다섯 번 다 통과.
 - `python tools/demo_fallback_check.py`: **3/3 ok**(vLLM 502, vLLM 꺼짐, 서버 재시작) → `results/ui-redesign/fallback.json`.
 
 ## 12. 안 한 것, 남은 문제, 확인할 것

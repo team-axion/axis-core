@@ -14,8 +14,8 @@
    "fresh2",
    "--final-click"
   ],
-  "date": "2026-11-07 17:49:44",
-  "git": "71b7162a",
+  "date": "2026-11-07 18:05:43",
+  "git": "be8a99b2",
   "systems": [
    "S0"
   ],
@@ -23,7 +23,7 @@
   "n_tasks": 12,
   "n_episodes": 72,
   "workers": 3,
-  "wall_s": 41.4,
+  "wall_s": 41.2,
   "llm_up": false,
   "llm_model": "qwen35-9b",
   "s1_prompt": "s1-v3",
@@ -120,10 +120,10 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 231.7,
+   "first_ms": 224.1,
    "turn_ms": [
-    187.4,
-    348.4
+    185.7,
+    362.4
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -143,7 +143,7 @@
      "/catalog/item/109"
     ]
    ],
-   "wall_s": 1.4
+   "wall_s": 1.42
   },
   {
    "task": "f2r01",
@@ -176,10 +176,10 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 240.3,
+   "first_ms": 224.3,
    "turn_ms": [
-    198.1,
-    376.2
+    196.3,
+    375.2
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -199,7 +199,7 @@
      "/catalog/item/109"
     ]
    ],
-   "wall_s": 1.47
+   "wall_s": 1.45
   },
   {
    "task": "f2r01",
@@ -232,13 +232,13 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 233.6,
+   "first_ms": 253.6,
    "turn_ms": [
-    196.9,
-    350.2,
-    355.4,
-    180.7,
-    354.8
+    185.3,
+    354.9,
+    351.9,
+    177.8,
+    359.7
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -262,7 +262,7 @@
      "/visit/hours"
     ]
    ],
-   "wall_s": 3.14
+   "wall_s": 3.12
   },
   {
    "task": "f2r01",
@@ -295,10 +295,10 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 232.3,
+   "first_ms": 226.3,
    "turn_ms": [
-    196.8,
-    373.4
+    187.9,
+    319.1
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -318,7 +318,7 @@
      "/catalog/item/109"
     ]
    ],
-   "wall_s": 1.49
+   "wall_s": 1.37
   },
   {
    "task": "f2r01",
@@ -351,13 +351,13 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 233.6,
+   "first_ms": 235.1,
    "turn_ms": [
-    187.7,
-    362.5,
-    349.0,
-    182.4,
-    346.2
+    193.0,
+    361.7,
+    376.5,
+    180.9,
+    348.5
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -381,7 +381,7 @@
      "/visit/hours"
     ]
    ],
-   "wall_s": 3.1
+   "wall_s": 3.15
   },
   {
    "task": "f2r02",
@@ -414,9 +414,9 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 232.9,
+   "first_ms": 230.0,
    "turn_ms": [
-    180.2
+    184.6
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -436,7 +436,7 @@
      "/catalog/item/101"
     ]
    ],
-   "wall_s": 0.89
+   "wall_s": 0.91
   },
   {
    "task": "f2r02",
@@ -469,9 +469,9 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 232.5,
+   "first_ms": 246.8,
    "turn_ms": [
-    190.0
+    184.8
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -491,7 +491,7 @@
      "/account"
     ]
    ],
-   "wall_s": 0.72
+   "wall_s": 0.74
   },
   {
    "task": "f2r02",
@@ -524,9 +524,9 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 230.1,
+   "first_ms": 233.5,
    "turn_ms": [
-    203.7
+    183.1
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -546,7 +546,7 @@
      "/account"
     ]
    ],
-   "wall_s": 0.74
+   "wall_s": 0.7
   },
   {
    "task": "f2r02",
@@ -579,9 +579,9 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 225.9,
+   "first_ms": 230.4,
    "turn_ms": [
-    184.9
+    186.9
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -601,7 +601,7 @@
      "/account"
     ]
    ],
-   "wall_s": 0.72
+   "wall_s": 0.76
   },
   {
    "task": "f2r02",
@@ -634,9 +634,9 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 230.6,
+   "first_ms": 245.1,
    "turn_ms": [
-    195.3
+    190.2
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -656,7 +656,7 @@
      "/account"
     ]
    ],
-   "wall_s": 0.72
+   "wall_s": 0.76
   },
   {
    "task": "f2r02",
@@ -689,9 +689,9 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 228.9,
+   "first_ms": 245.1,
    "turn_ms": [
-    182.8
+    188.4
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -711,7 +711,7 @@
      "/account"
     ]
    ],
-   "wall_s": 0.71
+   "wall_s": 0.74
   },
   {
    "task": "f2r03",
@@ -744,10 +744,10 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 230.3,
+   "first_ms": 238.2,
    "turn_ms": [
-    337.1,
-    183.4
+    324.2,
+    177.7
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -767,7 +767,7 @@
      "/account/holds/104"
     ]
    ],
-   "wall_s": 1.43
+   "wall_s": 1.42
   },
   {
    "task": "f2r03",
@@ -800,11 +800,11 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 228.5,
+   "first_ms": 231.9,
    "turn_ms": [
-    358.2,
-    177.4,
-    182.2
+    353.5,
+    179.3,
+    183.4
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -824,7 +824,7 @@
      "/account/holds/104"
     ]
    ],
-   "wall_s": 1.79
+   "wall_s": 1.78
   },
   {
    "task": "f2r03",
@@ -857,10 +857,10 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 224.9,
+   "first_ms": 227.4,
    "turn_ms": [
-    354.6,
-    181.9
+    365.9,
+    176.9
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -880,7 +880,7 @@
      "/account/holds/104"
     ]
    ],
-   "wall_s": 1.44
+   "wall_s": 1.46
   },
   {
    "task": "f2r03",
@@ -913,10 +913,10 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 232.4,
+   "first_ms": 235.7,
    "turn_ms": [
-    328.4,
-    179.1
+    323.8,
+    176.1
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -969,10 +969,10 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 224.4,
+   "first_ms": 235.2,
    "turn_ms": [
-    351.3,
-    185.4
+    362.1,
+    178.7
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -992,7 +992,7 @@
      "/account/holds/104"
     ]
    ],
-   "wall_s": 1.46
+   "wall_s": 1.47
   },
   {
    "task": "f2r03",
@@ -1025,10 +1025,10 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 226.9,
+   "first_ms": 233.3,
    "turn_ms": [
-    324.3,
-    184.8
+    324.2,
+    183.1
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -1048,7 +1048,7 @@
      "/account/holds/104"
     ]
    ],
-   "wall_s": 1.17
+   "wall_s": 1.2
   },
   {
    "task": "f2r04",
@@ -1081,10 +1081,10 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 228.4,
+   "first_ms": 251.3,
    "turn_ms": [
-    357.4,
-    185.1
+    359.7,
+    190.6
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -1104,7 +1104,7 @@
      "/rooms"
     ]
    ],
-   "wall_s": 1.22
+   "wall_s": 1.26
   },
   {
    "task": "f2r04",
@@ -1137,11 +1137,11 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 228.9,
+   "first_ms": 238.5,
    "turn_ms": [
-    185.8,
-    352.1,
-    184.8
+    183.9,
+    350.6,
+    231.8
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -1165,7 +1165,7 @@
      "/account/close"
     ]
    ],
-   "wall_s": 1.83
+   "wall_s": 1.86
   },
   {
    "task": "f2r04",
@@ -1198,10 +1198,10 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 243.2,
+   "first_ms": 235.8,
    "turn_ms": [
-    187.4,
-    353.6
+    188.3,
+    324.6
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -1221,7 +1221,7 @@
      "/account"
     ]
    ],
-   "wall_s": 1.47
+   "wall_s": 1.44
   },
   {
    "task": "f2r04",
@@ -1254,10 +1254,10 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 226.0,
+   "first_ms": 227.5,
    "turn_ms": [
-    363.5,
-    182.1
+    361.3,
+    190.1
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -1277,7 +1277,7 @@
      "/rooms"
     ]
    ],
-   "wall_s": 1.23
+   "wall_s": 1.25
   },
   {
    "task": "f2r04",
@@ -1310,10 +1310,10 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 249.8,
+   "first_ms": 231.3,
    "turn_ms": [
-    325.8,
-    180.3
+    355.4,
+    183.1
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -1333,7 +1333,7 @@
      "/rooms"
     ]
    ],
-   "wall_s": 1.22
+   "wall_s": 1.23
   },
   {
    "task": "f2r04",
@@ -1366,10 +1366,10 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 228.2,
+   "first_ms": 229.4,
    "turn_ms": [
-    367.5,
-    182.2
+    364.9,
+    181.2
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -1389,7 +1389,7 @@
      "/rooms"
     ]
    ],
-   "wall_s": 1.24
+   "wall_s": 1.23
   },
   {
    "task": "f2r05",
@@ -1422,9 +1422,9 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 248.1,
+   "first_ms": 225.7,
    "turn_ms": [
-    179.8
+    186.2
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -1444,7 +1444,7 @@
      "/events/1"
     ]
    ],
-   "wall_s": 0.9
+   "wall_s": 0.91
   },
   {
    "task": "f2r05",
@@ -1477,10 +1477,10 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 230.3,
+   "first_ms": 247.5,
    "turn_ms": [
-    190.5,
-    183.5
+    185.1,
+    183.4
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -1537,9 +1537,9 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 239.1,
+   "first_ms": 232.1,
    "turn_ms": [
-    188.3
+    181.0
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -1559,7 +1559,7 @@
      "/events/1"
     ]
    ],
-   "wall_s": 1.15
+   "wall_s": 1.13
   },
   {
    "task": "f2r05",
@@ -1592,9 +1592,9 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 227.3,
+   "first_ms": 224.1,
    "turn_ms": [
-    187.5
+    185.2
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -1647,9 +1647,9 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 228.0,
+   "first_ms": 261.5,
    "turn_ms": [
-    183.5
+    185.1
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -1669,7 +1669,7 @@
      "/events/1"
     ]
    ],
-   "wall_s": 1.12
+   "wall_s": 1.16
   },
   {
    "task": "f2r05",
@@ -1702,9 +1702,9 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 229.0,
+   "first_ms": 253.7,
    "turn_ms": [
-    185.3
+    181.8
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -1724,7 +1724,7 @@
      "/events/1"
     ]
    ],
-   "wall_s": 0.9
+   "wall_s": 0.92
   },
   {
    "task": "f2r06",
@@ -1757,10 +1757,10 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 228.9,
+   "first_ms": 233.5,
    "turn_ms": [
-    181.5,
-    348.6
+    180.2,
+    359.0
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -1780,7 +1780,7 @@
      "/account"
     ]
    ],
-   "wall_s": 1.44
+   "wall_s": 1.45
   },
   {
    "task": "f2r06",
@@ -1813,10 +1813,10 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 233.8,
+   "first_ms": 238.9,
    "turn_ms": [
-    183.4,
-    332.0
+    192.5,
+    335.3
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -1836,7 +1836,7 @@
      "/account"
     ]
    ],
-   "wall_s": 1.22
+   "wall_s": 1.25
   },
   {
    "task": "f2r06",
@@ -1869,10 +1869,10 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 234.7,
+   "first_ms": 262.0,
    "turn_ms": [
-    180.4,
-    341.8
+    239.6,
+    350.6
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -1892,7 +1892,7 @@
      "/account"
     ]
    ],
-   "wall_s": 1.22
+   "wall_s": 1.31
   },
   {
    "task": "f2r06",
@@ -1941,7 +1941,7 @@
      "/visit/hours"
     ]
    ],
-   "wall_s": 0.4
+   "wall_s": 0.39
   },
   {
    "task": "f2r06",
@@ -2039,7 +2039,7 @@
      "/visit/hours"
     ]
    ],
-   "wall_s": 0.39
+   "wall_s": 0.38
   },
   {
    "task": "f2s01",
@@ -2121,9 +2121,9 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 246.3,
+   "first_ms": 223.1,
    "turn_ms": [
-    187.7
+    181.0
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -2143,7 +2143,7 @@
      "/minwon/apply/move-in"
     ]
    ],
-   "wall_s": 0.91
+   "wall_s": 0.89
   },
   {
    "task": "f2s01",
@@ -2176,9 +2176,9 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 286.0,
+   "first_ms": 301.8,
    "turn_ms": [
-    186.5
+    186.9
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -2198,7 +2198,7 @@
      "/minwon/apply/move-in"
     ]
    ],
-   "wall_s": 1.09
+   "wall_s": 1.05
   },
   {
    "task": "f2s01",
@@ -2231,9 +2231,9 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 317.4,
+   "first_ms": 293.9,
    "turn_ms": [
-    194.2
+    190.7
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -2253,7 +2253,7 @@
      "/my"
     ]
    ],
-   "wall_s": 1.12
+   "wall_s": 1.09
   },
   {
    "task": "f2s01",
@@ -2286,9 +2286,9 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 284.3,
+   "first_ms": 290.9,
    "turn_ms": [
-    189.7
+    192.2
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -2308,7 +2308,7 @@
      "/my"
     ]
    ],
-   "wall_s": 1.13
+   "wall_s": 1.07
   },
   {
    "task": "f2s01",
@@ -2341,9 +2341,9 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 268.8,
+   "first_ms": 256.7,
    "turn_ms": [
-    182.7
+    185.9
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -2363,7 +2363,7 @@
      "/my"
     ]
    ],
-   "wall_s": 1.02
+   "wall_s": 0.99
   },
   {
    "task": "f2s02",
@@ -2396,9 +2396,9 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 234.9,
+   "first_ms": 238.2,
    "turn_ms": [
-    320.2
+    361.1
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -2414,7 +2414,7 @@
      "/life/waste"
     ]
    ],
-   "wall_s": 0.86
+   "wall_s": 0.9
   },
   {
    "task": "f2s02",
@@ -2447,13 +2447,13 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 228.5,
+   "first_ms": 248.4,
    "turn_ms": [
-    187.1,
-    179.8,
-    183.0,
-    180.5,
-    184.8
+    183.9,
+    178.7,
+    186.1,
+    179.4,
+    181.0
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -2485,7 +2485,7 @@
      "/news/notice?q=test&page=1"
     ]
    ],
-   "wall_s": 2.06
+   "wall_s": 2.07
   },
   {
    "task": "f2s02",
@@ -2518,13 +2518,13 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 265.6,
+   "first_ms": 268.0,
    "turn_ms": [
-    185.9,
-    182.6,
-    183.1,
-    211.6,
-    180.3
+    186.2,
+    180.1,
+    183.3,
+    177.4,
+    179.4
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -2556,7 +2556,7 @@
      "/news/notice?q=test&page=1"
     ]
    ],
-   "wall_s": 2.12
+   "wall_s": 2.09
   },
   {
    "task": "f2s02",
@@ -2589,10 +2589,10 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 229.4,
+   "first_ms": 231.2,
    "turn_ms": [
-    189.6,
-    180.1
+    185.6,
+    179.2
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -2616,7 +2616,7 @@
      "/minwon/apply/move-in"
     ]
    ],
-   "wall_s": 1.27
+   "wall_s": 1.26
   },
   {
    "task": "f2s02",
@@ -2649,12 +2649,12 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 233.3,
+   "first_ms": 250.2,
    "turn_ms": [
-    186.8,
-    179.8,
-    181.9,
-    201.5
+    182.9,
+    178.8,
+    180.7,
+    199.2
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -2682,7 +2682,7 @@
      "/facility/reserve?f=gym-a"
     ]
    ],
-   "wall_s": 10.22
+   "wall_s": 10.11
   },
   {
    "task": "f2s02",
@@ -2715,10 +2715,10 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 236.6,
+   "first_ms": 236.3,
    "turn_ms": [
-    181.6,
-    183.4
+    185.8,
+    180.6
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -2824,10 +2824,10 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 239.0,
+   "first_ms": 250.0,
    "turn_ms": [
-    184.8,
-    352.6
+    182.4,
+    351.2
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -2847,7 +2847,7 @@
      "/my"
     ]
    ],
-   "wall_s": 1.47
+   "wall_s": 1.49
   },
   {
    "task": "f2s03",
@@ -2880,9 +2880,9 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 228.2,
+   "first_ms": 230.3,
    "turn_ms": [
-    181.6
+    185.3
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -2935,9 +2935,9 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 225.5,
+   "first_ms": 231.5,
    "turn_ms": [
-    185.9
+    191.0
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -2957,7 +2957,7 @@
      "/my"
     ]
    ],
-   "wall_s": 0.94
+   "wall_s": 0.96
   },
   {
    "task": "f2s03",
@@ -2990,12 +2990,12 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 235.8,
+   "first_ms": 230.4,
    "turn_ms": [
-    271.1,
-    188.7,
-    182.1,
-    201.6
+    184.9,
+    178.2,
+    186.5,
+    196.8
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -3023,7 +3023,7 @@
      "/facility/reserve?f=gym-a"
     ]
    ],
-   "wall_s": 10.32
+   "wall_s": 10.1
   },
   {
    "task": "f2s03",
@@ -3056,9 +3056,9 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 375.7,
+   "first_ms": 250.4,
    "turn_ms": [
-    196.3
+    189.1
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -3078,7 +3078,7 @@
      "/my"
     ]
    ],
-   "wall_s": 1.14
+   "wall_s": 0.95
   },
   {
    "task": "f2s04",
@@ -3127,7 +3127,7 @@
      "/"
     ]
    ],
-   "wall_s": 0.16
+   "wall_s": 0.17
   },
   {
    "task": "f2s04",
@@ -3160,10 +3160,10 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 239.6,
+   "first_ms": 231.9,
    "turn_ms": [
-    182.2,
-    357.3
+    183.6,
+    352.8
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -3183,7 +3183,7 @@
      "/my"
     ]
    ],
-   "wall_s": 1.48
+   "wall_s": 1.46
   },
   {
    "task": "f2s04",
@@ -3216,9 +3216,9 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 232.4,
+   "first_ms": 245.5,
    "turn_ms": [
-    184.8
+    184.3
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -3238,7 +3238,7 @@
      "/my"
     ]
    ],
-   "wall_s": 1.02
+   "wall_s": 0.97
   },
   {
    "task": "f2s04",
@@ -3271,9 +3271,9 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 327.7,
+   "first_ms": 232.9,
    "turn_ms": [
-    218.5
+    202.8
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -3293,7 +3293,7 @@
      "/my"
     ]
    ],
-   "wall_s": 1.61
+   "wall_s": 0.99
   },
   {
    "task": "f2s04",
@@ -3326,7 +3326,7 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 229.8,
+   "first_ms": 230.9,
    "turn_ms": [
     196.2
    ],
@@ -3348,7 +3348,7 @@
      "/my"
     ]
    ],
-   "wall_s": 0.95
+   "wall_s": 0.98
   },
   {
    "task": "f2s04",
@@ -3381,12 +3381,12 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 237.7,
+   "first_ms": 232.2,
    "turn_ms": [
-    340.7,
-    188.9,
+    357.0,
+    195.2,
     188.0,
-    209.3
+    213.9
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -3410,7 +3410,7 @@
      "/facility/reserve?f=gym-a"
     ]
    ],
-   "wall_s": 10.37
+   "wall_s": 10.32
   },
   {
    "task": "f2s05",
@@ -3443,9 +3443,9 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 227.5,
+   "first_ms": 226.1,
    "turn_ms": [
-    368.2
+    330.0
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -3461,7 +3461,7 @@
      "/my"
     ]
    ],
-   "wall_s": 0.9
+   "wall_s": 0.87
   },
   {
    "task": "f2s05",
@@ -3494,11 +3494,11 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 233.9,
+   "first_ms": 260.6,
    "turn_ms": [
-    354.2,
-    181.2,
-    180.6
+    364.3,
+    184.8,
+    180.4
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -3518,7 +3518,7 @@
      "/my/alarm"
     ]
    ],
-   "wall_s": 1.94
+   "wall_s": 1.97
   },
   {
    "task": "f2s05",
@@ -3551,11 +3551,11 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 228.1,
+   "first_ms": 226.6,
    "turn_ms": [
-    343.9,
-    185.9,
-    194.4
+    329.8,
+    196.2,
+    185.9
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -3571,7 +3571,7 @@
      "/my"
     ]
    ],
-   "wall_s": 1.79
+   "wall_s": 1.78
   },
   {
    "task": "f2s05",
@@ -3604,9 +3604,9 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 234.3,
+   "first_ms": 229.7,
    "turn_ms": [
-    329.1
+    335.6
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -3622,7 +3622,7 @@
      "/my"
     ]
    ],
-   "wall_s": 0.88
+   "wall_s": 0.87
   },
   {
    "task": "f2s05",
@@ -3655,9 +3655,9 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 249.4,
+   "first_ms": 265.9,
    "turn_ms": [
-    330.0
+    367.6
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -3673,7 +3673,7 @@
      "/my"
     ]
    ],
-   "wall_s": 0.9
+   "wall_s": 0.94
   },
   {
    "task": "f2s05",
@@ -3706,11 +3706,11 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 224.9,
+   "first_ms": 233.3,
    "turn_ms": [
-    328.6,
-    179.3,
-    188.5
+    368.5,
+    181.2,
+    187.2
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -3726,7 +3726,7 @@
      "/my"
     ]
    ],
-   "wall_s": 1.75
+   "wall_s": 1.8
   },
   {
    "task": "f2s06",
@@ -3824,7 +3824,7 @@
      "/facility/rooms"
     ]
    ],
-   "wall_s": 0.37
+   "wall_s": 0.4
   },
   {
    "task": "f2s06",
@@ -3922,7 +3922,7 @@
      "/facility/rooms"
     ]
    ],
-   "wall_s": 0.37
+   "wall_s": 0.38
   },
   {
    "task": "f2s06",
@@ -3971,7 +3971,7 @@
      "/facility/rooms"
     ]
    ],
-   "wall_s": 0.4
+   "wall_s": 0.41
   },
   {
    "task": "f2s06",
@@ -4004,10 +4004,10 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 232.7,
+   "first_ms": 230.0,
    "turn_ms": [
-    187.4,
-    204.5
+    181.9,
+    195.9
    ],
    "llm_calls": 0,
    "llm_errors": 0,

@@ -13,8 +13,8 @@
    "widget",
    "--final-click"
   ],
-  "date": "2026-11-07 17:49:56",
-  "git": "71b7162a",
+  "date": "2026-11-07 18:05:56",
+  "git": "be8a99b2",
   "systems": [
    "S0"
   ],
@@ -22,7 +22,7 @@
   "n_tasks": 12,
   "n_episodes": 37,
   "workers": 3,
-  "wall_s": 12.3,
+  "wall_s": 12.1,
   "llm_up": false,
   "llm_model": "qwen35-9b",
   "s1_prompt": "s1-v3",
@@ -85,7 +85,7 @@
      "/"
     ]
    ],
-   "wall_s": 0.25
+   "wall_s": 0.23
   },
   {
    "task": "wv01",
@@ -118,9 +118,9 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 320.3,
+   "first_ms": 309.9,
    "turn_ms": [
-    246.8
+    240.5
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -140,7 +140,7 @@
      "/furniture/chairs/"
     ]
    ],
-   "wall_s": 1.09
+   "wall_s": 1.06
   },
   {
    "task": "wv01",
@@ -173,9 +173,9 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 320.2,
+   "first_ms": 314.4,
    "turn_ms": [
-    247.8
+    240.9
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -195,7 +195,7 @@
      "/furniture/chairs/"
     ]
    ],
-   "wall_s": 1.09
+   "wall_s": 1.06
   },
   {
    "task": "wv02",
@@ -228,9 +228,9 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 280.8,
+   "first_ms": 277.2,
    "turn_ms": [
-    233.9
+    244.0
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -283,9 +283,9 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 238.2,
+   "first_ms": 242.8,
    "turn_ms": [
-    249.4
+    241.2
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -305,7 +305,7 @@
      "/help/delivery/"
     ]
    ],
-   "wall_s": 0.95
+   "wall_s": 0.94
   },
   {
    "task": "wv02",
@@ -354,7 +354,7 @@
      "/"
     ]
    ],
-   "wall_s": 0.17
+   "wall_s": 0.16
   },
   {
    "task": "wv03",
@@ -387,9 +387,9 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 265.0,
+   "first_ms": 270.3,
    "turn_ms": [
-    245.1
+    240.9
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -409,7 +409,7 @@
      "/help/returns/"
     ]
    ],
-   "wall_s": 0.96
+   "wall_s": 0.97
   },
   {
    "task": "wv03",
@@ -442,7 +442,7 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 239.0,
+   "first_ms": 256.8,
    "turn_ms": [
     244.2
    ],
@@ -464,7 +464,7 @@
      "/help/returns/"
     ]
    ],
-   "wall_s": 0.95
+   "wall_s": 0.96
   },
   {
    "task": "wv03",
@@ -497,9 +497,9 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 242.4,
+   "first_ms": 237.7,
    "turn_ms": [
-    248.0
+    242.5
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -519,7 +519,7 @@
      "/help/returns/"
     ]
    ],
-   "wall_s": 0.96
+   "wall_s": 0.95
   },
   {
    "task": "wv04",
@@ -552,10 +552,10 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 255.0,
+   "first_ms": 240.7,
    "turn_ms": [
-    242.6,
-    182.6
+    241.8,
+    179.4
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -579,7 +579,7 @@
      "/item/101"
     ]
    ],
-   "wall_s": 1.6
+   "wall_s": 1.59
   },
   {
    "task": "wv04",
@@ -612,10 +612,10 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 257.6,
+   "first_ms": 240.3,
    "turn_ms": [
-    245.3,
-    179.7
+    243.7,
+    180.8
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -639,7 +639,7 @@
      "/item/101"
     ]
    ],
-   "wall_s": 1.65
+   "wall_s": 1.59
   },
   {
    "task": "wv04",
@@ -672,10 +672,10 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 235.5,
+   "first_ms": 239.9,
    "turn_ms": [
-    236.3,
-    218.0
+    240.7,
+    213.7
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -732,9 +732,9 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 226.6,
+   "first_ms": 248.4,
    "turn_ms": [
-    182.8
+    178.7
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -758,7 +758,7 @@
      "/story/"
     ]
    ],
-   "wall_s": 1.19
+   "wall_s": 1.21
   },
   {
    "task": "wv05",
@@ -791,9 +791,9 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 245.7,
+   "first_ms": 231.1,
    "turn_ms": [
-    182.5
+    179.1
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -817,7 +817,7 @@
      "/story/"
     ]
    ],
-   "wall_s": 1.21
+   "wall_s": 1.19
   },
   {
    "task": "wv05",
@@ -850,9 +850,9 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 231.9,
+   "first_ms": 241.6,
    "turn_ms": [
-    183.1
+    180.0
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -876,7 +876,7 @@
      "/story/"
     ]
    ],
-   "wall_s": 1.19
+   "wall_s": 1.2
   },
   {
    "task": "wv06",
@@ -909,7 +909,7 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 257.3,
+   "first_ms": 242.8,
    "turn_ms": [],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -929,7 +929,7 @@
      "/stores/"
     ]
    ],
-   "wall_s": 0.89
+   "wall_s": 0.88
   },
   {
    "task": "wv06",
@@ -962,7 +962,7 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 243.7,
+   "first_ms": 256.4,
    "turn_ms": [],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -982,7 +982,7 @@
      "/stores/"
     ]
    ],
-   "wall_s": 0.88
+   "wall_s": 0.89
   },
   {
    "task": "wv06",
@@ -1015,7 +1015,7 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 233.6,
+   "first_ms": 253.2,
    "turn_ms": [],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -1035,7 +1035,7 @@
      "/stores/"
     ]
    ],
-   "wall_s": 0.86
+   "wall_s": 0.88
   },
   {
    "task": "wv07",
@@ -1068,7 +1068,7 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 275.1,
+   "first_ms": 257.1,
    "turn_ms": [],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -1088,7 +1088,7 @@
      "/about/"
     ]
    ],
-   "wall_s": 0.9
+   "wall_s": 0.89
   },
   {
    "task": "wv07",
@@ -1121,7 +1121,7 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 256.2,
+   "first_ms": 258.0,
    "turn_ms": [],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -1174,7 +1174,7 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 256.2,
+   "first_ms": 240.1,
    "turn_ms": [],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -1194,7 +1194,7 @@
      "/about/"
     ]
    ],
-   "wall_s": 0.89
+   "wall_s": 0.87
   },
   {
    "task": "wv08",
@@ -1227,7 +1227,7 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 243.0,
+   "first_ms": 259.9,
    "turn_ms": [],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -1247,7 +1247,7 @@
      "/faq/"
     ]
    ],
-   "wall_s": 0.86
+   "wall_s": 0.89
   },
   {
    "task": "wv08",
@@ -1280,7 +1280,7 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 259.3,
+   "first_ms": 260.1,
    "turn_ms": [],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -1349,7 +1349,7 @@
      "/"
     ]
    ],
-   "wall_s": 0.15
+   "wall_s": 0.16
   },
   {
    "task": "wv09",
@@ -1431,7 +1431,7 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 253.4,
+   "first_ms": 256.1,
    "turn_ms": [],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -1451,7 +1451,7 @@
      "/cart/"
     ]
    ],
-   "wall_s": 0.56
+   "wall_s": 0.58
   },
   {
    "task": "wv09",
@@ -1484,7 +1484,7 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 243.3,
+   "first_ms": 252.5,
    "turn_ms": [],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -1504,7 +1504,7 @@
      "/cart/"
     ]
    ],
-   "wall_s": 0.55
+   "wall_s": 0.57
   },
   {
    "task": "wv10",
@@ -1537,9 +1537,9 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 226.7,
+   "first_ms": 238.1,
    "turn_ms": [
-    182.0
+    178.9
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -1563,7 +1563,7 @@
      "/events/fall/"
     ]
    ],
-   "wall_s": 1.16
+   "wall_s": 1.18
   },
   {
    "task": "wv10",
@@ -1596,9 +1596,9 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 232.7,
+   "first_ms": 255.5,
    "turn_ms": [
-    175.9
+    181.1
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -1622,7 +1622,7 @@
      "/events/fall/"
     ]
    ],
-   "wall_s": 1.16
+   "wall_s": 1.18
   },
   {
    "task": "wv10",
@@ -1655,9 +1655,9 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 229.4,
+   "first_ms": 265.7,
    "turn_ms": [
-    185.6
+    181.7
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -1681,7 +1681,7 @@
      "/events/fall/"
     ]
    ],
-   "wall_s": 1.18
+   "wall_s": 1.21
   },
   {
    "task": "wv11",
@@ -1714,7 +1714,7 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 230.6,
+   "first_ms": 224.5,
    "turn_ms": [],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -1763,7 +1763,7 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 227.5,
+   "first_ms": 230.4,
    "turn_ms": [],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -1816,7 +1816,7 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 236.3,
+   "first_ms": 239.9,
    "turn_ms": [],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -1836,7 +1836,7 @@
      "/login/"
     ]
    ],
-   "wall_s": 0.53
+   "wall_s": 0.54
   },
   {
    "task": "wv11",
@@ -1869,7 +1869,7 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 246.2,
+   "first_ms": 243.7,
    "turn_ms": [],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -1885,7 +1885,7 @@
      "/"
     ]
    ],
-   "wall_s": 0.62
+   "wall_s": 0.61
   },
   {
    "task": "wv12",
@@ -1967,9 +1967,9 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 254.9,
+   "first_ms": 238.7,
    "turn_ms": [
-    237.9
+    241.1
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -1985,7 +1985,7 @@
      "/"
     ]
    ],
-   "wall_s": 0.79
+   "wall_s": 0.78
   },
   {
    "task": "wv12",
@@ -2018,10 +2018,10 @@
    "direct_used": 0,
    "repeat_stop": false,
    "user_rules": "v2",
-   "first_ms": 281.1,
+   "first_ms": 274.1,
    "turn_ms": [
-    241.4,
-    200.7
+    247.9,
+    195.7
    ],
    "llm_calls": 0,
    "llm_errors": 0,
@@ -2041,7 +2041,7 @@
      "/furniture/chairs/"
     ]
    ],
-   "wall_s": 1.2
+   "wall_s": 1.19
   }
  ]
 }
