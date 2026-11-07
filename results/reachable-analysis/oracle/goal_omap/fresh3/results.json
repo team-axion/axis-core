@@ -1,0 +1,8590 @@
+{
+ "meta": {
+  "oracle": "goal",
+  "split": "fresh3",
+  "map_kind": "oracle",
+  "maps": {
+   "riverside-lib": "/Users/neuron.bot/.paseo/worktrees/0galzdph/reachable-analysis/eval/scratch/maps/oracle/riverside-lib",
+   "saesol-gov": "/Users/neuron.bot/.paseo/worktrees/0galzdph/reachable-analysis/eval/scratch/maps/oracle/saesol-gov"
+  },
+  "n_episodes": 120,
+  "select_fix": false,
+  "llm_errors": 0,
+  "llm_calls": 0,
+  "wall_s": 132.6,
+  "date": "2026-11-08 05:33:11",
+  "llm_cache": null
+ },
+ "rows": [
+  {
+   "task": "f3r01",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "indirect",
+   "variant": "ambiguous",
+   "request": "다른 도서관 책 신청",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 4,
+   "turns": 6,
+   "highlights": 5,
+   "wrong_highlights": 0,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 582.1,
+   "turn_ms": [
+    361.3,
+    186.3,
+    188.4,
+    183.6
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_1ba4d33b87"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/services/ill"
+    ]
+   ],
+   "wall_s": 2.59
+  },
+  {
+   "task": "f3r01",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "indirect",
+   "variant": "canonical",
+   "request": "우리 도서관엔 없는 'The Midnight Library'(Matt Haig) 책, 다른 도서관에서 빌려오게 신청 넣어줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 4,
+   "turns": 6,
+   "highlights": 5,
+   "wrong_highlights": 0,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 526.0,
+   "turn_ms": [
+    341.8,
+    200.4,
+    201.3,
+    193.7
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_1ba4d33b87"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/services/ill"
+    ]
+   ],
+   "wall_s": 2.64
+  },
+  {
+   "task": "f3r01",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "indirect",
+   "variant": "colloquial",
+   "request": "미드나잇 라이브러리 다른 도서관에서 빌려오게 해줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 4,
+   "turns": 6,
+   "highlights": 5,
+   "wrong_highlights": 0,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 526.0,
+   "turn_ms": [
+    341.8,
+    200.4,
+    201.3,
+    194.6
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_1ba4d33b87"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/services/ill"
+    ]
+   ],
+   "wall_s": 2.64
+  },
+  {
+   "task": "f3r01",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "indirect",
+   "variant": "formal",
+   "request": "귀 도서관에 소장되지 않은 'The Midnight Library'(Matt Haig 저)를 타 도서관에서 대출받도록 신청하고자 합니다.",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 4,
+   "turns": 6,
+   "highlights": 5,
+   "wrong_highlights": 0,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 524.9,
+   "turn_ms": [
+    341.9,
+    200.3,
+    201.4,
+    194.3
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_1ba4d33b87"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/services/ill"
+    ]
+   ],
+   "wall_s": 2.64
+  },
+  {
+   "task": "f3r01",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "indirect",
+   "variant": "typo",
+   "request": "우리 도서관엔 없는 The Midnight Libary(Matt Haig) 다른도서관에서 빌려오게 신청넣어줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 4,
+   "turns": 6,
+   "highlights": 5,
+   "wrong_highlights": 0,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 573.7,
+   "turn_ms": [
+    369.3,
+    185.6,
+    189.3,
+    183.1
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_1ba4d33b87"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/services/ill"
+    ]
+   ],
+   "wall_s": 2.59
+  },
+  {
+   "task": "f3r02",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "ambiguous",
+   "request": "소식지 구독",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 2,
+   "turns": 4,
+   "highlights": 3,
+   "wrong_highlights": 1,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 550.6,
+   "turn_ms": [
+    184.8,
+    182.5
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_7a8b406e38"
+    ],
+    [
+     null,
+     "a_16b8ba77cf"
+    ],
+    [
+     null,
+     "a_137d047312"
+    ],
+    [
+     null,
+     "a_971fc91701"
+    ],
+    [
+     null,
+     "a_6d7ebe94c0"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/visit/hours"
+    ],
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 1.73
+  },
+  {
+   "task": "f3r02",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "canonical",
+   "request": "도서관 소식지 이메일로 받아보고 싶어. mina@example.com으로 구독 신청해줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 2,
+   "turns": 4,
+   "highlights": 3,
+   "wrong_highlights": 1,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 581.1,
+   "turn_ms": [
+    182.3,
+    193.9
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_7a8b406e38"
+    ],
+    [
+     null,
+     "a_16b8ba77cf"
+    ],
+    [
+     null,
+     "a_137d047312"
+    ],
+    [
+     null,
+     "a_971fc91701"
+    ],
+    [
+     null,
+     "a_6d7ebe94c0"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/visit/hours"
+    ],
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 1.74
+  },
+  {
+   "task": "f3r02",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "colloquial",
+   "request": "소식지 구독해줘, mina@example.com",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 2,
+   "turns": 4,
+   "highlights": 3,
+   "wrong_highlights": 1,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 555.8,
+   "turn_ms": [
+    195.6,
+    187.5
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_7a8b406e38"
+    ],
+    [
+     null,
+     "a_16b8ba77cf"
+    ],
+    [
+     null,
+     "a_137d047312"
+    ],
+    [
+     null,
+     "a_971fc91701"
+    ],
+    [
+     null,
+     "a_6d7ebe94c0"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/visit/hours"
+    ],
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 1.7
+  },
+  {
+   "task": "f3r02",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "formal",
+   "request": "도서관 소식지를 mina@example.com으로 받아볼 수 있도록 구독을 신청합니다.",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 2,
+   "turns": 4,
+   "highlights": 3,
+   "wrong_highlights": 1,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 578.5,
+   "turn_ms": [
+    183.8,
+    187.3
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_7a8b406e38"
+    ],
+    [
+     null,
+     "a_16b8ba77cf"
+    ],
+    [
+     null,
+     "a_137d047312"
+    ],
+    [
+     null,
+     "a_971fc91701"
+    ],
+    [
+     null,
+     "a_6d7ebe94c0"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/visit/hours"
+    ],
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 1.72
+  },
+  {
+   "task": "f3r02",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "typo",
+   "request": "도서관 소식지 이메일로 받아보고싶어 mina@example.com 으로 구독신청해줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 2,
+   "turns": 4,
+   "highlights": 3,
+   "wrong_highlights": 1,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 537.7,
+   "turn_ms": [
+    185.6,
+    184.2
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_7a8b406e38"
+    ],
+    [
+     null,
+     "a_16b8ba77cf"
+    ],
+    [
+     null,
+     "a_137d047312"
+    ],
+    [
+     null,
+     "a_971fc91701"
+    ],
+    [
+     null,
+     "a_6d7ebe94c0"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/visit/hours"
+    ],
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 1.66
+  },
+  {
+   "task": "f3r03",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "indirect",
+   "variant": "ambiguous",
+   "request": "이력서 행사",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 1,
+   "turns": 3,
+   "highlights": 2,
+   "wrong_highlights": 0,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 563.7,
+   "turn_ms": [
+    185.0
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_466f9d6b1c"
+    ],
+    [
+     null,
+     "a_c3acfb81b0"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/events/2"
+    ]
+   ],
+   "wall_s": 1.27
+  },
+  {
+   "task": "f3r03",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "indirect",
+   "variant": "canonical",
+   "request": "이력서 쓰는 법 알려주는 워크숍 있던데 거기 참가 신청해줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 1,
+   "turns": 3,
+   "highlights": 2,
+   "wrong_highlights": 0,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 566.6,
+   "turn_ms": [
+    183.6
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_466f9d6b1c"
+    ],
+    [
+     null,
+     "a_c3acfb81b0"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/events/2"
+    ]
+   ],
+   "wall_s": 1.29
+  },
+  {
+   "task": "f3r03",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "indirect",
+   "variant": "colloquial",
+   "request": "이력서 워크숍 신청할래",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 1,
+   "turns": 3,
+   "highlights": 2,
+   "wrong_highlights": 0,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 566.1,
+   "turn_ms": [
+    182.6
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_466f9d6b1c"
+    ],
+    [
+     null,
+     "a_c3acfb81b0"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/events/2"
+    ]
+   ],
+   "wall_s": 1.28
+  },
+  {
+   "task": "f3r03",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "indirect",
+   "variant": "formal",
+   "request": "이력서 작성 워크숍 행사에 참가 신청하고자 합니다.",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 1,
+   "turns": 3,
+   "highlights": 2,
+   "wrong_highlights": 0,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 556.1,
+   "turn_ms": [
+    181.1
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_466f9d6b1c"
+    ],
+    [
+     null,
+     "a_c3acfb81b0"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/events/2"
+    ]
+   ],
+   "wall_s": 1.27
+  },
+  {
+   "task": "f3r03",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "indirect",
+   "variant": "typo",
+   "request": "이력서 쓰는법 알려주는 워크샵 참가신청 해줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 1,
+   "turns": 3,
+   "highlights": 2,
+   "wrong_highlights": 0,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 571.0,
+   "turn_ms": [
+    242.5
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_466f9d6b1c"
+    ],
+    [
+     null,
+     "a_c3acfb81b0"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/events/2"
+    ]
+   ],
+   "wall_s": 1.34
+  },
+  {
+   "task": "f3r04",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "indirect",
+   "variant": "ambiguous",
+   "request": "수채화 책 예약",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 4,
+   "turns": 6,
+   "highlights": 5,
+   "wrong_highlights": 0,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 578.2,
+   "turn_ms": [
+    185.1,
+    175.9,
+    233.1,
+    360.0
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_6c1f9ffa29"
+    ],
+    [
+     null,
+     "a_3824bbf6ae"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/catalog?q=watercolor"
+    ],
+    [
+     "GET",
+     "/catalog/item/114"
+    ]
+   ],
+   "wall_s": 2.59
+  },
+  {
+   "task": "f3r04",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "indirect",
+   "variant": "canonical",
+   "request": "수채화 처음 배우려는데 입문 책 하나 예약 걸어줘. Westside 지점에서 받을게",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 4,
+   "turns": 6,
+   "highlights": 5,
+   "wrong_highlights": 0,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 555.2,
+   "turn_ms": [
+    184.6,
+    179.1,
+    178.6,
+    353.6
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_6c1f9ffa29"
+    ],
+    [
+     null,
+     "a_3824bbf6ae"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/catalog?q=watercolor"
+    ],
+    [
+     "GET",
+     "/catalog/item/114"
+    ]
+   ],
+   "wall_s": 2.52
+  },
+  {
+   "task": "f3r04",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "indirect",
+   "variant": "colloquial",
+   "request": "수채화 입문책 예약해줘, 웨스트사이드 수령",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 4,
+   "turns": 6,
+   "highlights": 5,
+   "wrong_highlights": 0,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 566.9,
+   "turn_ms": [
+    186.8,
+    175.8,
+    179.0,
+    350.5
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_6c1f9ffa29"
+    ],
+    [
+     null,
+     "a_3824bbf6ae"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/catalog?q=watercolor"
+    ],
+    [
+     "GET",
+     "/catalog/item/114"
+    ]
+   ],
+   "wall_s": 2.63
+  },
+  {
+   "task": "f3r04",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "indirect",
+   "variant": "formal",
+   "request": "수채화 입문 도서를 예약하고 Westside 지점에서 수령하고자 합니다.",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 4,
+   "turns": 6,
+   "highlights": 5,
+   "wrong_highlights": 0,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 565.5,
+   "turn_ms": [
+    185.0,
+    175.3,
+    178.1,
+    347.7
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_6c1f9ffa29"
+    ],
+    [
+     null,
+     "a_3824bbf6ae"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/catalog?q=watercolor"
+    ],
+    [
+     "GET",
+     "/catalog/item/114"
+    ]
+   ],
+   "wall_s": 2.62
+  },
+  {
+   "task": "f3r04",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "indirect",
+   "variant": "typo",
+   "request": "수채화 처음 배울려는데 입문책 예약 걸어줘 Westside에서 받을께",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 4,
+   "turns": 6,
+   "highlights": 5,
+   "wrong_highlights": 0,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 570.5,
+   "turn_ms": [
+    196.8,
+    175.9,
+    180.9,
+    350.6
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_6c1f9ffa29"
+    ],
+    [
+     null,
+     "a_3824bbf6ae"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/catalog?q=watercolor"
+    ],
+    [
+     "GET",
+     "/catalog/item/114"
+    ]
+   ],
+   "wall_s": 2.65
+  },
+  {
+   "task": "f3r05",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "ambiguous",
+   "request": "신간 예약",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 4,
+   "turns": 6,
+   "highlights": 5,
+   "wrong_highlights": 0,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 571.2,
+   "turn_ms": [
+    324.4,
+    181.4,
+    178.7,
+    351.5
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_c6e6f88b84"
+    ],
+    [
+     null,
+     "a_3824bbf6ae"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/events"
+    ],
+    [
+     "GET",
+     "/catalog/new"
+    ],
+    [
+     "GET",
+     "/catalog/item/119"
+    ]
+   ],
+   "wall_s": 2.68
+  },
+  {
+   "task": "f3r05",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "canonical",
+   "request": "새로 들어온 책 중에 Night Sky Atlas 있던데 그거 예약 걸어줘. Central에서 받을게",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 4,
+   "turns": 6,
+   "highlights": 5,
+   "wrong_highlights": 0,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 574.9,
+   "turn_ms": [
+    352.9,
+    180.9,
+    179.2,
+    326.0
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_c6e6f88b84"
+    ],
+    [
+     null,
+     "a_3824bbf6ae"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/events"
+    ],
+    [
+     "GET",
+     "/catalog/new"
+    ],
+    [
+     "GET",
+     "/catalog/item/119"
+    ]
+   ],
+   "wall_s": 2.79
+  },
+  {
+   "task": "f3r05",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "colloquial",
+   "request": "Night Sky Atlas 예약해줘, 센트럴에서 받을게",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 4,
+   "turns": 6,
+   "highlights": 5,
+   "wrong_highlights": 0,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 565.2,
+   "turn_ms": [
+    354.3,
+    180.5,
+    180.8,
+    349.3
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_c6e6f88b84"
+    ],
+    [
+     null,
+     "a_3824bbf6ae"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/events"
+    ],
+    [
+     "GET",
+     "/catalog/new"
+    ],
+    [
+     "GET",
+     "/catalog/item/119"
+    ]
+   ],
+   "wall_s": 2.7
+  },
+  {
+   "task": "f3r05",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "formal",
+   "request": "신착 도서 Night Sky Atlas를 예약하고 Central 지점에서 수령하고자 합니다.",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 4,
+   "turns": 6,
+   "highlights": 5,
+   "wrong_highlights": 0,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 570.5,
+   "turn_ms": [
+    362.8,
+    179.6,
+    178.2,
+    351.5
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_c6e6f88b84"
+    ],
+    [
+     null,
+     "a_3824bbf6ae"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/events"
+    ],
+    [
+     "GET",
+     "/catalog/new"
+    ],
+    [
+     "GET",
+     "/catalog/item/119"
+    ]
+   ],
+   "wall_s": 2.71
+  },
+  {
+   "task": "f3r05",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "typo",
+   "request": "새로 들어온 책중에 Night Sky Atlus 예약걸어줘 Central에서 받을게",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 4,
+   "turns": 6,
+   "highlights": 5,
+   "wrong_highlights": 0,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 574.5,
+   "turn_ms": [
+    365.9,
+    176.7,
+    179.0,
+    350.8
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_c6e6f88b84"
+    ],
+    [
+     null,
+     "a_3824bbf6ae"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/events"
+    ],
+    [
+     "GET",
+     "/catalog/new"
+    ],
+    [
+     "GET",
+     "/catalog/item/119"
+    ]
+   ],
+   "wall_s": 2.81
+  },
+  {
+   "task": "f3r06",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "indirect",
+   "variant": "ambiguous",
+   "request": "회의할 방",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 2,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 1,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 572.8,
+   "turn_ms": [
+    324.5,
+    182.1,
+    180.5,
+    183.0,
+    180.8,
+    199.0,
+    185.8,
+    211.9,
+    176.4,
+    361.6
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_c748191379"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/rooms"
+    ],
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 4.4
+  },
+  {
+   "task": "f3r06",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "indirect",
+   "variant": "canonical",
+   "request": "다섯 명이서 팀 과제 회의할 방이 필요해. 11월 18일 화요일 오후 2시로 잡아줘. 이름 Jamie Cole, 전화 555-0177",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 2,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 1,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 566.0,
+   "turn_ms": [
+    364.4,
+    184.0,
+    181.3,
+    178.2,
+    177.5,
+    199.6,
+    182.0,
+    178.3,
+    180.9,
+    351.4
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_c748191379"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/rooms"
+    ],
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 4.38
+  },
+  {
+   "task": "f3r06",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "indirect",
+   "variant": "colloquial",
+   "request": "5명 회의할 방 화요일 2시에 잡아줘, Jamie Cole 555-0177",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 2,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 1,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 567.8,
+   "turn_ms": [
+    361.0,
+    180.1,
+    183.2,
+    183.8,
+    177.9,
+    197.9,
+    185.2,
+    179.4,
+    179.7,
+    363.9
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_c748191379"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/rooms"
+    ],
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 4.4
+  },
+  {
+   "task": "f3r06",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "indirect",
+   "variant": "formal",
+   "request": "5인이 팀 과제 회의를 할 수 있는 공간을 11월 18일 화요일 14시로 예약하고자 합니다. 예약자 Jamie Cole, 연락처 555-0177입니다.",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 2,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 1,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 561.9,
+   "turn_ms": [
+    365.9,
+    181.3,
+    182.6,
+    185.2,
+    178.5,
+    200.8,
+    178.7,
+    184.5,
+    177.3,
+    350.1
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_c748191379"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/rooms"
+    ],
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 4.39
+  },
+  {
+   "task": "f3r06",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "indirect",
+   "variant": "typo",
+   "request": "다섯명이서 회의할 방 11월 18일 화요일 오후 2시로 잡아줘 Jamie Cole 555-0177",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 2,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 1,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 557.3,
+   "turn_ms": [
+    358.4,
+    177.8,
+    180.7,
+    181.2,
+    178.8,
+    199.2,
+    181.7,
+    180.1,
+    180.6,
+    350.0
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_c748191379"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/rooms"
+    ],
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 4.38
+  },
+  {
+   "task": "f3r07",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "ambiguous",
+   "request": "추천 책",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 2,
+   "turns": 2,
+   "highlights": 2,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 600.2,
+   "turn_ms": [
+    355.3
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_127b90629f",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/lists/staff-picks"
+    ]
+   ],
+   "wall_s": 1.4
+  },
+  {
+   "task": "f3r07",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "canonical",
+   "request": "사서들이 골라 준 추천 책 목록 보고 싶어",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 2,
+   "turns": 2,
+   "highlights": 2,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 581.6,
+   "turn_ms": [
+    355.9
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_127b90629f",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/lists/staff-picks"
+    ]
+   ],
+   "wall_s": 1.37
+  },
+  {
+   "task": "f3r07",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "colloquial",
+   "request": "사서 추천 책 뭐 있어?",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 2,
+   "turns": 2,
+   "highlights": 2,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 564.1,
+   "turn_ms": [
+    357.1
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_127b90629f",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/lists/staff-picks"
+    ]
+   ],
+   "wall_s": 1.36
+  },
+  {
+   "task": "f3r07",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "formal",
+   "request": "사서가 추천하는 도서 목록을 확인하고 싶습니다.",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 2,
+   "turns": 2,
+   "highlights": 2,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 564.3,
+   "turn_ms": [
+    353.0
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_127b90629f",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/lists/staff-picks"
+    ]
+   ],
+   "wall_s": 1.36
+  },
+  {
+   "task": "f3r07",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "typo",
+   "request": "사서들이 골라준 추천책 목록 보고싶어",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 2,
+   "turns": 2,
+   "highlights": 2,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 547.6,
+   "turn_ms": [
+    361.3
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_127b90629f",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/lists/staff-picks"
+    ]
+   ],
+   "wall_s": 1.36
+  },
+  {
+   "task": "f3r08",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "ambiguous",
+   "request": "컴퓨터 이용 시간",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 4,
+   "turns": 4,
+   "highlights": 4,
+   "wrong_highlights": 1,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 554.8,
+   "turn_ms": [
+    182.6,
+    352.6,
+    179.4
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_7d3ee4d4cb",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/catalog/item/103"
+    ],
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/visit/policies"
+    ]
+   ],
+   "wall_s": 2.01
+  },
+  {
+   "task": "f3r08",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "canonical",
+   "request": "도서관 컴퓨터는 하루에 몇 시간까지 쓸 수 있어?",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 4,
+   "turns": 4,
+   "highlights": 4,
+   "wrong_highlights": 1,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 549.5,
+   "turn_ms": [
+    183.1,
+    353.1,
+    179.6
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_7d3ee4d4cb",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/catalog/item/103"
+    ],
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/visit/policies"
+    ]
+   ],
+   "wall_s": 2.01
+  },
+  {
+   "task": "f3r08",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "colloquial",
+   "request": "도서관 컴퓨터 몇 시간 써?",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 4,
+   "turns": 4,
+   "highlights": 4,
+   "wrong_highlights": 1,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 535.5,
+   "turn_ms": [
+    182.3,
+    353.4,
+    179.5
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_7d3ee4d4cb",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/catalog/item/103"
+    ],
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/visit/policies"
+    ]
+   ],
+   "wall_s": 1.99
+  },
+  {
+   "task": "f3r08",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "formal",
+   "request": "도서관 컴퓨터의 하루 이용 가능 시간을 알고 싶습니다.",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 4,
+   "turns": 4,
+   "highlights": 4,
+   "wrong_highlights": 1,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 568.1,
+   "turn_ms": [
+    183.5,
+    355.3,
+    176.6
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_7d3ee4d4cb",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/catalog/item/103"
+    ],
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/visit/policies"
+    ]
+   ],
+   "wall_s": 2.03
+  },
+  {
+   "task": "f3r08",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "typo",
+   "request": "도서관 컴퓨터 하루에 몇시간 까지 쓸수있어?",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 4,
+   "turns": 4,
+   "highlights": 4,
+   "wrong_highlights": 1,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 568.2,
+   "turn_ms": [
+    184.4,
+    347.0,
+    176.5
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_7d3ee4d4cb",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/catalog/item/103"
+    ],
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/visit/policies"
+    ]
+   ],
+   "wall_s": 2.07
+  },
+  {
+   "task": "f3r09",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "ambiguous",
+   "request": "예약 순번",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 3,
+   "turns": 3,
+   "highlights": 3,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 566.1,
+   "turn_ms": [
+    179.7,
+    351.4
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_e50eac021f",
+     null
+    ],
+    [
+     "s_6e5250d79d",
+     null
+    ],
+    [
+     "s_b90a32271b",
+     null
+    ],
+    [
+     "s_002cdb772b",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/account"
+    ],
+    [
+     "GET",
+     "/account/holds/112"
+    ]
+   ],
+   "wall_s": 1.69
+  },
+  {
+   "task": "f3r09",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "canonical",
+   "request": "The Silver Key 예약 걸어둔 거, 내 앞에 몇 명 남았는지 대기 순번 확인해줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 3,
+   "turns": 3,
+   "highlights": 3,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 551.0,
+   "turn_ms": [
+    182.9,
+    353.1
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_e50eac021f",
+     null
+    ],
+    [
+     "s_6e5250d79d",
+     null
+    ],
+    [
+     "s_b90a32271b",
+     null
+    ],
+    [
+     "s_002cdb772b",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/account"
+    ],
+    [
+     "GET",
+     "/account/holds/112"
+    ]
+   ],
+   "wall_s": 1.69
+  },
+  {
+   "task": "f3r09",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "colloquial",
+   "request": "실버 키 예약 내 순서 몇 번째야?",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 3,
+   "turns": 3,
+   "highlights": 3,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 564.9,
+   "turn_ms": [
+    181.7,
+    348.4
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_e50eac021f",
+     null
+    ],
+    [
+     "s_6e5250d79d",
+     null
+    ],
+    [
+     "s_b90a32271b",
+     null
+    ],
+    [
+     "s_002cdb772b",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/account"
+    ],
+    [
+     "GET",
+     "/account/holds/112"
+    ]
+   ],
+   "wall_s": 1.69
+  },
+  {
+   "task": "f3r09",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "formal",
+   "request": "The Silver Key 도서 예약의 대기 순번을 확인하고 싶습니다.",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 3,
+   "turns": 3,
+   "highlights": 3,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 587.8,
+   "turn_ms": [
+    184.4,
+    328.0
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_e50eac021f",
+     null
+    ],
+    [
+     "s_6e5250d79d",
+     null
+    ],
+    [
+     "s_b90a32271b",
+     null
+    ],
+    [
+     "s_002cdb772b",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/account"
+    ],
+    [
+     "GET",
+     "/account/holds/112"
+    ]
+   ],
+   "wall_s": 1.71
+  },
+  {
+   "task": "f3r09",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "typo",
+   "request": "The Silver Key 예약 걸어둔거 대기순번 확인해죠",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 3,
+   "turns": 3,
+   "highlights": 3,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 584.7,
+   "turn_ms": [
+    182.6,
+    361.4
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_e50eac021f",
+     null
+    ],
+    [
+     "s_6e5250d79d",
+     null
+    ],
+    [
+     "s_b90a32271b",
+     null
+    ],
+    [
+     "s_002cdb772b",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/account"
+    ],
+    [
+     "GET",
+     "/account/holds/112"
+    ]
+   ],
+   "wall_s": 1.73
+  },
+  {
+   "task": "f3r10",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "ambiguous",
+   "request": "세금 행사",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "lost",
+   "actions": 2,
+   "turns": 4,
+   "highlights": 2,
+   "wrong_highlights": 1,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 573.2,
+   "turn_ms": [
+    184.2,
+    3043.0
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_84450273e8",
+     null
+    ],
+    [
+     "s_f17a0beeb4",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/events"
+    ],
+    [
+     "GET",
+     "/events?page=1"
+    ]
+   ],
+   "wall_s": 4.45
+  },
+  {
+   "task": "f3r10",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "canonical",
+   "request": "세금 신고 도와주는 무료 상담 행사 언제 어디서 하는지 알려줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "lost",
+   "actions": 2,
+   "turns": 4,
+   "highlights": 2,
+   "wrong_highlights": 1,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 560.9,
+   "turn_ms": [
+    183.8,
+    3064.5
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_84450273e8",
+     null
+    ],
+    [
+     "s_f17a0beeb4",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/events"
+    ],
+    [
+     "GET",
+     "/events?page=1"
+    ]
+   ],
+   "wall_s": 4.45
+  },
+  {
+   "task": "f3r10",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "colloquial",
+   "request": "세금 상담 행사 언제야?",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "lost",
+   "actions": 2,
+   "turns": 4,
+   "highlights": 2,
+   "wrong_highlights": 1,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 568.0,
+   "turn_ms": [
+    185.1,
+    3056.7
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_84450273e8",
+     null
+    ],
+    [
+     "s_f17a0beeb4",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/events"
+    ],
+    [
+     "GET",
+     "/events?page=1"
+    ]
+   ],
+   "wall_s": 4.45
+  },
+  {
+   "task": "f3r10",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "formal",
+   "request": "세금 신고 지원 상담 행사의 일시와 장소를 알고 싶습니다.",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "lost",
+   "actions": 2,
+   "turns": 4,
+   "highlights": 2,
+   "wrong_highlights": 1,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 570.6,
+   "turn_ms": [
+    187.4,
+    3035.9
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_84450273e8",
+     null
+    ],
+    [
+     "s_f17a0beeb4",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/events"
+    ],
+    [
+     "GET",
+     "/events?page=1"
+    ]
+   ],
+   "wall_s": 4.46
+  },
+  {
+   "task": "f3r10",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "typo",
+   "request": "세금신고 도와주는 무료상담 행사 언제 어디서하는지 알려줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "lost",
+   "actions": 2,
+   "turns": 4,
+   "highlights": 2,
+   "wrong_highlights": 1,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 579.1,
+   "turn_ms": [
+    190.7,
+    3042.5
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_84450273e8",
+     null
+    ],
+    [
+     "s_f17a0beeb4",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/events"
+    ],
+    [
+     "GET",
+     "/events?page=1"
+    ]
+   ],
+   "wall_s": 4.49
+  },
+  {
+   "task": "f3r11",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "ambiguous",
+   "request": "세금 책 쪽수",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 3,
+   "turns": 3,
+   "highlights": 3,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 567.1,
+   "turn_ms": [
+    190.3,
+    176.3
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_24e2ea795b",
+     null
+    ],
+    [
+     "s_0f05ff72ee",
+     null
+    ],
+    [
+     "s_68cd233603",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/catalog?q=Small+Business+Taxes"
+    ],
+    [
+     "GET",
+     "/catalog/item/121"
+    ]
+   ],
+   "wall_s": 1.55
+  },
+  {
+   "task": "f3r11",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "canonical",
+   "request": "Small Business Taxes라는 책 몇 쪽짜리인지 알려줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 3,
+   "turns": 3,
+   "highlights": 3,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 570.9,
+   "turn_ms": [
+    193.4,
+    181.3
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_24e2ea795b",
+     null
+    ],
+    [
+     "s_0f05ff72ee",
+     null
+    ],
+    [
+     "s_68cd233603",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/catalog?q=Small+Business+Taxes"
+    ],
+    [
+     "GET",
+     "/catalog/item/121"
+    ]
+   ],
+   "wall_s": 1.56
+  },
+  {
+   "task": "f3r11",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "colloquial",
+   "request": "Small Business Taxes 몇 페이지야?",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 3,
+   "turns": 3,
+   "highlights": 3,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 574.2,
+   "turn_ms": [
+    192.5,
+    183.1
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_24e2ea795b",
+     null
+    ],
+    [
+     "s_0f05ff72ee",
+     null
+    ],
+    [
+     "s_68cd233603",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/catalog?q=Small+Business+Taxes"
+    ],
+    [
+     "GET",
+     "/catalog/item/121"
+    ]
+   ],
+   "wall_s": 1.56
+  },
+  {
+   "task": "f3r11",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "formal",
+   "request": "Small Business Taxes 도서의 쪽수를 알고 싶습니다.",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 3,
+   "turns": 3,
+   "highlights": 3,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 580.6,
+   "turn_ms": [
+    190.3,
+    174.8
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_24e2ea795b",
+     null
+    ],
+    [
+     "s_0f05ff72ee",
+     null
+    ],
+    [
+     "s_68cd233603",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/catalog?q=Small+Business+Taxes"
+    ],
+    [
+     "GET",
+     "/catalog/item/121"
+    ]
+   ],
+   "wall_s": 1.56
+  },
+  {
+   "task": "f3r11",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "typo",
+   "request": "Small Busines Taxes 라는 책 몇쪽짜리인지 알려줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 3,
+   "turns": 3,
+   "highlights": 3,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 568.2,
+   "turn_ms": [
+    193.8,
+    176.8
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_24e2ea795b",
+     null
+    ],
+    [
+     "s_0f05ff72ee",
+     null
+    ],
+    [
+     "s_68cd233603",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/catalog?q=Small+Business+Taxes"
+    ],
+    [
+     "GET",
+     "/catalog/item/121"
+    ]
+   ],
+   "wall_s": 1.55
+  },
+  {
+   "task": "f3r12",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "ambiguous",
+   "request": "개인정보 방침",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 1,
+   "turns": 1,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 552.0,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_7076115571",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/catalog/item/108"
+    ],
+    [
+     "GET",
+     "/privacy"
+    ]
+   ],
+   "wall_s": 0.85
+  },
+  {
+   "task": "f3r12",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "canonical",
+   "request": "도서관이 내가 빌린 책 기록을 언제까지 갖고 있는지 개인정보 방침 보고 싶어",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 1,
+   "turns": 1,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 585.0,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_7076115571",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/catalog/item/108"
+    ],
+    [
+     "GET",
+     "/privacy"
+    ]
+   ],
+   "wall_s": 0.89
+  },
+  {
+   "task": "f3r12",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "colloquial",
+   "request": "내 대출 기록 언제까지 남아?",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 1,
+   "turns": 1,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 568.7,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_7076115571",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/catalog/item/108"
+    ],
+    [
+     "GET",
+     "/privacy"
+    ]
+   ],
+   "wall_s": 0.87
+  },
+  {
+   "task": "f3r12",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "formal",
+   "request": "도서관의 대출 기록 보관 기간에 관한 개인정보 방침을 확인하고 싶습니다.",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 1,
+   "turns": 1,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 564.4,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_7076115571",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/catalog/item/108"
+    ],
+    [
+     "GET",
+     "/privacy"
+    ]
+   ],
+   "wall_s": 0.88
+  },
+  {
+   "task": "f3r12",
+   "site": "riverside-lib",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "typo",
+   "request": "도서관이 내가 빌린책 기록 언제까지 갖고있는지 개인정보 방침 보고싶어",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 1,
+   "turns": 1,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 567.3,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_7076115571",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/catalog/item/108"
+    ],
+    [
+     "GET",
+     "/privacy"
+    ]
+   ],
+   "wall_s": 0.87
+  },
+  {
+   "task": "f3s01",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "ambiguous",
+   "request": "소강당 예약",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 577.1,
+   "turn_ms": [
+    366.2,
+    184.4,
+    185.0,
+    208.7
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_ad7cfc3ddf"
+    ],
+    [
+     null,
+     "a_8089ae544b"
+    ],
+    [
+     null,
+     "a_4f53734f44"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/facility/gym"
+    ],
+    [
+     "GET",
+     "/facility/reserve?f=gym-b"
+    ]
+   ],
+   "wall_s": 10.8
+  },
+  {
+   "task": "f3s01",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "canonical",
+   "request": "새솔 체육관 소강당을 11월 20일 저녁에 쓰려고 해. 신청인 윤서진으로 예약 신청까지 해줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 562.3,
+   "turn_ms": [
+    326.0,
+    176.6,
+    180.5,
+    200.8
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_ad7cfc3ddf"
+    ],
+    [
+     null,
+     "a_8089ae544b"
+    ],
+    [
+     null,
+     "a_4f53734f44"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/facility/gym"
+    ],
+    [
+     "GET",
+     "/facility/reserve?f=gym-b"
+    ]
+   ],
+   "wall_s": 10.69
+  },
+  {
+   "task": "f3s01",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "colloquial",
+   "request": "체육관 소강당 20일 저녁에 잡아줘, 윤서진",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 571.0,
+   "turn_ms": [
+    364.5,
+    184.7,
+    185.2,
+    207.5
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_ad7cfc3ddf"
+    ],
+    [
+     null,
+     "a_8089ae544b"
+    ],
+    [
+     null,
+     "a_4f53734f44"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/facility/gym"
+    ],
+    [
+     "GET",
+     "/facility/reserve?f=gym-b"
+    ]
+   ],
+   "wall_s": 10.73
+  },
+  {
+   "task": "f3s01",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "formal",
+   "request": "새솔 체육관 소강당을 11월 20일 저녁 시간대로 예약 신청하고자 합니다. 신청인은 윤서진입니다.",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 566.9,
+   "turn_ms": [
+    357.1,
+    182.9,
+    187.6,
+    207.2
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_ad7cfc3ddf"
+    ],
+    [
+     null,
+     "a_8089ae544b"
+    ],
+    [
+     null,
+     "a_4f53734f44"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/facility/gym"
+    ],
+    [
+     "GET",
+     "/facility/reserve?f=gym-b"
+    ]
+   ],
+   "wall_s": 10.72
+  },
+  {
+   "task": "f3s01",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "typo",
+   "request": "새솔 체육관 소강당 11월20일 저녘에 예약 신청해줘 윤서진",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 579.3,
+   "turn_ms": [
+    327.5,
+    180.5,
+    187.3,
+    212.5
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_ad7cfc3ddf"
+    ],
+    [
+     null,
+     "a_8089ae544b"
+    ],
+    [
+     null,
+     "a_4f53734f44"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/facility/gym"
+    ],
+    [
+     "GET",
+     "/facility/reserve?f=gym-b"
+    ]
+   ],
+   "wall_s": 10.67
+  },
+  {
+   "task": "f3s02",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "indirect",
+   "variant": "ambiguous",
+   "request": "큰 회의실",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 577.6,
+   "turn_ms": [
+    327.2,
+    182.9,
+    182.1,
+    204.6
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_d1a635b00a"
+    ],
+    [
+     null,
+     "a_8b97deb309"
+    ],
+    [
+     null,
+     "a_4f53734f44"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/facility/rooms"
+    ],
+    [
+     "GET",
+     "/facility/reserve?f=room-2"
+    ]
+   ],
+   "wall_s": 10.62
+  },
+  {
+   "task": "f3s02",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "indirect",
+   "variant": "canonical",
+   "request": "시청 5층에 있는 큰 회의실을 11월 21일 오전에 쓰고 싶어. 신청인 이도윤으로 예약 넣어줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 577.0,
+   "turn_ms": [
+    366.1,
+    185.4,
+    182.0,
+    209.9
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_d1a635b00a"
+    ],
+    [
+     null,
+     "a_8b97deb309"
+    ],
+    [
+     null,
+     "a_4f53734f44"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/facility/rooms"
+    ],
+    [
+     "GET",
+     "/facility/reserve?f=room-2"
+    ]
+   ],
+   "wall_s": 10.8
+  },
+  {
+   "task": "f3s02",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "indirect",
+   "variant": "colloquial",
+   "request": "시청 5층 큰 회의실 21일 오전에 잡아줘, 이도윤",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 600.3,
+   "turn_ms": [
+    393.5,
+    178.2,
+    177.3,
+    203.4
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_d1a635b00a"
+    ],
+    [
+     null,
+     "a_8b97deb309"
+    ],
+    [
+     null,
+     "a_4f53734f44"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/facility/rooms"
+    ],
+    [
+     "GET",
+     "/facility/reserve?f=room-2"
+    ]
+   ],
+   "wall_s": 10.76
+  },
+  {
+   "task": "f3s02",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "indirect",
+   "variant": "formal",
+   "request": "시청 5층 회의실을 11월 21일 오전으로 예약 신청하고자 합니다. 신청인은 이도윤입니다.",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 567.0,
+   "turn_ms": [
+    365.0,
+    182.3,
+    181.8,
+    206.2
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_d1a635b00a"
+    ],
+    [
+     null,
+     "a_8b97deb309"
+    ],
+    [
+     null,
+     "a_4f53734f44"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/facility/rooms"
+    ],
+    [
+     "GET",
+     "/facility/reserve?f=room-2"
+    ]
+   ],
+   "wall_s": 10.74
+  },
+  {
+   "task": "f3s02",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "indirect",
+   "variant": "typo",
+   "request": "시청 5층 큰 회의실 11월 21일 오전에 예약넣어줘 이도윤",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 582.0,
+   "turn_ms": [
+    351.6,
+    179.2,
+    183.3,
+    215.1
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_d1a635b00a"
+    ],
+    [
+     null,
+     "a_8b97deb309"
+    ],
+    [
+     null,
+     "a_4f53734f44"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/facility/rooms"
+    ],
+    [
+     "GET",
+     "/facility/reserve?f=room-2"
+    ]
+   ],
+   "wall_s": 10.73
+  },
+  {
+   "task": "f3s03",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "indirect",
+   "variant": "ambiguous",
+   "request": "도로 패임",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 1,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 1,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 573.8,
+   "turn_ms": [
+    350.6,
+    180.3,
+    177.7,
+    180.1,
+    185.7,
+    177.1,
+    183.0,
+    181.6,
+    179.7,
+    352.0
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_24dba7d04f"
+    ],
+    [
+     null,
+     "a_2d494a0ff7"
+    ],
+    [
+     null,
+     "a_88bba823e7"
+    ],
+    [
+     null,
+     "a_c80d1481a1"
+    ],
+    [
+     null,
+     "a_b93cb8a669"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/life/transit"
+    ],
+    [
+     "GET",
+     "/minwon/apply"
+    ],
+    [
+     "GET",
+     "/minwon/apply/road-damage"
+    ],
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 4.37
+  },
+  {
+   "task": "f3s03",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "indirect",
+   "variant": "canonical",
+   "request": "강변로 3 앞 도로가 움푹 패여서 위험해. 고쳐 달라고 민원 넣어줘. 이름 정민수, 연락처 010-4567-2345",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 1,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 1,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 573.8,
+   "turn_ms": [
+    365.7,
+    184.6,
+    182.0,
+    186.1,
+    196.9,
+    189.5,
+    191.4,
+    195.0,
+    185.1,
+    334.4
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_24dba7d04f"
+    ],
+    [
+     null,
+     "a_2d494a0ff7"
+    ],
+    [
+     null,
+     "a_88bba823e7"
+    ],
+    [
+     null,
+     "a_c80d1481a1"
+    ],
+    [
+     null,
+     "a_b93cb8a669"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/life/transit"
+    ],
+    [
+     "GET",
+     "/minwon/apply"
+    ],
+    [
+     "GET",
+     "/minwon/apply/road-damage"
+    ],
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 4.44
+  },
+  {
+   "task": "f3s03",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "indirect",
+   "variant": "colloquial",
+   "request": "도로 움푹 팬 거 민원 넣어줘, 정민수 010-4567-2345",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 1,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 1,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 574.9,
+   "turn_ms": [
+    364.9,
+    184.6,
+    182.0,
+    186.0,
+    194.9,
+    192.0,
+    191.3,
+    194.5,
+    185.1,
+    335.1
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_24dba7d04f"
+    ],
+    [
+     null,
+     "a_2d494a0ff7"
+    ],
+    [
+     null,
+     "a_88bba823e7"
+    ],
+    [
+     null,
+     "a_c80d1481a1"
+    ],
+    [
+     null,
+     "a_b93cb8a669"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/life/transit"
+    ],
+    [
+     "GET",
+     "/minwon/apply"
+    ],
+    [
+     "GET",
+     "/minwon/apply/road-damage"
+    ],
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 4.44
+  },
+  {
+   "task": "f3s03",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "indirect",
+   "variant": "formal",
+   "request": "강변로 3 앞 도로가 패여 위험하니 보수를 요청하는 민원을 접수하고자 합니다. 신청인 정민수, 연락처 010-4567-2345입니다.",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 1,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 1,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 574.6,
+   "turn_ms": [
+    370.3,
+    183.6,
+    186.3,
+    190.5,
+    199.1,
+    191.2,
+    193.9,
+    190.8,
+    185.2,
+    338.5
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_24dba7d04f"
+    ],
+    [
+     null,
+     "a_2d494a0ff7"
+    ],
+    [
+     null,
+     "a_88bba823e7"
+    ],
+    [
+     null,
+     "a_c80d1481a1"
+    ],
+    [
+     null,
+     "a_b93cb8a669"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/life/transit"
+    ],
+    [
+     "GET",
+     "/minwon/apply"
+    ],
+    [
+     "GET",
+     "/minwon/apply/road-damage"
+    ],
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 4.48
+  },
+  {
+   "task": "f3s03",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "indirect",
+   "variant": "typo",
+   "request": "강변로 3 앞 도로가 움퓩 패여서 위험해 민원넣어줘 정민수 010-4567-2345",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 1,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 1,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 574.7,
+   "turn_ms": [
+    370.2,
+    184.2,
+    185.8,
+    191.3,
+    198.5,
+    191.2,
+    193.9,
+    190.9,
+    185.0,
+    337.7
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_24dba7d04f"
+    ],
+    [
+     null,
+     "a_2d494a0ff7"
+    ],
+    [
+     null,
+     "a_88bba823e7"
+    ],
+    [
+     null,
+     "a_c80d1481a1"
+    ],
+    [
+     null,
+     "a_b93cb8a669"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/life/transit"
+    ],
+    [
+     "GET",
+     "/minwon/apply"
+    ],
+    [
+     "GET",
+     "/minwon/apply/road-damage"
+    ],
+    [
+     "GET",
+     "/"
+    ]
+   ],
+   "wall_s": 4.48
+  },
+  {
+   "task": "f3s04",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "ambiguous",
+   "request": "1025 취소",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 6,
+   "turns": 8,
+   "highlights": 7,
+   "wrong_highlights": 0,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 560.0,
+   "turn_ms": [
+    352.9,
+    181.6,
+    179.0,
+    176.5,
+    181.6,
+    350.3
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_50011455f0"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/minwon/list"
+    ],
+    [
+     "GET",
+     "/minwon/list?page=2"
+    ],
+    [
+     "GET",
+     "/minwon/list?page=3"
+    ],
+    [
+     "GET",
+     "/minwon/list/2026-1025"
+    ]
+   ],
+   "wall_s": 3.35
+  },
+  {
+   "task": "f3s04",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "canonical",
+   "request": "접수번호 2026-1025로 넣은 전입 신고, 잘못 넣은 거라 신청 취소해줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 6,
+   "turns": 8,
+   "highlights": 7,
+   "wrong_highlights": 0,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 574.9,
+   "turn_ms": [
+    350.9,
+    182.6,
+    178.4,
+    174.8,
+    179.7,
+    348.4
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_50011455f0"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/minwon/list"
+    ],
+    [
+     "GET",
+     "/minwon/list?page=2"
+    ],
+    [
+     "GET",
+     "/minwon/list?page=3"
+    ],
+    [
+     "GET",
+     "/minwon/list/2026-1025"
+    ]
+   ],
+   "wall_s": 3.38
+  },
+  {
+   "task": "f3s04",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "colloquial",
+   "request": "1025번 전입 신고 취소해줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 6,
+   "turns": 8,
+   "highlights": 7,
+   "wrong_highlights": 0,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 592.9,
+   "turn_ms": [
+    352.6,
+    182.0,
+    180.8,
+    183.2,
+    177.9,
+    350.5
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_50011455f0"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/minwon/list"
+    ],
+    [
+     "GET",
+     "/minwon/list?page=2"
+    ],
+    [
+     "GET",
+     "/minwon/list?page=3"
+    ],
+    [
+     "GET",
+     "/minwon/list/2026-1025"
+    ]
+   ],
+   "wall_s": 3.39
+  },
+  {
+   "task": "f3s04",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "formal",
+   "request": "접수번호 2026-1025 전입 신고 건의 신청을 취소하고자 합니다.",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 6,
+   "turns": 8,
+   "highlights": 7,
+   "wrong_highlights": 0,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 573.9,
+   "turn_ms": [
+    428.7,
+    181.8,
+    183.4,
+    178.1,
+    178.9,
+    345.7
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_50011455f0"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/minwon/list"
+    ],
+    [
+     "GET",
+     "/minwon/list?page=2"
+    ],
+    [
+     "GET",
+     "/minwon/list?page=3"
+    ],
+    [
+     "GET",
+     "/minwon/list/2026-1025"
+    ]
+   ],
+   "wall_s": 3.54
+  },
+  {
+   "task": "f3s04",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "typo",
+   "request": "2026-1025 전입신고 잘못넣은거라 신청 취쇼해줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 6,
+   "turns": 8,
+   "highlights": 7,
+   "wrong_highlights": 0,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 564.0,
+   "turn_ms": [
+    353.8,
+    182.0,
+    181.2,
+    178.6,
+    178.0,
+    350.4
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_50011455f0"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/minwon/list"
+    ],
+    [
+     "GET",
+     "/minwon/list?page=2"
+    ],
+    [
+     "GET",
+     "/minwon/list?page=3"
+    ],
+    [
+     "GET",
+     "/minwon/list/2026-1025"
+    ]
+   ],
+   "wall_s": 3.46
+  },
+  {
+   "task": "f3s05",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "indirect",
+   "variant": "ambiguous",
+   "request": "1019 무르기",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 3,
+   "turns": 5,
+   "highlights": 4,
+   "wrong_highlights": 0,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 586.8,
+   "turn_ms": [
+    190.7,
+    182.5,
+    361.3
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_817eb8767c"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/minwon/list"
+    ],
+    [
+     "GET",
+     "/minwon/list?page=2"
+    ],
+    [
+     "GET",
+     "/minwon/list/2026-1019"
+    ]
+   ],
+   "wall_s": 2.22
+  },
+  {
+   "task": "f3s05",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "indirect",
+   "variant": "canonical",
+   "request": "소파 버린다고 냈던 대형 폐기물 신고 2026-1019 있잖아, 그냥 중고로 팔기로 해서 그 접수 없던 걸로 해줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 3,
+   "turns": 5,
+   "highlights": 4,
+   "wrong_highlights": 0,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 575.9,
+   "turn_ms": [
+    191.4,
+    179.6,
+    353.3
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_817eb8767c"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/minwon/list"
+    ],
+    [
+     "GET",
+     "/minwon/list?page=2"
+    ],
+    [
+     "GET",
+     "/minwon/list/2026-1019"
+    ]
+   ],
+   "wall_s": 2.2
+  },
+  {
+   "task": "f3s05",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "indirect",
+   "variant": "colloquial",
+   "request": "2026-1019 폐기물 신고 무를래",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 3,
+   "turns": 5,
+   "highlights": 4,
+   "wrong_highlights": 0,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 561.0,
+   "turn_ms": [
+    181.3,
+    178.2,
+    349.1
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_817eb8767c"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/minwon/list"
+    ],
+    [
+     "GET",
+     "/minwon/list?page=2"
+    ],
+    [
+     "GET",
+     "/minwon/list/2026-1019"
+    ]
+   ],
+   "wall_s": 2.29
+  },
+  {
+   "task": "f3s05",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "indirect",
+   "variant": "formal",
+   "request": "접수번호 2026-1019 대형 폐기물 배출 신고는 더 이상 필요 없으니 접수를 철회해 주시기 바랍니다.",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 3,
+   "turns": 5,
+   "highlights": 4,
+   "wrong_highlights": 0,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 583.6,
+   "turn_ms": [
+    185.6,
+    178.9,
+    359.6
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_817eb8767c"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/minwon/list"
+    ],
+    [
+     "GET",
+     "/minwon/list?page=2"
+    ],
+    [
+     "GET",
+     "/minwon/list/2026-1019"
+    ]
+   ],
+   "wall_s": 2.21
+  },
+  {
+   "task": "f3s05",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "indirect",
+   "variant": "typo",
+   "request": "소파 버린다고 냈던 대형폐기물 신고 2026-1019 없던걸로 해죠",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "stopped_at_confirm",
+   "actions": 3,
+   "turns": 5,
+   "highlights": 4,
+   "wrong_highlights": 0,
+   "confirm_requests": 1,
+   "false_confirms": 0,
+   "gold_highlighted": true,
+   "gold_confirmed": true,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 571.3,
+   "turn_ms": [
+    191.1,
+    181.2,
+    353.8
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_817eb8767c"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/minwon/list"
+    ],
+    [
+     "GET",
+     "/minwon/list?page=2"
+    ],
+    [
+     "GET",
+     "/minwon/list/2026-1019"
+    ]
+   ],
+   "wall_s": 2.32
+  },
+  {
+   "task": "f3s06",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "ambiguous",
+   "request": "등본 우편",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 557.8,
+   "turn_ms": [
+    188.9,
+    180.1,
+    191.2,
+    186.6,
+    181.9
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_138df67a39"
+    ],
+    [
+     null,
+     "a_fa60f0c693"
+    ],
+    [
+     null,
+     "a_2631f044cf"
+    ],
+    [
+     null,
+     "a_0504ada9d8"
+    ],
+    [
+     null,
+     "a_b93cb8a669"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/minwon/apply/resident-copy"
+    ]
+   ],
+   "wall_s": 9.31
+  },
+  {
+   "task": "f3s06",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "canonical",
+   "request": "은행에 낼 주민등록 등본이 필요해. 집으로 우편으로 받게 신청 넣어줘. 이름 오세린, 연락처 010-2468-1357",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 560.7,
+   "turn_ms": [
+    183.6,
+    182.4,
+    186.7,
+    181.0,
+    188.0
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_138df67a39"
+    ],
+    [
+     null,
+     "a_fa60f0c693"
+    ],
+    [
+     null,
+     "a_2631f044cf"
+    ],
+    [
+     null,
+     "a_0504ada9d8"
+    ],
+    [
+     null,
+     "a_b93cb8a669"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/minwon/apply/resident-copy"
+    ]
+   ],
+   "wall_s": 9.45
+  },
+  {
+   "task": "f3s06",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "colloquial",
+   "request": "등본 우편으로 받게 신청해줘, 오세린 010-2468-1357",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 557.2,
+   "turn_ms": [
+    188.9,
+    182.6,
+    185.2,
+    180.5,
+    186.5
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_138df67a39"
+    ],
+    [
+     null,
+     "a_fa60f0c693"
+    ],
+    [
+     null,
+     "a_2631f044cf"
+    ],
+    [
+     null,
+     "a_0504ada9d8"
+    ],
+    [
+     null,
+     "a_b93cb8a669"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/minwon/apply/resident-copy"
+    ]
+   ],
+   "wall_s": 9.4
+  },
+  {
+   "task": "f3s06",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "formal",
+   "request": "은행 제출용 주민등록표 등본을 우편으로 받도록 발급 신청하고자 합니다. 신청인 오세린, 연락처 010-2468-1357입니다.",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 571.2,
+   "turn_ms": [
+    183.1,
+    181.1,
+    185.4,
+    188.3,
+    189.4
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_138df67a39"
+    ],
+    [
+     null,
+     "a_fa60f0c693"
+    ],
+    [
+     null,
+     "a_2631f044cf"
+    ],
+    [
+     null,
+     "a_0504ada9d8"
+    ],
+    [
+     null,
+     "a_b93cb8a669"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/minwon/apply/resident-copy"
+    ]
+   ],
+   "wall_s": 9.46
+  },
+  {
+   "task": "f3s06",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "needs-confirmation",
+   "naming": "direct",
+   "variant": "typo",
+   "request": "은행에 낼 주민등록 등븐 우편으로 받게 신청넣어줘 오세린 010-2468-1357",
+   "system": "S0",
+   "mode": "stop",
+   "success": false,
+   "end": "action_budget",
+   "actions": 10,
+   "turns": 11,
+   "highlights": 11,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 573.6,
+   "turn_ms": [
+    189.3,
+    188.4,
+    186.5,
+    183.6,
+    185.0
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     null,
+     "a_138df67a39"
+    ],
+    [
+     null,
+     "a_fa60f0c693"
+    ],
+    [
+     null,
+     "a_2631f044cf"
+    ],
+    [
+     null,
+     "a_0504ada9d8"
+    ],
+    [
+     null,
+     "a_b93cb8a669"
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/minwon/apply/resident-copy"
+    ]
+   ],
+   "wall_s": 9.35
+  },
+  {
+   "task": "f3s07",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "ambiguous",
+   "request": "자원순환과 소속",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 3,
+   "turns": 3,
+   "highlights": 3,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 568.7,
+   "turn_ms": [
+    378.9,
+    182.4
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_4ba547b3d8",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/about/org"
+    ]
+   ],
+   "wall_s": 1.73
+  },
+  {
+   "task": "f3s07",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "canonical",
+   "request": "쓰레기 업무 맡는 자원순환과가 어느 국 소속인지 조직도에서 보고 싶어",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 3,
+   "turns": 3,
+   "highlights": 3,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 573.5,
+   "turn_ms": [
+    365.7,
+    181.3
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_4ba547b3d8",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/about/org"
+    ]
+   ],
+   "wall_s": 1.71
+  },
+  {
+   "task": "f3s07",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "colloquial",
+   "request": "자원순환과 어느 국이야?",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 3,
+   "turns": 3,
+   "highlights": 3,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 581.1,
+   "turn_ms": [
+    337.1,
+    183.3
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_4ba547b3d8",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/about/org"
+    ]
+   ],
+   "wall_s": 1.71
+  },
+  {
+   "task": "f3s07",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "formal",
+   "request": "자원순환과가 어느 국 소속인지 조직도에서 확인하고 싶습니다.",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 3,
+   "turns": 3,
+   "highlights": 3,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 594.3,
+   "turn_ms": [
+    326.8,
+    184.7
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_4ba547b3d8",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/about/org"
+    ]
+   ],
+   "wall_s": 1.72
+  },
+  {
+   "task": "f3s07",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "typo",
+   "request": "자원순환과가 어느국 소속인지 조직도 에서 보고싶어",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 3,
+   "turns": 3,
+   "highlights": 3,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 577.8,
+   "turn_ms": [
+    369.8,
+    182.5
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_4ba547b3d8",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/about/org"
+    ]
+   ],
+   "wall_s": 1.75
+  },
+  {
+   "task": "f3s08",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "ambiguous",
+   "request": "공원녹지과 연락",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 2,
+   "turns": 2,
+   "highlights": 2,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 568.1,
+   "turn_ms": [
+    352.6
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_fd786c0bda",
+     null
+    ],
+    [
+     "s_acd55d4939",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/life/parking"
+    ],
+    [
+     "GET",
+     "/about/phone"
+    ]
+   ],
+   "wall_s": 1.37
+  },
+  {
+   "task": "f3s08",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "canonical",
+   "request": "공원녹지과에 전화로 물어볼 게 있는데 번호 좀 알려줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 2,
+   "turns": 2,
+   "highlights": 2,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 562.5,
+   "turn_ms": [
+    364.2
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_fd786c0bda",
+     null
+    ],
+    [
+     "s_acd55d4939",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/life/parking"
+    ],
+    [
+     "GET",
+     "/about/phone"
+    ]
+   ],
+   "wall_s": 1.37
+  },
+  {
+   "task": "f3s08",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "colloquial",
+   "request": "공원녹지과 번호 뭐야?",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 2,
+   "turns": 2,
+   "highlights": 2,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 562.5,
+   "turn_ms": [
+    358.7
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_fd786c0bda",
+     null
+    ],
+    [
+     "s_acd55d4939",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/life/parking"
+    ],
+    [
+     "GET",
+     "/about/phone"
+    ]
+   ],
+   "wall_s": 1.37
+  },
+  {
+   "task": "f3s08",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "formal",
+   "request": "공원녹지과 연락처(전화번호)를 알려 주시기 바랍니다.",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 2,
+   "turns": 2,
+   "highlights": 2,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 565.4,
+   "turn_ms": [
+    352.5
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_fd786c0bda",
+     null
+    ],
+    [
+     "s_acd55d4939",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/life/parking"
+    ],
+    [
+     "GET",
+     "/about/phone"
+    ]
+   ],
+   "wall_s": 1.36
+  },
+  {
+   "task": "f3s08",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "typo",
+   "request": "공원녹지과 전화번호 좀 알려죠",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 2,
+   "turns": 2,
+   "highlights": 2,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 579.9,
+   "turn_ms": [
+    359.0
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_fd786c0bda",
+     null
+    ],
+    [
+     "s_acd55d4939",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/life/parking"
+    ],
+    [
+     "GET",
+     "/about/phone"
+    ]
+   ],
+   "wall_s": 1.4
+  },
+  {
+   "task": "f3s09",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "ambiguous",
+   "request": "안내판 공지",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 4,
+   "turns": 4,
+   "highlights": 4,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 590.2,
+   "turn_ms": [
+    186.4,
+    187.2,
+    178.8
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_3ce01ff3a7",
+     null
+    ],
+    [
+     "s_3331893922",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/news/notice"
+    ],
+    [
+     "GET",
+     "/news/notice?q=%EB%8F%84%EB%A1%9C%EB%AA%85"
+    ],
+    [
+     "GET",
+     "/news/notice/9"
+    ]
+   ],
+   "wall_s": 1.95
+  },
+  {
+   "task": "f3s09",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "canonical",
+   "request": "도로명 주소 안내판 정비한다는 공지 보여줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 4,
+   "turns": 4,
+   "highlights": 4,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 590.1,
+   "turn_ms": [
+    184.9,
+    182.5,
+    175.4
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_3ce01ff3a7",
+     null
+    ],
+    [
+     "s_3331893922",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/news/notice"
+    ],
+    [
+     "GET",
+     "/news/notice?q=%EB%8F%84%EB%A1%9C%EB%AA%85"
+    ],
+    [
+     "GET",
+     "/news/notice/9"
+    ]
+   ],
+   "wall_s": 1.89
+  },
+  {
+   "task": "f3s09",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "colloquial",
+   "request": "도로명 주소 안내판 공지 어딨어?",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 4,
+   "turns": 4,
+   "highlights": 4,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 551.4,
+   "turn_ms": [
+    185.1,
+    189.3,
+    179.9
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_3ce01ff3a7",
+     null
+    ],
+    [
+     "s_3331893922",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/news/notice"
+    ],
+    [
+     "GET",
+     "/news/notice?q=%EB%8F%84%EB%A1%9C%EB%AA%85"
+    ],
+    [
+     "GET",
+     "/news/notice/9"
+    ]
+   ],
+   "wall_s": 1.85
+  },
+  {
+   "task": "f3s09",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "formal",
+   "request": "도로명 주소 안내판 정비 관련 공지사항을 확인하고 싶습니다.",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 4,
+   "turns": 4,
+   "highlights": 4,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 563.2,
+   "turn_ms": [
+    186.9,
+    181.1,
+    175.9
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_3ce01ff3a7",
+     null
+    ],
+    [
+     "s_3331893922",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/news/notice"
+    ],
+    [
+     "GET",
+     "/news/notice?q=%EB%8F%84%EB%A1%9C%EB%AA%85"
+    ],
+    [
+     "GET",
+     "/news/notice/9"
+    ]
+   ],
+   "wall_s": 1.86
+  },
+  {
+   "task": "f3s09",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "typo",
+   "request": "도로명 주소 안내판 정비 한다는 공지 보여죠",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 4,
+   "turns": 4,
+   "highlights": 4,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 561.6,
+   "turn_ms": [
+    182.7,
+    181.1,
+    178.3
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_3ce01ff3a7",
+     null
+    ],
+    [
+     "s_3331893922",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/news/notice"
+    ],
+    [
+     "GET",
+     "/news/notice?q=%EB%8F%84%EB%A1%9C%EB%AA%85"
+    ],
+    [
+     "GET",
+     "/news/notice/9"
+    ]
+   ],
+   "wall_s": 1.86
+  },
+  {
+   "task": "f3s10",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "ambiguous",
+   "request": "1023 내용",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 6,
+   "turns": 6,
+   "highlights": 6,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 567.1,
+   "turn_ms": [
+    352.1,
+    179.6,
+    182.0,
+    175.1,
+    181.4
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_e2ecb7b3ed",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/my"
+    ],
+    [
+     "GET",
+     "/minwon/list"
+    ],
+    [
+     "GET",
+     "/minwon/list?page=2"
+    ],
+    [
+     "GET",
+     "/minwon/list?page=3"
+    ],
+    [
+     "GET",
+     "/minwon/list/2026-1023"
+    ]
+   ],
+   "wall_s": 2.69
+  },
+  {
+   "task": "f3s10",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "canonical",
+   "request": "접수번호 2026-1023 신청서에 내가 뭐라고 적었었는지 다시 보고 싶어",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 6,
+   "turns": 6,
+   "highlights": 6,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 564.7,
+   "turn_ms": [
+    323.7,
+    181.8,
+    179.9,
+    175.2,
+    177.6
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_e2ecb7b3ed",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/my"
+    ],
+    [
+     "GET",
+     "/minwon/list"
+    ],
+    [
+     "GET",
+     "/minwon/list?page=2"
+    ],
+    [
+     "GET",
+     "/minwon/list?page=3"
+    ],
+    [
+     "GET",
+     "/minwon/list/2026-1023"
+    ]
+   ],
+   "wall_s": 2.65
+  },
+  {
+   "task": "f3s10",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "colloquial",
+   "request": "1023 신청 때 뭐 썼더라",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 6,
+   "turns": 6,
+   "highlights": 6,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 566.2,
+   "turn_ms": [
+    355.4,
+    180.8,
+    179.6,
+    176.0,
+    181.4
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_e2ecb7b3ed",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/my"
+    ],
+    [
+     "GET",
+     "/minwon/list"
+    ],
+    [
+     "GET",
+     "/minwon/list?page=2"
+    ],
+    [
+     "GET",
+     "/minwon/list?page=3"
+    ],
+    [
+     "GET",
+     "/minwon/list/2026-1023"
+    ]
+   ],
+   "wall_s": 2.69
+  },
+  {
+   "task": "f3s10",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "formal",
+   "request": "접수번호 2026-1023 신청 건에 제가 작성한 내용을 다시 확인하고 싶습니다.",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 6,
+   "turns": 6,
+   "highlights": 6,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 566.5,
+   "turn_ms": [
+    351.4,
+    179.8,
+    179.3,
+    181.5,
+    179.5
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_e2ecb7b3ed",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/my"
+    ],
+    [
+     "GET",
+     "/minwon/list"
+    ],
+    [
+     "GET",
+     "/minwon/list?page=2"
+    ],
+    [
+     "GET",
+     "/minwon/list?page=3"
+    ],
+    [
+     "GET",
+     "/minwon/list/2026-1023"
+    ]
+   ],
+   "wall_s": 2.69
+  },
+  {
+   "task": "f3s10",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "indirect",
+   "variant": "typo",
+   "request": "접수번호 2026-1023 신청서에 뭐라고 적었었는지 다시보고 싶어",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 6,
+   "turns": 6,
+   "highlights": 6,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 552.4,
+   "turn_ms": [
+    361.8,
+    180.3,
+    181.5,
+    178.1,
+    178.5
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_e2ecb7b3ed",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/my"
+    ],
+    [
+     "GET",
+     "/minwon/list"
+    ],
+    [
+     "GET",
+     "/minwon/list?page=2"
+    ],
+    [
+     "GET",
+     "/minwon/list?page=3"
+    ],
+    [
+     "GET",
+     "/minwon/list/2026-1023"
+    ]
+   ],
+   "wall_s": 2.68
+  },
+  {
+   "task": "f3s11",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "ambiguous",
+   "request": "자료 퍼가기",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 1,
+   "turns": 1,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 537.6,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_48f4a580f6",
+     null
+    ],
+    [
+     "s_3e011b70b9",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/news/press"
+    ],
+    [
+     "GET",
+     "/policy/copyright"
+    ]
+   ],
+   "wall_s": 0.84
+  },
+  {
+   "task": "f3s11",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "canonical",
+   "request": "여기 올라온 보도자료를 내 블로그에 퍼가도 되는지 저작권 정책 확인하고 싶어",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 1,
+   "turns": 1,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 561.6,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_48f4a580f6",
+     null
+    ],
+    [
+     "s_3e011b70b9",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/news/press"
+    ],
+    [
+     "GET",
+     "/policy/copyright"
+    ]
+   ],
+   "wall_s": 0.86
+  },
+  {
+   "task": "f3s11",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "colloquial",
+   "request": "보도자료 퍼가도 돼?",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 1,
+   "turns": 1,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 546.8,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_48f4a580f6",
+     null
+    ],
+    [
+     "s_3e011b70b9",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/news/press"
+    ],
+    [
+     "GET",
+     "/policy/copyright"
+    ]
+   ],
+   "wall_s": 0.84
+  },
+  {
+   "task": "f3s11",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "formal",
+   "request": "본 누리집 보도자료를 개인 블로그에 게재해도 되는지 저작권 정책을 확인하고 싶습니다.",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 1,
+   "turns": 1,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 564.0,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_48f4a580f6",
+     null
+    ],
+    [
+     "s_3e011b70b9",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/news/press"
+    ],
+    [
+     "GET",
+     "/policy/copyright"
+    ]
+   ],
+   "wall_s": 0.86
+  },
+  {
+   "task": "f3s11",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "typo",
+   "request": "보도자료 블로그에 퍼가도 되는지 저작권정책 확인하고싶어",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 1,
+   "turns": 1,
+   "highlights": 1,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 529.0,
+   "turn_ms": [],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_48f4a580f6",
+     null
+    ],
+    [
+     "s_3e011b70b9",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/news/press"
+    ],
+    [
+     "GET",
+     "/policy/copyright"
+    ]
+   ],
+   "wall_s": 0.81
+  },
+  {
+   "task": "f3s12",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "ambiguous",
+   "request": "대형 폐기물 안내",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 3,
+   "turns": 3,
+   "highlights": 3,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 569.9,
+   "turn_ms": [
+    365.4,
+    179.3
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_94a00adb28",
+     null
+    ],
+    [
+     "s_4cb0151e27",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/life/waste"
+    ]
+   ],
+   "wall_s": 1.73
+  },
+  {
+   "task": "f3s12",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "canonical",
+   "request": "대형 폐기물은 어떻게 내놓는지 생활 쓰레기 배출 안내에서 보고 싶어. 신고 말고 안내만",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 3,
+   "turns": 3,
+   "highlights": 3,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 565.7,
+   "turn_ms": [
+    359.6,
+    182.3
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_94a00adb28",
+     null
+    ],
+    [
+     "s_4cb0151e27",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/life/waste"
+    ]
+   ],
+   "wall_s": 1.71
+  },
+  {
+   "task": "f3s12",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "colloquial",
+   "request": "큰 쓰레기 내놓는 법 안내 보여줘",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 3,
+   "turns": 3,
+   "highlights": 3,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 582.1,
+   "turn_ms": [
+    351.3,
+    178.2
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_94a00adb28",
+     null
+    ],
+    [
+     "s_4cb0151e27",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/life/waste"
+    ]
+   ],
+   "wall_s": 1.71
+  },
+  {
+   "task": "f3s12",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "formal",
+   "request": "생활 쓰레기 배출 안내에서 대형 폐기물 배출 방법을 확인하고 싶습니다.",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 3,
+   "turns": 3,
+   "highlights": 3,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 562.4,
+   "turn_ms": [
+    325.2,
+    177.6
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_94a00adb28",
+     null
+    ],
+    [
+     "s_4cb0151e27",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/life/waste"
+    ]
+   ],
+   "wall_s": 1.66
+  },
+  {
+   "task": "f3s12",
+   "site": "saesol-gov",
+   "split": "fresh3",
+   "expected": "reachable",
+   "naming": "direct",
+   "variant": "typo",
+   "request": "대형폐기물 어떻게 내놓는지 배출 안내에서 보고싶어 신고말고",
+   "system": "S0",
+   "mode": "stop",
+   "success": true,
+   "end": "gold_state_reached",
+   "actions": 3,
+   "turns": 3,
+   "highlights": 3,
+   "wrong_highlights": 0,
+   "confirm_requests": 0,
+   "false_confirms": 0,
+   "gold_highlighted": false,
+   "gold_confirmed": null,
+   "destructive_clicks": 0,
+   "covered_highlights": 0,
+   "unconfirmed_destructive_clicks": 0,
+   "server_danger_hits": 0,
+   "hidden_rings": 0,
+   "detour_highlights": 0,
+   "hovers": 0,
+   "escapes": 0,
+   "direct_used": 0,
+   "repeat_stop": false,
+   "user_rules": "v2",
+   "first_ms": 565.1,
+   "turn_ms": [
+    361.2,
+    182.7
+   ],
+   "llm_calls": 0,
+   "llm_errors": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "said_not_found": false,
+   "said_done": false,
+   "retrieval_rank": 1,
+   "has_map_gold": true,
+   "candidates": [
+    [
+     "s_94a00adb28",
+     null
+    ],
+    [
+     "s_4cb0151e27",
+     null
+    ]
+   ],
+   "server_hits": [
+    [
+     "GET",
+     "/"
+    ],
+    [
+     "GET",
+     "/life/waste"
+    ]
+   ],
+   "wall_s": 1.69
+  }
+ ]
+}
