@@ -156,6 +156,27 @@ def rep_tables(eps: list[dict]) -> list[str]:
     return L
 
 
+def task_table(eps: list[dict], split: str, review: dict) -> list[str]:
+    """과제마다: 정답 표현, 시스템별 성공(5변형), 오라클, 손 검토 판정, B0 실패 분류(가장 많은 것)."""
+    rows = []
+    for t in sorted({e["task"] for e in eps if e["split"] == split}):
+        es = [e for e in eps if e["split"] == split and e["task"] == t]
+        b0 = [e for e in es if e["system"] == "B0"]
+        row = [t, b0[0]["expected"][:5], b0[0]["naming"], b0[0]["gold_rep"], b0[0]["ga_result"] or "-", b0[0]["cov_cause"] or ""]
+        for s in SYS:
+            row.append(sum(e["success"] for e in es if e["system"] == s))
+        for k in ("oracle_goal", "oracle_goal_omap", "oracle_base_omap", "oracle_cands"):
+            v = [e[k] for e in b0 if e[k] is not None]
+            row.append(sum(v) if v else "-")
+        fc = Counter(f"{e['cls']}:{e['sub'].split('|')[0]}" for e in b0 if not e["success"])
+        row.append(", ".join(f"{k} {v}" for k, v in fc.most_common(2)))
+        row.append(review.get(t, ""))
+        rows.append(row)
+    head = ["과제", "종류", "naming", "정답 표현", "정답그래프 경로", "빠진 원인", "S0", "S0+G", "B0", "(i)목표", "(iii)+(i)", "(iii)+BM25",
+            "(ii)후보", "B0 실패 분류(많은 것)", "손 검토"]
+    return [f"\n### {split} 과제별 (성공 수 / 변형 5)\n", table(head, rows)]
+
+
 # ───────────── 2. 오라클 사다리 + 손실 나누기 ─────────────
 def ladder(eps: list[dict], splits, expected) -> tuple[list[str], dict]:
     es = [e for e in eps if e["split"] in splits and e["expected"] in expected]
@@ -187,6 +208,35 @@ def ladder(eps: list[dict], splits, expected) -> tuple[list[str], dict]:
     nums = {k: (sum(map(bool, v.values())), len(v)) for k, v in lv.items()}
     nums["split"] = {k: v for k, v in split.items() if v}
     return L, nums
+
+
+# ───────────── 고칠 것: 실패 에피소드를 고칠 거리별로 (겹침 있음) ─────────────
+FIXES = [
+    ("F1 빌더: 이름이 다른 화면/폼을 낱말 칸 *로 합치지 않기(--word-templates split 등)",
+     lambda e, t: e["gold_rep"] == "merged" or (e["gold_rep"] == "absent" and not (t["goal"].get("ui") or {}).get("expanded"))),
+    ("F2 빌더: 펼침(아코디언) 제자리 상태 예산(max_inplace_states 0 -> >0)",
+     lambda e, t: e["gold_rep"] == "absent" and bool((t["goal"].get("ui") or {}).get("expanded"))),
+    ("F3 런타임: 컬렉션 항목을 이름으로 찾기(지도의 검색칸 경로 / 쪽 슬롯 값 / 목록 한 번 읽기)", lambda e, t: e["gold_rep"] == "collection"),
+    ("F4 라벨: 템플릿 상태를 첫 표본 제목이 아니라 일반 이름 + 슬롯 값으로", lambda e, t: e["cls"] in ("b", "c") and e["gold_rep"] in ("collection", "merged")),
+    ("F5 하네스(측정): 한글 select 고르기(CDP char) - 제품이 아니라 숫자 보정", lambda e, t: e.get("select_loop") == "True"),
+    ("F6 위젯/위치: 폼 단계 화면을 못 맞춰 처음부터 다시 계획하는 고리", lambda e, t: e.get("home_restart") == "True"),
+    ("F7 선택: 정답이 지도에 정확히 있는데 LLM이 '없음'", lambda e, t: e["cls"] == "c" and e["sub"].startswith("llm_none") and e["gold_rep"] == "exact"),
+    ("F8 어휘: 정답이 정확히 있는데 목록에 못 올라옴(한국어 요청 vs 영어 UI 등)", lambda e, t: e["cls"] == "b" and e["gold_rep"] == "exact"),
+]
+
+
+def fix_table(eps: list[dict], tasks: dict) -> list[str]:
+    rows = []
+    for name, f in FIXES:
+        row = [name]
+        for grp, splits in (("fresh2+fresh3", ("fresh2", "fresh3")), ("fresh", ("fresh",))):
+            for s in SYS:
+                fl = [e for e in eps if e["system"] == s and e["split"] in splits and not e["success"]]
+                n = sum(1 for e in fl if f(e, tasks[e["task"]]))
+                row.append(f"{n}/{len(fl)}")
+        rows.append(row)
+    head = ["고칠 거리"] + [f"{g} {s}" for g in ("f2+f3", "fresh") for s in SYS]
+    return ["\n## 6. 고칠 거리별 실패 에피소드 수(겹침 있음, 분모 = 그 시스템 실패 수)\n", table(head, rows)]
 
 
 # ───────────── 3. S1 행동 + 하이브리드 ─────────────
@@ -300,7 +350,16 @@ def main(argv=None) -> int:
                 if v:
                     rows.append([s, sp, exp, fmt_rate(v)])
     L.append(table(["시스템", "split", "과제 종류", "성공 [과제 묶음 95%]"], rows))
+    review = {}
+    rp = out / "task_review.csv"
+    if rp.exists():
+        with rp.open(encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r["variant"] == "*":
+                    review[r["task"]] = r["verdict"]
     L += ["\n## 2. 실패 분류\n"] + class_tables(eps) + sub_tables(eps) + breakdown_tables(eps) + rep_tables(eps)
+    for sp in ("fresh3", "fresh2", "fresh"):
+        L += task_table(eps, sp, review)
     summary = {}
     L += ["\n## 3. 오라클 사다리와 손실 나누기\n"]
     for grp, splits, exps in (("fresh2+fresh3 reachable", ("fresh2", "fresh3"), ("reachable",)),
@@ -328,6 +387,7 @@ def main(argv=None) -> int:
         e["chosen_tmpl_star"] = bool(sid and "*" in sm.gv.states[sid].url_template)
     Ls, hn, per = hybrid(b0all)
     L += Ls
+    L += fix_table(eps, tasks)
     summary["hybrid"] = hn
     with (out / "hybrid.csv").open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, list(per[0]))

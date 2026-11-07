@@ -138,15 +138,19 @@ def observe(page) -> dict:
     return page.evaluate(OBSERVER_JS, {})
 
 
-def find_el(obs: dict, step: dict) -> dict | None:
-    """정답 경로 단계에 맞는 요소(보이는 것 먼저). 지금 화면으로 가는 링크(페이지 넘김의 현재 쪽 번호)는 뺀다."""
+def find_el(obs: dict, step: dict, goal_url: str | None = None) -> dict | None:
+    """정답 경로 단계에 맞는 요소(보이는 것 먼저). 지금 화면으로 가는 링크(페이지 넘김의 현재 쪽 번호)는 뺀다.
+    같은 이름 링크가 여럿이면(saesol '예약하기' 두 개) href가 정답 url에 맞는 것을 먼저(과제 정답 판정도 goal url로만 가름)."""
     if step.get("url") and not re.search(step["url"], T.path_of(obs["url"])):
         return None
     here = T.path_of(obs["url"])
     hits = [e for e in obs["elements"] if e.get("role") == step["role"] and re.search(step["name"], e.get("name") or "")
             and not (e.get("href") and T.path_of(e["href"]) == here) and "current" not in (e.get("states") or {})]
     vis = [e for e in hits if e["vis"].get("visible")]
-    return (vis or hits or [None])[0]
+    cand = vis or hits
+    if goal_url and len(cand) > 1:
+        cand = sorted(cand, key=lambda e: not (e.get("href") and re.search(goal_url, T.path_of(e["href"]))))
+    return (cand or [None])[0]
 
 
 def walk(aug: Aug, page, origin: str, task: dict, k: int = 0) -> dict:
@@ -163,7 +167,7 @@ def walk(aug: Aug, page, origin: str, task: dict, k: int = 0) -> dict:
     while i < len(route):
         step = route[i]
         obs = observe(page)
-        el = find_el(obs, step)
+        el = find_el(obs, step, task["goal"].get("url"))
         if el is None and i > 0 and route[i - 1].get("url") and retries < 4:
             # 페이지 넘김 단계('^([23]|다음)$', url 조건)를 한 번 더(정답 항목이 더 뒤 쪽에 있음): 앞 단계를 다시 한다
             retries += 1
@@ -209,7 +213,9 @@ def write_version(aug: Aug, site: str, out_root: Path, note: str) -> Path:
     vdir.mkdir(parents=True)
     if (gv.dir / "labels").exists():
         shutil.copytree(gv.dir / "labels", vdir / "labels")
-    states, actions = list(aug.states.values()), list(aug.actions.values())
+    # 새(정확) 상태를 앞에: where_am_i가 같은 판정·점수면 목록 앞 상태를 고르므로, 정답 화면 자체를 본 새 상태가 템플릿 상태를 이기게
+    states = [aug.states[s] for s in aug.states if s in aug.new_states] + [aug.states[s] for s in aug.states if s not in aug.new_states]
+    actions = list(aug.actions.values())
     M.write_jsonl(vdir / "states.jsonl", states)
     M.write_jsonl(vdir / "actions.jsonl", actions)
     man = gv.manifest.model_copy(update={"version_id": vid, "parent_id": gv.manifest.version_id,

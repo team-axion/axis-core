@@ -10,6 +10,8 @@
 3. 분류 규칙(classify) 경계 사례
 4. 재현(replay): LLM 안 쓰는 BM25(S0)는 서버 plan_for_query와 같은 목표를 고름 + 캐시 없는 LLM 설정은 '캐시 없음'으로 표시(서버 안 부름)
 5. 오라클 패치: goal 모드면 search_goals가 정답 키만 돌려주고, cands 모드면 그래프 목록 끝에 정답이 붙음
+6. 오라클 지도 보조: 정답 경로 요소 찾기(같은 이름 링크면 href가 정답 url인 것, 지금 쪽 링크는 뺌), 넣을 과제 고르기
+7. 표 보조: 과제 묶음 bootstrap 구간, S1 행동 태그, 하이브리드 규칙(R1/R3)
 """
 from __future__ import annotations
 
@@ -96,7 +98,9 @@ def test_classify():
     assert classify(_ep(pick_unmatched=True)) == ("d", "collection_item_not_listed")
     assert classify(_ep(end="action_budget")) == ("d", "budget")
     assert classify(_ep(end="stopped_at_confirm")) == ("d", "confirm_wrong_element")
-    return "11 사례"
+    assert classify(_ep(end="action_budget", select_loop=True)) == ("d", "harness_select_loop")
+    assert classify(_ep(end="action_budget", home_restart=True)) == ("d", "replan_restart_loop")
+    return "13 사례"
 
 
 def test_replay():
@@ -156,12 +160,59 @@ def test_oracle_patch():
     return f"goal 키 {keys}, cands 목록에 정답 포함"
 
 
+def test_oracle_map_helpers():
+    from axis.serve.store import load_site
+    from eval import ra_oracle_map as OM
+    from eval.env import MAP_DIRS
+
+    def el(role, name, href=None, vis=True, states=None):
+        return {"role": role, "name": name, "href": href, "vis": {"visible": vis}, "states": states or {}}
+    obs = {"url": "http://x/facility/gym", "elements": [el("link", "예약하기", "http://x/facility/reserve?f=gym-a"),
+                                                         el("link", "예약하기", "http://x/facility/reserve?f=gym-b")]}
+    got = OM.find_el(obs, {"role": "link", "name": "^예약하기$"}, r"^/facility/reserve\?f=gym-b$")
+    assert got["href"].endswith("gym-b"), got
+    assert OM.find_el(obs, {"role": "link", "name": "^예약하기$"})["href"].endswith("gym-a")
+    pages = {"url": "http://x/news/notice?page=2", "elements": [el("link", "2", "http://x/news/notice?page=2"),
+                                                                el("link", "3", "http://x/news/notice?page=3")]}
+    assert OM.find_el(pages, {"role": "link", "name": "^([2-4]|다음)$", "url": "^/news/notice"})["name"] == "3"
+    assert OM.find_el(pages, {"role": "link", "name": "^2$", "url": "^/minwon"}) is None      # url 조건 안 맞음
+    sm = load_site(MAP_DIRS["saesol-gov"])
+    ts = {t["id"]: t for t in _tasks("fresh3_saesol.jsonl")}
+    assert OM.needs_oracle(ts["f3s04"], sm.gv)          # 신청 상세는 지도에 없음
+    return "find_el 4사례, needs_oracle"
+
+
+def test_report_helpers():
+    from eval import ra_report as RR
+    vals = {("t1", v): 1 for v in "abcde"} | {("t2", v): 0 for v in "abcde"}
+    m, lo, hi = RR.cluster_ci(vals)
+    assert m == 0.5 and lo == 0.0 and hi == 1.0, (m, lo, hi)
+    steps = [{"role": "searchbox", "name": "Search books", "text": "x", "on_route": True},
+             {"role": "link", "name": "3", "text": None, "on_route": True},
+             {"role": "link", "name": "Learning Python", "text": None, "on_route": False}]
+    tags = RR.s1_behaviour(steps, {"pick": "^Learning Python$"})
+    assert tags == ["사이트 검색창", "쪽 넘김", "목록에서 항목 이름으로 고름", "헛걸음 후 회복"], tags
+    import json
+    real = {i: json.loads((ROOT / f"results/final-v1/S1-rep{i}/results.json").read_text(encoding="utf-8")) for i in (1, 2, 3)}
+    k = next(r for r in real[1]["rows"] if r["mode"] == "stop")
+    b0 = [{"task": k["task"], "variant": k["variant"], "expected": k["expected"], "end": "not_found", "n_hl": 0, "success": False,
+           "chosen_tmpl_star": False}]
+    L, nums, per = RR.hybrid(b0)
+    r1 = next(p for p in per if p["rule"] == "R1")
+    r3 = next(p for p in per if p["rule"] == "R3")
+    assert r1["deferred"] and r1["hybrid"] == k["success"], r1          # R1: '못 찾음'이면 S1 결과
+    assert not r3["deferred"] and r3["hybrid"] is False, r3             # R3: 템플릿 목표가 아니면 지도 답 그대로
+    return "cluster_ci, S1 태그, 하이브리드 R1/R3"
+
+
 def main() -> int:
     check("1 측정 버그 수정(gold_keys_by_task)", test_gold_keys_fix)
     check("2 locate_gold = 작성자 map_goal", test_locate_vs_author)
     check("3 분류 규칙", test_classify)
     check("4 재현", test_replay)
     check("5 오라클 패치", test_oracle_patch)
+    check("6 오라클 지도 보조", test_oracle_map_helpers)
+    check("7 표 보조", test_report_helpers)
     bad = [n for n, ok, _ in RESULTS if not ok]
     print(f"\n{len(RESULTS) - len(bad)}/{len(RESULTS)} 통과" + (f", 실패: {bad}" if bad else ""))
     return 1 if bad else 0

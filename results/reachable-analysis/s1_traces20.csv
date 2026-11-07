@@ -1,0 +1,21 @@
+episode,b0_failure,s1_did,s1_behaviour,map_could_borrow,how_without_becoming_S1
+fresh/fr07/canonical,c llm_none (collection: 책 상세 상태 하나에 'The Quiet River' 제목),카탈로그 검색칸에 'Python' 입력 > Go > 결과에서 Learning Python,사이트 검색창 + 항목 이름,예,지도에 이미 검색칸 행동(/catalog?q=*)과 결과 슬롯이 있음. 컬렉션 목표면 요청의 항목 이름을 검색어 슬롯에 넣는 경로를 계획(검색 -> 결과 슬롯에서 이름으로 고름)
+fresh/fr10/ambiguous,b not_in_shortlist (collection: /events?page=*),Events > See all events > 쪽 번호 3,쪽 넘김,예,쿼리 템플릿 슬롯(page=*)에 요청의 숫자를 넣기. 지도에 이미 /events?page=* 상태가 있음(값만 못 묶음)
+fresh/fr11/ambiguous,c llm_none (collection: /events?audience=*가 'Kids & teens'로 라벨됨),Events > See all events > Adults 링크,지금 목록의 링크 이름,예,쿼리 템플릿 상태의 라벨을 첫 표본(kids) 대신 '대상별 행사 목록'처럼 일반화 + 슬롯 값(Adults) 목록을 라벨에 붙이기
+fresh/fr13/ambiguous,b not_in_shortlist (collection: 행사 상세가 'Toddler Story Time'으로 라벨됨),Events > See all events > Author Talk: M. Hale,목록에서 항목 이름,부분,런타임에 목록 화면의 링크 이름을 한 번 읽어 요청과 맞추기(LLM 0-1회). 이건 S1의 한 단계를 빌리는 것이라 지도+확인 계층은 유지
+fresh/fr16/ambiguous,c llm_none (exact 정답인데 LLM이 '없음'),My account > Holds 탭,메뉴/링크만,아니오,지도 쪽 선택 보수성(짧은 요청 '내 예약'에 없음). 지도 표현 문제가 아니라 프롬프트/선택 문제
+fresh/fr17/formal,b not_in_shortlist (exact),My account > Fines 탭,메뉴/링크만,아니오,'미납 요금' -> 'Fines' 교차 언어 어휘. 라벨 동의어(LLM 라벨) 문제. 지도 쪽 고칠 거리
+fresh/fr19/ambiguous,c llm_none (exact),Accessibility 링크 하나,지금 화면 링크 하나,아니오,'휠체어' 한 낱말 요청에 LLM이 없음. 선택 보수성
+fresh/fr21/ambiguous,d collection_item_not_listed (정답 골랐는데 첫 화면 목록에 그 책이 없음),검색칸 '텃밭 책' > Go > Gardening for Small Spaces > Place hold > Confirm hold(확인),사이트 검색창 + 항목 이름,예,fr07과 같음: 컬렉션 슬롯 단계에서 목록에 없으면 검색 경로로 바꿔 계획
+fresh/fs04/ambiguous,b not_in_shortlist (merged: /minwon/apply/*가 '전입 신고'로 라벨됨),첫 화면 '대형 폐기물 신고' 링크,지금 화면 링크 하나,예,빌더가 이름이 다른 신청 화면을 낱말 칸 *로 합치지 않기(--word-templates split) 또는 들어오는 링크 이름을 그 화면 목표로
+fresh/fs05/canonical,a absent (3단계 폼의 제출 단계가 템플릿 병합에 묻힘),전입 신고 하기 > 이름/연락처 입력 > 다음 단계 x2 > 신청서 제출(확인),폼 입력,예,빌더: 폼 단계 상태를 신청 종류마다 가르기(지금은 /minwon/apply/* 하나). S1처럼 입력값을 만드는 것은 필요 없음(스크립트 사용자가 넣음)
+fresh/fs06/canonical,a absent (같은 원인),민원 > 민원 신청 > 도로 파손 신고 > 폼 3단계 > 신청서 제출(확인),폼 입력,예,fs05와 같음
+fresh/fs07/canonical,c llm_other (merged: 등본 신청이 '전입 신고' 라벨 상태 안),첫 화면 '등본 발급 신청' 링크,지금 화면 링크 하나,예,fs04와 같음(병합 해제 / 앵커 글자)
+fresh/fs12/ambiguous,a merged chosen (gym-a/gym-b가 /facility/*?f=* 하나),시설 예약 > 체육관 > 예약하기 > 예약 신청(확인),메뉴/링크만,예,같은 이름 링크('예약하기' 두 개)를 행동 수준에서 갈라 두기(nth/주변 글자). 지도가 이미 locator nth를 가짐
+fresh/fs14/canonical,c llm_other (merged: 회의실이 '체육관' 라벨 상태 안),시설 예약 > 회의실,메뉴/링크만,예,병합 해제
+fresh/fs15/canonical,c llm_none (merged: /life/*가 '공영 주차장'으로 라벨됨),생활 정보 > 버스·지하철,메뉴/링크만,예,병합 해제 / 앵커 글자
+fresh/fs16/canonical,b not_in_shortlist (merged: /about/*),시청 안내 > 찾아오시는 길,메뉴/링크만,부분,'지하철 몇 번 출구' -> '찾아오시는 길'은 화면 내용 지식. 지도 라벨에 화면 사실(facts) 요약을 넣으면 됨(labeler-v1 facts)
+fresh/fs18/ambiguous,c llm_other (collection: 공지 목록 쪽 템플릿),공지 더 보기 > 쪽 번호 3,쪽 넘김,예,fr10과 같음(쿼리 슬롯 값 묶기)
+fresh/fs19/ambiguous,c llm_none (collection: 공지 상세가 '11월 민원실 운영 시간 변경 안내'로 라벨됨),통합검색 > 검색 > 독감 예방 접종 일정,사이트 검색창 + 항목 이름,예,fr07과 같음(검색 경로)
+fresh/fs20/formal,c llm_other (collection),목록 > 공지 검색칸 '가로등' > 공지 검색 > 가로등 교체 공사,사이트 검색창 + 헛걸음 후 회복,예,fr07과 같음
+fresh/fs23/canonical,a absent (신청 상세가 지도에 없음: /minwon/* 병합으로 신청 내역 화면의 링크를 못 봄),2026-1002 링크 > 첨부 서류 탭,목록에서 항목 이름,예,빌더 병합 해제(신청 내역 화면을 따로 두면 상세 슬롯과 탭이 들어옴). 런타임 목록 읽기로도 됨

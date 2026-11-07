@@ -9,6 +9,11 @@
 - cands (ii) graph-fs(B0)와 같은데, LLM이 보는 그래프 목록에 정답 키가 없으면 목록 끝에 붙인다(태그 포함) -> 선택 단계만 남김.
              LLM 1회/요청(캐시: --llm-cache). 서버가 꺼져 있으면 실행 안 함(종료 코드 3).
 - base       지도만 바꾼 S0(BM25, LLM 0). --map-kind oracle과 같이 써서 '정답이 지도에 있으면' 검색까지 포함한 효과.
+- b0         B0(graph-fs) 그대로 다시(LLM 답은 --llm-cache의 실행 캐시. 서버가 꺼져 있어도 캐시에 있으면 됨, 없으면 llm_errors).
+--select-fix (진단, 하네스는 안 고침): 스크립트 사용자의 select 고르기를 CDP 'char' 키 이벤트로 바꾼다. eval/executor.act는
+             옵션 이름을 keyboard.type으로 치는데, 한글 글자는 키 이벤트가 아니라 글자 넣기로 들어가서 select 타자 선택이 안 된다
+             (saesol '저녁' -> 그대로 '오전', '11월 21일' -> 타자 순환으로 '11월 22일', 2026-11-08 재현). 위젯은 값이 바뀌어야 다음 단계로 가서
+             같은 선택 상자를 되풀이하다 행동 예산에 걸린다. 이 옵션은 그 몫을 재려고만 쓴다.
 --map-kind: llm = eval/scratch/maps/coverage/llm(B0 지도), oracle = eval/scratch/maps/oracle(eval.ra_oracle_map이 만든 사본).
 reachable + needs-confirmation 과제만, 변형 5개 전부, mode=stop. 출력: results.json(eval.run과 같은 모양) + traces/.
 """
@@ -60,6 +65,32 @@ def _cands(sm, keys) -> list[dict]:
     return out
 
 
+def select_fix() -> None:
+    """eval.executor.act의 select 분기만 바꾼다(CDP char 이벤트 = isTrusted change). 나머지 행동은 원래 act 그대로."""
+    from eval import executor as X
+    orig = X.act
+
+    def act(page, task, el, suggested=None):
+        if not (el.get("tag") == "select" or el.get("role") == "combobox"):
+            return orig(page, task, el, suggested)
+        did = {"role": el.get("role"), "name": el.get("name"), "url": page.url, "kind": "select"}
+        h = page.evaluate_handle("([x, y]) => { const e = document.elementFromPoint(x, y); return e && e.closest('select'); }",
+                                 [el["x"], el["y"]]).as_element()
+        if h:
+            val = T.input_for(task, el.get("name"), "")
+            opts = h.evaluate("s => Array.from(s.options).map(o => o.label)")
+            want = val if val in opts else opts[min(1, len(opts) - 1)]
+            h.focus()
+            cdp = page.context.new_cdp_session(page)
+            for ch in want:
+                cdp.send("Input.dispatchKeyEvent", {"type": "char", "text": ch, "unmodifiedText": ch, "key": ch})
+            cdp.detach()
+            page.keyboard.press("Tab")
+            page.wait_for_timeout(X.SETTLE_MS)
+        return did
+    X.act = act
+
+
 def patch(mode: str, gold: dict) -> None:
     """작업자 프로세스 안(서버 스레드도 같은 프로세스)에서 store 함수를 바꾼다. 앱은 plan_for_query만 이름으로 들고 있고
     plan_for_query는 search_goals를, search_goals는 _graph_pick을 모듈 전역에서 찾으므로 여기서 바꾸면 먹는다."""
@@ -88,10 +119,12 @@ def patch(mode: str, gold: dict) -> None:
         store.graph_list, store._graph_pick = graph_list, _graph_pick
 
 
-def _init(mode: str, gold: dict, env_kw: dict, llm_cache: str | None):
+def _init(mode: str, gold: dict, env_kw: dict, llm_cache: str | None, fix: bool = False):
     from eval.run import _init as run_init
     run_init(False, False, 15, env_kw, llm_cache)
     patch(mode, gold)
+    if fix:
+        select_fix()
 
 
 def _job(job: dict) -> dict:
@@ -100,7 +133,7 @@ def _job(job: dict) -> dict:
 
 
 def run(mode: str, split: str, map_kind: str, out: Path, workers: int = 3, llm_cache: str | None = None,
-        tasks: list[dict] | None = None, variants=T.VARIANTS) -> list[dict]:
+        tasks: list[dict] | None = None, variants=T.VARIANTS, fix: bool = False) -> list[dict]:
     from eval.run import SEARCH, gold_keys_by_task
     files = [T.TASK_DIR / f"{split}_{f}.jsonl" for f in SITES.values()]
     tasks = tasks if tasks is not None else [t for t in T.load_tasks(files) if t["expected"] != "unreachable"]
@@ -111,6 +144,7 @@ def run(mode: str, split: str, map_kind: str, out: Path, workers: int = 3, llm_c
         from eval.llm import available
         if not available():
             raise SystemExit(3)
+    if mode in ("cands", "b0"):
         search = {**SEARCH["graph-fs"], "cache_dir": str(Path(llm_cache) / "rerank")}
     env_kw = {"maps": maps, "search": search, "mutation": None, "label_sets": None}
     gk = gold_keys_by_task(tasks, maps)
@@ -118,7 +152,7 @@ def run(mode: str, split: str, map_kind: str, out: Path, workers: int = 3, llm_c
             for t, v, q in T.episodes(tasks, variants)]
     out.mkdir(parents=True, exist_ok=True)
     t0, rows = time.time(), []
-    with ProcessPoolExecutor(max(1, min(3, workers)), initializer=_init, initargs=(mode, gold, env_kw, llm_cache)) as ex:
+    with ProcessPoolExecutor(max(1, min(3, workers)), initializer=_init, initargs=(mode, gold, env_kw, llm_cache, fix)) as ex:
         for i, f in enumerate(as_completed([ex.submit(_job, j) for j in jobs])):
             r = f.result()
             rows.append(r)
@@ -128,7 +162,8 @@ def run(mode: str, split: str, map_kind: str, out: Path, workers: int = 3, llm_c
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
     rows.sort(key=lambda r: (r["task"], r["variant"]))
-    meta = {"oracle": mode, "split": split, "map_kind": map_kind, "maps": maps, "n_episodes": len(rows),
+    meta = {"oracle": mode, "split": split, "map_kind": map_kind, "maps": maps, "n_episodes": len(rows), "select_fix": fix,
+            "llm_errors": sum(r.get("llm_errors", 0) for r in rows), "llm_calls": sum(r.get("llm_calls", 0) for r in rows),
             "wall_s": round(time.time() - t0, 1), "date": time.strftime("%Y-%m-%d %H:%M:%S"), "llm_cache": llm_cache}
     slim = [{k: v for k, v in r.items() if k != "trace"} for r in rows]
     (out / "results.json").write_text(json.dumps({"meta": meta, "rows": slim}, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -138,16 +173,17 @@ def run(mode: str, split: str, map_kind: str, out: Path, workers: int = 3, llm_c
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("mode", choices=["goal", "cands", "base"])
+    ap.add_argument("mode", choices=["goal", "cands", "base", "b0"])
+    ap.add_argument("--select-fix", action="store_true", help="진단: select 고르기를 CDP char 이벤트로(하네스 한글 select 버그 몫 재기)")
     ap.add_argument("--split", required=True, choices=["fresh", "fresh2", "fresh3"])
     ap.add_argument("--map-kind", default="llm", choices=sorted(MAP_ROOTS))
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--llm-cache", help="cands: LLM 캐시 디렉터리(rerank/ 아래에 씀)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
-    if a.mode == "cands" and not a.llm_cache:
-        ap.error("cands에는 --llm-cache가 필요")
-    run(a.mode, a.split, a.map_kind, Path(a.out), a.workers, a.llm_cache)
+    if a.mode in ("cands", "b0") and not a.llm_cache:
+        ap.error("cands/b0에는 --llm-cache가 필요")
+    run(a.mode, a.split, a.map_kind, Path(a.out), a.workers, a.llm_cache, fix=a.select_fix)
     return 0
 
 

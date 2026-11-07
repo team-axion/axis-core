@@ -34,15 +34,18 @@ omap|all)
 esac
 case "${1:-all}" in
 oracles|all)
+  # 이름 = 결과 디렉터리(results/reachable-analysis/oracle/<이름>/<split>) = episodes.csv 열 oracle_<이름>
   for s in fresh3 fresh2 fresh; do
-    $P -m eval.ra_oracle goal --split $s --map-kind llm    --out $R/oracle2/goal/$s      > $R/logs/goal-$s.log 2>&1
-    $P -m eval.ra_oracle goal --split $s --map-kind oracle --out $R/oracle2/goal_omap/$s > $R/logs/goal_omap-$s.log 2>&1
-    $P -m eval.ra_oracle base --split $s --map-kind oracle --out $R/oracle2/base_omap/$s > $R/logs/base_omap-$s.log 2>&1
-    $P -m eval.ra_oracle base --split $s --map-kind base   --out $R/oracle2/base_orig/$s > $R/logs/base_orig-$s.log 2>&1
-    for k in goal goal_omap base_omap base_orig; do
-      mkdir -p $O/$k/$s && cp $R/oracle2/$k/$s/results.json $O/$k/$s/results.json
-      tail -n1 $R/logs/$k-$s.log
-    done
+    run() { k=$1; shift; $P -m eval.ra_oracle "$@" --split $s --out $R/oracle2/$k/$s > $R/logs/$k-$s.log 2>&1
+            mkdir -p $O/$k/$s && cp $R/oracle2/$k/$s/results.json $O/$k/$s/results.json; tail -n1 $R/logs/$k-$s.log; }
+    run base_orig     base --map-kind base                       # 재현 확인: S0 실제와 같아야 함
+    run b0            b0   --map-kind llm --llm-cache $R/runs/$s/B0/cache   # 재현 확인: B0 실제와 같아야 함(LLM은 캐시)
+    run goal          goal --map-kind llm
+    run goal_omap     goal --map-kind oracle
+    run base_omap     base --map-kind oracle
+    run b0_fix        b0   --map-kind llm --llm-cache $R/runs/$s/B0/cache --select-fix
+    run goal_fix      goal --map-kind llm --select-fix
+    run goal_omap_fix goal --map-kind oracle --select-fix
   done ;;
 esac
 case "${1:-all}" in
