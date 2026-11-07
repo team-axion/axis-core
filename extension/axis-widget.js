@@ -1506,13 +1506,14 @@
           if (S.pickConfirm) { S.pickConfirm = false; S.phase = 'confirm'; render(); return; }   // 이제 그 항목으로 확인 창
           S.phase = 'guide';
           if (step.confirm) {   // 확인 단계에서 확인 뒤 고름/바꿈: 서버가 (다른 항목이면) 확인을 지웠는지 물어본 뒤에만 그림
-            clearHl(); render();
+            clearHl(); render(); focusText();
             pr.then(function () { return check('pick'); });
             return;
           }
           var sn = snap(), t0 = performance.now();
           showStep(sn, { tier: S.tier, locate_verdict: 'same', user_did: 'followed' }, {}, t0,
             { plan_step: S.pos, reason: 'pick', decision: 'pick' }, false);
+          focusText();   // 고른 버튼이 목록과 같이 사라지므로 포커스를 막대로
         });
       });
       if (!box.children.length) box.appendChild(el('p', { class: 'sub' }, t('pickNone')));
