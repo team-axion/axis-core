@@ -32,5 +32,20 @@
 - 이 맥의 Google Chrome 157(헤드리스, `demo_walk.py --channel chrome`): 14/14, 바깥 요청 0(`walk-chrome157.json`). 운영자 모드는 크롬 157에서도 된다.
 - 확장: Google Chrome 157은 명령줄 `--load-extension`을 받지 않아서(서비스 워커가 안 뜸, Playwright Chromium 156은 뜸) 자동으로 확인할 수 없다. 확장은 Chromium 156에서만 확인했다(test_demo_e2e, test_security의 확장 항목, 그리고 공개 출처 가짜 gov.uk 페이지에서 후보가 서버에서 돌아옴). **크롬 157에서 압축해제 로드 + gov.uk는 사람이 리허설 때 본다**(docs/demo.md §2.1).
 
-## C. main 병합 뒤
-아래에 채움.
+## C. main 병합 뒤 (d1ff1bcd = 이 브랜치 + main b19e136d, `after-merge/`)
+병합 충돌 없음(자동). `tools/sync_extension.py --check` 통과. 데모 프로세스 셋을 병합 코드로 다시 띄운 뒤 한 번씩:
+
+| 항목 | 결과 |
+|---|---|
+| test_numbers | 10/10 |
+| test_demo_e2e | ALL PASS(12) |
+| test_widget_v2 | 16/16 |
+| test_security | ALL PASS(13) |
+| test_ui_states | 10/10 |
+| test_viz | 12/12 |
+| test_pipeline | 9/9 |
+| test_confirm_slots(main에서 새로 옴, 사전 등록 밖) | 4/4 |
+| tools/demo_walk.py | 14/14, 바깥 요청 0, 화면 `walk/*.png`(docs/demo.md §2가 가리키는 파일) |
+| tools/demo_fallback_check.py | 3/3 ok |
+
+main이 바꾼 확인 창(경고 먼저, 고른 항목 표시)은 대본 화면에서 문장 순서만 바뀌었다. 경고와 손 라벨 문장 사이 띄어쓰기가 빠진 것을 docs/demo.md §10 8번에 적었다(안 고침).

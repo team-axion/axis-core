@@ -1,0 +1,130 @@
+- test_a_first_publish
+    run[None] rc=0 outcome=published version=mini-admin-20261107-eb1d7c wall=31.2s why=게이트 통과
+    ok (31.2s)
+- test_b_unchanged_noop
+    run[None] rc=0 outcome=noop version=None wall=24.8s why=ACTIVE(mini-admin-20261107-eb1d7c)와 구조가 같음 → 새 버전 안 만듦
+    ok (24.8s)
+- test_c_changed_page_publishes
+    run[faq] rc=0 outcome=published version=mini-admin-20261107-809c91 wall=33.0s why=게이트 통과
+    ok (33.0s)
+- test_d_bad_candidate_blocked
+    run[drop_orders] rc=3 outcome=candidate version=mini-admin-20261107-3a6ff0 wall=28.2s why=게이트 실패: labels, removed_states, removed_actions, risky
+    ok (28.3s)
+- test_e_rollback_history_readonly
+    ok (0.1s)
+- test_f_verify_fallback
+    ok (1.0s)
+- test_g_widget_drift_and_fallback
+    ok (1.6s)
+- test_h_drift_report
+    ok (0.5s)
+- test_u_units
+    ok (0.0s)
+{
+ "a": {
+  "version": "mini-admin-20261107-eb1d7c",
+  "states": 11,
+  "actions": 168,
+  "replay": "5/5",
+  "wall_s": 31.2
+ },
+ "b": {
+  "equal": true,
+  "content_hash_same": false,
+  "cosmetic_state_changes": 1,
+  "compare_versions": {
+   "state_jaccard": 1.0,
+   "action_jaccard": 1.0,
+   "shared_actions": 168,
+   "dst_agreement": 1.0,
+   "states": {
+    "added": 0,
+    "removed": 0
+   },
+   "actions_added_by_kind": {},
+   "actions_removed_by_kind": {}
+  }
+ },
+ "c": {
+  "states_added": 1,
+  "states_changed": 3,
+  "actions_added": 15,
+  "actions_removed": 0,
+  "fractions": {
+   "removed_states": 0.0,
+   "removed_actions": 0.0,
+   "dst_changed": 0.0
+  }
+ },
+ "d": {
+  "failed_checks": [
+   "labels",
+   "removed_actions",
+   "removed_states",
+   "risky"
+  ],
+  "removed_states_frac": 0.25,
+  "risky": "3 -> 1",
+  "publish_without_force_rc": 3
+ },
+ "e": {
+  "history": [
+   "publish",
+   "publish",
+   "rollback",
+   "rollback",
+   "publish",
+   "rollback"
+  ],
+  "final_active": "v2"
+ },
+ "f": {
+  "Orders": "alternative All orders (similarity 0.95)",
+  "Archive": "alternative Archive order (similarity 0.85)",
+  "Delete": "lost  (irreversible action: no fuzzy alternative)",
+  "Print": "lost  (too different (best 0.5111))",
+  "Orders->Delete orders": "lost  (best candidate matches risk pattern (regex:/(?:삭제)|(?:제거)|(?:탈퇴)|(?:취소\\s*확정)|(?:주문\\s…/ matched 'D))",
+  "session": "422/401/409/409/200/409(confirm)  ()"
+ },
+ "g": {
+  "highlighted": "All orders",
+  "drift_rows": [
+   [
+    "locator_miss",
+    "alternative",
+    1,
+    "mini-admin-20261107-809c91"
+   ]
+  ]
+ },
+ "h": {
+  "before": {
+   "suspects": 2,
+   "recommend": false
+  },
+  "after": {
+   "suspects": 3,
+   "recommend": true
+  },
+  "reasons": [
+   "의심 지점 3개 ≥ 3"
+  ],
+  "events": 7,
+  "duplicate_spot": "ok + duplicate (안 씀)",
+  "rate_rule": {
+   "rate": 0.7778,
+   "guide_sessions": 9,
+   "reasons": [
+    "drift 세션 비율 0.7778 > 0.2 (안내 세션 9)"
+   ]
+  }
+ },
+ "u": {
+  "Orders->All orders": 0.9,
+  "Archive->Archive order": 0.9,
+  "Print->Delete order": 0.1176,
+  "Order 12->Order 99": 1.0
+ }
+}
+
+9/9 passed (tmp: /var/folders/w7/_rhgwpgn0371x48k4cym8rb00000gn/T/axis-pipeline-test-odkxpbyk)
