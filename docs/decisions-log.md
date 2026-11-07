@@ -464,3 +464,14 @@
 8. **사이트맵 자식은 6개 이하면 전부, 많으면 무작위 2개**: 첫 실행은 무조건 2개라 sauce(종류별 6개)에서 치우침 → 고치고 sauce만 4개 더 받음(36/60). 캐시 재실행이 라이브와 같게, 본문 없이 끝난 URL(리다이렉트/오류)은 장부에서 읽어 다시 요청 안 함.
 9. **빌더는 안 바꿈**: 발견 기록은 `eval/completeness_build.py`가 `Explorer.arrive/candidates/run`을 감싸서(graphacc_build의 monkeypatch와 같은 방식). test_builder는 안 돌림(axis/build, observer, schema 안 건드림).
 10. **push 안 함**: 공통 규칙(push 금지)과 과제 문장(push)이 충돌 → 공통 규칙(builder-coverage 12와 같음).
+## 2026-11-07 feat/map-completeness-2 (낱말 칸 템플릿 플래그 + 완전성 카드를 파이프라인 기록에, `docs/map-completeness.md` §9)
+
+1. **고른 변경 = §6.2 2위(mv-off)를 빌더 플래그로**: 1위 `--loads 1`은 이미 있는 CLI 값(바꿀 코드 없음, 픽스처 이득 0), 3위 safe-forms는 이미 플래그·로컬 전용. 과제 문장의 예('제자리 결과를 다른 화면에 복사')는 순위표에 없고, 관측 없이 상태를 지어내거나(안 함) 화면마다 다시 열어야 해서(로드가 듦) '싼' 변경이 아니며 목표 도달에는 거의 안 보임(§2.2) → 안 고름.
+2. **플래그 하나, 모드 셋** `--word-templates merge|verify|split`, 기본 merge(지금 동작). split = eval mv-off와 같은 지도(확인: Jaccard 1.0). verify = 좁힌 판(href 먼저 링크로 가는 낱말 칸 `*` 템플릿은 두 번째 인스턴스를 한 번 열어 상태 키로 확인). `Templater(min_vary=None)`이면 url_templates에 인자를 안 넘겨서 eval 감싸개의 `--min-vary` 몽키패치가 그대로 먹게 함(옛 결과 재현용).
+3. **사전 등록을 빌드 전에 커밋**(d14b0e32): 지도 16개, 확인 셋(base 재현, split=mv-off, rc 0·위험 0), 주 지표, 고르는 규칙(경로 유효 이득 > 0 + 어떤 픽스처도 목표 도달 안 떨어짐), 예측. 픽스처는 전부 본 사이트라 규칙을 측정 뒤에 안 고침.
+4. **결과대로 기본값 안 바꿈**: split은 +0.105 경로 유효 / +44 로드지만 shop 목표 도달 1.00 → 0.92(과제 1개)라 탈락, verify는 이득 0(4곳에서 한 번 걸려 같은 화면 확인)이라 탈락 → '권할 판 없음'. 플래그는 남김(split을 실사이트 파이프라인 `builder_args`로 잴 수 있게).
+5. **사후 분석은 규칙을 안 바꾸고 적기만**: 과병합의 주된 길은 묶음 규칙(같은 영역에 같은 href 템플릿 3개 이상 → 컬렉션 항목, 서명 무시)이고 다음은 서명이 같은 정적 형제. 이걸 겨냥한 '묶음 확인(verify-coll)'은 이 픽스처를 보고 떠올린 것이라 여기서 재지 않고 다른 사이트에서 사전 등록 후 재기로(§9.5).
+6. **카드 연결 = run 기록의 추가 파일**: 버전 manifest.json은 불변·content_hash·`extra="forbid"`라 칸을 안 더함(스키마 rev가 필요해짐). `pipeline/reports/<run_id>.json·.md`와 `runs.jsonl`에 `extra_files.completeness`(경로, 형식, sha256 앞 16자, content_hash 밖, 게이트 입력 아님) + 요약. 게이트/게시는 안 봄, 실패하면 기록 없이 계속.
+7. **기존 빌더 문제 하나를 보고만 함**: 한 목록에 템플릿이 다른 묶음 둘이 섞이면 묶음 css가 다른 묶음 항목에도 맞아 도착이 틀리게 기록됨(테스트 사이트에서 `docs_item` → `/pages/*`). 이번 범위 밖이라 안 고침, 테스트 사이트를 영역마다 같은 템플릿 2개 이하로 바꿈.
+8. **LLM 0, 크롤 0**: vLLM(localhost:18001)은 상태만 확인(200), 부르지 않음. 기다릴 LLM 단계 없음. 실사이트 요청 0(픽스처 로컬 서버만).
+9. **push는 기능 브랜치만**: 이번 과제 문장이 '기능 브랜치만 push, main 머지 금지, force push 금지'로 명시 → feat/map-completeness-2만 push(이전 브랜치들의 'push 안 함'과 다름, 과제 지시가 명시적이라).
