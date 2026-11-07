@@ -375,9 +375,12 @@ def s_popup(page, d):
     if not pop.exists():
         raise FileNotFoundError("extension/popup.html 없음(리디자인 전에는 팝업이 없었다)")
     stub = ("window.chrome = {runtime: {getManifest: () => ({version: '0.3', name: 'AXIS 안내'}), openOptionsPage: () => {}},"
-            " tabs: {query: (q, cb) => cb([{url: 'http://127.0.0.1:8000/orders'}])}};"
-            f" window.AXIS_POPUP_SERVER = '{d.server}';")
+            " tabs: {query: (q, cb) => cb([{url: 'http://127.0.0.1:8000/orders'}])}};")
     page.add_init_script(stub)
+    def health(r):   # 팝업은 확장 출처라 CORS가 없지만 file:// 로 찍으니 응답에 허용 헤더를 붙인다
+        res = r.fetch(url=r.request.url.replace(":8765", f":{d.sp}"))
+        r.fulfill(response=res, headers={**res.headers, "access-control-allow-origin": "*"})
+    page.route("http://127.0.0.1:8765/**", health)
     page.goto(pop.as_uri())
     page.wait_for_timeout(600)
 

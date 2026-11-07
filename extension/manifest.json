@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "AXIS 안내 (데모 주입기)",
-  "version": "0.2",
+  "version": "0.3",
   "description": "운영자 <script>가 없는 사이트에 AXIS 안내 위젯(같은 axis-widget.js)을 격리 월드로 넣는다. 서버 http://127.0.0.1:8765.",
   "background": {
     "service_worker": "background.js"
@@ -28,6 +28,12 @@
     }
   ],
   "permissions": [
-    "storage"
-  ]
+    "storage",
+    "activeTab"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AXIS 길 안내"
+  },
+  "options_page": "options.html"
 }
