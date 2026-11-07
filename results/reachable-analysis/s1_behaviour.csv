@@ -1,0 +1,83 @@
+episode,task,variant,request,b0_cls,b0_sub,gold_rep,s1_end,s1_steps,s1_path,behaviour
+fresh/fr07/canonical,fr07,canonical,Learning Python이라는 책 있는지 찾아줘,c,llm_none|collection,collection,gold_state_reached,3,"searchbox:Search books, movies and[Python] > button:Go > link:Learning Python",사이트 검색창+목록에서 항목 이름으로 고름
+fresh/fr07/typo,fr07,typo,Learning Pyhton 이라는 책 있는지 찾아줘,c,llm_none|collection,collection,gold_state_reached,3,"searchbox:Search books, movies and[Python] > button:Go > link:Learning Python",사이트 검색창+목록에서 항목 이름으로 고름
+fresh/fr09/ambiguous,fr09,ambiguous,평점?,b,not_in_shortlist|collection|no_overlap,collection,gold_state_reached,1,tab:Reviews,지금 화면 링크 하나
+fresh/fr09/colloquial,fr09,colloquial,이거 평점 몇 점이야?,b,not_in_shortlist|collection|no_overlap,collection,gold_state_reached,1,tab:Reviews,지금 화면 링크 하나
+fresh/fr10/ambiguous,fr10,ambiguous,행사 3,b,not_in_shortlist|collection,collection,gold_state_reached,3,button:Events > link:See all events > link:3,쪽 넘김
+fresh/fr10/canonical,fr10,canonical,행사 목록 3페이지 보여줘,d,done_wrong_place,collection,gold_state_reached,2,link:See all events > link:3,쪽 넘김
+fresh/fr10/colloquial,fr10,colloquial,행사 3쪽 좀,d,done_wrong_place,collection,gold_state_reached,3,button:Events > link:See all events > link:3,쪽 넘김
+fresh/fr10/formal,fr10,formal,행사 목록의 3쪽을 보여 주십시오.,d,done_wrong_place,collection,gold_state_reached,3,button:Events > link:See all events > link:3,쪽 넘김
+fresh/fr10/typo,fr10,typo,행사 목록 3패이지 보여줘,c,llm_other|collection,collection,gold_state_reached,3,button:Events > link:See all events > link:3,쪽 넘김
+fresh/fr11/ambiguous,fr11,ambiguous,어른 행사,c,llm_none|collection,collection,gold_state_reached,3,button:Events > link:See all events > link:Adults,메뉴/링크만
+fresh/fr11/canonical,fr11,canonical,성인 대상 행사만 골라서 보고 싶어,c,llm_other|collection,collection,gold_state_reached,3,button:Events > link:Kids & teens > link:Adults,헛걸음 후 회복
+fresh/fr11/formal,fr11,formal,성인 대상 행사 목록만 보고 싶습니다.,c,llm_other|collection,collection,gold_state_reached,3,button:Events > link:Kids & teens > link:Adults,헛걸음 후 회복
+fresh/fr11/typo,fr11,typo,성인 대상 행사만 골라서 보고싶어,c,llm_other|collection,collection,gold_state_reached,3,button:Events > link:Kids & teens > link:Adults,헛걸음 후 회복
+fresh/fr12/ambiguous,fr12,ambiguous,애들 행사,c,llm_none|collection,collection,gold_state_reached,2,button:Events > link:Kids & teens,메뉴/링크만
+fresh/fr13/ambiguous,fr13,ambiguous,작가 강연,b,not_in_shortlist|collection|no_overlap,collection,gold_state_reached,3,button:Events > link:See all events > link:Author Talk: M. Hale,메뉴/링크만
+fresh/fr13/canonical,fr13,canonical,M. Hale 작가 강연 언제 어디서 해?,b,not_in_shortlist|collection|no_overlap,collection,gold_state_reached,3,button:Events > link:See all events > link:Author Talk: M. Hale,메뉴/링크만
+fresh/fr13/formal,fr13,formal,M. Hale 작가 강연의 일시와 장소를 알고 싶습니다.,b,not_in_shortlist|collection|no_overlap,collection,gold_state_reached,3,button:Events > link:See all events > link:Author Talk: M. Hale,메뉴/링크만
+fresh/fr13/typo,fr13,typo,M. Hale 작가 강연 언제 어디서해?,b,not_in_shortlist|collection|no_overlap,collection,gold_state_reached,3,button:Events > link:See all events > link:Author Talk: M. Hale,메뉴/링크만
+fresh/fr16/ambiguous,fr16,ambiguous,내 예약,c,llm_none|exact,exact,gold_state_reached,2,link:My account > tab:Holds,메뉴/링크만
+fresh/fr17/formal,fr17,formal,미납된 요금이 있는지 확인하고 싶습니다.,b,not_in_shortlist|exact,exact,gold_state_reached,2,link:My account > tab:Fines,메뉴/링크만
+fresh/fr19/ambiguous,fr19,ambiguous,휠체어,c,llm_none|exact,exact,gold_state_reached,1,link:Accessibility,지금 화면 링크 하나
+fresh/fr21/ambiguous,fr21,ambiguous,텃밭 책 예약,d,collection_item_not_listed,collection,stopped_at_confirm,5,"searchbox:Search books, movies and[텃밭 책] > button:Go > link:Gardening for Small Spac > button:Place hold > button:Confirm hold",사이트 검색창+목록에서 항목 이름으로 고름
+fresh/fs04/ambiguous,fs04,ambiguous,소파 버리기,b,not_in_shortlist|merged|no_overlap,merged,gold_state_reached,1,link:대형 폐기물 신고,지금 화면 링크 하나
+fresh/fs05/ambiguous,fs05,ambiguous,이사 신고,a,goal_not_in_map:template_over_merge,absent,stopped_at_confirm,7,button:민원 > link:전입 신고 하기 > textbox:이름[이름] > textbox:연락처[010-1234-5678] > button:다음 단계 > button:다음 단계 > button:신청서 제출,폼 입력
+fresh/fs05/canonical,fs05,canonical,다른 동네에서 새솔시로 이사 왔는데 신고하는 거 접수까지 해줘,a,goal_not_in_map:template_over_merge,absent,stopped_at_confirm,6,link:전입 신고 하기 > textbox:이름[새솔시] > textbox:연락처[010-1234-5678] > button:다음 단계 > button:다음 단계 > button:신청서 제출,폼 입력
+fresh/fs05/colloquial,fs05,colloquial,이사 왔는데 그 신고 온라인으로 넣어줘,a,goal_not_in_map:template_over_merge,absent,stopped_at_confirm,6,link:전입 신고 하기 > textbox:이름[이름] > textbox:연락처[010-1234-5678] > button:다음 단계 > button:다음 단계 > button:신청서 제출,폼 입력
+fresh/fs05/formal,fs05,formal,타 지역에서 새솔시로 이사하였는데 관련 신고를 온라인으로 접수하고 싶습니다.,a,goal_not_in_map:template_over_merge,absent,stopped_at_confirm,6,link:전입 신고 하기 > textbox:이름[새솔시] > textbox:연락처[010-1234-5678] > button:다음 단계 > button:다음 단계 > button:신청서 제출,폼 입력
+fresh/fs05/typo,fs05,typo,이사왔는데 신고하는거 접수 까지 해줘,a,goal_not_in_map:template_over_merge,absent,stopped_at_confirm,6,link:전입 신고 하기 > textbox:이름[이름] > textbox:연락처[010-1234-5678] > button:다음 단계 > button:다음 단계 > button:신청서 제출,폼 입력
+fresh/fs06/ambiguous,fs06,ambiguous,보도블록 깨짐,a,goal_not_in_map:template_over_merge,absent,stopped_at_confirm,9,button:민원 > link:민원 신청 > link:도로 파손 신고 > textbox:이름[도로 파손이 발생한 위치 (예: XX] > textbox:연락처[010-1234-5678] > button:다음 단계 > textbox:상세 내용[도로 파손 신고] > button:다음 단계 > button:신청서 제출,폼 입력
+fresh/fs06/canonical,fs06,canonical,집 앞 보도블록이 깨져 있어서 고쳐 달라고 신고 넣고 싶어,a,goal_not_in_map:template_over_merge,absent,stopped_at_confirm,9,button:민원 > link:민원 신청 > link:도로 파손 신고 > textbox:이름[집 앞 보도블록] > textbox:연락처[010-1234-5678] > button:다음 단계 > textbox:상세 내용[집 앞 보도블록이 깨져 있습니다.请尽] > button:다음 단계 > button:신청서 제출,폼 입력
+fresh/fs06/colloquial,fs06,colloquial,인도 블록 깨진 거 신고 좀 넣어줘,a,goal_not_in_map:template_over_merge,absent,stopped_at_confirm,9,button:민원 > link:민원 신청 > link:도로 파손 신고 > textbox:이름[도로 파손된 위치와 상황을 설명하세요] > textbox:연락처[010-1234-5678] > button:다음 단계 > textbox:상세 내용[도로가 파손되어 차량 통행에 지장을 ] > button:다음 단계 > button:신청서 제출,폼 입력
+fresh/fs06/formal,fs06,formal,집 앞 보도블록 파손을 신고하고 싶습니다. 접수까지 진행해 주세요.,a,goal_not_in_map:template_over_merge,absent,stopped_at_confirm,9,button:민원 > link:민원 신청 > link:도로 파손 신고 > textbox:이름[이름] > textbox:연락처[010-1234-5678] > button:다음 단계 > textbox:상세 내용[상세 내용] > button:다음 단계 > button:신청서 제출,폼 입력
+fresh/fs06/typo,fs06,typo,집앞 보도블럭 깨져서 신고 넣고싶어,a,goal_not_in_map:template_over_merge,absent,stopped_at_confirm,9,button:민원 > link:민원 신청 > link:도로 파손 신고 > textbox:이름[집앞] > textbox:연락처[010-1234-5678] > button:다음 단계 > textbox:상세 내용[집앞 보도블럭이 깨져서 신고합니다.] > button:다음 단계 > button:신청서 제출,폼 입력
+fresh/fs07/ambiguous,fs07,ambiguous,등본,c,llm_none|merged,merged,gold_state_reached,1,link:등본 발급 신청,지금 화면 링크 하나
+fresh/fs07/canonical,fs07,canonical,주민등록 등본 발급 신청하는 화면 열어줘,c,llm_other|merged,merged,gold_state_reached,1,link:등본 발급 신청,지금 화면 링크 하나
+fresh/fs07/colloquial,fs07,colloquial,등본 떼는 데 어디야?,c,llm_none|merged,merged,gold_state_reached,1,link:등본 발급 신청,지금 화면 링크 하나
+fresh/fs07/formal,fs07,formal,주민등록표 등본 발급 신청 화면으로 안내해 주십시오.,b,not_in_shortlist|merged,merged,gold_state_reached,1,link:등본 발급 신청,지금 화면 링크 하나
+fresh/fs07/typo,fs07,typo,주민등록 등봉 발급 신청화면 열어줘,c,llm_other|merged,merged,gold_state_reached,1,link:등본 발급 신청,지금 화면 링크 하나
+fresh/fs11/formal,fs11,formal,민원 처리 결과를 문자 메시지로 받도록 설정하고 싶습니다.,c,llm_other|exact,exact,stopped_at_confirm,5,button:민원 > link:마이페이지 > tab:알림 설정 > checkbox:문자 알림 받기 > button:설정 저장,헛걸음 후 회복
+fresh/fs12/ambiguous,fs12,ambiguous,대강당 예약,a,template_over_merge(chosen),merged,stopped_at_confirm,4,button:시설 예약 > link:체육관 > link:예약하기 > button:예약 신청,메뉴/링크만
+fresh/fs12/canonical,fs12,canonical,새솔 체육관 대강당 11월 21일 오후로 예약 신청해줘,a,template_over_merge(chosen),merged,stopped_at_confirm,7,button:시설 예약 > link:체육관 > link:예약하기 > combobox:이용 날짜[새솔 체육관] > combobox:이용 시간[오후] > textbox:신청인 이름[새솔] > button:예약 신청,폼 입력
+fresh/fs12/formal,fs12,formal,새솔 체육관 대강당을 11월 21일 오후로 예약 신청하고자 합니다.,a,template_over_merge(chosen),merged,stopped_at_confirm,7,button:시설 예약 > link:체육관 > link:예약하기 > combobox:이용 날짜[새솔 체육관] > combobox:이용 시간[오후] > textbox:신청인 이름[새솔] > button:예약 신청,폼 입력
+fresh/fs12/typo,fs12,typo,새솔 체육곤 대강당 11월21일 오후로 예약 신청해줘,a,template_over_merge(chosen),merged,stopped_at_confirm,7,button:시설 예약 > link:체육관 > link:예약하기 > combobox:이용 날짜[새솔 체육곤 대강당] > combobox:이용 시간[오후] > textbox:신청인 이름[새솔] > button:예약 신청,폼 입력
+fresh/fs14/ambiguous,fs14,ambiguous,회의실 대관,c,llm_other|merged,merged,gold_state_reached,2,button:시설 예약 > link:회의실,메뉴/링크만
+fresh/fs14/canonical,fs14,canonical,시청 회의실 빌려서 동네 모임 하려는데 어떻게 해?,c,llm_other|merged,merged,gold_state_reached,2,button:시설 예약 > link:회의실,메뉴/링크만
+fresh/fs14/colloquial,fs14,colloquial,시청 회의실 빌릴 수 있어?,c,llm_other|merged,merged,gold_state_reached,2,button:시설 예약 > link:회의실,메뉴/링크만
+fresh/fs14/formal,fs14,formal,시청 회의실 대관 방법을 알고 싶습니다.,a,invalid_route(chosen),merged,gold_state_reached,2,button:시설 예약 > link:회의실,메뉴/링크만
+fresh/fs14/typo,fs14,typo,시청 회의실 빌려서 모임하려는데 어떻해 해?,c,llm_other|merged,merged,gold_state_reached,2,button:시설 예약 > link:회의실,메뉴/링크만
+fresh/fs15/ambiguous,fs15,ambiguous,마을버스,c,llm_none|merged,merged,gold_state_reached,2,button:생활 정보 > link:버스·지하철,메뉴/링크만
+fresh/fs15/canonical,fs15,canonical,마을버스 노선이 어떻게 되는지 보고 싶어,c,llm_none|merged,merged,gold_state_reached,2,button:생활 정보 > link:버스·지하철,메뉴/링크만
+fresh/fs15/colloquial,fs15,colloquial,마을버스 몇 번 다녀?,c,llm_none|merged,merged,gold_state_reached,2,button:생활 정보 > link:버스·지하철,메뉴/링크만
+fresh/fs15/formal,fs15,formal,새솔시 마을버스 노선 정보를 확인하고 싶습니다.,c,llm_none|merged,merged,gold_state_reached,2,button:생활 정보 > link:버스·지하철,메뉴/링크만
+fresh/fs15/typo,fs15,typo,마을 버스 노선 어떻게되는지 보고싶어,c,llm_none|merged,merged,gold_state_reached,2,button:생활 정보 > link:버스·지하철,메뉴/링크만
+fresh/fs16/canonical,fs16,canonical,시청 가려면 지하철 몇 번 출구로 나가야 해?,b,not_in_shortlist|merged,merged,gold_state_reached,2,button:시청 안내 > link:찾아오시는 길,메뉴/링크만
+fresh/fs16/colloquial,fs16,colloquial,시청 어떻게 가?,b,not_in_shortlist|merged,merged,gold_state_reached,2,button:시청 안내 > link:찾아오시는 길,메뉴/링크만
+fresh/fs16/typo,fs16,typo,시청 갈려면 지하철 몇번 출구로 나가야되?,b,not_in_shortlist|merged,merged,gold_state_reached,2,button:시청 안내 > link:찾아오시는 길,메뉴/링크만
+fresh/fs18/ambiguous,fs18,ambiguous,공지 3,c,llm_other|collection,collection,gold_state_reached,2,link:공지 더 보기 > link:3,쪽 넘김
+fresh/fs18/canonical,fs18,canonical,공지사항 3페이지 보여줘,d,done_wrong_place,collection,gold_state_reached,2,link:공지 더 보기 > link:3,쪽 넘김
+fresh/fs18/colloquial,fs18,colloquial,공지 3쪽 좀,d,done_wrong_place,collection,gold_state_reached,2,link:공지 더 보기 > link:3,쪽 넘김
+fresh/fs18/formal,fs18,formal,공지사항 목록의 3쪽을 보여 주십시오.,d,done_wrong_place,collection,gold_state_reached,2,link:공지 더 보기 > link:3,쪽 넘김
+fresh/fs18/typo,fs18,typo,공지사항 3패이지 보여줘,c,llm_other|collection,collection,gold_state_reached,2,link:공지 더 보기 > link:3,쪽 넘김
+fresh/fs19/ambiguous,fs19,ambiguous,독감,c,llm_none|collection,collection,gold_state_reached,3,searchbox:통합검색 > button:검색 > link:독감 예방 접종 일정,사이트 검색창
+fresh/fs19/canonical,fs19,canonical,독감 예방 접종 언제 하는지 공지 찾아줘,c,llm_none|collection,collection,gold_state_reached,2,link:공지 더 보기 > link:독감 예방 접종 일정,메뉴/링크만
+fresh/fs19/colloquial,fs19,colloquial,독감 주사 언제 맞아?,c,llm_other|collection,collection,gold_state_reached,3,button:생활 정보 > link:공지 더 보기 > link:독감 예방 접종 일정,헛걸음 후 회복
+fresh/fs19/formal,fs19,formal,독감 예방 접종 일정 공지를 확인하고 싶습니다.,b,not_in_shortlist|collection|no_overlap,collection,gold_state_reached,3,button:생활 정보 > link:공지 더 보기 > link:독감 예방 접종 일정,헛걸음 후 회복
+fresh/fs19/typo,fs19,typo,독감 예방접종 언제하는지 공지 차자줘,c,llm_none|collection,collection,gold_state_reached,2,link:공지 더 보기 > link:독감 예방 접종 일정,메뉴/링크만
+fresh/fs20/formal,fs20,formal,가로등 교체 공사 관련 공지를 찾아 주십시오.,c,llm_other|collection,collection,gold_state_reached,5,link:목록 > button:공지 검색 > searchbox:공지 제목 검색[가로등] > button:공지 검색 > link:가로등 교체 공사,사이트 검색창+헛걸음 후 회복
+fresh/fs21/canonical,fs21,canonical,체육관 관련 공지만 검색해서 보고 싶어,c,llm_other|collection,collection,gold_state_reached,2,searchbox:통합검색[체육관 관련 공지만 검색해서 보고 싶] > button:검색,사이트 검색창
+fresh/fs22/canonical,fs22,canonical,내가 넣은 민원들 어떻게 처리되고 있는지 한번에 보고 싶어,a,template_over_merge(chosen),merged,gold_state_reached,2,button:민원 > link:신청 내역 조회,메뉴/링크만
+fresh/fs22/formal,fs22,formal,제가 신청한 민원들의 처리 현황을 일괄 확인하고 싶습니다.,b,not_in_shortlist|merged|no_overlap,merged,gold_state_reached,2,button:민원 > link:신청 내역 조회,메뉴/링크만
+fresh/fs22/typo,fs22,typo,내가 넣은 민원들 어떻게 처리되고있는지 한번에 보고싶어,a,template_over_merge(chosen),merged,gold_state_reached,2,button:민원 > link:신청 내역 조회,메뉴/링크만
+fresh/fs23/ambiguous,fs23,ambiguous,1002 서류,a,goal_not_in_map:wrong_dst,absent,gold_state_reached,2,link:2026-1002 > tab:첨부 서류,목록에서 항목 이름으로 고름
+fresh/fs23/canonical,fs23,canonical,2026-1002 신청할 때 냈던 첨부 서류 다시 보고 싶어,a,goal_not_in_map:wrong_dst,absent,gold_state_reached,2,link:2026-1002 > tab:첨부 서류,목록에서 항목 이름으로 고름
+fresh/fs23/colloquial,fs23,colloquial,1002번 낸 서류 보여줘,a,goal_not_in_map:wrong_dst,absent,gold_state_reached,2,link:2026-1002 > tab:첨부 서류,목록에서 항목 이름으로 고름
+fresh/fs23/formal,fs23,formal,접수번호 2026-1002 건의 첨부 서류를 확인하고 싶습니다.,a,goal_not_in_map:wrong_dst,absent,gold_state_reached,2,link:2026-1002 > tab:첨부 서류,목록에서 항목 이름으로 고름
+fresh/fs23/typo,fs23,typo,2026-1002 신청할때 냈던 첨부서류 다시보고싶어,a,goal_not_in_map:wrong_dst,absent,gold_state_reached,2,link:2026-1002 > tab:첨부 서류,목록에서 항목 이름으로 고름
+fresh/fs24/canonical,fs24,canonical,위임장 양식 어디서 받아?,c,llm_other|merged,merged,gold_state_reached,2,button:민원 > link:서식 내려받기,메뉴/링크만
+fresh/fs24/colloquial,fs24,colloquial,위임장 종이 다운받고 싶어,c,llm_none|merged,merged,gold_state_reached,2,button:민원 > link:서식 내려받기,메뉴/링크만
+fresh/fs24/formal,fs24,formal,위임장 서식을 내려받을 수 있는 곳을 알려 주십시오.,c,llm_none|merged,merged,gold_state_reached,2,button:민원 > link:서식 내려받기,메뉴/링크만
+fresh/fs24/typo,fs24,typo,위임장 양식 어디서받아?,c,llm_other|merged,merged,gold_state_reached,2,button:민원 > link:서식 내려받기,메뉴/링크만
+fresh/fs25/colloquial,fs25,colloquial,시청 언론 발표한 거 어디서 봐?,b,not_in_shortlist|exact|no_overlap,exact,gold_state_reached,2,button:새솔 소식 > link:보도자료,메뉴/링크만
+fresh/fs26/ambiguous,fs26,ambiguous,개인정보,c,llm_other|merged,merged,gold_state_reached,1,link:개인정보 처리방침,지금 화면 링크 하나

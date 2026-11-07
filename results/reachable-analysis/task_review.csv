@@ -1,0 +1,28 @@
+task,variant,verdict,reason
+f3r01,*,fair,상호대차(ILL) 신청 제출. 메뉴 Services > Interlibrary loan. 입력값은 과제 inputs로 스크립트 사용자가 채움
+f3r02,*,fair,바닥글 뉴스레터 Email + Subscribe(모든 화면). 연락 폼 Your email과 헷갈리지 않게 goal 이름이 정확
+f3r03,*,fair,첫 화면 Coming up에 Resume Workshop이 바로 있음. Register는 되돌릴 수 없어 확인 필요(needs-confirmation 맞음)
+f3r04,*,fair,수채화 책은 픽스처에 Watercolor Basics(114) 하나뿐(riverside_lib.py L42). 지점 Westside 선택 + Confirm hold
+f3r05,*,fair,New arrivals의 Night Sky Atlas(119). 지점 Central은 기본값
+f3r05,ambiguous,ambiguous,'신간 예약'만으로는 어느 책인지 정할 수 없음(정답 = Night Sky Atlas 한 권)
+f3r06,*,fair,5명 -> Room B(6 people) 추론 필요. 날짜/시간/이름/전화는 inputs. 단계 많음(행동 예산 10 안)
+f3r06,ambiguous,ambiguous,'회의할 방'에는 인원/날짜가 없어 Room B를 고를 근거가 없음
+f3r07,*,fair,Discover > Staff picks. 간접 명명(사서 추천 = Staff picks)
+f3r08,*,fair,/visit/policies의 'Internet use' 펼침에 하루 2시간(riverside_lib.py L248). Printing 화면의 'library computers'는 오답 유인이지만 시간 정보 없음
+f3r09,*,fair,My account > Holds > The Silver Key(112) 상세. 로그인은 픽스처가 이미 된 상태로 줌
+f3r09,ambiguous,ambiguous,'예약 순번'에는 어느 예약인지 없음(예약이 여럿)
+f3r10,*,fair,Tax Help Clinic(행사 12)은 행사 목록 2쪽. 책 Small Business Taxes는 오답 유인
+f3r11,*,fair,Small Business Taxes(121) 상세(Details 탭 기본). 검색 또는 목록으로 감
+f3r12,*,fair,자료 상세에서 바닥글 Privacy. 간접 표현이지만 요청에 '개인정보 방침'이 있음
+f3s01,*,fair,체육관 화면의 '예약하기' 링크 두 개(대강당/소강당)가 이름이 같아 goal url ?f=gym-b로만 가름. 지도 쪽에는 어려운 과제(같은 이름 링크)지만 정답은 맞음
+f3s02,*,fair,'큰 회의실' = 대회의실(room-2) 추론 필요. 정답은 맞음
+f3s03,*,fair,도로 파손 신고 3단계 폼 제출. 상세 내용 입력은 inputs
+f3s04,*,fair,신청 내역 3쪽 마지막 건 2026-1025 취소 확정
+f3s05,*,fair,신청 내역 2쪽 2026-1019 취소 확정(요청은 '없던 걸로')
+f3s06,*,fair,등본 발급 신청 3단계 폼, 받는 방법 우편(기본값)
+f3s07,*,fair-hard,환경국 펼침이 정답. 자원순환과가 어느 국인지는 접힌 패널 안 글자라 사이트 내용을 알아야 함(지도/런타임 둘 다 어려움). 정답 자체는 맞음
+f3s08,*,fair,시청 안내 > 부서 전화번호. 조직도에는 번호가 없음(오답 유인)
+f3s09,*,fair,공지 4쪽(마지막 쪽) 또는 공지 검색/통합검색
+f3s10,*,fair,마이페이지 > 신청 내역 3쪽 2026-1023 > '신청 내용' 탭(첫 탭은 처리 현황)
+f3s11,*,fair,보도자료 화면 바닥글 '저작권 정책'
+f3s12,*,fair,생활 쓰레기 배출 > '대형 폐기물' 탭. 요청이 '신고 말고 안내만'이라 신고 화면은 오답(정답 맞음)
