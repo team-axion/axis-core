@@ -46,7 +46,7 @@ CONTRAST = f"""(scope) => {{
   for (const e of r.querySelectorAll(scope)) {{
     if (!e.offsetParent && getComputedStyle(e).position !== 'fixed') continue;
     const own = Array.from(e.childNodes).some(n => n.nodeType === 3 && n.textContent.trim());
-    if (!own) continue;
+    if (!own || e.classList.contains('q')) continue;   // .q = 칩 안의 따옴표(글자는 남기고 크기 0으로 숨김)
     const cs = getComputedStyle(e), fg = rgb(cs.color), b = bg(e);
     if (!b) {{ out.push({{el: e.className || e.tagName, text: e.textContent.trim().slice(0, 30), ratio: 0, why: 'no bg'}}); continue; }}
     out.push({{el: e.className || e.tagName, text: e.textContent.trim().slice(0, 30), ratio: Math.round(ratio(fg, b) * 100) / 100,
@@ -139,7 +139,7 @@ def test_keyboard_flow(page):
     assert out["after_confirm"].startswith("text") and out["focus_ring"].startswith("solid"), out
     assert out["after_stop"].startswith("fab") and out["phase_after_stop"] == "closed" and not out["posts"], out
     assert steps[0].startswith("단계 1 / 3") and steps[1].startswith("단계 2 / 3"), steps
-    assert steps[2].startswith("되돌릴 수 없는 단계예요") and steps[3].startswith("단계 3 / 3"), steps
+    assert steps[2].startswith("누르면 되돌릴 수 없어요") and steps[3].startswith("단계 3 / 3"), steps
 
 
 def test_live_regions(page):
@@ -228,7 +228,8 @@ def test_contrast(browser):
         rows = contrast_states(page, css)
         ctx.close()
         low = [r for r in rows if r["ratio"] < 4.5]
-        out[name] = {"pairs": len(rows), "min": min(r["ratio"] for r in rows), "low": low[:8]}
+        out[name] = {"pairs": len(rows), "min": min(r["ratio"] for r in rows), "low": low[:8], "rows": rows,
+                     "min_size": min(r.get("size") or 99 for r in rows)}
     # 테두리/포커스/FAB 경계(3:1): 잉크와 종이 띠, 종이 띠와 어두운 페이지
     ui = out.setdefault("ui", {})
     ctx = browser.new_context(viewport={"width": 1280, "height": 900})
@@ -241,16 +242,21 @@ def test_contrast(browser):
       const lum = ([R,G,B]) => {{ const f = v => (v /= 255) <= 0.04045 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4); return 0.2126*f(R)+0.7152*f(G)+0.0722*f(B); }};
       const ratio = (a, b) => {{ const x = lum(rgb(a)), y = lum(rgb(b)); return Math.round((Math.max(x,y)+0.05)/(Math.min(x,y)+0.05)*100)/100; }};
       const v = n => getComputedStyle(r.querySelector('.fab')).getPropertyValue(n).trim();
-      return {{ ink_on_sheet: ratio(v('--ink'), v('--sheet')), halo_on_black: ratio(v('--halo'), '#000'), ink_on_white: ratio(v('--ink'), '#fff'),
-               accent_on_sheet: ratio(v('--accent'), v('--sheet')), accent_on_white: ratio(v('--accent'), '#fff'),
-               rule2_on_sheet: ratio(v('--rule-2'), v('--sheet')), warn_on_sheet: ratio(v('--warn'), v('--sheet')),
-               error_on_sheet: ratio(v('--error'), v('--sheet')), muted_on_sheet2: ratio(v('--muted'), v('--sheet-2')) }}; }}"""))
+      return {{ text_on_bg: ratio(v('--text'), v('--bg')), muted_on_bg2: ratio(v('--muted'), v('--bg-2')), muted_on_bg3: ratio(v('--muted'), v('--bg-3')),
+               white_on_point: ratio('#fff', v('--point')), white_on_danger: ratio('#fff', v('--danger')),
+               danger_ink_on_tint: ratio(v('--danger-ink'), v('--danger-10')), point_ink_on_tint: ratio(v('--point-ink'), v('--point-10')),
+               warn_on_tint: ratio(v('--warn'), v('--warn-10')), point_ring_on_white: ratio(v('--point'), '#fff'),
+               danger_ring_on_white: ratio(v('--danger'), '#fff'), warn_ring_on_white: ratio(v('--warn-ring'), '#fff'),
+               halo_on_black: ratio(v('--halo'), '#000') }}; }}"""))
     ctx.close()
-    RESULTS["contrast"] = out
+    RESULTS["contrast"] = {k: ({kk: vv for kk, vv in v.items() if kk != "rows"} if isinstance(v, dict) else v) for k, v in out.items()}
     assert not out["plain"]["low"] and not out["dark_hostile"]["low"], out
     assert out["plain"]["pairs"] == out["dark_hostile"]["pairs"] and out["plain"]["min"] == out["dark_hostile"]["min"], out
-    assert all(v >= 3 for v in ui.values()), ui
-    assert ui["muted_on_sheet2"] >= 4.5 and ui["accent_on_sheet"] >= 4.5 and ui["warn_on_sheet"] >= 4.5, ui
+    assert all(v >= 3 for v in ui.values()), ui   # 테두리 색(대상 경계)은 3:1
+    text_pairs = [k for k in ui if not k.endswith("ring_on_white") and k != "halo_on_black"]
+    assert all(ui[k] >= 4.5 for k in text_pairs), {k: ui[k] for k in text_pairs}
+    small = [r for r in out["plain"]["rows"] if r.get("size") and r["size"] < 13]
+    assert not small, small[:6]   # 보조 글자 13px 이상
 
 
 def test_targets(browser):
@@ -285,6 +291,65 @@ def test_targets(browser):
         assert not small, small
         assert not geo["overlap"] and geo["dialog"][0] >= 0 and geo["dialog"][2] <= geo["vw"] and geo["dialog"][1] >= 0, geo
     RESULTS["targets"] = out
+
+
+def test_launcher_lounge_ring(browser):
+    """런처 라벨이 스크롤에 접힘, 라운지(첫 화면) → 같은 화면 결과 → '처음 화면으로', 안내 카드 접기/펴기, 테두리 반경이 대상 반경을 따름."""
+    ctx = browser.new_context(viewport={"width": 1280, "height": 900})
+    page = ctx.new_page()
+    out = {}
+    try:
+        page.goto(CTX["origin"] + "/search?q=widget")                       # 스크롤할 만큼 긴 화면
+        wait_attr(page, "data-ready", "1")
+        fab = page.locator("axis-help .fab")
+        out["label_before"] = [attr(page, "data-fab"), round(fab.bounding_box()["width"]), fab.inner_text().strip()]
+        page.mouse.wheel(0, 400)
+        page.wait_for_function(f"() => {W}.getAttribute('data-fab') === 'compact'", timeout=3000)
+        page.wait_for_timeout(400)
+        out["label_after_scroll"] = [attr(page, "data-fab"), round(fab.bounding_box()["width"]), fab.inner_text().strip()]
+        page.goto(CTX["origin"] + "/")
+        wait_attr(page, "data-ready", "1")
+        page.locator("axis-help .fab").click()
+        vis = f"""() => {{ const r = {W}.shadowRoot, h = s => r.querySelector(s).hidden;
+          return {{ home: !h('.home'), back: !h('.back'), cands: !h('.cands') }}; }}"""
+        out["home"] = page.evaluate(vis)
+        page.locator("axis-help #axis-q").fill(CANCEL_Q)
+        page.locator("axis-help #axis-q").press("Enter")
+        wait_attr(page, "data-phase", "preview")
+        out["results"] = page.evaluate(vis)
+        page.locator("axis-help .back").click()
+        page.wait_for_timeout(150)
+        out["after_back"] = page.evaluate(vis)
+        out["query_kept"] = page.locator("axis-help #axis-q").input_value()
+        out["recent"] = page.evaluate(f"() => {W}.shadowRoot.querySelector('.again').textContent")
+        open_and_ask_again = page.locator("axis-help #axis-q")
+        open_and_ask_again.press("Enter")
+        wait_attr(page, "data-phase", "preview")
+        page.locator("axis-help .start").click()
+        wait_highlight(page)
+        out["ring"] = page.evaluate(f"""() => {{ const r = {W}.shadowRoot.querySelector('.ring'), [x, y, w, h] = {W}.getAttribute('data-hl-rect').split(',').map(Number);
+          const t = document.elementFromPoint(x + w / 2, y + h / 2).closest('a,button') || document.elementFromPoint(x + w / 2, y + h / 2);
+          const tr = parseFloat(getComputedStyle(t).borderTopLeftRadius) || 0;
+          return {{ ring: parseFloat(getComputedStyle(r).borderTopLeftRadius), target: tr, expect: Math.max(8, Math.min(tr + 6, (h + 12) / 2)) }}; }}""")
+        page.locator("axis-help .bar .min").click()
+        page.wait_for_timeout(150)
+        out["minimized"] = page.evaluate(f"""() => {{ const r = {W}.shadowRoot; return {{ bar: !r.querySelector('.bar').hidden,
+          fab: !r.querySelector('.fab').hidden, dot: (r.querySelector('.fdot') || {{}}).textContent || null, ring: {W}.hasAttribute('data-hl') }}; }}""")
+        page.locator("axis-help .fab").click()
+        page.wait_for_timeout(150)
+        out["restored"] = page.evaluate(f"() => !{W}.shadowRoot.querySelector('.bar').hidden && {W}.shadowRoot.querySelector('.fab').hidden")
+        page.locator("axis-help .stop").click()
+    finally:
+        ctx.close()
+    RESULTS["launcher_lounge_ring"] = out
+    assert out["label_before"][0] is None and out["label_before"][1] > 56 and out["label_before"][2] == "도움", out
+    assert out["label_after_scroll"][0] == "compact" and out["label_after_scroll"][1] == 56 and out["label_after_scroll"][2] == "도움", out
+    assert out["home"] == {"home": True, "back": False, "cands": False}, out
+    assert out["results"] == {"home": False, "back": True, "cands": True}, out
+    assert out["after_back"] == {"home": True, "back": False, "cands": False} and out["query_kept"] == CANCEL_Q, out
+    assert out["recent"] == CANCEL_Q, out
+    assert abs(out["ring"]["ring"] - out["ring"]["expect"]) < 0.6, out
+    assert out["minimized"] == {"bar": False, "fab": True, "dot": "1/3", "ring": True} and out["restored"], out
 
 
 def test_copy_rules():
@@ -329,6 +394,7 @@ def main():
             ok &= run("prefers-reduced-motion: ring/button/progress transitions 0s, arrive animation off", test_reduced_motion, b)
             ok &= run("contrast >= 4.5:1 on plain and dark/hostile host pages, UI edges >= 3:1", test_contrast, b)
             ok &= run("targets >= 44px, text >= 16px, desktop + 390x844, confirm not over bar", test_targets, b)
+            ok &= run("launcher label folds on scroll, lounge -> results -> back, minimize card, ring follows target radius", test_launcher_lounge_ring, b)
             b.close()
     finally:
         srv.shutdown()
