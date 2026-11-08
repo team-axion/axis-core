@@ -712,3 +712,12 @@ balanced accuracy 최고 0.778 구간의 가운데 = **τ 0.505**. 정적 형제
 F를 두 번 빌드하면 4곳 모두 상태/행동 ID 집합이 같고(Jaccard 1.0, dst 일치 1.0), 항목 집합은 shop/saesol/riverside 같음, **mini-admin만 68 대 70**.
 mini-admin 첫 화면의 주문 피드(로드마다 무작위, 안정성 규칙상 불안정 → collapse)에서 링크를 항목으로 모았기 때문. 불안정 요소(collapse/drop, volatile 영역)는
 다음에 없을 항목이라 수집에서 뺀다(`harvest_snap`). riverside/saesol 항목이 이 고침으로 안 바뀌는지 다시 빌드해서 확인한다(fix1).
+
+### 사전 등록 뒤 4: 독립 리뷰(읽기 전용 code-reviewer 1회) 반영 — 측정 결과는 안 바뀜
+
+- 고친 것: (H1) 항목 없는 목표의 내부 키가 세 칸이 돼 `test_graph_stage3`와 eval 스크립트(ra_oracle, reachable_analysis, realsite_replay)의 `(상태, 행동)` 조회가 깨지던 것 → 항목 없는 키는 예전 두 칸(goal_key와 같은 모양).
+  (H2) 120자 넘는 링크 이름이 ItemBind 검증에서 빌드 전체를 깨던 것 → 만들기 전에 거름. (M3) 첫 표본이 아닌 인스턴스에서 본 항목에 앞 단계 묶기가 없으면 그 항목은 안 씀.
+  (M5) 어휘로 묶은 항목 경로가 안 나오면 묶기 전 목표로 계획. (M6) 확인 창은 사용자가 실제로 고른 항목을 먼저(서버 항목과 다르면 둘 다). (M7) 옛 `/replan`이 `item_id`를 받음.
+  (L1) 제목 패턴 힌트 억제는 `--title-pattern` 지도만. (L3) diff appeared 순서 고정.
+- 안 고친 것(이유): M1/M2(href·인스턴스 주소 정규화)는 `path_query`가 이미 `normalize`를 해서 문제 없음. M4(다시 온 인스턴스의 새 피드 요소)·L2(이메일/전화 정규식이 날짜 '2026.11.08' 류도 거름 = 보수적)·L4(성능)·L6(목록 상한 전 항목 끼움)·L7-L11은 문서에만 적음.
+- **확인** [측정]: 고친 빌더로 riverside/saesol F, F−guard를 다시 빌드 → 그래프·항목 ID·묶기 경로 전부 같음. 고친 서버로 fresh4 S0 F−guard, F를 다시 돌림 → 312/312 에피소드 성공·끝 같음. 그래서 위 결과 숫자는 그대로 쓴다.

@@ -37,7 +37,7 @@
 - `make_plan`: 항목 목표면 묶기 경로의 행동을 차례로 지나는 경로(구간마다 `models.plan(goal_action=…)`), 가장 싼 대안. 슬롯 단계 slot_hint = 묶은 이름(위젯이 목록에서 자동으로 고름), 확인 단계 `item` = 항목 이름.
 - `bind_item`(LLM 0): 항목 없는 목표가 항목 있는 화면(또는 그 화면의 행동)이면 요청과 항목 이름 BM25 1위(MIN_SCORE 이상, 동점 없음)를 묶음.
 - graph 목록(B0): 목록에 든 화면의 항목을 어휘 점수 순 최대 8개 끼움(목록 상한 60, LLM 1회 그대로).
-- 위젯 확인 창: '대상 항목: X'(서버가 묶은 항목, 없으면 앞 단계에서 사용자가 고른 항목). 경고 문구 뒤에 둠(경고 먼저 규칙 그대로).
+- 위젯 확인 창: '대상 항목: X'(사용자가 앞 단계에서 실제로 고른 항목 먼저, 서버가 묶은 항목과 다르면 둘 다, 쪽 번호는 뺌). 경고 문구 뒤에 둠(경고 먼저 규칙 그대로).
 - 제목 패턴('… · 사이트')은 slot_hint로 안 씀(예전에는 첫 표본 이름이 힌트가 돼 위젯이 그 항목을 자동으로 골랐음 = 잘못된 대상).
 
 ### 1.3 파이프라인 게이트
@@ -112,7 +112,7 @@ item = 정답이 컬렉션/합친 상태지만 items/에 정답 주소의 항목
 
 ## 5. B0 (graph-fs, LLM 1회/요청) — **대기**
 
-학교 vLLM(`localhost:18001`)이 작업 내내 `/v1/models` 502였다(작업 시작 때, 14:53, 14:59, 15:00, 15:14, 15:19, 15:21, … 마지막 확인은 최종 보고에 적음). 5분 넘게 내려가 있어 지시대로 대기로 둔다.
+학교 vLLM(`localhost:18001`)이 작업 내내 `/v1/models` 502였다(작업 시작 때, 14:53, 14:59, 15:00, 15:14, 15:19, 15:21, 15:23, 15:48 — 전부 502). 5분 넘게 내려가 있어 지시대로 대기로 둔다.
 - 필요한 것: 새 지도(F−guard, F)의 `ls-llm-v0` 라벨(사이트당 상태 수만큼, 약 90회), B0 실행 A-llm(fresh4 새로 312회, 나머지는 graph-stage3 캐시 사본), F−guard, F(각 약 960회). 동시 3.
 - **재개 명령(한 줄)**: `bash eval/bt_b0.sh` (서버가 200이 아니면 아무것도 안 하고 끝남. 라벨 → B0 × {A-llm, F-guard, F} × {fresh4, fresh3, fresh2, fresh} → `eval.bt_report`)
 - B0 전 숫자(같은 coverage/llm 지도)는 graph-stage3 결과가 있다: fresh3 reachable 14/60, needs-confirmation 13/60 (`docs/reachable-analysis.md` §0).
@@ -142,6 +142,15 @@ item = 정답이 컬렉션/합친 상태지만 items/에 정답 주소의 항목
 - 실사이트 빌드는 안 했다(이번 지시에 크롤 없음). guard/harvest는 GET 열기·이미 찍은 관측만 쓰고 위험·robots·출처 검사를 그대로 받는다(테스트에서 POST 0 확인).
 - 수동 라벨: 갈라진 상태에는 손 라벨을 새로 안 썼다(F에 불리한 쪽).
 - 항목 이름은 페이지 글자다. 익명 빌드 기준 공개 글자지만, 로그인 상태로 빌드하면 개인 목록(예약 도서)이 항목이 될 수 있다 → 로그인 빌드에서는 `--harvest-items`를 켜지 말 것(지금 빌더는 익명만).
+
+## 8.1 독립 리뷰와 테스트 [측정]
+
+- 읽기 전용 code-reviewer 1회: HIGH 2(항목 없는 목표 키 모양이 바뀌어 `test_graph_stage3`·eval 스크립트가 깨짐, 긴 링크 이름이 빌드를 깸), MEDIUM 7, LOW 9. 고친 것과 안 고친 이유는 decisions-log '사전 등록 뒤 4'.
+  고친 빌더로 다시 빌드한 riverside/saesol 항목·그래프가 같고, 고친 서버로 fresh4 S0를 다시 돌린 312/312 에피소드가 같아서 결과 숫자는 그대로다.
+- 테스트(전부 통과): test_builder_templates 5/5, test_builder 10/10, test_builder_v01 9/9, test_builder_v02 6/6, test_builder_coverage 6/6, test_builder_word_templates 4/4,
+  test_security, test_widget_v2 16/16, test_widget_polish, test_confirm_slots 4/4, test_demo_e2e, test_pipeline 9/9, test_server_bundle 11/11, test_map_completeness 12/12,
+  test_numbers 10/10, test_viz 12/12, test_ui_states 10/10, test_page_globals, test_reachable_analysis 8/8, test_graph_stage3, schema test_schema.
+  (위젯을 바꿔서 `python tools/sync_extension.py`로 확장 사본을 맞춤 — 안 맞추면 test_demo_e2e가 '사본이 오래됨'으로 실패.)
 
 ## 9. 재현
 
