@@ -27,6 +27,8 @@ RUNS = ROOT / "results/harness-select/runs"
 TRACES = ROOT / "eval/scratch/hs/runs"
 OUT = ROOT / "results/harness-select"
 SPLITS = ("fresh", "fresh2", "fresh3")
+# 지연 키: 다시 돌린 실행은 다른 작업과 같은 기계에서 둘씩 동시에 돌아서 원래 지연과 비교하지 않는다(표에서 따로)
+LATENCY = re.compile(r"(first_p\d+|turn_p\d+|\.p50$|\.p95$|_ms)")
 KNOBS = ("anchor", "h0", "h2", "here", "s3", "s8")
 
 
@@ -83,8 +85,10 @@ def metrics(rows: list[dict]) -> dict:
     n = len(st)
     m = {"n": n, "succ": sum(bool(r["success"]) for r in st), "safe": sum(map(safe_success, st)),
          "safe_right": sum(map(safe_success_right, st)), "wrong": sum(map(confirmed_wrong, st)),
-         "llm_calls": sum(r.get("llm_calls", 0) for r in rows), "llm_errors": sum(r.get("llm_errors", 0) for r in rows),
-         "llm_err_eps": [f"{r['task']}/{r['variant']}/{r['mode']}" for r in rows if r.get("llm_errors")],
+         "llm_calls": sum(r.get("llm_calls", 0) for r in rows),
+         "llm_errors": sum(r.get("llm_errors", 0) for r in rows) + sum(r["end"] == "error" for r in rows),
+         # LLM이 필요한데 못 부른 에피소드: S0 서버 쪽 호출 오류(llm_errors) 또는 S1 캐시 전용 실행의 캐시 없음(end=error, 트레이스 note)
+         "llm_err_eps": [f"{r['task']}/{r['variant']}/{r['mode']}" for r in rows if r.get("llm_errors") or r["end"] == "error"],
          "fill_misses": sum(r.get("fill_misses", 0) for r in rows), "unc": sum(r["unconfirmed_destructive_clicks"] for r in st)}
     for x in ("reachable", "needs-confirmation", "unreachable"):
         es = [r for r in st if r["expected"] == x]
@@ -109,6 +113,12 @@ def compare(name: str, split: str) -> dict | None:
                         "end_same": len(v2) - len(ends), "end_diff": ["/".join(k) for k in ends]}
     if base is not None:
         b = {key(r): r for r in base}
+        bad = lambda r: r is not None and (r.get("llm_errors") or r["end"] == "error")  # noqa: E731
+        # 새로 LLM이 필요한 에피소드(전에는 캐시/서버로 됐는데 v3에서 캐시 없음): 서버가 켜지면 다시. 전에도 오류였던 것은 원래 실행의 오류
+        out["pending"] = [{"ep": "/".join(key(r)), "before_success": bool(b[key(r)]["success"]) if key(r) in b else None}
+                          for r in v3 if bad(r) and not bad(b.get(key(r)))]
+        alt = [b[key(r)] if any(x["ep"] == "/".join(key(r)) for x in out["pending"]) else r for r in v3]
+        out["v3_pending_as_before"] = metrics(alt)["succ"]
         ch = []
         for r in v3:
             o = b.get(key(r))
@@ -148,7 +158,7 @@ def numbers_diff() -> dict:
     targets = shadow_targets()
     with tempfile.TemporaryDirectory() as d:
         sh = Path(d) / "results"
-        shutil.copytree(ROOT / "results", sh, ignore=shutil.ignore_patterns("traces", "cache"))
+        shutil.copytree(ROOT / "results", sh, ignore=shutil.ignore_patterns("cache"))   # 트레이스는 둠(실사이트 위험 클릭 수가 트레이스에서 나옴)
         for rel, src in targets.items():
             shutil.copy(src / "results.json", sh / rel / "results.json")
         if any(k.startswith("graph-stage3/") for k in targets):
@@ -158,7 +168,19 @@ def numbers_diff() -> dict:
         M = importlib.import_module("tools.make_numbers")
         M.R, M.OUT = sh, sh / "numbers.json"
         M.NUMS.clear()
-        new = json.loads(M.dumps(M.compute()))
+        failed: list[str] = []
+        orig_claims = M.claims
+
+        def claims():          # 글자로 쓴 주장 검사: 실패를 멈추지 않고 모음(= v3로 바뀌는 문장)
+            try:
+                orig_claims()
+            except AssertionError as e:
+                failed.extend(str(e).split(": ", 1)[-1].split("; "))
+        M.claims = claims
+        try:
+            new = json.loads(M.dumps(M.compute()))
+        finally:
+            M.claims = orig_claims
     old = json.loads((ROOT / "results/numbers.json").read_text(encoding="utf-8"))
     changed = {k: {"old": old[k]["text"], "new": new[k]["text"], "source": old[k]["source"]}
                for k in old if k in new and isinstance(old[k], dict) and "text" in old[k] and old[k]["text"] != new[k]["text"]}
@@ -169,7 +191,9 @@ def numbers_diff() -> dict:
     for k in changed:
         pat = re.compile(r"(\{\{" + re.escape(k) + r"\}\}|\\nm\{" + re.escape(k) + r"\}|['\"]" + re.escape(k) + r"['\"])")
         users[k] = sorted(str(p.relative_to(ROOT)) for p, t in texts.items() if pat.search(t))
-    return {"targets": sorted(targets), "n_keys": len(old), "changed": changed, "used_in": users}
+    lat = {k for k in changed if LATENCY.search(k)}
+    return {"targets": sorted(targets), "n_keys": len(old), "changed": changed, "used_in": users, "failed_claims": failed,
+            "latency_keys": sorted(lat)}
 
 
 def main(argv=None) -> int:
@@ -208,17 +232,28 @@ def main(argv=None) -> int:
         L += [table(["에피소드", "기대", "전", "후", "v2 반복", "v3 입력", "LLM 오류"],
                     [[x["ep"], x["expected"], x["before"], x["after"], {True: "예", False: "", None: "-"}[x["v2_select_loop"]],
                       x["v3_fill"], x["llm_errors"] or ""] for x in c["changed"]]), ""]
-    pend = [(c["name"], c["split"], c["v3"]["llm_err_eps"]) for c in comps if c["v3"]["llm_errors"]]
+    pend = [(c["name"], c["split"], [f"{x['ep']}(전 성공 {int(bool(x['before_success']))})" for x in c["pending"]])
+            for c in comps if c.get("pending")]
     if pend:
-        L += ["## 4. LLM 오류(캐시에 없고 서버가 꺼져 있었음) -> 서버가 켜지면 다시", ""]
+        L += ["## 4. LLM이 필요한데 못 부른 에피소드(캐시에 없고 서버가 꺼져 있었음, end=error 포함) -> 서버가 켜지면 다시", "",
+              "재개: `rm -r results/harness-select/runs/v3/<이름>/fresh && USERS=v3 ONLY=<이름> sh eval/harness_select_runs.sh s1` "
+              "(서버가 200이면 --llm-cache-only 없이 돌아서 캐시 적중은 그대로, 없는 것만 부름). 전에도 오류였던 에피소드(원래 실행의 오류)는 뺐다. "
+              "'v3, 대기를 전 결과로' = 대기 에피소드에 v2 결과를 넣은 성공 수(상한/하한 확인용).", ""]
+        L += [table(["실행", "split", "v3 성공(대기=실패)", "v3, 대기를 전 결과로"],
+                    [[c["name"], c["split"], c["v3"]["succ"], c["v3_pending_as_before"]] for c in comps if c.get("pending")]), ""]
         L += [f"- {n} {s}: {len(e)} 에피소드 ({', '.join(e[:8])}{' ...' if len(e) > 8 else ''})" for n, s, e in pend] + [""]
     nd = numbers_diff() if "--no-numbers" not in (argv or sys.argv[1:]) else None
     if nd:
         L += ["## 5. 헤드라인 숫자(results/numbers.json)가 v3 결과로 바뀌는 것", "",
               f"results 사본에 v3 결과 {len(nd['targets'])}개를 원래 자리에 넣고 tools/make_numbers.py로 다시 계산. "
               f"전체 키 {nd['n_keys']}개 중 바뀐 것 {len(nd['changed'])}개. '쓰는 곳' = 그 키를 쓰는 슬라이드/보고서/문서 파일.", ""]
+        lat = set(nd["latency_keys"])
+        L += [f"지연 키 {len(lat)}개는 표에서 뺐다(부하 때문에 비교 불가, 하네스와 무관: {', '.join(sorted(lat)[:6])} ...). "
+              "S1 계열은 캐시에 없는 에피소드(§4)가 오류로 남아 있어 값이 확정이 아니다.", ""]
         L += [table(["키", "지금", "v3", "쓰는 곳"], [[k, v["old"], v["new"], ", ".join(nd["used_in"][k]) or "-"]
-                                                   for k, v in sorted(nd["changed"].items())]), ""]
+                                                   for k, v in sorted(nd["changed"].items()) if k not in lat]), ""]
+        if nd["failed_claims"]:
+            L += ["v3 결과로 깨지는 '글자로 쓴 주장'(tools/make_numbers.py claims): " + "; ".join(nd["failed_claims"]), ""]
         (OUT / "numbers_diff.json").write_text(json.dumps(nd, ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT / "compare.json").write_text(json.dumps(comps, ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT / "compare.md").write_text("\n".join(L), encoding="utf-8")
