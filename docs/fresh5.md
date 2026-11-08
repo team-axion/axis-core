@@ -146,7 +146,7 @@ python -m eval.run --systems S0,S1 --split fresh5 --tasks eval/tasks/fresh5_rive
 - 과제 형식: `eval/tasks/fresh4_riverside.jsonl` 앞 3줄, `eval/tasks.py`(로더/검사/판정), `eval/run.py` 인자 부분(grep), `docs/handoff-task-form.md` §4-6(칸 설명), `tests/test_leakcheck.py` 앞 80줄
 - 도구: `eval/leakcheck.py`, `eval/task_form.py`, `eval/fresh_gold.py`, `eval/fresh.py` 앞 80줄, `eval/env.py`(사이트 등록 부분), `observer/observer.js`(이름/ui 규칙 부분, grep)
 - `docs/decisions-log.md` 끝 25줄: **과제를 커밋한 뒤**(7a918891) 결정 기록을 덧붙이려고 열었다. 거기에 앞 브랜치들의 결과 요약 문장이 있었다(예: fresh4 확인 실패 원인).
-  과제 문장/정답은 그 전에 커밋되어 있었고, 그 뒤 과제 변경은 naming 재분류(6956503a, 규칙만)와 §5의 픽스처 코드 근거 수정(0건)뿐이다. 그 뒤 `tests/test_eval_smoke.py` 실패를 고치려고 `eval/maps/` 아래 디렉터리 이름만 `ls`로 봤다(내용은 안 엶). 주인이 이 점을 확인해 주면 좋겠다.
+  과제 문장/정답은 그 전에 커밋되어 있었고, 그 뒤 과제 변경은 naming 재분류(6956503a, 규칙만)와 §5의 픽스처 코드 근거 수정(0건)뿐이다. 그 뒤 `tests/test_eval_smoke.py` 실패를 고치려고 `eval/maps/` 아래 디렉터리 이름만 `ls`로 봤다(내용은 안 엶). 맨 끝 마무리 검사(바뀐 파일에서 TODO 같은 낱말 grep)에서 `docs/decisions-log.md`의 옛 줄 5개가 출력돼 fresh 헤드라인 숫자 한 줄이 보였다. 이때 과제는 이미 다 끝난 상태였고 그 뒤 과제는 안 바꿨다. 주인이 이 점을 확인해 주면 좋겠다.
 
 **안 연 파일**: `results/` 전부, `docs/*analysis*`, `docs/abstain-ideas.md`, `docs/builder-templates.md`, `docs/design-v2-*.md`, `docs/eval.md`,
 `eval/scratch`, `eval/maps`, `maps/`, `axis/label/specs`, 모든 episodes.csv·트레이스·LLM 기록, 이전 과제 파일 내용(fresh~fresh4, team, 예시 파일 — 위 형식 샘플 3줄 말고는
