@@ -145,6 +145,10 @@ class MapWidget:
             turn.raw = {"widget": turn.raw, "plan_llm": u}
         return turn
 
+    def options_check(self):
+        """(design-v2 1단계) 서버의 닫힌 선택지 대조가 걸렸으면 근거 dict, 아니면 None."""
+        return ((self.result or {}).get("result") or {}).get("options_check")
+
     def candidates(self) -> list[tuple]:
         r = (self.result or {}).get("result") or {}
         return [(c["goal"]["state_id"], c["goal"]["action_id"]) for c in r.get("candidates", [])]

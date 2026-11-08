@@ -77,7 +77,8 @@
       confirmAgain: '확인 시간이 지났어요. 확인 창에서 다시 확인하세요.',
       polluted: '이 페이지가 브라우저 기본 기능을 바꿔 놓아서 안내가 틀릴 수 있어요.',
       neutralized: '이 페이지가 브라우저 기본 기능 일부를 바꿨지만, 안내에 영향이 없게 우회했어요.',
-      searching: '찾는 중…', notFound: '지도에서 맞는 일을 찾지 못했어요. 다른 낱말로 적어 보세요.', routing: '경로를 찾는 중…',
+      searching: '찾는 중…', notFound: '지도에서 맞는 일을 찾지 못했어요. 다른 낱말로 적어 보세요.',
+      optMissing: '이 사이트에서 {0}에 \'{1}\'은(는) 고를 수 없어요. 고를 수 있는 값: {2}{3}', optSeen: ' (지도를 만들 때 본 값)', routing: '경로를 찾는 중…',
       chooseNoRoute: '여기서는 그 일로 가는 길이 지도에 없어요.', nSteps: '{0}단계', unreachable: '여기서 갈 수 없음',
       irrev: '되돌릴 수 없음', needConfirm: '확인 필요', unknownResult: '결과 모름', already: '이미 그 화면에 있어요.',
       lastWarn: '마지막 단계는 확인을 받은 뒤에 버튼 위치를 보여 줘요. 버튼은 직접 눌러요.', screenOf: '{0} 화면',
@@ -139,7 +140,8 @@
       confirmAgain: 'The confirmation expired. Confirm again in the dialog.',
       polluted: 'This page changed built-in browser functions, so the guide may be wrong.',
       neutralized: 'This page changed some built-in browser functions. The guide works around them.',
-      searching: 'Searching…', notFound: 'No match on this site map. Try other words.', routing: 'Finding a route…',
+      searching: 'Searching…', notFound: 'No match on this site map. Try other words.',
+      optMissing: 'This site does not offer \'{1}\' for {0}. Available: {2}{3}', optSeen: ' (as seen when the map was built)', routing: 'Finding a route…',
       chooseNoRoute: 'The map has no route from here to that task.', nSteps: '{0} steps', unreachable: 'Not reachable from here',
       irrev: 'Cannot be undone', needConfirm: 'Needs confirmation', unknownResult: 'Unknown result', already: 'You are already on that page.',
       lastWarn: 'The last step is shown only after you confirm it. You press the button yourself.', screenOf: '{0} page',
@@ -1414,7 +1416,10 @@
       S.token = r.token; S.sid = r.session_id; S.result = r; S.plan = r.plan; S.rev = r.rev; S.entryUrl = r.entry_url;
       S.lat.server_ms = r.latency_ms.total_ms;
       // 후보는 있는데 여기서 갈 수 있는 것이 하나도 없으면(plan 없음) 빈 상태로 두지 않고 말해 준다(fresh fr14 '문의')
-      setStatus(!r.candidates.length ? t('notFound') : r.plan ? '' : t('chooseNoRoute'));
+      // (design-v2 1단계) 닫힌 선택지 대조가 걸려 못 찾음이면 근거(칸, 요청 값, 가능한 값)를 말해 준다
+      var oc = r.options_check && r.options_check.mode === 'on' && !r.candidates.length ? r.options_check : null;
+      setStatus(oc ? t('optMissing', oc.slot, oc.value, oc.options.join(', '), oc.volatile ? t('optSeen') : '')
+        : !r.candidates.length ? t('notFound') : r.plan ? '' : t('chooseNoRoute'));
       S.phase = r.plan ? 'preview' : 'panel';
       render();
       S.lat.preview_ms = Math.round((performance.now() - S.lat.t_enter) * 10) / 10;
