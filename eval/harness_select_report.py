@@ -102,9 +102,11 @@ def compare(name: str, split: str) -> dict | None:
     base = v2 if v2 is not None else rr
     out["base"] = "v2 다시" if v2 is not None else ("원래 결과" if rr else None)
     if rr is not None and v2 is not None:
-        a = {key(r): r for r in rr}
-        diff = [k for k in map(key, v2) if k in a and bool(a[k]["success"]) != bool({key(r): r for r in v2}[k]["success"])]
-        out["repro"] = {"n": len(v2), "same": len(v2) - len(diff), "diff": ["/".join(k) for k in diff]}
+        a, b2 = {key(r): r for r in rr}, {key(r): r for r in v2}
+        diff = [k for k in b2 if k in a and bool(a[k]["success"]) != bool(b2[k]["success"])]
+        ends = [k for k in b2 if k in a and a[k]["end"] != b2[k]["end"]]
+        out["repro"] = {"n": len(v2), "same": len(v2) - len(diff), "diff": ["/".join(k) for k in diff],
+                        "end_same": len(v2) - len(ends), "end_diff": ["/".join(k) for k in ends]}
     if base is not None:
         b = {key(r): r for r in base}
         ch = []
@@ -191,11 +193,11 @@ def main(argv=None) -> int:
                  "unreachable", "확인 없는 위험 클릭", "입력 값 확인 실패", "LLM 호출/오류"], body), ""]
     L += ["## 2. 재현(v2 다시 = 원래 결과?)과 전/후 검정", ""]
     body = [[c["name"], c["split"], c["ref"] or "-",
-             f"{c['repro']['same']}/{c['repro']['n']}" if c.get("repro") else "-",
+             f"{c['repro']['same']}/{c['repro']['n']} (끝 {c['repro']['end_same']})" if c.get("repro") else "-",
              ", ".join(c["repro"]["diff"][:6]) + (" ..." if c.get("repro") and len(c["repro"]["diff"]) > 6 else "") if c.get("repro") else "",
              len([x for x in c.get("changed", []) if x["success_changed"]]), len(c.get("changed", [])),
              c.get("cluster_succ", "-"), c.get("cluster_safe", "-")] for c in comps]
-    L += [table(["실행", "split", "원래 결과", "v2 다시 = 원래(에피소드)", "다른 에피소드", "성공 바뀜", "성공/끝 바뀜",
+    L += [table(["실행", "split", "원래 결과", "v2 다시 = 원래(성공, 끝난 이유)", "성공이 다른 에피소드", "성공 바뀜", "성공/끝 바뀜",
                  "성공 v3 - v2 [95%]", "안전 성공 v3 - v2"], body), ""]
     L += ["## 3. 바뀐 에피소드 (성공 또는 끝난 이유가 바뀐 것)", "",
           "v3 입력 = v3 트레이스의 select 기록(선택 상자 이름=고른 값(방법)), X = 값 확인 실패. v2 반복 = v2 트레이스에 같은 선택 상자 테두리 연속.", ""]

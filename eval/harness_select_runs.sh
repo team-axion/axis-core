@@ -5,6 +5,7 @@
 #   sh eval/harness_select_runs.sh cached            # LLM 캐시: B0, S0+G-cov, S0+Gg, S0+Gg-b (fresh*), S0+G, S0+L+R (fresh)  x  v2, v3
 #   sh eval/harness_select_runs.sh s1                # final-v1의 S1 계열 6개(fresh)  x  v2, v3 (상태가 바뀐 에피소드는 캐시 없음 -> 학교 LLM)
 #   sh eval/harness_select_runs.sh knobs             # graph-stage3 손잡이 6개(fresh*)  v3만(B0의 v2 재현으로 갈음)
+#   sh eval/harness_select_runs.sh oracle            # reachable 분석 오라클 (i) 목표 주입(원래/오라클 지도)을 v3로, LLM 0
 #   sh eval/harness_select_runs.sh report            # results/harness-select/{compare.md, compare.json}
 # ONLY="B0 S0" USERS="v3" SPLITS="fresh3" 로 일부만. LLM 서버가 꺼져 있으면 LLM 실행은 --llm-cache-only(캐시에 없는 것은 llm_errors로 남음).
 # 출력: results/harness-select/runs/<user>/<이름>/<split>/{results.json,summary.md} (트레이스·캐시는 git 밖)
@@ -83,6 +84,20 @@ free) loop "S0 S0-cov" "fresh fresh2 fresh3"; loop "S0-bv02" "fresh" ;;
 cached) loop "B0 S0+G-cov S0+Gg S0+Gg-b" "fresh fresh2 fresh3"; loop "S0+G S0+L+R" "fresh" ;;
 s1) loop "S1-rep1 S1+M S1-rep2 S1-rep3 S1-v3n S1+M-v3n" "fresh" ;;
 knobs) USERS=${USERS:-v3} loop "anchor h0 h2 here s3 s8" "fresh fresh2 fresh3" ;;
+oracle)        # reachable 분석 오라클 사다리를 v3로(LLM 0): 원래 지도/오라클 지도에 정답 목표 주입. --select-fix(진단판)와 비교
+  mkdir -p $H/maps
+  [ -d $H/maps/oracle ] || cp -R $RA/eval/scratch/maps/oracle $H/maps/
+  mkdir -p eval/scratch/maps && for k in coverage oracle; do [ -e eval/scratch/maps/$k ] || ln -s ../hs/maps/$k eval/scratch/maps/$k; done
+  for s in ${SPLITS:-fresh3 fresh2 fresh}; do
+    for k in goal goal_omap; do
+      out=results/harness-select/oracle/v3/$k/$s
+      [ -f $out/results.json ] && continue
+      mk=llm; [ $k = goal_omap ] && mk=oracle
+      AXIS_EVAL_USER=v3 $P -m eval.ra_oracle goal --map-kind $mk --split $s --out $H/oracle/v3/$k/$s > $H/logs/oracle-$k-$s.log 2>&1
+      mkdir -p $out && cp $H/oracle/v3/$k/$s/results.json $out/
+      echo "$(date +%H:%M:%S) oracle $k $s: $(tail -n1 $H/logs/oracle-$k-$s.log)"
+    done
+  done ;;
 report) $P -m eval.harness_select_report ;;
 *) echo "모르는 단계: $1"; exit 2 ;;
 esac

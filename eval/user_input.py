@@ -37,12 +37,13 @@ PROBE_JS = """([x, y]) => {
   const e = e0 && e0.closest('a[href],button,input,select,textarea,[role],[contenteditable=""],[contenteditable=true]');
   if (!e) return null;
   return {tag: e.tagName.toLowerCase(), type: (e.getAttribute('type') || '').toLowerCase(), multiple: !!e.multiple,
-          size: e.size || 0, checked: !!e.checked, editable: !!e.isContentEditable};
+          size: e.size || 0, checked: e.tagName === 'INPUT' ? !!e.checked : e.getAttribute('aria-checked') === 'true', editable: !!e.isContentEditable};
 }"""
 HANDLE_JS = """([x, y]) => { const e0 = document.elementFromPoint(x, y);
   return e0 && e0.closest('a[href],button,input,select,textarea,[role],[contenteditable=""],[contenteditable=true]'); }"""
 OPTIONS_JS = "s => Array.from(s.options).map(o => ({label: o.label, disabled: o.disabled || !!(o.parentElement && o.parentElement.disabled)}))"
 SELECTED_JS = "s => s.selectedIndex < 0 ? null : s.options[s.selectedIndex].label"
+CHECKED_JS = "e => e.tagName === 'INPUT' ? !!e.checked : e.getAttribute('aria-checked') === 'true'"   # 진짜 체크박스 / role=checkbox·switch
 TEXTY = {"", "text", "search", "email", "tel", "url", "password", "number"}
 CLICKY = {"button", "submit", "reset", "image", "color", "range", "radio"}
 ON = re.compile(r"^(on|true|1|yes|check(ed)?|켜기|켬|예|선택|동의)$", re.I)
@@ -88,7 +89,18 @@ def _keys(page, text: str) -> None:
 
 
 def pick_select(page, h, el: dict, val: str) -> dict:
-    """닫힌 select(드롭다운): 눌러 열고 -> 이름 치기 -> 확인 -> (틀리면) 첫 글자 돌기 -> Tab."""
+    """닫힌 select(드롭다운): 눌러 열고 -> 이름 치기 -> 확인 -> (틀리면) 첫 글자 돌기 -> Tab.
+    타자 선택은 중간 옵션마다 change를 낸다(사람이 키보드로 고를 때와 같음). change에 페이지를 옮기는 select면 그 순간 요소가
+    사라지므로 거기서 멈추고 navigated=True로 남긴다(지금 픽스처에는 없음)."""
+    try:
+        return _pick_select(page, h, el, val)
+    except Exception as e:  # noqa: BLE001  (요소가 사라짐: 페이지 이동)
+        if "context was destroyed" in str(e) or "not attached" in str(e) or "navigation" in str(e).lower():
+            return {"navigated": True, "value_ok": None, "method": "typeahead", "error": str(e)[:120]}
+        raise
+
+
+def _pick_select(page, h, el: dict, val: str) -> dict:
     opts = h.evaluate(OPTIONS_JS)
     i, how = choose_option(opts, val)
     out = {"want": opts[i]["label"] if i is not None else None, "match": how, "method": "typeahead"}
@@ -192,7 +204,7 @@ def act_v3(page, task: dict, el: dict, suggested: str | None, did: dict) -> dict
         else:
             did["kind"] = "skip_already"          # 이미 원하는 상태: 사람은 안 누름(그래도 행동 1회로 셈, 위젯은 진행 안 함)
         if target is not None:
-            did["fill"] = {"want": target, "got": h.evaluate("e => !!e.checked") if h else None}
+            did["fill"] = {"want": target, "got": h.evaluate(CHECKED_JS) if h else None}
             did["fill"]["value_ok"] = did["fill"]["got"] == target
     elif tag == "input" and ty == "file":
         page.mouse.click(el["x"], el["y"])

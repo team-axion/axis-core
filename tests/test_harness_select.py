@@ -8,7 +8,7 @@
 3. v3 한글·영어 select: 보이는 이름으로 골라짐, change는 isTrusted(위젯 관문), 마지막 change 값 = 고른 값
 4. v3 select 경계: 앞부분이 같은 옵션('Room A+' 뒤의 'Room A'), 같은 이름 둘, 꺼진 옵션(원해도 못 고름 -> 대체, 꺼진 것은 안 고름),
    이미 그 값(누르기만, change 없음), 값으로 시작하는 옵션 하나('Westside' -> 'Westside branch'), 목록 상자(multiple)
-5. v3 다른 입력: 날짜(en-GB 순서), 숫자 기본값, <input list>, 라디오, 체크박스(켜기 지시 / 이미 켜짐 / 지시 없음), textarea 한글,
+5. v3 다른 입력(5c: role=checkbox/switch는 aria-checked, change에 페이지를 옮기는 select는 navigated로 남음): 날짜(en-GB 순서), 숫자 기본값, <input list>, 라디오, 체크박스(켜기 지시 / 이미 켜짐 / 지시 없음), textarea 한글,
    파일(누르기만, 'ignored' 기록), time(키 입력 안 됨 -> value_ok=False로 드러남)
 6. 확인 대상: executor.confirm_target(같은 버튼·다른 항목), report.confirmed_wrong/right의 옛 행 되채우기(false_confirms, gold_confirmed)
 7. reachable 분석이 찾은 B0 '확인 창은 떴는데 다른 항목' 22 에피소드가 전부 confirmed_wrong으로 셈(커밋된 행 + episodes.csv)
@@ -166,6 +166,24 @@ def test_v3_other_inputs():
     return "date/number/list/radio/checkbox/textarea 됨, file=ignored, time=value_ok False(목록)"
 
 
+def test_v3_aria_and_nav():
+    """role=checkbox/switch는 aria-checked로 상태를 읽음(켜기 지시 + 이미 켜짐 -> 안 누름, 끄기 지시 -> 누름).
+    change에 페이지를 옮기는 select는 하네스 오류 대신 navigated로 남음."""
+    p = page()
+    push, night = use(p, "#push"), use(p, "#night")
+    v = p.evaluate("() => [push.getAttribute('aria-checked'), night.getAttribute('aria-checked')]")
+    assert push["kind"] == "skip_already" and push["fill"]["value_ok"], push
+    assert night["kind"] == "click" and night["fill"]["value_ok"] and v == ["true", "false"], (night, v)
+    from tests.fixtures.harness_inputs import NAV_PAGE
+    p.set_content(NAV_PAGE)
+    b = p.locator("#sort").bounding_box()
+    el = X.identify(p, [b["x"], b["y"], b["width"], b["height"]])
+    did = X.act(p, {"inputs": {"^정렬$": "높은 가격순"}}, el, None)
+    p.context.close()
+    assert did["kind"] == "select" and did["fill"].get("navigated") is True, did
+    return f"aria: push={push['kind']}, night={night['kind']}; 이동하는 select: navigated"
+
+
 def test_v2_other_inputs_silent():
     """v2가 조용히 실패하던 것(문서 표의 근거): date 빈 값, <input list> 아무것도 안 함, 이미 켜진 체크박스를 끔."""
     p = page()
@@ -233,13 +251,14 @@ def test_e2e_fs12():
     with tempfile.TemporaryDirectory() as d:
         tf = Path(d) / "t.jsonl"
         tf.write_text(json.dumps(t, ensure_ascii=False) + "\n", encoding="utf-8")
+        prev = X.USER
         for user in ("v2", "v3"):
             X.USER = user
             try:
                 assert R.main(["--systems", "S0", "--tasks", str(tf), "--split", "fresh", "--variants", "typo", "--workers", "1",
                                "--out", str(Path(d) / user)]) == 0
             finally:
-                X.USER = "v3"
+                X.USER = prev
             out[user] = json.loads((Path(d) / user / "results.json").read_text(encoding="utf-8"))["rows"][0]
     v2, v3 = out["v2"], out["v3"]
     assert v2["user_rules"] == "v2" and not v2["success"] and v2["end"] == "action_budget", (v2["end"], v2["user_rules"])
@@ -255,6 +274,7 @@ def main() -> int:
     check("4 v3 select 경계(앞부분, 같은 이름, 꺼짐, 이미, 목록 상자)", test_v3_select_edges)
     check("5 v3 다른 입력", test_v3_other_inputs)
     check("5b v2 다른 입력이 조용히 실패하던 것", test_v2_other_inputs_silent)
+    check("5c v3 aria 체크박스/스위치, change에 이동하는 select", test_v3_aria_and_nav)
     check("6 확인 대상(같은 버튼·다른 항목, 옛 행 되채우기)", test_confirm_target)
     check("7 reachable 분석 B0 22 에피소드", test_ra_22)
     if "b" in _PW:               # 실행기(eval.run)가 자기 Playwright를 띄우므로 먼저 닫음
