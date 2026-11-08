@@ -27,8 +27,8 @@ xelatex main && bibtex main && xelatex main && xelatex main          # -> main.p
 | `make_tables.py` | 표 10개를 결과 파일에서 다시 계산(`eval.compare`, `eval.rq2`, `eval.stats` 함수 그대로). 본문에 넣는 것은 `final`(final-v1 fresh), `gsel`(graph-select 고르는 집합), `labeler` 셋이고, 나머지(옛 TEST rq1, determinism, safety, ko, rq2_noise, rq2_labels, stale)는 만들기만 한다. 표 숫자는 손으로 안 옮겼다 |
 | `tables/*.tex` | 생성된 표(손으로 고치지 말 것) |
 | `numbers.tex` | 본문 숫자 매크로 `\nm{키}`(`tools/render_numbers.py`가 `results/numbers.json`에서 생성, 손으로 고치지 말 것) |
-| `figures/` | `rq2-noise.pdf`, `mini-admin-route.pdf`(`docs/figures/*.svg`를 `rsvg-convert -f pdf`로 변환), 위젯 화면 `w1-…png`, `w6-…png`(`docs/demo-assets/` 복사) |
-| `refs.bib` | 항목 20개, 본문 인용 19개(WebLINX는 2026-11-07 8쪽을 맞추며 본문에서 뺌). 2026-11-07 WebNavigator, PageGuide, GuideWeb을 arXiv 초록으로 확인해 더함. arXiv 항목은 2026-11-06 arXiv API로 제목/저자 확인. 그 밖(Crawljax, BM25, Wilson, McNemar, WoB)은 잘 알려진 출판 정보 |
+| `figures/` | `rq2-noise.pdf`(2026-11-08 narrative-v3에서 8쪽을 맞추려고 본문에서 뺌, 파일은 남김), `mini-admin-route.pdf`(`docs/figures/*.svg`를 `rsvg-convert -f pdf`로 변환), 위젯 화면 `w1-…png`, `w6-…png`(`docs/demo-assets/` 복사) |
+| `refs.bib` | 항목 20개, 본문 인용 18개(WebLINX는 2026-11-07, Agent Workflow Memory는 2026-11-08 8쪽을 맞추며 본문에서 뺌). 2026-11-07 WebNavigator, PageGuide, GuideWeb을 arXiv 초록으로 확인해 더함. arXiv 항목은 2026-11-06 arXiv API로 제목/저자 확인. 그 밖(Crawljax, BM25, Wilson, McNemar, WoB)은 잘 알려진 출판 정보 |
 
 ## 숫자 출처 규칙
 

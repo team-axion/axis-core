@@ -5406,6 +5406,16 @@
   "text": "0",
   "source": "results/harness-select/compare.json (v2 성공 -> v3 실패 에피소드, 지도 쪽 실행)"
  },
+ "hs.v3.S0+G.nc": {
+  "value": 6.67,
+  "text": "7",
+  "source": "results/harness-select/runs/v3/S0+G/fresh/results.json"
+ },
+ "hs.v3.S0+G.nc.n": {
+  "value": 60,
+  "text": "60",
+  "source": "results/harness-select/runs/v3/S0+G/fresh/results.json"
+ },
  "hs.v3.S0+G.nc_confirmed": {
   "value": 4,
   "text": "4",
@@ -5445,6 +5455,16 @@
   "value": 43.82,
   "text": "44",
   "source": "results/harness-select/runs/v3/S0+G/fresh/results.json"
+ },
+ "hs.v3.S0+L+R.nc": {
+  "value": 8.33,
+  "text": "8",
+  "source": "results/harness-select/runs/v3/S0+L+R/fresh/results.json"
+ },
+ "hs.v3.S0+L+R.nc.n": {
+  "value": 60,
+  "text": "60",
+  "source": "results/harness-select/runs/v3/S0+L+R/fresh/results.json"
  },
  "hs.v3.S0+L+R.nc_confirmed": {
   "value": 5,
@@ -5486,6 +5506,16 @@
   "text": "38",
   "source": "results/harness-select/runs/v3/S0+L+R/fresh/results.json"
  },
+ "hs.v3.S0-bv02.nc": {
+  "value": 1.67,
+  "text": "2",
+  "source": "results/harness-select/runs/v3/S0-bv02/fresh/results.json"
+ },
+ "hs.v3.S0-bv02.nc.n": {
+  "value": 60,
+  "text": "60",
+  "source": "results/harness-select/runs/v3/S0-bv02/fresh/results.json"
+ },
  "hs.v3.S0-bv02.nc_confirmed": {
   "value": 1,
   "text": "1",
@@ -5525,6 +5555,16 @@
   "value": 21.76,
   "text": "22",
   "source": "results/harness-select/runs/v3/S0-bv02/fresh/results.json"
+ },
+ "hs.v3.S0.nc": {
+  "value": 1.67,
+  "text": "2",
+  "source": "results/harness-select/runs/v3/S0/fresh/results.json"
+ },
+ "hs.v3.S0.nc.n": {
+  "value": 60,
+  "text": "60",
+  "source": "results/harness-select/runs/v3/S0/fresh/results.json"
  },
  "hs.v3.S0.nc_confirmed": {
   "value": 1,
@@ -6211,9 +6251,14 @@
   "text": "13",
   "source": "maps/mini-admin/mini-admin-20261029-d00a70-rev3/{states,actions}.jsonl"
  },
+ "msafe.distinct": {
+  "value": 988,
+  "text": "988",
+  "source": "results/{final-v1,graph-select,graph-stage3,builder-templates/guide,harness-select/runs}/**/{S0*,B0*,S0+Gg-b}/results.json (서로 다른 (split, 과제, 변형, mode), 나머지는 지도/설정/사용자 규칙을 바꿔 다시 돌린 것)"
+ },
  "msafe.eps": {
   "value": 15396,
-  "text": "15396",
+  "text": "15,396",
   "source": "results/{final-v1,graph-select,graph-stage3,builder-templates/guide,harness-select/runs}/**/{S0*,B0*,S0+Gg-b}/results.json"
  },
  "msafe.runs": {
@@ -7726,6 +7771,11 @@
   "text": "20",
   "source": "results/reachable-analysis/summary.json (ladder|fresh2+fresh3 reachable / S0 실제)"
  },
+ "ra.f3r.exact": {
+  "value": 2,
+  "text": "2",
+  "source": "results/reachable-analysis/episodes.csv (fresh3 reachable 중 gold_rep exact)"
+ },
  "ra.f3r.inject.k": {
   "value": 15,
   "text": "15",
@@ -7860,6 +7910,11 @@
   "value": 1.0,
   "text": "p = 1.0",
   "source": "results/reachable-analysis/summary.json (ladder|fresh2+fresh3 reachable split / 검색+선택(목표 - B0)) (eval.stats.cluster_test sign-flip)"
+ },
+ "ra.f3r.tasks": {
+  "value": 12,
+  "text": "12",
+  "source": "results/reachable-analysis/episodes.csv (fresh3 reachable 과제)"
  },
  "ra.fr.B0.k": {
   "value": 81,

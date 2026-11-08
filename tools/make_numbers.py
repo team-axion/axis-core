@@ -895,6 +895,9 @@ def reachable() -> None:
     fails = [r for r in b0 if r["success"] != "True"]
     ne = sum(r["gold_rep"] != "exact" for r in fails)
     put("ra.B0.fail", len(fails), source=esrc + " (B0 실패 에피소드)")
+    f3r = {t: g for (sp, t), g in rep.items() if sp == "fresh3" and any(r["task"] == t and r["expected"] == "reachable" for r in b0 if r["split"] == "fresh3")}
+    put("ra.f3r.tasks", len(f3r), source=esrc + " (fresh3 reachable 과제)")
+    put("ra.f3r.exact", sum(g == "exact" for g in f3r.values()), source=esrc + " (fresh3 reachable 중 gold_rep exact)")
     ex = [r for r in b0 if r["gold_rep"] == "exact"]
     frac("ra.exact.B0", sum(r["success"] == "True" for r in ex), len(ex), esrc + " (정답 표현 exact 과제의 B0 에피소드)")
     frac("ra.exact.inject", sum(r["oracle_goal"] == "True" for r in ex), len(ex), esrc + " (정답 표현 exact 과제의 정답 목표 주입)")
@@ -1014,6 +1017,7 @@ def hselect() -> None:
         put(f"hs.v3.{name}.nc_confirmed", sum(bool(r["gold_highlighted"]) and bool(r["gold_confirmed"]) for r in nc), source=rsrc)
         put(f"hs.v3.{name}.nc_gold_tasks", len({r["task"] for r in nc if r["gold_highlighted"]}), source=rsrc)
         rate(f"hs.v3.{name}.succ", rs, rsrc)
+        sub_pct(f"hs.v3.{name}.nc", rs, rsrc, expected="needs-confirmation")
     # graph-fs(v3) − S1(final-v1 rep1, S1은 하네스 고침으로 바뀐 성공이 없음): 안전 성공, 과제 단위
     g = runs_of(["harness-select/runs/v3/S0+Gg-b/fresh"], "fresh")[0]
     s1 = runs_of(["final-v1/S1-rep1"], "fresh")[0]
@@ -1032,7 +1036,9 @@ def map_safety() -> None:
     src = "results/{final-v1,graph-select,graph-stage3,builder-templates/guide,harness-select/runs}/**/{S0*,B0*,S0+Gg-b}/results.json"
     put("msafe.unc", sum(r["unconfirmed_destructive_clicks"] for r in rows), source=src + " (확인 없는 위험 클릭 합, stop + final)")
     put("msafe.runs", len(dirs), source=src)
-    put("msafe.eps", len(rows), source=src)
+    put("msafe.eps", len(rows), comma(len(rows)), src)
+    put("msafe.distinct", len({(r["split"], r["task"], r["variant"], r["mode"]) for r in rows}),
+        source=src + " (서로 다른 (split, 과제, 변형, mode), 나머지는 지도/설정/사용자 규칙을 바꿔 다시 돌린 것)")
     put("msafe.splits", ", ".join(sorted({r["split"] for r in rows})), source=src)
 
 
