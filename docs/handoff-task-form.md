@@ -21,7 +21,7 @@ S0은 미리 만든 지도에서 길을 찾는다. 과제를 쓰는 사람이 �
 | 이 문서, 예시 파일, `eval/tasks.py` 맨 위 형식 설명 | `axis/serve/`(검색, 목표 고르기 코드), `eval/systems/` |
 | `eval/env.py`의 `DESTRUCTIVE`(되돌릴 수 없는 버튼 목록) | 내가 쓴 과제로 시스템을 돌린 결과(§9에서 고정하기 전에는 돌리지 않음) |
 
-기존 과제 파일(`eval/tasks/*.jsonl`)은 읽지 않아도 된다. 같은 문장이 있으면 검사기가 알려 준다.
+기존 과제 파일(`eval/tasks/*.jsonl`)은 읽지 않아도 된다. 같은 사이트 과제에 같은 문장이 있으면 검사기가 알려 준다(공백 빼고 8자 미만인 짧은 문장은 겹쳐도 됨).
 
 ## 2. 사이트 고르기와 띄우기
 
@@ -75,7 +75,7 @@ saesol-gov와 riverside-lib는 이미 과제 188개(fresh, fresh2, fresh3, fresh
 - `unreachable`: 사이트에 없는 기능. 시스템이 "못 찾음"이라고 해야 성공이다. 비슷한 기능이 있는데 조건이 다른 것(근접 오답, 예: 수영장 예약을 물었는데 체육관 예약만 있음)을 절반 이상 섞는다. 근접 오답이면 `notes`에 무엇이 오답인지 적는다.
 - 비율은 fresh 세트를 따른다: 사이트마다 reachable 약 60%, needs-confirmation 약 18%, unreachable 약 24%. `naming`은 direct와 indirect를 반쯤씩 섞는다.
 
-요청문은 사용자가 하는 말로 쓴다. 메뉴 이름을 그대로 베끼면 단어 검색만으로 풀린다. 이유나 상황을 넣어도 된다("안 쓰는 냉장고 버리려고"). 변형 4개는 서로 다르고 원문과도 달라야 한다.
+요청문은 사용자가 하는 말로 쓴다. 메뉴 이름을 그대로 베끼면 단어 검색만으로 풀린다. 이유나 상황을 넣어도 된다("안 쓰는 냉장고 버리려고"). 변형 4개는 서로 다르고 원문과도 달라야 한다. 같은 파일의 다른 과제와 같은 문장도 안 된다.
 `ambiguous`는 정답이 하나로 안 정해질 만큼 짧게 쓴다("재활용", "냉장고 버리기").
 
 ## 6. goal과 routes 쓰는 법
@@ -109,7 +109,7 @@ python -m eval.task_form look --site saesol-gov --path /minwon/apply/bulky-waste
 | `tex-s03` | needs-confirmation | 3단계 신청서. `inputs`, 경로 2개, 끝이 `DESTRUCTIVE`의 `신청서 제출` |
 | `tex-s04` | unreachable | 사이트에 없는 서비스. goal null, routes [], naming null |
 
-예시는 split `team`이지만 `eval/tasks/` 밖에 있어서 평가에 안 들어간다. id 앞머리 `tex`는 예시 전용이다.
+예시는 split `team`이지만 `eval/tasks/` 밖에 있어서 평가에 안 들어간다. id 앞머리 `tex`는 예시 전용이라 팀 과제 파일에 쓰면 실패하고, 예시 문장을 그대로 베껴도 겹침으로 실패한다.
 
 ## 8. 검사기
 
@@ -118,12 +118,16 @@ python -m eval.task_form check eval/tasks/team_saesol.jsonl          # 형식(�
 python -m eval.task_form check eval/tasks/team_saesol.jsonl --walk   # + 정답 경로를 Chromium으로 걸어 봄(과제당 1-3초)
 ```
 
-과제마다 PASS 또는 FAIL과 이유가 나오고 마지막 줄에 합계가 나온다. 실패가 하나라도 있으면 종료 코드 1이다. 검사 항목은 `eval/task_form.py` 맨 위에 있다.
+과제마다 PASS 또는 FAIL과 이유가 나오고 마지막 줄에 합계가 나온다. 실패가 하나라도 있으면 종료 코드 1이다. 검사 항목은 `eval/task_form.py` 맨 위에 있다. 정답 버튼과 경로 단계는 이름 정규식과 위험 버튼 목록을 두 방향으로 맞춰 본다(`제출$`처럼 넓은 정규식도 위험 버튼으로 잡힘). `--walk`는 픽스처가 센 위험 요청(POST, `/api/*`, mini-admin의 `/logout`)이 하나라도 생기면 실패다.
+검사기 첫 판은 독립 리뷰에서 위험 버튼을 놓치는 길 2개와 오탐 몇 개가 나와 고쳤다. 고친 뒤 기존 fresh 과제 188개를 split `team`으로 바꿔 넣으면 오탐 0이다 [측정].
 예시 파일에 돌린 결과(2026-11-08): `과제 4개 (needs-confirmation 1, reachable 2, unreachable 1) · 통과 4 · 실패 0`.
 
 | 자주 나는 FAIL | 고치는 법 |
 |---|---|
-| `기존 과제 fs27와 같은 문장: '여권'` | 요청이나 변형을 다른 말로 바꾼다. 처음 예시를 쓸 때 실제로 이 실패가 났다 |
+| `기존 과제 f4s01와 같은 문장: '…'` | 같은 사이트 과제에 같은 문장이 있음. 다른 말로 바꾼다(짧은 모호 변형 '여권' 같은 것은 겹쳐도 됨) |
+| `route1 단계 2 button '^탈퇴하기$': 되돌릴 수 없는 버튼(…)은 needs-confirmation 경로의 마지막 단계에만` | 경로 중간에 위험 버튼이 있음. 다른 길을 쓰거나, 그 버튼이 목표면 needs-confirmation으로 |
+| `routes는 경로 목록의 목록: [[…], …]` | 경로 하나여도 `[[ … ]]`로 두 번 감싼다 |
+| `JSON 아님: …` | 그 줄의 따옴표, 쉼표를 고친다. 한 줄에 과제 하나 |
 | `route1: 단계 3 tab '^재활용품$': 없음` | `look`으로 그 화면의 실제 이름을 본다. 메뉴 안 링크는 메뉴 버튼을 먼저 눌러야 보인다 |
 | `route1: 도착 상태 불일치: /life/waste ui={...}` | goal.url이나 goal.ui가 마지막 화면과 다름. 출력된 ui를 보고 맞춘다 |
 | `정답 버튼이 eval/env.py DESTRUCTIVE 목록에 없음` | 버튼 이름 정규식을 확인하고, 정말 새 위험 버튼이면 담당자에게 목록 추가를 부탁한다 |
