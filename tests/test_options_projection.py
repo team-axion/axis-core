@@ -131,6 +131,15 @@ def test_check_fires_and_not():
              (s, fac, "접수번호 2026-1014 철회")]
     for m, g, q in quiet:
         assert O.check(m, q, g) is None, (q, O.check(m, q, g))
+    # 독립 리뷰가 찾은 잘못 걸림(기간 'N일', 시각 범위의 끝, 약어) -> 안 건다
+    for m, g, q in [(s, fac, "11월 20일에 체육관 3일 동안 빌리고 싶어요"), (s, fac, "1일 이용료 얼마"),
+                    (s, fac, "11월 22일 저녁, 7일 전 취소 가능?"), (s, fac, "3박 4일 예약"), (s, fac, "매월 15일 예약"),
+                    (s, fac, "5일간 예약"), (r, date, "17일 10시부터 12시까지 스터디룸"), (r, date, "Mon 17 Nov 14:00-16:00 room"),
+                    (r, date, "Room B 6명 17일 18시~20시"), (r, pick, "PDF로 수령"), (r, pick, "Central 지점에서 수령, SMS로 수령 알림"),
+                    (r, date, "27인치 모니터 있는 방"), (r, date, "1인칭 게임 2시즌 10시")]:
+        assert O.check(m, q, g) is None, (q, O.check(m, q, g))
+    assert O.check(r, "17일 11시부터 12시까지", date)["value"] == "11시"     # 시작 값은 그대로 대조, 글자 그대로 보임
+    assert O.clocks("밤 12시") == [{0}]
     # 닫힌 칸 없는 화면은 절대 안 건다
     entry = {"state_id": r.entry, "action_id": None}
     assert O.check(r, "Northside 지점 10명 25일", entry) is None

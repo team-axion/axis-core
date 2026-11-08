@@ -51,27 +51,46 @@ def dates(text: str) -> list[tuple[Optional[int], int]]:
         for m in re.finditer(p, t, flags=re.I):
             out.append(f(m))
         t = re.sub(p, " ", t, flags=re.I)
-    for m in re.finditer(r"(?<![\d\-.])(\d{1,2})\s*일(?!\s*요일|요)", t):
-        out.append((None, int(m[1])))
+    # 남은 'D일': 월이 붙은 날짜가 이미 있으면 안 읽고(그 밖의 'N일'은 기간일 때가 많음), 기간·횟수 꼴('3일 동안', '5일간', '7일 전',
+    # '1일 이용료', '3박 4일', '매월 15일')도 안 읽는다(리뷰 HIGH)
+    if not out:
+        for m in re.finditer(r"(?<![\d\-.박])(\d{1,2})\s*일(?!\s*요일|요|\s*(?:간|동안|이내|전|후|권|째|분|치|씩|이용|짜리))", t):
+            if re.search(r"(매월|매달|박)\s*$", t[:m.start()]):
+                continue
+            out.append((None, int(m[1])))
     return [(mo, d) for mo, d in out if 1 <= d <= 31 and (mo is None or 1 <= mo <= 12)]
+
+
+def _range_end(text: str, m) -> bool:
+    """범위의 끝 값('10시부터 12시까지'의 12시, '14:00-16:00'의 16:00, '18시~20시'의 20시)."""
+    return bool(re.match(r"\s*까지", text[m.end():]) or re.search(r"[-~–]\s*$", text[:m.start()]))
+
+
+def clock_hits(text: str) -> list[tuple[set[int], str]]:
+    """[(가능한 시 집합, 요청에 적힌 글자)]. 범위의 끝 값은 뺀다."""
+    out = []
+    for m in re.finditer(r"(?<!\d)(\d{1,2}):(\d{2})(?!\d)", text):
+        if not _range_end(text, m):
+            out.append(({int(m[1]) % 24}, m[0]))
+    for m in re.finditer(r"(오전|오후|저녁|밤|아침|새벽)?\s*(?<!\d)(\d{1,2})\s*시(?![간작청즌리])", text):
+        h = int(m[2])
+        if h > 24 or _range_end(text, m):
+            continue
+        if m[1] == "밤" and h == 12:
+            hs = {0}
+        elif m[1] in _PM_WORDS and h < 12:
+            hs = {h + 12}
+        elif m[1]:
+            hs = {h % 24}
+        else:
+            hs = {h % 24, (h + 12) % 24} if h <= 12 else {h % 24}
+        out.append((hs, m[0].strip()))
+    return out
 
 
 def clocks(text: str) -> list[set[int]]:
     """시각마다 가능한 시(0-23) 집합. 'HH:MM'은 그대로, 'H시'는 앞에 오후/저녁/밤이면 +12, 아무것도 없으면 {h, h+12}."""
-    out = []
-    for m in re.finditer(r"(?<!\d)(\d{1,2}):(\d{2})(?!\d)", text):
-        out.append({int(m[1]) % 24})
-    for m in re.finditer(r"(오전|오후|저녁|밤|아침|새벽)?\s*(?<!\d)(\d{1,2})\s*시(?![간작청])", text):
-        h = int(m[2])
-        if h > 24:
-            continue
-        if m[1] in _PM_WORDS and h < 12:
-            out.append({h + 12})
-        elif m[1]:
-            out.append({h % 24})
-        else:
-            out.append({h % 24, (h + 12) % 24} if h <= 12 else {h % 24})
-    return out
+    return [hs for hs, _ in clock_hits(text)]
 
 
 def dayparts(text: str) -> list[str]:
@@ -81,7 +100,7 @@ def dayparts(text: str) -> list[str]:
 
 def counts(text: str) -> list[int]:
     """요청의 인원 수: 'N명', 'N인'(N인용 포함), 'N people/persons', 한글 수사 + 명('다섯 명')."""
-    out = [int(m[1]) for m in re.finditer(r"(?<![\d\-])(\d{1,3})\s*(?:명|인(?!터)|people|persons?)", text, flags=re.I)]
+    out = [int(m[1]) for m in re.finditer(r"(?<![\d\-])(\d{1,3})\s*(?:명|인(?![터치칭분])|people|persons?)", text, flags=re.I)]
     for m in re.finditer(r"(?<![가-힣])(" + "|".join(sorted(KO_NUM, key=len, reverse=True)) + r")\s*명", text):
         out.append(KO_NUM[m[1]])
     return out
@@ -229,7 +248,8 @@ _PARTICLE = r"(?:에서|으로|로|의|에)?"
 def named_values(text: str) -> list[str]:
     """'<대문자 라틴 낱말(들)> (조사) 지점/분관/branch/수령/pickup'의 앞 낱말."""
     p = r"((?<![A-Za-z])[A-Z][A-Za-z0-9'&-]*(?:\s+[A-Z][A-Za-z0-9'&-]*)*)\s*" + _PARTICLE + r"\s*" + NAMED_HEADS
-    return [m[1] for m in re.finditer(p, text)]
+    # 2-4글자 전부 대문자(PDF, SMS)는 이름이 아니라 방식·약어로 본다(리뷰 MEDIUM)
+    return [m[1] for m in re.finditer(p, text) if not re.fullmatch(r"[A-Z]{2,4}", m[1])]
 
 
 def _script(s: str) -> str:
@@ -254,7 +274,7 @@ def _site_words(sm) -> set[str]:
     return sm.cache["opt_site_words"]
 
 
-def _fire_slot(sl: Slot, query: str, site_words: set[str], args: Optional[dict]) -> Optional[dict]:
+def _fire_slot(sl: Slot, query: str, site_words: set[str], args: Optional[dict], known: Optional[set] = None) -> Optional[dict]:
     """칸 하나 대조. 걸리면 {value, why}."""
     if sl.kind == "count":
         cap = max(capacity(o) for o in sl.options)
@@ -262,15 +282,18 @@ def _fire_slot(sl: Slot, query: str, site_words: set[str], args: Optional[dict])
         if over:
             return {"value": f"{over[0]}명", "why": f"가장 큰 선택지가 {cap}명"}
     elif sl.kind == "date":
+        # 요청 날짜 중 하나라도 목록에 있으면 안 건다('20일 또는 25일', 범위)
         opts = [d for o in sl.options for d in dates(o)]
-        for mo, d in dates(query):
-            if not any(d == od and (mo is None or om is None or mo == om) for om, od in opts):
-                return {"value": f"{mo}월 {d}일" if mo else f"{d}일", "why": "선택지에 없는 날짜"}
+        ds = dates(query)
+        ok = [any(d == od and (mo is None or om is None or mo == om) for om, od in opts) for mo, d in ds]
+        if ds and not any(ok):
+            mo, d = ds[0]
+            return {"value": f"{mo}월 {d}일" if mo else f"{d}일", "why": "선택지에 없는 날짜"}
     elif sl.kind == "clock":
         hours = {int(o.strip().split(":")[0]) % 24 for o in sl.options}
-        for hs in clocks(query):
-            if not hs & hours:
-                return {"value": f"{min(hs)}시", "why": "선택지에 없는 시각"}
+        hits = clock_hits(query)
+        if hits and not any(hs & hours for hs, _ in hits):
+            return {"value": hits[0][1], "why": "선택지에 없는 시각"}
     elif sl.kind == "daypart":
         have = {p for o in sl.options for p in dayparts(o)}
         for p in dayparts(query):
@@ -278,7 +301,7 @@ def _fire_slot(sl: Slot, query: str, site_words: set[str], args: Optional[dict])
                 return {"value": p, "why": "선택지에 없는 때"}
     elif sl.kind == "named":
         for v in named_values(query):
-            if v.lower() in site_words or _in_options(v, sl.options):
+            if v.lower() in site_words or _in_options(v, sl.options) or v in (known or ()):
                 continue
             return {"value": v, "why": "선택지에 없는 이름"}
     for k, v in (args or {}).items():      # LLM args: 이 칸 이름일 때만
@@ -304,8 +327,10 @@ def check(sm, query: str, goal: dict, args: Optional[dict] = None) -> Optional[d
     if not sls:
         return None
     sw = _site_words(sm)
+    # 체인의 다른 이름 칸 목록에 있는 값은 그 칸 값이라 이 칸에서 안 건다(지점 + 형식 두 칸 같은 경우, 리뷰 MEDIUM)
+    known = {v for v in named_values(query) for o in sls if o.kind == "named" and _in_options(v, o.options)}
     for sl in sls:
-        hit = _fire_slot(sl, query, sw, args)
+        hit = _fire_slot(sl, query, sw, args, known)
         if hit:
             return {"slot": sl.label, "kind": sl.kind, "options": list(sl.options), "volatile": sl.volatile,
                     "slot_state": sl.state_id, "goal_state": sid, "goal": {k: goal.get(k) for k in ("state_id", "action_id")},

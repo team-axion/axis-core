@@ -187,11 +187,11 @@ def run_episode(env, system, task: dict, variant: str, request: str, mode: str =
             row["first_ms"] = round(turn.ms, 1)
         if hasattr(system, "options_check"):     # (design-v2 1단계) 대조가 걸린 에피소드(그림자 포함)와 첫 후보
             oc = system.options_check()
-            if oc:
+            if oc:      # 걸린 에피소드에만 더함(손잡이를 끈 실행의 행 모양은 main과 같게, 리뷰 MEDIUM)
                 row["options_check"] = oc
-            fc = system.candidates()[:1]
-            if fc:
-                row["first_goal"] = list(fc[0])
+                fc = system.candidates()[:1]
+                if fc:
+                    row["first_goal"] = list(fc[0])
         if gold_keys is not None and hasattr(system, "candidates"):
             cands = system.candidates()
             row["retrieval_rank"] = next((i + 1 for i, c in enumerate(cands) if c in gold_keys), None)
