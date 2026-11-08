@@ -152,3 +152,32 @@ python -m eval.run --systems S0,S1 --split fresh5 --tasks eval/tasks/fresh5_rive
 `eval/scratch`, `eval/maps`, `maps/`, `axis/label/specs`, 모든 episodes.csv·트레이스·LLM 기록, 이전 과제 파일 내용(fresh~fresh4, team, 예시 파일 — 위 형식 샘플 3줄 말고는
 기계 비교로만 다룸), 빌더 코드(`axis/build`). leakcheck와 겹침 검사는 이 파일들을 프로그램으로 읽었지만 출력은 fresh5 문장만 봤다.
 두 번째 확인(§5)의 에이전트에게는 요청문과 픽스처 코드 세 개만 주었다.
+
+## 9. main 머지(c342f987) 뒤 numbers.json 다시 만들기 (2026-11-09)
+
+`tests/test_numbers`가 `numbers.json이 낡음: ['leak.short', 'leak.total']`로 실패했다. 원인 확인 [측정]:
+`eval.leakcheck.unchecked()` = 지금 (359, 1391), `CLEAN_SPLITS`에서 fresh5만 빼면 (287, 1091) = numbers.json 옛 값과 같음.
+차이 72 / 300은 fresh5 문장 수(과제 60 × 요청+변형 5 = 300, 그중 정규화 8자 미만 72)와 정확히 같다 → leakcheck 범위가 fresh5까지 넓어져서 생긴 변화.
+`leak.hits` 1, `leak.new` 0은 그대로(main이 더한 프롬프트 `graph-v0fs-args.txt`, `graph-v0fs-opt.txt`까지 표면에 넣고 다시 봄. 내 엄격 검사 — 짧은 문장 포함 fresh5 300문장 — 도 표면 겹침 0).
+
+`python tools/make_numbers.py` → `python tools/render_numbers.py` → `python slides/build.py` → `python slides/export.py`(problems: 0) → `slides/make_pptx.py`(main 체크아웃의 `slides/.venv` python-pptx로).
+
+바뀐 숫자: numbers.json 2,202개 키 중 **2개**, 나머지 2,200개는 바이트까지 같음(헤드라인 숫자 변화 0) [측정].
+
+| 키 | 전 | 뒤 | 출처 |
+|---|---|---|---|
+| `leak.short` | 287 | 359 | eval/leakcheck.py unchecked() (정규화 8자 미만이라 안 본 문장) |
+| `leak.total` | 1091 | 1391 | eval/leakcheck.py unchecked() |
+
+그 숫자가 들어간 곳(정확히):
+- 생성 파일: `results/numbers.json`(위 두 키), `report/numbers.tex` 1237-1238줄 `\@namedef{axn@leak.short}{359}`, `\@namedef{axn@leak.total}{1391}`.
+  보고서 본문(`report/*.tex`)에는 `\nm{leak.short}`/`\nm{leak.total}` 쓰는 곳이 없음(git grep 0) → 렌더된 보고서 문장 변화 없음.
+  슬라이드 템플릿/대본(`slides/build.py`, `slides/script.md.tmpl`, `tools/numbers_blocks/*`)에도 `{{leak.*}}`가 없음 → 슬라이드 글자 변화 없음.
+- 다시 빌드한 슬라이드: `slides/deck/index.html`은 `<meta name="numbers-sha256">` 한 줄만 바뀜(efda4d79… → 98d74ecc…).
+  `slides/midterm.pptx`는 zip 안 `docProps/core.xml`(같은 sha 설명)만 다르고 슬라이드 그림 20장 바이트 동일.
+  `slides/midterm.pdf`는 크기·쪽 수(20) 같고 pdftotext 글자 동일, 다른 12바이트는 만든 날짜(CreationDate/ModDate).
+- 손으로 적은 옛 값 문장(자동 생성 아님, **안 고침** — 옛 기록이라 그대로 두고 주인이 고칠지 정함):
+  - `docs/eval.md:734` "정규화 8자 미만 문장(1,091개 중 287개)은 검사 밖." (이 파일은 블라인드 규칙상 안 열고 git grep 한 줄만 봄. 지금 값은 1,391개 중 359개)
+  - `docs/decisions-log.md:546` "깨끗한 문장 1,091개 중 287개(26%, 대부분 ambiguous 변형)가 이래서 검사 밖이다." (2026-11-07 결정 기록)
+  - `eval/leakcheck.py` 4-5줄 docstring "2026-11-07 기준 깨끗한 문장 1,091개 중 287개 … main이 셈을 찍는다" (날짜가 붙은 문장이라 여전히 맞음)
+  - 같은 grep에 걸렸지만 관계없는 287: `docs/builder-templates.md:32`(빌더 템플릿 검사가 찾는 픽스처 글자 수, leakcheck와 무관).
