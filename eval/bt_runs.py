@@ -162,6 +162,82 @@ def cmd_calibrate(a) -> int:
     return 0
 
 
+# ───────────── 정답 그래프 대비 (LLM 0) ─────────────
+MAIN = ("goal_reachable", "path_valid", "triple_recall_core", "state_recall_core", "over_merge", "states", "doc_loads")
+
+
+def cmd_score(a) -> int:
+    from eval import completeness_gold as CG
+    heads = []
+    for v in a.variants.split(","):
+        for site in a.sites.split(","):
+            vd = vdir_of(v, site)
+            if vd is None:
+                print(f"missing build {v}/{site}", file=sys.stderr)
+                continue
+            r = CG.completeness(vd, site, a.boot)
+            bm = json.loads((vd / "build_metrics.json").read_text(encoding="utf-8"))
+            h = CG.headline({**r, "variant": v}) | {"wall_s": bm.get("wall_s"), "word_guard": bm.get("word_guard"),
+                                                     "items": bm.get("items"), "version": vd.name}
+            out = RESULTS / "graph" / v / f"{site}.json"
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(json.dumps({**r, "variant": v}, ensure_ascii=False, indent=1, default=str) + "\n", encoding="utf-8")
+            heads.append(h)
+            print(json.dumps({k: h.get(k) for k in ("variant", "site", *MAIN, "wall_s")}, ensure_ascii=False), flush=True)
+    (RESULTS / "graph" / "headline.json").write_text(json.dumps(heads, ensure_ascii=False, indent=1, default=str) + "\n",
+                                                     encoding="utf-8")
+    return 0
+
+
+def cmd_label(a) -> int:
+    """안내용 지도 라벨: before 지도(coverage/base)와 같은 세트 = ls-heuristic-v0 + ls-manual-ko-v0(스펙 그대로, 지도에 없는 상태/행동은
+    건너뜀 — 새 상태에 손 라벨을 새로 쓰지 않음). --llm이면 ls-llm-v0도(학교 LLM, axis.label.llm 기본 설정, 디스크 캐시)."""
+    for v in a.variants.split(","):
+        for site in a.sites.split(","):
+            vd = vdir_of(v, site)
+            if vd is None:
+                continue
+            have = {x.name.split(".meta")[0] for x in (vd / "labels").glob("*.meta.json")} if (vd / "labels").exists() else set()
+            steps = []
+            if "ls-heuristic-v0" not in have:
+                steps.append([PY, "-m", "axis.label.heuristic", str(vd)])
+            if "ls-manual-ko-v0" not in have:
+                steps.append([PY, "-m", "axis.label.manual", str(vd), f"axis/label/specs/{site}.json", "--skip-missing"])
+            if a.llm and "ls-llm-v0" not in have:
+                steps.append([PY, "-m", "axis.label.llm", str(vd), "--label-set", "ls-llm-v0"])
+            for cmd in steps:
+                p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, env={**os.environ, "PYTHONPATH": str(ROOT)})
+                tail = (p.stdout.strip().splitlines() or [p.stderr.strip()[-300:]])
+                print(v, site, cmd[2], "rc", p.returncode, "|", " ; ".join(x for x in tail if not x.startswith("skipped"))[-300:],
+                      "| skipped", sum(x.startswith("skipped") for x in tail), flush=True)
+                if p.returncode:
+                    return 1
+    return 0
+
+
+def cmd_determinism(a) -> int:
+    """F를 두 번 빌드(SCRATCH/F, SCRATCH/r2/F)해서 상태/행동 ID 집합이 같은지 + compare_versions + 항목 집합."""
+    from axis.build._paths import models as M
+    out = []
+    for site in a.sites.split(","):
+        x, y = vdir_of(a.variant, site), None
+        sd = SCRATCH / "r2" / a.variant / site
+        if (sd / "ACTIVE").exists():
+            y = M.resolve_active(sd)
+        if x is None or y is None:
+            continue
+        ga, gb = M.load_version(x), M.load_version(y)
+        cv = M.compare_versions(ga, gb)
+        out.append({"site": site, "a": x.name, "b": y.name, "same_state_ids": set(ga.states) == set(gb.states),
+                    "same_action_ids": set(ga.actions) == set(gb.actions),
+                    "same_items": {i.item_id for i in ga.items} == {i.item_id for i in gb.items},
+                    "states": [len(ga.states), len(gb.states)], "actions": [len(ga.actions), len(gb.actions)],
+                    "items": [len(ga.items), len(gb.items)], **{k: cv[k] for k in ("state_jaccard", "action_jaccard", "dst_agreement")}})
+        print(json.dumps(out[-1], ensure_ascii=False))
+    (RESULTS / "determinism.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -171,9 +247,26 @@ def main(argv=None) -> int:
     b.add_argument("--jobs", type=int, default=3)
     b.add_argument("--tag", default="", help="다시 빌드(결정성 확인)용 하위 디렉터리")
     sub.add_parser("calibrate")
+    sc = sub.add_parser("score")
+    sc.add_argument("--sites", default=",".join(SITES))
+    sc.add_argument("--variants", default="merge,split,guard,F")
+    sc.add_argument("--boot", type=int, default=1000)
+    lb = sub.add_parser("label")
+    lb.add_argument("--sites", default="saesol-gov,riverside-lib")
+    lb.add_argument("--variants", default="F")
+    lb.add_argument("--llm", action="store_true")
+    dt = sub.add_parser("determinism")
+    dt.add_argument("--sites", default=",".join(SITES))
+    dt.add_argument("--variant", default="F")
     a = ap.parse_args(argv)
     if a.cmd == "build":
         return cmd_build(a)
+    if a.cmd == "score":
+        return cmd_score(a)
+    if a.cmd == "label":
+        return cmd_label(a)
+    if a.cmd == "determinism":
+        return cmd_determinism(a)
     return cmd_calibrate(a)
 
 
