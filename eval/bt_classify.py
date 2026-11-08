@@ -37,8 +37,9 @@ def item_hit(task: dict, sm, start: str) -> str | None:
         if it.url and re.search(g["url"], it.url):
             goal = {"state_id": it.state_id, "action_id": None, "item": {"item_id": it.item_id, "text": it.text}}
             if g["type"] == "action":       # 항목 화면의 정답 행동(role + 이름)까지
-                acts = [a for a in sm.gv.action_list if a.src_state == it.state_id and a.locator and a.locator.role == g["role"]
-                        and a.locator.name and re.search(g["name"], a.locator.name)]
+                tmpl = sm.gv.states[it.state_id].url_template      # 항목 화면이나 그 위 제자리 상태(모달 등)의 정답 버튼
+                acts = [a for a in sm.gv.action_list if sm.gv.states[a.src_state].url_template == tmpl and a.locator
+                        and a.locator.role == g["role"] and a.locator.name and re.search(g["name"], a.locator.name)]
                 if not acts:
                     continue
                 goal = {"state_id": None, "action_id": acts[0].action_id, "item": goal["item"]}
@@ -57,6 +58,8 @@ def classify(variant: str, tasks: list[dict]) -> list[dict]:
         hit = item_hit(t, sm, start) if rep in ("collection", "merged") and start else None
         rows.append({"variant": variant, "task": t["id"], "split": t["split"], "site": t["site"], "expected": t["expected"],
                      "rep": "item" if hit else rep, "rep_graph_only": rep, "item": hit, "ga_result": st["ga_result"],
+                     # merged인데 낱말 칸 * 때문이 아님 = 같은 URL 다단계 폼 단계 상태를 정답 그래프가 약하게만 맞춤(graph_weak/invalid_route)
+                     "merged_kind": ("word_template" if st["gold_merged"] else "form_steps_weak") if rep == "merged" and not hit else None,
                      "cov_cause": st["cov_cause"]})
     return rows
 
@@ -74,7 +77,8 @@ def main(argv=None) -> int:
     for v in a.variants.split(","):
         for name, sel in (("seen88", lambda r: r["split"] != "fresh4"), ("fresh4", lambda r: r["split"] == "fresh4")):
             c = Counter(r["rep"] for r in rows if r["variant"] == v and sel(r))
-            summ[f"{v}/{name}"] = {k: c.get(k, 0) for k in CLASSES} | {"n": sum(c.values())}
+            mk = Counter(r["merged_kind"] for r in rows if r["variant"] == v and sel(r) and r["merged_kind"])
+            summ[f"{v}/{name}"] = {k: c.get(k, 0) for k in CLASSES} | {"n": sum(c.values()), "merged_kind": dict(mk)}
             print(v, name, summ[f"{v}/{name}"])
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps({"summary": summ, "rows": rows}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

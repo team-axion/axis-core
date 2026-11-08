@@ -28,7 +28,7 @@ def id_like(seg: str) -> bool:
 
 def word_wildcard_at(url: str, tmpl: str) -> bool:
     """tmpl의 * 칸 중 이 URL에서 낱말인 칸(ID처럼 안 생김)이 있나 = 형제 일반화로 생긴 *.
-    /minwon/apply/move-in ~ /minwon/apply/* → True, /orders/1042 ~ /orders/* → False."""
+    /apply/kind-a ~ /apply/* → True, /orders/1042 ~ /orders/* → False."""
     segs = [x for x in urlparse(normalize(url) or url).path.split("/") if x]
     tsegs = [x for x in tmpl.split("?", 1)[0].split("/") if x]
     return len(segs) == len(tsegs) and any(t == "*" and not id_like(x) for x, t in zip(segs, tsegs))

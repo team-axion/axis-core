@@ -982,7 +982,7 @@ class Explorer:
         pre = None
         if (hit and self.cfg.safe_forms and click_ok and c.kind == "el" and role_name not in self.risky_names
                 and self.plain_link(node, el, hkind) and SF.precommit_link_ok(el.get("name"), el.get("href"))):
-            # safe-forms: 위험 이름이지만 그냥 GET 링크(확인 화면 입구, 예: '회원 탈퇴' → /my/withdraw)는 주소로 열어 본다.
+            # safe-forms: 위험 이름이지만 그냥 GET 링크(확인 화면 입구, 예: '탈퇴' 링크 → 탈퇴 확인 화면)는 주소로 열어 본다.
             # 커밋은 그 화면의 버튼이 하고, 그 버튼은 이름 규칙/네트워크 차단을 그대로 받는다
             pre, hit = hit, None
             self.c["safe_form_precommit_links"] += 1
@@ -1045,8 +1045,8 @@ class Explorer:
         blocked = not click_ok or cap is not None
         tmpl = self.tm.template(el["href"], add=False) if plain else ""
         probe = None                # verify: 열어 본 두 번째 인스턴스의 대표 상태 키
-        # 예산으로 못 누른 링크는 '*' 없는 템플릿(그 페이지 하나)일 때만 채운다: 컬렉션 템플릿(/minwon/apply/*)으로 채우면 서버가
-        # 행동 목표를 도착 상태로 합쳐서 '대형 폐기물 신고'가 '전입 신고'와 한 후보가 됨(fresh fs04 실측)
+        # 예산으로 못 누른 링크는 '*' 없는 템플릿(그 페이지 하나)일 때만 채운다: 컬렉션 템플릿(/apply/*)으로 채우면 서버가
+        # 행동 목표를 도착 상태로 합쳐서 신청 종류 B 링크가 신청 종류 A와 한 후보가 됨(fresh 평가 실측)
         if (direct and not blocked) or (plain and blocked and self.cfg.infer_href and "*" not in tmpl):
             tgt = self.nav_state_for(tmpl)
             if tgt is not None and direct and not blocked and pre is None and self.word_probe(tgt, tmpl, el["href"]):

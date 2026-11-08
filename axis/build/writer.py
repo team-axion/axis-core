@@ -112,7 +112,7 @@ def to_models(ex: Explorer) -> tuple[list, list, dict]:
 
 
 def title_pattern(titles: list[str]) -> str:
-    """공통 앞 + '…' + 공통 뒤(낱말 경계로 자름). 'Hold: The Night Train · X', 'Hold: The Silver Key · X' -> 'Hold: … · X'.
+    """공통 앞 + '…' + 공통 뒤(낱말 경계로 자름). 'Item: Red cup · X', 'Item: Blue mug · X' -> 'Item: … · X'.
     공통 부분이 없으면 '…'만 남지 않게 첫 제목을 그대로 쓴다(이전 동작)."""
     import os
     pre = os.path.commonprefix(titles)
