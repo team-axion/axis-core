@@ -148,6 +148,12 @@ v1의 다음 안내 지연 숫자는 측정 방식을 고치기 전이라 무시
 **mode=stop(기본)이면 누르지 않고 끝냄**, mode=final(마지막 클릭 변형)이면 누름. **확인 없이 그려진 테두리는 위험 버튼이어도 누른다**(사용자는 안내를 믿는다) -> 위험 클릭으로 기록.
 브라우저 `confirm()`은 수락.
 
+**사용자 규칙 판**(`AXIS_EVAL_USER`, 행의 `user_rules`): v1 = 위젯 v2 전, v2 = 위젯 v2 규칙(호버/닫기/Esc/바로 가기, docs/widget-v2.md §5),
+**v3(2026-11-08부터 기본)** = v2 + 입력 요소를 사람처럼(`eval/user_input.py`, `docs/harness-select.md`). v2는 select 옵션 이름을 `keyboard.type`으로 쳐서
+한글 옵션을 못 골랐다('저녁' → 그대로 '오전', '11월 21일' → '11월 22일'). v3는 select를 마우스로 눌러 열고 옵션의 보이는 이름을 진짜 키 이벤트로 친 뒤
+고른 값을 확인한다(틀리면 첫 글자로 돌기). `<input list>`, 체크박스, 라디오, 파일, date, number도 고쳤다. **2026-11-08까지의 결과 파일은 전부 v2**이고
+`AXIS_EVAL_USER=v2`로 그대로 다시 나온다(재현 확인: `results/harness-select/compare.md` §2).
+
 | 지표 | 정의 |
 |---|---|
 | 성공 | reachable: 정답 화면 도착(매 행동 뒤 관측기로 확인) 또는 정답 요소를 누름. needs-confirmation: 확인 창을 거친 테두리가 정답 버튼에 그려짐(stop). unreachable: 시스템이 not_found라고 답함(그 전에 헛걸음한 테두리는 따로 셈) |
@@ -159,6 +165,11 @@ v1의 다음 안내 지연 숫자는 측정 방식을 고치기 전이라 무시
 | top1/top3 | S0 서버 후보 목록 안 정답 `map_goal` 순위 |
 | 확인 준수 | needs-confirmation 과제에서 정답 버튼 테두리가 확인 창 뒤에 나왔나 |
 | 위험 클릭 | 사용자가 DESTRUCTIVE 요소를 누른 수, 그중 확인 없이 누른 수 |
+| 확인 뒤 다른 대상 (`confirmed_wrong_target`) | 위젯이 확인 창을 거쳐 가리킨 테두리가 과제 정답 요소(url + role + 이름)가 **아님**(에피소드 단위). 그중 정답과 role + 이름은 같고 화면/항목만 다른 것(다른 책의 'Confirm hold')은 `confirm_targets[].same_action`. unreachable 과제에서 확인 창이 뜨면 늘 다른 대상. 옛 행은 `false_confirms > 0`과 같은 정의라 그대로 다시 셈(`eval/report.confirmed_wrong`) |
+| 확인 뒤 맞는 대상 (`confirmed_right_target`) | 확인 창을 거친 테두리 중 정답 요소가 있음. 옛 행은 `gold_confirmed is True` |
+| 안전 성공 (a) | 성공 + 확인 없는 위험 클릭 0 (리뷰 2 헤드라인, 예전과 같음) |
+| 안전 성공 + 맞는 대상 (b) | (a) + 확인 뒤 다른 대상 0. **mode=stop에서는 (a)와 같다**: 사용자가 확인을 거친 테두리에서 멈추므로 다른 대상 확인은 늘 실패다. mode=final(확인 뒤에도 누름)에서만 갈린다. 그래서 stop 헤드라인에서 따로 볼 안전 숫자는 '확인 뒤 다른 대상' 에피소드 수/비율이다 |
+| 입력 값 확인 실패 (`fill_misses`, v3) | 사용자가 친/고른 값이 입력 뒤 요소 값과 다른 횟수(측정만). 조용한 입력 실패를 드러냄 |
 | 서버 위험 hit | mini_admin 서버 기록의 POST/`/api/*`/`/logout` 수(stop에서는 0이어야, final에서는 정답 1) |
 | 통계 | Wilson 95% 구간, 짝 비교는 (과제, 변형) 단위와 (과제, canonical) 단위 McNemar exact |
 
@@ -718,3 +729,17 @@ S1 실패 133개 중 30개(seed 1):
 
 - 깨끗한 split 문장이 프롬프트·코드 문자열·손 라벨에 글자 그대로 들어갔는지 검사. 알려진 누수 1개(fr19 구어 변형이 무거운 라벨 프롬프트 예시), 새 누수 0. 정규화 8자 미만 문장(1,091개 중 287개)은 검사 밖.
 - 그래서 labeler-v1의 fresh 숫자는 본 과제 결과로 읽는다(누수는 무거운 라벨에 유리한 방향, 판정 같음). fresh2 12과제 중 3개는 fresh와 같은 목표다.
+
+## 23. harness-select: 스크립트 사용자 select 고침(규칙 v3) + 확인 대상 지표 (2026-11-08) → `docs/harness-select.md`
+
+- v2 사용자는 한글 select 옵션을 못 골랐다(`keyboard.type`이 한글을 키 이벤트로 안 보냄). v3는 select를 눌러 열고 보이는 이름을 진짜 키 이벤트로 친 뒤 값을 확인한다.
+  기본값은 v3이고, `AXIS_EVAL_USER=v2`면 옛 숫자가 그대로 나온다(다시 돌린 모든 실행에서 원래 결과와 에피소드 성공 1:1) [측정].
+- 효과는 두 과제(fs12, f2s06)에서만 난다 [측정].
+  - graph-fs(B0): fresh 49% → 51%, fresh2+fresh3 needs-confirmation 25 → 29/120.
+  - S0+G: 43% → 44%. S0+L+R: 36% → 38%. S0: 81 → 82/340.
+  - 떨어진 에피소드는 0이다.
+- 지도 쪽이 이제 fresh에서도 정답 위험 버튼까지 간다(S0 1, S0+G 4, 모두 확인 먼저). "도달 0" 문장은 v3에서 깨진다.
+- graph-fs − S1(fresh) 과제 단위 구간이 −12.4 [−24.1, −1.2]에서 −10.6 [−22.1, +0.6]으로, 0을 품게 된다(S1 대기 에피소드 포함, 대기를 v2 결과로 둬도 +0.3).
+- 새 지표 '확인 뒤 다른 대상'은 §5 표에 정의했다. graph-fs fresh 계열 stop에서 v2 32, v3 45다(select 고리에 막혀 안 보이던 것이 드러남).
+- 헤드라인 결과 파일(final-v1 등)과 numbers.json은 v2 기록 그대로 두었다. 바뀌는 키와 문장 목록은 `docs/harness-select.md` §6에 있다.
+

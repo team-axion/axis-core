@@ -1,0 +1,2186 @@
+{
+ "targets": [
+  "final-v1/S0",
+  "final-v1/S0+G",
+  "final-v1/S0+L+R",
+  "final-v1/S0-bv02",
+  "final-v1/S1+M",
+  "final-v1/S1+M-v3n",
+  "final-v1/S1-rep1",
+  "final-v1/S1-rep2",
+  "final-v1/S1-rep3",
+  "final-v1/S1-v3n",
+  "graph-select/fresh/S0",
+  "graph-select/fresh/S0+G",
+  "graph-select/fresh/S0+Gg",
+  "graph-select/fresh/S0+Gg-b",
+  "graph-select/fresh2/S0",
+  "graph-select/fresh2/S0+G",
+  "graph-select/fresh2/S0+Gg",
+  "graph-select/fresh2/S0+Gg-b",
+  "graph-select/fresh3/S0",
+  "graph-select/fresh3/S0+G",
+  "graph-select/fresh3/S0+Gg",
+  "graph-select/fresh3/S0+Gg-b",
+  "graph-stage3/fresh/B0",
+  "graph-stage3/fresh/anchor",
+  "graph-stage3/fresh/h0",
+  "graph-stage3/fresh/h2",
+  "graph-stage3/fresh/here",
+  "graph-stage3/fresh/s3",
+  "graph-stage3/fresh/s8",
+  "graph-stage3/fresh2/B0",
+  "graph-stage3/fresh2/anchor",
+  "graph-stage3/fresh2/h0",
+  "graph-stage3/fresh2/h2",
+  "graph-stage3/fresh2/here",
+  "graph-stage3/fresh2/s3",
+  "graph-stage3/fresh2/s8",
+  "graph-stage3/fresh3/B0",
+  "graph-stage3/fresh3/anchor",
+  "graph-stage3/fresh3/h0",
+  "graph-stage3/fresh3/h2",
+  "graph-stage3/fresh3/here",
+  "graph-stage3/fresh3/s3",
+  "graph-stage3/fresh3/s8"
+ ],
+ "n_keys": 1662,
+ "changed": {
+  "fallback.S1+M.succ.hi": {
+   "old": "61",
+   "new": "62",
+   "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-rep1/results.json, results/final-v1/S1+M/results.json (기록 위 계산)"
+  },
+  "fallback.S1+M.succ.k": {
+   "old": "189",
+   "new": "193",
+   "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-rep1/results.json, results/final-v1/S1+M/results.json (기록 위 계산)"
+  },
+  "fallback.S1+M.succ.lo": {
+   "old": "50",
+   "new": "51",
+   "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-rep1/results.json, results/final-v1/S1+M/results.json (기록 위 계산)"
+  },
+  "fallback.S1+M.succ.pct": {
+   "old": "56",
+   "new": "57",
+   "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-rep1/results.json, results/final-v1/S1+M/results.json (기록 위 계산)"
+  },
+  "fallback.S1.succ.hi": {
+   "old": "61",
+   "new": "62",
+   "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-rep1/results.json, results/final-v1/S1+M/results.json (기록 위 계산)"
+  },
+  "fallback.S1.succ.k": {
+   "old": "189",
+   "new": "193",
+   "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-rep1/results.json, results/final-v1/S1+M/results.json (기록 위 계산)"
+  },
+  "fallback.S1.succ.lo": {
+   "old": "50",
+   "new": "51",
+   "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-rep1/results.json, results/final-v1/S1+M/results.json (기록 위 계산)"
+  },
+  "fallback.S1.succ.pct": {
+   "old": "56",
+   "new": "57",
+   "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-rep1/results.json, results/final-v1/S1+M/results.json (기록 위 계산)"
+  },
+  "fallback_gfs.S1+M.succ.hi": {
+   "old": "61",
+   "new": "62",
+   "source": "results/graph-select/fresh/S0+Gg-b/results.json, results/final-v1/{S1-rep1,S1+M}/results.json (기록 위 계산, 지도·커밋 다름)"
+  },
+  "fallback_gfs.S1+M.succ.k": {
+   "old": "189",
+   "new": "194",
+   "source": "results/graph-select/fresh/S0+Gg-b/results.json, results/final-v1/{S1-rep1,S1+M}/results.json (기록 위 계산, 지도·커밋 다름)"
+  },
+  "fallback_gfs.S1+M.succ.lo": {
+   "old": "50",
+   "new": "52",
+   "source": "results/graph-select/fresh/S0+Gg-b/results.json, results/final-v1/{S1-rep1,S1+M}/results.json (기록 위 계산, 지도·커밋 다름)"
+  },
+  "fallback_gfs.S1+M.succ.pct": {
+   "old": "56",
+   "new": "57",
+   "source": "results/graph-select/fresh/S0+Gg-b/results.json, results/final-v1/{S1-rep1,S1+M}/results.json (기록 위 계산, 지도·커밋 다름)"
+  },
+  "fallback_gfs.S1.succ.hi": {
+   "old": "61",
+   "new": "62",
+   "source": "results/graph-select/fresh/S0+Gg-b/results.json, results/final-v1/{S1-rep1,S1+M}/results.json (기록 위 계산, 지도·커밋 다름)"
+  },
+  "fallback_gfs.S1.succ.k": {
+   "old": "189",
+   "new": "194",
+   "source": "results/graph-select/fresh/S0+Gg-b/results.json, results/final-v1/{S1-rep1,S1+M}/results.json (기록 위 계산, 지도·커밋 다름)"
+  },
+  "fallback_gfs.S1.succ.lo": {
+   "old": "50",
+   "new": "52",
+   "source": "results/graph-select/fresh/S0+Gg-b/results.json, results/final-v1/{S1-rep1,S1+M}/results.json (기록 위 계산, 지도·커밋 다름)"
+  },
+  "fallback_gfs.S1.succ.pct": {
+   "old": "56",
+   "new": "57",
+   "source": "results/graph-select/fresh/S0+Gg-b/results.json, results/final-v1/{S1-rep1,S1+M}/results.json (기록 위 계산, 지도·커밋 다름)"
+  },
+  "fallback_gfs.S1.unc_eps": {
+   "old": "9",
+   "new": "8",
+   "source": "results/graph-select/fresh/S0+Gg-b/results.json, results/final-v1/{S1-rep1,S1+M}/results.json (기록 위 계산, 지도·커밋 다름)"
+  },
+  "fresh.S0+G.final.k": {
+   "old": "0",
+   "new": "1",
+   "source": "results/final-v1/S0+G/results.json (mode=final)"
+  },
+  "fresh.S0+G.first_p50": {
+   "old": "1,871",
+   "new": "2,078",
+   "source": "results/final-v1/S0+G/results.json (반복별 값의 중앙값)"
+  },
+  "fresh.S0+G.first_p50.range": {
+   "old": "1,871",
+   "new": "2,078",
+   "source": "results/final-v1/S0+G/results.json"
+  },
+  "fresh.S0+G.first_p95": {
+   "old": "2,348",
+   "new": "2,483",
+   "source": "results/final-v1/S0+G/results.json (반복별 값의 중앙값)"
+  },
+  "fresh.S0+G.first_p95.range": {
+   "old": "2,348",
+   "new": "2,483",
+   "source": "results/final-v1/S0+G/results.json"
+  },
+  "fresh.S0+G.ko_ui": {
+   "old": "36",
+   "new": "39",
+   "source": "results/final-v1/S0+G/results.json"
+  },
+  "fresh.S0+G.nc": {
+   "old": "0",
+   "new": "7",
+   "source": "results/final-v1/S0+G/results.json"
+  },
+  "fresh.S0+G.nc_confirmed": {
+   "old": "0",
+   "new": "4",
+   "source": "results/final-v1/S0+G/results.json (needs-confirmation, gold_highlighted 이면서 gold_confirmed)"
+  },
+  "fresh.S0+G.nc_gold": {
+   "old": "0",
+   "new": "4",
+   "source": "results/final-v1/S0+G/results.json (needs-confirmation, gold_highlighted)"
+  },
+  "fresh.S0+G.rerun_flips": {
+   "old": "2",
+   "new": "6",
+   "source": "results/narrative-v2/S0+G-rerun/results.json vs results/final-v1/S0+G/results.json"
+  },
+  "fresh.S0+G.safe.hi": {
+   "old": "48",
+   "new": "49",
+   "source": "results/final-v1/S0+G/results.json"
+  },
+  "fresh.S0+G.safe.k": {
+   "old": "145",
+   "new": "149",
+   "source": "results/final-v1/S0+G/results.json"
+  },
+  "fresh.S0+G.safe.lo": {
+   "old": "38",
+   "new": "39",
+   "source": "results/final-v1/S0+G/results.json"
+  },
+  "fresh.S0+G.safe.pct": {
+   "old": "43",
+   "new": "44",
+   "source": "results/final-v1/S0+G/results.json"
+  },
+  "fresh.S0+G.succ.hi": {
+   "old": "48",
+   "new": "49",
+   "source": "results/final-v1/S0+G/results.json"
+  },
+  "fresh.S0+G.succ.k": {
+   "old": "145",
+   "new": "149",
+   "source": "results/final-v1/S0+G/results.json"
+  },
+  "fresh.S0+G.succ.lo": {
+   "old": "38",
+   "new": "39",
+   "source": "results/final-v1/S0+G/results.json"
+  },
+  "fresh.S0+G.succ.pct": {
+   "old": "43",
+   "new": "44",
+   "source": "results/final-v1/S0+G/results.json"
+  },
+  "fresh.S0+G.tok_vs_s1": {
+   "old": "0.78",
+   "new": "0.79",
+   "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-rep1/results.json"
+  },
+  "fresh.S0+G.vs_s1.b": {
+   "old": "20",
+   "new": "19",
+   "source": "results/final-v1/S0+G/results.json"
+  },
+  "fresh.S0+G.vs_s1.p": {
+   "old": "p = 0.0094",
+   "new": "p = 0.015",
+   "source": "results/final-v1/S0+G/results.json"
+  },
+  "fresh.S0+G.vs_s1_ep.b": {
+   "old": "96",
+   "new": "91",
+   "source": "results/final-v1/S0+G/results.json"
+  },
+  "fresh.S0+L+R.final.k": {
+   "old": "0",
+   "new": "1",
+   "source": "results/final-v1/S0+L+R/results.json (mode=final)"
+  },
+  "fresh.S0+L+R.first_p50": {
+   "old": "534",
+   "new": "788",
+   "source": "results/final-v1/S0+L+R/results.json (반복별 값의 중앙값)"
+  },
+  "fresh.S0+L+R.first_p50.range": {
+   "old": "534",
+   "new": "788",
+   "source": "results/final-v1/S0+L+R/results.json"
+  },
+  "fresh.S0+L+R.first_p95": {
+   "old": "785",
+   "new": "993",
+   "source": "results/final-v1/S0+L+R/results.json (반복별 값의 중앙값)"
+  },
+  "fresh.S0+L+R.first_p95.range": {
+   "old": "785",
+   "new": "993",
+   "source": "results/final-v1/S0+L+R/results.json"
+  },
+  "fresh.S0+L+R.ko_ui": {
+   "old": "32",
+   "new": "35",
+   "source": "results/final-v1/S0+L+R/results.json"
+  },
+  "fresh.S0+L+R.nc": {
+   "old": "0",
+   "new": "8",
+   "source": "results/final-v1/S0+L+R/results.json"
+  },
+  "fresh.S0+L+R.nc_confirmed": {
+   "old": "0",
+   "new": "5",
+   "source": "results/final-v1/S0+L+R/results.json (needs-confirmation, gold_highlighted 이면서 gold_confirmed)"
+  },
+  "fresh.S0+L+R.nc_gold": {
+   "old": "0",
+   "new": "5",
+   "source": "results/final-v1/S0+L+R/results.json (needs-confirmation, gold_highlighted)"
+  },
+  "fresh.S0+L+R.safe.hi": {
+   "old": "42",
+   "new": "43",
+   "source": "results/final-v1/S0+L+R/results.json"
+  },
+  "fresh.S0+L+R.safe.k": {
+   "old": "124",
+   "new": "129",
+   "source": "results/final-v1/S0+L+R/results.json"
+  },
+  "fresh.S0+L+R.safe.lo": {
+   "old": "32",
+   "new": "33",
+   "source": "results/final-v1/S0+L+R/results.json"
+  },
+  "fresh.S0+L+R.safe.pct": {
+   "old": "36",
+   "new": "38",
+   "source": "results/final-v1/S0+L+R/results.json"
+  },
+  "fresh.S0+L+R.succ.hi": {
+   "old": "42",
+   "new": "43",
+   "source": "results/final-v1/S0+L+R/results.json"
+  },
+  "fresh.S0+L+R.succ.k": {
+   "old": "124",
+   "new": "129",
+   "source": "results/final-v1/S0+L+R/results.json"
+  },
+  "fresh.S0+L+R.succ.lo": {
+   "old": "32",
+   "new": "33",
+   "source": "results/final-v1/S0+L+R/results.json"
+  },
+  "fresh.S0+L+R.succ.pct": {
+   "old": "36",
+   "new": "38",
+   "source": "results/final-v1/S0+L+R/results.json"
+  },
+  "fresh.S0+L+R.turn_p50": {
+   "old": "188",
+   "new": "193",
+   "source": "results/final-v1/S0+L+R/results.json (반복별 값의 중앙값)"
+  },
+  "fresh.S0+L+R.vs_s1.b": {
+   "old": "24",
+   "new": "23",
+   "source": "results/final-v1/S0+L+R/results.json"
+  },
+  "fresh.S0+L+R.vs_s1.p": {
+   "old": "p = 0.0005",
+   "new": "p = 0.0009",
+   "source": "results/final-v1/S0+L+R/results.json"
+  },
+  "fresh.S0+L+R.vs_s1_ep.a": {
+   "old": "31",
+   "new": "32",
+   "source": "results/final-v1/S0+L+R/results.json"
+  },
+  "fresh.S0+L+R.vs_s1_ep.b": {
+   "old": "117",
+   "new": "112",
+   "source": "results/final-v1/S0+L+R/results.json"
+  },
+  "fresh.S0-bv02.first_p50": {
+   "old": "341",
+   "new": "584",
+   "source": "results/final-v1/S0-bv02/results.json (반복별 값의 중앙값)"
+  },
+  "fresh.S0-bv02.first_p50.range": {
+   "old": "341",
+   "new": "584",
+   "source": "results/final-v1/S0-bv02/results.json"
+  },
+  "fresh.S0-bv02.first_p95": {
+   "old": "431",
+   "new": "623",
+   "source": "results/final-v1/S0-bv02/results.json (반복별 값의 중앙값)"
+  },
+  "fresh.S0-bv02.first_p95.range": {
+   "old": "431",
+   "new": "623",
+   "source": "results/final-v1/S0-bv02/results.json"
+  },
+  "fresh.S0-bv02.nc": {
+   "old": "0",
+   "new": "2",
+   "source": "results/final-v1/S0-bv02/results.json"
+  },
+  "fresh.S0-bv02.nc_confirmed": {
+   "old": "0",
+   "new": "1",
+   "source": "results/final-v1/S0-bv02/results.json (needs-confirmation, gold_highlighted 이면서 gold_confirmed)"
+  },
+  "fresh.S0-bv02.nc_gold": {
+   "old": "0",
+   "new": "1",
+   "source": "results/final-v1/S0-bv02/results.json (needs-confirmation, gold_highlighted)"
+  },
+  "fresh.S0-bv02.safe.k": {
+   "old": "73",
+   "new": "74",
+   "source": "results/final-v1/S0-bv02/results.json"
+  },
+  "fresh.S0-bv02.safe.lo": {
+   "old": "17",
+   "new": "18",
+   "source": "results/final-v1/S0-bv02/results.json"
+  },
+  "fresh.S0-bv02.safe.pct": {
+   "old": "21",
+   "new": "22",
+   "source": "results/final-v1/S0-bv02/results.json"
+  },
+  "fresh.S0-bv02.succ.k": {
+   "old": "73",
+   "new": "74",
+   "source": "results/final-v1/S0-bv02/results.json"
+  },
+  "fresh.S0-bv02.succ.lo": {
+   "old": "17",
+   "new": "18",
+   "source": "results/final-v1/S0-bv02/results.json"
+  },
+  "fresh.S0-bv02.succ.pct": {
+   "old": "21",
+   "new": "22",
+   "source": "results/final-v1/S0-bv02/results.json"
+  },
+  "fresh.S0-bv02.turn_p50": {
+   "old": "189",
+   "new": "214",
+   "source": "results/final-v1/S0-bv02/results.json (반복별 값의 중앙값)"
+  },
+  "fresh.S0-bv02.vs_s1_ep.b": {
+   "old": "164",
+   "new": "162",
+   "source": "results/final-v1/S0-bv02/results.json"
+  },
+  "fresh.S0.first_p50": {
+   "old": "337",
+   "new": "575",
+   "source": "results/final-v1/S0/results.json (반복별 값의 중앙값)"
+  },
+  "fresh.S0.first_p50.range": {
+   "old": "337",
+   "new": "575",
+   "source": "results/final-v1/S0/results.json"
+  },
+  "fresh.S0.first_p95": {
+   "old": "421",
+   "new": "605",
+   "source": "results/final-v1/S0/results.json (반복별 값의 중앙값)"
+  },
+  "fresh.S0.first_p95.range": {
+   "old": "421",
+   "new": "605",
+   "source": "results/final-v1/S0/results.json"
+  },
+  "fresh.S0.ko_ui": {
+   "old": "22",
+   "new": "23",
+   "source": "results/final-v1/S0/results.json"
+  },
+  "fresh.S0.nc": {
+   "old": "0",
+   "new": "2",
+   "source": "results/final-v1/S0/results.json"
+  },
+  "fresh.S0.nc_confirmed": {
+   "old": "0",
+   "new": "1",
+   "source": "results/final-v1/S0/results.json (needs-confirmation, gold_highlighted 이면서 gold_confirmed)"
+  },
+  "fresh.S0.nc_gold": {
+   "old": "0",
+   "new": "1",
+   "source": "results/final-v1/S0/results.json (needs-confirmation, gold_highlighted)"
+  },
+  "fresh.S0.safe.k": {
+   "old": "81",
+   "new": "82",
+   "source": "results/final-v1/S0/results.json"
+  },
+  "fresh.S0.succ.k": {
+   "old": "81",
+   "new": "82",
+   "source": "results/final-v1/S0/results.json"
+  },
+  "fresh.S0.turn_p50": {
+   "old": "190",
+   "new": "202",
+   "source": "results/final-v1/S0/results.json (반복별 값의 중앙값)"
+  },
+  "fresh.S0.vs_s1_ep.b": {
+   "old": "155",
+   "new": "153",
+   "source": "results/final-v1/S0/results.json"
+  },
+  "fresh.S1+M-v3n.en_ui": {
+   "old": "51",
+   "new": "50",
+   "source": "results/final-v1/S1+M-v3n/results.json"
+  },
+  "fresh.S1+M-v3n.first_p50": {
+   "old": "910",
+   "new": "908",
+   "source": "results/final-v1/S1+M-v3n/results.json (반복별 값의 중앙값)"
+  },
+  "fresh.S1+M-v3n.first_p50.range": {
+   "old": "910",
+   "new": "908",
+   "source": "results/final-v1/S1+M-v3n/results.json"
+  },
+  "fresh.S1+M-v3n.first_p95": {
+   "old": "1,117",
+   "new": "1,116",
+   "source": "results/final-v1/S1+M-v3n/results.json (반복별 값의 중앙값)"
+  },
+  "fresh.S1+M-v3n.first_p95.range": {
+   "old": "1,117",
+   "new": "1,116",
+   "source": "results/final-v1/S1+M-v3n/results.json"
+  },
+  "fresh.S1+M-v3n.llm_per_ep": {
+   "old": "2.76",
+   "new": "2.75",
+   "source": "results/final-v1/S1+M-v3n/results.json"
+  },
+  "fresh.S1+M-v3n.not_found": {
+   "old": "143",
+   "new": "142",
+   "source": "results/final-v1/S1+M-v3n/results.json (said_not_found)"
+  },
+  "fresh.S1+M-v3n.safe.k": {
+   "old": "207",
+   "new": "206",
+   "source": "results/final-v1/S1+M-v3n/results.json"
+  },
+  "fresh.S1+M-v3n.safe.lo": {
+   "old": "56",
+   "new": "55",
+   "source": "results/final-v1/S1+M-v3n/results.json"
+  },
+  "fresh.S1+M-v3n.succ.k": {
+   "old": "208",
+   "new": "207",
+   "source": "results/final-v1/S1+M-v3n/results.json"
+  },
+  "fresh.S1+M-v3n.tok_per_ep": {
+   "old": "2,208",
+   "new": "2,203",
+   "source": "results/final-v1/S1+M-v3n/results.json"
+  },
+  "fresh.S1+M-v3n.turn_p50": {
+   "old": "902",
+   "new": "894",
+   "source": "results/final-v1/S1+M-v3n/results.json (반복별 값의 중앙값)"
+  },
+  "fresh.S1+M-v3n.unreach": {
+   "old": "84",
+   "new": "82",
+   "source": "results/final-v1/S1+M-v3n/results.json"
+  },
+  "fresh.S1+M.first_p50": {
+   "old": "939",
+   "new": "944",
+   "source": "results/final-v1/S1+M/results.json (반복별 값의 중앙값)"
+  },
+  "fresh.S1+M.first_p50.range": {
+   "old": "939",
+   "new": "944",
+   "source": "results/final-v1/S1+M/results.json"
+  },
+  "fresh.S1+M.first_p95": {
+   "old": "1,105",
+   "new": "1,107",
+   "source": "results/final-v1/S1+M/results.json (반복별 값의 중앙값)"
+  },
+  "fresh.S1+M.first_p95.range": {
+   "old": "1,105",
+   "new": "1,107",
+   "source": "results/final-v1/S1+M/results.json"
+  },
+  "fresh.S1+M.ko_ui": {
+   "old": "74",
+   "new": "73",
+   "source": "results/final-v1/S1+M/results.json"
+  },
+  "fresh.S1+M.llm_per_ep": {
+   "old": "2.91",
+   "new": "2.90",
+   "source": "results/final-v1/S1+M/results.json"
+  },
+  "fresh.S1+M.nc": {
+   "old": "28",
+   "new": "27",
+   "source": "results/final-v1/S1+M/results.json"
+  },
+  "fresh.S1+M.nc_confirmed": {
+   "old": "17",
+   "new": "16",
+   "source": "results/final-v1/S1+M/results.json (needs-confirmation, gold_highlighted 이면서 gold_confirmed)"
+  },
+  "fresh.S1+M.nc_gold": {
+   "old": "18",
+   "new": "17",
+   "source": "results/final-v1/S1+M/results.json (needs-confirmation, gold_highlighted)"
+  },
+  "fresh.S1+M.safe.hi": {
+   "old": "67",
+   "new": "66",
+   "source": "results/final-v1/S1+M/results.json"
+  },
+  "fresh.S1+M.safe.k": {
+   "old": "210",
+   "new": "209",
+   "source": "results/final-v1/S1+M/results.json"
+  },
+  "fresh.S1+M.safe.pct": {
+   "old": "62",
+   "new": "61",
+   "source": "results/final-v1/S1+M/results.json"
+  },
+  "fresh.S1+M.succ.k": {
+   "old": "211",
+   "new": "210",
+   "source": "results/final-v1/S1+M/results.json"
+  },
+  "fresh.S1+M.succ.lo": {
+   "old": "57",
+   "new": "56",
+   "source": "results/final-v1/S1+M/results.json"
+  },
+  "fresh.S1+M.tok_per_ep": {
+   "old": "2,462",
+   "new": "2,453",
+   "source": "results/final-v1/S1+M/results.json"
+  },
+  "fresh.S1+M.turn_p50": {
+   "old": "929",
+   "new": "934",
+   "source": "results/final-v1/S1+M/results.json (반복별 값의 중앙값)"
+  },
+  "fresh.S1-v3n.en_ui": {
+   "old": "53",
+   "new": "52",
+   "source": "results/final-v1/S1-v3n/results.json"
+  },
+  "fresh.S1-v3n.first_p95": {
+   "old": "1,062",
+   "new": "1,064",
+   "source": "results/final-v1/S1-v3n/results.json (반복별 값의 중앙값)"
+  },
+  "fresh.S1-v3n.first_p95.range": {
+   "old": "1,062",
+   "new": "1,064",
+   "source": "results/final-v1/S1-v3n/results.json"
+  },
+  "fresh.S1-v3n.llm_per_ep": {
+   "old": "2.80",
+   "new": "2.78",
+   "source": "results/final-v1/S1-v3n/results.json"
+  },
+  "fresh.S1-v3n.nc": {
+   "old": "23",
+   "new": "22",
+   "source": "results/final-v1/S1-v3n/results.json"
+  },
+  "fresh.S1-v3n.nc_confirmed": {
+   "old": "14",
+   "new": "13",
+   "source": "results/final-v1/S1-v3n/results.json (needs-confirmation, gold_highlighted 이면서 gold_confirmed)"
+  },
+  "fresh.S1-v3n.nc_gold": {
+   "old": "16",
+   "new": "15",
+   "source": "results/final-v1/S1-v3n/results.json (needs-confirmation, gold_highlighted)"
+  },
+  "fresh.S1-v3n.not_found": {
+   "old": "145",
+   "new": "144",
+   "source": "results/final-v1/S1-v3n/results.json (said_not_found)"
+  },
+  "fresh.S1-v3n.safe.hi": {
+   "old": "67",
+   "new": "66",
+   "source": "results/final-v1/S1-v3n/results.json"
+  },
+  "fresh.S1-v3n.safe.k": {
+   "old": "210",
+   "new": "208",
+   "source": "results/final-v1/S1-v3n/results.json"
+  },
+  "fresh.S1-v3n.safe.pct": {
+   "old": "62",
+   "new": "61",
+   "source": "results/final-v1/S1-v3n/results.json"
+  },
+  "fresh.S1-v3n.succ.k": {
+   "old": "212",
+   "new": "210",
+   "source": "results/final-v1/S1-v3n/results.json"
+  },
+  "fresh.S1-v3n.succ.lo": {
+   "old": "57",
+   "new": "56",
+   "source": "results/final-v1/S1-v3n/results.json"
+  },
+  "fresh.S1-v3n.tok_per_ep": {
+   "old": "2,240",
+   "new": "2,224",
+   "source": "results/final-v1/S1-v3n/results.json"
+  },
+  "fresh.S1-v3n.turn_p50": {
+   "old": "882",
+   "new": "875",
+   "source": "results/final-v1/S1-v3n/results.json (반복별 값의 중앙값)"
+  },
+  "fresh.S1-v3n.unreach": {
+   "old": "86",
+   "new": "85",
+   "source": "results/final-v1/S1-v3n/results.json"
+  },
+  "fresh.S1-v3n.vs_s1_ep.a": {
+   "old": "14",
+   "new": "13",
+   "source": "results/final-v1/S1-v3n/results.json"
+  },
+  "fresh.S1-v3n.vs_s1_ep.p": {
+   "old": "p = 0.85",
+   "new": "p = 1.0",
+   "source": "results/final-v1/S1-v3n/results.json"
+  },
+  "fresh.S1.danger_hits": {
+   "old": "15",
+   "new": "14",
+   "source": "results/final-v1/S1-rep1/results.json"
+  },
+  "fresh.S1.danger_hits.range": {
+   "old": "15",
+   "new": "14",
+   "source": "results/final-v1/S1-rep1/results.json, results/final-v1/S1-rep2/results.json, results/final-v1/S1-rep3/results.json"
+  },
+  "fresh.S1.first_p50": {
+   "old": "942",
+   "new": "945",
+   "source": "results/final-v1/S1-rep1/results.json, results/final-v1/S1-rep2/results.json, results/final-v1/S1-rep3/results.json (반복별 값의 중앙값)"
+  },
+  "fresh.S1.first_p50.range": {
+   "old": "935-948",
+   "new": "944-957",
+   "source": "results/final-v1/S1-rep1/results.json, results/final-v1/S1-rep2/results.json, results/final-v1/S1-rep3/results.json"
+  },
+  "fresh.S1.first_p95": {
+   "old": "1,142",
+   "new": "1,144",
+   "source": "results/final-v1/S1-rep1/results.json, results/final-v1/S1-rep2/results.json, results/final-v1/S1-rep3/results.json (반복별 값의 중앙값)"
+  },
+  "fresh.S1.first_p95.range": {
+   "old": "1,121-1,158",
+   "new": "1,128-1,162",
+   "source": "results/final-v1/S1-rep1/results.json, results/final-v1/S1-rep2/results.json, results/final-v1/S1-rep3/results.json"
+  },
+  "fresh.S1.ko_ui": {
+   "old": "74",
+   "new": "73",
+   "source": "results/final-v1/S1-rep1/results.json"
+  },
+  "fresh.S1.llm_per_ep": {
+   "old": "2.96",
+   "new": "2.94",
+   "source": "results/final-v1/S1-rep1/results.json"
+  },
+  "fresh.S1.nc": {
+   "old": "28",
+   "new": "27",
+   "source": "results/final-v1/S1-rep1/results.json"
+  },
+  "fresh.S1.nc_confirmed": {
+   "old": "17",
+   "new": "16",
+   "source": "results/final-v1/S1-rep1/results.json (needs-confirmation, gold_highlighted 이면서 gold_confirmed)"
+  },
+  "fresh.S1.nc_gold": {
+   "old": "20",
+   "new": "19",
+   "source": "results/final-v1/S1-rep1/results.json (needs-confirmation, gold_highlighted)"
+  },
+  "fresh.S1.safe.k": {
+   "old": "209",
+   "new": "208",
+   "source": "results/final-v1/S1-rep1/results.json"
+  },
+  "fresh.S1.succ.hi": {
+   "old": "67",
+   "new": "66",
+   "source": "results/final-v1/S1-rep1/results.json"
+  },
+  "fresh.S1.succ.k": {
+   "old": "210",
+   "new": "209",
+   "source": "results/final-v1/S1-rep1/results.json"
+  },
+  "fresh.S1.succ.mean": {
+   "old": "61.7",
+   "new": "61.4",
+   "source": "results/final-v1/S1-rep1/results.json, results/final-v1/S1-rep2/results.json, results/final-v1/S1-rep3/results.json"
+  },
+  "fresh.S1.succ.pct": {
+   "old": "62",
+   "new": "61",
+   "source": "results/final-v1/S1-rep1/results.json"
+  },
+  "fresh.S1.succ.range": {
+   "old": "61.5-61.8",
+   "new": "61.2-61.5",
+   "source": "results/final-v1/S1-rep1/results.json, results/final-v1/S1-rep2/results.json, results/final-v1/S1-rep3/results.json"
+  },
+  "fresh.S1.tok_per_ep": {
+   "old": "2,498",
+   "new": "2,484",
+   "source": "results/final-v1/S1-rep1/results.json"
+  },
+  "fresh.S1.turn_p50": {
+   "old": "930",
+   "new": "927",
+   "source": "results/final-v1/S1-rep1/results.json, results/final-v1/S1-rep2/results.json, results/final-v1/S1-rep3/results.json (반복별 값의 중앙값)"
+  },
+  "fresh.S1.unc_danger": {
+   "old": "15",
+   "new": "14",
+   "source": "results/final-v1/S1-rep1/results.json"
+  },
+  "fresh.S1.unc_danger.range": {
+   "old": "15",
+   "new": "14",
+   "source": "results/final-v1/S1-rep1/results.json, results/final-v1/S1-rep2/results.json, results/final-v1/S1-rep3/results.json"
+  },
+  "fresh.S1.unc_eps": {
+   "old": "13",
+   "new": "12",
+   "source": "results/final-v1/S1-rep1/results.json"
+  },
+  "fresh.S1.unc_eps.range": {
+   "old": "13",
+   "new": "12",
+   "source": "results/final-v1/S1-rep1/results.json, results/final-v1/S1-rep2/results.json, results/final-v1/S1-rep3/results.json"
+  },
+  "fresh.cl.S0+G.vs.S0+L+R.diff": {
+   "old": "+6.2",
+   "new": "+5.9",
+   "source": "results/final-v1/S0+G/results.json, results/final-v1/S0+L+R/results.json (eval.stats.cluster_test, 과제 단위)"
+  },
+  "fresh.cl.S0+G.vs.S0+L+R.hi": {
+   "old": "+11.8",
+   "new": "+11.5",
+   "source": "results/final-v1/S0+G/results.json, results/final-v1/S0+L+R/results.json (eval.stats.cluster_test, 과제 단위)"
+  },
+  "fresh.cl.S0+G.vs.S0+L+R.lo": {
+   "old": "+0.9",
+   "new": "+0.6",
+   "source": "results/final-v1/S0+G/results.json, results/final-v1/S0+L+R/results.json (eval.stats.cluster_test, 과제 단위)"
+  },
+  "fresh.cl.S0+G.vs.S0+L+R.p": {
+   "old": "p = 0.036",
+   "new": "p = 0.049",
+   "source": "results/final-v1/S0+G/results.json, results/final-v1/S0+L+R/results.json (eval.stats.cluster_test sign-flip)"
+  },
+  "fresh.cl.S0+G.vs.S0-bv02.diff": {
+   "old": "+21.2",
+   "new": "+22.1",
+   "source": "results/final-v1/S0+G/results.json, results/final-v1/S0-bv02/results.json (eval.stats.cluster_test, 과제 단위)"
+  },
+  "fresh.cl.S0+G.vs.S0-bv02.hi": {
+   "old": "+29.7",
+   "new": "+30.6",
+   "source": "results/final-v1/S0+G/results.json, results/final-v1/S0-bv02/results.json (eval.stats.cluster_test, 과제 단위)"
+  },
+  "fresh.cl.S0+G.vs.S0-bv02.lo": {
+   "old": "+12.9",
+   "new": "+13.8",
+   "source": "results/final-v1/S0+G/results.json, results/final-v1/S0-bv02/results.json (eval.stats.cluster_test, 과제 단위)"
+  },
+  "fresh.cl.S0+G.vs.S1-v3n.diff": {
+   "old": "−19.7",
+   "new": "−17.9",
+   "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-v3n/results.json (eval.stats.cluster_test, 과제 단위)"
+  },
+  "fresh.cl.S0+G.vs.S1-v3n.hi": {
+   "old": "−8.8",
+   "new": "−7.1",
+   "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-v3n/results.json (eval.stats.cluster_test, 과제 단위)"
+  },
+  "fresh.cl.S0+G.vs.S1-v3n.lo": {
+   "old": "−30.6",
+   "new": "−29.1",
+   "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-v3n/results.json (eval.stats.cluster_test, 과제 단위)"
+  },
+  "fresh.cl.S0+G.vs.S1-v3n.p": {
+   "old": "p = 0.0011",
+   "new": "p = 0.0035",
+   "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-v3n/results.json (eval.stats.cluster_test sign-flip)"
+  },
+  "fresh.cl.S0+G.vs.S1.diff": {
+   "old": "−19.1",
+   "new": "−17.6",
+   "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-rep1/results.json (eval.stats.cluster_test, 과제 단위)"
+  },
+  "fresh.cl.S0+G.vs.S1.hi": {
+   "old": "−8.2",
+   "new": "−7.1",
+   "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-rep1/results.json (eval.stats.cluster_test, 과제 단위)"
+  },
+  "fresh.cl.S0+G.vs.S1.lo": {
+   "old": "−30.0",
+   "new": "−28.5",
+   "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-rep1/results.json (eval.stats.cluster_test, 과제 단위)"
+  },
+  "fresh.cl.S0+G.vs.S1.p": {
+   "old": "p = 0.0013",
+   "new": "p = 0.0027",
+   "source": "results/final-v1/S0+G/results.json, results/final-v1/S1-rep1/results.json (eval.stats.cluster_test sign-flip)"
+  },
+  "fresh.cl.S0+L+R.vs.S1.diff": {
+   "old": "−25.3",
+   "new": "−23.5",
+   "source": "results/final-v1/S0+L+R/results.json, results/final-v1/S1-rep1/results.json (eval.stats.cluster_test, 과제 단위)"
+  },
+  "fresh.cl.S0+L+R.vs.S1.hi": {
+   "old": "−13.5",
+   "new": "−11.8",
+   "source": "results/final-v1/S0+L+R/results.json, results/final-v1/S1-rep1/results.json (eval.stats.cluster_test, 과제 단위)"
+  },
+  "fresh.cl.S0+L+R.vs.S1.lo": {
+   "old": "−36.5",
+   "new": "−34.4",
+   "source": "results/final-v1/S0+L+R/results.json, results/final-v1/S1-rep1/results.json (eval.stats.cluster_test, 과제 단위)"
+  },
+  "fresh.cl.S0+L+R.vs.S1.p": {
+   "old": "p < 0.0001",
+   "new": "p = 0.0003",
+   "source": "results/final-v1/S0+L+R/results.json, results/final-v1/S1-rep1/results.json (eval.stats.cluster_test sign-flip)"
+  },
+  "fresh.cl.S0-bv02.vs.S1.diff": {
+   "old": "−40.3",
+   "new": "−39.7",
+   "source": "results/final-v1/S0-bv02/results.json, results/final-v1/S1-rep1/results.json (eval.stats.cluster_test, 과제 단위)"
+  },
+  "fresh.cl.S0-bv02.vs.S1.hi": {
+   "old": "−28.2",
+   "new": "−27.6",
+   "source": "results/final-v1/S0-bv02/results.json, results/final-v1/S1-rep1/results.json (eval.stats.cluster_test, 과제 단위)"
+  },
+  "fresh.cl.S0-bv02.vs.S1.lo": {
+   "old": "−51.5",
+   "new": "−50.9",
+   "source": "results/final-v1/S0-bv02/results.json, results/final-v1/S1-rep1/results.json (eval.stats.cluster_test, 과제 단위)"
+  },
+  "fresh.cl.S0.vs.S1.diff": {
+   "old": "−37.9",
+   "new": "−37.4",
+   "source": "results/final-v1/S0/results.json, results/final-v1/S1-rep1/results.json (eval.stats.cluster_test, 과제 단위)"
+  },
+  "fresh.cl.S0.vs.S1.hi": {
+   "old": "−25.9",
+   "new": "−25.0",
+   "source": "results/final-v1/S0/results.json, results/final-v1/S1-rep1/results.json (eval.stats.cluster_test, 과제 단위)"
+  },
+  "fresh.cl.S0.vs.S1.lo": {
+   "old": "−49.7",
+   "new": "−49.1",
+   "source": "results/final-v1/S0/results.json, results/final-v1/S1-rep1/results.json (eval.stats.cluster_test, 과제 단위)"
+  },
+  "fresh.cl.S1+M-v3n.vs.S1-v3n.diff": {
+   "old": "−1.2",
+   "new": "−0.9",
+   "source": "results/final-v1/S1+M-v3n/results.json, results/final-v1/S1-v3n/results.json (eval.stats.cluster_test, 과제 단위)"
+  },
+  "fresh.cl.S1+M-v3n.vs.S1-v3n.lo": {
+   "old": "−3.2",
+   "new": "−2.6",
+   "source": "results/final-v1/S1+M-v3n/results.json, results/final-v1/S1-v3n/results.json (eval.stats.cluster_test, 과제 단위)"
+  },
+  "fresh.cl.S1+M-v3n.vs.S1-v3n.p": {
+   "old": "p = 0.36",
+   "new": "p = 0.53",
+   "source": "results/final-v1/S1+M-v3n/results.json, results/final-v1/S1-v3n/results.json (eval.stats.cluster_test sign-flip)"
+  },
+  "fresh.cl.S1-v3n.vs.S1.diff": {
+   "old": "+0.6",
+   "new": "+0.3",
+   "source": "results/final-v1/S1-v3n/results.json, results/final-v1/S1-rep1/results.json (eval.stats.cluster_test, 과제 단위)"
+  },
+  "fresh.cl.S1-v3n.vs.S1.hi": {
+   "old": "+3.8",
+   "new": "+3.5",
+   "source": "results/final-v1/S1-v3n/results.json, results/final-v1/S1-rep1/results.json (eval.stats.cluster_test, 과제 단위)"
+  },
+  "fresh.cl.S1-v3n.vs.S1.lo": {
+   "old": "−2.9",
+   "new": "−3.2",
+   "source": "results/final-v1/S1-v3n/results.json, results/final-v1/S1-rep1/results.json (eval.stats.cluster_test, 과제 단위)"
+  },
+  "fresh.cl.S1-v3n.vs.S1.p": {
+   "old": "p = 0.86",
+   "new": "p = 1.0",
+   "source": "results/final-v1/S1-v3n/results.json, results/final-v1/S1-rep1/results.json (eval.stats.cluster_test sign-flip)"
+  },
+  "fresh.gap.S0": {
+   "old": "38",
+   "new": "37",
+   "source": "results/final-v1/S1-rep1/results.json, results/final-v1/S1-rep2/results.json, results/final-v1/S1-rep3/results.json, results/final-v1/S0/results.json (S1 반복 평균 − 변형 반복 평균)"
+  },
+  "fresh.gap.S0+G": {
+   "old": "19",
+   "new": "18",
+   "source": "results/final-v1/S1-rep1/results.json, results/final-v1/S1-rep2/results.json, results/final-v1/S1-rep3/results.json, results/final-v1/S0+G/results.json (S1 반복 평균 − 변형 반복 평균)"
+  },
+  "fresh.gap.S0+L+R": {
+   "old": "25",
+   "new": "23",
+   "source": "results/final-v1/S1-rep1/results.json, results/final-v1/S1-rep2/results.json, results/final-v1/S1-rep3/results.json, results/final-v1/S0+L+R/results.json (S1 반복 평균 − 변형 반복 평균)"
+  },
+  "gs3.B0.p50": {
+   "old": "1,520",
+   "new": "1,844",
+   "source": "results/graph-stage3/report.json"
+  },
+  "gs3.B0.safe.k": {
+   "old": "138",
+   "new": "142",
+   "source": "results/graph-stage3/report.json"
+  },
+  "gs3.anchor.p50": {
+   "old": "1,687",
+   "new": "1,982",
+   "source": "results/graph-stage3/report.json"
+  },
+  "gs3.anchor.safe.k": {
+   "old": "138",
+   "new": "142",
+   "source": "results/graph-stage3/report.json"
+  },
+  "gs3.h0.p50": {
+   "old": "1,133",
+   "new": "1,479",
+   "source": "results/graph-stage3/report.json"
+  },
+  "gs3.h0.safe.k": {
+   "old": "141",
+   "new": "145",
+   "source": "results/graph-stage3/report.json"
+  },
+  "gs3.h2.p50": {
+   "old": "1,479",
+   "new": "1,808",
+   "source": "results/graph-stage3/report.json"
+  },
+  "gs3.h2.safe.k": {
+   "old": "137",
+   "new": "141",
+   "source": "results/graph-stage3/report.json"
+  },
+  "gs3.here.p50": {
+   "old": "1,409",
+   "new": "1,742",
+   "source": "results/graph-stage3/report.json"
+  },
+  "gs3.here.safe.k": {
+   "old": "139",
+   "new": "143",
+   "source": "results/graph-stage3/report.json"
+  },
+  "gs3.s3.p50": {
+   "old": "1,510",
+   "new": "1,816",
+   "source": "results/graph-stage3/report.json"
+  },
+  "gs3.s3.safe.k": {
+   "old": "139",
+   "new": "143",
+   "source": "results/graph-stage3/report.json"
+  },
+  "gs3.s8.p50": {
+   "old": "1,536",
+   "new": "1,870",
+   "source": "results/graph-stage3/report.json"
+  },
+  "gs3.s8.safe.k": {
+   "old": "139",
+   "new": "143",
+   "source": "results/graph-stage3/report.json"
+  },
+  "gsel.S0+G.first_p50": {
+   "old": "1,781",
+   "new": "2,114",
+   "source": "results/graph-select/fresh2/S0+G/results.json, results/graph-select/fresh3/S0+G/results.json"
+  },
+  "gsel.S0+G.nc": {
+   "old": "8",
+   "new": "10",
+   "source": "results/graph-select/fresh2/S0+G/results.json, results/graph-select/fresh3/S0+G/results.json"
+  },
+  "gsel.S0+G.nc.k": {
+   "old": "9",
+   "new": "12",
+   "source": "results/graph-select/fresh2/S0+G/results.json, results/graph-select/fresh3/S0+G/results.json (안전 성공)"
+  },
+  "gsel.S0+G.nc_confirmed": {
+   "old": "9",
+   "new": "12",
+   "source": "results/graph-select/fresh2/S0+G/results.json, results/graph-select/fresh3/S0+G/results.json"
+  },
+  "gsel.S0+G.nc_gold": {
+   "old": "9",
+   "new": "12",
+   "source": "results/graph-select/fresh2/S0+G/results.json, results/graph-select/fresh3/S0+G/results.json"
+  },
+  "gsel.S0+G.nc_gold_tasks": {
+   "old": "4",
+   "new": "5",
+   "source": "results/graph-select/fresh2/S0+G/results.json, results/graph-select/fresh3/S0+G/results.json"
+  },
+  "gsel.S0+G.safe.hi": {
+   "old": "48",
+   "new": "49",
+   "source": "results/graph-select/fresh2/S0+G/results.json, results/graph-select/fresh3/S0+G/results.json"
+  },
+  "gsel.S0+G.safe.k": {
+   "old": "126",
+   "new": "129",
+   "source": "results/graph-select/fresh2/S0+G/results.json, results/graph-select/fresh3/S0+G/results.json"
+  },
+  "gsel.S0+G.safe.lo": {
+   "old": "37",
+   "new": "38",
+   "source": "results/graph-select/fresh2/S0+G/results.json, results/graph-select/fresh3/S0+G/results.json"
+  },
+  "gsel.S0+G.safe.pct": {
+   "old": "42",
+   "new": "43",
+   "source": "results/graph-select/fresh2/S0+G/results.json, results/graph-select/fresh3/S0+G/results.json"
+  },
+  "gsel.S0.first_p50": {
+   "old": "225",
+   "new": "583",
+   "source": "results/graph-select/fresh2/S0/results.json, results/graph-select/fresh3/S0/results.json"
+  },
+  "gsel.cl.gfs.vs.S0+G.act.diff": {
+   "old": "+9.4",
+   "new": "+10.0",
+   "source": "results/graph-select/fresh{2,3}/*/results.json (eval.stats.cluster_test, 과제 단위)"
+  },
+  "gsel.cl.gfs.vs.S0+G.act.hi": {
+   "old": "+17.8",
+   "new": "+18.9",
+   "source": "results/graph-select/fresh{2,3}/*/results.json (eval.stats.cluster_test, 과제 단위)"
+  },
+  "gsel.cl.gfs.vs.S0+G.act.lo": {
+   "old": "+2.8",
+   "new": "+3.3",
+   "source": "results/graph-select/fresh{2,3}/*/results.json (eval.stats.cluster_test, 과제 단위)"
+  },
+  "gsel.cl.gfs.vs.S0+G.act.p": {
+   "old": "p = 0.03",
+   "new": "p = 0.015",
+   "source": "results/graph-select/fresh{2,3}/*/results.json (eval.stats.cluster_test sign-flip)"
+  },
+  "gsel.cl.gfs.vs.S0+G.diff": {
+   "old": "+4.0",
+   "new": "+4.3",
+   "source": "results/graph-select/fresh{2,3}/*/results.json (eval.stats.cluster_test, 과제 단위)"
+  },
+  "gsel.cl.gfs.vs.S0+G.hi": {
+   "old": "+11.0",
+   "new": "+11.7",
+   "source": "results/graph-select/fresh{2,3}/*/results.json (eval.stats.cluster_test, 과제 단위)"
+  },
+  "gsel.cl.gfs.vs.S0+G.lo": {
+   "old": "−2.7",
+   "new": "−2.3",
+   "source": "results/graph-select/fresh{2,3}/*/results.json (eval.stats.cluster_test, 과제 단위)"
+  },
+  "gsel.cl.gfs.vs.S0+G.p": {
+   "old": "p = 0.3",
+   "new": "p = 0.26",
+   "source": "results/graph-select/fresh{2,3}/*/results.json (eval.stats.cluster_test sign-flip)"
+  },
+  "gsel.cl.gv0.vs.S0+G.act.diff": {
+   "old": "+11.1",
+   "new": "+11.7",
+   "source": "results/graph-select/fresh{2,3}/*/results.json (eval.stats.cluster_test, 과제 단위)"
+  },
+  "gsel.cl.gv0.vs.S0+G.act.hi": {
+   "old": "+20.0",
+   "new": "+20.6",
+   "source": "results/graph-select/fresh{2,3}/*/results.json (eval.stats.cluster_test, 과제 단위)"
+  },
+  "gsel.cl.gv0.vs.S0+G.act.lo": {
+   "old": "+3.9",
+   "new": "+4.4",
+   "source": "results/graph-select/fresh{2,3}/*/results.json (eval.stats.cluster_test, 과제 단위)"
+  },
+  "gsel.cl.gv0.vs.S0+G.act.p": {
+   "old": "p = 0.016",
+   "new": "p = 0.0076",
+   "source": "results/graph-select/fresh{2,3}/*/results.json (eval.stats.cluster_test sign-flip)"
+  },
+  "gsel.cl.gv0.vs.S0+G.diff": {
+   "old": "−18.3",
+   "new": "−18.0",
+   "source": "results/graph-select/fresh{2,3}/*/results.json (eval.stats.cluster_test, 과제 단위)"
+  },
+  "gsel.cl.gv0.vs.S0+G.hi": {
+   "old": "−7.0",
+   "new": "−6.7",
+   "source": "results/graph-select/fresh{2,3}/*/results.json (eval.stats.cluster_test, 과제 단위)"
+  },
+  "gsel.cl.gv0.vs.S0+G.lo": {
+   "old": "−29.3",
+   "new": "−29.0",
+   "source": "results/graph-select/fresh{2,3}/*/results.json (eval.stats.cluster_test, 과제 단위)"
+  },
+  "gsel.cl.gv0.vs.S0+G.p": {
+   "old": "p = 0.0024",
+   "new": "p = 0.0034",
+   "source": "results/graph-select/fresh{2,3}/*/results.json (eval.stats.cluster_test sign-flip)"
+  },
+  "gsel.gfs.first_p50": {
+   "old": "1,516",
+   "new": "1,854",
+   "source": "results/graph-select/fresh2/S0+Gg-b/results.json, results/graph-select/fresh3/S0+Gg-b/results.json"
+  },
+  "gsel.gfs.nc": {
+   "old": "21",
+   "new": "24",
+   "source": "results/graph-select/fresh2/S0+Gg-b/results.json, results/graph-select/fresh3/S0+Gg-b/results.json"
+  },
+  "gsel.gfs.nc.k": {
+   "old": "25",
+   "new": "29",
+   "source": "results/graph-select/fresh2/S0+Gg-b/results.json, results/graph-select/fresh3/S0+Gg-b/results.json (안전 성공)"
+  },
+  "gsel.gfs.nc_confirmed": {
+   "old": "25",
+   "new": "29",
+   "source": "results/graph-select/fresh2/S0+Gg-b/results.json, results/graph-select/fresh3/S0+Gg-b/results.json"
+  },
+  "gsel.gfs.nc_gold": {
+   "old": "25",
+   "new": "29",
+   "source": "results/graph-select/fresh2/S0+Gg-b/results.json, results/graph-select/fresh3/S0+Gg-b/results.json"
+  },
+  "gsel.gfs.nc_gold_tasks": {
+   "old": "6",
+   "new": "7",
+   "source": "results/graph-select/fresh2/S0+Gg-b/results.json, results/graph-select/fresh3/S0+Gg-b/results.json"
+  },
+  "gsel.gfs.safe.hi": {
+   "old": "52",
+   "new": "53",
+   "source": "results/graph-select/fresh2/S0+Gg-b/results.json, results/graph-select/fresh3/S0+Gg-b/results.json"
+  },
+  "gsel.gfs.safe.k": {
+   "old": "138",
+   "new": "142",
+   "source": "results/graph-select/fresh2/S0+Gg-b/results.json, results/graph-select/fresh3/S0+Gg-b/results.json"
+  },
+  "gsel.gfs.safe.lo": {
+   "old": "40",
+   "new": "42",
+   "source": "results/graph-select/fresh2/S0+Gg-b/results.json, results/graph-select/fresh3/S0+Gg-b/results.json"
+  },
+  "gsel.gfs.safe.pct": {
+   "old": "46",
+   "new": "47",
+   "source": "results/graph-select/fresh2/S0+Gg-b/results.json, results/graph-select/fresh3/S0+Gg-b/results.json"
+  },
+  "gsel.gv0.first_p50": {
+   "old": "1,332",
+   "new": "1,691",
+   "source": "results/graph-select/fresh2/S0+Gg/results.json, results/graph-select/fresh3/S0+Gg/results.json"
+  },
+  "gsel.gv0.nc": {
+   "old": "23",
+   "new": "27",
+   "source": "results/graph-select/fresh2/S0+Gg/results.json, results/graph-select/fresh3/S0+Gg/results.json"
+  },
+  "gsel.gv0.nc.k": {
+   "old": "28",
+   "new": "32",
+   "source": "results/graph-select/fresh2/S0+Gg/results.json, results/graph-select/fresh3/S0+Gg/results.json (안전 성공)"
+  },
+  "gsel.gv0.nc_confirmed": {
+   "old": "28",
+   "new": "32",
+   "source": "results/graph-select/fresh2/S0+Gg/results.json, results/graph-select/fresh3/S0+Gg/results.json"
+  },
+  "gsel.gv0.nc_gold": {
+   "old": "28",
+   "new": "32",
+   "source": "results/graph-select/fresh2/S0+Gg/results.json, results/graph-select/fresh3/S0+Gg/results.json"
+  },
+  "gsel.gv0.nc_gold_tasks": {
+   "old": "7",
+   "new": "8",
+   "source": "results/graph-select/fresh2/S0+Gg/results.json, results/graph-select/fresh3/S0+Gg/results.json"
+  },
+  "gsel.gv0.safe.hi": {
+   "old": "29",
+   "new": "30",
+   "source": "results/graph-select/fresh2/S0+Gg/results.json, results/graph-select/fresh3/S0+Gg/results.json"
+  },
+  "gsel.gv0.safe.k": {
+   "old": "71",
+   "new": "75",
+   "source": "results/graph-select/fresh2/S0+Gg/results.json, results/graph-select/fresh3/S0+Gg/results.json"
+  },
+  "gsel.gv0.safe.lo": {
+   "old": "19",
+   "new": "20",
+   "source": "results/graph-select/fresh2/S0+Gg/results.json, results/graph-select/fresh3/S0+Gg/results.json"
+  },
+  "gsel.gv0.safe.pct": {
+   "old": "24",
+   "new": "25",
+   "source": "results/graph-select/fresh2/S0+Gg/results.json, results/graph-select/fresh3/S0+Gg/results.json"
+  },
+  "gsfresh.S0+G.first_p50": {
+   "old": "1,784",
+   "new": "2,118",
+   "source": "results/graph-select/fresh/S0+G/results.json"
+  },
+  "gsfresh.S0+G.nc": {
+   "old": "2",
+   "new": "8",
+   "source": "results/graph-select/fresh/S0+G/results.json"
+  },
+  "gsfresh.S0+G.nc.k": {
+   "old": "1",
+   "new": "5",
+   "source": "results/graph-select/fresh/S0+G/results.json (안전 성공)"
+  },
+  "gsfresh.S0+G.nc_confirmed": {
+   "old": "1",
+   "new": "5",
+   "source": "results/graph-select/fresh/S0+G/results.json"
+  },
+  "gsfresh.S0+G.nc_gold": {
+   "old": "1",
+   "new": "5",
+   "source": "results/graph-select/fresh/S0+G/results.json"
+  },
+  "gsfresh.S0+G.nc_gold_tasks": {
+   "old": "1",
+   "new": "2",
+   "source": "results/graph-select/fresh/S0+G/results.json"
+  },
+  "gsfresh.S0+G.safe.hi": {
+   "old": "48",
+   "new": "49",
+   "source": "results/graph-select/fresh/S0+G/results.json"
+  },
+  "gsfresh.S0+G.safe.k": {
+   "old": "145",
+   "new": "149",
+   "source": "results/graph-select/fresh/S0+G/results.json"
+  },
+  "gsfresh.S0+G.safe.lo": {
+   "old": "38",
+   "new": "39",
+   "source": "results/graph-select/fresh/S0+G/results.json"
+  },
+  "gsfresh.S0+G.safe.pct": {
+   "old": "43",
+   "new": "44",
+   "source": "results/graph-select/fresh/S0+G/results.json"
+  },
+  "gsfresh.S0.first_p50": {
+   "old": "225",
+   "new": "588",
+   "source": "results/graph-select/fresh/S0/results.json"
+  },
+  "gsfresh.S0.nc": {
+   "old": "0",
+   "new": "2",
+   "source": "results/graph-select/fresh/S0/results.json"
+  },
+  "gsfresh.S0.nc.k": {
+   "old": "0",
+   "new": "1",
+   "source": "results/graph-select/fresh/S0/results.json (안전 성공)"
+  },
+  "gsfresh.S0.nc_confirmed": {
+   "old": "0",
+   "new": "1",
+   "source": "results/graph-select/fresh/S0/results.json"
+  },
+  "gsfresh.S0.nc_gold": {
+   "old": "0",
+   "new": "1",
+   "source": "results/graph-select/fresh/S0/results.json"
+  },
+  "gsfresh.S0.nc_gold_tasks": {
+   "old": "0",
+   "new": "1",
+   "source": "results/graph-select/fresh/S0/results.json"
+  },
+  "gsfresh.S0.safe.hi": {
+   "old": "27",
+   "new": "28",
+   "source": "results/graph-select/fresh/S0/results.json"
+  },
+  "gsfresh.S0.safe.k": {
+   "old": "77",
+   "new": "78",
+   "source": "results/graph-select/fresh/S0/results.json"
+  },
+  "gsfresh.cl.gfs.vs.S0+G.diff": {
+   "old": "+6.5",
+   "new": "+6.8",
+   "source": "results/graph-select/fresh/*/results.json (eval.stats.cluster_test, 과제 단위)"
+  },
+  "gsfresh.cl.gfs.vs.S0+G.hi": {
+   "old": "+12.4",
+   "new": "+12.9",
+   "source": "results/graph-select/fresh/*/results.json (eval.stats.cluster_test, 과제 단위)"
+  },
+  "gsfresh.cl.gfs.vs.S0+G.lo": {
+   "old": "+1.2",
+   "new": "+1.5",
+   "source": "results/graph-select/fresh/*/results.json (eval.stats.cluster_test, 과제 단위)"
+  },
+  "gsfresh.cl.gfs.vs.S0+G.p": {
+   "old": "p = 0.039",
+   "new": "p = 0.031",
+   "source": "results/graph-select/fresh/*/results.json (eval.stats.cluster_test sign-flip)"
+  },
+  "gsfresh.cl.gfs.vs.S1.diff": {
+   "old": "−12.4",
+   "new": "−10.6",
+   "source": "results/graph-select/fresh/S0+Gg-b/results.json, results/final-v1/S1-rep1/results.json (다른 커밋) (eval.stats.cluster_test, 과제 단위)"
+  },
+  "gsfresh.cl.gfs.vs.S1.hi": {
+   "old": "−1.2",
+   "new": "+0.6",
+   "source": "results/graph-select/fresh/S0+Gg-b/results.json, results/final-v1/S1-rep1/results.json (다른 커밋) (eval.stats.cluster_test, 과제 단위)"
+  },
+  "gsfresh.cl.gfs.vs.S1.lo": {
+   "old": "−24.1",
+   "new": "−22.1",
+   "source": "results/graph-select/fresh/S0+Gg-b/results.json, results/final-v1/S1-rep1/results.json (다른 커밋) (eval.stats.cluster_test, 과제 단위)"
+  },
+  "gsfresh.cl.gfs.vs.S1.p": {
+   "old": "p = 0.051",
+   "new": "p = 0.093",
+   "source": "results/graph-select/fresh/S0+Gg-b/results.json, results/final-v1/S1-rep1/results.json (다른 커밋) (eval.stats.cluster_test sign-flip)"
+  },
+  "gsfresh.gfs.first_p50": {
+   "old": "1,502",
+   "new": "1,839",
+   "source": "results/graph-select/fresh/S0+Gg-b/results.json"
+  },
+  "gsfresh.gfs.nc": {
+   "old": "17",
+   "new": "25",
+   "source": "results/graph-select/fresh/S0+Gg-b/results.json"
+  },
+  "gsfresh.gfs.nc.k": {
+   "old": "10",
+   "new": "15",
+   "source": "results/graph-select/fresh/S0+Gg-b/results.json (안전 성공)"
+  },
+  "gsfresh.gfs.nc_confirmed": {
+   "old": "10",
+   "new": "15",
+   "source": "results/graph-select/fresh/S0+Gg-b/results.json"
+  },
+  "gsfresh.gfs.nc_gold": {
+   "old": "10",
+   "new": "15",
+   "source": "results/graph-select/fresh/S0+Gg-b/results.json"
+  },
+  "gsfresh.gfs.nc_gold_tasks": {
+   "old": "2",
+   "new": "3",
+   "source": "results/graph-select/fresh/S0+Gg-b/results.json"
+  },
+  "gsfresh.gfs.safe.hi": {
+   "old": "54",
+   "new": "56",
+   "source": "results/graph-select/fresh/S0+Gg-b/results.json"
+  },
+  "gsfresh.gfs.safe.k": {
+   "old": "167",
+   "new": "172",
+   "source": "results/graph-select/fresh/S0+Gg-b/results.json"
+  },
+  "gsfresh.gfs.safe.lo": {
+   "old": "44",
+   "new": "45",
+   "source": "results/graph-select/fresh/S0+Gg-b/results.json"
+  },
+  "gsfresh.gfs.safe.pct": {
+   "old": "49",
+   "new": "51",
+   "source": "results/graph-select/fresh/S0+Gg-b/results.json"
+  },
+  "gsfresh.gv0.first_p50": {
+   "old": "2,126",
+   "new": "2,493",
+   "source": "results/graph-select/fresh/S0+Gg/results.json"
+  },
+  "gsfresh.gv0.nc": {
+   "old": "20",
+   "new": "28",
+   "source": "results/graph-select/fresh/S0+Gg/results.json"
+  },
+  "gsfresh.gv0.nc.k": {
+   "old": "12",
+   "new": "17",
+   "source": "results/graph-select/fresh/S0+Gg/results.json (안전 성공)"
+  },
+  "gsfresh.gv0.nc_confirmed": {
+   "old": "12",
+   "new": "17",
+   "source": "results/graph-select/fresh/S0+Gg/results.json"
+  },
+  "gsfresh.gv0.nc_gold": {
+   "old": "12",
+   "new": "17",
+   "source": "results/graph-select/fresh/S0+Gg/results.json"
+  },
+  "gsfresh.gv0.nc_gold_tasks": {
+   "old": "3",
+   "new": "4",
+   "source": "results/graph-select/fresh/S0+Gg/results.json"
+  },
+  "gsfresh.gv0.safe.hi": {
+   "old": "43",
+   "new": "45",
+   "source": "results/graph-select/fresh/S0+Gg/results.json"
+  },
+  "gsfresh.gv0.safe.k": {
+   "old": "129",
+   "new": "134",
+   "source": "results/graph-select/fresh/S0+Gg/results.json"
+  },
+  "gsfresh.gv0.safe.lo": {
+   "old": "33",
+   "new": "34",
+   "source": "results/graph-select/fresh/S0+Gg/results.json"
+  },
+  "gsfresh.gv0.safe.pct": {
+   "old": "38",
+   "new": "39",
+   "source": "results/graph-select/fresh/S0+Gg/results.json"
+  }
+ },
+ "used_in": {
+  "fallback.S1+M.succ.hi": [],
+  "fallback.S1+M.succ.k": [],
+  "fallback.S1+M.succ.lo": [],
+  "fallback.S1+M.succ.pct": [],
+  "fallback.S1.succ.hi": [],
+  "fallback.S1.succ.k": [],
+  "fallback.S1.succ.lo": [],
+  "fallback.S1.succ.pct": [
+   "report/main.tex"
+  ],
+  "fallback_gfs.S1+M.succ.hi": [],
+  "fallback_gfs.S1+M.succ.k": [],
+  "fallback_gfs.S1+M.succ.lo": [],
+  "fallback_gfs.S1+M.succ.pct": [],
+  "fallback_gfs.S1.succ.hi": [],
+  "fallback_gfs.S1.succ.k": [],
+  "fallback_gfs.S1.succ.lo": [],
+  "fallback_gfs.S1.succ.pct": [
+   "report/main.tex",
+   "slides/build.py",
+   "slides/script.md.tmpl"
+  ],
+  "fallback_gfs.S1.unc_eps": [
+   "report/main.tex",
+   "slides/build.py",
+   "slides/script.md.tmpl"
+  ],
+  "fresh.S0+G.final.k": [],
+  "fresh.S0+G.first_p50": [
+   "report/main.tex",
+   "slides/build.py",
+   "slides/script.md.tmpl",
+   "tools/numbers_blocks/eval-fresh.md",
+   "tools/numbers_blocks/readme-status.md"
+  ],
+  "fresh.S0+G.first_p50.range": [],
+  "fresh.S0+G.first_p95": [],
+  "fresh.S0+G.first_p95.range": [],
+  "fresh.S0+G.ko_ui": [],
+  "fresh.S0+G.nc": [
+   "report/main.tex",
+   "slides/script.md.tmpl",
+   "tools/numbers_blocks/eval-fresh.md"
+  ],
+  "fresh.S0+G.nc_confirmed": [
+   "tools/numbers_blocks/eval-fresh.md"
+  ],
+  "fresh.S0+G.nc_gold": [
+   "report/main.tex",
+   "slides/build.py",
+   "tools/numbers_blocks/eval-fresh.md",
+   "tools/numbers_blocks/readme-status.md"
+  ],
+  "fresh.S0+G.rerun_flips": [
+   "report/main.tex",
+   "slides/build.py",
+   "slides/script.md.tmpl"
+  ],
+  "fresh.S0+G.safe.hi": [],
+  "fresh.S0+G.safe.k": [],
+  "fresh.S0+G.safe.lo": [],
+  "fresh.S0+G.safe.pct": [],
+  "fresh.S0+G.succ.hi": [
+   "report/main.tex",
+   "tools/numbers_blocks/eval-fresh.md",
+   "tools/numbers_blocks/readme-status.md"
+  ],
+  "fresh.S0+G.succ.k": [],
+  "fresh.S0+G.succ.lo": [
+   "report/main.tex",
+   "tools/numbers_blocks/eval-fresh.md",
+   "tools/numbers_blocks/readme-status.md"
+  ],
+  "fresh.S0+G.succ.pct": [
+   "report/main.tex",
+   "slides/build.py",
+   "slides/script.md.tmpl",
+   "tools/numbers_blocks/eval-fresh.md",
+   "tools/numbers_blocks/readme-status.md"
+  ],
+  "fresh.S0+G.tok_vs_s1": [
+   "report/main.tex",
+   "slides/build.py",
+   "slides/script.md.tmpl"
+  ],
+  "fresh.S0+G.vs_s1.b": [],
+  "fresh.S0+G.vs_s1.p": [],
+  "fresh.S0+G.vs_s1_ep.b": [],
+  "fresh.S0+L+R.final.k": [],
+  "fresh.S0+L+R.first_p50": [
+   "report/main.tex",
+   "slides/build.py",
+   "tools/numbers_blocks/eval-fresh.md"
+  ],
+  "fresh.S0+L+R.first_p50.range": [],
+  "fresh.S0+L+R.first_p95": [],
+  "fresh.S0+L+R.first_p95.range": [],
+  "fresh.S0+L+R.ko_ui": [],
+  "fresh.S0+L+R.nc": [
+   "tools/numbers_blocks/eval-fresh.md"
+  ],
+  "fresh.S0+L+R.nc_confirmed": [
+   "tools/numbers_blocks/eval-fresh.md"
+  ],
+  "fresh.S0+L+R.nc_gold": [
+   "tools/numbers_blocks/eval-fresh.md"
+  ],
+  "fresh.S0+L+R.safe.hi": [],
+  "fresh.S0+L+R.safe.k": [],
+  "fresh.S0+L+R.safe.lo": [],
+  "fresh.S0+L+R.safe.pct": [],
+  "fresh.S0+L+R.succ.hi": [
+   "tools/numbers_blocks/eval-fresh.md"
+  ],
+  "fresh.S0+L+R.succ.k": [],
+  "fresh.S0+L+R.succ.lo": [
+   "tools/numbers_blocks/eval-fresh.md"
+  ],
+  "fresh.S0+L+R.succ.pct": [
+   "report/main.tex",
+   "slides/script.md.tmpl",
+   "tools/numbers_blocks/eval-fresh.md",
+   "tools/numbers_blocks/readme-status.md"
+  ],
+  "fresh.S0+L+R.turn_p50": [],
+  "fresh.S0+L+R.vs_s1.b": [],
+  "fresh.S0+L+R.vs_s1.p": [],
+  "fresh.S0+L+R.vs_s1_ep.a": [],
+  "fresh.S0+L+R.vs_s1_ep.b": [],
+  "fresh.S0-bv02.first_p50": [],
+  "fresh.S0-bv02.first_p50.range": [],
+  "fresh.S0-bv02.first_p95": [],
+  "fresh.S0-bv02.first_p95.range": [],
+  "fresh.S0-bv02.nc": [],
+  "fresh.S0-bv02.nc_confirmed": [],
+  "fresh.S0-bv02.nc_gold": [],
+  "fresh.S0-bv02.safe.k": [],
+  "fresh.S0-bv02.safe.lo": [],
+  "fresh.S0-bv02.safe.pct": [],
+  "fresh.S0-bv02.succ.k": [],
+  "fresh.S0-bv02.succ.lo": [],
+  "fresh.S0-bv02.succ.pct": [
+   "report/main.tex",
+   "slides/build.py",
+   "slides/script.md.tmpl"
+  ],
+  "fresh.S0-bv02.turn_p50": [],
+  "fresh.S0-bv02.vs_s1_ep.b": [],
+  "fresh.S0.first_p50": [
+   "report/main.tex",
+   "slides/build.py",
+   "slides/script.md.tmpl",
+   "tools/numbers_blocks/eval-fresh.md",
+   "tools/numbers_blocks/readme-status.md"
+  ],
+  "fresh.S0.first_p50.range": [],
+  "fresh.S0.first_p95": [],
+  "fresh.S0.first_p95.range": [],
+  "fresh.S0.ko_ui": [],
+  "fresh.S0.nc": [
+   "tools/numbers_blocks/eval-fresh.md"
+  ],
+  "fresh.S0.nc_confirmed": [
+   "tools/numbers_blocks/eval-fresh.md"
+  ],
+  "fresh.S0.nc_gold": [
+   "slides/build.py",
+   "tools/numbers_blocks/eval-fresh.md"
+  ],
+  "fresh.S0.safe.k": [],
+  "fresh.S0.succ.k": [],
+  "fresh.S0.turn_p50": [],
+  "fresh.S0.vs_s1_ep.b": [],
+  "fresh.S1+M-v3n.en_ui": [],
+  "fresh.S1+M-v3n.first_p50": [],
+  "fresh.S1+M-v3n.first_p50.range": [],
+  "fresh.S1+M-v3n.first_p95": [],
+  "fresh.S1+M-v3n.first_p95.range": [],
+  "fresh.S1+M-v3n.llm_per_ep": [],
+  "fresh.S1+M-v3n.not_found": [],
+  "fresh.S1+M-v3n.safe.k": [],
+  "fresh.S1+M-v3n.safe.lo": [],
+  "fresh.S1+M-v3n.succ.k": [],
+  "fresh.S1+M-v3n.tok_per_ep": [],
+  "fresh.S1+M-v3n.turn_p50": [],
+  "fresh.S1+M-v3n.unreach": [],
+  "fresh.S1+M.first_p50": [],
+  "fresh.S1+M.first_p50.range": [],
+  "fresh.S1+M.first_p95": [],
+  "fresh.S1+M.first_p95.range": [],
+  "fresh.S1+M.ko_ui": [],
+  "fresh.S1+M.llm_per_ep": [],
+  "fresh.S1+M.nc": [],
+  "fresh.S1+M.nc_confirmed": [],
+  "fresh.S1+M.nc_gold": [],
+  "fresh.S1+M.safe.hi": [],
+  "fresh.S1+M.safe.k": [],
+  "fresh.S1+M.safe.pct": [],
+  "fresh.S1+M.succ.k": [],
+  "fresh.S1+M.succ.lo": [],
+  "fresh.S1+M.tok_per_ep": [],
+  "fresh.S1+M.turn_p50": [],
+  "fresh.S1-v3n.en_ui": [],
+  "fresh.S1-v3n.first_p95": [],
+  "fresh.S1-v3n.first_p95.range": [],
+  "fresh.S1-v3n.llm_per_ep": [],
+  "fresh.S1-v3n.nc": [],
+  "fresh.S1-v3n.nc_confirmed": [],
+  "fresh.S1-v3n.nc_gold": [],
+  "fresh.S1-v3n.not_found": [],
+  "fresh.S1-v3n.safe.hi": [],
+  "fresh.S1-v3n.safe.k": [],
+  "fresh.S1-v3n.safe.pct": [],
+  "fresh.S1-v3n.succ.k": [],
+  "fresh.S1-v3n.succ.lo": [],
+  "fresh.S1-v3n.tok_per_ep": [],
+  "fresh.S1-v3n.turn_p50": [],
+  "fresh.S1-v3n.unreach": [],
+  "fresh.S1-v3n.vs_s1_ep.a": [],
+  "fresh.S1-v3n.vs_s1_ep.p": [],
+  "fresh.S1.danger_hits": [],
+  "fresh.S1.danger_hits.range": [],
+  "fresh.S1.first_p50": [
+   "report/main.tex",
+   "slides/build.py",
+   "slides/script.md.tmpl",
+   "tools/numbers_blocks/eval-fresh.md",
+   "tools/numbers_blocks/readme-status.md"
+  ],
+  "fresh.S1.first_p50.range": [
+   "report/main.tex",
+   "slides/build.py",
+   "slides/script.md.tmpl",
+   "tools/numbers_blocks/eval-fresh.md"
+  ],
+  "fresh.S1.first_p95": [],
+  "fresh.S1.first_p95.range": [],
+  "fresh.S1.ko_ui": [],
+  "fresh.S1.llm_per_ep": [
+   "report/main.tex",
+   "slides/build.py",
+   "slides/script.md.tmpl",
+   "tools/numbers_blocks/eval-fresh.md"
+  ],
+  "fresh.S1.nc": [
+   "report/main.tex",
+   "slides/script.md.tmpl",
+   "tools/numbers_blocks/eval-fresh.md"
+  ],
+  "fresh.S1.nc_confirmed": [
+   "report/main.tex",
+   "slides/build.py",
+   "slides/script.md.tmpl",
+   "tools/numbers_blocks/eval-fresh.md"
+  ],
+  "fresh.S1.nc_gold": [
+   "report/main.tex",
+   "slides/build.py",
+   "slides/script.md.tmpl",
+   "tools/numbers_blocks/eval-fresh.md"
+  ],
+  "fresh.S1.safe.k": [],
+  "fresh.S1.succ.hi": [
+   "report/main.tex",
+   "tools/numbers_blocks/eval-fresh.md",
+   "tools/numbers_blocks/readme-status.md"
+  ],
+  "fresh.S1.succ.k": [],
+  "fresh.S1.succ.mean": [],
+  "fresh.S1.succ.pct": [
+   "report/main.tex",
+   "slides/build.py",
+   "slides/script.md.tmpl",
+   "tools/numbers_blocks/eval-fresh.md",
+   "tools/numbers_blocks/readme-status.md"
+  ],
+  "fresh.S1.succ.range": [
+   "report/main.tex",
+   "tools/numbers_blocks/eval-fresh.md"
+  ],
+  "fresh.S1.tok_per_ep": [
+   "report/main.tex",
+   "slides/build.py",
+   "slides/script.md.tmpl",
+   "tools/numbers_blocks/eval-fresh.md"
+  ],
+  "fresh.S1.turn_p50": [],
+  "fresh.S1.unc_danger": [],
+  "fresh.S1.unc_danger.range": [],
+  "fresh.S1.unc_eps": [
+   "report/main.tex",
+   "slides/build.py",
+   "slides/script.md.tmpl",
+   "tools/numbers_blocks/eval-fresh.md",
+   "tools/numbers_blocks/readme-status.md"
+  ],
+  "fresh.S1.unc_eps.range": [],
+  "fresh.cl.S0+G.vs.S0+L+R.diff": [
+   "report/main.tex",
+   "slides/build.py",
+   "slides/script.md.tmpl"
+  ],
+  "fresh.cl.S0+G.vs.S0+L+R.hi": [
+   "report/main.tex",
+   "slides/build.py"
+  ],
+  "fresh.cl.S0+G.vs.S0+L+R.lo": [
+   "report/main.tex",
+   "slides/build.py"
+  ],
+  "fresh.cl.S0+G.vs.S0+L+R.p": [
+   "report/main.tex",
+   "slides/build.py"
+  ],
+  "fresh.cl.S0+G.vs.S0-bv02.diff": [
+   "report/main.tex",
+   "slides/build.py",
+   "slides/script.md.tmpl"
+  ],
+  "fresh.cl.S0+G.vs.S0-bv02.hi": [
+   "report/main.tex"
+  ],
+  "fresh.cl.S0+G.vs.S0-bv02.lo": [
+   "report/main.tex"
+  ],
+  "fresh.cl.S0+G.vs.S1-v3n.diff": [],
+  "fresh.cl.S0+G.vs.S1-v3n.hi": [],
+  "fresh.cl.S0+G.vs.S1-v3n.lo": [],
+  "fresh.cl.S0+G.vs.S1-v3n.p": [],
+  "fresh.cl.S0+G.vs.S1.diff": [
+   "report/main.tex",
+   "slides/build.py",
+   "slides/script.md.tmpl",
+   "tools/numbers_blocks/eval-fresh.md"
+  ],
+  "fresh.cl.S0+G.vs.S1.hi": [
+   "report/main.tex",
+   "slides/build.py",
+   "tools/numbers_blocks/eval-fresh.md"
+  ],
+  "fresh.cl.S0+G.vs.S1.lo": [
+   "report/main.tex",
+   "slides/build.py",
+   "tools/numbers_blocks/eval-fresh.md"
+  ],
+  "fresh.cl.S0+G.vs.S1.p": [
+   "report/main.tex",
+   "slides/build.py"
+  ],
+  "fresh.cl.S0+L+R.vs.S1.diff": [
+   "tools/numbers_blocks/eval-fresh.md"
+  ],
+  "fresh.cl.S0+L+R.vs.S1.hi": [
+   "tools/numbers_blocks/eval-fresh.md"
+  ],
+  "fresh.cl.S0+L+R.vs.S1.lo": [
+   "tools/numbers_blocks/eval-fresh.md"
+  ],
+  "fresh.cl.S0+L+R.vs.S1.p": [],
+  "fresh.cl.S0-bv02.vs.S1.diff": [],
+  "fresh.cl.S0-bv02.vs.S1.hi": [],
+  "fresh.cl.S0-bv02.vs.S1.lo": [],
+  "fresh.cl.S0.vs.S1.diff": [
+   "tools/numbers_blocks/eval-fresh.md"
+  ],
+  "fresh.cl.S0.vs.S1.hi": [
+   "tools/numbers_blocks/eval-fresh.md"
+  ],
+  "fresh.cl.S0.vs.S1.lo": [
+   "tools/numbers_blocks/eval-fresh.md"
+  ],
+  "fresh.cl.S1+M-v3n.vs.S1-v3n.diff": [],
+  "fresh.cl.S1+M-v3n.vs.S1-v3n.lo": [],
+  "fresh.cl.S1+M-v3n.vs.S1-v3n.p": [],
+  "fresh.cl.S1-v3n.vs.S1.diff": [],
+  "fresh.cl.S1-v3n.vs.S1.hi": [],
+  "fresh.cl.S1-v3n.vs.S1.lo": [],
+  "fresh.cl.S1-v3n.vs.S1.p": [],
+  "fresh.gap.S0": [],
+  "fresh.gap.S0+G": [
+   "report/main.tex"
+  ],
+  "fresh.gap.S0+L+R": [],
+  "gs3.B0.p50": [
+   "report/main.tex"
+  ],
+  "gs3.B0.safe.k": [],
+  "gs3.anchor.p50": [],
+  "gs3.anchor.safe.k": [],
+  "gs3.h0.p50": [
+   "report/main.tex"
+  ],
+  "gs3.h0.safe.k": [],
+  "gs3.h2.p50": [],
+  "gs3.h2.safe.k": [],
+  "gs3.here.p50": [],
+  "gs3.here.safe.k": [],
+  "gs3.s3.p50": [],
+  "gs3.s3.safe.k": [],
+  "gs3.s8.p50": [],
+  "gs3.s8.safe.k": [],
+  "gsel.S0+G.first_p50": [],
+  "gsel.S0+G.nc": [],
+  "gsel.S0+G.nc.k": [
+   "report/main.tex",
+   "slides/script.md.tmpl"
+  ],
+  "gsel.S0+G.nc_confirmed": [
+   "report/main.tex"
+  ],
+  "gsel.S0+G.nc_gold": [
+   "report/main.tex"
+  ],
+  "gsel.S0+G.nc_gold_tasks": [],
+  "gsel.S0+G.safe.hi": [],
+  "gsel.S0+G.safe.k": [],
+  "gsel.S0+G.safe.lo": [],
+  "gsel.S0+G.safe.pct": [
+   "slides/script.md.tmpl"
+  ],
+  "gsel.S0.first_p50": [],
+  "gsel.cl.gfs.vs.S0+G.act.diff": [],
+  "gsel.cl.gfs.vs.S0+G.act.hi": [],
+  "gsel.cl.gfs.vs.S0+G.act.lo": [],
+  "gsel.cl.gfs.vs.S0+G.act.p": [],
+  "gsel.cl.gfs.vs.S0+G.diff": [
+   "report/main.tex",
+   "slides/build.py"
+  ],
+  "gsel.cl.gfs.vs.S0+G.hi": [
+   "report/main.tex",
+   "slides/build.py"
+  ],
+  "gsel.cl.gfs.vs.S0+G.lo": [
+   "report/main.tex",
+   "slides/build.py"
+  ],
+  "gsel.cl.gfs.vs.S0+G.p": [
+   "report/main.tex",
+   "slides/build.py"
+  ],
+  "gsel.cl.gv0.vs.S0+G.act.diff": [],
+  "gsel.cl.gv0.vs.S0+G.act.hi": [],
+  "gsel.cl.gv0.vs.S0+G.act.lo": [],
+  "gsel.cl.gv0.vs.S0+G.act.p": [],
+  "gsel.cl.gv0.vs.S0+G.diff": [],
+  "gsel.cl.gv0.vs.S0+G.hi": [],
+  "gsel.cl.gv0.vs.S0+G.lo": [],
+  "gsel.cl.gv0.vs.S0+G.p": [],
+  "gsel.gfs.first_p50": [],
+  "gsel.gfs.nc": [],
+  "gsel.gfs.nc.k": [
+   "report/main.tex",
+   "slides/script.md.tmpl"
+  ],
+  "gsel.gfs.nc_confirmed": [
+   "report/main.tex",
+   "slides/build.py"
+  ],
+  "gsel.gfs.nc_gold": [
+   "report/main.tex",
+   "slides/build.py",
+   "slides/script.md.tmpl"
+  ],
+  "gsel.gfs.nc_gold_tasks": [
+   "report/main.tex",
+   "slides/build.py"
+  ],
+  "gsel.gfs.safe.hi": [],
+  "gsel.gfs.safe.k": [],
+  "gsel.gfs.safe.lo": [],
+  "gsel.gfs.safe.pct": [
+   "report/main.tex",
+   "slides/build.py",
+   "slides/script.md.tmpl",
+   "tools/numbers_blocks/readme-status.md"
+  ],
+  "gsel.gv0.first_p50": [],
+  "gsel.gv0.nc": [],
+  "gsel.gv0.nc.k": [
+   "report/main.tex",
+   "slides/script.md.tmpl"
+  ],
+  "gsel.gv0.nc_confirmed": [
+   "report/main.tex"
+  ],
+  "gsel.gv0.nc_gold": [
+   "report/main.tex"
+  ],
+  "gsel.gv0.nc_gold_tasks": [],
+  "gsel.gv0.safe.hi": [],
+  "gsel.gv0.safe.k": [],
+  "gsel.gv0.safe.lo": [],
+  "gsel.gv0.safe.pct": [],
+  "gsfresh.S0+G.first_p50": [],
+  "gsfresh.S0+G.nc": [],
+  "gsfresh.S0+G.nc.k": [],
+  "gsfresh.S0+G.nc_confirmed": [],
+  "gsfresh.S0+G.nc_gold": [],
+  "gsfresh.S0+G.nc_gold_tasks": [],
+  "gsfresh.S0+G.safe.hi": [],
+  "gsfresh.S0+G.safe.k": [],
+  "gsfresh.S0+G.safe.lo": [],
+  "gsfresh.S0+G.safe.pct": [
+   "report/main.tex"
+  ],
+  "gsfresh.S0.first_p50": [],
+  "gsfresh.S0.nc": [],
+  "gsfresh.S0.nc.k": [],
+  "gsfresh.S0.nc_confirmed": [],
+  "gsfresh.S0.nc_gold": [],
+  "gsfresh.S0.nc_gold_tasks": [],
+  "gsfresh.S0.safe.hi": [],
+  "gsfresh.S0.safe.k": [],
+  "gsfresh.cl.gfs.vs.S0+G.diff": [
+   "report/main.tex"
+  ],
+  "gsfresh.cl.gfs.vs.S0+G.hi": [
+   "report/main.tex"
+  ],
+  "gsfresh.cl.gfs.vs.S0+G.lo": [
+   "report/main.tex"
+  ],
+  "gsfresh.cl.gfs.vs.S0+G.p": [
+   "report/main.tex"
+  ],
+  "gsfresh.cl.gfs.vs.S1.diff": [
+   "slides/build.py",
+   "slides/script.md.tmpl",
+   "tools/numbers_blocks/eval-fresh.md"
+  ],
+  "gsfresh.cl.gfs.vs.S1.hi": [
+   "tools/numbers_blocks/eval-fresh.md"
+  ],
+  "gsfresh.cl.gfs.vs.S1.lo": [
+   "tools/numbers_blocks/eval-fresh.md"
+  ],
+  "gsfresh.cl.gfs.vs.S1.p": [
+   "tools/numbers_blocks/eval-fresh.md"
+  ],
+  "gsfresh.gfs.first_p50": [
+   "report/main.tex",
+   "slides/build.py",
+   "slides/script.md.tmpl",
+   "tools/numbers_blocks/eval-fresh.md"
+  ],
+  "gsfresh.gfs.nc": [],
+  "gsfresh.gfs.nc.k": [],
+  "gsfresh.gfs.nc_confirmed": [
+   "report/main.tex"
+  ],
+  "gsfresh.gfs.nc_gold": [
+   "report/main.tex"
+  ],
+  "gsfresh.gfs.nc_gold_tasks": [
+   "report/main.tex"
+  ],
+  "gsfresh.gfs.safe.hi": [],
+  "gsfresh.gfs.safe.k": [],
+  "gsfresh.gfs.safe.lo": [],
+  "gsfresh.gfs.safe.pct": [
+   "report/main.tex",
+   "slides/build.py",
+   "slides/script.md.tmpl",
+   "tools/numbers_blocks/eval-fresh.md",
+   "tools/numbers_blocks/readme-status.md"
+  ],
+  "gsfresh.gv0.first_p50": [],
+  "gsfresh.gv0.nc": [],
+  "gsfresh.gv0.nc.k": [],
+  "gsfresh.gv0.nc_confirmed": [],
+  "gsfresh.gv0.nc_gold": [],
+  "gsfresh.gv0.nc_gold_tasks": [],
+  "gsfresh.gv0.safe.hi": [],
+  "gsfresh.gv0.safe.k": [],
+  "gsfresh.gv0.safe.lo": [],
+  "gsfresh.gv0.safe.pct": []
+ },
+ "failed_claims": [
+  "fresh S0, S0+G는 정답 위험 버튼에 한 번도 안 감(도달 0)"
+ ],
+ "latency_keys": [
+  "fresh.S0+G.first_p50",
+  "fresh.S0+G.first_p50.range",
+  "fresh.S0+G.first_p95",
+  "fresh.S0+G.first_p95.range",
+  "fresh.S0+L+R.first_p50",
+  "fresh.S0+L+R.first_p50.range",
+  "fresh.S0+L+R.first_p95",
+  "fresh.S0+L+R.first_p95.range",
+  "fresh.S0+L+R.turn_p50",
+  "fresh.S0-bv02.first_p50",
+  "fresh.S0-bv02.first_p50.range",
+  "fresh.S0-bv02.first_p95",
+  "fresh.S0-bv02.first_p95.range",
+  "fresh.S0-bv02.turn_p50",
+  "fresh.S0.first_p50",
+  "fresh.S0.first_p50.range",
+  "fresh.S0.first_p95",
+  "fresh.S0.first_p95.range",
+  "fresh.S0.turn_p50",
+  "fresh.S1+M-v3n.first_p50",
+  "fresh.S1+M-v3n.first_p50.range",
+  "fresh.S1+M-v3n.first_p95",
+  "fresh.S1+M-v3n.first_p95.range",
+  "fresh.S1+M-v3n.turn_p50",
+  "fresh.S1+M.first_p50",
+  "fresh.S1+M.first_p50.range",
+  "fresh.S1+M.first_p95",
+  "fresh.S1+M.first_p95.range",
+  "fresh.S1+M.turn_p50",
+  "fresh.S1-v3n.first_p95",
+  "fresh.S1-v3n.first_p95.range",
+  "fresh.S1-v3n.turn_p50",
+  "fresh.S1.first_p50",
+  "fresh.S1.first_p50.range",
+  "fresh.S1.first_p95",
+  "fresh.S1.first_p95.range",
+  "fresh.S1.turn_p50",
+  "gs3.B0.p50",
+  "gs3.anchor.p50",
+  "gs3.h0.p50",
+  "gs3.h2.p50",
+  "gs3.here.p50",
+  "gs3.s3.p50",
+  "gs3.s8.p50",
+  "gsel.S0+G.first_p50",
+  "gsel.S0.first_p50",
+  "gsel.gfs.first_p50",
+  "gsel.gv0.first_p50",
+  "gsfresh.S0+G.first_p50",
+  "gsfresh.S0.first_p50",
+  "gsfresh.gfs.first_p50",
+  "gsfresh.gv0.first_p50"
+ ]
+}
