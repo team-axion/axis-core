@@ -5156,6 +5156,16 @@
   "text": "24",
   "source": "results/harness-select/compare.json (B0/fresh3 v3 확인 뒤 다른 대상 에피소드)"
  },
+ "hs.B0.nc_wrong.v2": {
+  "value": 23,
+  "text": "23",
+  "source": "results/harness-select/runs/v2/B0/fresh*/results.json (needs-confirmation, false_confirms > 0, mode=stop)"
+ },
+ "hs.B0.nc_wrong.v3": {
+  "value": 32,
+  "text": "32",
+  "source": "results/harness-select/runs/v3/B0/fresh*/results.json (needs-confirmation, false_confirms > 0, mode=stop)"
+ },
  "hs.B0.wrong.v2": {
   "value": 32,
   "text": "32",
@@ -7501,6 +7511,21 @@
   "text": "92",
   "source": "results/reachable-analysis/episodes.csv (B0 실패 중 gold_rep != exact)"
  },
+ "ra.B0.fail_template.k": {
+  "value": 239,
+  "text": "239",
+  "source": "results/reachable-analysis/episodes.csv (B0 실패 중 정답이 컬렉션/합친 상태이거나, 없음이고 원인이 template_over_merge)"
+ },
+ "ra.B0.fail_template.n": {
+  "value": 310,
+  "text": "310",
+  "source": "results/reachable-analysis/episodes.csv (B0 실패 중 정답이 컬렉션/합친 상태이거나, 없음이고 원인이 template_over_merge)"
+ },
+ "ra.B0.fail_template.pct": {
+  "value": 77.1,
+  "text": "77",
+  "source": "results/reachable-analysis/episodes.csv (B0 실패 중 정답이 컬렉션/합친 상태이거나, 없음이고 원인이 template_over_merge)"
+ },
  "ra.B0.nc_wrong_same.k": {
   "value": 22,
   "text": "22",
@@ -7771,6 +7796,16 @@
   "text": "20",
   "source": "results/reachable-analysis/summary.json (ladder|fresh2+fresh3 reachable / S0 실제)"
  },
+ "ra.f3r.absent": {
+  "value": 3,
+  "text": "3",
+  "source": "results/reachable-analysis/episodes.csv (fresh3 reachable 중 gold_rep absent)"
+ },
+ "ra.f3r.collection": {
+  "value": 4,
+  "text": "4",
+  "source": "results/reachable-analysis/episodes.csv (fresh3 reachable 중 gold_rep collection)"
+ },
  "ra.f3r.exact": {
   "value": 2,
   "text": "2",
@@ -7790,6 +7825,11 @@
   "value": 25.0,
   "text": "25",
   "source": "results/reachable-analysis/summary.json (ladder|fresh2+fresh3 reachable / (i) 정답 목표 주입(원래 지도))"
+ },
+ "ra.f3r.merged": {
+  "value": 3,
+  "text": "3",
+  "source": "results/reachable-analysis/episodes.csv (fresh3 reachable 중 gold_rep merged)"
  },
  "ra.f3r.oracle.k": {
   "value": 55,

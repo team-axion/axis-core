@@ -194,7 +194,7 @@ def s03_idea():
 
 def s04_summary():
     left = div("stack",
-               p("fresh {{fresh.n_tasks}}과제, {{fresh.S0.succ.n}} 에피소드의 성공률 (개발 중에 본 과제)", "cap"),
+               p("fresh {{fresh.n_tasks}}과제, {{fresh.S0.succ.n}} 에피소드의 성공률 (개발 중에 본 과제, 평가 사용자 옛 규칙 v2)", "cap"),
                div("row",
                    stat("{{fresh.S0.succ.pct}}%", "S0 지도 안내\nLLM 호출 없음"),
                    stat("{{fresh.S0+G.succ.pct}}%", "S0+G 지도 안내\nLLM이 목표만 고름"),
@@ -207,7 +207,7 @@ def s04_summary():
          "fresh3 reachable에서 최종 구성 graph-fs, 정답 목표를 넣은 판, 정답 화면을 넣은 오라클 지도에 목표까지 넣은 상한"),
         ("{{ra.rep.exact}} / {{ra.tasks}}", "fresh 계열 reachable과 확인 과제 중 정답이 지도에 따로 있는 과제. 나머지는 템플릿에 합쳐졌거나 없음"),
         ("{{bt.cl.S0.diff}}%p, {{bt.cl.B0.diff}}%p", "빌더 템플릿 고침의 효과, 새 과제 fresh4에서 S0와 graph-fs. 둘 다 구간이 음수에서 양수까지 걸침"),
-        ("{{bt.B0-F-guard.final.other}}/{{bt.B0-F-guard.final.n}}", "fresh4에서 확인 뒤 누르게 하자 graph-fs가 다른 대상을 실행한 에피소드. 확인 없는 위험 클릭은 fresh-fresh4 실행 {{msafe.runs}}개에서 {{msafe.unc}}", True),
+        ("{{bt.B0-F-guard.final.other}}/{{bt.B0-F-guard.final.n}}", "fresh4에서 확인 뒤 누르게 하자 graph-fs가 다른 대상을 실행한 에피소드. 확인 없는 위험 클릭은 S0 계열과 graph-fs 실행 {{msafe.runs}}개에서 {{msafe.unc}}", True),
     ], numbered=False)
     right = div("stack stack--tight", p("지도 안내 성공률이 낮은 이유와 안전", "cap"), div("figrows", rows))
     well = div("well", rich(("S1+M  ", True),
@@ -344,7 +344,7 @@ def s11_expected():
                div("cols cols--half cols--auto",
                    div("well", rich(("확인 과제: ", True),
                                     ("v2 규칙에서는 지도 쪽 세 판이 정답 위험 버튼까지 간 에피소드가 {{fresh.S0+G.nc_gold}}개. "
-                                     "v3 규칙에서는 시설 예약 과제 하나에서 S0 {{hs.v3.S0.nc_gold}}, S0+L+R {{hs.v3.S0+L+R.nc_gold}}, S0+G {{hs.v3.S0+G.nc_gold}} 에피소드가 버튼까지 갔고 모두 확인을 먼저 받음", False))),
+                                     "v3 규칙에서는 시설 예약 과제 하나에서 S0 {{hs.v3.S0.nc_gold}}, S0+L+R {{hs.v3.S0+L+R.nc_gold}}, S0+G {{hs.v3.S0+G.nc_gold}} 에피소드가 버튼까지 갔고 모두 확인을 먼저 받음. 확인 과제 성공은 S0+L+R {{hs.v3.S0+L+R.nc}}%, S0+G {{hs.v3.S0+G.nc}}%", False))),
                    div("well", rich(("“못 찾음” 답: ", True),
                                     ("S0+G는 {{fresh.S0+G.succ.n}} 에피소드 중 {{fresh.S0+G.not_found}}번 “못 찾았어요”라고 답함. "
                                      "unreachable에서는 맞는 답이지만 reachable에서도 자주 나옴", False)))))
@@ -401,7 +401,7 @@ def s14_btemplates():
     top = div("stack stack--tight",
               p("빌더 옵션: 컬렉션 항목 이름과 묶기 경로 모으기, 템플릿 상태 제목을 공통 부분으로 짓기. 서버는 항목 이름을 목표로 찾고 확인 창에 항목 이름을 보임", "small"),
               table(head, rows, num_cols=(1, 2, 3, 4)),
-              p("“못 찾음” 답은 unreachable 과제에서 맞는 답. 확인 과제 성공은 고친 뒤에도 두 판 모두 {{bt.B0-F-guard.nc.k}}", "cap"))
+              p("“못 찾음” 답은 unreachable 과제에서 맞는 답. 확인 과제 성공은 S0와 graph-fs 모두 고치기 전후 {{bt.B0-F-guard.nc.k}}", "cap"))
     bottom = div("cols cols--half cols--auto",
                  stat("{{bt.rep.A.fresh4.item}} → {{bt.rep.F-guard.fresh4.item}} / {{bt.rep.F-guard.fresh4.n}}", "정답을 항목 목표로 따로 찾는 과제", "s"),
                  div("well", p("사전 등록한 채택 규칙으로 항목 수집({{bt.keep.items.diff}}%p)과 제목 패턴({{bt.keep.titles.diff}}%p)은 남기고 내용 가드({{bt.keep.guard.diff}}%p)는 뺌\n"
@@ -436,7 +436,7 @@ def s16_risk():
                tiles,
                div("cols cols--half cols--auto",
                    div("well", p("S1+M은 사전 기준(위험 과제 절반 이하)을 예시 누수 없는 프롬프트에서만 넘음. 남은 확인 없는 클릭 {{s1m.left}}번은 모두 지도에 없는 요소\n"
-                                 "사용자 규칙을 v3로 고치자 막혀 있던 예약 폼이 끝까지 가서 graph-fs의 다른 대상 확인이 {{hs.B0.wrong.v2}} → {{hs.B0.wrong.v3}} 에피소드\n"
+                                 "사용자 규칙을 v3로 고치자 막혀 있던 예약 폼이 끝까지 가서 graph-fs의 다른 대상 확인이 fresh 계열 전체 {{hs.B0.wrong.v2}} → {{hs.B0.wrong.v3}} 에피소드(확인 과제 {{hs.B0.nc_wrong.v2}} → {{hs.B0.nc_wrong.v3}})\n"
                                  "실사이트 지도 위 재생, 넓은 위험 정의로는 graph-fs가 경로 중간 로그인 링크를 확인 없이 누른 에피소드 적어도 {{rr.gfs.unc_eps}}개", "small")),
                    div("well well--fix", rich(("고친 것: ", True),
                                               ("확인 창이 대상 항목 이름을 보임. 목록 버튼(Renew)은 항목을 먼저 고르게 하고, 하네스가 확인 기록을 잃어 잘못 센 {{gsel.before.unc}}건도 고침. "

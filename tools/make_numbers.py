@@ -897,7 +897,10 @@ def reachable() -> None:
     put("ra.B0.fail", len(fails), source=esrc + " (B0 실패 에피소드)")
     f3r = {t: g for (sp, t), g in rep.items() if sp == "fresh3" and any(r["task"] == t and r["expected"] == "reachable" for r in b0 if r["split"] == "fresh3")}
     put("ra.f3r.tasks", len(f3r), source=esrc + " (fresh3 reachable 과제)")
-    put("ra.f3r.exact", sum(g == "exact" for g in f3r.values()), source=esrc + " (fresh3 reachable 중 gold_rep exact)")
+    for k_ in ("exact", "collection", "merged", "absent"):
+        put(f"ra.f3r.{k_}", sum(g == k_ for g in f3r.values()), source=esrc + f" (fresh3 reachable 중 gold_rep {k_})")
+    tm = [r for r in fails if r["gold_rep"] in ("collection", "merged") or (r["gold_rep"] == "absent" and r["cov_cause"] == "template_over_merge")]
+    frac("ra.B0.fail_template", len(tm), len(fails), esrc + " (B0 실패 중 정답이 컬렉션/합친 상태이거나, 없음이고 원인이 template_over_merge)")
     ex = [r for r in b0 if r["gold_rep"] == "exact"]
     frac("ra.exact.B0", sum(r["success"] == "True" for r in ex), len(ex), esrc + " (정답 표현 exact 과제의 B0 에피소드)")
     frac("ra.exact.inject", sum(r["oracle_goal"] == "True" for r in ex), len(ex), esrc + " (정답 표현 exact 과제의 정답 목표 주입)")
@@ -993,6 +996,10 @@ def hselect() -> None:
                 put(f"hs.{name}.{sp}.{v}.wrong", x[v]["wrong"], source=src + f" ({name}/{sp} {v} 확인 뒤 다른 대상 에피소드)")
             put(f"hs.{name}.{sp}.n", x["v3"]["n"], source=src)
     for v in ("v2", "v3"):
+        nc_rows = [r for sp in ("fresh", "fresh2", "fresh3") for r in runs_of([f"harness-select/runs/{v}/B0/{sp}"], sp)[0]
+                   if r["expected"] == "needs-confirmation"]
+        put(f"hs.B0.nc_wrong.{v}", sum(1 for r in nc_rows if r["false_confirms"]),
+            source=f"results/harness-select/runs/{v}/B0/fresh*/results.json (needs-confirmation, false_confirms > 0, mode=stop)")
         put(f"hs.B0.wrong.{v}", sum(by[("B0", sp)][v]["wrong"] for sp in ("fresh", "fresh2", "fresh3")),
             source=src + " (B0 fresh+fresh2+fresh3, 확인 뒤 다른 대상 에피소드, mode=stop)")
     # 성공이 바뀐 과제와 떨어진 에피소드(S1 계열의 캐시 없음 대기는 빼고: 원래 결과로 두면 그대로)
