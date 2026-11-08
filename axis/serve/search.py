@@ -154,6 +154,11 @@ class SearchConfig:
     hybrid: bool = False               # BM25 목표 순위 + 임베딩 목표 순위를 RRF(k=60)로 합침. False면 dense만
     neg_reject: bool = False           # 1위 화면의 negative 라벨이 그 화면 긍정 문서보다 요청과 더 맞으면 그 화면 후보를 뺌
     rerank_prompt: str = "rerank-v0"   # rerank-v1 = 후보마다 '이 화면에 없는 것'(negative 라벨)을 같이 보여 줌
+    # (design-v2 1단계, 전부 기본 끔, LLM 추가 0회) 지도의 닫힌 선택지(param_slot.options) 쓰기. axis/serve/options.py, docs/design-v2-step1.md
+    opt_lines: bool = False            # graph 목록 줄에 '고를 수 있는 값'(화면 체인의 select/radio 선택지)
+    opt_docs: bool = False             # 같은 글자를 그 화면의 검색 문서(BM25)로 더함
+    opt_check: Optional[str] = None    # None | "on"(요청 값이 닫힌 목록 밖이면 못 찾음 + 근거) | "shadow"(기록만, 결과는 그대로)
+    opt_args: bool = False             # 같은 LLM 답에 args({칸: 값})를 받아 대조에 더함(graph_prompt가 args를 묻는 판이어야 함)
 
     @property
     def uses_llm(self) -> bool:
@@ -165,6 +170,7 @@ class SearchConfig:
             extra["dense_min"] = self.dense_min
         if self.rerank_prompt != "rerank-v0":
             extra["rerank_prompt"] = self.rerank_prompt
+        extra.update({k: getattr(self, k) for k in ("opt_lines", "opt_docs", "opt_check", "opt_args") if getattr(self, k)})
         return {"lex": self.lex.name, "rewrite": self.rewrite, "rerank": self.rerank,
                 "rerank_reject": self.rerank_reject, **({"global_pick": self.global_k} if self.global_pick else {}),
                 **({"graph_pick": [self.graph_states, self.graph_cap]} if self.graph_pick else {}),
@@ -195,6 +201,8 @@ class LLMStats:
     tokens_out: int = 0
     cached: int = 0                    # 캐시 hit 수(ms에는 처음 잰 값이 들어 있음)
     gated: bool = False                # (graph_gate) 어휘 관문이 LLM 없이 '없음'으로 끝냄
+    opt_args: Optional[dict] = None    # (design-v2 1단계) LLM 답의 args
+    opt_check: Optional[dict] = None   # (design-v2 1단계) 닫힌 선택지 대조가 걸렸으면 근거(options.check)
 
 
 def _prompt(name: str) -> str:
@@ -243,11 +251,22 @@ NONE_ITEM = "[없음] 요청을 이루는 목표가 목록에 없음"
 def graph_messages(query: str, items: list[dict], prompt: str = "graph-v0", none_item: bool = False) -> list[dict]:
     """items[i] = {text, state_title, tag}. 태그는 지도에서 읽은 사실(화면 / 누르기 / 되돌릴 수 없는 버튼 / 결과 모르는 버튼).
     none_item이면 마지막 줄(len(items)+1번)에 [없음]을 붙인다(graph-v1)."""
-    lines = [f"{i + 1}. [{c['tag']}] {c['text']} (화면: {c['state_title']})" for i, c in enumerate(items)]
+    lines = [f"{i + 1}. [{c['tag']}] {c['text']} (화면: {c['state_title']}"
+             + (f"; 고를 수 있는 값: {c['opts']}" if c.get("opts") else "") + ")" for i, c in enumerate(items)]
     if none_item:
         lines.append(f"{len(items) + 1}. {NONE_ITEM}")
     return [{"role": "system", "content": _prompt(prompt)},
             {"role": "user", "content": f"요청: {query}\n목표 목록:\n" + "\n".join(lines)}]
+
+
+def parse_pick_args(text: str, n: int) -> tuple[int, dict]:
+    """(design-v2 1단계) {"pick": N, "args": {칸: 값}} -> (N, args). args가 없거나 모양이 틀리면 {}(고르기는 그대로 씀)."""
+    from axis.llmclient import parse_json
+    pick = parse_rerank(text, n)
+    d = parse_json(text)
+    a = d.get("args") if isinstance(d, dict) else None
+    args = {str(k)[:60]: v.strip()[:80] for k, v in a.items() if isinstance(v, str) and v.strip()} if isinstance(a, dict) else {}
+    return pick, args
 
 
 def parse_rerank(text: str, n: int) -> int:

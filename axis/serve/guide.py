@@ -126,7 +126,8 @@ def router(sites: dict, events, sessions: Sessions, run_plan: Callable, log_even
         res = run_plan(req.site, req.query, req.current, req.client, req.k, g.sid, lang, sm=sm)
         with g.lock:
             g.result = {"candidates": res["candidates"], "chosen": res["chosen"], "entry_url": res["entry_url"],
-                        "version_id": res["version_id"]}
+                        "version_id": res["version_id"],
+                        **({"options_check": res["options_check"]} if res.get("options_check") else {})}
             g.plan = res["plan"]
             sessions.save(g)
         out = {k: v for k, v in res.items() if k not in ("current", "plan", "session_id")}
