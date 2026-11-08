@@ -1701,7 +1701,11 @@
     var pk = S.picked[step.idx];
     // 경고 먼저, 고른 항목(페이지 글자)은 그 뒤에(페이지가 '취소 가능' 같은 글을 경고 앞에 끼우지 못하게, 리뷰 2026-11-07)
     // 항목 목표(서버 step.item, 지도 items/ 파일의 페이지 글자)면 무엇에 대한 확인인지 이름을 같이 보인다(경고 뒤, docs/builder-templates.md)
-    var it = step.item && step.item !== pk ? ' ' + t('dlgItem', step.item) : '';
+    // 항목을 서버가 안 묶었으면, 이 경로 앞 단계에서 사용자가 목록에서 고른 항목(마지막 것)을 대상으로 보인다(다른 항목 확인을 사람이 알아채게)
+    var prevPk = null;
+    Object.keys(S.picked).forEach(function (k) { if (+k < step.idx && (prevPk === null || +k > prevPk[0])) prevPk = [+k, S.picked[k]]; });
+    var target = step.item || (prevPk && prevPk[1]);
+    var it = target && target !== pk ? ' ' + t('dlgItem', target) : '';
     $('#axis-dlg-d').textContent = consequence(step) + it + (pk ? ' ' + t('dlgPicked', pk) : '');
     labelled($('.dlg-next'), t('dlgNext'), step.text);
     $('.dialog').scrollTop = 0;
