@@ -14,7 +14,7 @@
 | 4 서버를 띄우는 명령 18개 | 빌드, replay 30/30, 데모 리허설 14/14, 번들 스모크 26/26. `pipeline run` exit 3, `rollback` exit 2(새 클론에서는 정상) | exit 코드 뜻, `demo_walk --out` |
 | 5 도커와 compose | 이미지 빌드, compose(브라우저 없음/있음), 관리 API, 스케줄러, 백업, 복원까지. 맥 colima와 리눅스 권한에서 걸리는 곳 3개 | `docs/handoff-deploy.md`, 스모크 고침 |
 | 6 헤드라인 실험 다시 돌리기(`eval/final_runs.sh`) | 실행 10개 성공률이 커밋 결과와 −1.1~+1.1%p(S0 23.8 → 24.1%, S0+G 42.6 → 42.9%, S1 61.8 → 60.9%), 확인 없는 위험 클릭 지도 쪽 0 → 0. 68분 | `final_runs.sh` 줄 추가 |
-| 7 나머지 실험 묶음 | 지금 코드로 낸 최근 결과(fixes-v2 7개 실행, graph-select fresh3)는 같거나 1-3 에피소드 차이. 옛 커밋 결과(rq1-test 등)는 그 뒤 코드가 바뀌어 S0가 달라지고, 옛 숫자는 `meta.git` 커밋에서 다시 낸다. rq2/stale/graph-select/stage3는 `--force`/`FORCE=1`이 필요 | |
+| 7 나머지 실험 묶음 | 22단계 중 실패 2개(README의 `realsite_replay`에 `--out` 빠짐, 실험을 다시 돈 뒤 `make_numbers` 0 나눗셈). 지금 코드로 낸 최근 결과(fixes-v2 7개 실행, graph-select fresh3)는 같거나 1-3 에피소드 차이. 옛 커밋 결과(rq1-test 등)는 그 뒤 코드가 바뀌어 S0가 달라지고, 옛 숫자는 `meta.git` 커밋에서 다시 낸다. rq2/stale/graph-select/stage3는 `--force`/`FORCE=1`이 필요 | |
 
 ## 1. 환경과 준비
 
@@ -192,19 +192,21 @@ README의 나머지 실험 줄을 새 클론에서 차례로 다시 돌렸다(`P
 | `FORCE=1 graph_select_runs.sh safety` | 0, 777 s | fresh S0 77 → 78, S0+G 145 → 147, S0+Gg 129 → 131/340. fresh2(60 에피소드) S0+G 3 → 6, S0+Gg 14 → 19 | fresh 1-13 / 352 |
 | `FORCE=1 graph_select_runs.sh fresh3` | 0, 526 s | S0 31 → 31, S0+G 123 → 124/240 | 0-8 / 252 |
 | `FORCE=1 graph_select_runs.sh cands` | 0, 1,535 s | fresh a 155 → 164, b(graph-fs) 167 → 171(49.1 → 50.3%), c 135 → 137/340. fresh3 a 108 → 108, b 126 → 123, c 61 → 62/240. fresh2 a/b/c 13/12/14 → 18/16/19 / 60 | 5-13 / 352 |
-| `graph_select_report`, `test_confirm_slots` | 커밋 시점에 진행 중 | 이어서: `python -m eval.graph_select_report && python -m tests.test_confirm_slots` | |
-| `FORCE=1 graph_stage3_runs.sh B0 s3 s8 h0 h2 here anchor` + `graph_stage3_report` | 커밋 시점에 대기 | 이어서: 같은 명령 | |
-| `eval.realsite_replay realsite` + report + test | 커밋 시점에 대기 | 이어서: `python -m eval.realsite_replay realsite && python -m eval.realsite_replay_report && python -m tests.test_realsite_replay` | |
-| `completeness_runs build|fixtures|realsite|report` | 커밋 시점에 대기 | 이어서: README 줄 그대로(`realsite`는 `--fetch` 없이) | |
-| `completeness2_runs build|score` | 커밋 시점에 대기 | 이어서: README 줄 그대로 | |
-| `axis.label.llm <버전> --label-set …` | 커밋 시점에 대기 | 이어서: `python -m axis.label.llm maps/mini-admin/$(cat maps/mini-admin/ACTIVE) --label-set ls-llm-repro` | |
-| `eval.rq2 sweep|stale --force` + `make_numbers`/`test_numbers` | 커밋 시점에 대기 | 이어서: `python -m eval.rq2 sweep --force && python -m eval.rq2 stale --force && python -m eval.rq2 report` | |
-
-위 "대기" 줄은 이 커밋을 만들 때 같은 클론(`/tmp/axis-repro.mrOx/axis-core`)에서 차례로 돌고 있었다. 끝난 결과는 다음 커밋에서 이 표에 채운다.
+| `graph_select_report`, `test_confirm_slots` | 0, 35 s | 4/4 | |
+| `FORCE=1 graph_stage3_runs.sh B0 s3 s8 h0 h2 here anchor` + report | 0, 1,697 s | 기준선 B0(graph-fs) fresh2+fresh3 138 → 140/300(46 → 47%), fresh3 126 → 124/240. 후보 6개 모두 "승급 안 함", 판정 `승급: 없음 (graph-fs 그대로)`는 커밋과 같음 | 2-7 / 252 |
+| `eval.realsite_replay realsite` | 2, 0 s | README 줄에 필수 인자 `--out`이 빠져 있었다(`error: the following arguments are required: --out`). README 고침 | |
+| 위를 `--out results/realsite-replay/realsite`로 + report + test | 0, 149 s | 전체 106/204 = 52%로 같음. 사이트별 govuk 34 → 33/60, sauce 26 → 27/48. 넓은 정의의 확인 없는 클릭 7 → 6 에피소드. 5/5 | |
+| `completeness_runs build`, `fixtures`, `realsite`, `report` + test | 0, 1,037 s | 빌드 48개 모두 rc 0, 위험 요청 0. 픽스처 완전성 카드는 버전 ID만 다르고 값이 같음. 포화 표의 "본 URL" 칸 몇 개가 1-5 차이. 실사이트 추정은 `--fetch` 없이 돌려 받은 HTML 결과 칸이 빠짐(§3과 같음). 12/12 | |
+| `completeness2_runs build`, `score` + `test_builder_word_templates` | 0, 558 s | 16개 빌드의 점수가 전부 같고 경로, 버전 ID, 시간만 다름. 4/4 | |
+| `axis.label.llm maps/mini-admin/<ACTIVE> --label-set ls-llm-repro` | 0, 13 s | 상태 13개, 라벨 105개(새 라벨 세트라 캐시 적중 0, LLM 13번) | |
+| `make_numbers` + `render_numbers` + `test_numbers`(위 실험을 다시 돌린 뒤) | 1, 4 s | `ZeroDivisionError`(`tools/make_numbers.py:358`, `safety.unc_ratio`). 다시 돈 fixtures-full의 S0 확인 없는 위험 클릭이 0이 되어 나눗셈 분모가 0. `make_numbers`는 커밋된 결과 조합(옛 커밋 결과 포함)을 전제로 한다 | |
+| `python -m eval.rq2 sweep --force && … stale --force && … report` | 0, 2,336 s | 옛 커밋(a918734, 6a77bdf) 결과 대비 지금 코드로 32개 노이즈 지도 + 낡은 지도 3판. clean S0 118 → 123/225(52.4 → 54.7%), 확인 없는 위험 클릭 에피소드 6 → 0(32개 전부 0). 노이즈 순서는 같음: 상태 합치기 r0.5가 가장 낮고(25-34%), 간선 지우기 r0.5 42-52%, 라벨 모두 지우기 46% | 0-59 / 225 |
+| `make_numbers`(rq2를 다시 돈 뒤) | 1, 4 s | 위와 같은 `ZeroDivisionError` | |
 
 읽는 법
 - 지금 코드로 낸 최근 결과(fixes-v2, final-v1, graph-select fresh3)는 새 클론에서 같거나 1-3 에피소드 안에서 다시 나왔다. 확인 없는 위험 클릭이 지도 쪽에서 0인 것도 그대로다.
 - 옛 커밋 결과(rq1-test, rq1-dev, fresh-v2, fixtures-full)는 지금 코드에서 S0가 달라진다. fixes-v2와 final-v1이 그 차이를 이미 문서로 남긴 재측정이다(docs/eval.md §16, §18). 새로 돈 rq1-test S0 95/175는 fixes-v2 S0-after 95/175와 같다.
+- 헤드라인 숫자를 다시 만들려면 커밋된 `results/`에서 `make_numbers`를 돌린다(§3, 바이트 그대로). 실험을 다시 돌린 클론에서는 결과가 섞여 `make_numbers`가 멈출 수 있다(위 표).
 - fresh2(과제 12개, 60 에피소드)는 커버리지 지도를 새로 빌드하면 몇 에피소드씩 달라진다. 지도 빌드가 다시 돌면 상태 수가 조금 달라졌다(riverside 37개, 라벨 9개 새로 붙임).
 
 ## 8. 새 기계에서 김민수가 할 순서 (요약 체크리스트)
@@ -224,5 +226,5 @@ README의 나머지 실험 줄을 새 클론에서 차례로 다시 돌렸다(`P
 ## 10. README에 고친 것
 
 - 준비: `python3.12`로 venv(3.14 이상 실패 이유), `export PY=$PWD/.venv/bin/python`, LLM 서버 조건과 없을 때(SKIP, exit 3), 추적 파일을 다시 쓰는 명령 목록, 이 문서와 배포/과제 양식 문서 위치.
-- 확인 명령: `demo_walk`/`demo_fallback_check`에 `--out /tmp/…`(커밋된 화면을 안 덮게), `pipeline run`의 exit 0/3, `rollback`은 이전 ACTIVE가 있어야 함, graph-stage3 줄의 소유자 맥 절대 경로를 `python`으로, `bash eval/final_runs.sh` 줄, 번들 테스트 줄, 과제 양식 검사 줄, completeness 줄의 선행 조건과 `--fetch` 경고.
+- 확인 명령: `demo_walk`/`demo_fallback_check`에 `--out /tmp/…`(커밋된 화면을 안 덮게), `pipeline run`의 exit 0/3, `rollback`은 이전 ACTIVE가 있어야 함, graph-stage3 줄의 소유자 맥 절대 경로를 `python`으로, `bash eval/final_runs.sh` 줄, 번들 테스트 줄, 과제 양식 검사 줄, completeness 줄의 선행 조건과 `--fetch` 경고. rq_runs 줄에 `labels`/`ko-build` 선행과 rq2·stale `--force`, graph-select/stage3 줄에 커버리지 지도 빌드와 `FORCE=1`, `realsite_replay realsite`에 빠진 `--out results/realsite-replay/realsite`.
 - 코드: `scripts/smoke_deploy.py` 속도 제한 검사(§5). 팀원 과제용 split `team`과 `eval/task_form.py`(`docs/handoff-task-form.md`).
