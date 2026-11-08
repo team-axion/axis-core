@@ -237,7 +237,8 @@ def _script(s: str) -> str:
 
 
 def _norm(s: str) -> str:
-    return re.sub(r"\s+", " ", s.strip().lower())
+    """비교용: 소문자, 공백 전부 뺌(LLM이 '11 월 22 일'처럼 띄어 쓴다 — 개발 split에서 본 것)."""
+    return re.sub(r"\s+", "", s.strip().lower())
 
 
 def _in_options(value: str, options: list[str]) -> bool:
@@ -280,11 +281,19 @@ def _fire_slot(sl: Slot, query: str, site_words: set[str], args: Optional[dict])
             if v.lower() in site_words or _in_options(v, sl.options):
                 continue
             return {"value": v, "why": "선택지에 없는 이름"}
-    for k, v in (args or {}).items():      # LLM args: 이 칸 이름이고, 같은 글자 체계일 때만
-        if not isinstance(v, str) or not v.strip() or _norm(k).replace("_", " ") != _norm(sl.label).replace("_", " "):
+    for k, v in (args or {}).items():      # LLM args: 이 칸 이름일 때만
+        if not isinstance(v, str) or not v.strip() or _norm(k).replace("_", "") != _norm(sl.label).replace("_", ""):
             continue
-        if _script(v) == _script(" ".join(sl.options)) and not _in_options(v, sl.options):
-            return {"value": v.strip(), "why": "선택지에 없는 값(LLM args)", "from_args": True}
+        if sl.kind in ("count", "date", "clock", "daypart"):
+            # 값 모양이 있는 칸은 args 값을 같은 읽기 규칙으로 대조(글자 비교 안 함). 읽히는 값이 없으면 안 건다
+            hit = _fire_slot(sl, v, site_words, None) if sl.kind != "count" else (
+                {"value": v.strip(), "why": "가장 큰 선택지보다 큼"} if any(n > max(capacity(o) for o in sl.options) for n in counts(v)) else None)
+        elif _script(v) == _script(" ".join(sl.options)) and not _in_options(v, sl.options):
+            hit = {"value": v.strip(), "why": "선택지에 없는 값"}
+        else:
+            hit = None
+        if hit:
+            return {**hit, "why": hit["why"] + "(LLM args)", "from_args": True}
     return None
 
 

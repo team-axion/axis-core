@@ -139,6 +139,14 @@ def test_check_fires_and_not():
     assert O.check(r, "노스사이드에서 받게 예약", pick, {"Pickup branch": "노스사이드"}) is None
     assert O.check(r, "센트럴", pick, {"Pickup branch": "Central"}) is None
     assert O.check(r, "x", pick, {"Other slot": "Northside"}) is None
+    # 값 모양이 있는 칸은 args 값도 같은 읽기 규칙으로(개발 split에서 LLM이 '11 월 22 일'로 띄어 써서 글자 비교가 잘못 걸렸음)
+    assert O.check(s, "소회의실 예약", fac, {"이용 날짜": "11 월 22 일"}) is None
+    assert O.check(s, "소회의실 예약", fac, {"이용_날짜": "11월 25일"})["from_args"] is True
+    assert O.check(s, "소회의실 예약", fac, {"이용 시간": "저녁"}) is None
+    assert O.check(s, "소회의실 예약", fac, {"이용 날짜": "다음 주"}) is None          # 읽히는 값이 없으면 안 건다
+    assert O.check(r, "방", date, {"room": "Room B (6 people)"}) is None
+    assert O.check(r, "방", date, {"room": "10명"})["from_args"] is True
+    assert O.check(r, "x", pick, {"Pickup branch": "west side"}) is None            # 공백 무시
 
 
 def test_defaults_unchanged():
