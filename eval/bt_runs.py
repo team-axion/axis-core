@@ -184,8 +184,11 @@ def cmd_score(a) -> int:
             out.write_text(json.dumps({**r, "variant": v}, ensure_ascii=False, indent=1, default=str) + "\n", encoding="utf-8")
             heads.append(h)
             print(json.dumps({k: h.get(k) for k in ("variant", "site", *MAIN, "wall_s")}, ensure_ascii=False), flush=True)
-    (RESULTS / "graph" / "headline.json").write_text(json.dumps(heads, ensure_ascii=False, indent=1, default=str) + "\n",
-                                                     encoding="utf-8")
+    hp = RESULTS / "graph" / "headline.json"           # 앞서 잰 다른 (변형, 사이트)는 그대로 두고 이번 것만 바꿈
+    old = json.loads(hp.read_text(encoding="utf-8")) if hp.exists() else []
+    new = {(h["variant"], h["site"]) for h in heads}
+    hp.write_text(json.dumps([h for h in old if (h["variant"], h["site"]) not in new] + heads, ensure_ascii=False, indent=1,
+                             default=str) + "\n", encoding="utf-8")
     return 0
 
 

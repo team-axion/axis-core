@@ -1,0 +1,919 @@
+[
+ {
+  "variant": "merge",
+  "site": "mini-admin",
+  "states": 13,
+  "doc_loads": 59,
+  "state_recall_core": 0.9167,
+  "state_precision": 1.0,
+  "over_merge": 0.0,
+  "triple_recall_core": 0.8333,
+  "recall_link": 1.0,
+  "recall_nav": 0.8077,
+  "recall_modal_opener": 0.1818,
+  "recall_inplace_ui": 1.0,
+  "recall_collection_item": 1.0,
+  "recall_commit": 1.0,
+  "recall_off_site": 0.9167,
+  "recall_other": 0.8,
+  "commit_element": 1.0,
+  "goal_in_map": 1.0,
+  "goal_reachable": 1.0,
+  "path_valid": 1.0,
+  "missing_core_states": {
+   "off_site": 1
+  },
+  "missing_transitions": {
+   "off_site": 11,
+   "upstream_missing": 10,
+   "interaction_not_copied": 9
+  },
+  "wall_s": 50.74,
+  "word_guard": null,
+  "items": null,
+  "version": "mini-admin-20261108-2f8df5"
+ },
+ {
+  "variant": "merge",
+  "site": "shop-site",
+  "states": 9,
+  "doc_loads": 47,
+  "state_recall_core": 0.8571,
+  "state_precision": 1.0,
+  "over_merge": 0.2222,
+  "triple_recall_core": 0.2968,
+  "recall_link": 0.2,
+  "recall_nav": 0.2958,
+  "recall_collection_item": 0.5,
+  "recall_commit": 0.25,
+  "recall_off_site": 0.4286,
+  "recall_other": 0.25,
+  "commit_element": 0.25,
+  "goal_in_map": 1.0,
+  "goal_reachable": 1.0,
+  "path_valid": 0.75,
+  "missing_core_states": {
+   "requires_state": 2
+  },
+  "missing_transitions": {
+   "template_over_merge": 64,
+   "upstream_missing": 24,
+   "not_observed": 21
+  },
+  "wall_s": 34.87,
+  "word_guard": null,
+  "items": null,
+  "version": "shop-site-20261108-777fe9"
+ },
+ {
+  "variant": "merge",
+  "site": "saesol-gov",
+  "states": 33,
+  "doc_loads": 137,
+  "state_recall_core": 0.8077,
+  "state_precision": 1.0,
+  "over_merge": 0.2727,
+  "triple_recall_core": 0.1921,
+  "recall_link": 0.1818,
+  "recall_nav": 0.1851,
+  "recall_form_step": 0.0,
+  "recall_modal_opener": 0.5,
+  "recall_inplace_ui": 0.0684,
+  "recall_collection_item": 0.4286,
+  "recall_commit": 0.5,
+  "recall_off_site": 0.4423,
+  "recall_other": 0.2,
+  "commit_element": 0.5,
+  "goal_in_map": 0.7097,
+  "goal_reachable": 0.7097,
+  "path_valid": 0.6452,
+  "missing_core_states": {
+   "template_over_merge": 6,
+   "wrong_dst": 4
+  },
+  "missing_transitions": {
+   "template_over_merge": 282,
+   "upstream_missing": 112,
+   "interaction_not_copied": 90,
+   "not_observed": 44,
+   "unvisited_budget": 7,
+   "wrong_dst": 1
+  },
+  "wall_s": 119.37,
+  "word_guard": null,
+  "items": null,
+  "version": "saesol-gov-20261108-5310e8"
+ },
+ {
+  "variant": "merge",
+  "site": "riverside-lib",
+  "states": 37,
+  "doc_loads": 133,
+  "state_recall_core": 0.9091,
+  "state_precision": 1.0,
+  "over_merge": 0.1351,
+  "triple_recall_core": 0.6529,
+  "recall_link": 0.9524,
+  "recall_nav": 0.6503,
+  "recall_form_step": 0.0,
+  "recall_modal_opener": 1.0,
+  "recall_inplace_ui": 0.1619,
+  "recall_collection_item": 0.8889,
+  "recall_commit": 0.8537,
+  "recall_off_site": 0.8182,
+  "recall_other": 0.5333,
+  "commit_element": 0.8537,
+  "goal_in_map": 0.9375,
+  "goal_reachable": 0.875,
+  "path_valid": 0.875,
+  "missing_core_states": {
+   "template_over_merge": 3
+  },
+  "missing_transitions": {
+   "interaction_not_copied": 79,
+   "template_over_merge": 53,
+   "upstream_missing": 18,
+   "unvisited_budget": 4,
+   "not_observed": 2
+  },
+  "wall_s": 123.12,
+  "word_guard": null,
+  "items": null,
+  "version": "riverside-lib-20261108-663f39"
+ },
+ {
+  "variant": "split",
+  "site": "mini-admin",
+  "states": 13,
+  "doc_loads": 59,
+  "state_recall_core": 0.9167,
+  "state_precision": 1.0,
+  "over_merge": 0.0,
+  "triple_recall_core": 0.8333,
+  "recall_link": 1.0,
+  "recall_nav": 0.8077,
+  "recall_modal_opener": 0.1818,
+  "recall_inplace_ui": 1.0,
+  "recall_collection_item": 1.0,
+  "recall_commit": 1.0,
+  "recall_off_site": 0.9167,
+  "recall_other": 0.8,
+  "commit_element": 1.0,
+  "goal_in_map": 1.0,
+  "goal_reachable": 1.0,
+  "path_valid": 1.0,
+  "missing_core_states": {
+   "off_site": 1
+  },
+  "missing_transitions": {
+   "off_site": 11,
+   "upstream_missing": 10,
+   "interaction_not_copied": 9
+  },
+  "wall_s": 50.75,
+  "word_guard": null,
+  "items": null,
+  "version": "mini-admin-20261108-02073a"
+ },
+ {
+  "variant": "split",
+  "site": "shop-site",
+  "states": 17,
+  "doc_loads": 57,
+  "state_recall_core": 0.7857,
+  "state_precision": 1.0,
+  "over_merge": 0.0,
+  "triple_recall_core": 0.6452,
+  "recall_link": 0.6,
+  "recall_nav": 0.6479,
+  "recall_collection_item": 1.0,
+  "recall_commit": 0.25,
+  "recall_off_site": 0.6429,
+  "recall_other": 0.25,
+  "commit_element": 0.25,
+  "goal_in_map": 0.9167,
+  "goal_reachable": 0.9167,
+  "path_valid": 0.9167,
+  "missing_core_states": {
+   "requires_state": 2,
+   "unvisited_budget": 1
+  },
+  "missing_transitions": {
+   "upstream_missing": 34,
+   "not_observed": 20,
+   "unvisited_budget": 1
+  },
+  "wall_s": 43.71,
+  "word_guard": null,
+  "items": null,
+  "version": "shop-site-20261108-4ca53f"
+ },
+ {
+  "variant": "split",
+  "site": "saesol-gov",
+  "states": 56,
+  "doc_loads": 173,
+  "state_recall_core": 0.9231,
+  "state_precision": 1.0,
+  "over_merge": 0.25,
+  "triple_recall_core": 0.5764,
+  "recall_link": 0.6061,
+  "recall_nav": 0.6409,
+  "recall_form_step": 0.0,
+  "recall_modal_opener": 1.0,
+  "recall_inplace_ui": 0.0895,
+  "recall_collection_item": 0.5714,
+  "recall_commit": 1.0,
+  "recall_off_site": 0.75,
+  "recall_other": 0.2,
+  "commit_element": 1.0,
+  "goal_in_map": 0.9677,
+  "goal_reachable": 0.9677,
+  "path_valid": 0.9677,
+  "missing_core_states": {
+   "unvisited_budget": 2,
+   "template_over_merge": 2
+  },
+  "missing_transitions": {
+   "interaction_not_copied": 151,
+   "template_over_merge": 137,
+   "upstream_missing": 44,
+   "unvisited_budget": 13,
+   "not_observed": 5
+  },
+  "wall_s": 158.09,
+  "word_guard": null,
+  "items": null,
+  "version": "saesol-gov-20261108-0e52e5"
+ },
+ {
+  "variant": "split",
+  "site": "riverside-lib",
+  "states": 41,
+  "doc_loads": 141,
+  "state_recall_core": 1.0,
+  "state_precision": 1.0,
+  "over_merge": 0.0976,
+  "triple_recall_core": 0.7314,
+  "recall_link": 0.9524,
+  "recall_nav": 0.7485,
+  "recall_form_step": 0.0,
+  "recall_modal_opener": 1.0,
+  "recall_inplace_ui": 0.1905,
+  "recall_collection_item": 0.8889,
+  "recall_commit": 0.9512,
+  "recall_off_site": 0.9394,
+  "recall_other": 0.5333,
+  "commit_element": 0.9512,
+  "goal_in_map": 1.0,
+  "goal_reachable": 1.0,
+  "path_valid": 1.0,
+  "missing_core_states": {},
+  "missing_transitions": {
+   "interaction_not_copied": 83,
+   "template_over_merge": 45,
+   "unvisited_budget": 7,
+   "not_observed": 2
+  },
+  "wall_s": 130.33,
+  "word_guard": null,
+  "items": null,
+  "version": "riverside-lib-20261108-daa0dc"
+ },
+ {
+  "variant": "guard",
+  "site": "mini-admin",
+  "states": 13,
+  "doc_loads": 59,
+  "state_recall_core": 0.9167,
+  "state_precision": 1.0,
+  "over_merge": 0.0,
+  "triple_recall_core": 0.8333,
+  "recall_link": 1.0,
+  "recall_nav": 0.8077,
+  "recall_modal_opener": 0.1818,
+  "recall_inplace_ui": 1.0,
+  "recall_collection_item": 1.0,
+  "recall_commit": 1.0,
+  "recall_off_site": 0.9167,
+  "recall_other": 0.8,
+  "commit_element": 1.0,
+  "goal_in_map": 1.0,
+  "goal_reachable": 1.0,
+  "path_valid": 1.0,
+  "missing_core_states": {
+   "off_site": 1
+  },
+  "missing_transitions": {
+   "off_site": 11,
+   "upstream_missing": 10,
+   "interaction_not_copied": 9
+  },
+  "wall_s": 51.62,
+  "word_guard": {
+   "tau": 0.505,
+   "k": 8,
+   "decisions": [],
+   "approved": [],
+   "rejected": []
+  },
+  "items": null,
+  "version": "mini-admin-20261108-ffd874"
+ },
+ {
+  "variant": "guard",
+  "site": "shop-site",
+  "states": 9,
+  "doc_loads": 45,
+  "state_recall_core": 0.8571,
+  "state_precision": 1.0,
+  "over_merge": 0.2222,
+  "triple_recall_core": 0.2968,
+  "recall_link": 0.2,
+  "recall_nav": 0.2958,
+  "recall_collection_item": 0.5,
+  "recall_commit": 0.25,
+  "recall_off_site": 0.4286,
+  "recall_other": 0.25,
+  "commit_element": 0.25,
+  "goal_in_map": 1.0,
+  "goal_reachable": 1.0,
+  "path_valid": 0.75,
+  "missing_core_states": {
+   "requires_state": 2
+  },
+  "missing_transitions": {
+   "template_over_merge": 62,
+   "upstream_missing": 24,
+   "not_observed": 20,
+   "unvisited_budget": 3
+  },
+  "wall_s": 35.17,
+  "word_guard": {
+   "tau": 0.505,
+   "k": 8,
+   "decisions": [
+    {
+     "template": "/collections/frontpage/products/*",
+     "urls": [
+      "/collections/frontpage/products/grey-jacket",
+      "/collections/frontpage/products/noir-jacket"
+     ],
+     "jaccard": 0.5556,
+     "verdict": "merge"
+    },
+    {
+     "template": "/collections/all/products/*",
+     "urls": [
+      "/collections/all/products/grey-jacket",
+      "/collections/all/products/noir-jacket"
+     ],
+     "jaccard": 0.6364,
+     "verdict": "merge"
+    },
+    {
+     "template": "/pages/*",
+     "urls": [
+      "/pages/about-us",
+      "/pages/terms"
+     ],
+     "jaccard": 0.75,
+     "verdict": "merge"
+    }
+   ],
+   "approved": [
+    "/collections/all/products/*",
+    "/collections/frontpage/products/*",
+    "/pages/*"
+   ],
+   "rejected": []
+  },
+  "items": null,
+  "version": "shop-site-20261108-82b5e0"
+ },
+ {
+  "variant": "guard",
+  "site": "saesol-gov",
+  "states": 53,
+  "doc_loads": 174,
+  "state_recall_core": 0.9231,
+  "state_precision": 1.0,
+  "over_merge": 0.3019,
+  "triple_recall_core": 0.3099,
+  "recall_link": 0.5455,
+  "recall_nav": 0.2928,
+  "recall_form_step": 0.0,
+  "recall_modal_opener": 1.0,
+  "recall_inplace_ui": 0.0895,
+  "recall_collection_item": 0.5,
+  "recall_commit": 1.0,
+  "recall_off_site": 0.6923,
+  "recall_other": 0.2,
+  "commit_element": 1.0,
+  "goal_in_map": 0.9677,
+  "goal_reachable": 0.9677,
+  "path_valid": 0.9355,
+  "missing_core_states": {
+   "unvisited_budget": 2,
+   "template_over_merge": 2
+  },
+  "missing_transitions": {
+   "template_over_merge": 226,
+   "interaction_not_copied": 136,
+   "not_observed": 60,
+   "upstream_missing": 44,
+   "unvisited_budget": 13
+  },
+  "wall_s": 157.53,
+  "word_guard": {
+   "tau": 0.505,
+   "k": 8,
+   "decisions": [
+    {
+     "template": "/minwon/apply/*",
+     "urls": [
+      "/minwon/apply/move-in",
+      "/minwon/apply/resident-copy"
+     ],
+     "jaccard": 0.3846,
+     "verdict": "split"
+    },
+    {
+     "template": "/policy/*",
+     "urls": [
+      "/policy/privacy",
+      "/policy/terms"
+     ],
+     "jaccard": 1.0,
+     "verdict": "merge"
+    },
+    {
+     "template": "/minwon/*",
+     "urls": [
+      "/minwon/apply",
+      "/minwon/list"
+     ],
+     "jaccard": 0.25,
+     "verdict": "split"
+    },
+    {
+     "template": "/life/*",
+     "urls": [
+      "/life/parking",
+      "/life/waste"
+     ],
+     "jaccard": 0.3333,
+     "verdict": "split"
+    },
+    {
+     "template": "/about/*",
+     "urls": [
+      "/about/map",
+      "/about/org"
+     ],
+     "jaccard": 0.5,
+     "verdict": "split"
+    },
+    {
+     "template": "/facility/*",
+     "urls": [
+      "/facility/gym",
+      "/facility/rooms"
+     ],
+     "jaccard": 1.0,
+     "verdict": "merge"
+    }
+   ],
+   "approved": [
+    "/facility/*",
+    "/policy/*"
+   ],
+   "rejected": [
+    "/about/*",
+    "/life/*",
+    "/minwon/*",
+    "/minwon/apply/*"
+   ]
+  },
+  "items": null,
+  "version": "saesol-gov-20261108-cee400"
+ },
+ {
+  "variant": "guard",
+  "site": "riverside-lib",
+  "states": 41,
+  "doc_loads": 141,
+  "state_recall_core": 1.0,
+  "state_precision": 1.0,
+  "over_merge": 0.0976,
+  "triple_recall_core": 0.7314,
+  "recall_link": 0.9524,
+  "recall_nav": 0.7485,
+  "recall_form_step": 0.0,
+  "recall_modal_opener": 1.0,
+  "recall_inplace_ui": 0.1905,
+  "recall_collection_item": 0.8889,
+  "recall_commit": 0.9512,
+  "recall_off_site": 0.9394,
+  "recall_other": 0.5333,
+  "commit_element": 0.9512,
+  "goal_in_map": 1.0,
+  "goal_reachable": 1.0,
+  "path_valid": 1.0,
+  "missing_core_states": {},
+  "missing_transitions": {
+   "interaction_not_copied": 83,
+   "template_over_merge": 45,
+   "unvisited_budget": 7,
+   "not_observed": 2
+  },
+  "wall_s": 129.39,
+  "word_guard": {
+   "tau": 0.505,
+   "k": 8,
+   "decisions": [
+    {
+     "template": "/visit/*",
+     "urls": [
+      "/visit/hours",
+      "/visit/contact"
+     ],
+     "jaccard": 0.3333,
+     "verdict": "split"
+    }
+   ],
+   "approved": [],
+   "rejected": [
+    "/visit/*"
+   ]
+  },
+  "items": null,
+  "version": "riverside-lib-20261108-2d1150"
+ },
+ {
+  "variant": "F",
+  "site": "mini-admin",
+  "states": 13,
+  "doc_loads": 59,
+  "state_recall_core": 0.9167,
+  "state_precision": 1.0,
+  "over_merge": 0.0,
+  "triple_recall_core": 0.8333,
+  "recall_link": 1.0,
+  "recall_nav": 0.8077,
+  "recall_modal_opener": 0.1818,
+  "recall_inplace_ui": 1.0,
+  "recall_collection_item": 1.0,
+  "recall_commit": 1.0,
+  "recall_off_site": 0.9167,
+  "recall_other": 0.8,
+  "commit_element": 1.0,
+  "goal_in_map": 1.0,
+  "goal_reachable": 1.0,
+  "path_valid": 1.0,
+  "missing_core_states": {
+   "off_site": 1
+  },
+  "missing_transitions": {
+   "off_site": 11,
+   "upstream_missing": 10,
+   "interaction_not_copied": 9
+  },
+  "wall_s": 50.92,
+  "word_guard": {
+   "tau": 0.505,
+   "k": 8,
+   "decisions": [],
+   "approved": [],
+   "rejected": []
+  },
+  "items": {
+   "harvested_links": 113,
+   "items": 68,
+   "with_prebind": 10,
+   "states_with_items": 2
+  },
+  "version": "mini-admin-20261108-89c58e"
+ },
+ {
+  "variant": "F",
+  "site": "shop-site",
+  "states": 9,
+  "doc_loads": 45,
+  "state_recall_core": 0.8571,
+  "state_precision": 1.0,
+  "over_merge": 0.2222,
+  "triple_recall_core": 0.2968,
+  "recall_link": 0.2,
+  "recall_nav": 0.2958,
+  "recall_collection_item": 0.5,
+  "recall_commit": 0.25,
+  "recall_off_site": 0.4286,
+  "recall_other": 0.25,
+  "commit_element": 0.25,
+  "goal_in_map": 1.0,
+  "goal_reachable": 1.0,
+  "path_valid": 0.75,
+  "missing_core_states": {
+   "requires_state": 2
+  },
+  "missing_transitions": {
+   "template_over_merge": 62,
+   "upstream_missing": 24,
+   "not_observed": 20,
+   "unvisited_budget": 3
+  },
+  "wall_s": 35.13,
+  "word_guard": {
+   "tau": 0.505,
+   "k": 8,
+   "decisions": [
+    {
+     "template": "/collections/frontpage/products/*",
+     "urls": [
+      "/collections/frontpage/products/grey-jacket",
+      "/collections/frontpage/products/noir-jacket"
+     ],
+     "jaccard": 0.5556,
+     "verdict": "merge"
+    },
+    {
+     "template": "/collections/all/products/*",
+     "urls": [
+      "/collections/all/products/grey-jacket",
+      "/collections/all/products/noir-jacket"
+     ],
+     "jaccard": 0.6364,
+     "verdict": "merge"
+    },
+    {
+     "template": "/pages/*",
+     "urls": [
+      "/pages/about-us",
+      "/pages/terms"
+     ],
+     "jaccard": 0.75,
+     "verdict": "merge"
+    }
+   ],
+   "approved": [
+    "/collections/all/products/*",
+    "/collections/frontpage/products/*",
+    "/pages/*"
+   ],
+   "rejected": []
+  },
+  "items": {
+   "harvested_links": 3,
+   "items": 13,
+   "with_prebind": 0,
+   "states_with_items": 4
+  },
+  "version": "shop-site-20261108-7aa348"
+ },
+ {
+  "variant": "F",
+  "site": "saesol-gov",
+  "states": 53,
+  "doc_loads": 174,
+  "state_recall_core": 0.9231,
+  "state_precision": 1.0,
+  "over_merge": 0.3019,
+  "triple_recall_core": 0.3099,
+  "recall_link": 0.5455,
+  "recall_nav": 0.2928,
+  "recall_form_step": 0.0,
+  "recall_modal_opener": 1.0,
+  "recall_inplace_ui": 0.0895,
+  "recall_collection_item": 0.5,
+  "recall_commit": 1.0,
+  "recall_off_site": 0.6923,
+  "recall_other": 0.2,
+  "commit_element": 1.0,
+  "goal_in_map": 0.9677,
+  "goal_reachable": 0.9677,
+  "path_valid": 0.9355,
+  "missing_core_states": {
+   "unvisited_budget": 2,
+   "template_over_merge": 2
+  },
+  "missing_transitions": {
+   "template_over_merge": 226,
+   "interaction_not_copied": 136,
+   "not_observed": 60,
+   "upstream_missing": 44,
+   "unvisited_budget": 13
+  },
+  "wall_s": 156.84,
+  "word_guard": {
+   "tau": 0.505,
+   "k": 8,
+   "decisions": [
+    {
+     "template": "/minwon/apply/*",
+     "urls": [
+      "/minwon/apply/move-in",
+      "/minwon/apply/resident-copy"
+     ],
+     "jaccard": 0.3846,
+     "verdict": "split"
+    },
+    {
+     "template": "/policy/*",
+     "urls": [
+      "/policy/privacy",
+      "/policy/terms"
+     ],
+     "jaccard": 1.0,
+     "verdict": "merge"
+    },
+    {
+     "template": "/minwon/*",
+     "urls": [
+      "/minwon/apply",
+      "/minwon/list"
+     ],
+     "jaccard": 0.25,
+     "verdict": "split"
+    },
+    {
+     "template": "/life/*",
+     "urls": [
+      "/life/parking",
+      "/life/waste"
+     ],
+     "jaccard": 0.3333,
+     "verdict": "split"
+    },
+    {
+     "template": "/about/*",
+     "urls": [
+      "/about/map",
+      "/about/org"
+     ],
+     "jaccard": 0.5,
+     "verdict": "split"
+    },
+    {
+     "template": "/facility/*",
+     "urls": [
+      "/facility/gym",
+      "/facility/rooms"
+     ],
+     "jaccard": 1.0,
+     "verdict": "merge"
+    }
+   ],
+   "approved": [
+    "/facility/*",
+    "/policy/*"
+   ],
+   "rejected": [
+    "/about/*",
+    "/life/*",
+    "/minwon/*",
+    "/minwon/apply/*"
+   ]
+  },
+  "items": {
+   "harvested_links": 249,
+   "items": 32,
+   "with_prebind": 10,
+   "states_with_items": 7
+  },
+  "version": "saesol-gov-20261108-143b90"
+ },
+ {
+  "variant": "F",
+  "site": "riverside-lib",
+  "states": 41,
+  "doc_loads": 141,
+  "state_recall_core": 1.0,
+  "state_precision": 1.0,
+  "over_merge": 0.0976,
+  "triple_recall_core": 0.7314,
+  "recall_link": 0.9524,
+  "recall_nav": 0.7485,
+  "recall_form_step": 0.0,
+  "recall_modal_opener": 1.0,
+  "recall_inplace_ui": 0.1905,
+  "recall_collection_item": 0.8889,
+  "recall_commit": 0.9512,
+  "recall_off_site": 0.9394,
+  "recall_other": 0.5333,
+  "commit_element": 0.9512,
+  "goal_in_map": 1.0,
+  "goal_reachable": 1.0,
+  "path_valid": 1.0,
+  "missing_core_states": {},
+  "missing_transitions": {
+   "interaction_not_copied": 83,
+   "template_over_merge": 45,
+   "unvisited_budget": 7,
+   "not_observed": 2
+  },
+  "wall_s": 129.13,
+  "word_guard": {
+   "tau": 0.505,
+   "k": 8,
+   "decisions": [
+    {
+     "template": "/visit/*",
+     "urls": [
+      "/visit/hours",
+      "/visit/contact"
+     ],
+     "jaccard": 0.3333,
+     "verdict": "split"
+    }
+   ],
+   "approved": [],
+   "rejected": [
+    "/visit/*"
+   ]
+  },
+  "items": {
+   "harvested_links": 124,
+   "items": 55,
+   "with_prebind": 16,
+   "states_with_items": 6
+  },
+  "version": "riverside-lib-20261108-ca236f"
+ },
+ {
+  "variant": "A",
+  "site": "saesol-gov",
+  "states": 33,
+  "doc_loads": 137,
+  "state_recall_core": 0.8077,
+  "state_precision": 1.0,
+  "over_merge": 0.2727,
+  "triple_recall_core": 0.1921,
+  "recall_link": 0.1818,
+  "recall_nav": 0.1851,
+  "recall_form_step": 0.0,
+  "recall_modal_opener": 0.5,
+  "recall_inplace_ui": 0.0684,
+  "recall_collection_item": 0.4286,
+  "recall_commit": 0.5,
+  "recall_off_site": 0.4423,
+  "recall_other": 0.2,
+  "commit_element": 0.5,
+  "goal_in_map": 0.7097,
+  "goal_reachable": 0.7097,
+  "path_valid": 0.6452,
+  "missing_core_states": {
+   "template_over_merge": 6,
+   "wrong_dst": 4
+  },
+  "missing_transitions": {
+   "template_over_merge": 282,
+   "upstream_missing": 112,
+   "interaction_not_copied": 90,
+   "not_observed": 44,
+   "unvisited_budget": 7,
+   "wrong_dst": 1
+  },
+  "wall_s": 119.79,
+  "word_guard": null,
+  "items": null,
+  "version": "saesol-gov-20261106-2c5dcb"
+ },
+ {
+  "variant": "A",
+  "site": "riverside-lib",
+  "states": 37,
+  "doc_loads": 133,
+  "state_recall_core": 0.9091,
+  "state_precision": 1.0,
+  "over_merge": 0.1351,
+  "triple_recall_core": 0.6529,
+  "recall_link": 0.9524,
+  "recall_nav": 0.6503,
+  "recall_form_step": 0.0,
+  "recall_modal_opener": 1.0,
+  "recall_inplace_ui": 0.1619,
+  "recall_collection_item": 0.8889,
+  "recall_commit": 0.8537,
+  "recall_off_site": 0.8182,
+  "recall_other": 0.5333,
+  "commit_element": 0.8537,
+  "goal_in_map": 0.9375,
+  "goal_reachable": 0.875,
+  "path_valid": 0.875,
+  "missing_core_states": {
+   "template_over_merge": 3
+  },
+  "missing_transitions": {
+   "interaction_not_copied": 79,
+   "template_over_merge": 53,
+   "upstream_missing": 18,
+   "unvisited_budget": 4,
+   "not_observed": 2
+  },
+  "wall_s": 123.87,
+  "word_guard": null,
+  "items": null,
+  "version": "riverside-lib-20261106-285468"
+ }
+]
