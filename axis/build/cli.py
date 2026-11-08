@@ -58,10 +58,19 @@ def parser() -> argparse.ArgumentParser:
                          "values, advance next/continue steps and confirm-dialog openers past the depth limit, record final "
                          "buttons as irreversible without pressing them (docs/builder-coverage.md)")
     ap.add_argument("--form-steps", type=int, default=4, help="safe-forms: max chain of form steps / dialog openers")
-    ap.add_argument("--word-templates", choices=("merge", "verify", "split"), default="merge",
+    ap.add_argument("--word-templates", choices=("merge", "verify", "split", "guard"), default="merge",
                     help="URL sibling generalization for word path segments (not IDs): merge = /pages/about|terms|faq -> "
                          "/pages/* (default), verify = open one more instance per such template and split if its state "
-                         "key differs, split = never merge word segments (docs/map-completeness.md §9)")
+                         "key differs, split = never merge word segments (docs/map-completeness.md §9), guard = keep word "
+                         "segments literal until two opened instances have similar main-content structure (Jaccard >= "
+                         "--word-guard-tau), then merge that template (docs/builder-templates.md)")
+    ap.add_argument("--word-guard-tau", type=float, default=0.5, help="guard: main-content structure Jaccard threshold")
+    ap.add_argument("--word-guard-k", type=int, default=8, help="guard: max opened instances of a rejected (split) template")
+    ap.add_argument("--harvest-items", type=int, default=0,
+                    help="collect up to N collection items per collection action from snapshots already taken (0 = off); "
+                         "written to items/ (outside content_hash)")
+    ap.add_argument("--title-pattern", action="store_true",
+                    help="title of a state seen with several instance titles = common prefix + '…' + common suffix")
     ap.add_argument("--quiet", action="store_true", help="less progress output")
     return ap
 
@@ -71,6 +80,8 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     if a.form_steps < 0:
         ap.error("--form-steps must be >= 0")
+    if a.harvest_items < 0 or a.word_guard_k < 1 or not 0.0 <= a.word_guard_tau <= 1.0:
+        ap.error("--harvest-items >= 0, --word-guard-k >= 1, 0 <= --word-guard-tau <= 1")
     res = build_graph(a.url, a.site, a.out, depth=a.depth, max_states=a.max_states, max_clicks=a.max_clicks,
                       loads=a.loads, stability_threshold=a.stability_threshold, delay_ms=a.delay_ms,
                       headless=a.headless, block_regex=a.block_regex, skip_regex=a.skip_regex, seed=a.seed, respect_robots=a.robots,
@@ -81,7 +92,8 @@ def main(argv: list[str] | None = None) -> int:
                       prioritize=a.prioritize, split_budget=a.split_budget, max_inplace_states=a.max_inplace_states,
                       inplace_load_share=a.inplace_load_share, infer_href=a.infer_href, hide_banners=a.hide_banners,
                       gates=a.gates, safe_forms=a.safe_forms, form_steps=a.form_steps,
-                      word_templates=a.word_templates,
+                      word_templates=a.word_templates, word_guard_tau=a.word_guard_tau, word_guard_k=a.word_guard_k,
+                      harvest_items=a.harvest_items, title_pattern=a.title_pattern,
                       log=(lambda *_: None) if a.quiet else print)
     print(summary(res))
     for e in res.metrics["validator_errors"]:

@@ -21,7 +21,7 @@ from ._paths import ROOT, models
 from .browser import Browser
 from .explore import Config, Explorer
 from .risk import RiskRules
-from .writer import to_models, write_version
+from .writer import items as harvest_items_of, to_models, write_items, write_version
 
 M = models
 TOOL_VERSION = "axis-builder/0.2.0"   # v0.1 = builder-v01.md (settle, prefetch, hover, scroll, iframe, rev3), v0.2 = builder-v02.md
@@ -76,7 +76,8 @@ async def abuild_graph(url: str, site: str, out: str | Path, *, depth: int = 2, 
                        max_inplace_states: int = 0, inplace_load_share: float = 0.35, infer_href: bool = True,
                        hide_banners: bool = True, gates: bool = True, polite: bool | None = None,
                        safe_forms: bool = False, form_steps: int = 4, word_templates: str = "merge",
-                       log=print) -> BuildResult:
+                       word_guard_tau: float = 0.5, word_guard_k: int = 8, harvest_items: int = 0,
+                       title_pattern: bool = False, log=print) -> BuildResult:
     from playwright.async_api import async_playwright
 
     if safe_forms:          # 브라우저를 띄우기 전에 거절: 외부 사이트에서는 폼 입력 금지(docs/builder-coverage.md)
@@ -92,7 +93,8 @@ async def abuild_graph(url: str, site: str, out: str | Path, *, depth: int = 2, 
                  scroll=scroll, frames=frames, href_first=href_first, prioritize=prioritize, split_budget=split_budget,
                  max_inplace_states=max_inplace_states, inplace_load_share=inplace_load_share, infer_href=infer_href,
                  hide_banners=hide_banners, gates=gates, polite=polite, safe_forms=safe_forms, form_steps=form_steps,
-                 word_templates=word_templates)
+                 word_templates=word_templates, word_guard_tau=word_guard_tau, word_guard_k=word_guard_k,
+                 harvest_items=harvest_items, title_pattern=title_pattern)
     rules = RiskRules(block_regex or [], skip_regex or [])
     robots = Robots(url, respect_robots, log)
     if not robots.allowed(url):
@@ -127,6 +129,16 @@ async def abuild_graph(url: str, site: str, out: str | Path, *, depth: int = 2, 
     if not ex.nodes:
         raise RuntimeError("no state observed; nothing to write: " + "; ".join(ex.warnings[-3:]))
     states, actions, merge_info = to_models(ex)
+    item_rows = harvest_items_of(ex, states, actions, merge_info) if cfg.harvest_items > 0 else []
+    merge_info.pop("_sid")
+    merge_info.pop("_by_edge")
+    if cfg.word_templates == "guard":
+        merge_info["word_guard"] = {"tau": cfg.word_guard_tau, "k": cfg.word_guard_k, "decisions": ex.guard_log,
+                                    "approved": sorted(ex.tm.approved), "rejected": sorted(ex.guard_rejected)}
+    if cfg.harvest_items > 0:
+        merge_info["items"] = {"harvested_links": len(ex.harvest), "items": len(item_rows),
+                               "with_prebind": sum(any(len(r) > 1 for r in it.routes) for it in item_rows),
+                               "states_with_items": len({it.state_id for it in item_rows})}
     wall = round(time.monotonic() - t0, 2)
     sha, dirty = git_info()
     config = {**asdict(cfg), "url": url, "site": site, "headless": headless, "block_regex": block_regex or [],
@@ -170,6 +182,8 @@ async def abuild_graph(url: str, site: str, out: str | Path, *, depth: int = 2, 
                "occluded_by_top": ex.occluded_by.most_common(8), "inplace_docs": ex.inplace_docs,
                **merge_info, "warnings": ex.warnings}
     vdir = write_version(Path(out), site, vid, man_kw, states, actions)
+    if cfg.harvest_items > 0:
+        write_items(vdir, item_rows, cfg.harvest_items)
     gv = M.load_version(vdir)
     rep = M.validate(gv)
     full = {**metrics, "validator_errors": rep.errors, "validator_warnings": rep.warnings, "validator_metrics": rep.metrics,
