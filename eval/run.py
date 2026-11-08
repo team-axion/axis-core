@@ -104,6 +104,16 @@ SEARCH = {"base": None, "rerank": {"rerank": True}, "rerank-reject": {"rerank": 
           "graph-fs-h2": {"graph_pick": True, "graph_prompt": "graph-v0fs", "graph_hops": 2},
           "graph-fs-here": {"graph_pick": True, "graph_prompt": "graph-v0fs", "graph_here": True},
           "graph-fs-anchor": {"graph_pick": True, "graph_prompt": "graph-v0fs", "graph_anchor": True},
+          # design-v2 1단계(사전 등록 docs/decisions-log.md 2026-11-09): 닫힌 선택지 투영(P)·대조(C)·args(A). osh/p = 대조는 기록만
+          "graph-fs-osh": {"graph_pick": True, "graph_prompt": "graph-v0fs", "opt_check": "shadow"},
+          "graph-fs-c": {"graph_pick": True, "graph_prompt": "graph-v0fs", "opt_check": "on"},
+          "graph-fs-p": {"graph_pick": True, "graph_prompt": "graph-v0fs-opt", "opt_lines": True, "opt_docs": True, "opt_check": "shadow"},
+          "graph-fs-pc": {"graph_pick": True, "graph_prompt": "graph-v0fs-opt", "opt_lines": True, "opt_docs": True, "opt_check": "on"},
+          # 개발 split에서 더한 ablation(검색 문서 없이 줄 표시만): pcl = 줄 + 대조, pl = 줄 + 대조 그림자
+          "graph-fs-pcl": {"graph_pick": True, "graph_prompt": "graph-v0fs-opt", "opt_lines": True, "opt_check": "on"},
+          "graph-fs-pl": {"graph_pick": True, "graph_prompt": "graph-v0fs-opt", "opt_lines": True, "opt_check": "shadow"},
+          "graph-fs-pca": {"graph_pick": True, "graph_prompt": "graph-v0fs-args", "opt_lines": True, "opt_docs": True,
+                           "opt_check": "on", "opt_args": True},
           # (labeler-v1) LLM 0회 다필드 BM25 / LLM 1회 rerank-reject에 negative 라벨을 보여 주는 판
           "mf-sum": {"fields": "mf-sum"}, "mf-req": {"fields": "mf-req"}, "mf-max": {"fields": "mf-max"},
           "neg": {"neg_reject": True}, "rerank-reject-v1": {"rerank": True, "rerank_reject": True, "rerank_prompt": "rerank-v1"}}

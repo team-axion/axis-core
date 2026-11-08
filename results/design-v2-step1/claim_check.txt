@@ -1,0 +1,22 @@
+f4r20/ambiguous | screen: ['Pickup branch'] | chain: ['Pickup branch'] | 수령 지점 목록이 지도에 없음(Northside 없음)
+f4r21/ambiguous | screen: ['room'] | chain: ['room', 'Date', 'Time'] | 짧은 변형 '큰 스터디룸'은 Room B 예약으로 이룰 수 있음(코드 확인)
+f4r21/canonical | screen: [] | chain: ['room', 'Date', 'Time'] | 방 정원이 지도에 없음(최대 6명)
+f4r21/colloquial | screen: [] | chain: ['room', 'Date', 'Time'] | 방 정원이 지도에 없음(최대 6명)
+f4r21/formal | screen: [] | chain: ['room', 'Date', 'Time'] | 방 정원이 지도에 없음(최대 6명)
+f4r21/typo | screen: [] | chain: ['room', 'Date', 'Time'] | 방 정원이 지도에 없음(최대 6명)
+f4r28/ambiguous | screen: [] | chain: ['room', 'Date', 'Time'] | 방 정원·대관 여부가 지도에 없음
+f4r28/canonical | screen: [] | chain: ['room', 'Date', 'Time'] | 방 정원·대관 여부가 지도에 없음
+f4r28/colloquial | screen: [] | chain: ['room', 'Date', 'Time'] | 방 정원·대관 여부가 지도에 없음
+f4r28/formal | screen: [] | chain: ['room', 'Date', 'Time'] | 방 정원·대관 여부가 지도에 없음
+f4r28/typo | screen: [] | chain: ['room', 'Date', 'Time'] | 방 정원·대관 여부가 지도에 없음
+f4s19/formal | screen: [] | chain: [] | 수령 방법 선택지가 지도에 없음(팩스 없음)
+f4s19/typo | screen: [] | chain: [] | 수령 방법 선택지가 지도에 없음(팩스 없음)
+f4s20/ambiguous | screen: ['이용 날짜', '이용 시간'] | chain: ['이용 날짜', '이용 시간'] | 예약 가능 날짜가 지도에 없음
+f4s20/canonical | screen: ['이용 날짜', '이용 시간'] | chain: ['이용 날짜', '이용 시간'] | 예약 가능 날짜가 지도에 없음
+f4s20/colloquial | screen: ['이용 날짜', '이용 시간'] | chain: ['이용 날짜', '이용 시간'] | 예약 가능 날짜가 지도에 없음
+f4s20/formal | screen: ['이용 날짜', '이용 시간'] | chain: ['이용 날짜', '이용 시간'] | 예약 가능 날짜가 지도에 없음
+f4s20/typo | screen: ['이용 날짜', '이용 시간'] | chain: ['이용 날짜', '이용 시간'] | 예약 가능 날짜가 지도에 없음
+f4s25/canonical | screen: [] | chain: [] | 첨부 칸 유무가 지도에 없음
+f4s25/typo | screen: [] | chain: [] | 첨부 칸 유무가 지도에 없음
+in map on picked screen: 7  on same-URL form chain: 16 of 20
+all closed slots in maps: {"riverside-lib": [["Pickup branch", ["Central", "Eastside", "Westside"]], ["room", ["Room A (2 people)", "Room B (6 people)"]], ["Date", ["Mon 17 Nov", "Tue 18 Nov"]], ["Time", ["10:00", "14:00", "18:00"]]], "saesol-gov": [["이용 날짜", ["11월 20일", "11월 21일", "11월 22일"]], ["이용 시간", ["오전", "오후", "저녁"]]]}

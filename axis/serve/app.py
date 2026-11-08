@@ -214,6 +214,7 @@ def create_app(maps_root: Path = ROOT / "maps", db_path: Path = ROOT / "axis.db"
         cands, chosen, p, lat = plan_for_query(sm, query, src, k, lang, cfg=search)
         llm_calls, llm_errors, (tok_in, tok_out) = lat.pop("llm_calls"), lat.pop("llm_errors"), lat.pop("llm_tokens")
         llm_cached = lat.pop("llm_cached")
+        opt_check = lat.pop("opt_check", None)      # (design-v2 1단계) 닫힌 선택지 대조 근거(걸렸을 때만)
         sid = session_id or uuid.uuid4().hex[:16]
         c = cands[chosen] if chosen is not None else None
         events.session(M.GuideSession(
@@ -232,13 +233,16 @@ def create_app(maps_root: Path = ROOT / "maps", db_path: Path = ROOT / "axis.db"
                           "latency": {k: v for k, v in latency.items() if k in M.Latency.model_fields}},
                     {"event": "plan", "query": query, "n_candidates": len(cands), "chosen": chosen,
                      "n_steps": len(p["steps"]) if p else None, "from_entry": from_entry,
-                     **({"search": search.describe(), "llm_errors": llm_errors} if search.uses_llm else {})})
+                     **({"search": search.describe(), "llm_errors": llm_errors} if search.uses_llm else {}),
+                     **({"options_check": {k: opt_check[k] for k in ("mode", "slot", "kind", "options", "goal_state")}}
+                        if opt_check else {})})
         log.info("plan site=%s q=%s chosen=%s steps=%s latency=%s llm_calls=%d%s", site_id,
                  repr(query) if store_text else f"<{len(query)} chars>", chosen,
                  len(p["steps"]) if p else None, latency, llm_calls, f" llm_errors={llm_errors}" if llm_errors else "")
         return {"session_id": sid, "site": site_id, "version_id": sm.gv.manifest.version_id, "current": loc,
                 "src": src, "from_entry": from_entry, "entry_url": entry_url(sm), "candidates": cands,
                 "chosen": chosen, "plan": p, "latency_ms": latency, "llm_calls": llm_calls,
+                **({"options_check": opt_check} if opt_check else {}),
                 **({"llm": {"tokens_in": tok_in, "tokens_out": tok_out, "cached": llm_cached,
                             "errors": len(llm_errors)}} if search.uses_llm else {})}
 

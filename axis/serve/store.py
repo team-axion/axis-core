@@ -284,13 +284,30 @@ def _site_hint(sm: SiteMap) -> str:
 
 def search_goals(sm: SiteMap, query: str, k: int = 5, cfg: Optional[SearchConfig] = None,
                  stats: Optional[LLMStats] = None, llm=None, here: Optional[str] = None) -> list[dict]:
+    """_search_goals + (design-v2 1단계, 선택) 1위 목표의 닫힌 선택지 대조(LLM 0). 걸리면 stats.opt_check에 근거,
+    opt_check="on"이면 후보를 비운다(못 찾음), "shadow"면 기록만. 걸릴 때마다 로그 한 줄."""
+    cfg = cfg or SearchConfig()
+    st = stats if stats is not None else LLMStats()
+    out = _search_goals(sm, query, k, cfg, st, llm, here)
+    if cfg.opt_check and out:
+        from axis.serve import options
+        info = options.check(sm, query, out[0]["goal"], st.opt_args if cfg.opt_args else None)
+        if info:
+            st.opt_check = {**info, "mode": cfg.opt_check}
+            # 요청 글자(값)는 로그에 안 남긴다(store_text와 같은 정책 쪽으로 보수적): 길이만. 값은 응답 options_check에만
+            log.info("options_check fired site=%s mode=%s slot=%s kind=%s value=<%d chars> options=%s goal=%s", sm.site,
+                     cfg.opt_check, info["slot"], info["kind"], len(info["value"]), info["options"], info["goal"])
+            if cfg.opt_check == "on":
+                return []
+    return out
+
+
+def _search_goals(sm: SiteMap, query: str, k: int, cfg: SearchConfig, st: LLMStats, llm, here: Optional[str]) -> list[dict]:
     """BM25 문서 점수 -> 목표(상태/행동)별 최고 점수로 모은다. 표시 문구는 한국어 수동 라벨 우선.
     cfg(기본 None = LLM 0회): rewrite면 LLM이 바꾼 질의들도 검색해서 목표별 최고 점수(max) 또는 한 질의로 이어 붙여(concat)
     검색, rerank면 상위 rerank_k 후보 중 LLM이 고른 것을 1위로 올린다. LLM이 실패하면 어휘 검색 결과 그대로.
     stats에 LLM 호출 수/시간을 더한다. llm을 주면 그 클라이언트(평가용 캐시)를 쓴다.
     here = 사용자가 지금 있는 상태 id(계획 출발점). graph_here일 때만 쓴다."""
-    cfg = cfg or SearchConfig()
-    st = stats if stats is not None else LLMStats()
     if cfg.uses_llm and llm is None:
         llm = _llm_for(cfg)
     queries = [query]
@@ -300,7 +317,7 @@ def search_goals(sm: SiteMap, query: str, k: int = 5, cfg: Optional[SearchConfig
             queries = [query] + rw if cfg.rewrite == "max" else [" ".join([query] + rw)]
     best: dict[tuple, tuple[float, Doc]] = {}
     for q in queries:
-        for key, (score, d) in (_lexical_fields(sm, q, cfg.fields) if cfg.fields else _lexical(sm, q)).items():
+        for key, (score, d) in (_lexical_fields(sm, q, cfg.fields) if cfg.fields else _lexical(sm, q, cfg.opt_docs)).items():
             if key not in best or score > best[key][0]:
                 best[key] = (score, d)
     if cfg.dense:
@@ -325,14 +342,29 @@ def search_goals(sm: SiteMap, query: str, k: int = 5, cfg: Optional[SearchConfig
     return out[:k]
 
 
-def _lexical(sm: SiteMap, q: str) -> dict[tuple, tuple[float, Doc]]:
-    """한 색인 BM25(예전 그대로): 목표별 최고 문서 점수, MIN_SCORE 미만은 버림."""
+def _opt_index(sm: SiteMap) -> tuple[list[Doc], BM25]:
+    """(design-v2 1단계) 지도 문서 + 닫힌 선택지 문서(목표 = 그 칸이 있는 화면) 색인. 처음 쓸 때 한 번."""
+    if "opt_index" not in sm.cache:
+        from axis.serve.options import option_docs
+        docs = sm.docs + [Doc(t, sid, None, "option") for sid, t in option_docs(sm.gv)]
+        sm.cache["opt_index"] = (docs, BM25([d.text for d in docs], lex=sm.bm25.lex))
+    return sm.cache["opt_index"]
+
+
+def _lexical(sm: SiteMap, q: str, opt_docs: bool = False) -> dict[tuple, tuple[float, Doc]]:
+    """한 색인 BM25(예전 그대로): 목표별 최고 문서 점수, MIN_SCORE 미만은 버림.
+    opt_docs면 선택지 문서를 더한 색인(선택지 문서가 이긴 목표는 표시용으로 그 목표의 대표 문서를 씀)."""
+    docs, bm = _opt_index(sm) if opt_docs else (sm.docs, sm.bm25)
     best: dict[tuple, tuple[float, Doc]] = {}
-    for h in sm.bm25.top(q, k=200):
+    for h in bm.top(q, k=200):
         if h.score < MIN_SCORE:
             break
-        d = sm.docs[h.doc]
+        d = docs[h.doc]
         key = dkey(d)
+        if d.source == "option":
+            if "opt_goal_docs" not in sm.cache:
+                sm.cache["opt_goal_docs"] = _goal_docs(sm)
+            d = sm.cache["opt_goal_docs"].get(key, d)
         if key not in best or h.score > best[key][0]:
             best[key] = (h.score, d)
     return best
@@ -583,8 +615,21 @@ def _graph_pick(sm: SiteMap, query: str, lexical: list[dict], best: dict, k: int
         gl = [{**_cand(sm, k[0], k[1], 0.0, d), "tag": _tag(sm, k[1])} for k, d in list(first.items())[:cfg.graph_cap]]
     if not gl:
         return lexical[:k]
+    if cfg.opt_lines:          # (design-v2 1단계) 화면/위험 버튼 줄에 '고를 수 있는 값'
+        from axis.serve.options import line_text
+        for c in gl:
+            t = line_text(sm, c["goal"], c["tag"])
+            if t:
+                c["opts"] = t
     n = len(gl) + (1 if cfg.graph_none_item else 0)
-    pick = _ask(llm, graph_messages(query, gl, cfg.graph_prompt, cfg.graph_none_item), lambda t: parse_rerank(t, n), st, 20)
+    msgs = graph_messages(query, gl, cfg.graph_prompt, cfg.graph_none_item)
+    if cfg.opt_args:
+        from axis.serve.search import parse_pick_args
+        r = _ask(llm, msgs, lambda t: parse_pick_args(t, n), st, 80)
+        pick = None if r is None else r[0]
+        st.opt_args = (r[1] or None) if r is not None else None
+    else:
+        pick = _ask(llm, msgs, lambda t: parse_rerank(t, n), st, 20)
     if pick is None:
         return lexical[:k]
     if pick == 0 or pick > len(gl):       # 0 또는 [없음] 줄
@@ -729,7 +774,8 @@ def plan_for_query(sm: SiteMap, query: str, src: str, k: int = 5, lang: str = "k
     t2 = time.perf_counter()
     return cands, chosen, plan, {"search_ms": round((t1 - t0) * 1000, 2), "plan_ms": round((t2 - t1) * 1000, 2),
                                  "llm_ms": round(st.ms, 1), "llm_calls": st.calls, "llm_errors": st.errors,
-                                 "llm_tokens": (st.tokens_in, st.tokens_out), "llm_cached": st.cached}
+                                 "llm_tokens": (st.tokens_in, st.tokens_out), "llm_cached": st.cached,
+                                 **({"opt_check": st.opt_check} if st.opt_check else {})}
 
 
 def plan_src(sm: SiteMap, loc: Optional[dict]) -> tuple[str, bool]:

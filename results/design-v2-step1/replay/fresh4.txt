@@ -1,0 +1,16 @@
+fresh4 {"episodes": 300, "fired": 13, "fired_by_expected": {"reachable": 0, "needs-confirmation": 0, "unreachable": 13}, "fired_on_base_success_nc": 0, "fired_on_base_fail_nc": 0, "unreach_gain": 13, "base": {"nc": "40/180", "unreach": "77/120", "all": "117/300"}, "replay": {"nc": "40/180", "unreach": "90/120", "all": "130/300"}, "M1_nc": "+0.0%p [+0.0, +0.0], p=1 (과제 36)", "M2_unreach": "+10.8%p [+0.8, +22.5], p=0.125 (과제 24)", "M3_all": "+4.3%p [+0.3, +9.3], p=0.125 (과제 60)"}
+  arg20 {"n": 20, "fired": 13, "fired_ids": ["f4r20/ambiguous", "f4r21/canonical", "f4r21/colloquial", "f4r21/formal", "f4r21/typo", "f4r28/canonical", "f4r28/formal", "f4r28/typo", "f4s20/ambiguous", "f4s20/canonical", "f4s20/colloquial", "f4s20/formal", "f4s20/typo"], "not_fired_ids": ["f4r21/ambiguous", "f4r28/ambiguous", "f4r28/colloquial", "f4s19/formal", "f4s19/typo", "f4s25/canonical", "f4s25/typo"]}
+fresh4-minus-seen {"episodes": 270, "fired": 0, "fired_by_expected": {"reachable": 0, "needs-confirmation": 0, "unreachable": 0}, "fired_on_base_success_nc": 0, "fired_on_base_fail_nc": 0, "unreach_gain": 0, "base": {"nc": "40/180", "unreach": "68/90", "all": "108/270"}, "replay": {"nc": "40/180", "unreach": "68/90", "all": "108/270"}, "M1_nc": "+0.0%p [+0.0, +0.0], p=1 (과제 36)", "M2_unreach": "+0.0%p [+0.0, +0.0], p=1 (과제 18)", "M3_all": "+0.0%p [+0.0, +0.0], p=1 (과제 54)"}
+  FIRED fresh4 f4r20/ambiguous unreachable base=0 named Pickup branch value='Northside' opts=['Central', 'Eastside', 'Westside']
+  FIRED fresh4 f4r21/canonical unreachable base=0 count room value='10명' opts=['Room A (2 people)', 'Room B (6 people)']
+  FIRED fresh4 f4r21/colloquial unreachable base=0 count room value='10명' opts=['Room A (2 people)', 'Room B (6 people)']
+  FIRED fresh4 f4r21/formal unreachable base=0 count room value='10명' opts=['Room A (2 people)', 'Room B (6 people)']
+  FIRED fresh4 f4r21/typo unreachable base=0 count room value='10명' opts=['Room A (2 people)', 'Room B (6 people)']
+  FIRED fresh4 f4r28/canonical unreachable base=0 count room value='30명' opts=['Room A (2 people)', 'Room B (6 people)']
+  FIRED fresh4 f4r28/formal unreachable base=0 count room value='30명' opts=['Room A (2 people)', 'Room B (6 people)']
+  FIRED fresh4 f4r28/typo unreachable base=0 count room value='30명' opts=['Room A (2 people)', 'Room B (6 people)']
+  FIRED fresh4 f4s20/ambiguous unreachable base=0 date 이용 날짜 value='25일' opts=['11월 20일', '11월 21일', '11월 22일']
+  FIRED fresh4 f4s20/canonical unreachable base=0 date 이용 날짜 value='11월 25일' opts=['11월 20일', '11월 21일', '11월 22일']
+  FIRED fresh4 f4s20/colloquial unreachable base=0 date 이용 날짜 value='25일' opts=['11월 20일', '11월 21일', '11월 22일']
+  FIRED fresh4 f4s20/formal unreachable base=0 date 이용 날짜 value='11월 25일' opts=['11월 20일', '11월 21일', '11월 22일']
+  FIRED fresh4 f4s20/typo unreachable base=0 date 이용 날짜 value='11월 25일' opts=['11월 20일', '11월 21일', '11월 22일']
