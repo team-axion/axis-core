@@ -22,6 +22,7 @@ maps/<site>/<version_id>/
   labels/<label_set>.meta.json+.jsonl   라벨 세트 (모델/프롬프트 출처는 세트 단위)        ─┐ 추가만 가능
   emb/<label_set>__<model>.npy+.ids.json+.meta.json   임베딩 (그래프 JSON과 분리)        │
   facts/<facts_set>.meta.json+.jsonl   (labeler-v1, 선택) 화면 HTML에서 뽑은 사실(라벨러 입력) │
+  items/<items_set>.meta.json+.jsonl   (builder-templates, 선택) 컬렉션 항목(링크 이름 + 묶기 경로) │
   validation/<run_id>.json         replay 게이트 결과                                   ─┘
 axis.db (SQLite, 서버)              sessions + step_events  ← 런타임 통계는 전부 여기. 지도 파일에 안 씀
 ```
@@ -202,6 +203,7 @@ GuideSession 1 ── * StepEvent   (SQLite. version_id, state_id, action_id를 
 | Label.action_id | ? | M(있으면) | 문장이 특정 행동을 뜻하면. 목표 = 행동 | 라벨러 | 목표 선택 |
 | Label.kind | `capability / action_hint / negative` | M | 상태 기능 문장 / 단계 안내 문구 / (labeler-v1) 이 화면이 다루지 않는 요청(거절 신호 전용, 검색 문서 아님) | 라벨러 | 검색 / 위젯 / rerank |
 | Label.view | `summary / request / action / en`? | L | (labeler-v1) 다필드 검색 칸. label_id에 안 들어감 | 무거운 라벨러 | 다필드 BM25 |
+| ItemsMeta / CollectionItem / ItemBind | items_set, rule, max_per_action / item_id(`i_`+sha1(state_id, 이름, url)[:10]), state_id, text(2-120자), url, routes[[{action_id, value?}]] (대안 ≤ 3) | L | (builder-templates, `--harvest-items`) 빌더가 이미 찍은 관측에서 모은 컬렉션 항목: 같은 영역의 같은 href 템플릿 링크 3개 이상(묶음 규칙) 멤버 + 템플릿 상태로 가는 이름 있는 링크. routes = 그 항목 화면으로 가는 행동들(묶음 슬롯이면 value = 고를 항목의 보이는 이름, 쪽 번호 같은 앞 단계 포함). 글자 2개 미만 이름(쪽 번호, 접수번호)은 항목으로 안 둠, 이메일/전화 꼴은 버림. 그래프 해시 밖, 검증기는 없는 상태/행동을 가리키면 `W_ITEM_DANGLING` | 빌더 | 서버 목표 문서(source=item), plan 묶기(slot_hint), 확인 창 항목 이름 |
 | FactsMeta / PageFacts | facts_set, extractor, source / state_id, url, headings, breadcrumb, text(≤800), form_labels | L | (labeler-v1) 화면 HTML에서 결정적으로 뽑은 사실, 숫자/날짜/이메일/전화 지움. 그래프 해시 밖 | `axis.label.facts` | 라벨러 |
 | Label.lang | `ko / en` | M | ko 필수, en 선택 | 라벨러 | 검색 |
 | Label.text | str 2-80자 | M | | 라벨러 | 검색, 위젯 |
@@ -303,7 +305,7 @@ ID에 site와 version을 넣지 않는다. 같은 사이트의 다른 버전에�
 ## 5. 버전 규칙
 
 1. `states.jsonl`, `actions.jsonl`, `manifest.json`은 쓰고 나면 수정하지 않는다. 고치고 싶으면 새 버전을 만든다(`parent_id` = 원본).
-2. `labels/`, `emb/`, `facts/`, `validation/`은 **새 파일 추가만** 한다. 기존 라벨 세트를 고치려면 새 label_set 이름으로 쓴다. 그래야 "같은 그래프, 다른 라벨러" 비교가 같은 버전 안에서 된다.
+2. `labels/`, `emb/`, `facts/`, `items/`, `validation/`은 **새 파일 추가만** 한다. 기존 라벨 세트를 고치려면 새 label_set 이름으로 쓴다. 그래야 "같은 그래프, 다른 라벨러" 비교가 같은 버전 안에서 된다.
 3. 활성화는 `maps/<site>/ACTIVE` 한 줄만 바꾼다. (L: `activations.jsonl`에 `{ts, version_id, by, reason}` 추가 기록)
 4. 평가 run과 GuideSession은 version_id와 label_set을 항상 기록한다.
 5. 노이즈 파생: `builder.method = noise-injected`, `builder.config = {transform, rate, dropped|merged, ...}`, `seed`, `parent_id`. 엣지 삭제는 `derive_edge_delete()`로 구현돼 있다(삭제된 행동을 가리키는 requires/label도 같이 정리). 상태 병합(state merge)은 같은 방식으로 추가하되, 병합된 상태의 라벨은 살아남는 상태로 옮긴다.
