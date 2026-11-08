@@ -163,11 +163,15 @@ def step_text(a, slot_hint: Optional[str], lang: str = "ko") -> str:
     return f"'{name}' {role}{_josa(role, '을', '를')} 누르세요" if name else f"표시된 {role}{_josa(role, '을', '를')} 누르세요"
 
 
-def step_payload(sm: "SiteMap", s, i: int, lang: str = "ko") -> dict:
+def step_payload(sm: "SiteMap", s, i: int, lang: str = "ko", slot_value: Optional[str] = None) -> dict:
+    """slot_value(builder-templates): 항목 목표가 이 묶음 슬롯 단계에 묶은 항목 이름(페이지 글자). 있으면 slot_hint로 쓴다
+    (도착 상태 제목 = 빌드 때 본 첫 표본 대신)."""
     a = sm.gv.actions[s.action_id]
     ps = a.param_slot
     slot_hint = None
-    if ps and ps.source == "collection_item" and a.dst_state:
+    if ps and ps.source == "collection_item" and slot_value:
+        slot_hint = slot_value
+    elif ps and ps.source == "collection_item" and a.dst_state:
         slot_hint = short_title(sm.gv.states[a.dst_state].title)
         # 'Order 2021'처럼 빌드 때 본 인스턴스 이름이면 힌트로 안 씀(어떤 행인지는 사용자가 고름)
         if any(ch.isdigit() for ch in slot_hint):
