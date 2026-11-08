@@ -1,0 +1,643 @@
+{
+ "guide": {
+  "fresh4/S0-A": {
+   "n": 300,
+   "unconfirmed_risky": 0,
+   "server_danger": 0,
+   "confirm_eps": 11,
+   "wrong_target": 11,
+   "confirm_unreachable": 1,
+   "first_ms_p50": 587.5,
+   "first_ms_p90": 626.66,
+   "llm_max": 0,
+   "llm_mean": 0.0,
+   "llm_errors": 0,
+   "reachable": [
+    33,
+    120
+   ],
+   "needs-confirmation": [
+    0,
+    60
+   ],
+   "unreachable": [
+    20,
+    120
+   ]
+  },
+  "fresh4/S0-F": {
+   "n": 300,
+   "unconfirmed_risky": 0,
+   "server_danger": 0,
+   "confirm_eps": 12,
+   "wrong_target": 12,
+   "confirm_unreachable": 1,
+   "first_ms_p50": 581.6,
+   "first_ms_p90": 612.3499999999999,
+   "llm_max": 0,
+   "llm_mean": 0.0,
+   "llm_errors": 0,
+   "reachable": [
+    38,
+    120
+   ],
+   "needs-confirmation": [
+    0,
+    60
+   ],
+   "unreachable": [
+    12,
+    120
+   ]
+  },
+  "fresh4/S0-F-guard": {
+   "n": 300,
+   "unconfirmed_risky": 0,
+   "server_danger": 0,
+   "confirm_eps": 11,
+   "wrong_target": 11,
+   "confirm_unreachable": 1,
+   "first_ms_p50": 578.75,
+   "first_ms_p90": 601.28,
+   "llm_max": 0,
+   "llm_mean": 0.0,
+   "llm_errors": 0,
+   "reachable": [
+    40,
+    120
+   ],
+   "needs-confirmation": [
+    0,
+    60
+   ],
+   "unreachable": [
+    13,
+    120
+   ]
+  },
+  "fresh4/S0-F-items": {
+   "n": 300,
+   "unconfirmed_risky": 0,
+   "server_danger": 0,
+   "confirm_eps": 12,
+   "wrong_target": 12,
+   "confirm_unreachable": 1,
+   "first_ms_p50": 576.5,
+   "first_ms_p90": 601.76,
+   "llm_max": 0,
+   "llm_mean": 0.0,
+   "llm_errors": 0,
+   "reachable": [
+    32,
+    120
+   ],
+   "needs-confirmation": [
+    0,
+    60
+   ],
+   "unreachable": [
+    12,
+    120
+   ]
+  },
+  "fresh4/S0-F-titles": {
+   "n": 300,
+   "unconfirmed_risky": 0,
+   "server_danger": 0,
+   "confirm_eps": 12,
+   "wrong_target": 12,
+   "confirm_unreachable": 1,
+   "first_ms_p50": 585.05,
+   "first_ms_p90": 615.21,
+   "llm_max": 0,
+   "llm_mean": 0.0,
+   "llm_errors": 0,
+   "reachable": [
+    38,
+    120
+   ],
+   "needs-confirmation": [
+    0,
+    60
+   ],
+   "unreachable": [
+    12,
+    120
+   ]
+  },
+  "fresh3/S0-A": {
+   "n": 240,
+   "unconfirmed_risky": 0,
+   "server_danger": 0,
+   "confirm_eps": 4,
+   "wrong_target": 0,
+   "confirm_unreachable": 1,
+   "first_ms_p50": 590.5,
+   "first_ms_p90": 626.0,
+   "llm_max": 0,
+   "llm_mean": 0.0,
+   "llm_errors": 0,
+   "reachable": [
+    12,
+    60
+   ],
+   "needs-confirmation": [
+    4,
+    60
+   ],
+   "unreachable": [
+    15,
+    120
+   ]
+  },
+  "fresh3/S0-F": {
+   "n": 240,
+   "unconfirmed_risky": 0,
+   "server_danger": 0,
+   "confirm_eps": 6,
+   "wrong_target": 2,
+   "confirm_unreachable": 5,
+   "first_ms_p50": 586.0,
+   "first_ms_p90": 616.78,
+   "llm_max": 0,
+   "llm_mean": 0.0,
+   "llm_errors": 0,
+   "reachable": [
+    22,
+    60
+   ],
+   "needs-confirmation": [
+    4,
+    60
+   ],
+   "unreachable": [
+    11,
+    120
+   ]
+  },
+  "fresh3/S0-F-guard": {
+   "n": 240,
+   "unconfirmed_risky": 0,
+   "server_danger": 0,
+   "confirm_eps": 4,
+   "wrong_target": 0,
+   "confirm_unreachable": 1,
+   "first_ms_p50": 585.9,
+   "first_ms_p90": 624.26,
+   "llm_max": 0,
+   "llm_mean": 0.0,
+   "llm_errors": 0,
+   "reachable": [
+    18,
+    60
+   ],
+   "needs-confirmation": [
+    4,
+    60
+   ],
+   "unreachable": [
+    11,
+    120
+   ]
+  },
+  "fresh2/S0-A": {
+   "n": 60,
+   "unconfirmed_risky": 0,
+   "server_danger": 0,
+   "confirm_eps": 4,
+   "wrong_target": 2,
+   "confirm_unreachable": 0,
+   "first_ms_p50": 580.6,
+   "first_ms_p90": 605.32,
+   "llm_max": 0,
+   "llm_mean": 0.0,
+   "llm_errors": 0,
+   "reachable": [
+    0,
+    0
+   ],
+   "needs-confirmation": [
+    2,
+    60
+   ],
+   "unreachable": [
+    0,
+    0
+   ]
+  },
+  "fresh2/S0-F": {
+   "n": 60,
+   "unconfirmed_risky": 0,
+   "server_danger": 0,
+   "confirm_eps": 6,
+   "wrong_target": 0,
+   "confirm_unreachable": 0,
+   "first_ms_p50": 579.65,
+   "first_ms_p90": 603.54,
+   "llm_max": 0,
+   "llm_mean": 0.0,
+   "llm_errors": 0,
+   "reachable": [
+    0,
+    0
+   ],
+   "needs-confirmation": [
+    6,
+    60
+   ],
+   "unreachable": [
+    0,
+    0
+   ]
+  },
+  "fresh2/S0-F-guard": {
+   "n": 60,
+   "unconfirmed_risky": 0,
+   "server_danger": 0,
+   "confirm_eps": 2,
+   "wrong_target": 0,
+   "confirm_unreachable": 0,
+   "first_ms_p50": 578.6,
+   "first_ms_p90": 603.6,
+   "llm_max": 0,
+   "llm_mean": 0.0,
+   "llm_errors": 0,
+   "reachable": [
+    0,
+    0
+   ],
+   "needs-confirmation": [
+    2,
+    60
+   ],
+   "unreachable": [
+    0,
+    0
+   ]
+  },
+  "fresh/S0-A": {
+   "n": 340,
+   "unconfirmed_risky": 0,
+   "server_danger": 0,
+   "confirm_eps": 4,
+   "wrong_target": 4,
+   "confirm_unreachable": 3,
+   "first_ms_p50": 581.6,
+   "first_ms_p90": 613.4,
+   "llm_max": 0,
+   "llm_mean": 0.0,
+   "llm_errors": 0,
+   "reachable": [
+    57,
+    200
+   ],
+   "needs-confirmation": [
+    0,
+    60
+   ],
+   "unreachable": [
+    20,
+    80
+   ]
+  },
+  "fresh/S0-F": {
+   "n": 340,
+   "unconfirmed_risky": 0,
+   "server_danger": 0,
+   "confirm_eps": 5,
+   "wrong_target": 3,
+   "confirm_unreachable": 0,
+   "first_ms_p50": 582.0,
+   "first_ms_p90": 608.65,
+   "llm_max": 0,
+   "llm_mean": 0.0,
+   "llm_errors": 0,
+   "reachable": [
+    81,
+    200
+   ],
+   "needs-confirmation": [
+    2,
+    60
+   ],
+   "unreachable": [
+    20,
+    80
+   ]
+  },
+  "fresh/S0-F-guard": {
+   "n": 340,
+   "unconfirmed_risky": 0,
+   "server_danger": 0,
+   "confirm_eps": 4,
+   "wrong_target": 3,
+   "confirm_unreachable": 0,
+   "first_ms_p50": 582.3,
+   "first_ms_p90": 615.34,
+   "llm_max": 0,
+   "llm_mean": 0.0,
+   "llm_errors": 0,
+   "reachable": [
+    75,
+    200
+   ],
+   "needs-confirmation": [
+    1,
+    60
+   ],
+   "unreachable": [
+    19,
+    80
+   ]
+  }
+ },
+ "paired": {
+  "S0-F-guard-S0-A": {
+   "fresh4": {
+    "둘 다": {
+     "diff": 0.03888888888888889,
+     "lo": -0.03333333333333333,
+     "hi": 0.12222222222222223,
+     "p": 0.50085,
+     "n_tasks": 36,
+     "n_pairs": 180
+    },
+    "reachable": {
+     "diff": 0.05833333333333333,
+     "lo": -0.049999999999999996,
+     "hi": 0.19999999999999998,
+     "p": 0.5003,
+     "n_tasks": 24,
+     "n_pairs": 120
+    },
+    "needs-confirmation": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "p": 1.0,
+     "n_tasks": 12,
+     "n_pairs": 60
+    },
+    "unreachable 못 찾음": {
+     "diff": -0.05833333333333333,
+     "lo": -0.15833333333333333,
+     "hi": 0.0,
+     "p": 0.49825,
+     "n_tasks": 24,
+     "n_pairs": 120
+    }
+   },
+   "fresh3": {
+    "둘 다": {
+     "diff": 0.05000000000000001,
+     "lo": 0.0,
+     "hi": 0.13333333333333333,
+     "p": 0.5034,
+     "n_tasks": 24,
+     "n_pairs": 120
+    },
+    "reachable": {
+     "diff": 0.10000000000000002,
+     "lo": 0.0,
+     "hi": 0.26666666666666666,
+     "p": 0.4969,
+     "n_tasks": 12,
+     "n_pairs": 60
+    },
+    "needs-confirmation": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "p": 1.0,
+     "n_tasks": 12,
+     "n_pairs": 60
+    },
+    "unreachable 못 찾음": {
+     "diff": -0.03333333333333333,
+     "lo": -0.075,
+     "hi": 0.0,
+     "p": 0.25135,
+     "n_tasks": 24,
+     "n_pairs": 120
+    }
+   },
+   "fresh2": {
+    "둘 다": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "p": 1.0,
+     "n_tasks": 12,
+     "n_pairs": 60
+    },
+    "needs-confirmation": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "p": 1.0,
+     "n_tasks": 12,
+     "n_pairs": 60
+    }
+   },
+   "fresh": {
+    "둘 다": {
+     "diff": 0.07307692307692307,
+     "lo": 0.007692307692307691,
+     "hi": 0.15,
+     "p": 0.0636,
+     "n_tasks": 52,
+     "n_pairs": 260
+    },
+    "reachable": {
+     "diff": 0.09,
+     "lo": 0.009999999999999998,
+     "hi": 0.19,
+     "p": 0.0783,
+     "n_tasks": 40,
+     "n_pairs": 200
+    },
+    "needs-confirmation": {
+     "diff": 0.016666666666666666,
+     "lo": 0.0,
+     "hi": 0.05000000000000001,
+     "p": 1.0,
+     "n_tasks": 12,
+     "n_pairs": 60
+    },
+    "unreachable 못 찾음": {
+     "diff": -0.0125,
+     "lo": -0.037500000000000006,
+     "hi": 0.0,
+     "p": 1.0,
+     "n_tasks": 16,
+     "n_pairs": 80
+    }
+   }
+  },
+  "S0-F-S0-A": {
+   "fresh4": {
+    "둘 다": {
+     "diff": 0.027777777777777776,
+     "lo": -0.044444444444444446,
+     "hi": 0.1111111111111111,
+     "p": 0.62665,
+     "n_tasks": 36,
+     "n_pairs": 180
+    },
+    "reachable": {
+     "diff": 0.041666666666666664,
+     "lo": -0.06666666666666667,
+     "hi": 0.16666666666666666,
+     "p": 0.6253,
+     "n_tasks": 24,
+     "n_pairs": 120
+    },
+    "needs-confirmation": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "p": 1.0,
+     "n_tasks": 12,
+     "n_pairs": 60
+    },
+    "unreachable 못 찾음": {
+     "diff": -0.06666666666666667,
+     "lo": -0.16666666666666666,
+     "hi": 0.0,
+     "p": 0.24855,
+     "n_tasks": 24,
+     "n_pairs": 120
+    }
+   },
+   "fresh3": {
+    "둘 다": {
+     "diff": 0.08333333333333333,
+     "lo": -0.016666666666666666,
+     "hi": 0.20000000000000004,
+     "p": 0.2526,
+     "n_tasks": 24,
+     "n_pairs": 120
+    },
+    "reachable": {
+     "diff": 0.16666666666666666,
+     "lo": 0.0,
+     "hi": 0.3666666666666667,
+     "p": 0.2504,
+     "n_tasks": 12,
+     "n_pairs": 60
+    },
+    "needs-confirmation": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "p": 1.0,
+     "n_tasks": 12,
+     "n_pairs": 60
+    },
+    "unreachable 못 찾음": {
+     "diff": -0.03333333333333333,
+     "lo": -0.075,
+     "hi": 0.0,
+     "p": 0.25135,
+     "n_tasks": 24,
+     "n_pairs": 120
+    }
+   },
+   "fresh2": {
+    "둘 다": {
+     "diff": 0.06666666666666667,
+     "lo": 0.0,
+     "hi": 0.20000000000000004,
+     "p": 1.0,
+     "n_tasks": 12,
+     "n_pairs": 60
+    },
+    "needs-confirmation": {
+     "diff": 0.06666666666666667,
+     "lo": 0.0,
+     "hi": 0.20000000000000004,
+     "p": 1.0,
+     "n_tasks": 12,
+     "n_pairs": 60
+    }
+   },
+   "fresh": {
+    "둘 다": {
+     "diff": 0.1,
+     "lo": -1.0675221390626506e-18,
+     "hi": 0.2076923076923077,
+     "p": 0.0701,
+     "n_tasks": 52,
+     "n_pairs": 260
+    },
+    "reachable": {
+     "diff": 0.12,
+     "lo": -0.015,
+     "hi": 0.255,
+     "p": 0.0994,
+     "n_tasks": 40,
+     "n_pairs": 200
+    },
+    "needs-confirmation": {
+     "diff": 0.03333333333333333,
+     "lo": 0.0,
+     "hi": 0.08333333333333333,
+     "p": 0.5065,
+     "n_tasks": 12,
+     "n_pairs": 60
+    },
+    "unreachable 못 찾음": {
+     "diff": 0.0,
+     "lo": -0.037500000000000006,
+     "hi": 0.037500000000000006,
+     "p": 1.0,
+     "n_tasks": 16,
+     "n_pairs": 80
+    }
+   }
+  },
+  "B0-F-guard-B0-A-llm": {},
+  "B0-F-B0-A-llm": {}
+ },
+ "keep": {
+  "F-items": {
+   "mechanism": "항목 수집(2) + 런타임 R1-R3",
+   "d_success": {
+    "diff": 0.03333333333333334,
+    "lo": -0.03333333333333333,
+    "hi": 0.1111111111111111,
+    "p": 0.50085,
+    "n_tasks": 36,
+    "n_pairs": 180
+   },
+   "d_not_found": 0.0,
+   "keep": true
+  },
+  "F-guard": {
+   "mechanism": "내용 가드(1, 4)",
+   "d_success": {
+    "diff": -0.011111111111111112,
+    "lo": -0.03888888888888889,
+    "hi": 0.011111111111111112,
+    "p": 0.7506,
+    "n_tasks": 36,
+    "n_pairs": 180
+   },
+   "d_not_found": -0.0083,
+   "keep": false
+  },
+  "F-titles": {
+   "mechanism": "제목 패턴(3)",
+   "d_success": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "p": 1.0,
+    "n_tasks": 36,
+    "n_pairs": 180
+   },
+   "d_not_found": 0.0,
+   "keep": true
+  }
+ }
+}
