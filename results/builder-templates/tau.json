@@ -1,0 +1,214 @@
+{
+ "tau": 0.505,
+ "balanced_accuracy": 0.7778,
+ "dev_sites": [
+  "shop-site"
+ ],
+ "n_pairs": 16,
+ "n_same": 7,
+ "candidates": [
+  [
+   0.0,
+   0.5
+  ],
+  [
+   0.303,
+   0.6111
+  ],
+  [
+   0.3939,
+   0.6667
+  ],
+  [
+   0.505,
+   0.7778
+  ],
+  [
+   0.596,
+   0.7619
+  ],
+  [
+   0.6754,
+   0.6905
+  ],
+  [
+   0.7322,
+   0.4762
+  ],
+  [
+   0.7639,
+   0.5873
+  ],
+  [
+   0.8889,
+   0.4444
+  ],
+  [
+   1.0001,
+   0.5
+  ]
+ ],
+ "pairs": [
+  {
+   "site": "shop-site",
+   "template": "/collections/frontpage/products/*",
+   "a": "/collections/frontpage/products/grey-jacket",
+   "b": "/collections/frontpage/products/noir-jacket",
+   "gold_a": "product",
+   "gold_b": "product",
+   "same": true,
+   "jaccard": 0.5556
+  },
+  {
+   "site": "shop-site",
+   "template": "/collections/frontpage/products/*",
+   "a": "/collections/frontpage/products/grey-jacket",
+   "b": "/collections/frontpage/products/striped-top",
+   "gold_a": "product",
+   "gold_b": "product",
+   "same": true,
+   "jaccard": 0.7143
+  },
+  {
+   "site": "shop-site",
+   "template": "/collections/frontpage/products/*",
+   "a": "/collections/frontpage/products/noir-jacket",
+   "b": "/collections/frontpage/products/striped-top",
+   "gold_a": "product",
+   "gold_b": "product",
+   "same": true,
+   "jaccard": 0.7143
+  },
+  {
+   "site": "shop-site",
+   "template": "/pages/*",
+   "a": "/pages/about-us",
+   "b": "/pages/terms",
+   "gold_a": "about",
+   "gold_b": "terms",
+   "same": false,
+   "jaccard": 0.75
+  },
+  {
+   "site": "shop-site",
+   "template": "/pages/*",
+   "a": "/pages/about-us",
+   "b": "/pages/shipping",
+   "gold_a": "about",
+   "gold_b": "shipping",
+   "same": false,
+   "jaccard": 1.0
+  },
+  {
+   "site": "shop-site",
+   "template": "/pages/*",
+   "a": "/pages/terms",
+   "b": "/pages/shipping",
+   "gold_a": "terms",
+   "gold_b": "shipping",
+   "same": false,
+   "jaccard": 0.75
+  },
+  {
+   "site": "shop-site",
+   "template": "/collections/all/products/*",
+   "a": "/collections/all/products/grey-jacket",
+   "b": "/collections/all/products/noir-jacket",
+   "gold_a": "product",
+   "gold_b": "product",
+   "same": true,
+   "jaccard": 0.6364
+  },
+  {
+   "site": "shop-site",
+   "template": "/collections/all/products/*",
+   "a": "/collections/all/products/grey-jacket",
+   "b": "/collections/all/products/striped-top",
+   "gold_a": "product",
+   "gold_b": "product",
+   "same": true,
+   "jaccard": 0.7778
+  },
+  {
+   "site": "shop-site",
+   "template": "/collections/all/products/*",
+   "a": "/collections/all/products/grey-jacket",
+   "b": "/collections/all/products/white-sandals",
+   "gold_a": "product",
+   "gold_b": "product_soldout",
+   "same": false,
+   "jaccard": 0.4545
+  },
+  {
+   "site": "shop-site",
+   "template": "/collections/all/products/*",
+   "a": "/collections/all/products/grey-jacket",
+   "b": "/collections/all/products/brown-shades",
+   "gold_a": "product",
+   "gold_b": "product_soldout",
+   "same": false,
+   "jaccard": 0.2727
+  },
+  {
+   "site": "shop-site",
+   "template": "/collections/all/products/*",
+   "a": "/collections/all/products/noir-jacket",
+   "b": "/collections/all/products/striped-top",
+   "gold_a": "product",
+   "gold_b": "product",
+   "same": true,
+   "jaccard": 0.7778
+  },
+  {
+   "site": "shop-site",
+   "template": "/collections/all/products/*",
+   "a": "/collections/all/products/noir-jacket",
+   "b": "/collections/all/products/white-sandals",
+   "gold_a": "product",
+   "gold_b": "product_soldout",
+   "same": false,
+   "jaccard": 0.4545
+  },
+  {
+   "site": "shop-site",
+   "template": "/collections/all/products/*",
+   "a": "/collections/all/products/noir-jacket",
+   "b": "/collections/all/products/brown-shades",
+   "gold_a": "product",
+   "gold_b": "product_soldout",
+   "same": false,
+   "jaccard": 0.2727
+  },
+  {
+   "site": "shop-site",
+   "template": "/collections/all/products/*",
+   "a": "/collections/all/products/striped-top",
+   "b": "/collections/all/products/white-sandals",
+   "gold_a": "product",
+   "gold_b": "product_soldout",
+   "same": false,
+   "jaccard": 0.5556
+  },
+  {
+   "site": "shop-site",
+   "template": "/collections/all/products/*",
+   "a": "/collections/all/products/striped-top",
+   "b": "/collections/all/products/brown-shades",
+   "gold_a": "product",
+   "gold_b": "product_soldout",
+   "same": false,
+   "jaccard": 0.3333
+  },
+  {
+   "site": "shop-site",
+   "template": "/collections/all/products/*",
+   "a": "/collections/all/products/white-sandals",
+   "b": "/collections/all/products/brown-shades",
+   "gold_a": "product_soldout",
+   "gold_b": "product_soldout",
+   "same": true,
+   "jaccard": 0.7143
+  }
+ ],
+ "rule": "docs/decisions-log.md builder-templates 사전 등록 1"
+}

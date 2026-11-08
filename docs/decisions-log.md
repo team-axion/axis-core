@@ -690,3 +690,9 @@
 메커니즘 X는 (F − (F−X)) reachable+needs-confirmation 성공 차이 점추정 ≥ 0 이고, unreachable '못 찾음'이 F−X보다 5%p 넘게 떨어지지 않고, 확인 없는 위험 클릭 0이면 남긴다. 아니면 최종 설정에서 뺀다(5, 6은 안전/보고라 늘 남김). 헤드라인 = A 대 최종 설정.
 
 **예측(적어 둠)**: guard는 saesol의 `/minwon/*`, `/about/*`, `/life/*`를 가르고(구조가 다름), `/policy/*`, `/minwon/apply/*` 일부는 합칠 수 있다(구조가 비슷). 문서 로드는 사이트당 +10~40. 88과제 중 absent·merged가 크게 줄고 item이 생긴다. fresh4 S0 reachable 성공 오름(+10%p 이상), unreachable '못 찾음'은 문서가 늘어 조금 내려갈 수 있다(−5%p 안).
+
+### 사전 등록 뒤 1: τ = 0.505 (DEV shop-site만, riverside/saesol 빌드 전에 적음)
+
+`python -m eval.bt_runs calibrate` → `results/builder-templates/tau.json`. shop을 split으로 빌드(문서 57)해 낱말 칸 인스턴스 쌍 16개(같은 정답 상태 7):
+상품끼리(같음) J 0.56-0.78, 품절 상품 대 보통 상품(정답이 다름) 0.27-0.56, `/pages/about-us|terms|shipping`(정답이 다름) 0.75-1.0.
+balanced accuracy 최고 0.778 구간의 가운데 = **τ 0.505**. 정적 형제(`/pages/*`)는 본문 구조가 같아서(J 1.0) 이 가드로는 원리상 못 가른다(map-completeness §9.4 예상 한계 그대로) — 그런 화면은 항목 수집(2)이 이름으로 찾게 하는 몫이다.
