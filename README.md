@@ -21,9 +21,13 @@
 
 ## 준비
 ```
-python3 -m venv .venv && source .venv/bin/activate
+python3.12 -m venv .venv && source .venv/bin/activate   # Python 3.12(도커 이미지와 같음). 3.14 이상은 fastembed의 onnxruntime 휠이 없어 pip이 멈춘다
 pip install -r requirements.txt && playwright install chromium
+export PY=$PWD/.venv/bin/python                          # eval/*.sh, tools/*.sh는 PY가 없으면 소유자 맥의 venv 경로를 쓴다
 ```
+- LLM이 필요한 것(S1, LLM 라벨, rerank/global 실험, `test_label_llm` 1개, `test_eval_smoke` S1)은 학교 vLLM 서버(OpenAI 호환, 기본 `http://localhost:18001/v1`, 모델 qwen35-9b, 주소는 `AXIS_LLM_URL`)가 닿아야 한다. 터널은 팀 담당자에게 받는다. 없으면 그 테스트는 SKIP, 실험 스크립트는 exit 3.
+- 아래 명령 몇 개는 추적 파일을 다시 쓴다: observer 테스트(`observer/ext/observer.js`), `tools/viz_map.py all`(`docs/figures/`), `tools/demo_walk.py` 기본 출력(`results/demo-hardening/walk/`), `axis.pipeline run`(`maps/`), 실험 스크립트(`results/`). 확인만 했으면 `git status`를 보고 `git checkout -- <경로>`로 되돌린다.
+- 새 클론에서 README만 따라 돌린 기록과 체크리스트는 `docs/handoff-repro.md`, 배포 체크리스트는 `docs/handoff-deploy.md`, 팀원 과제 양식은 `docs/handoff-task-form.md`.
 
 ## 확인 명령
 ```
@@ -36,10 +40,10 @@ python -m axis.build.replay <버전 디렉터리> --site-url <URL> --sample 30  
 python -m axis.serve --maps maps eval/maps/hanbit-living                     # 데모 서버 :8765 (docs/demo.md, --maps 없으면 maps/만)
 python -m tests.fixtures.mini_admin --port 8000 --widget http://127.0.0.1:8765/widget.js --skin   # 위젯 태그가 들어간 데모 사이트(--skin = 데모 겉모습, CSS만)
 python -m tests.fixtures.widget_v2_site --port 8001 --widget http://127.0.0.1:8765/widget.js --skin   # 한빛 리빙(호버 메뉴, 쿠키 배너)
-python tools/demo_walk.py && python tools/demo_fallback_check.py             # 데모 리허설 14단계 + 물러나기 점검 3개 (docs/demo.md §2.1)
+python tools/demo_walk.py --out /tmp/axis-walk && python tools/demo_fallback_check.py --out /tmp/axis-fallback.json   # 위 세 서버를 띄운 채로: 데모 리허설 14단계 + 물러나기 점검 3개 (docs/demo.md §2.1)
 python -m tests.test_demo_e2e [--govuk]                                      # 데모 e2e 13개 (운영자 모드 + 데모 명령 + 확장 + 선택 gov.uk)
-python -m axis.pipeline run --url <시작 URL> --site <id> [--depth 1 ...]   # 빌드 → 게이트 → ACTIVE 또는 candidate (docs/pipeline.md)
-python -m axis.pipeline status | list --site <id> | rollback --site <id> | drift-report --site <id>
+python -m axis.pipeline run --url <시작 URL> --site <id> [--depth 1 ...]   # 빌드 → 게이트 → ACTIVE(exit 0) 또는 candidate(exit 3) (docs/pipeline.md)
+python -m axis.pipeline status | list --site <id> | rollback --site <id> | drift-report --site <id>   # rollback은 이전 ACTIVE가 있어야 함(새 클론은 없음, exit 2)
 python -m tests.test_pipeline                                                # 파이프라인/drift/verify 9개 (약 3-4분)
 python tools/viz_map.py all && python -m tests.test_viz                     # 지도 그림 27장 → docs/figures, 검증 12개 (docs/viz.md)
 python -m tests.test_security && python -m tests.test_widget_polish        # 보안 13개 + 위젯 다듬기 3개 (docs/security.md)
@@ -49,20 +53,23 @@ python -m axis.label.llm <버전 디렉터리> --label-set ls-llm-v0            
 python -m eval.label.eval_labels && python -m eval.label.eval_search         # 라벨/검색 평가(캐시 있으면 LLM 0회)
 python -m eval.run --systems S0,S1 --split all --final-click --out results/fixtures-full   # 평가(지도 vs 지도 없음, docs/eval.md)
 python -m tests.test_eval_smoke                                             # 평가 스모크 5개 (LLM 꺼져 있으면 S1 SKIP)
-bash eval/rq_runs.sh dev|test|rq2|stale|extra && python -m tests.test_rq       # 지도 변형/노이즈/한국어 판 실험 (docs/eval.md §11-14)
+bash eval/rq_runs.sh dev|test|rq2|stale|extra && python -m tests.test_rq       # 지도 변형/노이즈/한국어 판 실험 (docs/eval.md §11-14). 새 클론은 먼저 labels(dev, test, fixes, fresh가 쓰는 LLM 라벨 지도), extra 앞에 ko-build. rq2, stale은 결과가 있으면 건너뜀(다시: python -m eval.rq2 sweep|stale --force)
 python -m tests.test_review_fixes                                           # 독립 리뷰 1에서 고친 것 회귀 9개, 브라우저 없음 (docs/review-1.md)
 python -m eval.leakcheck && python -m tests.test_leakcheck                      # 깨끗한 과제/질의 문장이 프롬프트·코드 낱말·손 라벨에 그대로 들어갔는지(알려진 누수는 KNOWN), 검사 8개
 python -m tests.test_map_fixes                                              # 지도 쪽(S0) 버그 고친 것 회귀 10개, 약 1분 (docs/eval.md §16)
 bash eval/rq_runs.sh fixes|fresh && python -m eval.fresh_report             # 고친 뒤 옛 TEST 재측정 + fresh held-out (docs/eval.md §16-17)
 python -m eval.realsite build|run|status ... && python -m tests.test_realsite   # 실사이트 평가(예의 장치 + HAR 오프라인 재생, docs/realsite.md)
+bash eval/final_runs.sh                                                      # 헤드라인 final-v1 실행(fresh 68과제, S0/S0+L+R/S0+G/S1 3번/S1+M), LLM 필요, 약 1시간, 결과 있으면 건너뜀 (docs/eval.md §18)
 python tools/make_numbers.py && python tools/render_numbers.py && python -m tests.test_numbers   # 헤드라인 숫자 results/ -> results/numbers.json -> 대본/보고서/README·docs 블록, 검사 10개
 python -m eval.graph_accuracy --map <버전 디렉터리> --gold eval/graphgold/<site>.json && python -m tests.test_graph_accuracy   # 지도 정확도(정답 그래프 대비, docs/graph-accuracy.md)
-bash eval/graph_select_runs.sh safety|fresh3|cands && python -m eval.graph_select_report && python -m tests.test_confirm_slots   # 그래프로 목표 고르기 S0+Gg, 최종 구성 graph-fs 고르기(docs/graph-select.md)
-/Users/neuron.bot/gradproject/AXIS/.venv/bin/python tests/test_graph_stage3.py && bash eval/graph_stage3_runs.sh B0 s3 s8 h0 h2 here anchor && python -m eval.graph_stage3_report   # graph-fs 목록 손잡이 ablation(docs/graph-stage3.md)
-python -m eval.realsite_replay realsite && python -m eval.realsite_replay_report && python -m tests.test_realsite_replay   # graph-fs 실사이트 점검: 저장 지도 위 걷기 + HAR 재생 기록 대조(새 크롤 0, results/realsite-replay/report.md)
+bash eval/graph_select_runs.sh safety|fresh3|cands && python -m eval.graph_select_report && python -m tests.test_confirm_slots   # 그래프로 목표 고르기 S0+Gg, 최종 구성 graph-fs 고르기(docs/graph-select.md). 지도는 먼저 python -m eval.builder_v02 fresh-maps --out eval/scratch/maps/coverage --safe-forms --llm, 결과가 있으면 건너뜀(FORCE=1)
+python tests/test_graph_stage3.py && bash eval/graph_stage3_runs.sh B0 s3 s8 h0 h2 here anchor && python -m eval.graph_stage3_report   # graph-fs 목록 손잡이 ablation(docs/graph-stage3.md). 지도는 graph-select와 같음, 결과가 있으면 건너뜀(FORCE=1)
+python -m eval.realsite_replay realsite --out results/realsite-replay/realsite && python -m eval.realsite_replay_report && python -m tests.test_realsite_replay   # graph-fs 실사이트 점검: 저장 지도 위 걷기 + HAR 재생 기록 대조(새 크롤 0, results/realsite-replay/report.md)
 python -m tests.test_builder_v02 && python -m eval.builder_v02 table results/builder-v02/fixtures.json   # 빌더 v0.2(href 먼저, robots RFC 9309, 관문/경계, 쿠키 배너) 전/후, docs/builder-v02.md
-python -m eval.completeness_runs build|fixtures|realsite|report && python -m tests.test_map_completeness   # 지도 완전성(정답 대비 + 실사이트 추정 + 완전성 카드, docs/map-completeness.md)
+python -m eval.completeness_runs build|fixtures|realsite|report && python -m tests.test_map_completeness   # 지도 완전성(정답 대비 + 실사이트 추정 + 완전성 카드, docs/map-completeness.md). report는 build가 만든 eval/scratch가 있어야 포화 표가 나옴, realsite에 --fetch를 주면 실사이트 요청
 python -m eval.completeness2_runs build|score && python -m tests.test_builder_word_templates   # 빌더 --word-templates merge|verify|split 재측정(docs/map-completeness.md §9)
+python -m tests.test_server_bundle && python -m tests.test_release_config && python scripts/smoke_deploy.py   # 번들 11개 + 배포 검사 7개 + 스모크 23개 (docs/server-bundle.md, docs/handoff-deploy.md)
+python -m tests.test_task_form && python -m eval.task_form check docs/handoff-task-form-examples.jsonl --walk   # 팀원 과제 양식 검사기 3개 + 예시 4개 (docs/handoff-task-form.md)
 ```
 `observer/test_volatile.py`는 난수 피드를 쓰는 불안정 테스트다(5번 로드 + 임계값 0.8이면 우연히 안정 판정되는 요소가 생김). 임계값/로드 횟수는 빌더에서 실사이트로 정한다.
 
