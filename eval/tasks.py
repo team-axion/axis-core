@@ -23,9 +23,10 @@ VARIANTS = ("canonical", "colloquial", "formal", "typo", "ambiguous")
 EXPECTED = ("reachable", "unreachable", "needs-confirmation")
 # 작성자가 지도를 안 보고 정답을 쓴 split: map_goal=null은 '지도에 없음'이 아니라 '안 찾아 봄'(docs/eval.md fresh 절).
 # 이 split만 보이는 정답을 지도에서 찾아 검색 채점 키로 쓴다(run.gold_keys_by_task). 다른 split의 null은 '지도에 없음'(sh12 등) 그대로.
-MAP_BLIND_SPLITS = ("fresh", "fresh2", "fresh3", "widget")
-SPLITS = ("dev", "test", "showcase", "extra", "fresh", "widget", "fresh2", "fresh3")   # widget = 위젯 v2 픽스처(eval/tasks/widget_v2.jsonl, 사이트 기술 재현)   # extra = 한국어 UI 판(eval/ko_tasks.py), 헤드라인과 따로
+MAP_BLIND_SPLITS = ("fresh", "fresh2", "fresh3", "fresh4", "widget")
+SPLITS = ("dev", "test", "showcase", "extra", "fresh", "widget", "fresh2", "fresh3", "fresh4")   # widget = 위젯 v2 픽스처(eval/tasks/widget_v2.jsonl, 사이트 기술 재현)   # extra = 한국어 UI 판(eval/ko_tasks.py), 헤드라인과 따로
 # fresh = 지도 쪽 버그를 고친 뒤 새로 쓴 held-out 과제(eval/tasks/fresh_*.jsonl, 새 픽스처 2개). 결과를 보기 전에 git에 고정
+# fresh4 = builder-templates 깨끗한 헤드라인(eval/tasks/fresh4_*.jsonl): 결과·지도·빌더 변경을 안 본 별도 에이전트가 픽스처 코드로 씀, 실행 전 고정
 # fresh2 = 빌더 safe-forms 뒤 깨끗한 확인용 needs-confirmation 과제(eval/tasks/fresh2_*.jsonl, docs/builder-coverage.md). 결과 전에 고정
 
 
