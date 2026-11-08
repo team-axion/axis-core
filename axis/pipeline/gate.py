@@ -8,6 +8,7 @@
   risky          ACTIVE의 위험(yes) 행동이 하나도 사라지거나 yes가 아닌 것으로 바뀌지 않음 (block_risky_decrease).
                  개수가 아니라 action_id로 본다(다른 곳에 새 위험 행동이 생겨 개수가 같아도 막음)
   replay         상위 N개 경로를 실제 사이트에서 다시 따라가 봄 (min_pass_rate 이상)
+  appeared       (정보, 늘 ok) 새 상태를 '갈라진 템플릿'과 '그 밖의 새 상태'로 나눠 보고(builder-templates). 위 문턱은 안 바뀜
 
 replay "상위 N개 경로" 고르는 법: 라벨이 가리키는 목표 상태(행동 목표면 dst를 아는 행동은 dst, 아니면 출발 상태)를
 (수동 라벨 수, 라벨 수, 경로 길이) 큰 순으로 N개. 라벨이 없으면 entry에서 갈 수 있는 상태를 경로 길이 큰 순으로.
@@ -50,6 +51,10 @@ def static_checks(gv: M.GraphVersion, rep: M.Report, d: Optional[dict], gcfg: di
     for key, lim in (("removed_states", "max_removed_states_frac"), ("removed_actions", "max_removed_actions_frac"),
                      ("dst_changed", "max_dst_changed_frac")):
         out.append(check(key, fr[key] <= gcfg[lim], f"{fr[key]} (상한 {gcfg[lim]})"))
+    ap = d.get("appeared")
+    if ap is not None:
+        out.append(check("appeared", True, f"갈라진 템플릿 {len(ap['split_templates'])}개 → 구체 상태 {ap['split_new_states']}개, "
+                                           f"그 밖의 새 상태 {len(ap['new_states'])}개 (정보만, 막지 않음)", info=True))
     r = d["risky"]
     gone = ", ".join(f"{x['src']} {x['role']}:{x['name']}" for x in r["removed"][:5])
     out.append(check("risky", not r["removed"] or not gcfg["block_risky_decrease"],

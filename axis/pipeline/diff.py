@@ -92,7 +92,28 @@ def diff_versions(a: M.GraphVersion, b: M.GraphVersion) -> dict[str, Any]:
         "cosmetic_state_changes": cosmetic,
     }
     out["equal"] = not any(out["states"][k] or out["actions"][k] for k in ("added", "removed", "changed"))
+    out["appeared"] = appeared(a, b)
     return out
+
+
+def appeared(a: M.GraphVersion, b: M.GraphVersion) -> dict[str, Any]:
+    """(builder-templates) 새 상태를 따로 센다(정보만, 게이트 문턱은 안 바꿈).
+    split = 사라진 템플릿 상태(url_template에 *)의 자리에 그 템플릿에 맞는 구체 상태가 새로 생긴 것(낱말 칸 가드가 합쳤던 화면을 가름),
+    new = 그 밖의 새 상태(새 화면, 폼 단계, 펼침, 목록 → 상세). 사라진 상태 비율 검사는 split으로 사라진 템플릿도 그대로 센다."""
+    gone = [a.states[s] for s in set(a.states) - set(b.states)]
+    added = [b.states[s] for s in sorted(set(b.states) - set(a.states))]
+    split: dict[str, list[str]] = {}
+    new = []
+    for s in added:
+        old = next((g for g in gone if "*" in g.url_template and g.ui.key() == s.ui.key() and g.url_template != s.url_template
+                    and any(M.url_matches(u, g.url_template) for u in (s.sample_urls or [s.url_template]))), None)
+        if old is not None:
+            split.setdefault(old.url_template, []).append(s.url_template)
+        else:
+            new.append(state_brief(s))
+    return {"split_templates": {k: sorted(set(v)) for k, v in sorted(split.items())},
+            "split_new_states": sum(len(v) for v in split.values()), "new_states": new,
+            "removed_by_split": sum(1 for g in gone if g.url_template in split)}
 
 
 def _rows(items: list[dict], cols: list[str], limit: int = 30) -> list[str]:
@@ -120,6 +141,11 @@ def to_markdown(d: dict, title: str | None = None) -> str:
           f"- 비율: 사라진 상태 {fr['removed_states']}, 사라진 행동 {fr['removed_actions']}, dst 바뀐 공통 행동 {fr['dst_changed']}",
           f"- compare_versions: state Jaccard {cv['state_jaccard']}, action Jaccard {cv['action_jaccard']}, "
           f"dst_agreement {cv['dst_agreement']}", ""]
+    ap = d.get("appeared") or {}
+    if ap:
+        L += [f"- 나타난 상태(정보, 게이트 아님): 갈라진 템플릿 {len(ap['split_templates'])}개 → 구체 상태 {ap['split_new_states']}개"
+              f"(그 템플릿 상태 {ap['removed_by_split']}개는 '사라진 상태'에 그대로 셈), 그 밖의 새 상태 {len(ap['new_states'])}개",
+              *[f"  - `{k}` → {', '.join(f'`{x}`' for x in v[:6])}" for k, v in ap["split_templates"].items()], ""]
     sc = ["url_template", "ui_key", "title", "state_id"]
     ac = ["src", "kind", "role", "name", "dst", "risk", "action_id"]
     L += ["## 사라진 상태", *_rows(d["states"]["removed"], sc), "## 새 상태", *_rows(d["states"]["added"], sc),
