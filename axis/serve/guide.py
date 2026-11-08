@@ -354,7 +354,8 @@ def router(sites: dict, events, sessions: Sessions, run_plan: Callable, log_even
         else:
             res = B.bind_rows(w, rows)
         how = "lexical" if res["status"] == "unique" else None
-        if res["status"] in ("cross", "weak", "tie") and search.bind_llm and w["kind"] != "none":
+        if res["status"] in ("cross", "weak", "tie") and search.bind_llm and w["kind"] != "none" and (
+                st.get("bind_strict") or res["status"] != "tie"):
             cand = [x for x in rows if x["i"] in res["top"]] if res["status"] == "tie" else rows
             n = L.llm_pick(g.sm, search, g.query, cand, stats)
             if n is not None and n >= 0:
@@ -366,7 +367,7 @@ def router(sites: dict, events, sessions: Sessions, run_plan: Callable, log_even
             g.live.setdefault("bound", {})[g.live_key(st["idx"])] = {
                 "text": B.norm(row.get("label") or row.get("name") or row.get("row"))[:120], "how": how}
         out = {"status": res["status"], "choice": res["choice"], "top": res["top"], "how": how, "want": w["text"]}
-        if res["status"] == "none" and g.live.get("walk") and st.get("bind") == "slot":
+        if res["status"] == "none" and g.live.get("walk") and st.get("bind") == "slot" and st.get("bind_strict"):
             out.update(_walk(g, st, req))
         events.step(g.sid, {"action_id": st["action_id"], "outcome": "ok", "llm_calls": stats.calls,
                             "tokens_in": stats.tokens_in, "tokens_out": stats.tokens_out,

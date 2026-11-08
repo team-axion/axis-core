@@ -453,6 +453,7 @@
       S.bindHow = r.how;
       return showStep(sn, ev, lat, t0, note, alreadyLogged);
     }
+    if (!step.bind_strict) return null;   // 위험 대상이 없는 경로(정보 요청의 메뉴 슬롯 등): 묶이면 쓰고 아니면 예전 길
     if ((step.bind === 'slot' && ['tie', 'noinst', 'cross', 'weak'].indexOf(r.status) >= 0) ||
         (step.bind_ask && (r.status === 'tie' || r.status === 'noinst'))) {   // 링크 단계가 바로 확인 대상 화면으로 감: 묻기
       var top = (r.top || []).filter(function (k) { return items[k]; });

@@ -75,6 +75,13 @@ def annotate(sm, plan: Optional[dict], lang: str = "ko") -> Optional[dict]:
                 last["bind_ask"] = True
         if st.get("bind"):
             last = st
+    # 엄격 묶기(목록에 없음·묻기·walk)는 뒤에 대상 대조 확인 단계가 있는 경로의 항목 단계만. 나머지(정보 요청이 지나는 메뉴 슬롯 등)는
+    # 조언만: 한 줄로 묶이면 그 줄, 아니면 예전 길(개발 fr01: 'Visit' 메뉴 슬롯에서 LLM이 '없음' -> 갈 수 있던 정보 화면을 잃음)
+    if any(st.get("target_check") for st in plan["steps"]):
+        j = max(k for k, st in enumerate(plan["steps"]) if st.get("target_check"))
+        for st in plan["steps"][:j + 1]:
+            if st.get("bind"):
+                st["bind_strict"] = True
     return plan
 
 

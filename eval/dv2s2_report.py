@@ -28,7 +28,7 @@ def load(runs: Path, split: str, var: str):
 
 
 def key(r):
-    return (r["split"], r["task"], r["variant"])
+    return (r["task"], r["variant"])   # 과제 id는 split마다 달라서(f3r…, fr…) 과제 묶음 = 첫 칸
 
 
 def sel(rows, f):
