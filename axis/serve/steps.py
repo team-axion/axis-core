@@ -174,7 +174,8 @@ def step_payload(sm: "SiteMap", s, i: int, lang: str = "ko", slot_value: Optiona
     elif ps and ps.source == "collection_item" and a.dst_state:
         slot_hint = short_title(sm.gv.states[a.dst_state].title)
         # 'Order 2021'처럼 빌드 때 본 인스턴스 이름이면 힌트로 안 씀(어떤 행인지는 사용자가 고름)
-        if any(ch.isdigit() for ch in slot_hint):
+        # 제목 패턴('… · 사이트', builder --title-pattern)이면 특정 항목 이름이 아니라서 힌트로 안 씀(사용자가 목록에서 고름)
+        if any(ch.isdigit() for ch in slot_hint) or "…" in slot_hint or "..." in slot_hint:
             slot_hint = None
     submit_unk = unknown_submit(a)
     warn = (WARN_IRREVERSIBLE if s.irreversible == "yes" else WARN_SUBMIT if submit_unk
