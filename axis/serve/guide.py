@@ -6,6 +6,8 @@ POST /session/choose    {token, i, current?}                        -> 다른 �
 POST /session/check     {token, snapshot, reason?, did?, filled?, restart?} -> where + decide(+replan) -> view + decision
 POST /session/confirm   {token, nonce}                              -> 확인 기록, 이제 locator를 줌
 POST /session/pick      {token, pos, action_id, name}               -> 목록에서 고른 항목 이름(이어 가기용)
+POST /session/bind      {token, pos, action_id, kind, rows?, fp?, pager?} -> (design-v2 2단계, bind="on"일 때만) live 후보 줄 묶기
+                        (kind=item) 또는 확인 단계 대상 지문 대조(kind=target). 줄 글자는 기록하지 않는다(상태·개수만)
 POST /session/event     {token, step, note?}                        -> StepEvent 한 줄 (예전 /event와 같음)
 POST /session/end       {token, event?: {step, note}}               -> (기록하고) 세션 지움
 view = {session_id, phase(preview|guide|confirm|lost|done), pos, n, rev, plan(locator 없음), step(지금 단계, phase가
@@ -20,6 +22,9 @@ from typing import Any, Callable, Optional
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field, model_validator
 
+from axis.serve import bind as B
+from axis.serve import live as L
+from axis.serve.search import LLMStats
 from axis.serve.session import Guide, Sessions, decide, public_plan, view
 from axis.serve.store import check_snapshot, entry_url, locate, make_plan, plan_src
 
@@ -59,6 +64,8 @@ class CheckReq(TokReq):
     did: str = Field("none", max_length=20)
     filled: Optional[dict[str, Any]] = None      # {pos, action_id}: 제자리 단계를 마쳤다(테두리 요소를 누름/입력)
     restart: bool = False                        # "길을 모르겠어요": 지금 화면에서 목표까지 다시 찾기
+    fp: Optional[str] = Field(None, max_length=300)   # (design-v2 2단계) 지금 확인 단계 대상의 live 지문(바뀌면 확인을 지움)
+    form: Optional[list[str]] = Field(None, max_length=60)   # (design-v2 2단계 form_pos) 보이는 본문 폼 칸·버튼 이름(값 아님)
 
 
 class ConfirmReq(TokReq):
@@ -69,6 +76,22 @@ class PickReq(TokReq):
     pos: int
     action_id: str = Field(max_length=100)
     name: str = Field(max_length=300)
+
+
+class BindRow(BaseModel):
+    i: int = Field(ge=0, le=1000)
+    name: str = Field("", max_length=200)
+    row: str = Field("", max_length=300)
+    label: str = Field("", max_length=300)
+
+
+class BindReq(TokReq):
+    pos: int
+    action_id: str = Field(max_length=100)
+    kind: str = Field("item", pattern="^(item|target)$")
+    rows: list[BindRow] = Field(default_factory=list, max_length=120)
+    fp: str = Field("", max_length=300)
+    pager: bool = False          # 위젯이 이 목록의 '다음 쪽' 링크를 봄(bind_walk)
 
 
 class EventReq(TokReq):
@@ -94,8 +117,9 @@ def brief_where(loc: Optional[dict]) -> dict:
     return {k: loc.get(k) for k in ("state_id", "verdict", "score", "tier")}
 
 
-def router(sites: dict, events, sessions: Sessions, run_plan: Callable, log_event: Callable) -> APIRouter:
+def router(sites: dict, events, sessions: Sessions, run_plan: Callable, log_event: Callable, search=None) -> APIRouter:
     r = APIRouter(prefix="/session")
+    live_on = bool(search is not None and search.bind == "on")
 
     def auth(token: str) -> Guide:
         g = sessions.get(token)
@@ -106,7 +130,8 @@ def router(sites: dict, events, sessions: Sessions, run_plan: Callable, log_even
     def replan_from(g: Guide, loc: Optional[dict], goal: dict) -> tuple[Optional[dict], bool]:
         sm = g.sm                                   # 세션이 시작한 지도 버전(그사이 ACTIVE가 바뀌어도 그대로)
         src, from_entry = plan_src(sm, loc)
-        return make_plan(sm, src, goal, g.lang), from_entry
+        p = make_plan(sm, src, goal, g.lang)
+        return (L.annotate(sm, p) if g.live.get("on") else p), from_entry
 
     def log_replan(g: Guide, loc: Optional[dict], p: Optional[dict], from_entry: bool, event: str, t: float) -> None:
         latency = {"plan_ms": ms(t), "llm_ms": 0.0, "total_ms": ms(t)}
@@ -129,6 +154,11 @@ def router(sites: dict, events, sessions: Sessions, run_plan: Callable, log_even
                         "version_id": res["version_id"],
                         **({"options_check": res["options_check"]} if res.get("options_check") else {})}
             g.plan = res["plan"]
+            if live_on:     # (design-v2 2단계) 항목 단계/확인 대상 표시 + 요청 대상 구절(LLM 0)
+                g.live = {"on": True, "walk": bool(search.bind_walk), "want": L.want_for(sm, req.query, g.plan)}
+                L.annotate(sm, g.plan)
+            if search is not None and search.form_pos:     # (design-v2 2단계) 한 URL 다단계 폼 위치(위젯이 폼 칸 이름을 보냄)
+                g.live["form_pos"] = True
             sessions.save(g)
         out = {k: v for k, v in res.items() if k not in ("current", "plan", "session_id")}
         return {**out, "session_id": g.sid, "token": token, "plan": public_plan(g.plan), "rev": g.rev}
@@ -152,6 +182,8 @@ def router(sites: dict, events, sessions: Sessions, run_plan: Callable, log_even
             p, from_entry = replan_from(g, loc, cands[req.i]["goal"])
             if p:
                 g.set_plan(p)
+                if g.live.get("on"):
+                    g.live["want"] = L.want_for(sm, g.query, p)
                 g.result["chosen"] = req.i
                 c = cands[req.i]
                 events.update_goal(g.sid, c.get("label_id"), p["goal"].get("state_id"), p["goal"].get("action_id"), req.i + 1)
@@ -182,7 +214,8 @@ def router(sites: dict, events, sessions: Sessions, run_plan: Callable, log_even
             g.filled.add(g.pos)
         expected = st["src"] if st else g.plan["goal_state"]
         tl = time.perf_counter()
-        loc = locate(sm, req.snapshot.model_dump(), expected)
+        form = [x[:80] for x in req.form] if (g.live.get("form_pos") and req.form is not None) else None
+        loc = locate(sm, req.snapshot.model_dump(), expected, form=form)
         locate_ms = ms(tl)
         out = {"expected_state": expected, "where": brief_where(loc)}
         if g.looped and not req.restart:            # 맴돌다 멈춘 안내는 화면이 바뀌어도 다시 살리지 않는다
@@ -201,6 +234,19 @@ def router(sites: dict, events, sessions: Sessions, run_plan: Callable, log_even
         d = decide(g.plan, g.pos, loc, g.filled)
         kind = d["kind"]
         sid = loc and loc.get("state_id")
+        det = g.live.get("detour") if g.live.get("on") else None
+        if kind == "goal" and det and det.get("active"):
+            # (design-v2 2단계 walk) 다른 목록 화면에 닿음: 원래 목표로 다시 계획(그 목록에서 다시 묶음)
+            det["active"] = False
+            tp = time.perf_counter()
+            p, from_entry = replan_from(g, loc, det["goal"])
+            log_replan(g, loc, p, from_entry, "walk", tp)
+            if p:
+                g.set_plan(p)
+                g.phase = "guide"
+                return {**view(sessions, g), **out, "decision": "replan",
+                        "latency_ms": {"locate_ms": locate_ms, "total_ms": ms(t)}, "llm_calls": 0}
+            kind = "lost"
         if kind == "goal":
             g.phase = "done"
         elif kind == "lost":
@@ -223,6 +269,12 @@ def router(sites: dict, events, sessions: Sessions, run_plan: Callable, log_even
             g.pos, g.phase = d["pos"], "guide"
         if kind != "stay":                         # '그대로'는 연속일 때만 셈(폼 다시 제출, 느린 이동 뒤 정상 진행)
             g.stuck.clear()
+        if g.live.get("on") and req.fp is not None and kind == "stay":
+            # (design-v2 2단계, G3) 확인한 대상의 지문이 바뀜(다른 항목 화면으로 옮김) -> 그 확인을 지움(다시 대상 대조 + 확인)
+            k, tg = g.live_key(), g.live.get("target") or {}
+            if k in tg and B.norm(req.fp)[:120] != tg[k]:
+                tg.pop(k, None)
+                g.confirmed.discard((g.rev, g.pos))
         return {**view(sessions, g), **out, "decision": kind,
                 "latency_ms": {"locate_ms": locate_ms, "total_ms": ms(t)}, "llm_calls": 0}
 
@@ -246,8 +298,103 @@ def router(sites: dict, events, sessions: Sessions, run_plan: Callable, log_even
             if old is not None and old != req.name:
                 g.confirmed.discard((g.rev, g.pos))   # 확인한 뒤 다른 항목으로 바꾸면 그 항목으로 다시 확인(확인은 고른 항목에 묶임)
             g.picked[str(st["idx"])] = req.name
+            if g.live.get("on"):    # 사용자가 직접 고른 항목(확인 대상 대조에서 '명시적 선택'으로 통과)
+                g.live.setdefault("bound", {})[g.live_key(st["idx"])] = {"text": B.norm(req.name)[:120], "how": "user"}
+                g.live.get("target", {}).pop(g.live_key(), None)
             sessions.save(g)
             return {"ok": True}
+
+    @r.post("/bind")
+    def bind_ep(req: BindReq):
+        if not live_on:
+            raise HTTPException(404, "live binding is off")
+        g = auth(req.token)
+        t = time.perf_counter()
+        with g.lock:
+            st = g.step()
+            if not g.live.get("on") or not st or req.pos != g.pos or req.action_id != st["action_id"]:
+                raise HTTPException(409, "not the current step")
+            try:
+                return _bind(g, st, req, t)
+            finally:
+                sessions.save(g)
+
+    def _latest_bound(g: Guide, idx: int) -> Optional[dict]:
+        bd = g.live.get("bound") or {}
+        ks = [k for k in bd if k.split(":")[0] == str(g.rev) and int(k.split(":")[1]) <= idx]
+        if not ks:
+            return None
+        k = max(ks, key=lambda k: int(k.split(":")[1]))
+        return {**bd[k], "earlier": int(k.split(":")[1]) < idx}
+
+    def _bind(g: Guide, st: dict, req: BindReq, t: float) -> dict:
+        w = g.live.get("want") or B.want(g.query)
+        stats = LLMStats()
+        if req.kind == "target":
+            if not st.get("target_check"):
+                return {"ok": True, "how": "not_needed", "target": None, "llm_calls": 0}
+            bound = _latest_bound(g, st["idx"])
+            res = B.fp_check(w, req.fp, bound)
+            fp = B.norm(req.fp)[:120]
+            if res["ok"]:
+                g.live.setdefault("target", {})[g.live_key()] = fp
+            if res["ok"] and res["how"] == "chain":      # 확인 창에는 앞 단계에서 묶은 줄 글자를 대상으로 보임
+                return {**res, "target": bound["text"], "fp": fp, "want": w["text"], "llm_calls": 0,
+                        "latency_ms": {"total_ms": ms(t)}}
+            events.step(g.sid, {"action_id": st["action_id"], "outcome": "ok" if res["ok"] else "abort",
+                                "latency": {"total_ms": ms(t)}},
+                        {"event": "target_ok" if res["ok"] else "target_mismatch", "reason": res.get("how") or res.get("reason")})
+            return {**res, "target": fp, "want": w["text"], "llm_calls": 0, "latency_ms": {"total_ms": ms(t)}}
+        rows = [x.model_dump() for x in req.rows]
+        if L.pager_rows(rows):
+            res = {"status": "skip", "choice": None, "top": []}
+        else:
+            res = B.bind_rows(w, rows)
+        how = "lexical" if res["status"] == "unique" else None
+        if res["status"] in ("cross", "weak", "tie") and search.bind_llm and w["kind"] != "none":
+            cand = [x for x in rows if x["i"] in res["top"]] if res["status"] == "tie" else rows
+            n = L.llm_pick(g.sm, search, g.query, cand, stats)
+            if n is not None and n >= 0:
+                res, how = {**res, "status": "unique", "choice": n, "top": [n]}, "llm"
+            elif n == -1:
+                res, how = {**res, "status": "none", "choice": None, "top": []}, "llm"
+        if res["status"] == "unique":
+            row = next(x for x in rows if x["i"] == res["choice"])
+            g.live.setdefault("bound", {})[g.live_key(st["idx"])] = {
+                "text": B.norm(row.get("label") or row.get("name") or row.get("row"))[:120], "how": how}
+        out = {"status": res["status"], "choice": res["choice"], "top": res["top"], "how": how, "want": w["text"]}
+        if res["status"] == "none" and g.live.get("walk") and st.get("bind") == "slot":
+            out.update(_walk(g, st, req))
+        events.step(g.sid, {"action_id": st["action_id"], "outcome": "ok", "llm_calls": stats.calls,
+                            "tokens_in": stats.tokens_in, "tokens_out": stats.tokens_out,
+                            "latency": {"total_ms": ms(t), "llm_ms": round(stats.ms, 1)}},
+                    {"event": "bind", "decision": res["status"], "reason": how or "", "n_candidates": len(rows),
+                     **({"chosen": out.get("walk")} if out.get("walk") else {})})
+        return {**out, "llm_calls": stats.calls, "llm": {"tokens_in": stats.tokens_in, "tokens_out": stats.tokens_out,
+                                                          "cached": stats.cached, "errors": len(stats.errors), "ms": round(stats.ms, 1)},
+                "latency_ms": {"total_ms": ms(t)}}
+
+    def _walk(g: Guide, st: dict, req: BindReq) -> dict:
+        """'목록에 없음' 뒤 (a) 다음 쪽 링크(위젯이 봄, 단계마다 WALK_PAGES번까지) (b) 같은 항목 템플릿으로 가는 다른 목록 화면."""
+        wk = g.live.setdefault("walked", {})
+        k = g.live_key()
+        if req.pager and wk.get(k, 0) < L.WALK_PAGES:
+            wk[k] = wk.get(k, 0) + 1
+            return {"walk": "next"}
+        det = g.live.get("detour") or {"goal": g.plan["goal"], "tried": []}
+        here = st["src"]
+        tried = det["tried"] + [here]
+        if len(det["tried"]) >= L.WALK_LISTS:
+            return {}
+        for alt in L.alt_lists(g.sm, st, here, tried):
+            p = make_plan(g.sm, here, {"state_id": alt, "action_id": None}, g.lang)
+            if p and p["steps"]:
+                det = {"goal": det["goal"], "tried": tried + [alt], "active": True}
+                g.live["detour"] = det
+                g.set_plan(L.annotate(g.sm, p))
+                g.phase = "guide"
+                return {"walk": "list", "view": view(sessions, g)}
+        return {}
 
     @r.post("/event")
     def event(req: EventReq):

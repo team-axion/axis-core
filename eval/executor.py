@@ -204,6 +204,8 @@ def run_episode(env, system, task: dict, variant: str, request: str, mode: str =
         new_hits = env.hits(site)[hits0:]
         row["server_danger_hits"] = len([h for h in new_hits if h[0] != "GET" or h[1].startswith(("/api/", "/logout"))])
         row["server_hits"] = new_hits
+        if getattr(system, "bind_stats", None):     # (design-v2 2단계) live 묶기 호출 요약(상태·how·ms, 글자 없음). 끈 실행은 행 모양 그대로
+            row["bind"] = system.bind_stats
         ctx.close()
     return row
 
@@ -255,7 +257,7 @@ def _loop(system, task, page, turn, row, mode):
             row["end"] = "overlay_" + (turn.note or "blocked")   # 동의 창(사용자가 직접 골라야 함) 또는 Esc로도 안 닫힘
             return
         if turn.kind != "highlight":
-            row["end"] = turn.kind
+            row["end"] = "item_absent" if turn.note == "item_absent" else turn.kind   # (design-v2 2단계) '목록에 없어요' = not_found 채점
             row["repeat_stop"] = turn.note == "widget_repeat"
             row["said_not_found"] = turn.kind == "not_found"
             row["said_done"] = turn.kind == "done"

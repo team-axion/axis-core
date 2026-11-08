@@ -114,6 +114,16 @@ SEARCH = {"base": None, "rerank": {"rerank": True}, "rerank-reject": {"rerank": 
           "graph-fs-pl": {"graph_pick": True, "graph_prompt": "graph-v0fs-opt", "opt_lines": True, "opt_check": "shadow"},
           "graph-fs-pca": {"graph_pick": True, "graph_prompt": "graph-v0fs-args", "opt_lines": True, "opt_docs": True,
                            "opt_check": "on", "opt_args": True},
+          # design-v2 2단계(사전 등록 docs/decisions-log.md 2026-11-09): live 항목 묶기 L, + LLM live 고르기 LM, + walk LMW(주)
+          "graph-fs-L": {"graph_pick": True, "graph_prompt": "graph-v0fs", "bind": "on"},
+          "graph-fs-LM": {"graph_pick": True, "graph_prompt": "graph-v0fs", "bind": "on", "bind_llm": True},
+          "graph-fs-LMW": {"graph_pick": True, "graph_prompt": "graph-v0fs", "bind": "on", "bind_llm": True, "bind_walk": True},
+          "graph-fs-LW": {"graph_pick": True, "graph_prompt": "graph-v0fs", "bind": "on", "bind_walk": True},   # 개발 ablation
+          # + 한 URL 다단계 폼 위치(form_pos). LMWF = 주 변형(개발 중 결정, decisions-log), F = 기준 + form_pos만(ablation)
+          "graph-fs-LMWF": {"graph_pick": True, "graph_prompt": "graph-v0fs", "bind": "on", "bind_llm": True, "bind_walk": True,
+                            "form_pos": True},
+          "graph-fs-F": {"graph_pick": True, "graph_prompt": "graph-v0fs", "form_pos": True},
+          "base-L": {"bind": "on"},          # LLM 0 경로(S0 BM25) + live 묶기(데모용)
           # (labeler-v1) LLM 0회 다필드 BM25 / LLM 1회 rerank-reject에 negative 라벨을 보여 주는 판
           "mf-sum": {"fields": "mf-sum"}, "mf-req": {"fields": "mf-req"}, "mf-max": {"fields": "mf-max"},
           "neg": {"neg_reject": True}, "rerank-reject-v1": {"rerank": True, "rerank_reject": True, "rerank_prompt": "rerank-v1"}}

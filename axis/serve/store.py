@@ -186,9 +186,40 @@ def check_snapshot(url: str, signature: dict) -> None:
 TIER = {"same": "green", "uncertain": "yellow", "different": "yellow", "none": "red"}
 
 
-def locate(sm: SiteMap, snapshot: dict, expected: Optional[str] = None) -> dict:
+def form_names(sm: SiteMap, sid: str) -> set:
+    """(design-v2 2단계 form_pos) 지도 화면의 본문 폼 칸·버튼 이름(행동 region이 'main>form'으로 시작). 한 URL 다단계 폼의 단계 표지."""
+    key = ("form_names", sid)
+    if key not in sm.cache:
+        sm.cache[key] = {a.locator.name.strip() for a in sm.gv.action_list if a.src_state == sid and a.locator is not None
+                         and a.locator.name and (a.region or "").startswith("main>form")}
+    return sm.cache[key]
+
+
+def _form_rerank(sm: SiteMap, cands: list, form: list[str]) -> tuple[list, dict]:
+    """같은 URL 템플릿 후보(1위와 같은 템플릿, same/uncertain)를 '지금 보이는 본문 폼 칸 이름'과 지도 화면 폼 이름의 겹침(Jaccard)으로
+    다시 줄 세운다. 겹침이 같으면 원래 순서. -> (새 후보 목록, {state_id: 겹침})"""
+    if len(cands) < 2 or not form:
+        return cands, {}
+    seen = {f.strip() for f in form if f and f.strip()}
+    tpl = sm.gv.states[cands[0][0]].url_template
+    fs = {}
+    for sid, cmp in cands:
+        if sm.gv.states[sid].url_template == tpl and cmp.verdict in ("same", "uncertain"):
+            names = form_names(sm, sid)
+            fs[sid] = len(names & seen) / len(names | seen) if names | seen else 0.0
+    if len(fs) < 2 or max(fs.values()) == 0:
+        return cands, {}
+    order = {sid: k for k, (sid, _) in enumerate(cands)}
+    grp = sorted([c for c in cands if c[0] in fs], key=lambda c: (-fs[c[0]], order[c[0]]))
+    rest = [c for c in cands if c[0] not in fs]
+    return grp + rest, fs
+
+
+def locate(sm: SiteMap, snapshot: dict, expected: Optional[str] = None, form: Optional[list[str]] = None) -> dict:
     """관측(url, ui, signature) -> {state_id, verdict, score, tier, by, on_expected, candidates}.
-    verdict는 models.where_am_i 최고 후보의 판정. 기대 상태가 후보 안에 same/uncertain으로 있으면 그쪽을 고른다."""
+    verdict는 models.where_am_i 최고 후보의 판정. 기대 상태가 후보 안에 same/uncertain으로 있으면 그쪽을 고른다.
+    form(design-v2 2단계 form_pos, 선택): 지금 보이는 본문 폼 칸 이름. 주면 같은 URL 템플릿 후보를 폼 이름 겹침으로 다시 줄 세우고,
+    기대 상태는 겹침이 1위와 같을 때만 우선한다(한 URL 다단계 폼에서 앞 단계 기대 상태가 지금 단계를 덮던 것)."""
     ui = M.UIState(**{k: snapshot.get("ui", {}).get(k, []) for k in ("overlays", "expanded", "selected", "current")})
     sig = M.Signature(**{k: v for k, v in snapshot.get("signature", {}).items()
                          if k in ("skeleton_hash", "features", "parts", "part_features")})
@@ -218,10 +249,13 @@ def locate(sm: SiteMap, snapshot: dict, expected: Optional[str] = None) -> dict:
             if cands:
                 missing = list(extra)
                 break
+    fs = {}
+    if form is not None:
+        cands, fs = _form_rerank(sm, cands, form)
     pick = cands[0] if cands else None
     if expected and pick:   # 기대 상태는 최고 후보와 판정 등급이 같을 때만 우선(uncertain 기대 < same 다른 상태)
         for sid, cmp in cands:
-            if sid == expected and cmp.verdict == pick[1].verdict:
+            if sid == expected and cmp.verdict == pick[1].verdict and (sid not in fs or fs[sid] >= fs.get(pick[0], 0)):
                 pick = (sid, cmp)
                 break
     if pick is None:

@@ -91,6 +91,18 @@
       imLost: '길을 모르겠어요', imLostAria: '길을 모르겠어요: 지금 화면에서 가는 길을 다시 찾기',
       pickQ: '어느 항목인가요? 고르면 그 줄에 테두리가 생겨요.', pickFilterAria: '항목 이름으로 찾기',
       pickFilterPh: '이름으로 찾기', pickNone: '맞는 항목이 없어요.',
+      // (design-v2 2단계) live 항목 묶기·대상 확인
+      pickTie: '요청과 비슷한 항목이 여럿이에요. 맞는 줄을 골라 주세요(비슷한 것을 위에 두었어요).',
+      pickNoInst: '요청에 어느 항목인지가 없어요. 맞는 줄을 골라 주세요.',
+      pickCross: '\'{0}\'과(와) 맞는 줄을 글자로 확인하지 못했어요. 맞는 줄을 직접 골라 주세요.',
+      absent: '\'{0}\'이(가) 이 목록에 안 보여요. 다른 쪽이나 검색으로 찾아보거나, 목록에서 직접 고르세요.',
+      absentPick: '목록에서 직접 고르기', absentTitle: '목록에 없어요',
+      mismatch: '요청한 \'{0}\'과(와) 지금 누를 대상 \'{1}\'이(가) 달라 보여요. 안내를 멈췄어요.',
+      mismatchTitle: '대상이 달라요', mismatchUse: '이 항목이 맞아요', mismatchAgain: '여기서 다시 찾기',
+      walkNext: '\'{0}\'이(가) 이 쪽에 없어서 다음 쪽에서 찾아요. 표시한 링크를 누르세요.',
+      walkList: '\'{0}\'이(가) 이 목록에 없어서 다른 목록에서 찾아요.',
+      dlgTarget: '누를 대상: {0}', dlgHowUser: ' (직접 고른 항목)', dlgHowLex: ' (요청한 \'{0}\'과(와) 맞음)',
+      dlgHowLlm: ' (요청과 뜻이 맞는 항목으로 골랐어요. 맞는지 꼭 보세요)', dlgHowChain: ' (앞 단계에서 고른 줄. 이 화면에는 이름이 안 보여요)',
       tipPh: ' 입력칸에는 "{0}"라고 적혀 있어요.', tipOpts: ' 고를 수 있는 값: {0}', noObserver: '페이지를 읽는 스크립트를 불러오지 못했어요. ({0})',
       // v2: 가림(창 닫기 우회), 호버 복합 단계, 반복 감지, 관문 안내
       fixedCover: '화면에 붙어 있는 메뉴가 안내할 곳을 일부 가려요. 테두리 안에서 보이는 부분을 누르거나 화면을 조금 움직이세요.',
@@ -154,6 +166,17 @@
       imLost: "I'm lost", imLostAria: "I'm lost: find the route again from this page",
       pickQ: 'Which item? The row you pick gets marked.', pickFilterAria: 'Find an item by name',
       pickFilterPh: 'Find by name', pickNone: 'No matching items.',
+      pickTie: 'Several items look like your request. Pick the right row (closest ones are at the top).',
+      pickNoInst: 'Your request does not say which item. Pick the right row.',
+      pickCross: 'Could not check which row matches \'{0}\' by its text. Pick the right row yourself.',
+      absent: '\'{0}\' is not in this list. Try another page or the search, or pick from the list yourself.',
+      absentPick: 'Pick from the list', absentTitle: 'Not in this list',
+      mismatch: 'You asked for \'{0}\', but the item this step acts on is \'{1}\'. The guide stopped.',
+      mismatchTitle: 'Different item', mismatchUse: 'This is the right item', mismatchAgain: 'Find again from here',
+      walkNext: '\'{0}\' is not on this page, so we look at the next page. Press the marked link.',
+      walkList: '\'{0}\' is not in this list, so we look in another list.',
+      dlgTarget: 'Acts on: {0}', dlgHowUser: ' (you picked it)', dlgHowLex: ' (matches \'{0}\')',
+      dlgHowLlm: ' (picked as the item that means the same as your request. Please check it)', dlgHowChain: ' (the row picked in an earlier step; this page does not show its name)',
       tipPh: ' The field says "{0}".', tipOpts: ' Possible values: {0}', noObserver: 'Could not load the page reader script. ({0})',
       fixedCover: 'A menu fixed to the screen covers part of the marked item. Press the visible part inside the ring or scroll a little.',
       detourTitle: 'Close this dialog first', detourTip: "Press '{0}' to close it.", detourTipX: 'Press the close button of the dialog, at the {0}.',
@@ -250,19 +273,24 @@
   function fresh() {
     return { phase: 'closed', query: '', token: null, sid: null, result: null, plan: null, pos: 0, rev: 0, step: null,
       picked: {}, nonce: null, filledNow: null, tier: null, msg: '', lastDid: null, lat: {}, entryUrl: null,
-      nextStep: null, prevStep: null, stuck: false, showRoute: false, slotList: null, pickConfirm: false };
+      nextStep: null, prevStep: null, stuck: false, showRoute: false, slotList: null, pickConfirm: false,
+      live: null, bindRes: {}, linkPick: {}, target: null, pickNote: '', absent: null, mismatch: null, walkEl: null, bindHow: null };
   }
   function save() { if (S.token) store.set(KEY, S.token).catch(noop); }
   function forget() { store.remove(KEY).catch(noop); }
   // 서버 view -> 메모리 상태. 경로 판(rev)이 바뀌면 고른 항목도 버린다
   function apply(v) {
-    if (v.rev !== S.rev) S.picked = {};
+    if (v.rev !== S.rev) { S.picked = {}; S.linkPick = {}; S.bindRes = {}; }
     Object.keys(v.picked || {}).forEach(function (k) { S.picked[k] = v.picked[k]; });
     S.rev = v.rev; S.plan = v.plan; S.pos = v.pos; S.step = v.step; S.nonce = v.nonce || null;
     S.nextStep = v.next_step || null;   // 호버 단계일 때만: 펼쳐질 메뉴 안 다음 요소(확인 필요한 단계면 locator 없음)
     S.prevStep = v.prev_step || null;   // 메뉴 안 단계일 때만: 앞 호버 단계(부모). 메뉴가 닫혔으면 부모를 다시 가리킴
     S.slotList = v.slot_list || null;   // 확인 전 묶음 슬롯 단계: 항목 목록용(이름 없음). 항목을 먼저 고르고 그 항목으로 확인 창
     S.entryUrl = v.entry_url || S.entryUrl;
+    S.live = v.live || null;            // (design-v2 2단계) 서버가 live 묶기를 켰을 때만: 요청 대상 구절, 이 단계에서 통과한 대상
+    S.formPos = !!v.form_pos;
+    if (S.live && S.live.target) S.target = S.target && (S.target.text === S.live.target || S.target.fp === S.live.target) ? S.target : { text: S.live.target, how: null };
+    else S.target = null;
     S.phase = v.phase === 'preview' ? 'preview' : v.phase;
   }
 
@@ -324,9 +352,149 @@
     if (!loc.css) return items.length > 0;
     return items.some(function (e) { try { return nodes[e.i].matches(loc.css); } catch (x) { return false; } });
   }
+  // ───────────── (design-v2 2단계) live 항목 묶기: 서버 view.live가 있을 때만 ─────────────
+  // 항목 단계(step.bind = slot | link)에서 지금 페이지의 후보 줄 {i, name, row, label}을 /session/bind로 보낸다. 서버가 요청 대상과
+  // 글자로 맞춰 '분명히 한 줄'일 때만 묶고, 비슷하면 위에 둔 고르기, 대상 없는 요청이면 묻기, 없으면 '목록에 없어요'.
+  // 확인 단계(step.target_check)는 누를 대상의 지문(고른 줄 글자 또는 화면 제목)을 보내 통과해야 확인 창을 그린다.
+  function rowText(n) {
+    var row = n && n.closest && n.closest('li,tr,[role=row],[role=listitem],article,dd');
+    return row ? (row.innerText || row.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 300) : '';
+  }
+  function linkItems(step, o, nodes) {   // 이름 있는 링크 단계: 지도 링크와 같은 목록(ul/ol/table) 안의 보이는 링크
+    var loc = step.locator;
+    if (!loc) return [];
+    var r = G.axisObserve.resolve(loc, o), base = r.index != null ? nodes[r.index] : null;
+    var box = base && base.closest && base.closest('ul,ol,table,[role=list],[role=grid]');
+    if (!box) return [];
+    var c = o.elements.filter(function (e) {
+      var n = nodes[e.i];
+      return e.role === 'link' && e.name && n && box.contains(n) && e.vis.visible !== false;
+    }), cnt = {};
+    c.forEach(function (e) { cnt[e.name] = (cnt[e.name] || 0) + 1; });
+    return c.map(function (e) {   // 줄마다 같은 이름('예약하기')이면 줄 글자로 구분(slotItems와 같은 규칙)
+      var tx = cnt[e.name] > 1 ? rowText(nodes[e.i]) : '';
+      e.label = tx && tx !== e.name ? tx.slice(0, 80) : e.name;
+      return e;
+    });
+  }
+  function bindItems(step, sn) {
+    if (step.bind === 'slot') { var loc = step.locator || S.slotList; return loc ? slotItems(loc, sn.obs, sn.nodes) : []; }
+    if (step.bind === 'link') return linkItems(step, sn.obs, sn.nodes);
+    return [];
+  }
+  function pagerLink() {   // 이 목록의 '다음 쪽' 링크(보이는 것): 이름/aria-label이 Next·다음·›·», 또는 aria-current 쪽 다음 숫자
+    var navs = document.querySelectorAll('nav, [role=navigation]');
+    for (var k = 0; k < navs.length; k++) {
+      var as = Array.prototype.slice.call(navs[k].querySelectorAll('a[href]')).filter(shown);
+      var nx = as.filter(function (a) { return /^(next|다음|›|»|>)/i.test((a.textContent || '').trim()) || /next|다음/i.test(a.getAttribute('aria-label') || ''); })[0];
+      if (nx) return nx;
+      var c = navs[k].querySelector('[aria-current=page]'), j = as.indexOf(c);
+      if (j >= 0 && as[j + 1] && /^\d+$/.test((as[j + 1].textContent || '').trim())) return as[j + 1];
+    }
+    return null;
+  }
+  function fingerprint(step) {   // 확인 단계 대상의 live 지문: 고른 줄 글자(묶음 슬롯 단계) 또는 화면 제목(첫 h1)
+    var pk = S.picked[step.idx];
+    if (step.bind === 'slot' && pk) return String(pk).slice(0, 300);
+    var h = Array.prototype.filter.call(document.querySelectorAll('main h1, h1'), shown)[0];
+    return ((h && (h.innerText || h.textContent)) || document.title || '').replace(/\s+/g, ' ').trim().slice(0, 300);
+  }
+  function formNames() {   // 본문(main) 폼 안 보이는 입력칸·선택 상자·버튼의 접근 이름(최대 60, 값은 안 보냄)
+    var scope = document.querySelector('main') || document.body, out = [];
+    Array.prototype.forEach.call(scope.querySelectorAll('form input, form select, form textarea, form button'), function (e) {
+      if (out.length < 60 && e.type !== 'hidden' && shown(e)) { var n = nameOf(e); if (n && out.indexOf(n) < 0) out.push(n.slice(0, 80)); }
+    });
+    return out;
+  }
+  function bindKey(step) { return S.rev + ':' + S.pos + ':' + step.idx; }
+  function liveOwns(step) { var b = S.live && S.bindRes[bindKey(step)]; return !!b && b.r.status !== 'skip' && b.r.status !== 'empty'; }
+  function liveBind(sn, step, items, ev, lat, t0, note, alreadyLogged) {
+    var key = bindKey(step), my = epoch, tb = performance.now();
+    var rows = items.slice(0, 120).map(function (e, k) {
+      return { i: k, name: (e.name || '').slice(0, 200), row: rowText(sn.nodes[e.i]), label: (e.label || '').slice(0, 300) };
+    });
+    var pg = S.live.walk && step.bind === 'slot' ? pagerLink() : null;
+    S.bindRes[key] = { r: { status: 'asking' } };
+    return sapi('/bind', { pos: S.pos, action_id: step.action_id, kind: 'item', rows: rows, pager: !!pg }).then(function (r) {
+      if (my !== epoch) return;
+      lat.bind_ms = performance.now() - tb;
+      if (r.llm_calls) S.bindLlm = (S.bindLlm || 0) + r.llm_calls;
+      if (r.walk === 'list' && r.view) {   // 다른 목록으로 돌아가는 새 경로(서버가 판을 바꿈)
+        apply(r.view); S.bindRes = {};
+        setTier('green', t('walkList', r.want || S.live.want));
+        return showStep(snap(), ev, lat, t0, note, alreadyLogged);
+      }
+      S.bindRes[key] = { r: r, pager: r.walk === 'next' };
+      var ab = applyBind(sn, step, items, ev, lat, t0, note, alreadyLogged);
+      return ab !== null ? ab : showStep(sn, ev, lat, t0, note, alreadyLogged);   // 묶지 않음(쪽 넘김 목록, 링크 단계): 예전 길
+    }, function (err) {
+      if (my !== epoch) return;
+      if (err.status === 401) return expired();
+      S.bindRes[key] = { r: { status: 'empty' } };      // 서버가 못 받음: 예전 길(사용자가 고름)
+      return showStep(sn, ev, lat, t0, note, alreadyLogged);
+    });
+  }
+  // 묶기 결과를 지금 화면에 적용(같은 단계에 다시 와도 서버에 다시 묻지 않음, 페이지가 바뀌면 새 위젯이라 다시 물음)
+  function applyBind(sn, step, items, ev, lat, t0, note, alreadyLogged) {
+    var b = S.bindRes[bindKey(step)], r = b.r, want = r.want || (S.live && S.live.want) || '';
+    function done() { render(); if (!alreadyLogged) post(ev, lat, t0, note, 'ok'); }
+    if (b.pager) {
+      var pg = pagerLink();
+      if (pg) {
+        S.phase = 'guide'; clearHl(); S.walkEl = pg;
+        setTier('green', t('walkNext', want));
+        drawRing(pg, step, t('walkNext', want), '');
+        return done();
+      }
+    }
+    if (r.status === 'unique' && items[r.choice]) {
+      if (step.bind === 'slot') S.picked[step.idx] = items[r.choice].label; else S.linkPick[step.idx] = items[r.choice].label;
+      S.bindHow = r.how;
+      return showStep(sn, ev, lat, t0, note, alreadyLogged);
+    }
+    if ((step.bind === 'slot' && ['tie', 'noinst', 'cross', 'weak'].indexOf(r.status) >= 0) ||
+        (step.bind_ask && (r.status === 'tie' || r.status === 'noinst'))) {   // 링크 단계가 바로 확인 대상 화면으로 감: 묻기
+      var top = (r.top || []).filter(function (k) { return items[k]; });
+      var order = top.concat(items.map(function (_, k) { return k; }).filter(function (k) { return top.indexOf(k) < 0; }));
+      clearHl(); S.pickConfirm = S.phase === 'confirm'; S.phase = 'pick';
+      S.pickNote = r.status === 'tie' ? t('pickTie') : r.status === 'noinst' ? t('pickNoInst') : t('pickCross', want);   // cross/weak
+      S.pickItems = order.map(function (k) { return items[k].label; }).slice(0, 50);
+      pickEls = order.map(function (k) { return sn.nodes[items[k].i]; }).slice(0, 50);
+      return done();
+    }
+    if (step.bind === 'slot' && r.status === 'none') {
+      clearHl(); S.phase = 'absent';
+      S.absent = { want: want, items: items.map(function (e) { return e.label; }).slice(0, 50) };
+      absentEls = items.map(function (e) { return sn.nodes[e.i]; }).slice(0, 50);
+      return done();
+    }
+    return null;   // skip / empty / link 단계 tie·none: 예전 길(지도 링크, 사용자가 고르기)
+  }
+  function liveTarget(sn, step, ev, lat, t0, note, alreadyLogged) {
+    var key = 't:' + bindKey(step), my = epoch, fp = fingerprint(step), tb = performance.now();
+    S.bindRes[key] = { r: { status: 'asking' } };
+    return sapi('/bind', { pos: S.pos, action_id: step.action_id, kind: 'target', fp: fp }).then(function (r) {
+      if (my !== epoch) return;
+      lat.target_ms = performance.now() - tb;
+      S.bindRes[key] = { r: r };
+      if (r.ok) { S.target = { text: r.target, how: r.how, fp: r.fp || r.target }; if (S.live) S.live.target = r.fp || r.target; return showStep(sn, ev, lat, t0, note, alreadyLogged); }
+      clearHl(); S.phase = 'mismatch'; S.mismatch = { want: r.want || (S.live && S.live.want) || '', fp: r.target || fp };
+      render(); if (!alreadyLogged) post(ev, lat, t0, note, 'ok');
+    }, function (err) {
+      if (my !== epoch) return;
+      if (err.status === 401) return expired();
+      clearHl(); S.phase = 'mismatch'; S.mismatch = { want: (S.live && S.live.want) || '', fp: fp };   // 대조 못 함 = 확인 안 줌(서버도 안 받음)
+      render();
+    });
+  }
   function ground(step, o, nodes) {
     var loc = step.locator;
     if (!loc) return { el: null, result: 'miss', via: null };
+    var lp = S.live && step.bind === 'link' && (S.linkPick[step.idx] || S.picked[step.idx]);
+    if (lp) {   // (design-v2 2단계) 같은 목록의 다른 줄로 묶음 / 사용자가 고름
+      var li = linkItems(step, o, nodes).filter(function (e) { return e.label === lp; })[0];
+      if (li) return { el: nodes[li.i], result: 'slot_bound', via: 'slot' };
+    }
     if (loc.name_match === 'slot') {
       var want = S.picked[step.idx];
       var items = slotItems(loc, o, nodes);
@@ -652,6 +820,7 @@
       return;
     }
     var step = cur(), followed = isHl(e.target);
+    if (followed && S.walkEl && hl.el === S.walkEl) { S.lastDid = 'other'; later('click', 350); return; }   // 다음 쪽 넘기기(지도 단계 아님)
     S.lastDid = followed ? 'followed' : 'other';
     if (followed) store.set(DID_KEY, String(Date.now())).catch(noop);
     if (followed && step && (step.in_place || (!step.dst && S.pos === S.plan.steps.length - 1))) {
@@ -705,6 +874,8 @@
     showIntegrity(sn.obs.integrity);
     var body = { snapshot: brief(sn.obs), reason: reason, did: S.lastDid || 'none', filled: S.filledNow,
       restart: reason === 'restart' };
+    if (S.live && step && step.target_check && S.target) body.fp = fingerprint(step);   // (design-v2 2단계) 확인한 대상이 바뀌었나
+    if (S.formPos) body.form = formNames();   // (design-v2 2단계 form_pos) 한 URL 다단계 폼의 지금 단계(보이는 칸 이름, 값 아님)
     if (body.did !== 'none') store.remove(DID_KEY).catch(noop);
     var tw = performance.now();
     return sapi('/check', body).then(function (v) {
@@ -746,17 +917,28 @@
       return finish('state', alreadyLogged ? null : evBody(ev, lat, t0, note, 'ok'));
     }
     ev.action_id = step.action_id;
+    S.walkEl = null;
+    if (S.live && step.bind && !S.picked[step.idx] && !S.linkPick[step.idx]) {   // (design-v2 2단계) 항목 단계: live 줄 묶기
+      var bk = S.bindRes[bindKey(step)], bi = bindItems(step, sn);
+      if (!bk && bi.length) return liveBind(sn, step, bi, ev, lat, t0, note, alreadyLogged);
+      if (bk && bk.r.status !== 'asking') { var ab = applyBind(sn, step, bi, ev, lat, t0, note, alreadyLogged); if (ab !== null) return ab; }
+      if (!bk && !bi.length) S.bindRes[bindKey(step)] = { r: { status: 'empty' } };
+    }
+    if (S.live && S.phase === 'confirm' && step.target_check && !S.target && !(step.bind === 'slot' && !S.picked[step.idx])) {
+      var tk = S.bindRes['t:' + bindKey(step)];
+      if (!tk || tk.r.status !== 'asking') return liveTarget(sn, step, ev, lat, t0, note, alreadyLogged);
+    }
     if (S.phase === 'confirm') {
       clearHl();
       // 되돌릴 수 없는 묶음 슬롯 단계(행마다 'Renew'): 어느 항목인지 먼저 고르고, 확인 창에 그 항목을 보여 준 뒤 테두리
       // (예전에는 확인 창 -> 항목 고르기 순서라 확인 창이 '목록에서 원하는 항목을 고르세요'만 보여 줬다, docs/graph-select.md §안전)
-      if (S.slotList && !S.picked[step.idx]) {
+      if (S.slotList && !S.picked[step.idx] && !liveOwns(step)) {
         var its = slotItems(S.slotList, sn.obs, sn.nodes);
         // 묶음 css에 맞는 항목이 화면에 없으면(닫힌 메뉴, 안 그려진 목록) slotItems가 물러난 다른 요소를 고르게 하지 않는다:
         // 확인 창은 그대로 두고, 확인 뒤 예전 길(메뉴 다시 열기 / 고르기)로 감(리뷰 2026-11-07)
         if (its.length && inSlotCss(its, S.slotList, sn.nodes)) {
           var h1 = step.slot_hint && its.filter(function (e) { return e.label.trim() === step.slot_hint; });
-          if (h1 && h1.length === 1) {
+          if (h1 && h1.length === 1 && !S.live) {
             S.picked[step.idx] = h1[0].label;
             sapi('/pick', { pos: S.pos, action_id: step.action_id, name: h1[0].label }).catch(noop);
           } else { S.phase = 'pick'; S.pickConfirm = true; S.pickItems = its.map(function (e) { return e.label; }).slice(0, 50); pickEls = its.map(function (e) { return sn.nodes[e.i]; }); }
@@ -771,7 +953,8 @@
     if (step.locator && step.locator.name_match === 'slot' && !S.picked[step.idx]) {
       var items = slotItems(step.locator, sn.obs, sn.nodes);
       var hint = step.slot_hint && items.filter(function (e) { return e.label.trim() === step.slot_hint; });
-      if (hint && hint.length === 1) S.picked[step.idx] = hint[0].label;     // 힌트와 정확히 같은 이름 하나면 그걸로
+      // 힌트와 정확히 같은 이름 하나면 그걸로. live 묶기가 맡은 단계(묶기 결과가 고르기/없음)에서는 시스템이 고르지 않는다
+      if (hint && hint.length === 1 && !liveOwns(step)) S.picked[step.idx] = hint[0].label;
       else if (!inSlotCss(items, step.locator, sn.nodes) && canReopen(step)) {
         // 호버 메뉴 안 묶음인데 메뉴가 닫힘(묶음 css에 맞는 보이는 항목 없음 = slotItems가 바깥 링크로 물러난 것): 부모에 다시 올리라고
         reopen(step); render();
@@ -1026,6 +1209,7 @@
     ring.style.borderRadius = Math.max(8, Math.min(br + pad, (r.height + 2 * pad) / 2)) + 'px';
     placeTip(r, pad, tip);
   }
+  var absentEls = null;   // (design-v2 2단계) '목록에 없어요'에서 직접 고르기로 열 때 쓸 줄 요소
   var pickEls = null;   // 항목 고르기 목록 요소(카드 자리 정할 때만, 상태 S에는 안 넣음: state()가 JSON으로 내보냄)
   function unionRect(els) {
     var r = null;
@@ -1450,9 +1634,9 @@
   function setStatus(t) { $('.status').textContent = t; }
   function setTier(t, msg) { S.tier = t; S.msg = msg; }
   function render() {
-    var p = S.phase, guiding = ['guide', 'confirm', 'pick', 'lost', 'done'].indexOf(p) >= 0;
-    // 사용자가 봐야 하는 상태(확인, 고르기, 길 잃음, 끝, 창 닫기 우회, 노랑/빨강 메시지)는 접힌 카드를 다시 폄
-    if (['confirm', 'pick', 'lost', 'done'].indexOf(p) >= 0 || dt || S.tier === 'yellow' || S.tier === 'red') S.min = false;
+    var p = S.phase, guiding = ['guide', 'confirm', 'pick', 'lost', 'done', 'absent', 'mismatch'].indexOf(p) >= 0;
+    // 사용자가 봐야 하는 상태(확인, 고르기, 길 잃음, 끝, 목록에 없음, 대상 다름, 창 닫기 우회, 노랑/빨강 메시지)는 접힌 카드를 다시 폄
+    if (['confirm', 'pick', 'lost', 'done', 'absent', 'mismatch'].indexOf(p) >= 0 || dt || S.tier === 'yellow' || S.tier === 'red') S.min = false;
     if (!S.min) host.removeAttribute('data-fabside');
     $('.panel').hidden = !(p === 'panel' || p === 'preview');
     $('.fab').setAttribute('aria-expanded', String(!$('.panel').hidden));
@@ -1587,7 +1771,8 @@
     var step = cur(), n = S.plan ? S.plan.steps.length : 0, bar = $('.bar'), extra = $('.extra');
     bar.setAttribute('data-t', S.tier || '');
     $('.tier').setAttribute('data-t', S.tier || '');
-    $('.count').textContent = S.phase === 'done' ? t('done') : S.stuck ? t('notSure') : S.phase === 'lost' ? t('lost') : t('stepOf', S.pos + 1, n);
+    $('.count').textContent = S.phase === 'done' ? t('done') : S.stuck ? t('notSure') : S.phase === 'lost' ? t('lost')
+      : S.phase === 'absent' ? t('absentTitle') : S.phase === 'mismatch' ? t('mismatchTitle') : t('stepOf', S.pos + 1, n);
     $('.prog i').style.setProperty('--p', (S.phase === 'done' ? 100 : n ? Math.round(100 * Math.min(S.pos + 1, n) / n) : 0) + '%');
     labelled($('.goal'), t('goal'), goalText());
     var active = !(S.phase === 'done' || S.phase === 'lost' || !step);
@@ -1603,6 +1788,8 @@
     $('.stop').textContent = S.phase === 'done' ? t('closeBar') : t('stop');
     extra.textContent = '';
     if (S.phase === 'pick') renderPick(extra, step);
+    if (S.phase === 'absent' && S.absent) renderAbsent(extra, step);
+    if (S.phase === 'mismatch' && S.mismatch) renderMismatch(extra, step);
     if (S.phase === 'lost') {
       var row = extra.appendChild(el('div', { class: 'row' }));
       var again = row.appendChild(el('button', { type: 'button', class: 'restart primary' }, t('restart')));
@@ -1662,7 +1849,35 @@
     var b = row.appendChild(el('button', { type: 'button', class: 'imlost', 'aria-label': t('imLostAria') }, t('imLost')));
     listen(b, 'click', restartHere);
   }
+  // (design-v2 2단계) '목록에 없어요': 추측해서 고르지 않는다. 사용자가 직접 고르거나 그만
+  function renderAbsent(extra, step) {
+    extra.appendChild(el('p', { class: 'sub live-msg', role: 'status' }, t('absent', S.absent.want)));
+    var row = extra.appendChild(el('div', { class: 'row' }));
+    var pb = row.appendChild(el('button', { type: 'button', class: 'absent-pick primary' }, t('absentPick')));
+    listen(pb, 'click', function () {
+      S.phase = 'pick'; S.pickNote = ''; S.pickConfirm = !!step.confirm && !S.target; S.pickItems = S.absent.items; pickEls = absentEls;
+      render();
+    });
+    var x = row.appendChild(el('button', { type: 'button', class: 'stop2' }, t('stopHere')));
+    listen(x, 'click', function () { stop(true); });
+  }
+  // (design-v2 2단계) 누를 대상이 요청과 다름: 테두리 없이 멈춤. '이 항목이 맞아요' = 사용자가 직접 고른 것으로 서버에 남긴 뒤 다시 대조
+  function renderMismatch(extra, step) {
+    extra.appendChild(el('p', { class: 'sub live-msg', role: 'alert' }, t('mismatch', S.mismatch.want, S.mismatch.fp)));
+    var row = extra.appendChild(el('div', { class: 'row' }));
+    var again = row.appendChild(el('button', { type: 'button', class: 'restart primary' }, t('mismatchAgain')));
+    listen(again, 'click', function () { S.mismatch = null; S.phase = 'guide'; restartHere(); });
+    var use = row.appendChild(el('button', { type: 'button', class: 'mismatch-use' }, t('mismatchUse')));
+    listen(use, 'click', function () {
+      var fp = S.mismatch.fp;
+      S.mismatch = null; S.target = null; S.bindRes = {}; S.phase = 'confirm';
+      sapi('/pick', { pos: S.pos, action_id: step.action_id, name: fp }).catch(noop).then(function () { return check('pick'); });
+    });
+    var x = row.appendChild(el('button', { type: 'button', class: 'stop2' }, t('stopHere')));
+    listen(x, 'click', function () { stop(true); });
+  }
   function renderPick(extra, step) {
+    if (S.pickNote) extra.appendChild(el('p', { class: 'sub live-msg' }, S.pickNote));
     extra.appendChild(el('p', { class: 'sub' }, t('pickQ')));
     var f = extra.appendChild(el('input', { type: 'text', class: 'filter', 'aria-label': t('pickFilterAria'), placeholder: t('pickFilterPh') }));
     var box = extra.appendChild(el('div', { class: 'picks', role: 'list' }));
@@ -1674,6 +1889,12 @@
         listen(b, 'click', function () {
           S.picked[step.idx] = n; S.lastDid = null;
           var pr = sapi('/pick', { pos: S.pos, action_id: step.action_id, name: n }).catch(noop);   // 페이지를 옮겨도 기억
+          S.pickNote = '';
+          if (S.pickConfirm && S.live && step.target_check) {   // (design-v2 2단계) 고른 줄로 대상 대조를 거친 뒤 확인 창
+            S.pickConfirm = false; S.phase = 'confirm'; S.target = null;
+            pr.then(function () { return check('pick'); });
+            return;
+          }
           if (S.pickConfirm) { S.pickConfirm = false; S.phase = 'confirm'; render(); return; }   // 이제 그 항목으로 확인 창
           S.phase = 'guide';
           if (step.confirm) {   // 확인 단계에서 확인 뒤 고름/바꿈: 서버가 (다른 항목이면) 확인을 지웠는지 물어본 뒤에만 그림
@@ -1713,7 +1934,11 @@
     var mine = prevPk && /[A-Za-z\u3131-\uD79D]{2}/.test(prevPk[1]) ? prevPk[1] : null;
     var target = mine && step.item && mine !== step.item ? mine + ' / ' + step.item : (mine || step.item);
     var it = target && target !== pk ? ' ' + t('dlgItem', target) : '';
-    $('#axis-dlg-d').textContent = consequence(step) + it + (pk ? ' ' + t('dlgPicked', pk) : '');
+    if (S.live && S.target) {   // (design-v2 2단계) 서버가 대조한 live 대상 지문 + 어떻게 맞았는지
+      var how = S.target.how === 'user' ? t('dlgHowUser') : S.target.how === 'lexical' ? t('dlgHowLex', S.live.want || '')
+        : S.target.how === 'chain' ? t('dlgHowChain') : (S.target.how === 'llm' || S.bindHow === 'llm') ? t('dlgHowLlm') : '';
+      $('#axis-dlg-d').textContent = consequence(step) + ' ' + t('dlgTarget', S.target.text) + how;
+    } else $('#axis-dlg-d').textContent = consequence(step) + it + (pk ? ' ' + t('dlgPicked', pk) : '');
     labelled($('.dlg-next'), t('dlgNext'), step.text);
     $('.dialog').scrollTop = 0;
     var ack = $('.ack'), show = $('.show');
@@ -1747,6 +1972,7 @@
     if (p === 'guide' && step) s = $('.count').textContent + '. ' + $('.text').textContent;
     else if (p === 'pick' && step) s = $('.count').textContent + '. ' + step.text + ' ' + t('pickQ');
     else if (p === 'confirm' && step) s = $('#axis-dlg-t').textContent + '. ' + $('#axis-dlg-d').textContent;
+    else if ((p === 'absent' || p === 'mismatch') && step) s = $('.count').textContent + '. ' + (($('.live-msg') || {}).textContent || '');
     if (s && s !== lastSay) $('.sr-live').textContent = s;
     lastSay = s;
   }

@@ -32,7 +32,7 @@ def to_data(g: "Guide") -> dict:
     return {"sid": g.sid, "site": g.site, "query": g.query, "lang": g.lang, "result": g.result, "plan": g.plan,
             "rev": g.rev, "phase": g.phase, "pos": g.pos, "filled": sorted(g.filled), "picked": g.picked,
             "confirmed": sorted([list(x) for x in g.confirmed]), "replans": g.replans, "replan_from": [[k, v] for k, v in g.replan_from.items()],
-            "stuck": [[*k, v] for k, v in g.stuck.items()], "looped": g.looped, "checks": g.checks}
+            "stuck": [[*k, v] for k, v in g.stuck.items()], "looped": g.looped, "checks": g.checks, "live": g.live}
 
 
 def from_data(d: dict, **extra) -> "Guide":
@@ -40,7 +40,7 @@ def from_data(d: dict, **extra) -> "Guide":
     return Guide(sid=d["sid"], site=d["site"], query=d["query"], lang=d["lang"], result=d["result"], plan=d["plan"],
                  rev=d["rev"], phase=d["phase"], pos=d["pos"], filled=set(d["filled"]), picked=d["picked"],
                  confirmed={tuple(x) for x in d["confirmed"]}, replans=d["replans"], replan_from={k: v for k, v in d["replan_from"]},
-                 stuck={tuple(x[:3]): x[3] for x in d["stuck"]}, looped=d["looped"], checks=d["checks"], **extra)
+                 stuck={tuple(x[:3]): x[3] for x in d["stuck"]}, looped=d["looped"], checks=d["checks"], live=d.get("live") or {}, **extra)
 
 
 class SessionStore:

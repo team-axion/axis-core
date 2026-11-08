@@ -159,6 +159,11 @@ class SearchConfig:
     opt_docs: bool = False             # 같은 글자를 그 화면의 검색 문서(BM25)로 더함
     opt_check: Optional[str] = None    # None | "on"(요청 값이 닫힌 목록 밖이면 못 찾음 + 근거) | "shadow"(기록만, 결과는 그대로)
     opt_args: bool = False             # 같은 LLM 답에 args({칸: 값})를 받아 대조에 더함(graph_prompt가 args를 묻는 판이어야 함)
+    # (design-v2 2단계, 전부 기본 끔) 마지막 항목을 live 페이지에서 묶기 + 확인 창 대상 지문. axis/serve/live.py, docs/design-v2-step2.md
+    bind: Optional[str] = None         # None | "on": 항목 단계에서 위젯이 보낸 live 후보 줄을 묶음(LLM 0), 확인 단계 지문 대조
+    bind_llm: bool = False             # 어휘 묶기가 못 정하면(cross, tie) live 후보 이름 위에서 LLM 1회(S1+M식 live 고르기)
+    bind_walk: bool = False            # '목록에 없음'이면 다음 쪽 / 같은 항목으로 가는 다른 목록 화면으로 안내
+    form_pos: bool = False             # 한 URL 다단계 폼: 위젯이 보이는 단계(legend/입력칸)를 위치 판정에 씀
 
     @property
     def uses_llm(self) -> bool:
@@ -170,7 +175,8 @@ class SearchConfig:
             extra["dense_min"] = self.dense_min
         if self.rerank_prompt != "rerank-v0":
             extra["rerank_prompt"] = self.rerank_prompt
-        extra.update({k: getattr(self, k) for k in ("opt_lines", "opt_docs", "opt_check", "opt_args") if getattr(self, k)})
+        extra.update({k: getattr(self, k) for k in ("opt_lines", "opt_docs", "opt_check", "opt_args", "bind", "bind_llm",
+                                                     "bind_walk", "form_pos") if getattr(self, k)})
         return {"lex": self.lex.name, "rewrite": self.rewrite, "rerank": self.rerank,
                 "rerank_reject": self.rerank_reject, **({"global_pick": self.global_k} if self.global_pick else {}),
                 **({"graph_pick": [self.graph_states, self.graph_cap]} if self.graph_pick else {}),

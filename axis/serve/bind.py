@@ -11,6 +11,7 @@
    - tie: 여럿이 비슷 -> 사용자에게 상위 후보를 보여 주고 고르게(처음 것을 고르지 않음)
    - none: 글자로 확인 가능한 대상(named, 또는 한글 줄 목록의 described)인데 맞는 줄이 없음 -> '목록에 없어요'
    - cross: 한글 설명인데 줄이 전부 라틴 글자(글자로 못 가림) -> LLM 묶기(선택) 또는 사용자에게
+   - weak: 한글 설명인데 한글 줄과 글자가 안 맞음(바꿔 말한 것일 수 있음: '이사 신고' = '전입 신고') -> cross와 같게(글자로 '없음' 단정 안 함)
    - noinst: 요청에 대상이 없음 -> 묻기(추측 안 함)
 3. fp_check(w, fp_text, bound)  확인 단계: 클릭할 대상의 live 지문(행 글자 또는 화면 제목)이 요청 대상과 맞나
    -> {ok, how(user|bound|lexical|noinst), reason}. 사용자가 직접 고른 대상은 통과(명시적 선택).
@@ -35,11 +36,12 @@ FUNC_KO = {"예약", "신청", "취소", "연장", "등록", "참가", "철회",
 FUNC_EN = {"register", "hold", "place", "confirm", "cancel", "renew", "book", "booking", "submit", "subscribe", "yes",
            "please", "request", "apply", "reserve", "the", "a", "an", "of", "for", "to", "and", "my", "me", "it", "this"}
 _EMAIL = re.compile(r"[\w.+-]+@[\w-]+(\.[\w-]+)+")
-_PHONE = re.compile(r"\b\d{2,4}-\d{3,4}-\d{4}\b|\b\d{3}-\d{4}\b")
+# 숫자 경계는 \b가 아니라 앞뒤 숫자 없음으로('2345입니다'처럼 한글이 바로 붙음)
+_PHONE = re.compile(r"(?<![\d-])(?:\d{2,4}-\d{3,4}-\d{4}|\d{3}-\d{4})(?![\d-])")
 _DATE = re.compile(r"\d{1,2}\s*월\s*\d{1,2}\s*일|\d{1,2}\s*일|\b\d{4}-\d{2}-\d{2}\b|\d{1,2}\s*:\s*\d{2}|"
                    r"(오전|오후|저녁|아침|밤)?\s*\d{1,2}\s*시(\s*\d{1,2}\s*분)?|\d+\s*(명|인|박)|[월화수목금토일]요일")
 _LATIN_RUN = re.compile(r"[A-Za-z][A-Za-z0-9'&.\-]*(?:\s+[A-Za-z0-9][A-Za-z0-9'&.\-]*)*")
-_NUM = re.compile(r"\d{3,}(?:-\d+)*")
+_NUM = re.compile(r"(?<!\d)\d{3,}(?:-\d+)*")
 _HANGUL = re.compile(r"[가-힣]")
 _KO_WORD = re.compile(r"[가-힣]+")
 
@@ -165,9 +167,9 @@ def bind_rows(w: dict, rows: list[dict]) -> dict:
     top = [rows[k]["i"] for k in order[:5] if sc[k] > 0] or [r["i"] for r in rows[:5]]
     need = UNIQUE_MIN if w["kind"] == "named" else 0.34
     if s1 < need:
-        # 한글 설명인데 라틴 줄이 섞인 목록(한글 줄은 안 맞음): 글자로 '없음'이라 말할 근거가 약함 -> cross
-        st = "cross" if w["kind"] == "described" and not all(_HANGUL.search(t) for t in texts) else "none"
-        return {"status": st, "choice": None, "top": top if st == "cross" else [], "scores": [round(x, 2) for x in sc]}
+        # '없음'을 글자로 단정하는 것은 named(라틴 낱말 묶음·숫자)뿐. 한글 설명은 바꿔 말한 것일 수 있어서 weak(묻기 / LLM)
+        st = "none" if w["kind"] == "named" else "weak"
+        return {"status": st, "choice": None, "top": top if st == "weak" else [], "scores": [round(x, 2) for x in sc]}
     if s1 - s2 < MARGIN:
         return {"status": "tie", "choice": None, "top": [rows[k]["i"] for k in order[:5] if sc[k] >= s1 - MARGIN],
                 "scores": [round(x, 2) for x in sc]}
@@ -179,7 +181,8 @@ def fp_check(w: dict, fp_text: str, bound: Optional[dict] = None) -> dict:
     """확인 단계 대조. bound = {text, how(user|lexical|llm|map)} 이 단계 대상에 앞서 묶인 것(없으면 None).
     - how=user이고 지문에 그 글자가 있음 -> 통과(사용자가 고름)
     - named 요청: 지문에 요청 글자(라틴 묶음 60% / 숫자 전부)가 있어야 통과(LLM이 묶었어도)
-    - described: 묶인 글자가 지문에 있거나(lexical/llm), 한글 지문에 요청 낱말이 있으면 통과
+    - described: 묶인 글자가 지문에 있거나(lexical/llm), 한글 지문에 요청 낱말이 있거나, 같은 경로 앞 단계에서 묶은 줄이 있으면
+      (bound.earlier, 화면이 대상 이름을 안 보일 때) 통과
     - none: 대상 없는 요청 -> 통과(대상은 보여 줌)"""
     fp = norm(fp_text)
     if not fp:
@@ -196,6 +199,10 @@ def fp_check(w: dict, fp_text: str, bound: Optional[dict] = None) -> dict:
         return {"ok": True, "how": (bound or {}).get("how") or "bound", "reason": None}
     if _HANGUL.search(fp) and score(w, fp) >= 0.34:
         return {"ok": True, "how": "lexical", "reason": None}
+    if bound and bound.get("how") in ("lexical", "llm") and bound.get("earlier"):
+        # 이 화면이 대상 이름을 안 보임(saesol 시설 예약 화면 = '시설: gym-a'뿐): 같은 경로 앞 단계에서 묶은 줄을 대상으로 보임(chain).
+        # named 요청은 여기까지 안 옴(위에서 글자로 판정)
+        return {"ok": True, "how": "chain", "reason": None}
     return {"ok": False, "how": None, "reason": "described_unverified" if not _HANGUL.search(fp) else "described_mismatch"}
 
 
