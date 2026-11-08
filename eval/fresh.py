@@ -24,8 +24,8 @@ DEPTH = 3
 
 
 def fixture(site: str):
-    from tests.fixtures import riverside_lib, saesol_gov
-    return {"saesol-gov": saesol_gov, "riverside-lib": riverside_lib}[site]
+    from tests.fixtures import ongil_bike, riverside_lib, saesol_gov
+    return {"saesol-gov": saesol_gov, "riverside-lib": riverside_lib, "ongil-bike": ongil_bike}[site]
 
 
 def build(site: str) -> None:

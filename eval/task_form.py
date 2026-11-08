@@ -40,7 +40,7 @@ SPLIT = "team"
 EXAMPLES = ROOT / "docs" / "handoff-task-form-examples.jsonl"   # 예시(평가에 안 씀). id 앞머리 tex-는 이 파일 전용
 # 사이트 id -> 픽스처 모듈(tests/fixtures). serve()가 (server, origin)을 돌려준다
 FIXTURES = {"saesol-gov": "saesol_gov", "riverside-lib": "riverside_lib", "hanbit-living": "widget_v2_site",
-            "mini-admin": "mini_admin", "mini-admin-ko": "mini_admin_ko", "shop-site": "shop_site"}
+            "mini-admin": "mini_admin", "mini-admin-ko": "mini_admin_ko", "shop-site": "shop_site", "ongil-bike": "ongil_bike"}
 FIELDS = ("id", "site", "split", "start", "request", "variants", "expected", "irreversible", "naming", "goal", "routes",
           "pick", "inputs", "map_goal", "gold_src", "notes")      # eval/fresh_gold.FIELDS와 같음(그쪽은 playwright를 import)
 ID_RX = re.compile(r"^t[a-z]{1,4}-[a-z]{1,4}\d{2,3}$")
