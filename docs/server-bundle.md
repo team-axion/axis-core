@@ -199,6 +199,7 @@ python scripts/smoke_deploy.py --url http://127.0.0.1:8765 --admin-url http://12
   ```
   로컬(도커 없이): `sqlite3 .bundle-data/axis.db ".backup backup/axis.db"`(또는 위 파이썬 한 줄) + `cp -R .bundle-data/maps`(로컬 기본 지도 루트는 레포 `maps/`라 git이 백업).
 - 복원: `docker compose down` → 볼륨에 `maps/`와 `axis.db`를 되돌림(`docker compose cp ./backup/maps axis:/data/` 는 컨테이너가 있어야 하므로, 멈춘 컨테이너에 `docker compose cp`, 또는 `docker run --rm -v axis_axis-data:/data -v $PWD/backup:/b alpine cp -a /b/. /data/`) → `docker compose up -d` → `/readyz`, `/admin/sites`로 ACTIVE 확인. 지도만 되돌리는 것은 복원이 아니라 `rollback`으로.
+  - 2026-11-08 새 클론에서 해 본 결과(`docs/handoff-deploy.md` §7.2, §9): 맥 colima에서 레포 경로가 VM에 공유되지 않으면 위 `docker run … -v $PWD/backup:/b` 복사는 rc 0인데 아무것도 안 옮긴다. `docker compose cp`로 넣은 파일은 호스트 uid라 `chown -R 10001:999 /data`를 해야 DB에 쓸 수 있다 [측정].
 - 보존 기간 정리는 자동(하루 한 번). 손으로: `docker compose exec axis python -m axis.bundle prune --days 30`.
 
 ### 9.5 스모크 테스트 (`scripts/smoke_deploy.py`)
@@ -224,6 +225,7 @@ python scripts/smoke_deploy.py --url http://127.0.0.1:8765 --admin-url http://12
 ## 11. 안 한 것, 한계, 이율원 확인할 것
 
 - **도커 이미지는 `WITH_BROWSER=0`만 실제로 만들어 봤다** [측정]: `python scripts/docker_dryrun.py --build` → 빌드 rc 0(22.5초, 이 맥 도커 29.5.2, 레이어 캐시 있음), 이미지 125.6 MB, `--read-only --tmpfs /tmp --cap-drop ALL`로 띄운 컨테이너의 `/healthz`·`/readyz` 200. `WITH_BROWSER=1` 이미지(`playwright install --with-deps chromium`, 수백 MB)와 compose 전체(`docker compose up`, secret 파일, 포트 8000-8003)는 안 해 봤다 [추론: 같은 Dockerfile, 공식 설치 명령].
+  - 2026-11-08 handoff에서 맥 colima(리눅스 VM)로 compose 전체(브라우저 없음/있음), secret 파일 권한, 관리 API, 스케줄러 run, 백업과 복원까지 해 봤다. 결과와 다른 점은 `docs/handoff-deploy.md` §9 [측정].
 - 여러 인스턴스/로드 밸런서: 안 함(세션이 메모리 + 파일 SQLite). 인스턴스 하나를 잠금으로 강제.
 - 스케줄러는 놓친 시각을 따라잡지 않고, drift-report 권고로 자동 run을 거는 것(`rebuild_recommended`)도 안 했다(권고는 관리 화면 `/admin/drift`에서 사람이 보고 `/admin/run`).
 - 실사이트 스케줄은 코드 경로와 규칙만 테스트했고(설정 검사, siteguard 설정 파일) 실제로 실사이트를 빌드하지 않았다(작업 규칙: 실사이트 요청 0).
