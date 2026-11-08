@@ -696,3 +696,19 @@
 `python -m eval.bt_runs calibrate` → `results/builder-templates/tau.json`. shop을 split으로 빌드(문서 57)해 낱말 칸 인스턴스 쌍 16개(같은 정답 상태 7):
 상품끼리(같음) J 0.56-0.78, 품절 상품 대 보통 상품(정답이 다름) 0.27-0.56, `/pages/about-us|terms|shipping`(정답이 다름) 0.75-1.0.
 balanced accuracy 최고 0.778 구간의 가운데 = **τ 0.505**. 정적 형제(`/pages/*`)는 본문 구조가 같아서(J 1.0) 이 가드로는 원리상 못 가른다(map-completeness §9.4 예상 한계 그대로) — 그런 화면은 항목 수집(2)이 이름으로 찾게 하는 몫이다.
+
+### 사전 등록 뒤 2: 남길 것 규칙 결과 (fresh4, S0, 실행 뒤에 적음)
+
+`python -m eval.bt_report` §5 [측정]: 항목 수집 F − F−items = +3.3%p [−3.3, +11.1] → **남김**, 제목 패턴 F − F−titles = 0.0%p → **남김**(규칙이 '≥ 0'),
+내용 가드 F − F−guard = **−1.1%p** [−3.9, +1.1](300 에피소드 중 2개 차이), '못 찾음' −0.8%p → 규칙대로 **뺌**.
+- 그래서 **최종 설정 = F−guard(merge + `--harvest-items 30` + `--title-pattern`)**, 헤드라인은 A 대 F−guard. F(가드 포함) 숫자는 같이 적되 헤드라인으로 안 쓴다.
+- [판단] 가드는 지도 정확도(saesol 경로 유효 0.65 → 0.94, riverside 0.88 → 1.00, shop 손해 0)와 본 과제 표현(absent 20 → 2)을 크게 고쳤지만,
+  LLM 0 시스템(BM25)은 늘어난 상태를 잘 못 쓴다(한국어 요청 vs 영어 화면, 폼 화면 대신 제출 버튼을 못 고름). 규칙을 S0로 정한 것이
+  가드에 불리했을 수 있다 — B0(LLM 선택)에서 다시 재야 하는데 학교 LLM이 502라 대기. 규칙은 바꾸지 않는다. 기본값은 빌더에서 바꾸지 않음(전부 옵션).
+- B0 전(before) 실행은 `eval.run`이 LLM 서버가 꺼져 있으면 시작을 거부해서(캐시만 모드 없음) 이번에는 graph-stage3 커밋 결과(같은 coverage/llm 지도)를 전 숫자로 쓴다.
+
+### 사전 등록 뒤 3: 빌드 결정성에서 본 것 → 고침 (측정 뒤, 규칙 아닌 버그)
+
+F를 두 번 빌드하면 4곳 모두 상태/행동 ID 집합이 같고(Jaccard 1.0, dst 일치 1.0), 항목 집합은 shop/saesol/riverside 같음, **mini-admin만 68 대 70**.
+mini-admin 첫 화면의 주문 피드(로드마다 무작위, 안정성 규칙상 불안정 → collapse)에서 링크를 항목으로 모았기 때문. 불안정 요소(collapse/drop, volatile 영역)는
+다음에 없을 항목이라 수집에서 뺀다(`harvest_snap`). riverside/saesol 항목이 이 고침으로 안 바뀌는지 다시 빌드해서 확인한다(fix1).

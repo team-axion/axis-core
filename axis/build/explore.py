@@ -507,15 +507,19 @@ class Explorer:
         if t and t not in node.titles and len(node.titles) < 5:
             node.titles.append(t)
         if self.cfg.harvest_items > 0:
-            self.harvest_snap(node.key, snap)
+            self.harvest_snap(node, snap)
 
-    def harvest_snap(self, key: Key, snap: Snap) -> None:
+    def harvest_snap(self, node: Node, snap: Snap) -> None:
         """같은 영역(ctx)·role=link·같은 href 템플릿(* 있음) 링크 3개 이상 = 묶음 규칙의 멤버를 항목 후보로. 이름이 같은 묶음
-        (모두 '예약하기')은 이름으로 못 가르므로 뺀다. 순서 = DOM 순서, 같은 (상태, ctx, href)는 한 번만."""
+        (모두 '예약하기')은 이름으로 못 가르므로 뺀다. 순서 = DOM 순서, 같은 (상태, ctx, href)는 한 번만.
+        안정성 규칙상 불안정한 요소(로드마다 바뀌는 피드 항목, collapse/drop)는 안 모은다(다음에 없을 항목)."""
+        key = node.key
         by: dict = {}
         for e in snap.elements:
             h = e.get("href")
             if e.get("role") != "link" or not h or not F.usable(e) or snap.extra(e).get("consent"):
+                continue
+            if node.stab.decision.get(ekey(e), "concrete") != "concrete" or node.stab.slot_region(e.get("region")) in node.stab.volatile:
                 continue
             kind, tmpl = self.href_info(e, snap.url)
             if kind == "same" and "*" in tmpl:
