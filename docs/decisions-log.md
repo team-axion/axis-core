@@ -796,3 +796,12 @@ mini-admin 첫 화면의 주문 피드(로드마다 무작위, 안정성 규칙�
 - 개발 결과 [측정]: 오프라인 재생 걸림 0/300(K5 통과, 옛 fresh 0/340), B0s 기준 재현 300/300, C 걸림 0, PC M1 −0.6%p [−3.3, +1.7]·unreachable −2.5%p, PCA unreachable −7.5%p [−16.7, +1.7], 줄만(PCl) = 줄+문서(PC)와 같은 성공 수.
 - **판정 설정(동결)**: 대조 규칙·프롬프트(graph-v0fs-opt, graph-v0fs-args)·프리셋은 `e5d1cd01` 그대로. 주 변형은 사전 등록대로 PC(PCl로 바꾸지 않음: 개발에서 차이 없음). fresh4에서 B0s, C, PC, P, PCA를 변형마다 한 번 돌린다(PCl/Pl은 안 돌림). 순서: fresh4 오프라인 재생(C, LLM 0) → B0s/C(캐시) → PC → P(캐시) → PCA.
 - 프롬프트 문장은 개발 실패(f3r14 '수령 지점을 Westside로 바꿔줘' = 값은 목록에 있는데 바꾸기 기능이 없음)를 보고도 안 고쳤다: 사례 하나에 맞춘 문장을 더하면 과적합이고 다시 개발 실행이 필요.
+
+### 판정 결과와 그 뒤 결정 (fresh4, 동결 `e5d1cd01`)
+
+- [측정] fresh4 오프라인 재생: arg 20 중 13 걸림, reachable/nc 걸림 0. 실제 실행 C: reach+nc 40/180 그대로, unreachable 77 → 90/120(+10.8%p [+0.8, +22.5], p=0.125). PC: reach+nc 34/180(M1 아래 끝 −7.8%p) → K1 kill. P K3 kill(투영 끔). PCA K4 안 권함. 표 `results/design-v2-step1/report.md`, 문서 `docs/design-v2-step1.md`.
+- **C의 이득은 전부 본 6과제 안**: 6과제를 뺀 54과제에서 C 걸림 0·차이 0. 사전 등록 K2는 fresh4 전체에 걸었으므로 '대조 유지'지만, 이 변경의 효과 주장은 fresh5 전에는 하지 않는다(보고서·슬라이드에 넣지 말 것 — 넣는다면 '본 과제에서만'을 같이).
+- **기본값은 그대로 끔**: 서버 `SearchConfig()`와 eval 기존 프리셋 동작 변화 0(테스트로 확인). 데모/fresh5에서 켤 것은 `opt_check="on"`만(프롬프트·목록 그대로, LLM 추가 0) — 소유자 확인 필요.
+- 투영 프롬프트를 '없음' 규칙 문장 없이 다시 시험하는 것은 fresh4를 본 뒤라 여기서 안 함(fresh5 사전 등록 후보).
+- **push 안 함**: 공통 규칙('NEVER push')과 작업 지시('push')가 충돌 → 되돌리기 어려운 쪽을 안 하고 로컬 커밋만(앞 브랜치들과 같은 판단). main에 안 합침.
+- slides/, report/ 안 고침. ACTIVE 지도·results/final-v1·numbers.json 안 고침.
