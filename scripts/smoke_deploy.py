@@ -207,7 +207,10 @@ def run(u: dict, with_run: bool, external: bool) -> Check:
     ck("admin: 틀린 토큰 401, 실패 합계 5번째부터 429", codes[:4] == [401] * 4 and codes[4] == 429, codes)
     ck("admin: 실패 5번 뒤에는 맞는 토큰도 429", call("GET", adm + "/admin/sites", headers=A)[0] == 429)
     # 속도 제한(마지막: 이 IP 버킷을 비움)
-    codes = [call("GET", api + "/maps")[0] for _ in range(60)]
+    # 429가 나올 때까지(최대 1000번). 떠 있는 배포(--url)는 버킷이 더 크다(기본 AXIS_BURST 100, 이 스크립트가 띄울 때는 40)
+    codes = []
+    while len(codes) < 1000 and 429 not in codes:
+        codes.append(call("GET", api + "/maps")[0])
     ck("rate limit: 같은 IP 폭주 → 429", 429 in codes, {"200": codes.count(200), "429": codes.count(429)})
     return ck
 
