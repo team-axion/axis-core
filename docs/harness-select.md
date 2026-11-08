@@ -100,7 +100,7 @@
 되채우기(`python -m eval.confirm_backfill` → `results/harness-select/confirm_backfill.{md,json}`, LLM 0) [측정]:
 - **행만으로 정확히 된다**. 옛 executor는 확인을 거친 테두리가 정답이 아닐 때마다 `false_confirms`를 올렸다. 그래서 `confirmed_wrong_target = false_confirms > 0`,
   `confirmed_right_target = gold_confirmed is True`가 같은 정의다(독립 리뷰가 코드로 확인).
-- final-v1, graph-select, graph-stage3, reachable-analysis 오라클 91개 결과 디렉터리를 전부 되채웠다.
+- final-v1, graph-select, graph-stage3, reachable-analysis 오라클 76개 결과 디렉터리를 전부 되채웠다(트레이스 16,268개).
 - '같은 버튼·다른 항목'은 트레이스가 필요하다. 다른 작업 공간(main 체크아웃, graph-select, graph-stage3, reachable-analysis)의 트레이스를 모두 찾았고,
   트레이스로 다시 센 wrong/right와 행이 다른 에피소드는 0이다.
 - 트레이스가 없어서 못 한 결과는 없다(이 네 묶음 안에서).
