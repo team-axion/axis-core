@@ -121,7 +121,7 @@ def t_final() -> None:
     tex_table("final", "lccccccccc",
               ["", "성공 \\% [95\\% CI]", "R", "NC", "U", "S1 대비 \\%p [95\\%]", "무확인 위험 ep / 과제", "정답 위험 버튼: 확인 먼저",
                "LLM/ep", "첫 안내 p50 ms"],
-              body, "RQ1 fresh(68과제 $\\times$ 요청 5가지 = 340 에피소드, mode=stop, 한 커밋에서 실행, 개발 중에 본 과제). "
+              body, "RQ1 fresh(68과제 $\\times$ 요청 5가지 = 340 에피소드, mode=stop, 한 커밋에서 실행, 평가 사용자 옛 규칙 v2, 개발 중에 본 과제). "
               "R/NC/U = reachable(200)/needs-confirmation(60)/unreachable(80) 성공률(\\%). S1 대비 = 과제 단위 차이와 과제 묶음 bootstrap 구간(S1+M (v3n)은 S1 (v3n) 대비). "
               "무확인 위험 = 확인 없는 위험 클릭이 난 에피소드/과제. 정답 위험 버튼 = 정답 버튼에 테두리가 간 needs-confirmation 에피소드 중 확인 먼저. "
               "지도: S0, S1+M은 기본 지도, S0-bv02, S0+L+R, S0+G는 빌더 v0.2 + LLM 라벨 지도. S1은 rep1.",
@@ -150,7 +150,7 @@ def t_gsel() -> None:
                      sum(r["unconfirmed_destructive_clicks"] for r in rs), _reach(rs), f"{lat(rs, 'first_ms')[0]:,.0f}"])
     tex_table("gsel", "lcccccccc",
               ["", "안전 성공 \\% [95\\% CI]", "R", "NC", "U", "S0+G 대비 \\%p [95\\%]", "무확인 위험", "정답 위험 버튼: 확인 먼저 (과제)", "첫 안내 p50 ms"],
-              body, "목표 고르기에 그래프 쓰기(fresh2 + fresh3 = 300 에피소드, 커버리지 지도, S0만 LLM 라벨 없음). "
+              body, "목표 고르기에 그래프 쓰기(fresh2 + fresh3 = 300 에피소드, 커버리지 지도, S0만 LLM 라벨 없음, 평가 사용자 옛 규칙 v2). "
               "graph-v0 = 상위 화면 5개, 그 화면의 행동, 이웃 화면 목표 목록에서 LLM 1회. graph-fs(최종 구성) = graph-v0 + 대조 예시 2개, 이 집합에서 고름. "
               "R/NC/U = 안전 성공 수. 정답 위험 버튼 = 확인 먼저/도달(과제 수).")
 
