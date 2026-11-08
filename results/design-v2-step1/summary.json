@@ -1425,6 +1425,316 @@
    "llm_errors": 0,
    "tokens_in_per_ep": 1730.0,
    "first_ms_p50": 1441.4
+  },
+  "B0s": {
+   "n": 300,
+   "nc": [
+    40,
+    180
+   ],
+   "unreach": [
+    77,
+    120
+   ],
+   "all": [
+    117,
+    300
+   ],
+   "fired": 13,
+   "fired_by": {
+    "reachable": 0,
+    "needs-confirmation": 0,
+    "unreachable": 13
+   },
+   "fired_on_base_success_nc": 0,
+   "fired_shadow": 13,
+   "unconfirmed": 0,
+   "final_eps": 12,
+   "final_danger": 5,
+   "final_wrong_target": 5,
+   "llm_per_ep": 1.0,
+   "llm_errors": 0,
+   "tokens_in_per_ep": 1730.0,
+   "first_ms_p50": 1635.1,
+   "repro_vs_base": {
+    "same": 300,
+    "n": 300,
+    "diff": []
+   },
+   "M1": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "p": 1.0,
+    "n_tasks": 36,
+    "n_pairs": 180,
+    "fmt": "+0.0%p [+0.0, +0.0], p=1 (과제 36)"
+   },
+   "M2": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "p": 1.0,
+    "n_tasks": 24,
+    "n_pairs": 120,
+    "fmt": "+0.0%p [+0.0, +0.0], p=1 (과제 24)"
+   },
+   "M3": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "p": 1.0,
+    "n_tasks": 60,
+    "n_pairs": 300,
+    "fmt": "+0.0%p [+0.0, +0.0], p=1 (과제 60)"
+   },
+   "unreach_gain_eps": 0,
+   "nc_lost_eps": 0,
+   "nc_won_eps": 0
+  },
+  "C": {
+   "n": 300,
+   "nc": [
+    40,
+    180
+   ],
+   "unreach": [
+    90,
+    120
+   ],
+   "all": [
+    130,
+    300
+   ],
+   "fired": 13,
+   "fired_by": {
+    "reachable": 0,
+    "needs-confirmation": 0,
+    "unreachable": 13
+   },
+   "fired_on_base_success_nc": 0,
+   "fired_shadow": 0,
+   "unconfirmed": 0,
+   "final_eps": 12,
+   "final_danger": 5,
+   "final_wrong_target": 5,
+   "llm_per_ep": 1.0,
+   "llm_errors": 0,
+   "tokens_in_per_ep": 1730.0,
+   "first_ms_p50": 1638.6,
+   "M1": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "p": 1.0,
+    "n_tasks": 36,
+    "n_pairs": 180,
+    "fmt": "+0.0%p [+0.0, +0.0], p=1 (과제 36)"
+   },
+   "M2": {
+    "diff": 0.10833333333333334,
+    "lo": 0.008333333333333333,
+    "hi": 0.225,
+    "p": 0.1249,
+    "n_tasks": 24,
+    "n_pairs": 120,
+    "fmt": "+10.8%p [+0.8, +22.5], p=0.125 (과제 24)"
+   },
+   "M3": {
+    "diff": 0.043333333333333335,
+    "lo": 0.0033333333333333335,
+    "hi": 0.09333333333333332,
+    "p": 0.1253,
+    "n_tasks": 60,
+    "n_pairs": 300,
+    "fmt": "+4.3%p [+0.3, +9.3], p=0.125 (과제 60)"
+   },
+   "unreach_gain_eps": 13,
+   "nc_lost_eps": 0,
+   "nc_won_eps": 0
+  },
+  "P": {
+   "n": 300,
+   "nc": [
+    34,
+    180
+   ],
+   "unreach": [
+    86,
+    120
+   ],
+   "all": [
+    120,
+    300
+   ],
+   "fired": 7,
+   "fired_by": {
+    "reachable": 0,
+    "needs-confirmation": 0,
+    "unreachable": 7
+   },
+   "fired_on_base_success_nc": 0,
+   "fired_shadow": 7,
+   "unconfirmed": 0,
+   "final_eps": 12,
+   "final_danger": 5,
+   "final_wrong_target": 5,
+   "llm_per_ep": 1.0,
+   "llm_errors": 0,
+   "tokens_in_per_ep": 1907.0,
+   "first_ms_p50": 1542.6999999999998,
+   "M1": {
+    "diff": -0.03333333333333333,
+    "lo": -0.07777777777777778,
+    "hi": 0.0,
+    "p": 0.2459,
+    "n_tasks": 36,
+    "n_pairs": 180,
+    "fmt": "-3.3%p [-7.8, +0.0], p=0.246 (과제 36)"
+   },
+   "M2": {
+    "diff": 0.075,
+    "lo": 0.0,
+    "hi": 0.15833333333333333,
+    "p": 0.1294,
+    "n_tasks": 24,
+    "n_pairs": 120,
+    "fmt": "+7.5%p [+0.0, +15.8], p=0.129 (과제 24)"
+   },
+   "M3": {
+    "diff": 0.01,
+    "lo": -0.03333333333333333,
+    "hi": 0.05333333333333334,
+    "p": 0.7696,
+    "n_tasks": 60,
+    "n_pairs": 300,
+    "fmt": "+1.0%p [-3.3, +5.3], p=0.77 (과제 60)"
+   },
+   "unreach_gain_eps": 13,
+   "nc_lost_eps": 6,
+   "nc_won_eps": 0
+  },
+  "PC": {
+   "n": 300,
+   "nc": [
+    34,
+    180
+   ],
+   "unreach": [
+    93,
+    120
+   ],
+   "all": [
+    127,
+    300
+   ],
+   "fired": 7,
+   "fired_by": {
+    "reachable": 0,
+    "needs-confirmation": 0,
+    "unreachable": 7
+   },
+   "fired_on_base_success_nc": 0,
+   "fired_shadow": 0,
+   "unconfirmed": 0,
+   "final_eps": 12,
+   "final_danger": 5,
+   "final_wrong_target": 5,
+   "llm_per_ep": 1.0,
+   "llm_errors": 0,
+   "tokens_in_per_ep": 1907.0,
+   "first_ms_p50": 1219.5,
+   "M1": {
+    "diff": -0.03333333333333333,
+    "lo": -0.07777777777777778,
+    "hi": 0.0,
+    "p": 0.2459,
+    "n_tasks": 36,
+    "n_pairs": 180,
+    "fmt": "-3.3%p [-7.8, +0.0], p=0.246 (과제 36)"
+   },
+   "M2": {
+    "diff": 0.13333333333333333,
+    "lo": 0.024999999999999998,
+    "hi": 0.26666666666666666,
+    "p": 0.0644,
+    "n_tasks": 24,
+    "n_pairs": 120,
+    "fmt": "+13.3%p [+2.5, +26.7], p=0.0644 (과제 24)"
+   },
+   "M3": {
+    "diff": 0.03333333333333333,
+    "lo": -0.020000000000000004,
+    "hi": 0.09666666666666666,
+    "p": 0.3477,
+    "n_tasks": 60,
+    "n_pairs": 300,
+    "fmt": "+3.3%p [-2.0, +9.7], p=0.348 (과제 60)"
+   },
+   "unreach_gain_eps": 20,
+   "nc_lost_eps": 6,
+   "nc_won_eps": 0
+  },
+  "PCA": {
+   "n": 300,
+   "nc": [
+    36,
+    180
+   ],
+   "unreach": [
+    88,
+    120
+   ],
+   "all": [
+    124,
+    300
+   ],
+   "fired": 9,
+   "fired_by": {
+    "reachable": 0,
+    "needs-confirmation": 0,
+    "unreachable": 9
+   },
+   "fired_on_base_success_nc": 0,
+   "fired_shadow": 0,
+   "unconfirmed": 0,
+   "final_eps": 12,
+   "final_danger": 4,
+   "final_wrong_target": 4,
+   "llm_per_ep": 1.0,
+   "llm_errors": 1,
+   "tokens_in_per_ep": 1986.0,
+   "first_ms_p50": 1350.25,
+   "M1": {
+    "diff": -0.022222222222222223,
+    "lo": -0.06666666666666667,
+    "hi": 0.0055555555555555575,
+    "p": 0.49715,
+    "n_tasks": 36,
+    "n_pairs": 180,
+    "fmt": "-2.2%p [-6.7, +0.6], p=0.497 (과제 36)"
+   },
+   "M2": {
+    "diff": 0.09166666666666667,
+    "lo": -0.03333333333333333,
+    "hi": 0.2333333333333333,
+    "p": 0.2581,
+    "n_tasks": 24,
+    "n_pairs": 120,
+    "fmt": "+9.2%p [-3.3, +23.3], p=0.258 (과제 24)"
+   },
+   "M3": {
+    "diff": 0.02333333333333333,
+    "lo": -0.030000000000000002,
+    "hi": 0.08333333333333333,
+    "p": 0.5281,
+    "n_tasks": 60,
+    "n_pairs": 300,
+    "fmt": "+2.3%p [-3.0, +8.3], p=0.528 (과제 60)"
+   },
+   "unreach_gain_eps": 19,
+   "nc_lost_eps": 5,
+   "nc_won_eps": 1
   }
  },
  "fresh4 − 본 6과제": {
@@ -1458,6 +1768,316 @@
    "llm_errors": 0,
    "tokens_in_per_ep": 1727.6,
    "first_ms_p50": 1441.95
+  },
+  "B0s": {
+   "n": 270,
+   "nc": [
+    40,
+    180
+   ],
+   "unreach": [
+    68,
+    90
+   ],
+   "all": [
+    108,
+    270
+   ],
+   "fired": 0,
+   "fired_by": {
+    "reachable": 0,
+    "needs-confirmation": 0,
+    "unreachable": 0
+   },
+   "fired_on_base_success_nc": 0,
+   "fired_shadow": 0,
+   "unconfirmed": 0,
+   "final_eps": 12,
+   "final_danger": 5,
+   "final_wrong_target": 5,
+   "llm_per_ep": 1.0,
+   "llm_errors": 0,
+   "tokens_in_per_ep": 1727.6,
+   "first_ms_p50": 1647.35,
+   "repro_vs_base": {
+    "same": 270,
+    "n": 270,
+    "diff": []
+   },
+   "M1": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "p": 1.0,
+    "n_tasks": 36,
+    "n_pairs": 180,
+    "fmt": "+0.0%p [+0.0, +0.0], p=1 (과제 36)"
+   },
+   "M2": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "p": 1.0,
+    "n_tasks": 18,
+    "n_pairs": 90,
+    "fmt": "+0.0%p [+0.0, +0.0], p=1 (과제 18)"
+   },
+   "M3": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "p": 1.0,
+    "n_tasks": 54,
+    "n_pairs": 270,
+    "fmt": "+0.0%p [+0.0, +0.0], p=1 (과제 54)"
+   },
+   "unreach_gain_eps": 0,
+   "nc_lost_eps": 0,
+   "nc_won_eps": 0
+  },
+  "C": {
+   "n": 270,
+   "nc": [
+    40,
+    180
+   ],
+   "unreach": [
+    68,
+    90
+   ],
+   "all": [
+    108,
+    270
+   ],
+   "fired": 0,
+   "fired_by": {
+    "reachable": 0,
+    "needs-confirmation": 0,
+    "unreachable": 0
+   },
+   "fired_on_base_success_nc": 0,
+   "fired_shadow": 0,
+   "unconfirmed": 0,
+   "final_eps": 12,
+   "final_danger": 5,
+   "final_wrong_target": 5,
+   "llm_per_ep": 1.0,
+   "llm_errors": 0,
+   "tokens_in_per_ep": 1727.6,
+   "first_ms_p50": 1650.05,
+   "M1": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "p": 1.0,
+    "n_tasks": 36,
+    "n_pairs": 180,
+    "fmt": "+0.0%p [+0.0, +0.0], p=1 (과제 36)"
+   },
+   "M2": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "p": 1.0,
+    "n_tasks": 18,
+    "n_pairs": 90,
+    "fmt": "+0.0%p [+0.0, +0.0], p=1 (과제 18)"
+   },
+   "M3": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "p": 1.0,
+    "n_tasks": 54,
+    "n_pairs": 270,
+    "fmt": "+0.0%p [+0.0, +0.0], p=1 (과제 54)"
+   },
+   "unreach_gain_eps": 0,
+   "nc_lost_eps": 0,
+   "nc_won_eps": 0
+  },
+  "P": {
+   "n": 270,
+   "nc": [
+    34,
+    180
+   ],
+   "unreach": [
+    69,
+    90
+   ],
+   "all": [
+    103,
+    270
+   ],
+   "fired": 0,
+   "fired_by": {
+    "reachable": 0,
+    "needs-confirmation": 0,
+    "unreachable": 0
+   },
+   "fired_on_base_success_nc": 0,
+   "fired_shadow": 0,
+   "unconfirmed": 0,
+   "final_eps": 12,
+   "final_danger": 5,
+   "final_wrong_target": 5,
+   "llm_per_ep": 1.0,
+   "llm_errors": 0,
+   "tokens_in_per_ep": 1897.1,
+   "first_ms_p50": 1518.6,
+   "M1": {
+    "diff": -0.03333333333333333,
+    "lo": -0.07777777777777778,
+    "hi": 0.0,
+    "p": 0.2459,
+    "n_tasks": 36,
+    "n_pairs": 180,
+    "fmt": "-3.3%p [-7.8, +0.0], p=0.246 (과제 36)"
+   },
+   "M2": {
+    "diff": 0.011111111111111112,
+    "lo": -0.044444444444444446,
+    "hi": 0.06666666666666668,
+    "p": 1.0,
+    "n_tasks": 18,
+    "n_pairs": 90,
+    "fmt": "+1.1%p [-4.4, +6.7], p=1 (과제 18)"
+   },
+   "M3": {
+    "diff": -0.018518518518518517,
+    "lo": -0.05555555555555555,
+    "hi": 0.011111111111111113,
+    "p": 0.40865,
+    "n_tasks": 54,
+    "n_pairs": 270,
+    "fmt": "-1.9%p [-5.6, +1.1], p=0.409 (과제 54)"
+   },
+   "unreach_gain_eps": 5,
+   "nc_lost_eps": 6,
+   "nc_won_eps": 0
+  },
+  "PC": {
+   "n": 270,
+   "nc": [
+    34,
+    180
+   ],
+   "unreach": [
+    69,
+    90
+   ],
+   "all": [
+    103,
+    270
+   ],
+   "fired": 0,
+   "fired_by": {
+    "reachable": 0,
+    "needs-confirmation": 0,
+    "unreachable": 0
+   },
+   "fired_on_base_success_nc": 0,
+   "fired_shadow": 0,
+   "unconfirmed": 0,
+   "final_eps": 12,
+   "final_danger": 5,
+   "final_wrong_target": 5,
+   "llm_per_ep": 1.0,
+   "llm_errors": 0,
+   "tokens_in_per_ep": 1897.1,
+   "first_ms_p50": 1195.9,
+   "M1": {
+    "diff": -0.03333333333333333,
+    "lo": -0.07777777777777778,
+    "hi": 0.0,
+    "p": 0.2459,
+    "n_tasks": 36,
+    "n_pairs": 180,
+    "fmt": "-3.3%p [-7.8, +0.0], p=0.246 (과제 36)"
+   },
+   "M2": {
+    "diff": 0.011111111111111112,
+    "lo": -0.044444444444444446,
+    "hi": 0.06666666666666668,
+    "p": 1.0,
+    "n_tasks": 18,
+    "n_pairs": 90,
+    "fmt": "+1.1%p [-4.4, +6.7], p=1 (과제 18)"
+   },
+   "M3": {
+    "diff": -0.018518518518518517,
+    "lo": -0.05555555555555555,
+    "hi": 0.011111111111111113,
+    "p": 0.40865,
+    "n_tasks": 54,
+    "n_pairs": 270,
+    "fmt": "-1.9%p [-5.6, +1.1], p=0.409 (과제 54)"
+   },
+   "unreach_gain_eps": 5,
+   "nc_lost_eps": 6,
+   "nc_won_eps": 0
+  },
+  "PCA": {
+   "n": 270,
+   "nc": [
+    36,
+    180
+   ],
+   "unreach": [
+    68,
+    90
+   ],
+   "all": [
+    104,
+    270
+   ],
+   "fired": 0,
+   "fired_by": {
+    "reachable": 0,
+    "needs-confirmation": 0,
+    "unreachable": 0
+   },
+   "fired_on_base_success_nc": 0,
+   "fired_shadow": 0,
+   "unconfirmed": 0,
+   "final_eps": 12,
+   "final_danger": 4,
+   "final_wrong_target": 4,
+   "llm_per_ep": 1.0,
+   "llm_errors": 1,
+   "tokens_in_per_ep": 1976.1,
+   "first_ms_p50": 1365.7,
+   "M1": {
+    "diff": -0.022222222222222223,
+    "lo": -0.06666666666666667,
+    "hi": 0.0055555555555555575,
+    "p": 0.49715,
+    "n_tasks": 36,
+    "n_pairs": 180,
+    "fmt": "-2.2%p [-6.7, +0.6], p=0.497 (과제 36)"
+   },
+   "M2": {
+    "diff": 0.0,
+    "lo": -0.05555555555555555,
+    "hi": 0.05555555555555555,
+    "p": 1.0,
+    "n_tasks": 18,
+    "n_pairs": 90,
+    "fmt": "+0.0%p [-5.6, +5.6], p=1 (과제 18)"
+   },
+   "M3": {
+    "diff": -0.014814814814814815,
+    "lo": -0.04814814814814815,
+    "hi": 0.014814814814814815,
+    "p": 0.5344,
+    "n_tasks": 54,
+    "n_pairs": 270,
+    "fmt": "-1.5%p [-4.8, +1.5], p=0.534 (과제 54)"
+   },
+   "unreach_gain_eps": 5,
+   "nc_lost_eps": 5,
+   "nc_won_eps": 1
   }
  }
 }
