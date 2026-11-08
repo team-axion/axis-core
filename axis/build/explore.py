@@ -36,6 +36,14 @@ v0.2 (2026-11-06, docs/builder-v02.md):
   nav_state_for가 None(상태 둘 이상)이라 열어 본다(템플릿당 열기 상한 없음: 형제가 많은 실사이트 템플릿이면 예산을 거기 씀, §9.8 M3).
   예산/깊이로 막혔으면 안 염. 컬렉션 템플릿, 대표가 이미 URL 둘 이상을 본 템플릿, safe-forms 확인 화면 입구 링크에는 안 씀.
   열기가 실패하면 클릭으로 넘어가지 않고 merge처럼 대표 상태로 추론(리뷰 반영, §9.8).
+
+템플릿 가드 / 항목 수집 / 제목 패턴 (2026-11-08, docs/builder-templates.md, 전부 옵션, 기본은 위 동작 그대로):
+- guard(`--word-templates guard`): 낱말 칸은 처음에 글자 그대로(split). 같은 merge 템플릿의 인스턴스 둘을 URL로 열어 본 뒤
+  본문 구조 서명(chrome 밖 part_features) Jaccard ≥ word_guard_tau면 그 템플릿을 승인(merge처럼 *, 남은 형제는 추론),
+  아니면 거절(형제는 따로 상태, 템플릿당 word_guard_k개까지 열고 넘으면 not_executed_budget).
+- harvest_items(N > 0): 이미 찍은 관측에서(문서 로드 0) 같은 영역의 같은 href 템플릿 링크 3개 이상(묶음 규칙) 멤버의 (이름, href)를
+  모은다. writer가 컬렉션 행동과 이어 items/ 파일로 쓴다(행동마다 최대 N, 처음 본 순서).
+- title_pattern: 상태마다 본 인스턴스 제목(최대 5)을 모아 두고 writer가 공통 앞/뒤 + '…'로 제목을 만든다.
 """
 from __future__ import annotations
 
@@ -97,6 +105,10 @@ class Config:
     form_steps: int = 4              # 깊이와 따로 쓰는 단계/확인 창 사슬 길이 상한
     # 낱말 칸 템플릿(docs/map-completeness.md §9): merge(지금) | verify(두 번째 인스턴스를 한 번 열어 확인) | split(안 묶음)
     word_templates: str = "merge"
+    word_guard_tau: float = 0.5      # guard: 본문 구조 Jaccard 문턱(DEV 픽스처에서 고름, docs/decisions-log.md builder-templates)
+    word_guard_k: int = 8            # guard: 거절한 템플릿에서 따로 여는 인스턴스 상한
+    harvest_items: int = 0           # 컬렉션 항목 수집: 행동마다 최대 개수(0 = 끔)
+    title_pattern: bool = False      # 여러 인스턴스를 본 상태의 제목을 공통 앞/뒤 패턴으로
 
 
 @dataclass
@@ -120,6 +132,7 @@ class Node:
     step: bool = False                # safe-forms: 폼 단계 버튼으로 온 제자리 상태 (컬렉션 템플릿이어도 키에 내용 서명)
     chain: int = 0                    # safe-forms: 단계/확인 창 사슬에서 몇 번째 (form_steps까지, 깊이와 따로)
     filled: bool = False              # safe-forms: 더미 값을 넣은 폼의 다음 화면 → 그 폼의 커밋 버튼은 안 누름
+    titles: list = field(default_factory=list)   # 본 인스턴스 제목(최대 5, title_pattern)
 
     @property
     def cands_snap(self) -> Snap:
@@ -141,6 +154,8 @@ class Edge:
     requires: list = field(default_factory=list)     # Edge 인덱스
     dst_consistency: float | None = None
     note: str | None = None
+    group: tuple | None = None        # 묶음/슬롯 행동이면 (ctx, role) — writer가 수집한 항목과 잇는 데 씀(지도 파일에는 안 씀)
+    href: str | None = None           # 이 요소의 href(같은 출처일 때, 항목 주소용)
 
 
 @dataclass
@@ -198,7 +213,12 @@ class Explorer:
         if cfg.word_templates not in WORD_TEMPLATE_MODES:
             raise ValueError(f"word_templates must be one of {WORD_TEMPLATE_MODES}, got {cfg.word_templates!r}")
         self.origin = origin_of(start_url)
-        self.tm = Templater(self.origin, SPLIT_MIN_VARY if cfg.word_templates == "split" else None)
+        self.tm = Templater(self.origin, SPLIT_MIN_VARY if cfg.word_templates == "split" else None,
+                            guard=cfg.word_templates == "guard")
+        self.guard_rejected: set[str] = set()   # guard: 거절한 merge 경로 템플릿
+        self.guard_log: list[dict] = []         # guard: 판정 기록(build_metrics)
+        self.harvest: list[tuple] = []          # 항목 수집: (상태 키, ctx, role, 이름, href 정규화, 본 인스턴스 경로)
+        self._harvest_seen: set = set()
         self.word_probed: set[str] = set()      # verify: 두 번째 인스턴스를 열어 본 낱말 칸 템플릿
         self.nodes: dict[Key, Node] = {}
         self.edges: list[Edge] = []
@@ -327,6 +347,10 @@ class Explorer:
             self.warn(f"W_PREFETCH_NAV {path_query(self.br.page.url)} was served by {dtype} (not neutralized)")
 
     def is_coll(self, tmpl: str) -> bool:
+        """컬렉션 템플릿(내용 서명으로 안 가름): 묶음/슬롯 클릭으로 온 URL의 템플릿, 또는 guard가 승인한 템플릿
+        (본문 구조가 같다고 이미 판정함 = 항목마다 다른 폼 칸은 항목 데이터, rev3 §3 컬렉션 규칙과 같은 뜻)."""
+        if self.cfg.word_templates == "guard" and tmpl.split("?", 1)[0] in self.tm.approved:
+            return True
         return any(self.tm.template(u, add=False) == tmpl for u in self.coll_urls)
 
     def key_of(self, snap: Snap, step: bool = False) -> Key:
@@ -359,6 +383,8 @@ class Explorer:
     def add_edge(self, node: Node, kind: str, loc, slot, dst, reason, risk, observed_n, el, stab, **kw) -> int:
         if kw.get("note"):
             kw["note"] = kw["note"][:300]
+        h = el.get("href")
+        kw.setdefault("href", h if h and h.startswith(("http://", "https://")) and origin_of(h) == self.origin else None)
         self.edges.append(Edge(node.key, kind, loc, slot, dst, None if dst is not None else reason, risk, observed_n,
                                el.get("region"), stab, **kw))
         return len(self.edges) - 1
@@ -375,6 +401,7 @@ class Explorer:
         n = self.find(key)
         if n is not None:
             n.observed_n += 1
+            self.note_instance(n, snap)
             pq = path_query(snap.url)
             if pq not in n.sample_urls and len(n.sample_urls) < 5:
                 n.sample_urls.append(pq)
@@ -420,6 +447,9 @@ class Explorer:
         self.c["occluded_candidates"] += len(cov)       # 가려져서 후보에서 빠지는 요소(forms.usable), 새 상태 첫 관측 기준
         self.occluded_by.update((e["vis"].get("covered_by") or "?")[:50] for e in cov)
         self.nodes[key] = node
+        self.note_instance(node, snap)
+        if self.cfg.word_templates == "guard" and via is None:
+            self.guard_observe(node)
         self.at = key if reachable else None
         if reloaded and self.cfg.scroll > 0:     # 지금 페이지 = 방금 새로 로드한 이 상태
             await self.scroll_probe(node)
@@ -428,6 +458,81 @@ class Explorer:
         self.log(f"  + state #{node.order} d{node.depth} {key[0]} [{key[1]}] reachable={reachable} "
                  f"loads={len(snaps)} volatile={stab.volatile}")
         return key
+
+    # ───────── 템플릿 가드 / 항목 수집 (docs/builder-templates.md) ─────────
+    @staticmethod
+    def main_features(obs: dict) -> set:
+        """본문 구조 서명: chrome 영역(banner/navigation/contentinfo/complementary) 밖 영역의 part_features 합집합."""
+        pf = (obs.get("signature") or {}).get("part_features") or {}
+        return {f for r, fs in pf.items() if r.split(">")[0].split(":")[0].split("#")[0] not in M.CHROME_REGIONS for f in fs}
+
+    @staticmethod
+    def jaccard(a: set, b: set) -> float:
+        return 1.0 if not a and not b else len(a & b) / len(a | b)
+
+    def guard_instances(self, wt: str) -> list:
+        """URL로 도착한 상태 중 merge 템플릿이 wt이고 거기서 낱말 칸이 *인 것(도착 순서)."""
+        return [n for n in sorted(self.nodes.values(), key=lambda x: x.order)
+                if n.via is None and not n.entry and word_wildcard_at(n.url, wt) and self.tm.merge_template(n.url) == wt]
+
+    def guard_observe(self, node: Node) -> None:
+        """guard: 새 상태가 아직 안 정한 낱말 칸 템플릿의 두 번째 인스턴스면 처음 두 인스턴스의 본문 구조로 승인/거절."""
+        wt = self.tm.merge_template(node.url)
+        if not word_wildcard_at(node.url, wt) or wt in self.tm.approved or wt in self.guard_rejected:
+            return
+        inst, urls = [], set()
+        for n in self.guard_instances(wt):
+            if normalize(n.url) not in urls:
+                urls.add(normalize(n.url))
+                inst.append(n)
+        if len(inst) < 2:
+            return
+        a, b = inst[:2]
+        j = round(self.jaccard(self.main_features(a.snap.obs), self.main_features(b.snap.obs)), 4)
+        ok = j >= self.cfg.word_guard_tau
+        (self.tm.approve(wt) if ok else self.guard_rejected.add(wt))
+        self.c["word_guard_approved" if ok else "word_guard_rejected"] += 1
+        self.guard_log.append({"template": wt, "urls": [path_query(a.url), path_query(b.url)], "jaccard": j,
+                               "verdict": "merge" if ok else "split"})
+        self.log(f"  = word-template guard {wt}: J={j} -> {'merge' if ok else 'split'}")
+
+    def guard_capped(self, href: str) -> bool:
+        """guard: 거절한 템플릿의 인스턴스를 이미 word_guard_k개 열었나(더 안 엶)."""
+        wt = self.tm.merge_template(href)
+        return wt in self.guard_rejected and len(self.guard_instances(wt)) >= self.cfg.word_guard_k
+
+    def note_instance(self, node: Node, snap: Snap) -> None:
+        """도착할 때마다(새 상태든 같은 상태의 다른 인스턴스든): 제목 기록 + 항목 수집(문서 로드 0)."""
+        t = M.norm_ws(snap.obs.get("title"))
+        if t and t not in node.titles and len(node.titles) < 5:
+            node.titles.append(t)
+        if self.cfg.harvest_items > 0:
+            self.harvest_snap(node, snap)
+
+    def harvest_snap(self, node: Node, snap: Snap) -> None:
+        """같은 영역(ctx)·role=link·같은 href 템플릿(* 있음) 링크 3개 이상 = 묶음 규칙의 멤버를 항목 후보로. 이름이 같은 묶음
+        (모두 '예약하기')은 이름으로 못 가르므로 뺀다. 순서 = DOM 순서, 같은 (상태, ctx, href)는 한 번만.
+        안정성 규칙상 불안정한 요소(로드마다 바뀌는 피드 항목, collapse/drop)는 안 모은다(다음에 없을 항목)."""
+        key = node.key
+        by: dict = {}
+        for e in snap.elements:
+            h = e.get("href")
+            if e.get("role") != "link" or not h or not F.usable(e) or snap.extra(e).get("consent"):
+                continue
+            if node.stab.decision.get(ekey(e), "concrete") != "concrete" or node.stab.slot_region(e.get("region")) in node.stab.volatile:
+                continue
+            kind, tmpl = self.href_info(e, snap.url)
+            if kind == "same" and "*" in tmpl:
+                by.setdefault((e["ctx"], tmpl), []).append(e)
+        pq = path_query(snap.url)
+        for (ctx, _), members in by.items():
+            if len(members) < 3 or len({M.norm_ws(m.get("name")) for m in members}) < 2:
+                continue
+            for m in members:
+                k = (key, ctx, normalize(m["href"]))
+                if k not in self._harvest_seen and M.norm_ws(m.get("name")):
+                    self._harvest_seen.add(k)
+                    self.harvest.append((key, ctx, "link", M.norm_ws(m.get("name")), normalize(m["href"]), pq))
 
     async def scroll_probe(self, node: Node) -> None:
         """무한 스크롤: 끝까지 스크롤 → 대기, 문서 높이가 안 늘면 멈춤(최대 cfg.scroll번). 새로 붙은 요소가 있으면
@@ -694,6 +799,8 @@ class Explorer:
     def nav_state_for(self, tmpl: str) -> "Node | None":
         """URL로 도착한(제자리 아님) 상태 중 이 템플릿인 것이 딱 하나면 그 상태 (variant가 여럿이면 None = 열어 봐야 앎)."""
         hits = [n for n in self.nodes.values() if n.via is None and self.curkey(n)[0] == tmpl]
+        if self.cfg.word_templates == "guard" and len({self.curkey(n) for n in hits}) == 1:
+            return hits[0]          # guard: 승인으로 합쳐진 인스턴스들(같은 키) = 상태 하나
         return hits[0] if len(hits) == 1 else None
 
     @staticmethod
@@ -870,14 +977,16 @@ class Explorer:
                 if c.kind != "el" else None)
         stab = (self.stab_of(node, el) if c.kind == "el"
                 else M.Stability(loads=node.stab.loads, seen=min(node.stab.loads, c.seen or node.stab.loads)))
-        add = lambda dst, reason, risk, n, **kw: self.add_edge(node, "click", loc, slot, dst, reason, risk, n, el, stab, **kw)  # noqa: E731
+        grp = (el["ctx"], el.get("role")) if c.kind != "el" else None
+        add = lambda dst, reason, risk, n, **kw: self.add_edge(node, "click", loc, slot, dst, reason, risk, n, el, stab,  # noqa: E731
+                                                               group=grp, **kw)
         hit = next((h for h in (self.rules.match(e.get("name"), e.get("href")) for e in c.els) if h), None)
         role_name = f"{el.get('role')}|{el['name_masked']}"
         hkind, _ = self.href_info(el, node.snap.url)
         pre = None
         if (hit and self.cfg.safe_forms and click_ok and c.kind == "el" and role_name not in self.risky_names
                 and self.plain_link(node, el, hkind) and SF.precommit_link_ok(el.get("name"), el.get("href"))):
-            # safe-forms: 위험 이름이지만 그냥 GET 링크(확인 화면 입구, 예: '회원 탈퇴' → /my/withdraw)는 주소로 열어 본다.
+            # safe-forms: 위험 이름이지만 그냥 GET 링크(확인 화면 입구, 예: '탈퇴' 링크 → 탈퇴 확인 화면)는 주소로 열어 본다.
             # 커밋은 그 화면의 버튼이 하고, 그 버튼은 이름 규칙/네트워크 차단을 그대로 받는다
             pre, hit = hit, None
             self.c["safe_form_precommit_links"] += 1
@@ -940,8 +1049,8 @@ class Explorer:
         blocked = not click_ok or cap is not None
         tmpl = self.tm.template(el["href"], add=False) if plain else ""
         probe = None                # verify: 열어 본 두 번째 인스턴스의 대표 상태 키
-        # 예산으로 못 누른 링크는 '*' 없는 템플릿(그 페이지 하나)일 때만 채운다: 컬렉션 템플릿(/minwon/apply/*)으로 채우면 서버가
-        # 행동 목표를 도착 상태로 합쳐서 '대형 폐기물 신고'가 '전입 신고'와 한 후보가 됨(fresh fs04 실측)
+        # 예산으로 못 누른 링크는 '*' 없는 템플릿(그 페이지 하나)일 때만 채운다: 컬렉션 템플릿(/apply/*)으로 채우면 서버가
+        # 행동 목표를 도착 상태로 합쳐서 신청 종류 B 링크가 신청 종류 A와 한 후보가 됨(fresh 평가 실측)
         if (direct and not blocked) or (plain and blocked and self.cfg.infer_href and "*" not in tmpl):
             tgt = self.nav_state_for(tmpl)
             if tgt is not None and direct and not blocked and pre is None and self.word_probe(tgt, tmpl, el["href"]):
@@ -960,6 +1069,12 @@ class Explorer:
         if not click_ok:
             self.c["frontier_unexecuted"] += 1
             add(None, "not_executed_budget", unk, 0)
+            return None
+        if (direct and self.cfg.word_templates == "guard" and self.nav_state_for(tmpl) is None
+                and self.guard_capped(el["href"])):
+            self.c["word_guard_cap_skipped"] += 1
+            add(None, "not_executed_budget", unk, 0,
+                note=f"word-template guard: {self.cfg.word_guard_k} instances of a split template already opened")
             return None
         if cap:
             self.cap_hits.add(cap)

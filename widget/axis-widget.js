@@ -60,7 +60,7 @@
       voiceAria: '음성 입력(아직 없음)', find: '찾기', candsH: '찾은 일', previewH: '가는 길', start: '안내 시작',
       barAria: '단계 안내', stop: '그만하기', dlgTitle: '누르면 되돌릴 수 없어요', dlgTitleUnk: '누른 뒤 되돌리지 못할 수도 있어요',
       ack: '되돌릴 수 없다는 것을 확인했어요', ackUnk: '되돌리지 못할 수도 있다는 것을 확인했어요', show: '버튼 위치 보기', cancel: '그만두기',
-      dlgSmall: '버튼은 직접 눌러요. 안내는 대신 누르지 않아요.', dlgNext: '다음 단계', dlgPicked: '고른 항목: {0}',
+      dlgSmall: '버튼은 직접 눌러요. 안내는 대신 누르지 않아요.', dlgNext: '다음 단계', dlgPicked: '고른 항목: {0}', dlgItem: '대상 항목: {0}',
       timeout: '응답 시간 초과', noServer: '서버에 연결하지 못했어요. ({0})', expired: '안내 세션이 끝났어요. 다시 찾으면 처음부터 안내해요.',
       lostNone: '지도에 없는 화면이에요. 여기서 다시 찾거나 시작 화면으로 가세요.',
       lostDiff: '예상한 화면과 많이 달라요. 여기서 다시 찾거나 시작 화면으로 가세요.',
@@ -121,7 +121,7 @@
       barAria: 'Step guide', stop: 'Stop', dlgTitle: 'This can’t be undone',
       dlgTitleUnk: 'This may not be reversible', ack: 'I understand this cannot be undone', ackUnk: 'I understand this may not be reversible',
       show: 'Show the button', cancel: 'Cancel',
-      dlgSmall: 'You press the button yourself. The guide never presses it for you.', dlgNext: 'Next step', dlgPicked: 'Selected item: {0}',
+      dlgSmall: 'You press the button yourself. The guide never presses it for you.', dlgNext: 'Next step', dlgPicked: 'Selected item: {0}', dlgItem: 'Target item: {0}',
       timeout: 'Request timed out', noServer: 'Could not reach the server. ({0})', expired: 'The guide session ended. Search again to start over.',
       lostNone: 'This page is not on the map. Search again from here or go to the start page.',
       lostDiff: 'This page looks very different from the expected one. Search again from here or go to the start page.',
@@ -1700,7 +1700,15 @@
     $('.ack-t').textContent = yes ? t('ack') : t('ackUnk');
     var pk = S.picked[step.idx];
     // 경고 먼저, 고른 항목(페이지 글자)은 그 뒤에(페이지가 '취소 가능' 같은 글을 경고 앞에 끼우지 못하게, 리뷰 2026-11-07)
-    $('#axis-dlg-d').textContent = consequence(step) + (pk ? ' ' + t('dlgPicked', pk) : '');
+    // 항목 목표(서버 step.item, 지도 items/ 파일의 페이지 글자)면 무엇에 대한 확인인지 이름을 같이 보인다(경고 뒤, docs/builder-templates.md)
+    // 항목을 서버가 안 묶었으면, 이 경로 앞 단계에서 사용자가 목록에서 고른 항목(마지막 것)을 대상으로 보인다(다른 항목 확인을 사람이 알아채게)
+    var prevPk = null;
+    Object.keys(S.picked).forEach(function (k) { if (+k < step.idx && (prevPk === null || +k > prevPk[0])) prevPk = [+k, S.picked[k]]; });
+    // 사용자가 앞 단계에서 실제로 고른 항목이 먼저(서버가 묶은 이름과 다르면 둘 다 보여 어긋남이 보이게, 리뷰 M6). 쪽 번호처럼 글자가 없는 것은 빼고
+    var mine = prevPk && /[A-Za-z\u3131-\uD79D]{2}/.test(prevPk[1]) ? prevPk[1] : null;
+    var target = mine && step.item && mine !== step.item ? mine + ' / ' + step.item : (mine || step.item);
+    var it = target && target !== pk ? ' ' + t('dlgItem', target) : '';
+    $('#axis-dlg-d').textContent = consequence(step) + it + (pk ? ' ' + t('dlgPicked', pk) : '');
     labelled($('.dlg-next'), t('dlgNext'), step.text);
     $('.dialog').scrollTop = 0;
     var ack = $('.ack'), show = $('.show');

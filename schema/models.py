@@ -438,6 +438,38 @@ class PageFacts(_Base):
     text: str = Field(default="", max_length=800)   # 본문 발췌(머리글/메뉴/바닥글 빼고)
     form_labels: list[str] = Field(default_factory=list, max_length=20)
 
+class ItemsMeta(_Base):
+    """(builder-templates, 선택) items/<items_set>.meta.json. 빌더가 이미 찍은 관측에서 모은 컬렉션 항목(보이는 링크 이름).
+    지도 그래프(states/actions)와 content_hash에는 안 들어간다(labels/·facts/처럼 추가만). docs/builder-templates.md."""
+    items_set: str
+    producer: Literal["builder-harvest"] = "builder-harvest"
+    rule: str                             # 'harvest-v1' (모으는 규칙 버전)
+    max_per_action: int
+    created_at: datetime
+    notes: str = ""
+
+
+class ItemBind(_Base):
+    """항목으로 가는 길의 한 단계: 이 행동을 지난다. 묶음 슬롯 행동이면 value = 목록에서 고를 항목의 보이는 이름(페이지 글자),
+    이름 있는 링크 행동이면 None. 사용자 값이 아니라 사이트 글자다."""
+    action_id: str
+    value: Optional[str] = Field(default=None, max_length=120)
+
+
+class CollectionItem(_Base):
+    """컬렉션 항목 하나(목록의 행사 하나, 신청 종류 하나). 목표 = state_id(항목 화면, 보통 템플릿 상태) + 이 항목.
+    routes = 그 항목 화면으로 가는 대안 묶기 경로(최대 3, 각 경로의 행동을 차례로 지남, 마지막 행동의 dst = state_id).
+    글자(문자) 2개 미만 이름(쪽 번호, 접수번호)은 항목으로 안 둔다(묶기 값으로만), 이메일/전화 꼴은 버린다."""
+    item_id: str
+    state_id: str
+    text: str = Field(min_length=2, max_length=120)
+    url: Optional[str] = None             # 항목 주소(경로 + 쿼리, 도메인 없음)
+    routes: list[list[ItemBind]] = Field(min_length=1, max_length=3)
+
+
+def item_id_of(state_id: str, text: str, url: Optional[str]) -> str:
+    return "i_" + short_hash(f"{state_id}\n{norm_ws(text)}\n{url or ''}", 10)
+
 # ───────────────────────── Manifest / Validation ─────────────────────────
 
 
@@ -660,6 +692,8 @@ class GraphVersion:
     actions: dict[str, Action] = field(default_factory=dict)
     facts_sets: dict[str, FactsMeta] = field(default_factory=dict)        # (labeler-v1) facts/
     facts: dict[str, list[PageFacts]] = field(default_factory=dict)
+    items_sets: dict[str, ItemsMeta] = field(default_factory=dict)        # (builder-templates) items/
+    items: list[CollectionItem] = field(default_factory=list)
 
     def __post_init__(self):
         self.states = {s.state_id: s for s in self.state_list}
@@ -685,7 +719,13 @@ def load_version(vdir: str | Path) -> GraphVersion:
         fm = FactsMeta.model_validate_json(mp.read_text(encoding="utf-8"))
         fsets[fm.facts_set] = fm
         facts[fm.facts_set] = [PageFacts.model_validate(d) for d in _read_jsonl(mp.with_name(fm.facts_set + ".jsonl"))]
-    return GraphVersion(vdir, man, states, actions, lsets, labels, embs, vals, facts_sets=fsets, facts=facts)
+    isets, items = {}, []
+    for mp in sorted((vdir / "items").glob("*.meta.json")):
+        im = ItemsMeta.model_validate_json(mp.read_text(encoding="utf-8"))
+        isets[im.items_set] = im
+        items += [CollectionItem.model_validate(d) for d in _read_jsonl(mp.with_name(im.items_set + ".jsonl"))]
+    return GraphVersion(vdir, man, states, actions, lsets, labels, embs, vals, facts_sets=fsets, facts=facts,
+                        items_sets=isets, items=items)
 
 
 def resolve_active(site_dir: str | Path) -> Path:
@@ -956,6 +996,10 @@ def validate(gv: GraphVersion, check_ids: bool = True) -> Report:
             unknown_regions = [v for v in s.volatile_regions if v not in s.signature.parts]
             if unknown_regions:
                 W(f"W_VOLATILE_REGION_UNKNOWN {s.state_id} {unknown_regions} (signature.parts에 없는 영역 키)")
+    for it in gv.items:     # (builder-templates) 항목 파일: 지도에 없는 상태/행동을 가리키면 경고(항목은 그래프 밖 추가 파일)
+        bad = [x for x in [it.state_id] + [b.action_id for r in it.routes for b in r] if x not in S and x not in gv.actions]
+        if bad:
+            W(f"W_ITEM_DANGLING {it.item_id} {bad[:3]}")
     for l in gv.labels:
         if l.label_set not in gv.label_sets:
             E(f"E_LABEL_SET_UNDECLARED {l.label_id} {l.label_set}")

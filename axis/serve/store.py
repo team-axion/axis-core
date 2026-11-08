@@ -44,8 +44,15 @@ class Doc:
     text: str
     goal_state: Optional[str]
     goal_action: Optional[str]
-    source: str                      # label | title | action_name
+    source: str                      # label | title | action_name | item
     label: Optional[M.Label] = None
+    item: Optional[M.CollectionItem] = None   # (builder-templates) 컬렉션 항목 목표(지도 items/ 파일)
+
+
+def dkey(d: Doc) -> tuple:
+    """목표 키 = (상태, 행동) + 항목이면 (항목 id,). 항목 없는 목표는 예전 두 칸 그대로(eval/테스트가 (상태, 행동)으로 찾음, 리뷰 H1).
+    goal_key와 같은 모양."""
+    return (d.goal_state, d.goal_action) + ((d.item.item_id,) if d.item else ())
 
 
 @dataclass
@@ -59,6 +66,8 @@ class SiteMap:
     ko_text: dict[tuple, str] = field(default_factory=dict)  # (state_id, action_id) -> 대표 한국어 라벨
     negs: dict[str, list[str]] = field(default_factory=dict)  # (labeler-v1) state_id -> negative 라벨(검색 문서 아님)
     cache: dict = field(default_factory=dict)                 # (labeler-v1) 다필드 색인/임베딩, 처음 쓸 때 만듦
+    items: dict = field(default_factory=dict)                 # (builder-templates) item_id -> CollectionItem
+    items_by_state: dict = field(default_factory=dict)        # state_id -> [CollectionItem] (지도 순서)
 
     @property
     def entry(self) -> str:
@@ -101,12 +110,16 @@ def build_docs(gv: M.GraphVersion, label_sets: Optional[list[str]] = None) -> tu
                 ko[key] = (lb.text, pri)
     for s in gv.state_list:
         docs.append(Doc(short_title(s.title), s.state_id, None, "title"))
+    # (builder-templates) 이름 있는 링크 하나로 가는 항목은 그 행동 이름 문서 대신 항목 문서로(같은 글자, 목표가 그 항목)
+    item_links = {r[-1].action_id for it in gv.items for r in it.routes if len(r) == 1 and r[-1].value is None}
     for a in gv.action_list:
         nm = a.locator.name if a.locator else None
-        if not nm or a.kind in ("type", "select") or a.in_place:
+        if not nm or a.kind in ("type", "select") or a.in_place or a.action_id in item_links:
             continue
         gs, ga = _goal_of(gv, a.action_id)
         docs.append(Doc(nm, gs, ga, "action_name"))
+    for it in gv.items:
+        docs.append(Doc(it.text, it.state_id, None, "item", item=it))
     return docs, hints, {k: v[0] for k, v in ko.items()}
 
 
@@ -119,7 +132,11 @@ def site_from_gv(name: str, gv: M.GraphVersion, label_sets: Optional[list[str]] 
     for lb in gv.labels:
         if lb.kind == "negative" and (label_sets is None or lb.label_set in label_sets):
             negs.setdefault(lb.state_id, []).append(lb.text)
-    return SiteMap(name, gv, G, docs, BM25([d.text for d in docs], lex=lex), hints, ko, negs)
+    by_state: dict[str, list] = {}
+    for it in gv.items:
+        by_state.setdefault(it.state_id, []).append(it)
+    return SiteMap(name, gv, G, docs, BM25([d.text for d in docs], lex=lex), hints, ko, negs,
+                   items={it.item_id: it for it in gv.items}, items_by_state=by_state)
 
 
 def load_site(site_dir: Path, label_sets: Optional[list[str]] = None, lex: LexConfig = BASE) -> SiteMap:
@@ -219,7 +236,9 @@ def locate(sm: SiteMap, snapshot: dict, expected: Optional[str] = None) -> dict:
 
 # ───────────── 검색 + 경로 ─────────────
 def goal_key(g: dict) -> tuple:
-    return (g.get("state_id"), g.get("action_id"))
+    """(상태, 행동). 항목 목표면 (상태, 행동, 항목 id) — 항목 없는 목표는 예전처럼 두 칸(평가 정답 키와 같은 모양)."""
+    it = (g.get("item") or {}).get("item_id")
+    return (g.get("state_id"), g.get("action_id")) + ((it,) if it else ())
 
 
 MIN_SCORE = 2.0   # 이보다 낮으면 후보로 안 냄(요청 낱말 하나 정도만 겹친 것). 데모 지도 두 개로만 정한 값
@@ -289,7 +308,7 @@ def search_goals(sm: SiteMap, query: str, k: int = 5, cfg: Optional[SearchConfig
     if cfg.neg_reject and best:
         best = _neg_reject(sm, query, best)
     ranked = sorted(best.items(), key=lambda kv: -kv[1][0])[:max(k, cfg.rerank_k if cfg.rerank else 0)]
-    out = [_cand(sm, gs, ga, score, d) for (gs, ga), (score, d) in ranked]
+    out = [_cand(sm, k[0], k[1], score, d) for k, (score, d) in ranked]
     if cfg.global_pick:
         return _global_pick(sm, query, out, k, cfg, st, llm)
     if cfg.graph_pick:
@@ -313,7 +332,7 @@ def _lexical(sm: SiteMap, q: str) -> dict[tuple, tuple[float, Doc]]:
         if h.score < MIN_SCORE:
             break
         d = sm.docs[h.doc]
-        key = (d.goal_state, d.goal_action)
+        key = dkey(d)
         if key not in best or h.score > best[key][0]:
             best[key] = (h.score, d)
     return best
@@ -340,7 +359,7 @@ def _lexical_fields(sm: SiteMap, q: str, weights: str) -> dict[tuple, tuple[floa
     for f, (ix, bm) in _field_index(sm).items():
         for h in bm.top(q, k=200):
             d = sm.docs[ix[h.doc]]
-            key = (d.goal_state, d.goal_action)
+            key = dkey(d)
             if f not in per.setdefault(key, {}) or h.score > per[key][f][0]:
                 per[key][f] = (h.score, d)
     best = {}
@@ -366,7 +385,7 @@ def _dense_merge(sm: SiteMap, query: str, best: dict, cfg: SearchConfig) -> dict
         if cos[i] < cfg.dense_min:
             break
         d = sm.docs[i]
-        kk = (d.goal_state, d.goal_action)
+        kk = dkey(d)
         if kk not in dbest:
             dbest[kk] = (float(cos[i]), d)
     if not cfg.hybrid:
@@ -386,12 +405,13 @@ def _cand_state(sm: SiteMap, c: dict) -> str:
 def _neg_reject(sm: SiteMap, query: str, best: dict) -> dict:
     """(labeler-v1, LLM 0) 1위 목표의 화면 negative 라벨 중 하나가 그 목표의 긍정 문서보다 요청과 BM25로 더 맞으면 그 화면 목표를 전부 뺀다.
     negative는 검색 문서가 아니므로 같은 어휘(BM25 idf)로 따로 점수만 낸다."""
-    (gs, ga), (score, d) = max(best.items(), key=lambda kv: kv[1][0])
+    top, (score, d) = max(best.items(), key=lambda kv: kv[1][0])
+    gs, ga = top[0], top[1]
     sid = gs or sm.gv.actions[ga].src_state
     negs = sm.negs.get(sid)
     if not negs:
         return best
-    pos = [i for i, x in enumerate(sm.docs) if (x.goal_state, x.goal_action) == (gs, ga)]
+    pos = [i for i, x in enumerate(sm.docs) if dkey(x) == top]
     bm = BM25([sm.docs[i].text for i in pos] + negs, lex=sm.bm25.lex)
     sc = bm.scores(query)
     if float(sc[len(pos):].max()) > float(sc[:len(pos)].max()):
@@ -403,29 +423,29 @@ def goal_list(sm: SiteMap, query: str, n: int) -> list[dict]:
     """S0+G 목록: 지도 목표 전체(라벨, 상태 제목, 행동 이름 = S0 검색이 보는 목표와 같은 집합). n개가 넘으면 BM25 점수 순으로 n개
     (점수 0도 포함, 같은 점수는 지도 순서). 목표마다 문서 하나: 라벨 > 제목 > 행동 이름, 표시 문구는 한국어 라벨 우선."""
     first: dict[tuple, Doc] = {}
-    for src in ("label", "title", "action_name"):
+    for src in ("label", "title", "action_name", "item"):
         for d in sm.docs:
             if d.source == src:
-                first.setdefault((d.goal_state, d.goal_action), d)
+                first.setdefault(dkey(d), d)
     keys = list(first)
     if len(keys) > n:
         sc = sm.bm25.scores(query)
         best: dict[tuple, float] = {}
         for i, d in enumerate(sm.docs):
-            key = (d.goal_state, d.goal_action)
+            key = dkey(d)
             if key in first:
                 best[key] = max(best.get(key, 0.0), float(sc[i]))
         keys = sorted(keys, key=lambda kk: -best.get(kk, 0.0))[:n]   # 안정 정렬: 같은 점수는 지도 순서
-    return [_cand(sm, gs, ga, 0.0, first[(gs, ga)]) for gs, ga in keys]
+    return [_cand(sm, k[0], k[1], 0.0, first[k]) for k in keys]
 
 
 def _goal_docs(sm: SiteMap) -> dict:
     """목표 (상태, 행동) -> 대표 문서(라벨 > 제목 > 행동 이름). goal_list와 같은 규칙."""
     first: dict[tuple, Doc] = {}
-    for src in ("label", "title", "action_name"):
+    for src in ("label", "title", "action_name", "item"):
         for d in sm.docs:
             if d.source == src:
-                first.setdefault((d.goal_state, d.goal_action), d)
+                first.setdefault(dkey(d), d)
     return first
 
 
@@ -445,7 +465,8 @@ def graph_list(sm: SiteMap, best: dict, n_states: int, cap: int, hops: int = 1, 
     first = _goal_docs(sm)
     ranked = sorted(best.items(), key=lambda kv: -kv[1][0])
     states: list[str] = []
-    for (gs, ga), _ in ranked:
+    for k, _ in ranked:
+        gs, ga = k[0], k[1]
         sid = gs or sm.gv.actions[ga].src_state
         if sid not in states:
             states.append(sid)
@@ -456,8 +477,12 @@ def graph_list(sm: SiteMap, best: dict, n_states: int, cap: int, hops: int = 1, 
     if here and here != sm.entry and here in sm.gv.states and here not in states:
         states.insert(0, here)
     by_state: dict[str, list[tuple]] = {}
+    item_keys: list[tuple] = []
     for key in first:
-        gs, ga = key
+        if len(key) == 3:               # (builder-templates) 항목 목표는 아래에서 따로(최대 ITEMS_IN_LIST개)
+            item_keys.append(key)
+            continue
+        gs, ga = key[0], key[1]
         sid = gs or sm.gv.actions[ga].src_state
         by_state.setdefault(sid, []).append(key)
     order: list[tuple] = []
@@ -482,7 +507,18 @@ def graph_list(sm: SiteMap, best: dict, n_states: int, cap: int, hops: int = 1, 
                         done.add(a.dst_state)
                         nxt.append(a.dst_state)
         layer = nxt
-    return [{**_cand(sm, gs, ga, 0.0, first[(gs, ga)]), "tag": _tag(sm, ga)} for gs, ga in order[:cap]]
+    if item_keys:
+        # 목록에 든 화면의 항목 중 어휘 점수 높은 순(같으면 지도 순서) 최대 ITEMS_IN_LIST개를 그 화면 줄 바로 뒤에 끼운다
+        listed = {k[0] or sm.gv.actions[k[1]].src_state for k in order}
+        pos = {k: i for i, k in enumerate(item_keys)}
+        pool = sorted((k for k in item_keys if k[0] in listed), key=lambda k: (-(best.get(k, (0.0,))[0]), pos[k]))
+        for k in pool[:ITEMS_IN_LIST]:
+            last = max(i for i, o in enumerate(order) if (o[0] or sm.gv.actions[o[1]].src_state) == k[0])
+            order.insert(last + 1, k)
+    return [{**_cand(sm, k[0], k[1], 0.0, first[k]), "tag": _tag(sm, k[1])} for k in order[:cap]]
+
+
+ITEMS_IN_LIST = 8     # graph 목록에 넣는 항목 목표 상한(사전 등록 R3)
 
 
 def lexical_gate(sm: SiteMap, query: str) -> bool:
@@ -544,7 +580,7 @@ def _graph_pick(sm: SiteMap, query: str, lexical: list[dict], best: dict, k: int
             st.gated = True
             return []                     # (c) 어휘 관문: 지도와 겹치는 낱말이 없음 -> LLM 없이 '없음'
         first = _goal_docs(sm)
-        gl = [{**_cand(sm, gs, ga, 0.0, d), "tag": _tag(sm, ga)} for (gs, ga), d in list(first.items())[:cfg.graph_cap]]
+        gl = [{**_cand(sm, k[0], k[1], 0.0, d), "tag": _tag(sm, k[1])} for k, d in list(first.items())[:cfg.graph_cap]]
     if not gl:
         return lexical[:k]
     n = len(gl) + (1 if cfg.graph_none_item else 0)
@@ -576,25 +612,96 @@ def _global_pick(sm: SiteMap, query: str, lexical: list[dict], k: int, cfg: Sear
 
 def _cand(sm: SiteMap, gs: Optional[str], ga: Optional[str], score: float, d: Doc) -> dict:
     sid = gs or sm.gv.actions[ga].src_state
-    return {"goal": {"state_id": gs, "action_id": ga}, "score": round(score, 4),
-            "text": sm.ko_text.get((gs, ga), d.text), "matched": d.text, "source": d.source,
+    goal = {"state_id": gs, "action_id": ga}
+    if d.item is not None:      # 항목 목표: 표시 문구 = 항목 이름(페이지 글자)
+        goal["item"] = {"item_id": d.item.item_id, "text": d.item.text}
+    return {"goal": goal, "score": round(score, 4),
+            "text": d.item.text if d.item is not None else sm.ko_text.get((gs, ga), d.text), "matched": d.text,
+            "source": d.source,
             "label_id": d.label.label_id if d.label else None,
             "label_set": d.label.label_set if d.label else None,
             "state_title": short_title(sm.gv.states[sid].title)}
 
 
+def _item_plan(sm: SiteMap, src: str, goal: dict, item: M.CollectionItem) -> Optional[tuple]:
+    """항목 목표: 항목의 대안 묶기 경로마다 그 행동들을 차례로 지나는 경로(구간마다 models.plan(goal_action=묶기 행동)),
+    목표에 행동이 있으면 항목 화면에서 그 행동까지 이어 붙임. 가장 싼 것 -> (PlanStep 목록, 비용, {단계 위치: 묶을 값})."""
+    best = None
+    for route in item.routes:
+        steps, cost, binds, cur, ok = [], 0.0, {}, src, True
+        for b in route:
+            a = sm.gv.actions.get(b.action_id)
+            ps = M.plan(sm.gv, sm.G, cur, goal_action=b.action_id, k=1) if a is not None else []
+            if not ps or a.dst_state is None:
+                ok = False
+                break
+            steps += ps[0].steps
+            cost += ps[0].cost
+            if b.value:
+                binds[len(steps) - 1] = b.value
+            cur = a.dst_state
+        if not ok:
+            continue
+        ga, gs = goal.get("action_id"), goal.get("state_id")
+        if ga or (gs and gs != cur):
+            ps = M.plan(sm.gv, sm.G, cur, goal_state=None if ga else gs, goal_action=ga, k=1)
+            if not ps:
+                continue
+            steps += ps[0].steps
+            cost += ps[0].cost
+        if best is None or cost < best[1]:
+            best = (steps, cost, binds)
+    return best
+
+
 def make_plan(sm: SiteMap, src: str, goal: dict, lang: str = "ko") -> Optional[dict]:
-    plans = M.plan(sm.gv, sm.G, src, goal_state=goal.get("state_id"), goal_action=goal.get("action_id"), k=1)
-    if not plans:
-        return None
-    p = plans[0]
-    steps = [step_payload(sm, s, i, lang) for i, s in enumerate(p.steps)]
+    item = sm.items.get((goal.get("item") or {}).get("item_id") or "")
+    binds: dict = {}
+    if item is not None:
+        r = _item_plan(sm, src, goal, item)
+        if r is None:
+            return None
+        p = M.Plan(r[0], r[1])
+        binds = r[2]
+    else:
+        plans = M.plan(sm.gv, sm.G, src, goal_state=goal.get("state_id"), goal_action=goal.get("action_id"), k=1)
+        if not plans:
+            return None
+        p = plans[0]
+    steps = [step_payload(sm, s, i, lang, slot_value=binds.get(i)) for i, s in enumerate(p.steps)]
     if steps:
         mark_final_risk(steps[-1], lang)          # 마지막 단계 행동 risk가 yes/unknown이면 확인 창(이유 상관없이)
         mark_commit_looking(steps[-1], lang)      # 마지막 단계가 로그인/신청/결제류면 확인 창(steps.COMMIT_LOOKING)
     annotate_hover(sm, steps)                     # hover 단계: 부모 클릭 결과, 메뉴 안 열릴 때 바로 가기 주소(위젯 v2)
-    return {"src": src, "goal": goal, "cost": p.cost, "ends_irreversible": p.ends_irreversible,
-            "goal_state": goal.get("state_id") or (p.steps[-1].dst if p.steps else src), "steps": steps}
+    out = {"src": src, "goal": goal, "cost": p.cost, "ends_irreversible": p.ends_irreversible,
+           "goal_state": goal.get("state_id") or (p.steps[-1].dst if p.steps else src), "steps": steps}
+    if item is not None:     # 확인 창이 항목 이름을 보이게(위젯 renderDialog), 계획에도 남김
+        out["item"] = {"item_id": item.item_id, "text": item.text}
+        for st in steps:
+            if st["confirm"]:
+                st["item"] = item.text
+    return out
+
+
+def bind_item(sm: SiteMap, query: str, goal: dict) -> dict:
+    """(builder-templates R2, LLM 0) 항목 없는 목표가 항목 있는 화면(또는 그 화면에서 나가는 행동)이면, 요청과 그 화면 항목 이름의
+    BM25(같은 토큰화)에서 MIN_SCORE 이상이고 1위가 하나뿐인 항목을 묶는다. 못 묶으면 목표 그대로(사용자가 목록에서 고름)."""
+    if goal.get("item") or not sm.items_by_state:
+        return goal
+    sid = goal.get("state_id") or (sm.gv.actions[goal["action_id"]].src_state if goal.get("action_id") else None)
+    its = sm.items_by_state.get(sid) or []
+    if not its:
+        return goal
+    key = ("items_bm25", sid)
+    if key not in sm.cache:
+        sm.cache[key] = BM25([it.text for it in its], lex=sm.bm25.lex)
+    sc = sm.cache[key].scores(query)
+    order = sorted(range(len(its)), key=lambda i: -float(sc[i]))
+    top = float(sc[order[0]])
+    if top < MIN_SCORE or (len(order) > 1 and float(sc[order[1]]) >= top):
+        return goal
+    it = its[order[0]]
+    return {**goal, "item": {"item_id": it.item_id, "text": it.text, "bound": "lexical"}}
 
 
 def plan_for_query(sm: SiteMap, query: str, src: str, k: int = 5, lang: str = "ko",
@@ -608,7 +715,12 @@ def plan_for_query(sm: SiteMap, query: str, src: str, k: int = 5, lang: str = "k
     t1 = time.perf_counter()
     chosen, plan = None, None
     for i, c in enumerate(cands):
-        p = make_plan(sm, src, c["goal"], lang)
+        bound = bind_item(sm, query, c["goal"])
+        p = make_plan(sm, src, bound, lang)
+        if p is None and bound is not c["goal"]:      # 묶은 항목 경로가 안 나오면 묶기 전 목표로(갈 수 있던 후보를 잃지 않게, 리뷰 M5)
+            p = make_plan(sm, src, c["goal"], lang)
+        else:
+            c["goal"] = bound
         c["reachable"] = p is not None
         c["n_steps"] = len(p["steps"]) if p else None
         c["ends_irreversible"] = bool(p and p["ends_irreversible"])

@@ -1,0 +1,117 @@
+[
+ {
+  "variant": "F-guard",
+  "site": "saesol-gov",
+  "states": [
+   33,
+   33
+  ],
+  "added": 0,
+  "removed": 0,
+  "fractions": {
+   "removed_states": 0.0,
+   "removed_actions": 0.0,
+   "dst_changed": 0.0
+  },
+  "split_templates": {},
+  "new_states": 0,
+  "removed_by_split": 0,
+  "risky_removed": 0,
+  "blocked_by": []
+ },
+ {
+  "variant": "F-guard",
+  "site": "riverside-lib",
+  "states": [
+   37,
+   37
+  ],
+  "added": 0,
+  "removed": 0,
+  "fractions": {
+   "removed_states": 0.0,
+   "removed_actions": 0.0,
+   "dst_changed": 0.0
+  },
+  "split_templates": {},
+  "new_states": 0,
+  "removed_by_split": 0,
+  "risky_removed": 0,
+  "blocked_by": []
+ },
+ {
+  "variant": "F",
+  "site": "saesol-gov",
+  "states": [
+   33,
+   53
+  ],
+  "added": 31,
+  "removed": 11,
+  "fractions": {
+   "removed_states": 0.3333,
+   "removed_actions": 0.348,
+   "dst_changed": 0.0215
+  },
+  "split_templates": {
+   "/about/*": [
+    "/about/map",
+    "/about/org",
+    "/about/phone"
+   ],
+   "/life/*": [
+    "/life/parking",
+    "/life/transit",
+    "/life/waste"
+   ],
+   "/minwon/*": [
+    "/minwon/apply",
+    "/minwon/forms",
+    "/minwon/list"
+   ],
+   "/minwon/apply/*": [
+    "/minwon/apply/bulky-waste",
+    "/minwon/apply/move-in",
+    "/minwon/apply/resident-copy",
+    "/minwon/apply/road-damage"
+   ]
+  },
+  "new_states": 6,
+  "removed_by_split": 11,
+  "risky_removed": 1,
+  "blocked_by": [
+   "removed_states",
+   "removed_actions",
+   "risky"
+  ]
+ },
+ {
+  "variant": "F",
+  "site": "riverside-lib",
+  "states": [
+   37,
+   41
+  ],
+  "added": 8,
+  "removed": 4,
+  "fractions": {
+   "removed_states": 0.1081,
+   "removed_actions": 0.1062,
+   "dst_changed": 0.0
+  },
+  "split_templates": {
+   "/visit/*": [
+    "/visit/contact",
+    "/visit/hours",
+    "/visit/policies"
+   ]
+  },
+  "new_states": 3,
+  "removed_by_split": 4,
+  "risky_removed": 5,
+  "blocked_by": [
+   "removed_states",
+   "risky"
+  ]
+ }
+]

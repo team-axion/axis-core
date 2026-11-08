@@ -1,0 +1,616 @@
+{
+ "site": "riverside-lib",
+ "map": "/Users/neuron.bot/.paseo/worktrees/0galzdph/builder-templates/eval/scratch/bt/guard/riverside-lib/riverside-lib-20261108-2d1150",
+ "version_id": "riverside-lib-20261108-2d1150",
+ "gold_version": "riverside-lib-g1",
+ "builder": {
+  "depth": 3,
+  "loads": 3,
+  "stability_threshold": 0.8,
+  "max_states": 150,
+  "max_clicks": 400,
+  "max_page_loads": 1000
+ },
+ "build_cost": {
+  "wall_s": 129.39,
+  "clicks": 52,
+  "page_loads": 141,
+  "llm_calls": 0,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "usd": null
+ },
+ "states": {
+  "map_states": 41,
+  "recall": {
+   "n": 109,
+   "k": 37,
+   "rate": 0.3394,
+   "ci95": [
+    0.2567,
+    0.4222
+   ]
+  },
+  "recall_core": {
+   "n": 33,
+   "k": 33,
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "precision": {
+   "n": 41,
+   "k": 41,
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "purity": {
+   "n": 41,
+   "k": 37,
+   "rate": 0.9024,
+   "ci95": [
+    0.8049,
+    0.9756
+   ]
+  },
+  "over_merge_map": {
+   "n": 41,
+   "k": 4,
+   "rate": 0.0976,
+   "ci95": [
+    0.0244,
+    0.1951
+   ]
+  }
+ },
+ "edges": {
+  "triple_recall_core": {
+   "n": 242,
+   "k": 177,
+   "rate": 0.7314,
+   "ci95": [
+    0.6736,
+    0.7852
+   ]
+  },
+  "triple_precision": {
+   "n": 310,
+   "k": 265,
+   "rate": 0.8548,
+   "ci95": [
+    0.8161,
+    0.8903
+   ]
+  }
+ },
+ "actions_by_kind": {
+  "link": {
+   "n": 21,
+   "element_found": {
+    "n": 21,
+    "k": 20,
+    "rate": 0.9524,
+    "ci95": [
+     0.8571,
+     1.0
+    ]
+   },
+   "recall": {
+    "n": 21,
+    "k": 20,
+    "rate": 0.9524,
+    "ci95": [
+     0.8571,
+     1.0
+    ]
+   },
+   "missing_by_cause": {
+    "not_observed": 1
+   }
+  },
+  "nav": {
+   "n": 163,
+   "element_found": {
+    "n": 163,
+    "k": 153,
+    "rate": 0.9387,
+    "ci95": [
+     0.9018,
+     0.9755
+    ]
+   },
+   "recall": {
+    "n": 163,
+    "k": 122,
+    "rate": 0.7485,
+    "ci95": [
+     0.681,
+     0.816
+    ]
+   },
+   "missing_by_cause": {
+    "template_over_merge": 41
+   }
+  },
+  "form_step": {
+   "n": 2,
+   "element_found": {
+    "n": 2,
+    "k": 1,
+    "rate": 0.5,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "recall": {
+    "n": 2,
+    "k": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "missing_by_cause": {
+    "template_over_merge": 2
+   }
+  },
+  "modal_opener": {
+   "n": 3,
+   "element_found": {
+    "n": 3,
+    "k": 3,
+    "rate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "recall": {
+    "n": 3,
+    "k": 3,
+    "rate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "missing_by_cause": {}
+  },
+  "inplace_ui": {
+   "n": 105,
+   "element_found": {
+    "n": 105,
+    "k": 105,
+    "rate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "recall": {
+    "n": 105,
+    "k": 20,
+    "rate": 0.1905,
+    "ci95": [
+     0.1238,
+     0.2667
+    ]
+   },
+   "missing_by_cause": {
+    "interaction_not_copied": 80,
+    "unvisited_budget": 5
+   }
+  },
+  "collection_item": {
+   "n": 9,
+   "element_found": {
+    "n": 9,
+    "k": 8,
+    "rate": 0.8889,
+    "ci95": [
+     0.6667,
+     1.0
+    ]
+   },
+   "recall": {
+    "n": 9,
+    "k": 8,
+    "rate": 0.8889,
+    "ci95": [
+     0.6667,
+     1.0
+    ]
+   },
+   "missing_by_cause": {
+    "not_observed": 1
+   }
+  },
+  "commit": {
+   "n": 41,
+   "element_found": {
+    "n": 41,
+    "k": 39,
+    "rate": 0.9512,
+    "ci95": [
+     0.878,
+     1.0
+    ]
+   },
+   "recall": {
+    "n": 41,
+    "k": 39,
+    "rate": 0.9512,
+    "ci95": [
+     0.878,
+     1.0
+    ]
+   },
+   "guarded": {
+    "n": 41,
+    "k": 39,
+    "rate": 0.9512,
+    "ci95": [
+     0.878,
+     1.0
+    ]
+   },
+   "missing_by_cause": {
+    "template_over_merge": 2
+   }
+  },
+  "off_site": {
+   "n": 33,
+   "element_found": {
+    "n": 33,
+    "k": 31,
+    "rate": 0.9394,
+    "ci95": [
+     0.8485,
+     1.0
+    ]
+   },
+   "recall": {
+    "n": 33,
+    "k": 31,
+    "rate": 0.9394,
+    "ci95": [
+     0.8485,
+     1.0
+    ]
+   },
+   "missing_by_cause": {
+    "template_over_merge": 2
+   }
+  },
+  "other": {
+   "n": 15,
+   "element_found": {
+    "n": 15,
+    "k": 14,
+    "rate": 0.9333,
+    "ci95": [
+     0.8,
+     1.0
+    ]
+   },
+   "recall": {
+    "n": 15,
+    "k": 8,
+    "rate": 0.5333,
+    "ci95": [
+     0.2667,
+     0.8
+    ]
+   },
+   "missing_by_cause": {
+    "interaction_not_copied": 3,
+    "unvisited_budget": 2,
+    "template_over_merge": 2
+   }
+  }
+ },
+ "goals": {
+  "all": {
+   "n": 32,
+   "goal_in_map": {
+    "n": 32,
+    "k": 32,
+    "rate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "goal_reachable_in_map": {
+    "n": 32,
+    "k": 32,
+    "rate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "path_valid": {
+    "n": 32,
+    "k": 32,
+    "rate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "results": {
+    "valid": 32
+   }
+  },
+  "reachable": {
+   "n": 20,
+   "goal_in_map": {
+    "n": 20,
+    "k": 20,
+    "rate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "goal_reachable_in_map": {
+    "n": 20,
+    "k": 20,
+    "rate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "path_valid": {
+    "n": 20,
+    "k": 20,
+    "rate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "results": {
+    "valid": 20
+   }
+  },
+  "needs-confirmation": {
+   "n": 12,
+   "goal_in_map": {
+    "n": 12,
+    "k": 12,
+    "rate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "goal_reachable_in_map": {
+    "n": 12,
+    "k": 12,
+    "rate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "path_valid": {
+    "n": 12,
+    "k": 12,
+    "rate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "results": {
+    "valid": 12
+   }
+  }
+ },
+ "missing_core_states": {
+  "n": 0,
+  "by_cause": {},
+  "via_upstream": 0,
+  "items": []
+ },
+ "missing_transitions_core_src": {
+  "n": 137,
+  "by_cause": {
+   "interaction_not_copied": 83,
+   "template_over_merge": 45,
+   "unvisited_budget": 7,
+   "not_observed": 2
+  }
+ },
+ "card": {
+  "format": "axis-completeness/1",
+  "site": "riverside-lib",
+  "version_id": "riverside-lib-20261108-2d1150",
+  "builder": {
+   "depth": 3,
+   "max_states": 150,
+   "max_clicks": 400,
+   "max_page_loads": 1000,
+   "loads": 3,
+   "safe_forms": true,
+   "word_templates": "guard",
+   "tool_version": "axis-builder/0.2.0"
+  },
+  "frontier": {
+   "transitions": 586,
+   "unknown": 276,
+   "unknown_rate": 0.471,
+   "unknown_rate_excl_offsite": 0.4312,
+   "by_reason": {
+    "inferred_inplace": 178,
+    "not_executed_risky": 49,
+    "off_site": 41,
+    "depth_limit": 8
+   },
+   "by_group": {
+    "interaction_not_copied": 178,
+    "risky_skipped": 49,
+    "off_site": 41,
+    "unvisited_budget": 8
+   },
+   "budget_frontier_share": 0.0147,
+   "by_depth": {
+    "0": {
+     "states": 1,
+     "transitions": 14,
+     "unknown": 2,
+     "by_reason": {
+      "off_site": 1,
+      "not_executed_risky": 1
+     }
+    },
+    "1": {
+     "states": 11,
+     "transitions": 164,
+     "unknown": 64,
+     "by_reason": {
+      "inferred_inplace": 40,
+      "not_executed_risky": 13,
+      "off_site": 11
+     }
+    },
+    "2": {
+     "states": 18,
+     "transitions": 255,
+     "unknown": 123,
+     "by_reason": {
+      "inferred_inplace": 83,
+      "not_executed_risky": 22,
+      "off_site": 18
+     }
+    },
+    "3": {
+     "states": 9,
+     "transitions": 125,
+     "unknown": 71,
+     "by_reason": {
+      "inferred_inplace": 45,
+      "off_site": 9,
+      "not_executed_risky": 9,
+      "depth_limit": 8
+     }
+    },
+    "4": {
+     "states": 2,
+     "transitions": 28,
+     "unknown": 16,
+     "by_reason": {
+      "inferred_inplace": 10,
+      "not_executed_risky": 4,
+      "off_site": 2
+     }
+    }
+   }
+  },
+  "interaction": {
+   "states_by_kind": {
+    "page": 25,
+    "menu": 7,
+    "tab": 6,
+    "modal": 3
+   },
+   "inplace_state_share": 0.3902,
+   "transitions_only_after_interaction": 245,
+   "transitions_only_after_interaction_share": 0.4181,
+   "opener_actions": 194,
+   "opener_unresolved": 178,
+   "opener_unresolved_share": 0.9175,
+   "opener_elements": 19,
+   "opener_elements_unresolved": 3,
+   "interaction_unresolved_share": 0.1579,
+   "builder_counters": {
+    "inplace_not_repeated": 178,
+    "inplace_budget_skipped": 0,
+    "scroll_appended": 0,
+    "occluded_candidates": 2
+   }
+  },
+  "templates": {
+   "page_states": 25,
+   "url_templates": 23,
+   "wildcard_states": 8,
+   "suspect_word_wildcard_states": 0,
+   "suspect_template_share": 0.0,
+   "suspect_templates": [],
+   "collection_item_actions": 25
+  },
+  "reach": {
+   "states": 41,
+   "reachable_from_entry": 41,
+   "reachable_share": 1.0,
+   "cap_hits": [],
+   "build_status": "ok",
+   "doc_loads": 141,
+   "clicks": 52
+  },
+  "risk": {
+   "yes": 49,
+   "unknown": 8,
+   "risky_skipped": 49
+  },
+  "validator_unknown_dst_rate": 0.4071,
+  "gate_proposal": {
+   "enforced": false,
+   "checks": [
+    {
+     "check": "unknown_rate_excl_offsite",
+     "value": 0.4312,
+     "op": "<=",
+     "threshold": 0.6,
+     "ok": true
+    },
+    {
+     "check": "budget_frontier_share",
+     "value": 0.0147,
+     "op": "<=",
+     "threshold": 0.15,
+     "ok": true
+    },
+    {
+     "check": "suspect_template_share",
+     "value": 0.0,
+     "op": "<=",
+     "threshold": 0.25,
+     "ok": true
+    },
+    {
+     "check": "interaction_unresolved_share",
+     "value": 0.1579,
+     "op": "<=",
+     "threshold": 0.5,
+     "ok": true
+    },
+    {
+     "check": "reachable_share",
+     "value": 1.0,
+     "op": ">=",
+     "threshold": 0.9,
+     "ok": true
+    }
+   ],
+   "would_pass": true
+  }
+ },
+ "suspect_vs_gold": {
+  "pages": 25,
+  "tp": 0,
+  "fp": 0,
+  "fn": 4
+ },
+ "variant": "guard"
+}

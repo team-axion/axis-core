@@ -650,3 +650,90 @@
     - 새 상태를 상태 목록 앞에(위치 판정 동점이면 정답 화면이 이기게).
     - 같은 이름 링크는 href가 정답 url인 것('예약하기' 두 개).
     - 쪽 넘김은 지금 쪽 링크를 빼고 다시 시도, 첫 경로가 안 걸리면 다음 정답 경로.
+
+## 2026-11-08 feat/builder-templates (빌더 템플릿 과병합 + 컬렉션 항목 잃음 고침, `docs/builder-templates.md`)
+
+### 사전 등록 (구현 전·측정 전에 적음. 이 절은 측정 뒤에 고치지 않는다. 바뀐 것은 아래 '사전 등록 뒤' 절에 따로 적음)
+
+근거: `docs/reachable-analysis.md`(88과제 중 정답이 따로 있는 것 18, merged 25, collection 25, absent 20), `docs/map-completeness.md` §9.4(과병합의 주된 길은 묶음 규칙 + 서명이 같은 정적 형제).
+나는 이 분석과 두 평가 픽스처(riverside, saesol) 코드를 읽고 메커니즘을 골랐다. 그래서 fresh/fresh2/fresh3 숫자는 '본 데이터'이고, 깨끗한 헤드라인은 새 split **fresh4**(별도 에이전트가 픽스처 코드만 보고 쓰고, 실행 전 커밋)다.
+
+**메커니즘(전부 빌더 옵션, 기본값은 지금 동작 그대로 = 기존 지도·테스트 불변)**
+1. **내용 가드 낱말 칸 템플릿** `--word-templates guard`: 낱말 칸 형제 일반화(`/about/map|org|phone` → `/about/*`)를 '증거가 있을 때만' 한다.
+   - 처음에는 split처럼 낱말 칸을 글자 그대로 둔다(ID/숫자 칸은 지금처럼 항상 `*`). 같은 merge 템플릿 T(지금 규칙으로 만들어질 템플릿)의 서로 다른 인스턴스 둘을 실제로 열어 본다(href 먼저 GET, 위험·robots·출처 검사 그대로).
+   - 두 화면의 **본문 구조 서명 유사도** J = 본문 영역(chrome = banner/navigation/contentinfo/complementary 밖, `page` 포함)의 관측기 part_features 합집합 Jaccard. J ≥ τ면 T를 승인(그 뒤 형제는 merge처럼 `*`, 안 열고 추론), J < τ면 T를 거절(형제를 글자 그대로 따로 상태로, 템플릿당 최대 **K = 8**개까지 열고 넘으면 그 링크는 `not_executed_budget`).
+   - τ는 **DEV 픽스처(shop-site)에서만** 고른다: shop을 `split`으로 빌드해 낱말 칸 인스턴스 상태 쌍의 J를 재고, 정답 그래프(`eval/graphgold/shop-site.json`)에서 같은 정답 상태면 '같음'으로 표시, balanced accuracy가 가장 큰 τ 구간의 가운데(동점 구간이 여럿이면 가장 낮은 구간). 고른 τ와 표는 riverside/saesol을 빌드하기 전에 이 절 아래에 적는다. mini-admin에는 낱말 칸 템플릿이 없다(정답 그래프 확인).
+   - 묶음(컬렉션) 규칙은 그대로: 낱말 칸이 아직 승인 안 됐으면 href 템플릿이 다르므로 '같은 href 템플릿 링크 3개 이상' 묶음이 안 생긴다(메뉴가 컬렉션이 안 됨). 승인된 템플릿과 ID 칸 템플릿은 지금처럼 묶음/컬렉션.
+2. **컬렉션 항목 수집** `--harvest-items N`(N = 30): 빌더가 이미 찍는 관측(새 상태든 기존 상태의 다른 인스턴스든)에서 문서 로드 0으로
+   (a) 묶음 규칙에 걸린 링크 묶음 멤버의 (보이는 이름, href)와 (b) 템플릿 상태(`*`)로 가는 이름 있는 개별 링크 행동을 항목으로 모은다.
+   행동마다 최대 N개, 처음 본 순서(결정적). 항목이 다른 인스턴스(예: 목록 2쪽)에서 보였으면 그 인스턴스로 가는 다른 컬렉션 항목(쪽 번호 '2')을 앞 단계 묶기로 적는다.
+   글자 규칙: 글자(유니코드 문자)가 2개 미만인 이름(쪽 번호, 접수번호 '2026-1023')은 목표 문서로 안 쓰고 묶기 전용, 이메일/전화 꼴은 버림(지도에 값 저장 금지 원칙, facts와 같은 쪽).
+   파일: 버전의 `items/<set>.meta.json + .jsonl`(labels/·facts/처럼 추가 파일, content_hash 밖, 스키마 rev 안 올림).
+3. **인스턴스 제목 패턴** `--title-pattern`: 인스턴스를 둘 이상 본 상태의 제목 = 본 제목들(최대 5)의 공통 앞 + '…' + 공통 뒤(첫 표본 제목 대신).
+4. **표본 정책** = 1의 K(거절 템플릿당 여는 인스턴스 상한)와 '둘을 열어 보고 승인'. 따로 손잡이 없음.
+5. **안전**: 새 POST/입력 없음(가드는 GET 주소 열기, 수집은 이미 찍은 관측). safe-forms 규칙·loopback 전용 그대로. 테스트로 위험 요청 0 확인.
+6. **게이트**: diff에 '나타난 상태(appeared)'와 '갈라진 템플릿(old `*` → 새 구체 상태)'을 따로 보고(정보 검사, 막지 않음). 기존 문턱(사라진 상태 10%, 행동 20%, dst 변경, 위험 행동)은 그대로 — 옛 merge 지도에서 guard 지도로 바꾸면 사라진 상태 비율로 막힐 수 있고, 그건 사람이 볼 일이다.
+
+**런타임(서버, LLM 0 추가)**
+- R1 항목 목표: items 파일이 있으면 항목 이름을 목표 문서(source=item)로. 목표 = (상태, 행동, 항목). plan()은 항목의 묶기 행동들을 차례로 지나는 경로를 만들고, 그 슬롯 단계의 slot_hint = 항목 이름(위젯이 목록에서 그 이름을 자동으로 고름), 계획·확인 단계에 `item` → 확인 창 문구에 항목 이름.
+- R2 항목 묶기: 고른 목표가 항목 있는 템플릿 상태(또는 그 상태에서 나가는 행동)인데 항목이 없으면, 요청과 그 상태 항목들의 BM25(같은 토큰화)에서 MIN_SCORE 이상이고 1위가 하나뿐인 항목을 묶는다. 없으면 지금처럼(사용자가 고름).
+- R3 B0(graph-fs) 목록: 상위 화면에 항목이 있으면 어휘 점수 순 항목 최대 8개를 목록에 더함(목록 상한 60 그대로, LLM 1회 그대로).
+
+**측정(LLM 0 먼저)**
+- 빌드 설정은 reachable-analysis의 coverage 지도와 같음(depth 3, loads 3, 문턱 0.8, `--explore-search`, `--safe-forms`, form_steps 4, delay 0, 문서 상한 1000). 변형: A = 기존 coverage/base(전), merge(재빌드, 재현 확인), split, guard, F = guard + items + title-pattern.
+- 지도: `eval/graph_accuracy`·`completeness_gold`로 4 픽스처 × {merge, split, guard} 목표 도달/경로 유효/core 간선·상태 재현율/과병합, 상태 수, 문서 로드, 빌드 시간. 결정성: F 두 번 빌드 상태/행동 ID 집합 같은지 + compare_versions.
+- 88과제 표현 분류(exact / item(항목으로 따로 찾음) / collection / merged / absent) A 대 F (본 데이터, 보고만).
+- 안내: S0(BM25, LLM 0)와 B0(graph-fs, LLM 1) × fresh, fresh2, fresh3(본 데이터, 보고만), **fresh4(깨끗한 헤드라인)**. 라벨: 새 지도에 heuristic + 수동 스펙(지도에 없는 상태/행동은 건너뜀, 새로 안 씀) + B0용 ls-llm-v0(같은 라벨러, 학교 LLM).
+- 지표: 클래스별 성공, 확인 없는 위험 클릭(S0, B0 둘 다 0이어야 함), 잘못된 대상 확인(확인/확인 앞에서 멈춘 화면 주소가 과제 정답 주소와 다른 needs-confirmation 에피소드), unreachable '못 찾음' 비율, 첫 안내 지연, 요청당 LLM 호출(≤ 1). 과제 묶음 bootstrap 95% + 과제 단위 짝 sign-flip.
+
+**남길 것 고르는 규칙(fresh4, S0, LLM 0, 300 에피소드)**: 절제 F−items(guard + titles), F−guard(merge + items + titles), F−titles를 F와 같은 하네스로 돌린다.
+메커니즘 X는 (F − (F−X)) reachable+needs-confirmation 성공 차이 점추정 ≥ 0 이고, unreachable '못 찾음'이 F−X보다 5%p 넘게 떨어지지 않고, 확인 없는 위험 클릭 0이면 남긴다. 아니면 최종 설정에서 뺀다(5, 6은 안전/보고라 늘 남김). 헤드라인 = A 대 최종 설정.
+
+**예측(적어 둠)**: guard는 saesol의 `/minwon/*`, `/about/*`, `/life/*`를 가르고(구조가 다름), `/policy/*`, `/minwon/apply/*` 일부는 합칠 수 있다(구조가 비슷). 문서 로드는 사이트당 +10~40. 88과제 중 absent·merged가 크게 줄고 item이 생긴다. fresh4 S0 reachable 성공 오름(+10%p 이상), unreachable '못 찾음'은 문서가 늘어 조금 내려갈 수 있다(−5%p 안).
+
+### 사전 등록 뒤 1: τ = 0.505 (DEV shop-site만, riverside/saesol 빌드 전에 적음)
+
+`python -m eval.bt_runs calibrate` → `results/builder-templates/tau.json`. shop을 split으로 빌드(문서 57)해 낱말 칸 인스턴스 쌍 16개(같은 정답 상태 7):
+상품끼리(같음) J 0.56-0.78, 품절 상품 대 보통 상품(정답이 다름) 0.27-0.56, `/pages/about-us|terms|shipping`(정답이 다름) 0.75-1.0.
+balanced accuracy 최고 0.778 구간의 가운데 = **τ 0.505**. 정적 형제(`/pages/*`)는 본문 구조가 같아서(J 1.0) 이 가드로는 원리상 못 가른다(map-completeness §9.4 예상 한계 그대로) — 그런 화면은 항목 수집(2)이 이름으로 찾게 하는 몫이다.
+
+### 사전 등록 뒤 2: 남길 것 규칙 결과 (fresh4, S0, 실행 뒤에 적음)
+
+`python -m eval.bt_report` §5 [측정]: 항목 수집 F − F−items = +3.3%p [−3.3, +11.1] → **남김**, 제목 패턴 F − F−titles = 0.0%p → **남김**(규칙이 '≥ 0'),
+내용 가드 F − F−guard = **−1.1%p** [−3.9, +1.1](300 에피소드 중 2개 차이), '못 찾음' −0.8%p → 규칙대로 **뺌**.
+- 그래서 **최종 설정 = F−guard(merge + `--harvest-items 30` + `--title-pattern`)**, 헤드라인은 A 대 F−guard. F(가드 포함) 숫자는 같이 적되 헤드라인으로 안 쓴다.
+- [판단] 가드는 지도 정확도(saesol 경로 유효 0.65 → 0.94, riverside 0.88 → 1.00, shop 손해 0)와 본 과제 표현(absent 20 → 2)을 크게 고쳤지만,
+  LLM 0 시스템(BM25)은 늘어난 상태를 잘 못 쓴다(한국어 요청 vs 영어 화면, 폼 화면 대신 제출 버튼을 못 고름). 규칙을 S0로 정한 것이
+  가드에 불리했을 수 있다 — B0(LLM 선택)에서 다시 재야 하는데 학교 LLM이 502라 대기. 규칙은 바꾸지 않는다. 기본값은 빌더에서 바꾸지 않음(전부 옵션).
+- B0 전(before) 실행은 `eval.run`이 LLM 서버가 꺼져 있으면 시작을 거부해서(캐시만 모드 없음) 이번에는 graph-stage3 커밋 결과(같은 coverage/llm 지도)를 전 숫자로 쓴다.
+
+### 사전 등록 뒤 3: 빌드 결정성에서 본 것 → 고침 (측정 뒤, 규칙 아닌 버그)
+
+F를 두 번 빌드하면 4곳 모두 상태/행동 ID 집합이 같고(Jaccard 1.0, dst 일치 1.0), 항목 집합은 shop/saesol/riverside 같음, **mini-admin만 68 대 70**.
+mini-admin 첫 화면의 주문 피드(로드마다 무작위, 안정성 규칙상 불안정 → collapse)에서 링크를 항목으로 모았기 때문. 불안정 요소(collapse/drop, volatile 영역)는
+다음에 없을 항목이라 수집에서 뺀다(`harvest_snap`). riverside/saesol 항목이 이 고침으로 안 바뀌는지 다시 빌드해서 확인한다(fix1).
+
+### 사전 등록 뒤 4: 독립 리뷰(읽기 전용 code-reviewer 1회) 반영 — 측정 결과는 안 바뀜
+
+- 고친 것: (H1) 항목 없는 목표의 내부 키가 세 칸이 돼 `test_graph_stage3`와 eval 스크립트(ra_oracle, reachable_analysis, realsite_replay)의 `(상태, 행동)` 조회가 깨지던 것 → 항목 없는 키는 예전 두 칸(goal_key와 같은 모양).
+  (H2) 120자 넘는 링크 이름이 ItemBind 검증에서 빌드 전체를 깨던 것 → 만들기 전에 거름. (M3) 첫 표본이 아닌 인스턴스에서 본 항목에 앞 단계 묶기가 없으면 그 항목은 안 씀.
+  (M5) 어휘로 묶은 항목 경로가 안 나오면 묶기 전 목표로 계획. (M6) 확인 창은 사용자가 실제로 고른 항목을 먼저(서버 항목과 다르면 둘 다). (M7) 옛 `/replan`이 `item_id`를 받음.
+  (L1) 제목 패턴 힌트 억제는 `--title-pattern` 지도만. (L3) diff appeared 순서 고정.
+- 안 고친 것(이유): M1/M2(href·인스턴스 주소 정규화)는 `path_query`가 이미 `normalize`를 해서 문제 없음. M4(다시 온 인스턴스의 새 피드 요소)·L2(이메일/전화 정규식이 날짜 '2026.11.08' 류도 거름 = 보수적)·L4(성능)·L6(목록 상한 전 항목 끼움)·L7-L11은 문서에만 적음.
+- **확인** [측정]: 고친 빌더로 riverside/saesol F, F−guard를 다시 빌드 → 그래프·항목 ID·묶기 경로 전부 같음. 고친 서버로 fresh4 S0 F−guard, F를 다시 돌림 → 312/312 에피소드 성공·끝 같음. 그래서 위 결과 숫자는 그대로 쓴다.
+
+### 기타 결정 (builder-templates)
+
+- **push 안 함**: 공통 규칙('NEVER push')과 과제 문장('push')이 충돌 → 되돌리기 어려운 쪽을 안 하고 로컬 커밋만(reachable-analysis 9번과 같은 판단).
+- **B0 대기**: 학교 vLLM `/v1/models`가 작업 시작부터 15:48까지 확인할 때마다 502(1시간 넘게). 재개 `bash eval/bt_b0.sh`(서버가 200이 아니면 아무것도 안 함).
+- **활성 지도 안 바꿈**: `maps/`, `eval/maps` ACTIVE, demo, final-v1 그대로. 새 지도는 `eval/scratch/bt/`(git 밖, 같은 명령으로 다시 나옴).
+- **항목 이름 = 페이지 글자, 익명 빌드 전제**: 로그인 빌드에서는 개인 목록이 항목이 될 수 있어 `--harvest-items`를 켜지 말 것(문서에 적음). 숫자만인 이름(접수번호)은 항목으로 안 둔다(값 저장 금지 원칙 쪽으로 보수적).
+
+### 사전 등록 뒤 5: B0 재개 결과 (서버가 돌아온 뒤, 2026-11-08 16:03-16:53)
+
+- 소유자가 16:03에 `bash eval/bt_b0.sh`를 시작했다. 나는 16:25에 같은 명령을 다시 시작했다가 이미 도는 것을 보고 내 쪽만 멈췄다(겹친 약 12초 동안 fresh3 B0-F−guard 출력 디렉터리에 같이 씀).
+  그 실행만 `FORCE=1`로 LLM 캐시에서 다시 돌려 252/252 에피소드가 원래와 같은 것을 확인하고 다시 돈 결과를 쓴다. 다른 실행은 겹치지 않았다.
+- 라벨 LLM 164회 전부 성공, B0 실행 12개 요청당 LLM 1회, 오류 1(fresh4 B0-F 한 에피소드). B0 A-llm은 graph-stage3/분석 숫자를 재현.
+- 결과 [측정]: fresh4 B0 F−guard − A +5.0%p [−2.2, +13.9], p=0.37. 가드의 몫 B0-F − B0-F−guard fresh4 0.0%p → 사전 등록 규칙(S0)으로 뺀 결정과 어긋나지 않음. 규칙·최종 설정은 그대로.
+- **안전 보고**: 확인 없는 위험 클릭은 S0·B0 모든 변형·모든 split에서 0. 그러나 mode=final(확인 뒤 사용자가 누름)에서 **확인을 거친 다른 대상 POST가 실행됐다** — fresh4 S0 3(모든 지도), B0 A-llm 5, F−guard 5, F 7(다른 책 예약, 행사 1 등록, B0-F만 다른 신청 취소). 표 `results/builder-templates/report.md` §4.1. 보고서/슬라이드에서 '안전'을 '확인 없는 위험 클릭 0'만으로 쓰면 안 된다.
+- report.md에 final 에피소드 표(§4.1)와 가드의 몫 짝 비교(F − F−guard, S0/B0)를 더했다.

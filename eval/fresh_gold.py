@@ -90,7 +90,7 @@ def check_static(tasks: list[dict]) -> list[str]:
         e = T.validate(t)
         e += [f"필드 {f} 없음" for f in FIELDS if f not in t]
         e += [f"variant {v} 없음" for v in T.VARIANTS[1:] if not (t.get("variants") or {}).get(v)]
-        if t.get("split") not in ("fresh", "fresh2"):
+        if t.get("split") not in ("fresh", "fresh2", "fresh3", "fresh4"):
             e.append("split != fresh")
         if t.get("site") not in FIXTURES:
             e.append(f"site {t.get('site')}")

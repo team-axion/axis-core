@@ -53,3 +53,8 @@ dist/
 run.lock
 maps/*/pipeline/scheduler.log
 maps/*/pipeline/guard/
+
+# builder-templates 안내 실행: 트레이스·LLM 캐시는 git 밖(results.json, summary.md만 커밋)
+results/builder-templates/guide/*/*/traces/
+results/builder-templates/guide/*/*/cache/
+results/builder-templates/guide/*/*.log
