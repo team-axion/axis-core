@@ -107,9 +107,10 @@ def test_b_bad_shapes():
     tf = Path(tempfile.mkdtemp()) / "team_x.jsonl"
     tf.write_text(json.dumps(s01, ensure_ascii=False) + "\n{not json\n[1, 2]\n", encoding="utf-8-sig")
     rows = F.load_file(tf)
-    assert rows[0]["id"] == "tex-s01" and "_load_error" in rows[1] and "_load_error" in rows[2], rows
+    assert "BOM" in rows[0]["_load_error"] and rows[1]["id"] == "tex-s01", rows       # BOM은 하네스가 못 읽으므로 실패
+    assert "_load_error" in rows[2] and "_load_error" in rows[3], rows
     errs = F.check_static(rows, {tf.resolve()}, allow_examples=True)
-    assert errs[rows[1]["id"]] and errs[rows[2]["id"]], errs
+    assert errs[rows[0]["id"]] and errs[rows[2]["id"]] and errs[rows[3]["id"]], errs
     RESULTS["b"] = f"{len(cases)} shapes + duplicate id + same sentence in file + copied example + BOM/bad lines"
 
 

@@ -13,7 +13,7 @@ look과 --walk는 픽스처 서버를 임시 포트에 띄우고 관측기(obser
   - eval/tasks.validate 형식 오류, 필드 빠짐, split == "team", 아는 사이트, id 모양(t<작성자>-<사이트><번호>)과 전체 과제 중 중복
   - map_goal == null(지도 안 봄), gold_src 있음, 변형 4가지(colloquial/formal/typo/ambiguous)가 다 있고 서로·원문과 다름
   - 요청문이나 변형이 같은 사이트의 기존 과제(eval/tasks/**/*.jsonl, 예시 파일) 또는 이 파일의 다른 과제와 글자 그대로 같으면 실패(공백 빼고 8자 미만은 봐줌)
-  - 칸 타입이 틀리거나 JSON이 아닌 줄은 예외 대신 FAIL 줄로(BOM 허용)
+  - 칸 타입이 틀리거나 JSON이 아닌 줄, 파일 맨 앞 BOM은 예외 대신 FAIL 줄로
   - expected별 규칙: needs-confirmation은 action 목표 + irreversible=true + 그 버튼이 eval/env.py DESTRUCTIVE에 있음,
     reachable은 irreversible=false이고 목표가 DESTRUCTIVE가 아님, unreachable은 goal/routes 비움 + naming null, 나머지는 naming direct|indirect
   - 경로 단계 중 DESTRUCTIVE에 맞을 수 있는 것(과제 정규식과 위험 목록을 두 방향으로 봄)은 needs-confirmation 경로의 마지막 단계에만
@@ -62,9 +62,13 @@ def _strings(x):
 
 
 def load_file(p: Path) -> list[dict]:
-    """과제 파일 읽기. 줄마다 JSON 하나, BOM 허용. 못 읽는 줄은 {'id': '<파일>:<줄>', '_load_error': 이유}로 남겨 FAIL로 보인다."""
+    """과제 파일 읽기. 줄마다 JSON 하나. 못 읽는 줄은 {'id': '<파일>:<줄>', '_load_error': 이유}로 남겨 FAIL로 보인다.
+    BOM은 평가 하네스(eval/tasks.load_tasks, leakcheck)가 못 읽으므로 실패로 남기고, 나머지 줄은 BOM을 떼고 계속 검사한다."""
     out = []
-    for n, line in enumerate(Path(p).read_text(encoding="utf-8-sig").splitlines(), 1):
+    raw = Path(p).read_bytes()
+    if raw.startswith(b"\xef\xbb\xbf"):
+        out.append({"id": f"{Path(p).name}:BOM", "_load_error": "파일 맨 앞에 BOM이 있음(평가 하네스가 못 읽음). UTF-8, BOM 없이 다시 저장"})
+    for n, line in enumerate(raw.decode("utf-8-sig").splitlines(), 1):
         if not line.strip():
             continue
         where = f"{Path(p).name}:{n}"

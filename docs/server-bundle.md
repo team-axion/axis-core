@@ -176,6 +176,7 @@ python scripts/smoke_deploy.py --url http://127.0.0.1:8765 --admin-url http://12
 - 첫 시작: `/data/maps`가 없으면 이미지의 `maps/`를 복사한다. 그 뒤 지도는 볼륨에 산다(이미지를 새로 만들어도 덮어쓰지 않음 — 레포의 새 지도를 넣으려면 §9.4 복원처럼 넣거나 볼륨을 새로).
 - 리눅스 호스트: compose secret 파일은 호스트 소유자·권한 그대로 바인드된다. 컨테이너 사용자(uid 10001)가 읽게 `sudo chown 10001 secrets/admin_token`(0600 유지)로 둔다(못 읽으면 `시작 안 함: … Permission denied`로 끝남). 도커 데스크톱(맥)은 그대로 됨 [추론: 리뷰 지적, 리눅스에서 안 해 봄].
 - 잠금은 flock이라 같은 커널 안에서만 확실하다. 파이프라인 명령은 컨테이너 안에서: `docker compose exec axis python -m axis.pipeline status` (호스트에서 볼륨 경로에 직접 돌리지 말 것).
+  - 2026-11-08 고침(`docs/handoff-deploy.md` §4.2): 컨테이너 안 `axis.pipeline`은 `--out` 기본값이 이미지 안 `/app/maps`라 `--out /data/maps`를 붙여야 볼륨 지도를 본다 [파일 `axis/pipeline/cli.py`].
 
 ### 9.3 작은 클라우드 VM / 학교 서버
 
@@ -185,7 +186,9 @@ python scripts/smoke_deploy.py --url http://127.0.0.1:8765 --admin-url http://12
                                                    127.0.0.1:8766 (관리) ← SSH 터널로만: ssh -L 8766:127.0.0.1:8766 vm
 ```
 - `.env`(git 밖) 예: `AXIS_PUBLIC_URL=https://axis.example.org`, `AXIS_ALLOWED_HOSTS=axis.example.org`, `AXIS_CORS_LOCAL=0`, `AXIS_CORS_ORIGINS=https://shop.example.org,chrome-extension://<확장 id>`, `AXIS_PROXY_HOPS=1`, `AXIS_TRUSTED_PROXIES=172.16.0.0/12`(도커 브리지에서 본 프록시 주소; 프록시가 호스트 프로세스면 compose 게이트웨이 주소), `AXIS_DEMO_SITES=0`(데모 사이트는 공개하지 않음, 필요하면 프록시에 따로 이름).
+  - 2026-11-08 고침(`docs/handoff-deploy.md` §5.2): `AXIS_ALLOWED_HOSTS`를 적으면 기본 목록을 통째로 바꾸므로 `127.0.0.1,localhost`도 넣어야 HEALTHCHECK(`Host: 127.0.0.1`)가 400을 안 받는다(아니면 이 줄을 빼면 기본 목록이 PUBLIC_URL 호스트를 넣어 줌).
 - 프록시는 `X-Forwarded-For`를 **덧붙이게**(nginx `$proxy_add_x_forwarded_for`, Caddy 기본) 두고 8766은 절대 내보내지 않는다. 확장의 `config.js` server와 manifest `host_permissions`를 https 주소로 바꾸고 `scripts/pack_extension.py`로 묶는다.
+  - 2026-11-08 보충(`docs/handoff-deploy.md` §6): 확장은 `extension/background.js`의 `ALLOWED` 정규식(지금 127.0.0.1/localhost:8765)도 새 서버로 바꿔야 요청이 나간다. `check_release`는 이 파일을 안 본다.
 - 학교 서버(공유 리눅스 계정, 도커 없음): `python -m axis.bundle serve`를 venv로 띄우고 systemd user 서비스(또는 tmux)로 유지, 앞은 학교 리버스 프록시. 브라우저 작업자는 `playwright install chromium`이 되는 곳에서만 켠다.
 
 ### 9.4 백업 / 복원
