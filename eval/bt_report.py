@@ -202,7 +202,8 @@ def main() -> int:
     R = runs()
     gl, gsum = guide_table(R)
     pl, psum = [], {}
-    for a, b in (("S0-A", "S0-F"), ("B0-A-llm", "B0-F")):
+    # 헤드라인 = A 대 최종 설정 F-guard(사전 등록 규칙 결과, decisions-log 사전 등록 뒤 2). F(가드 포함)는 참고
+    for a, b in (("S0-A", "S0-F-guard"), ("S0-A", "S0-F"), ("B0-A-llm", "B0-F-guard"), ("B0-A-llm", "B0-F")):
         rows, s = paired(R, a, b)
         pl += rows
         psum[f"{b}-{a}"] = s
