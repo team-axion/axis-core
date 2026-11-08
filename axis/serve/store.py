@@ -50,8 +50,9 @@ class Doc:
 
 
 def dkey(d: Doc) -> tuple:
-    """목표 키 = (상태, 행동, 항목). 항목이 없으면 셋째 칸 None(예전 (상태, 행동)과 같은 목표)."""
-    return (d.goal_state, d.goal_action, d.item.item_id if d.item else None)
+    """목표 키 = (상태, 행동) + 항목이면 (항목 id,). 항목 없는 목표는 예전 두 칸 그대로(eval/테스트가 (상태, 행동)으로 찾음, 리뷰 H1).
+    goal_key와 같은 모양."""
+    return (d.goal_state, d.goal_action) + ((d.item.item_id,) if d.item else ())
 
 
 @dataclass
@@ -478,7 +479,7 @@ def graph_list(sm: SiteMap, best: dict, n_states: int, cap: int, hops: int = 1, 
     by_state: dict[str, list[tuple]] = {}
     item_keys: list[tuple] = []
     for key in first:
-        if key[2] is not None:          # (builder-templates) 항목 목표는 아래에서 따로(최대 ITEMS_IN_LIST개)
+        if len(key) == 3:               # (builder-templates) 항목 목표는 아래에서 따로(최대 ITEMS_IN_LIST개)
             item_keys.append(key)
             continue
         gs, ga = key[0], key[1]
@@ -560,7 +561,7 @@ def _with_anchor(sm: SiteMap, query: str, best: dict) -> dict:
     out = dict(best)
     first = _goal_docs(sm)
     for sid, s in anchor_scores(sm, query).items():
-        key = (sid, None, None)
+        key = (sid, None)
         if key not in first:
             continue
         if key not in out or s > out[key][0]:
@@ -714,8 +715,12 @@ def plan_for_query(sm: SiteMap, query: str, src: str, k: int = 5, lang: str = "k
     t1 = time.perf_counter()
     chosen, plan = None, None
     for i, c in enumerate(cands):
-        c["goal"] = bind_item(sm, query, c["goal"])
-        p = make_plan(sm, src, c["goal"], lang)
+        bound = bind_item(sm, query, c["goal"])
+        p = make_plan(sm, src, bound, lang)
+        if p is None and bound is not c["goal"]:      # 묶은 항목 경로가 안 나오면 묶기 전 목표로(갈 수 있던 후보를 잃지 않게, 리뷰 M5)
+            p = make_plan(sm, src, c["goal"], lang)
+        else:
+            c["goal"] = bound
         c["reachable"] = p is not None
         c["n_steps"] = len(p["steps"]) if p else None
         c["ends_irreversible"] = bool(p and p["ends_irreversible"])

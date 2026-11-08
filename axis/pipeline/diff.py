@@ -100,7 +100,7 @@ def appeared(a: M.GraphVersion, b: M.GraphVersion) -> dict[str, Any]:
     """(builder-templates) 새 상태를 따로 센다(정보만, 게이트 문턱은 안 바꿈).
     split = 사라진 템플릿 상태(url_template에 *)의 자리에 그 템플릿에 맞는 구체 상태가 새로 생긴 것(낱말 칸 가드가 합쳤던 화면을 가름),
     new = 그 밖의 새 상태(새 화면, 폼 단계, 펼침, 목록 → 상세). 사라진 상태 비율 검사는 split으로 사라진 템플릿도 그대로 센다."""
-    gone = [a.states[s] for s in set(a.states) - set(b.states)]
+    gone = [a.states[s] for s in sorted(set(a.states) - set(b.states))]
     added = [b.states[s] for s in sorted(set(b.states) - set(a.states))]
     split: dict[str, list[str]] = {}
     new = []

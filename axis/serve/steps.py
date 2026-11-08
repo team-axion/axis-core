@@ -175,7 +175,8 @@ def step_payload(sm: "SiteMap", s, i: int, lang: str = "ko", slot_value: Optiona
         slot_hint = short_title(sm.gv.states[a.dst_state].title)
         # 'Order 2021'처럼 빌드 때 본 인스턴스 이름이면 힌트로 안 씀(어떤 행인지는 사용자가 고름)
         # 제목 패턴('… · 사이트', builder --title-pattern)이면 특정 항목 이름이 아니라서 힌트로 안 씀(사용자가 목록에서 고름)
-        if any(ch.isdigit() for ch in slot_hint) or "…" in slot_hint or "..." in slot_hint:
+        pattern = bool(sm.gv.manifest.builder.config.get("title_pattern"))   # 이 옵션으로 빌드한 지도만(옛 지도의 'Loading...' 제목은 그대로, 리뷰 L1)
+        if any(ch.isdigit() for ch in slot_hint) or (pattern and ("…" in slot_hint or "..." in slot_hint)):
             slot_hint = None
     submit_unk = unknown_submit(a)
     warn = (WARN_IRREVERSIBLE if s.irreversible == "yes" else WARN_SUBMIT if submit_unk

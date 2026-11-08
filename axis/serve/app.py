@@ -262,6 +262,9 @@ def create_app(maps_root: Path = ROOT / "maps", db_path: Path = ROOT / "axis.db"
         src, from_entry = plan_src(sm, loc)
         tp = time.perf_counter()
         goal = {"state_id": req.goal.get("state_id") or None, "action_id": req.goal.get("action_id") or None}   # ""는 없는 셈(예전 500)
+        it = sm.items.get(req.goal.get("item_id") or "")     # 항목 목표 {"item_id": ...}(지도에 있는 항목 id만, 글자는 지도에서)
+        if it is not None:
+            goal["item"] = {"item_id": it.item_id, "text": it.text}
         if (goal["state_id"] is None) == (goal["action_id"] is None):
             raise HTTPException(400, "goal needs exactly one of state_id / action_id")
         if goal["state_id"] and goal["state_id"] not in sm.gv.states or goal["action_id"] and goal["action_id"] not in sm.gv.actions:

@@ -1704,7 +1704,9 @@
     // 항목을 서버가 안 묶었으면, 이 경로 앞 단계에서 사용자가 목록에서 고른 항목(마지막 것)을 대상으로 보인다(다른 항목 확인을 사람이 알아채게)
     var prevPk = null;
     Object.keys(S.picked).forEach(function (k) { if (+k < step.idx && (prevPk === null || +k > prevPk[0])) prevPk = [+k, S.picked[k]]; });
-    var target = step.item || (prevPk && prevPk[1]);
+    // 사용자가 앞 단계에서 실제로 고른 항목이 먼저(서버가 묶은 이름과 다르면 둘 다 보여 어긋남이 보이게, 리뷰 M6). 쪽 번호처럼 글자가 없는 것은 빼고
+    var mine = prevPk && /[A-Za-z\u3131-\uD79D]{2}/.test(prevPk[1]) ? prevPk[1] : null;
+    var target = mine && step.item && mine !== step.item ? mine + ' / ' + step.item : (mine || step.item);
     var it = target && target !== pk ? ' ' + t('dlgItem', target) : '';
     $('#axis-dlg-d').textContent = consequence(step) + it + (pk ? ' ' + t('dlgPicked', pk) : '');
     labelled($('.dlg-next'), t('dlgNext'), step.text);

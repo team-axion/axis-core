@@ -175,9 +175,13 @@ def items(ex: Explorer, states: list, actions: list, info: dict) -> list:
             to_inst.setdefault((a.dst_state, u), (a.action_id, name))
     out: dict = {}
 
+    def ok(text: str) -> bool:
+        """항목 이름/묶기 값으로 써도 되나(ItemBind를 만들기 전에 거름: 120자 넘는 링크 이름이 빌드를 깨지 않게, 리뷰 H2)."""
+        return 2 <= _letters(text) and not EMAIL_PHONE.search(text) and len(text) <= 120
+
     def put(state_id: str, text: str, url, route: list) -> None:
         text = M.norm_ws(text)
-        if _letters(text) < 2 or EMAIL_PHONE.search(text) or len(text) > 120:
+        if not ok(text):
             return
         k = (state_id, text, url)
         if k not in out:
@@ -189,10 +193,17 @@ def items(ex: Explorer, states: list, actions: list, info: dict) -> list:
     for a, rows in coll:
         first = (st[a.src_state].sample_urls or [None])[0]
         for name, u, inst in rows:
+            if not ok(M.norm_ws(name)):
+                continue
             route = [M.ItemBind(action_id=a.action_id, value=name)]
-            if inst != first and (a.src_state, inst) in to_inst:
-                pa, pv = to_inst[(a.src_state, inst)]
-                route = [M.ItemBind(action_id=pa, value=pv)] + route
+            if inst != first:
+                # 첫 표본이 아닌 인스턴스(목록 2쪽)에서 본 항목: 그 인스턴스로 가는 묶음 항목(쪽 번호)을 앞 단계로. 못 찾으면 이 항목은
+                # 안 씀(경로가 첫 인스턴스로 가서 목록에 없는 항목을 고르라고 하게 됨, 리뷰 M3). 쪽 번호 '2'는 글자 규칙과 달리
+                # 묶기 값으로는 쓰되 120자/이메일·전화 꼴은 거름
+                pv = to_inst.get((a.src_state, inst))
+                if pv is None or len(pv[1]) > 120 or EMAIL_PHONE.search(pv[1]):
+                    continue
+                route = [M.ItemBind(action_id=pv[0], value=pv[1])] + route
             put(a.dst_state, name, u, route)
     for e, a in by_edge:       # (b) 이름 있는 링크 -> 템플릿 상태
         if (a is None or a.action_id not in kept or a.param_slot or not a.locator or not a.locator.name
