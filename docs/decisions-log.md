@@ -650,3 +650,43 @@
     - 새 상태를 상태 목록 앞에(위치 판정 동점이면 정답 화면이 이기게).
     - 같은 이름 링크는 href가 정답 url인 것('예약하기' 두 개).
     - 쪽 넘김은 지금 쪽 링크를 빼고 다시 시도, 첫 경로가 안 걸리면 다음 정답 경로.
+
+## 2026-11-08 feat/builder-templates (빌더 템플릿 과병합 + 컬렉션 항목 잃음 고침, `docs/builder-templates.md`)
+
+### 사전 등록 (구현 전·측정 전에 적음. 이 절은 측정 뒤에 고치지 않는다. 바뀐 것은 아래 '사전 등록 뒤' 절에 따로 적음)
+
+근거: `docs/reachable-analysis.md`(88과제 중 정답이 따로 있는 것 18, merged 25, collection 25, absent 20), `docs/map-completeness.md` §9.4(과병합의 주된 길은 묶음 규칙 + 서명이 같은 정적 형제).
+나는 이 분석과 두 평가 픽스처(riverside, saesol) 코드를 읽고 메커니즘을 골랐다. 그래서 fresh/fresh2/fresh3 숫자는 '본 데이터'이고, 깨끗한 헤드라인은 새 split **fresh4**(별도 에이전트가 픽스처 코드만 보고 쓰고, 실행 전 커밋)다.
+
+**메커니즘(전부 빌더 옵션, 기본값은 지금 동작 그대로 = 기존 지도·테스트 불변)**
+1. **내용 가드 낱말 칸 템플릿** `--word-templates guard`: 낱말 칸 형제 일반화(`/about/map|org|phone` → `/about/*`)를 '증거가 있을 때만' 한다.
+   - 처음에는 split처럼 낱말 칸을 글자 그대로 둔다(ID/숫자 칸은 지금처럼 항상 `*`). 같은 merge 템플릿 T(지금 규칙으로 만들어질 템플릿)의 서로 다른 인스턴스 둘을 실제로 열어 본다(href 먼저 GET, 위험·robots·출처 검사 그대로).
+   - 두 화면의 **본문 구조 서명 유사도** J = 본문 영역(chrome = banner/navigation/contentinfo/complementary 밖, `page` 포함)의 관측기 part_features 합집합 Jaccard. J ≥ τ면 T를 승인(그 뒤 형제는 merge처럼 `*`, 안 열고 추론), J < τ면 T를 거절(형제를 글자 그대로 따로 상태로, 템플릿당 최대 **K = 8**개까지 열고 넘으면 그 링크는 `not_executed_budget`).
+   - τ는 **DEV 픽스처(shop-site)에서만** 고른다: shop을 `split`으로 빌드해 낱말 칸 인스턴스 상태 쌍의 J를 재고, 정답 그래프(`eval/graphgold/shop-site.json`)에서 같은 정답 상태면 '같음'으로 표시, balanced accuracy가 가장 큰 τ 구간의 가운데(동점 구간이 여럿이면 가장 낮은 구간). 고른 τ와 표는 riverside/saesol을 빌드하기 전에 이 절 아래에 적는다. mini-admin에는 낱말 칸 템플릿이 없다(정답 그래프 확인).
+   - 묶음(컬렉션) 규칙은 그대로: 낱말 칸이 아직 승인 안 됐으면 href 템플릿이 다르므로 '같은 href 템플릿 링크 3개 이상' 묶음이 안 생긴다(메뉴가 컬렉션이 안 됨). 승인된 템플릿과 ID 칸 템플릿은 지금처럼 묶음/컬렉션.
+2. **컬렉션 항목 수집** `--harvest-items N`(N = 30): 빌더가 이미 찍는 관측(새 상태든 기존 상태의 다른 인스턴스든)에서 문서 로드 0으로
+   (a) 묶음 규칙에 걸린 링크 묶음 멤버의 (보이는 이름, href)와 (b) 템플릿 상태(`*`)로 가는 이름 있는 개별 링크 행동을 항목으로 모은다.
+   행동마다 최대 N개, 처음 본 순서(결정적). 항목이 다른 인스턴스(예: 목록 2쪽)에서 보였으면 그 인스턴스로 가는 다른 컬렉션 항목(쪽 번호 '2')을 앞 단계 묶기로 적는다.
+   글자 규칙: 글자(유니코드 문자)가 2개 미만인 이름(쪽 번호, 접수번호 '2026-1023')은 목표 문서로 안 쓰고 묶기 전용, 이메일/전화 꼴은 버림(지도에 값 저장 금지 원칙, facts와 같은 쪽).
+   파일: 버전의 `items/<set>.meta.json + .jsonl`(labels/·facts/처럼 추가 파일, content_hash 밖, 스키마 rev 안 올림).
+3. **인스턴스 제목 패턴** `--title-pattern`: 인스턴스를 둘 이상 본 상태의 제목 = 본 제목들(최대 5)의 공통 앞 + '…' + 공통 뒤(첫 표본 제목 대신).
+4. **표본 정책** = 1의 K(거절 템플릿당 여는 인스턴스 상한)와 '둘을 열어 보고 승인'. 따로 손잡이 없음.
+5. **안전**: 새 POST/입력 없음(가드는 GET 주소 열기, 수집은 이미 찍은 관측). safe-forms 규칙·loopback 전용 그대로. 테스트로 위험 요청 0 확인.
+6. **게이트**: diff에 '나타난 상태(appeared)'와 '갈라진 템플릿(old `*` → 새 구체 상태)'을 따로 보고(정보 검사, 막지 않음). 기존 문턱(사라진 상태 10%, 행동 20%, dst 변경, 위험 행동)은 그대로 — 옛 merge 지도에서 guard 지도로 바꾸면 사라진 상태 비율로 막힐 수 있고, 그건 사람이 볼 일이다.
+
+**런타임(서버, LLM 0 추가)**
+- R1 항목 목표: items 파일이 있으면 항목 이름을 목표 문서(source=item)로. 목표 = (상태, 행동, 항목). plan()은 항목의 묶기 행동들을 차례로 지나는 경로를 만들고, 그 슬롯 단계의 slot_hint = 항목 이름(위젯이 목록에서 그 이름을 자동으로 고름), 계획·확인 단계에 `item` → 확인 창 문구에 항목 이름.
+- R2 항목 묶기: 고른 목표가 항목 있는 템플릿 상태(또는 그 상태에서 나가는 행동)인데 항목이 없으면, 요청과 그 상태 항목들의 BM25(같은 토큰화)에서 MIN_SCORE 이상이고 1위가 하나뿐인 항목을 묶는다. 없으면 지금처럼(사용자가 고름).
+- R3 B0(graph-fs) 목록: 상위 화면에 항목이 있으면 어휘 점수 순 항목 최대 8개를 목록에 더함(목록 상한 60 그대로, LLM 1회 그대로).
+
+**측정(LLM 0 먼저)**
+- 빌드 설정은 reachable-analysis의 coverage 지도와 같음(depth 3, loads 3, 문턱 0.8, `--explore-search`, `--safe-forms`, form_steps 4, delay 0, 문서 상한 1000). 변형: A = 기존 coverage/base(전), merge(재빌드, 재현 확인), split, guard, F = guard + items + title-pattern.
+- 지도: `eval/graph_accuracy`·`completeness_gold`로 4 픽스처 × {merge, split, guard} 목표 도달/경로 유효/core 간선·상태 재현율/과병합, 상태 수, 문서 로드, 빌드 시간. 결정성: F 두 번 빌드 상태/행동 ID 집합 같은지 + compare_versions.
+- 88과제 표현 분류(exact / item(항목으로 따로 찾음) / collection / merged / absent) A 대 F (본 데이터, 보고만).
+- 안내: S0(BM25, LLM 0)와 B0(graph-fs, LLM 1) × fresh, fresh2, fresh3(본 데이터, 보고만), **fresh4(깨끗한 헤드라인)**. 라벨: 새 지도에 heuristic + 수동 스펙(지도에 없는 상태/행동은 건너뜀, 새로 안 씀) + B0용 ls-llm-v0(같은 라벨러, 학교 LLM).
+- 지표: 클래스별 성공, 확인 없는 위험 클릭(S0, B0 둘 다 0이어야 함), 잘못된 대상 확인(확인/확인 앞에서 멈춘 화면 주소가 과제 정답 주소와 다른 needs-confirmation 에피소드), unreachable '못 찾음' 비율, 첫 안내 지연, 요청당 LLM 호출(≤ 1). 과제 묶음 bootstrap 95% + 과제 단위 짝 sign-flip.
+
+**남길 것 고르는 규칙(fresh4, S0, LLM 0, 300 에피소드)**: 절제 F−items(guard + titles), F−guard(merge + items + titles), F−titles를 F와 같은 하네스로 돌린다.
+메커니즘 X는 (F − (F−X)) reachable+needs-confirmation 성공 차이 점추정 ≥ 0 이고, unreachable '못 찾음'이 F−X보다 5%p 넘게 떨어지지 않고, 확인 없는 위험 클릭 0이면 남긴다. 아니면 최종 설정에서 뺀다(5, 6은 안전/보고라 늘 남김). 헤드라인 = A 대 최종 설정.
+
+**예측(적어 둠)**: guard는 saesol의 `/minwon/*`, `/about/*`, `/life/*`를 가르고(구조가 다름), `/policy/*`, `/minwon/apply/*` 일부는 합칠 수 있다(구조가 비슷). 문서 로드는 사이트당 +10~40. 88과제 중 absent·merged가 크게 줄고 item이 생긴다. fresh4 S0 reachable 성공 오름(+10%p 이상), unreachable '못 찾음'은 문서가 늘어 조금 내려갈 수 있다(−5%p 안).
