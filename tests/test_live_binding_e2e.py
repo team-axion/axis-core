@@ -125,6 +125,7 @@ def dlg_text(page) -> str:
 
 
 def shot(page, name, vp):
+    page.wait_for_timeout(700)        # 확인 창/카드가 들어오는 움직임이 끝난 뒤
     if vp:
         SHOTS.mkdir(parents=True, exist_ok=True)
         page.screenshot(path=str(SHOTS / f"{name}-{vp[0]}x{vp[1]}.png"))

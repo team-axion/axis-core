@@ -464,7 +464,7 @@
       return done();
     }
     if (step.bind === 'slot' && r.status === 'none') {
-      clearHl(); S.phase = 'absent';
+      clearHl(); S.phase = 'absent'; setTier('yellow', '');
       S.absent = { want: want, items: items.map(function (e) { return e.label; }).slice(0, 50) };
       absentEls = items.map(function (e) { return sn.nodes[e.i]; }).slice(0, 50);
       return done();
@@ -480,6 +480,7 @@
       S.bindRes[key] = { r: r };
       if (r.ok) { S.target = { text: r.target, how: r.how, fp: r.fp || r.target }; if (S.live) S.live.target = r.fp || r.target; return showStep(sn, ev, lat, t0, note, alreadyLogged); }
       clearHl(); S.phase = 'mismatch'; S.mismatch = { want: r.want || (S.live && S.live.want) || '', fp: r.target || fp };
+      setTier('red', '');
       render(); if (!alreadyLogged) post(ev, lat, t0, note, 'ok');
     }, function (err) {
       if (my !== epoch) return;
@@ -1778,11 +1779,13 @@
     labelled($('.goal'), t('goal'), goalText());
     var active = !(S.phase === 'done' || S.phase === 'lost' || !step);
     var un = step && hl.el && hl.step === step && !dt ? unnamedPlace(hl.el, step) : null;
-    rich($('.text'), !active ? '' : dt ? t('detourTitle') : step.text + (un ? t('placeTip', un) : ''));
+    var stopMsg = S.phase === 'absent' && S.absent ? t('absent', S.absent.want)
+      : S.phase === 'mismatch' && S.mismatch ? t('mismatch', S.mismatch.want, S.mismatch.fp) : null;   // (design-v2 2단계) 멈춘 까닭이 본문
+    rich($('.text'), !active ? '' : stopMsg ? stopMsg : dt ? t('detourTitle') : step.text + (un ? t('placeTip', un) : ''));
     $('.hint').textContent = active && !dt && hintOf(step) ? hintOf(step) : '';
     var nx = S.plan && S.plan.steps[S.pos + 1];
-    if (active && !dt && S.phase !== 'confirm' && nx) labelled($('.next'), t('next'), nx.text);
-    else labelled($('.next'), t('next'), active && !dt && S.phase !== 'confirm' ? t('nextLast') : '');
+    if (active && !dt && S.phase !== 'confirm' && !stopMsg && nx) labelled($('.next'), t('next'), nx.text);
+    else labelled($('.next'), t('next'), active && !dt && S.phase !== 'confirm' && !stopMsg ? t('nextLast') : '');
     var gn = S.phase === 'guide' && !dt ? gateNotice(step) : null;
     $('.bar .gate').textContent = gn || ''; $('.bar .gate').hidden = !gn;
     $('.msg').textContent = S.msg || '';
@@ -1852,7 +1855,6 @@
   }
   // (design-v2 2단계) '목록에 없어요': 추측해서 고르지 않는다. 사용자가 직접 고르거나 그만
   function renderAbsent(extra, step) {
-    extra.appendChild(el('p', { class: 'sub live-msg', role: 'status' }, t('absent', S.absent.want)));
     var row = extra.appendChild(el('div', { class: 'row' }));
     var pb = row.appendChild(el('button', { type: 'button', class: 'absent-pick primary' }, t('absentPick')));
     listen(pb, 'click', function () {
@@ -1864,7 +1866,6 @@
   }
   // (design-v2 2단계) 누를 대상이 요청과 다름: 테두리 없이 멈춤. '이 항목이 맞아요' = 사용자가 직접 고른 것으로 서버에 남긴 뒤 다시 대조
   function renderMismatch(extra, step) {
-    extra.appendChild(el('p', { class: 'sub live-msg', role: 'alert' }, t('mismatch', S.mismatch.want, S.mismatch.fp)));
     var row = extra.appendChild(el('div', { class: 'row' }));
     var again = row.appendChild(el('button', { type: 'button', class: 'restart primary' }, t('mismatchAgain')));
     listen(again, 'click', function () { S.mismatch = null; S.phase = 'guide'; restartHere(); });
@@ -1973,7 +1974,7 @@
     if (p === 'guide' && step) s = $('.count').textContent + '. ' + $('.text').textContent;
     else if (p === 'pick' && step) s = $('.count').textContent + '. ' + step.text + ' ' + t('pickQ');
     else if (p === 'confirm' && step) s = $('#axis-dlg-t').textContent + '. ' + $('#axis-dlg-d').textContent;
-    else if ((p === 'absent' || p === 'mismatch') && step) s = $('.count').textContent + '. ' + (($('.live-msg') || {}).textContent || '');
+    else if ((p === 'absent' || p === 'mismatch') && step) s = $('.count').textContent + '. ' + $('.text').textContent;
     if (s && s !== lastSay) $('.sr-live').textContent = s;
     lastSay = s;
   }
