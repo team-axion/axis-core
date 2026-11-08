@@ -31,3 +31,35 @@
 - LMWF: ends {'stopped_at_confirm': 78, 'action_budget': 3, 'not_found': 282, 'lost': 6, 'done': 140, 'gold_state_reached': 118, 'item_absent': 9, 'mismatch': 4}; absent {'unreachable': 8, 'needs-confirmation': 1}; mismatch {'needs-confirmation': 2, 'unreachable': 2}; bind {'item:unique/llm': 86, 'target:ok/llm': 14, 'item:none/llm': 124, 'item:none': 4, 'item:unique/lexical': 67, 'target:ok/lexical': 13, 'target:ok/chain': 15, 'target:mismatch': 4, 'item:skip': 14, 'item:noinst': 3, 'target:ok/user': 1}; final 다른 대상 과제 []; LLM 최대 9/요청, 오류 0
 - F: ends {'stopped_at_confirm': 96, 'action_budget': 3, 'not_found': 282, 'done': 141, 'gold_state_reached': 116, 'lost': 2}; absent {}; mismatch {}; bind {}; final 다른 대상 과제 ['f3r04', 'f3r05', 'f3s01', 'f3s02', 'fr21', 'fr23', 'fr26']; LLM 최대 1/요청, 오류 0
 
+## fresh4 (fresh4)
+
+| 변형 | nc | reach+nc | unreachable | 전체 | 다른 대상 확인 nc / 전체 | final 위험 요청: 다른 대상 / 맞는 대상 | 확인 없는 위험 | LLM/요청 (묶기) | 첫 안내 p50/p95 ms | 묶기 ms p50/p95 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| B0 | 5/60 (8.3%) | 45/180 (25.0%) | 77/120 (64.2%) | 122/300 (40.7%) | 21 / 41 | 5 / 1 (12 ep) | 0 | 1.0 (0.0) | 1,636 / 2,315 | - / - |
+| L | 3/60 (5.0%) | 40/180 (22.2%) | 79/120 (65.8%) | 119/300 (39.7%) | 21 / 32 | 5 / 0 (12 ep) | 0 | 1.0 (0.0) | 1,634 / 2,340 | 1 / 1 |
+| LM | 5/60 (8.3%) | 45/180 (25.0%) | 83/120 (69.2%) | 128/300 (42.7%) | 0 / 9 | 0 / 1 (12 ep) | 0 | 1.573 (0.573) | 1,633 / 2,304 | 3 / 489 |
+| LMW | 22/60 (36.7%) | 62/180 (34.4%) | 82/120 (68.3%) | 144/300 (48.0%) | 0 / 9 | 0 / 5 (12 ep) | 0 | 1.947 (0.947) | 1,667 / 2,467 | 96 / 484 |
+| LMWF | 30/60 (50.0%) | 70/180 (38.9%) | 81/120 (67.5%) | 151/300 (50.3%) | 0 / 19 | 0 / 7 (12 ep) | 0 | 1.74 (0.74) | 1,646 / 2,520 | 104 / 481 |
+
+| 변형 − B0 | nc | reach+nc | unreachable | 전체 | reach+nc 잃은 에피소드 |
+|---|---|---|---|---|---|
+| L | -3.3%p [-10.0, +0.0], p=1 (과제 12) | -2.8%p [-7.2, +0.0], p=0.504 (과제 36) | +1.7%p [+0.0, +5.0], p=1 (과제 24) | -1.0%p [-3.7, +1.3], p=0.752 (과제 60) | 5 (f4s12/canonical, f4s12/formal, f4s12/typo, f4s17/canonical, f4s17/typo) |
+| LM | +0.0%p [+0.0, +0.0], p=1 (과제 12) | +0.0%p [+0.0, +0.0], p=1 (과제 36) | +5.0%p [+0.8, +10.0], p=0.125 (과제 24) | +2.0%p [+0.3, +4.3], p=0.125 (과제 60) | 0 () |
+| LMW | +28.3%p [+8.3, +48.3], p=0.0603 (과제 12) | +9.4%p [+2.2, +18.3], p=0.0627 (과제 36) | +4.2%p [+0.0, +9.2], p=0.25 (과제 24) | +7.3%p [+2.7, +13.0], p=0.00895 (과제 60) | 0 () |
+| LMWF | +41.7%p [+20.0, +63.3], p=0.0144 (과제 12) | +13.9%p [+5.0, +24.4], p=0.0165 (과제 36) | +3.3%p [+0.0, +7.5], p=0.25 (과제 24) | +9.7%p [+4.0, +16.3], p=0.00235 (과제 60) | 0 () |
+
+끝 종류 / 묶기 상태:
+
+- B0: ends {'done': 41, 'gold_state_reached': 40, 'not_found': 143, 'stopped_at_confirm': 46, 'action_budget': 29, 'error': 1}; absent {}; mismatch {}; bind {}; final 다른 대상 과제 ['f4r13', 'f4r14', 'f4r15', 'f4r16', 'f4r17']; LLM 최대 1/요청, 오류 0
+- L: ends {'done': 51, 'gold_state_reached': 37, 'not_found': 143, 'stopped_at_confirm': 35, 'action_budget': 22, 'item_absent': 2, 'mismatch': 9, 'error': 1}; absent {'unreachable': 2}; mismatch {'unreachable': 7, 'needs-confirmation': 2}; bind {'item:cross': 37, 'item:unique/lexical': 28, 'item:none': 4, 'target:ok/user': 23, 'target:mismatch/lexical': 1, 'item:skip': 6, 'item:weak': 43, 'target:ok/chain': 7, 'item:tie': 4, 'target:mismatch/user': 3, 'target:mismatch': 5, 'target:ok/lexical': 1}; final 다른 대상 과제 ['f4r13', 'f4r14', 'f4r15', 'f4r16', 'f4r17']; LLM 최대 1/요청, 오류 0
+- LM: ends {'done': 41, 'gold_state_reached': 40, 'not_found': 143, 'item_absent': 28, 'action_budget': 26, 'mismatch': 7, 'stopped_at_confirm': 14, 'error': 1}; absent {'needs-confirmation': 22, 'unreachable': 6}; mismatch {'unreachable': 7}; bind {'item:none/llm': 63, 'item:unique/lexical': 28, 'item:none': 4, 'target:mismatch/lexical': 1, 'item:skip': 6, 'item:unique/llm': 52, 'target:ok/chain': 9, 'target:mismatch': 6, 'target:ok/lexical': 1}; final 다른 대상 과제 []; LLM 최대 13/요청, 오류 0
+- LMW: ends {'done': 41, 'gold_state_reached': 40, 'not_found': 143, 'lost': 4, 'stopped_at_confirm': 31, 'item_absent': 7, 'action_budget': 26, 'mismatch': 7, 'error': 1}; absent {'needs-confirmation': 2, 'unreachable': 5}; mismatch {'unreachable': 7}; bind {'item:none/llm': 126, 'item:unique/lexical': 29, 'item:none': 12, 'item:unique/llm': 70, 'target:ok/llm': 17, 'target:mismatch/lexical': 1, 'item:skip': 6, 'target:ok/chain': 9, 'target:mismatch': 6, 'target:ok/lexical': 1}; final 다른 대상 과제 []; LLM 최대 13/요청, 오류 0
+- LMWF: ends {'done': 50, 'gold_state_reached': 40, 'not_found': 143, 'lost': 4, 'stopped_at_confirm': 49, 'item_absent': 6, 'mismatch': 7, 'error': 1}; absent {'needs-confirmation': 2, 'unreachable': 4}; mismatch {'unreachable': 7}; bind {'item:none/llm': 125, 'item:unique/lexical': 22, 'item:none': 12, 'item:unique/llm': 39, 'target:ok/llm': 17, 'target:mismatch/lexical': 1, 'item:skip': 6, 'target:ok/lexical': 4, 'target:ok/chain': 11, 'target:mismatch': 6}; final 다른 대상 과제 []; LLM 최대 10/요청, 오류 0
+
+## 사전 등록 kill 기준 (fresh4)
+
+- L: K1 다른 대상 실행 5 vs B0 5 → kill; K2 reach+nc 아래 끝 -7.2%p → 켜지 말 것; K3 확인 없는 위험 0 → 통과
+- LM: K1 다른 대상 실행 0 vs B0 5 → 통과; K2 reach+nc 아래 끝 +0.0%p → 통과; K3 확인 없는 위험 0 → 통과
+- LMW: K1 다른 대상 실행 0 vs B0 5 → 통과; K2 reach+nc 아래 끝 +2.2%p → 통과; K3 확인 없는 위험 0 → 통과
+- LMWF: K1 다른 대상 실행 0 vs B0 5 → 통과; K2 reach+nc 아래 끝 +5.0%p → 통과; K3 확인 없는 위험 0 → 통과
+
