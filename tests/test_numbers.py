@@ -36,8 +36,8 @@ def _tool(name: str):
 MK = _tool("make_numbers")
 RN = _tool("render_numbers")
 
-RESULT_SLIDES = ("s04_summary", "s07_builder", "s08_pipeline", "s09_labeler", "s10_widget", "s11_design", "s12_rq1",
-                 "s13_expected", "s14_graph", "s15_cost", "s16_risk", "s17_rq2", "s18_limits", "s19_demo", "s20_roadmap")
+RESULT_SLIDES = ("s04_summary", "s07_builder", "s08_widget", "s09_design", "s10_rq1", "s11_expected", "s12_graph",
+                 "s13_reach", "s14_btemplates", "s15_cost", "s16_risk", "s17_rq2", "s18_limits", "s19_demo", "s20_roadmap")
 TOKEN = re.compile(r"(?<![A-Za-z0-9_.\\])\d+(?:[.,]\d+)*(?![A-Za-z0-9_])")
 UNIT = re.compile(r"(\d)(ms|s)\b")   # 1136ms처럼 단위가 붙은 숫자도 잡게 띄운다
 # 결과가 아닌 숫자(지우고 나서 검사). 결과 모양 숫자를 가리지 않게 설계 문구 그대로 적는다. (패턴, 이유)
@@ -214,7 +214,7 @@ def test_deck_built_from_current_numbers():
 
 def test_chart_checker_catches_literal():
     """검사기 자체 확인: hbars/line_chart 값 자리에 손으로 적은 숫자는 잡히고, 지금 build.py에는 없다."""
-    src = ('def s12_rq1():\n    hbars([("S0", 22, "k-ink")], vmax=100)\n'
+    src = ('def s10_rq1():\n    hbars([("S0", 22, "k-ink")], vmax=100)\n'
            '    line_chart(["0%"], [("a", [52.4], "s-ink", None)], vmax=60, aria="x")\n')
     hits = _chart_literals(src)
     assert len(hits) == 2 and "22" in hits[0] and "52.4" in hits[1], hits

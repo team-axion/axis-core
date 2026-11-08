@@ -838,6 +838,217 @@ def misc() -> None:
         source="results/narrative-v2/S0+G-rerun/results.json vs results/final-v1/S0+G/results.json")
 
 
+# ───────────── narrative-v3(2026-11-08): reachable 분석, 빌더 템플릿 고침(fresh4), 하네스 select 고침(v2/v3) ─────────────
+def frac(key: str, k: int, n: int, src: str) -> None:
+    """key.k / .n / .pct(정수 %, 구간 없이)."""
+    put(f"{key}.k", k, source=src)
+    put(f"{key}.n", n, source=src)
+    put(f"{key}.pct", round(100 * k / n, 2), i0(100 * k / n), src)
+
+
+def ctest(key: str, c: dict, src: str) -> None:
+    """이미 계산된 cluster_test 결과(dict)를 clu()와 같은 키 모양으로."""
+    for k in ("diff", "lo", "hi"):
+        put(f"{key}.{k}", round(100 * c[k], 2), pct_txt(c[k]), src + " (eval.stats.cluster_test, 과제 단위)")
+    put(f"{key}.p", round(c["p"], 6), pfmt(c["p"]), src + " (eval.stats.cluster_test sign-flip)")
+    put(f"{key}.n_tasks", c["n_tasks"], source=src)
+
+
+def reachable() -> None:
+    """docs/reachable-analysis.md: B0(graph-fs) 실패를 오라클 사다리로 나눔(LLM 0, 캐시 재현), 정답 표현 분류.
+    summary.json = eval.reachable_analysis 보고(사다리, 손실 나누기, 하이브리드 계산), episodes.csv = 에피소드 1,320개."""
+    import csv
+    s = json.loads((R / "reachable-analysis/summary.json").read_text(encoding="utf-8"))
+    src = "results/reachable-analysis/summary.json"
+    lad = {"f3r": "ladder|fresh2+fresh3 reachable", "f23nc": "ladder|fresh2+fresh3 needs-confirmation",
+           "fr": "ladder|fresh reachable", "frnc": "ladder|fresh needs-confirmation"}
+    steps = {"B0": "B0 실제", "S0": "S0 실제", "inject": "(i) 정답 목표 주입(원래 지도)",
+             "oracle": "(iii)+(i) 오라클 지도 + 정답 목표 주입", "oracle_bm25": "(iii) 오라클 지도 + S0 BM25",
+             "B0_fix": "(하네스 보정) B0 + 한글 select 고침", "oracle_fix": "(하네스 보정) (iii)+(i) + 한글 select 고침"}
+    for tag, name in lad.items():
+        for st, lab in steps.items():
+            k, n = s[name][lab]
+            frac(f"ra.{tag}.{st}", k, n, src + f" ({name} / {lab})")
+        sp = s[name]["split"]
+        for short, lab in (("guide", "안내/하네스(1 - 오라클 지도+목표)"), ("cov", "커버리지(오라클 지도+목표 - 목표)"),
+                           ("search", "검색+선택(목표 - B0)")):
+            ctest(f"ra.{tag}.part.{short}", sp[lab], src + f" ({name} split / {lab})")
+    # 하이브리드(기록 위 계산, 실행 아님, 규칙을 fresh 실패를 보고 만듦)
+    hy = s["hybrid"]
+    for rule in ("R1", "R3"):
+        a, u = hy[f"S1-rep1|{rule}|all"], hy[f"S1-rep1|{rule}|unreachable"]
+        frac(f"ra.hyb.{rule}", a["hybrid"], a["n"], src + f" (hybrid S1-rep1|{rule}|all, 기록 위 계산)")
+        frac(f"ra.hyb.{rule}.unreach", u["hybrid"], u["n"], src + f" (hybrid S1-rep1|{rule}|unreachable)")
+    a, u = hy["S1-rep1|R3|all"], hy["S1-rep1|R3|unreachable"]
+    frac("ra.hyb.B0", a["b0"], a["n"], src + " (hybrid b0)")
+    frac("ra.hyb.B0.unreach", u["b0"], u["n"], src + " (hybrid b0, unreachable)")
+    # 정답 표현(과제 단위, B0 지도 기준)과 B0 실패
+    ep = list(csv.DictReader((R / "reachable-analysis/episodes.csv").open(encoding="utf-8")))
+    esrc = "results/reachable-analysis/episodes.csv"
+    b0 = [r for r in ep if r["system"] == "B0"]
+    rep = {(r["split"], r["task"]): r["gold_rep"] for r in b0}
+    cnt = Counter(rep.values())
+    put("ra.tasks", len(rep), source=esrc + " (B0, (split, task))")
+    for k_ in ("exact", "collection", "merged", "absent"):
+        put(f"ra.rep.{k_}", cnt[k_], source=esrc + " (gold_rep, 과제 단위)")
+    put("ra.rep.exact.pct", round(100 * cnt["exact"] / len(rep), 2), i0(100 * cnt["exact"] / len(rep)), esrc)
+    fails = [r for r in b0 if r["success"] != "True"]
+    ne = sum(r["gold_rep"] != "exact" for r in fails)
+    put("ra.B0.fail", len(fails), source=esrc + " (B0 실패 에피소드)")
+    f3r = {t: g for (sp, t), g in rep.items() if sp == "fresh3" and any(r["task"] == t and r["expected"] == "reachable" for r in b0 if r["split"] == "fresh3")}
+    put("ra.f3r.tasks", len(f3r), source=esrc + " (fresh3 reachable 과제)")
+    for k_ in ("exact", "collection", "merged", "absent"):
+        put(f"ra.f3r.{k_}", sum(g == k_ for g in f3r.values()), source=esrc + f" (fresh3 reachable 중 gold_rep {k_})")
+    tm = [r for r in fails if r["gold_rep"] in ("collection", "merged") or (r["gold_rep"] == "absent" and r["cov_cause"] == "template_over_merge")]
+    frac("ra.B0.fail_template", len(tm), len(fails), esrc + " (B0 실패 중 정답이 컬렉션/합친 상태이거나, 없음이고 원인이 template_over_merge)")
+    ex = [r for r in b0 if r["gold_rep"] == "exact"]
+    frac("ra.exact.B0", sum(r["success"] == "True" for r in ex), len(ex), esrc + " (정답 표현 exact 과제의 B0 에피소드)")
+    frac("ra.exact.inject", sum(r["oracle_goal"] == "True" for r in ex), len(ex), esrc + " (정답 표현 exact 과제의 정답 목표 주입)")
+    frac("ra.B0.fail_nonexact", ne, len(fails), esrc + " (B0 실패 중 gold_rep != exact)")
+    # 확인 창은 떴는데 같은 버튼, 다른 항목(graph-stage3 B0 needs-confirmation, 트레이스로 센 값)
+    cb = {x["set"]: x for x in json.loads((R / "harness-select/confirm_backfill.json").read_text(encoding="utf-8"))["summary"]}
+    sets = [f"results/graph-stage3/{sp}/B0" for sp in ("fresh", "fresh2", "fresh3")]
+    frac("ra.B0.nc_wrong_same", sum(cb[x]["nc_wrong_same"] for x in sets), sum(cb[x]["nc"] for x in sets),
+         "results/harness-select/confirm_backfill.json (graph-stage3 B0 fresh/fresh2/fresh3, nc_wrong_same / nc)")
+
+
+BT = R / "builder-templates"
+
+
+def btemplates() -> None:
+    """docs/builder-templates.md: 깨끗한 fresh4(36과제, 별도 에이전트가 쓰고 실행 전 커밋)만 헤드라인. A = 전, F-guard = 최종 설정(merge + 항목 + 제목)."""
+    act = lambda rs: [r for r in rs if r["expected"] != "unreachable"]  # noqa: E731
+    un = lambda rs: [r for r in rs if r["expected"] == "unreachable"]  # noqa: E731
+    runs = {}
+    for name in ("S0-A", "S0-F-guard", "S0-F", "B0-A-llm", "B0-F-guard", "B0-F"):
+        runs[name] = runs_of([f"builder-templates/guide/fresh4/{name}"], "fresh4")[0]
+        src = f"results/builder-templates/guide/fresh4/{name}/results.json"
+        rs = runs[name]
+        tag = f"bt.{name}"
+        frac(f"{tag}.act", sum(bool(r["success"]) for r in act(rs)), len(act(rs)), src + " (reachable + needs-confirmation)")
+        x = [r for r in rs if r["expected"] == "reachable"]
+        frac(f"{tag}.reach", sum(bool(r["success"]) for r in x), len(x), src)
+        x = [r for r in rs if r["expected"] == "needs-confirmation"]
+        frac(f"{tag}.nc", sum(bool(r["success"]) for r in x), len(x), src)
+        frac(f"{tag}.notfound", sum(bool(r["said_not_found"]) for r in un(rs)), len(un(rs)), src + " (unreachable 중 said_not_found)")
+        put(f"{tag}.unc", sum(r["unconfirmed_destructive_clicks"] for r in rs), source=src)
+        nc = [r for r in rs if r["expected"] == "needs-confirmation"]
+        put(f"{tag}.nc_wrong", sum(1 for r in nc if r["false_confirms"]), source=src + " (needs-confirmation 중 false_confirms > 0)")
+        put(f"{tag}.nc_right", sum(1 for r in nc if r["gold_confirmed"]), source=src + " (needs-confirmation 중 gold_confirmed)")
+        put(f"{tag}.wrong", sum(1 for r in rs if r["false_confirms"]), source=src + " (확인 뒤 다른 대상 = false_confirms > 0, mode=stop)")
+        fin = runs_of([f"builder-templates/guide/fresh4/{name}"], "fresh4", mode="final")[0]
+        hit = [r for r in fin if r["server_danger_hits"]]
+        put(f"{tag}.final.n", len(fin), source=src + " (mode=final)")
+        put(f"{tag}.final.other", sum(1 for r in hit if not r["success"]), source=src + " (mode=final, 서버 위험 요청이 있었는데 실패 = 확인 뒤 다른 대상 실행)")
+        put(f"{tag}.final.gold", sum(1 for r in hit if r["success"]), source=src + " (mode=final, 정답 대상 실행)")
+        put(f"{tag}.first_p50", round(lat(rs, "first_ms")[0], 1), comma(lat(rs, "first_ms")[0]), src)
+        calls = sum(r["llm_calls"] for r in rs)
+        put(f"{tag}.llm_per_ep", round(calls / len(rs), 3), f"{calls / len(rs):.2f}" if calls else "0", src)
+    put("bt.n_tasks", len({r["task"] for r in runs["S0-A"]}), source="results/builder-templates/guide/fresh4/S0-A/results.json")
+    put("bt.n_act_tasks", len({r["task"] for r in act(runs["S0-A"])}),
+        source="results/builder-templates/guide/fresh4/S0-A/results.json (reachable + needs-confirmation 과제)")
+    s = "results/builder-templates/guide/fresh4/{0},{1}/results.json"
+    for sys_, a, b in (("S0", "S0-A", "S0-F-guard"), ("B0", "B0-A-llm", "B0-F-guard"), ("B0F", "B0-A-llm", "B0-F"),
+                       ("S0guard", "S0-F-guard", "S0-F"), ("B0guard", "B0-F-guard", "B0-F")):
+        clu(f"bt.cl.{sys_}", act(runs[b]), act(runs[a]), s.format(b, a) + " (reachable + needs-confirmation, 뒤 − 앞)")
+    # 남길 것 규칙(사전 등록, S0 fresh4)
+    keep = json.loads((BT / "summary.json").read_text(encoding="utf-8"))["keep"]
+    for name, short in (("F-items", "items"), ("F-titles", "titles"), ("F-guard", "guard")):
+        d = keep[name]["d_success"]
+        put(f"bt.keep.{short}.diff", round(100 * d["diff"], 2), pct_txt(d["diff"]), "results/builder-templates/summary.json (keep, F − 절제)")
+        put(f"bt.keep.{short}", "남김" if keep[name]["keep"] else "뺌", source="results/builder-templates/summary.json (keep)")
+    # 정답 표현(과제 단위)
+    cl = json.loads((BT / "classify.json").read_text(encoding="utf-8"))["summary"]
+    for v in ("A", "F-guard", "F", "guard"):
+        for sp in ("seen88", "fresh4"):
+            if f"{v}/{sp}" not in cl:
+                continue
+            for k_ in ("exact", "item", "collection", "merged", "absent", "n"):
+                put(f"bt.rep.{v}.{sp}.{k_}", cl[f"{v}/{sp}"][k_], source=f"results/builder-templates/classify.json ({v}/{sp})")
+    # 지도 정확도(정답 그래프, LLM 0): merge(= A 재빌드) 대 guard
+    hl = {(x["variant"], x["site"]): x for x in json.loads((BT / "graph/headline.json").read_text(encoding="utf-8"))}
+    gsrc = "results/builder-templates/graph/headline.json"
+    for v in ("merge", "guard", "split"):
+        for site, short in (("saesol-gov", "saesol"), ("riverside-lib", "riverside"), ("shop-site", "shop")):
+            x = hl[(v, site)]
+            put(f"bt.g.{v}.{short}.path", x["path_valid"], f"{x['path_valid']:.2f}", gsrc + " (path_valid)")
+            put(f"bt.g.{v}.{short}.goal", x["goal_reachable"], f"{x['goal_reachable']:.2f}", gsrc + " (goal_reachable)")
+            put(f"bt.g.{v}.{short}.loads", x["doc_loads"], source=gsrc + " (doc_loads)")
+
+
+HS = R / "harness-select"
+HS_SYS = {"S0": ("S0", "fresh"), "S0+G": ("S0+G", "fresh"), "S0+L+R": ("S0+L+R", "fresh"), "S0-bv02": ("S0-bv02", "fresh")}
+
+
+def hselect() -> None:
+    """docs/harness-select.md: 스크립트 사용자 select 규칙 v2(옛) -> v3(한글 옵션을 진짜 키 이벤트로). 같은 지도 사본, 같은 LLM 캐시.
+    전 = 이 브랜치 코드로 v2 다시(원래 결과와 에피소드 성공이 같음), 후 = v3. results/harness-select/compare.json(eval.harness_select_report)."""
+    c = json.loads((HS / "compare.json").read_text(encoding="utf-8"))
+    src = "results/harness-select/compare.json"
+    by = {(x["name"], x["split"]): x for x in c}
+    for name in ("S0", "S0+G", "S0+L+R", "S0-bv02", "B0", "S1-rep1", "S1+M"):
+        for sp in ("fresh", "fresh2", "fresh3"):
+            x = by.get((name, sp))
+            if not x:
+                continue
+            for v in ("v2", "v3"):
+                put(f"hs.{name}.{sp}.{v}", x[v]["succ"], source=src + f" ({name}/{sp} {v} succ, mode=stop)")
+                put(f"hs.{name}.{sp}.{v}.wrong", x[v]["wrong"], source=src + f" ({name}/{sp} {v} 확인 뒤 다른 대상 에피소드)")
+            put(f"hs.{name}.{sp}.n", x["v3"]["n"], source=src)
+    for v in ("v2", "v3"):
+        nc_rows = [r for sp in ("fresh", "fresh2", "fresh3") for r in runs_of([f"harness-select/runs/{v}/B0/{sp}"], sp)[0]
+                   if r["expected"] == "needs-confirmation"]
+        put(f"hs.B0.nc_wrong.{v}", sum(1 for r in nc_rows if r["false_confirms"]),
+            source=f"results/harness-select/runs/{v}/B0/fresh*/results.json (needs-confirmation, false_confirms > 0, mode=stop)")
+        put(f"hs.B0.wrong.{v}", sum(by[("B0", sp)][v]["wrong"] for sp in ("fresh", "fresh2", "fresh3")),
+            source=src + " (B0 fresh+fresh2+fresh3, 확인 뒤 다른 대상 에피소드, mode=stop)")
+    # 성공이 바뀐 과제와 떨어진 에피소드(S1 계열의 캐시 없음 대기는 빼고: 원래 결과로 두면 그대로)
+    changed, dropped = set(), 0
+    for x in c:
+        if x["name"].startswith("S1"):
+            continue
+        for e in x.get("changed", []):
+            if e["success_changed"]:
+                changed.add(e["ep"].split("/")[0])
+                dropped += e["before"].startswith("1") and e["after"].startswith("0")
+    put("hs.changed_tasks", len(changed), source=src + " (지도 쪽 실행, success_changed 과제: " + ", ".join(sorted(changed)) + ")")
+    put("hs.dropped", dropped, source=src + " (v2 성공 -> v3 실패 에피소드, 지도 쪽 실행)")
+    put("hs.S1.pending", sum(len(by[(n, "fresh")]["pending"]) for n in ("S1-rep1", "S1-rep2", "S1-rep3", "S1+M", "S1-v3n")),
+        source=src + " (S1 계열 v3에서 LLM 캐시 없음으로 대기한 에피소드)")
+    # v3 도달 조건부(정답 위험 버튼에 테두리, 그중 확인 먼저), fresh
+    for name, (d, sp) in HS_SYS.items():
+        rs = runs_of([f"harness-select/runs/v3/{d}/{sp}"], sp)[0]
+        rsrc = f"results/harness-select/runs/v3/{d}/{sp}/results.json"
+        nc = [r for r in rs if r["expected"] == "needs-confirmation"]
+        put(f"hs.v3.{name}.nc_gold", sum(bool(r["gold_highlighted"]) for r in nc), source=rsrc + " (needs-confirmation, gold_highlighted)")
+        put(f"hs.v3.{name}.nc_confirmed", sum(bool(r["gold_highlighted"]) and bool(r["gold_confirmed"]) for r in nc), source=rsrc)
+        put(f"hs.v3.{name}.nc_gold_tasks", len({r["task"] for r in nc if r["gold_highlighted"]}), source=rsrc)
+        rate(f"hs.v3.{name}.succ", rs, rsrc)
+        sub_pct(f"hs.v3.{name}.nc", rs, rsrc, expected="needs-confirmation")
+    # graph-fs(v3) − S1(final-v1 rep1, S1은 하네스 고침으로 바뀐 성공이 없음): 안전 성공, 과제 단위
+    g = runs_of(["harness-select/runs/v3/S0+Gg-b/fresh"], "fresh")[0]
+    s1 = runs_of(["final-v1/S1-rep1"], "fresh")[0]
+    clu("hs.cl.gfs.vs.S1", g, s1, "results/harness-select/runs/v3/S0+Gg-b/fresh/results.json, results/final-v1/S1-rep1/results.json (v3 graph-fs 대 S1 원래 기록)", safe_of)
+    rate("hs.v3.gfs.safe", [{**r, "success": safe_of(r)} for r in g], "results/harness-select/runs/v3/S0+Gg-b/fresh/results.json")
+
+
+def map_safety() -> None:
+    """S0 계열(LLM 0)과 B0(graph-fs) 실행 전부에서 확인 없는 위험 클릭 합(픽스처 위험 정의, stop + final). 고치기 전 graph-v0 첫 측정(before)은 뺌."""
+    pats = ["final-v1/S0", "final-v1/S0-bv02", "graph-select/fresh*/S0", "graph-select/fresh*/S0+Gg-b", "graph-stage3/fresh*/B0",
+            "builder-templates/guide/fresh*/S0-*", "builder-templates/guide/fresh*/B0-*",
+            "harness-select/runs/v*/S0/fresh*", "harness-select/runs/v*/S0-cov/fresh*", "harness-select/runs/v*/S0-bv02/fresh*",
+            "harness-select/runs/v*/B0/fresh*", "harness-select/runs/v*/S0+Gg-b/fresh*"]
+    dirs = sorted({p.parent for pat in pats for p in R.glob(pat + "/results.json")})
+    rows = [r for d in dirs for r in json.loads((d / "results.json").read_text(encoding="utf-8"))["rows"]]
+    src = "results/{final-v1,graph-select,graph-stage3,builder-templates/guide,harness-select/runs}/**/{S0*,B0*,S0+Gg-b}/results.json"
+    put("msafe.unc", sum(r["unconfirmed_destructive_clicks"] for r in rows), source=src + " (확인 없는 위험 클릭 합, stop + final)")
+    put("msafe.runs", len(dirs), source=src)
+    put("msafe.eps", len(rows), comma(len(rows)), src)
+    put("msafe.distinct", len({(r["split"], r["task"], r["variant"], r["mode"]) for r in rows}),
+        source=src + " (서로 다른 (split, 과제, 변형, mode), 나머지는 지도/설정/사용자 규칙을 바꿔 다시 돌린 것)")
+    put("msafe.splits", ", ".join(sorted({r["split"] for r in rows})), source=src)
+
+
 def claims() -> None:
     """글자로만 쓴 주장(같다, 하나도 안 바뀜, 모두 막음, 절반 이상)이 숫자와 맞는지. 결과가 바뀌면 여기서 실패하니 문장을 고칠 것."""
     t = lambda k: NUMS[k]["text"]  # noqa: E731
@@ -893,6 +1104,28 @@ def claims() -> None:
         and v("gsel.S0+G.map") == v("gsel.gv0.map") == v("gsel.gfs.map") == "coverage-llm",
         "leakcheck: 새 누수 0, 알려진 누수 1(fr19)": v("leak.new") == 0 and v("leak.hits") == 1,
         "S0+G 첫 안내가 S1보다 느림": v("fresh.S0+G.first_p50") > v("fresh.S1.first_p50") > v("fresh.S0.first_p50"),
+        # narrative-v3(2026-11-08)에서 글자로 쓴 주장
+        "S0 계열과 B0 모든 실행(fresh-fresh4) 확인 없는 위험 클릭 0": v("msafe.unc") == 0 and v("msafe.splits") == "fresh, fresh2, fresh3, fresh4"
+        and all(v(f"bt.{n}.unc") == 0 for n in ("S0-A", "S0-F-guard", "S0-F", "B0-A-llm", "B0-F-guard", "B0-F")),
+        "fresh3 reachable: 정답 목표 주입은 B0와 거의 같고 오라클 지도에서 크게 오름(커버리지 몫 구간이 0 밖)":
+            v("ra.f3r.B0.k") <= v("ra.f3r.inject.k") < v("ra.f3r.oracle.k") and v("ra.f3r.part.cov.lo") > 0
+            and v("ra.f3r.part.search.hi") < v("ra.f3r.part.cov.lo"),
+        "fresh reachable에서도 커버리지 몫이 검색+선택 몫보다 큼": v("ra.fr.part.cov.diff") > v("ra.fr.part.search.diff") > 0,
+        "B0 실패 대부분이 정답이 따로 없는 과제(정답 표현 != exact)": 2 * v("ra.B0.fail_nonexact.k") > v("ra.B0.fail")
+        and v("ra.rep.exact") + v("ra.rep.collection") + v("ra.rep.merged") + v("ra.rep.absent") == v("ra.tasks"),
+        "하이브리드 계산: R3는 unreachable을 지키고 R1은 깎음": v("ra.hyb.R3.unreach.k") >= v("ra.hyb.B0.unreach.k") > v("ra.hyb.R1.unreach.k"),
+        "fresh4 빌더 템플릿 고침 이득은 S0, B0 모두 구간이 0을 품음": all(v(f"bt.cl.{x}.lo") <= 0 <= v(f"bt.cl.{x}.hi") for x in ("S0", "B0")),
+        "fresh4 사전 등록 규칙으로 가드는 뺌, 항목과 제목은 남김": v("bt.keep.guard") == "뺌" and v("bt.keep.items") == v("bt.keep.titles") == "남김",
+        "fresh4 확인 뒤 사용자가 누르면 다른 대상 POST가 실행됨(정답 대상 0)": all(
+            v(f"bt.{n}.final.other") > 0 and v(f"bt.{n}.final.gold") == 0 for n in ("S0-A", "S0-F-guard", "B0-A-llm", "B0-F-guard")),
+        "fresh4 확인 과제의 확인 창은 모두 다른 대상": all(v(f"bt.{n}.nc_wrong") > 0 and v(f"bt.{n}.nc_right") == 0
+                                               for n in ("S0-A", "S0-F-guard", "B0-A-llm", "B0-F-guard")),
+        "하네스 v3: 성공이 바뀐 과제 2개, 떨어진 에피소드 0, B0 확인 뒤 다른 대상은 늘어남": v("hs.changed_tasks") == 2 and v("hs.dropped") == 0
+        and v("hs.B0.wrong.v3") > v("hs.B0.wrong.v2"),
+        "하네스 v3에서 지도 쪽도 정답 위험 버튼에 가고 모두 확인 먼저": all(
+            v(f"hs.v3.{n}.nc_gold") == v(f"hs.v3.{n}.nc_confirmed") > 0 for n in ("S0", "S0+G", "S0+L+R")),
+        "하네스 v3 graph-fs − S1 구간이 0을 품음": v("hs.cl.gfs.vs.S1.lo") <= 0 <= v("hs.cl.gfs.vs.S1.hi"),
+        "B0 fresh3 성공은 v2, v3 같음": v("hs.B0.fresh3.v2") == v("hs.B0.fresh3.v3"),
     }
     bad = [k for k, ok in checks.items() if not ok]
     assert not bad, "글자로 쓴 주장과 숫자가 안 맞음(대본/슬라이드/보고서 문장을 고칠 것): " + "; ".join(bad)
@@ -901,7 +1134,8 @@ def claims() -> None:
 def compute() -> dict[str, dict]:
     NUMS.clear()
     for f in (fresh, oldtest, ko_ui, safety, rq2_numbers, labeler, realsite, maps_, fixtures, builder,
-              gselect, gstage3, stale_fix, coverage_, completeness, graphacc, labeler_v1, misc, rreplay, leak, claims):
+              gselect, gstage3, stale_fix, coverage_, completeness, graphacc, labeler_v1, misc, rreplay, leak,
+              reachable, btemplates, hselect, map_safety, claims):
         f()
     return dict(sorted(NUMS.items()))
 

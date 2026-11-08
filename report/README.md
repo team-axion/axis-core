@@ -23,16 +23,16 @@ xelatex main && bibtex main && xelatex main && xelatex main          # -> main.p
 
 | 파일 | 내용 |
 |---|---|
-| `main.tex` | 본문. 초록, 서론, 관련 연구, 시스템, 실험 설정, 결과(RQ1 성공률, 확인/도달 불가 과제, 목표 고르기에 그래프, 안전, 비용/지연/결정성, RQ2 정확도·완전성·노이즈·낡은 지도·라벨, 실사이트), 분석, 결론, 한계, 윤리 (2026-11-07 narrative-v2에서 다시 씀) |
+| `main.tex` | 본문. 초록, 서론, 관련 연구, 시스템, 실험 설정, 결과(RQ1 성공률, 확인/도달 불가 과제, 목표 고르기에 그래프, 지도 안내가 놓친 과제(오라클 표 `tab:ladder`, 본문 안 표, 숫자는 `\nm`), 빌더 템플릿 고침과 fresh4, 평가 사용자 고침(v2/v3), 안전과 확인 대상, 비용/지연/결정성, RQ2, 실사이트), 분석, 결론, 한계, 윤리 (2026-11-08 narrative-v3에서 다시 씀) |
 | `make_tables.py` | 표 10개를 결과 파일에서 다시 계산(`eval.compare`, `eval.rq2`, `eval.stats` 함수 그대로). 본문에 넣는 것은 `final`(final-v1 fresh), `gsel`(graph-select 고르는 집합), `labeler` 셋이고, 나머지(옛 TEST rq1, determinism, safety, ko, rq2_noise, rq2_labels, stale)는 만들기만 한다. 표 숫자는 손으로 안 옮겼다 |
 | `tables/*.tex` | 생성된 표(손으로 고치지 말 것) |
 | `numbers.tex` | 본문 숫자 매크로 `\nm{키}`(`tools/render_numbers.py`가 `results/numbers.json`에서 생성, 손으로 고치지 말 것) |
-| `figures/` | `rq2-noise.pdf`, `mini-admin-route.pdf`(`docs/figures/*.svg`를 `rsvg-convert -f pdf`로 변환), 위젯 화면 `w1-…png`, `w6-…png`(`docs/demo-assets/` 복사) |
-| `refs.bib` | 항목 20개, 본문 인용 19개(WebLINX는 2026-11-07 8쪽을 맞추며 본문에서 뺌). 2026-11-07 WebNavigator, PageGuide, GuideWeb을 arXiv 초록으로 확인해 더함. arXiv 항목은 2026-11-06 arXiv API로 제목/저자 확인. 그 밖(Crawljax, BM25, Wilson, McNemar, WoB)은 잘 알려진 출판 정보 |
+| `figures/` | `rq2-noise.pdf`(2026-11-08 narrative-v3에서 8쪽을 맞추려고 본문에서 뺌, 파일은 남김), `mini-admin-route.pdf`(`docs/figures/*.svg`를 `rsvg-convert -f pdf`로 변환), 위젯 화면 `w1-…png`, `w6-…png`(`docs/demo-assets/` 복사) |
+| `refs.bib` | 항목 20개, 본문 인용 18개(WebLINX는 2026-11-07, Agent Workflow Memory는 2026-11-08 8쪽을 맞추며 본문에서 뺌). 2026-11-07 WebNavigator, PageGuide, GuideWeb을 arXiv 초록으로 확인해 더함. arXiv 항목은 2026-11-06 arXiv API로 제목/저자 확인. 그 밖(Crawljax, BM25, Wilson, McNemar, WoB)은 잘 알려진 출판 정보 |
 
 ## 숫자 출처 규칙
 
-- 본문 결과 숫자는 `\nm{키}`로만 쓴다(2026-11-06 feat/wave3b-numbers). 키와 출처는 `results/numbers.json`, `python -m tests.test_numbers`가 초록과 결과~한계 구간(`% numbers:check-begin/end`)에 손으로 적은 숫자가 있으면 실패한다. 헤드라인은 final-v1 fresh(`fresh.*`, 개발 중에 본 과제), 최종 구성 graph-fs는 `gsel.*`/`gsfresh.*`/`rr.*`(실사이트 재생), TEST 절은 `oldtest.*`, 실사이트 HAR 재생은 `realsite.*`.
+- 본문 결과 숫자는 `\nm{키}`로만 쓴다(2026-11-06 feat/wave3b-numbers). 키와 출처는 `results/numbers.json`, `python -m tests.test_numbers`가 초록과 결과~한계 구간(`% numbers:check-begin/end`)에 손으로 적은 숫자가 있으면 실패한다. 헤드라인은 final-v1 fresh(`fresh.*`, 개발 중에 본 과제, 평가 사용자 규칙 v2), 최종 구성 graph-fs는 `gsel.*`/`gsfresh.*`/`rr.*`(실사이트 재생), 실패 분석은 `ra.*`, 빌더 템플릿 고침(fresh4)은 `bt.*`, 사용자 규칙 v2/v3는 `hs.*`, 지도 쪽 확인 없는 위험 클릭 합은 `msafe.*`, TEST 절은 `oldtest.*`, 실사이트 HAR 재생은 `realsite.*`.
 - gov.uk 쇼케이스(eval.md §6.2)는 robots 해석기 사고 전 실행이라 숫자를 안 썼다(본문 [TODO]).
 - 2026-11-06 숫자 감사(feat/numcheck): 본문/표 숫자를 `docs/*`와 `results/`에 다시 맞춤. 표 8개는 `make_tables.py`로 다시 만들어 바이트 단위로 같았다(안전 표 캡션만 고침). 고친 것은 `docs/decisions-log.md` 2026-11-06 feat/numcheck.
 - 주장 태그: 본문의 [판단]/[추론](`\judg`/`\infer`)은 제출본에서 꺼져 있다(`\showtagsfalse`, 2026-11-06 feat/polish-v2). 태그가 붙은 문장도 "본다", "추정한다"처럼 확신 정도를 본문 말로 적는다. 초안 검토 때만 `\showtagstrue`로 켠다.
