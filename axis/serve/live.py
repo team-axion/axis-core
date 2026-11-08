@@ -43,7 +43,7 @@ def _link_collection(sm, a) -> bool:
     return sm.cache[key] >= 2
 
 
-def annotate(sm, plan: Optional[dict]) -> Optional[dict]:
+def annotate(sm, plan: Optional[dict], lang: str = "ko") -> Optional[dict]:
     if not plan:
         return plan
     seen_item = False
@@ -57,14 +57,24 @@ def annotate(sm, plan: Optional[dict]) -> Optional[dict]:
             kind = "link"
         if kind:
             st["bind"] = kind
+            if kind == "slot" and st.get("slot_hint") and not (plan.get("item") or {}).get("text"):
+                # 지도의 첫 표본 이름('The Quiet River · …')을 단계 문구에 안 보임: 줄은 live에서 묶는다(위젯이 묶은 줄로 문구를 바꿈)
+                from axis.serve.steps import step_text
+                st["slot_hint"] = None
+                st["text"] = step_text(sm.gv.actions[st["action_id"]], None, lang)
         if st.get("confirm") and (kind == "slot" or seen_item or _is_template(sm, st["src"])):
             st["target_check"] = True
         seen_item = seen_item or bool(kind)
-    # 이름 있는 링크 단계가 바로 확인 대상 화면으로 가면(같은 목록의 다른 줄 = 다른 대상), 대상 없는/비슷한 요청이면 묻는다(지도 첫 표본 안 따름)
-    tgt = {st["src"] for st in plan["steps"] if st.get("target_check")}
+    # 확인 단계마다 '바로 앞 항목 단계'(그 사이에 다른 항목 단계 없음)를 적어 둔다: 대상 대조의 앞 단계 묶음(chain)은 그 단계 것만 쓴다.
+    # 그 단계가 이름 있는 링크면(같은 목록의 다른 줄 = 다른 대상) 대상 없는/비슷한 요청일 때 묻는다(지도 첫 표본 안 따름)
+    last = None
     for st in plan["steps"]:
-        if st.get("bind") == "link" and st.get("dst") in tgt:
-            st["bind_ask"] = True
+        if st.get("target_check") and last is not None:
+            st["item_step"] = last["idx"]
+            if last.get("bind") == "link":
+                last["bind_ask"] = True
+        if st.get("bind"):
+            last = st
     return plan
 
 

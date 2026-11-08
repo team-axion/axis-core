@@ -131,7 +131,7 @@ def router(sites: dict, events, sessions: Sessions, run_plan: Callable, log_even
         sm = g.sm                                   # 세션이 시작한 지도 버전(그사이 ACTIVE가 바뀌어도 그대로)
         src, from_entry = plan_src(sm, loc)
         p = make_plan(sm, src, goal, g.lang)
-        return (L.annotate(sm, p) if g.live.get("on") else p), from_entry
+        return (L.annotate(sm, p, g.lang) if g.live.get("on") else p), from_entry
 
     def log_replan(g: Guide, loc: Optional[dict], p: Optional[dict], from_entry: bool, event: str, t: float) -> None:
         latency = {"plan_ms": ms(t), "llm_ms": 0.0, "total_ms": ms(t)}
@@ -156,7 +156,7 @@ def router(sites: dict, events, sessions: Sessions, run_plan: Callable, log_even
             g.plan = res["plan"]
             if live_on:     # (design-v2 2단계) 항목 단계/확인 대상 표시 + 요청 대상 구절(LLM 0)
                 g.live = {"on": True, "walk": bool(search.bind_walk), "want": L.want_for(sm, req.query, g.plan)}
-                L.annotate(sm, g.plan)
+                L.annotate(sm, g.plan, lang)
             if search is not None and search.form_pos:     # (design-v2 2단계) 한 URL 다단계 폼 위치(위젯이 폼 칸 이름을 보냄)
                 g.live["form_pos"] = True
             sessions.save(g)
@@ -319,13 +319,16 @@ def router(sites: dict, events, sessions: Sessions, run_plan: Callable, log_even
             finally:
                 sessions.save(g)
 
-    def _latest_bound(g: Guide, idx: int) -> Optional[dict]:
+    def _latest_bound(g: Guide, st: dict) -> Optional[dict]:
+        """확인 단계 st의 대상으로 볼 묶음: 같은 단계(슬롯 확인) 것이 먼저, 아니면 바로 앞 항목 단계(st.item_step) 것만.
+        더 앞의 다른 항목 단계(카테고리 링크 등)에서 묶은 것은 쓰지 않는다(개발 f3s02: '회의실' 링크 묶음이 방 줄 대상으로 쓰임)."""
         bd = g.live.get("bound") or {}
-        ks = [k for k in bd if k.split(":")[0] == str(g.rev) and int(k.split(":")[1]) <= idx]
-        if not ks:
-            return None
-        k = max(ks, key=lambda k: int(k.split(":")[1]))
-        return {**bd[k], "earlier": int(k.split(":")[1]) < idx}
+        same = bd.get(g.live_key(st["idx"]))
+        if same:
+            return {**same, "earlier": False}
+        k = st.get("item_step")
+        b = bd.get(g.live_key(k)) if k is not None else None
+        return {**b, "earlier": True} if b else None
 
     def _bind(g: Guide, st: dict, req: BindReq, t: float) -> dict:
         w = g.live.get("want") or B.want(g.query)
@@ -333,7 +336,7 @@ def router(sites: dict, events, sessions: Sessions, run_plan: Callable, log_even
         if req.kind == "target":
             if not st.get("target_check"):
                 return {"ok": True, "how": "not_needed", "target": None, "llm_calls": 0}
-            bound = _latest_bound(g, st["idx"])
+            bound = _latest_bound(g, st)
             res = B.fp_check(w, req.fp, bound)
             fp = B.norm(req.fp)[:120]
             if res["ok"]:
@@ -391,7 +394,7 @@ def router(sites: dict, events, sessions: Sessions, run_plan: Callable, log_even
             if p and p["steps"]:
                 det = {"goal": det["goal"], "tried": tried + [alt], "active": True}
                 g.live["detour"] = det
-                g.set_plan(L.annotate(g.sm, p))
+                g.set_plan(L.annotate(g.sm, p, g.lang))
                 g.phase = "guide"
                 return {"walk": "list", "view": view(sessions, g)}
         return {}

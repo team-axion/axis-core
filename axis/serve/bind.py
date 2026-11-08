@@ -117,11 +117,14 @@ def _run_score(run: list[str], words: list[str]) -> float:
 
 
 def _ko_hit(tok: str, text: str) -> bool:
-    """한글 낱말이 줄 글자에 있나: 그대로 들어 있거나 글자 bigram 절반 이상이 겹침."""
+    """한글 낱말이 줄 글자에 있나: 그대로 들어 있거나(조사 뗀 꼴), 4글자 이상이면 글자 bigram 2/3 이상이 겹침.
+    3글자 이하는 그대로만('소강당'이 '대강당'과 '강당'이 겹친다고 맞으면 안 됨)."""
     if tok in text:
         return True
+    if len(tok) < 4:
+        return False
     bg = {tok[i:i + 2] for i in range(len(tok) - 1)}
-    return bool(bg) and sum(b in text for b in bg) / len(bg) >= 0.5 and len(tok) >= 3
+    return sum(b in text for b in bg) / len(bg) >= 0.67
 
 
 def score(w: dict, text: str) -> float:

@@ -101,7 +101,7 @@
       mismatchTitle: '대상이 달라요', mismatchUse: '이 항목이 맞아요', mismatchAgain: '여기서 다시 찾기',
       walkNext: '\'{0}\'이(가) 이 쪽에 없어서 다음 쪽에서 찾아요. 표시한 링크를 누르세요.',
       walkList: '\'{0}\'이(가) 이 목록에 없어서 다른 목록에서 찾아요.',
-      dlgTarget: '누를 대상: {0}', dlgHowUser: ' (직접 고른 항목)', dlgHowLex: ' (요청한 \'{0}\'과(와) 맞음)',
+      boundText: '목록에서 \'{0}\'을(를) 누르세요', dlgTarget: '누를 대상: {0}', dlgHowUser: ' (직접 고른 항목)', dlgHowLex: ' (요청한 \'{0}\'과(와) 맞음)',
       dlgHowLlm: ' (요청과 뜻이 맞는 항목으로 골랐어요. 맞는지 꼭 보세요)', dlgHowChain: ' (앞 단계에서 고른 줄. 이 화면에는 이름이 안 보여요)',
       tipPh: ' 입력칸에는 "{0}"라고 적혀 있어요.', tipOpts: ' 고를 수 있는 값: {0}', noObserver: '페이지를 읽는 스크립트를 불러오지 못했어요. ({0})',
       // v2: 가림(창 닫기 우회), 호버 복합 단계, 반복 감지, 관문 안내
@@ -175,7 +175,7 @@
       mismatchTitle: 'Different item', mismatchUse: 'This is the right item', mismatchAgain: 'Find again from here',
       walkNext: '\'{0}\' is not on this page, so we look at the next page. Press the marked link.',
       walkList: '\'{0}\' is not in this list, so we look in another list.',
-      dlgTarget: 'Acts on: {0}', dlgHowUser: ' (you picked it)', dlgHowLex: ' (matches \'{0}\')',
+      boundText: 'Press \'{0}\' in the list', dlgTarget: 'Acts on: {0}', dlgHowUser: ' (you picked it)', dlgHowLex: ' (matches \'{0}\')',
       dlgHowLlm: ' (picked as the item that means the same as your request. Please check it)', dlgHowChain: ' (the row picked in an earlier step; this page does not show its name)',
       tipPh: ' The field says "{0}".', tipOpts: ' Possible values: {0}', noObserver: 'Could not load the page reader script. ({0})',
       fixedCover: 'A menu fixed to the screen covers part of the marked item. Press the visible part inside the ring or scroll a little.',
@@ -449,6 +449,7 @@
     }
     if (r.status === 'unique' && items[r.choice]) {
       if (step.bind === 'slot') S.picked[step.idx] = items[r.choice].label; else S.linkPick[step.idx] = items[r.choice].label;
+      step.text = t('boundText', items[r.choice].label);   // 지도 첫 표본 이름 대신 묶은 줄
       S.bindHow = r.how;
       return showStep(sn, ev, lat, t0, note, alreadyLogged);
     }
