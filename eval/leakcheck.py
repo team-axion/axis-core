@@ -26,7 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MIN_CHARS = 8
 # dev/showcase/widget은 튜닝용, extra(mini_admin_ko)는 dev+test 과제의 한국어 판이라 원래 과제를 따른다.
-CLEAN_SPLITS = {"test", "fresh", "fresh2", "fresh3", "realsite"}
+CLEAN_SPLITS = {"test", "fresh", "fresh2", "fresh3", "realsite", "team"}   # team = 팀원이 지도 안 보고 쓴 과제(docs/handoff-task-form.md)
 TASK_GLOBS = ("eval/tasks/*.jsonl", "eval/tasks/realsite/*.jsonl")
 QUERY_FILES = ("eval/label/queries_heldout.jsonl",)
 SURFACE_GLOBS = ("axis/label/prompts/*", "axis/label/specs/*.json", "axis/**/*.py", "eval/systems/*.py",
