@@ -789,3 +789,10 @@ mini-admin 첫 화면의 주문 피드(로드마다 무작위, 안정성 규칙�
    - K4: PCA는 PC보다 unreachable 이득이 크고 PCA − B0의 M1 아래 끝 ≥ −3%p일 때만 args를 권함.
    - K5(개발 동결 관문): 개발 split 오프라인 재생에서 기준 성공 reachable/nc 중 C가 거는 것이 2개 넘으면 개발 split에서만 규칙을 고친 뒤 얼린다. 기대: fresh4 arg 20 중 걸림 0-16, 기준 성공 중 걸림 0-2(아키텍트 §5).
 6. **오프라인 재생 먼저**: abstain 에피소드(feat/abstain-ideas `eval/scratch/abstain/episodes/*__B0-F-guard.jsonl`, 고른 목표와 요청문, 읽기만)에 C 규칙만 다시 걸어 arg 20과 기준 성공 중 걸리는 수를 센다(LLM 0). 그 다음 학교 vLLM(동시 ≤ 3)으로 P/PC/PCA 실제 실행.
+
+### 개발 split 뒤 동결 (fresh4를 읽기 전, 이 커밋 바로 앞 코드 = `e5d1cd01`)
+
+- 개발에서 바꾼 것(전부 fresh2/fresh3를 보고): (1) 사이트 공통 틀 select(같은 칸·선택지가 3화면 이상, 예: konkuk 바닥글 '관련 사이트 바로가기')는 닫힌 칸에서 뺌, (2) 행동 목표는 그 행동과 같은 최상위 랜드마크의 칸만(바닥글 'Subscribe'에 본문 폼 선택지를 붙이지 않게), (3) **버그**: PCA에서 LLM이 args 값을 '11 월 22 일'처럼 띄어 써서 글자 비교가 needs-confirmation 7 에피소드에 잘못 걸림 → args 값도 칸 종류 읽기 규칙으로 대조, 이름은 공백 무시. 고친 뒤 PCA 개발 재실행(캐시, LLM 0)에서 걸림 0.
+- 개발 결과 [측정]: 오프라인 재생 걸림 0/300(K5 통과, 옛 fresh 0/340), B0s 기준 재현 300/300, C 걸림 0, PC M1 −0.6%p [−3.3, +1.7]·unreachable −2.5%p, PCA unreachable −7.5%p [−16.7, +1.7], 줄만(PCl) = 줄+문서(PC)와 같은 성공 수.
+- **판정 설정(동결)**: 대조 규칙·프롬프트(graph-v0fs-opt, graph-v0fs-args)·프리셋은 `e5d1cd01` 그대로. 주 변형은 사전 등록대로 PC(PCl로 바꾸지 않음: 개발에서 차이 없음). fresh4에서 B0s, C, PC, P, PCA를 변형마다 한 번 돌린다(PCl/Pl은 안 돌림). 순서: fresh4 오프라인 재생(C, LLM 0) → B0s/C(캐시) → PC → P(캐시) → PCA.
+- 프롬프트 문장은 개발 실패(f3r14 '수령 지점을 Westside로 바꿔줘' = 값은 목록에 있는데 바꾸기 기능이 없음)를 보고도 안 고쳤다: 사례 하나에 맞춘 문장을 더하면 과적합이고 다시 개발 실행이 필요.
