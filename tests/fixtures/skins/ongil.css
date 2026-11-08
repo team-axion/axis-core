@@ -1,0 +1,50 @@
+/* 온길 자전거 데모 스킨 (fresh5 픽스처, tests/fixtures/ongil_bike.py). DOM/글자는 그대로, 픽스처 기본 CSS 뒤에 붙는다.
+   다른 데모 스킨과 같은 토큰 이름(--bg, --card, --accent ...)에 차분한 초록 하나. 글자를 만드는 ::before/::after content는 안 씀. */
+:root {
+  --bg: #f6f8f7; --card: #fff; --well: #eef3f0; --line: rgba(0, 0, 0, .08); --line-2: rgba(0, 0, 0, .14);
+  --ink: #1b2a23; --ink-2: #2f3d36; --muted: #5a6a62;
+  --accent: #1f7a4d; --accent-2: #17603c; --accent-10: #e3f2ea;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .05), 0 6px 20px rgba(20, 70, 45, .08);
+  --sans: "Pretendard", "Pretendard Std", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  color-scheme: light;
+}
+html { background: var(--bg); }
+body { margin: 0; font: 16px/1.65 var(--sans); color: var(--ink-2); background: var(--bg); -webkit-font-smoothing: antialiased; word-break: keep-all; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+a { color: var(--accent); text-underline-offset: .2em; }
+
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 14px 40px; background: var(--card); box-shadow: 0 1px 0 var(--line); }
+header > a:first-child { display: inline-flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 800; color: var(--ink); text-decoration: none; }
+header > a:first-child::before { content: ""; width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle, var(--card) 0 34%, var(--accent) 35%); }
+header nav[aria-label="주 메뉴"] ul { margin: 0; }
+header nav a { padding: 8px 12px; border-radius: 999px; font-weight: 700; color: var(--ink); text-decoration: none; }
+header nav a:hover { background: var(--accent-10); color: var(--accent-2); }
+header nav[aria-label="바로가기"] { margin-left: auto; font-size: 14px; letter-spacing: .04em; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 28px 40px 48px; }
+aside nav { position: sticky; top: 16px; padding: 16px; border-radius: 18px; background: var(--card); box-shadow: var(--shadow); }
+aside h2 { margin: 0 0 8px; font-size: 15px; color: var(--muted); }
+aside ul { margin: 0; padding: 0; list-style: none; }
+aside a { display: block; padding: 8px 10px; border-radius: 10px; color: var(--ink); text-decoration: none; }
+aside a[aria-current=page] { background: var(--accent-10); color: var(--accent-2); font-weight: 700; }
+
+main h1 { margin: 0 0 18px; font-size: 30px; line-height: 1.25; font-weight: 800; letter-spacing: -.03em; color: var(--ink); }
+main > section, main article, main dl, main details { margin: 0 0 14px; padding: 18px 22px; border-radius: 18px; background: var(--card); box-shadow: var(--shadow); }
+main table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 14px 0; overflow: hidden; border-radius: 16px; background: var(--card); box-shadow: var(--shadow); font-variant-numeric: tabular-nums; }
+main th { padding: 11px 14px; text-align: left; color: var(--ink); background: var(--well); }
+main td { padding: 11px 14px; box-shadow: 0 -1px 0 var(--line); }
+main button { min-height: 40px; padding: 0 16px; font: inherit; font-weight: 700; color: var(--accent-2); background: var(--accent-10); border: 0; border-radius: 999px; cursor: pointer; }
+main form { max-width: 640px; padding: 18px 22px; border-radius: 18px; background: var(--card); box-shadow: var(--shadow); }
+main label { display: block; margin: 10px 0 4px; font-weight: 700; color: var(--ink); }
+main input:not([type=checkbox]):not([type=radio]), main select, main textarea { min-height: 42px; padding: 8px 12px; font: inherit; background: var(--well); border: 0; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line); }
+main fieldset { margin: 10px 0; padding: 14px 18px; border: 0; border-radius: 14px; background: var(--well); }
+main summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+[role=tablist] { display: inline-flex; gap: 2px; padding: 4px; border-radius: 12px; background: var(--well); }
+[role=tab] { min-height: 34px !important; border-radius: 9px !important; background: none !important; color: var(--muted) !important; }
+[role=tab][aria-selected=true] { color: var(--ink) !important; background: var(--card) !important; }
+dialog { padding: 22px 26px; border: 0; border-radius: 20px; box-shadow: var(--shadow); }
+dialog::backdrop { background: rgba(20, 40, 30, .35); }
+
+footer { margin-top: 0; padding: 26px 40px 40px; background: #1d2a24; color: #d4ddd8; border-top: 0; }
+footer a { margin-right: 16px; color: #fff; text-decoration: none; font-size: 15px; }
+@media (max-width: 760px) { .wrap { flex-direction: column; padding: 18px 16px; } header { padding: 12px 16px; } }

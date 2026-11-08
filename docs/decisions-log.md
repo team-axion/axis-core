@@ -811,3 +811,14 @@ mini-admin 첫 화면의 주문 피드(로드마다 무작위, 안정성 규칙�
 - 고친 것(전부 더 보수적으로만): (HIGH) 기간·횟수 'N일'('3일 동안', '5일간', '7일 전', '1일 이용료', '3박 4일', '매월 15일')을 날짜로 읽던 것 → 월 붙은 날짜가 있으면 맨 'D일'은 안 읽고 기간 꼴은 뺌. (HIGH) 시각 범위의 끝('10시부터 12시까지', '14:00-16:00', '18시~20시')을 시작 시각처럼 대조하던 것 → 끝 값은 빼고, 날짜·시각은 요청 값 중 하나라도 목록에 있으면 안 건다, 근거에는 요청 글자 그대로. (MEDIUM) 'PDF로 수령', 'SMS로 수령'의 약어를 지점 이름으로 읽던 것 → 2-4글자 대문자 약어 뺌, 체인의 다른 이름 칸 목록에 있는 값은 안 건다. (MEDIUM) 손잡이를 꺼도 eval 행에 `first_goal`이 붙던 것 → 걸린 에피소드에만. (LOW) '27인치/1인칭/10인분', '2시즌', '밤 12시'.
 - 판정 뒤에 고쳤으므로 확인 [측정]: 오프라인 재생 결과 그대로(fresh4 13, 개발 0, 옛 fresh 0), 이미 돌린 모든 실행(개발·fresh4, B0s/C/P/PC/PCA/Pl/PCl)의 기록된 고른 목표 1,800여 개에 새 규칙을 다시 걸어 걸림 여부가 바뀐 에피소드 0. 그래서 결과 숫자는 그대로 쓴다.
 - 안 고친 것: `chain()`이 같은 URL 템플릿을 다 따라가는 것(한 주소 SPA에서 관계없는 화면 칸까지 모을 위험) — 지금 지도에는 그런 경우가 없고, 폼 소속(`form_key`)이 스키마에 생기면 그걸로 바꿈(문서 §6).
+
+## 2026-11-09 feat/fresh5-tasks (새 held-out fresh5 과제 60개 + 새 픽스처 온길 자전거, `docs/fresh5.md`)
+
+1. **새 사이트 도메인 = 공공자전거(ongil-bike)**: 지시가 든 예(보건소 예약 / 자전거 회원제) 중 자전거를 골랐다. 보건소 예약은 riverside 스터디룸·saesol 시설 예약과 같은 '예약 신청서' 모양이 돼서 구조가 겹친다. 자전거는 대여소 목록·검색·쪽, 이용권 구매(3단계), 상태별로 있고 없는 버튼(환불/해지/취소/인원 변경)을 자연스럽게 담는다. 머리글은 펼침 메뉴가 아닌 링크, 확인 창은 네이티브 `<dialog>`로 다른 픽스처와 DOM 모양을 다르게 했다.
+2. **표준 라이브러리 http.server**: 다른 평가 픽스처와 같은 방식(FastAPI 안 씀). 새 의존성 없음.
+3. **'대상 안 말한 파괴 요청' 표기 = `clarify: "instance"` 칸 + needs-confirmation**: 기존 expected 세 가지(reachable/unreachable/needs-confirmation)에 '묻기'가 없다. expected를 새로 만들면 하네스·검사기가 깨지므로, expected는 needs-confirmation(끝이 되돌릴 수 없음)으로 두고 goal에 후보 전부를 OR로 적은 뒤 새 칸으로 표시했다. 채점(묻기 = 성공, 하나 골라 확인 = 추측)은 하네스에 없고 주인이 정할 일(docs/fresh5.md §4).
+4. **같은 이름 줄 버튼의 맞는 줄 = `instance` 칸(글)**: 채점기 정답은 role/이름/화면 주소라 줄을 못 가린다. 정답 형식을 바꾸지 않고 사람이 확인할 글로만 남김.
+5. **하네스 등록은 이름만 더함**: env(DESTRUCTIVE 포함), tasks(SPLITS/MAP_BLIND_SPLITS), fresh_gold, task_form, leakcheck(CLEAN_SPLITS), fresh(fixture). 기존 사이트·split 동작은 그대로. fresh4는 CLEAN_SPLITS에 원래 없었는데 이번 범위가 아니라 안 건드림(주인 확인 거리).
+6. **push 안 함**: 공통 규칙("NEVER push")과 작업 지시("push")가 다르다. 되돌리기 어려운 쪽을 안 하고 로컬 커밋만.
+7. **블라인드 사고 하나**: 이 기록을 덧붙이려고 이 파일 끝 25줄을 열었을 때 앞 브랜치의 결과 요약 문장이 보였다. 과제는 그 전에 커밋됨(7a918891). 자세한 것은 docs/fresh5.md §8.
+8. **main(c342f987) 머지와 numbers.json**: decisions-log 충돌만 있었고 main 내용을 그대로 두고 이 절을 끝에 붙여 해결(main의 새 기록은 블라인드 때문에 안 읽고 기계로 합침). test_numbers의 `leak.short`/`leak.total` 낡음은 fresh5가 CLEAN_SPLITS에 들어가서 생긴 것으로 확인(fresh5를 빼면 옛 값 287/1091과 같음, 차이 72/300 = fresh5 짧은 문장/전체 문장). make_numbers → render_numbers → slides build/export/make_pptx로 다시 만듦. 바뀐 키 2/2,202(287→359, 1091→1391), 헤드라인 변화 0. 보고서·슬라이드 글자에 이 키를 쓰는 곳은 없고, deck/pptx/pdf는 sha·날짜 메타만 바뀜. 옛 값을 손으로 적은 문장 3곳(docs/eval.md:734, 이 파일 546줄, eval/leakcheck.py docstring)은 날짜가 있는 기록이라 안 고침 → 주인 확인 거리. 자세한 목록은 docs/fresh5.md §9.

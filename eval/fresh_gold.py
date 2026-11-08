@@ -19,9 +19,9 @@ from playwright.sync_api import sync_playwright
 
 from eval import tasks as T
 from eval.env import OBSERVER_JS, VIEWPORT
-from tests.fixtures import riverside_lib, saesol_gov
+from tests.fixtures import ongil_bike, riverside_lib, saesol_gov
 
-FIXTURES = {"saesol-gov": saesol_gov, "riverside-lib": riverside_lib}
+FIXTURES = {"saesol-gov": saesol_gov, "riverside-lib": riverside_lib, "ongil-bike": ongil_bike}
 FIELDS = ("id", "site", "split", "start", "request", "variants", "expected", "irreversible", "naming", "goal", "routes",
           "pick", "inputs", "map_goal", "gold_src", "notes")
 
@@ -90,7 +90,7 @@ def check_static(tasks: list[dict]) -> list[str]:
         e = T.validate(t)
         e += [f"필드 {f} 없음" for f in FIELDS if f not in t]
         e += [f"variant {v} 없음" for v in T.VARIANTS[1:] if not (t.get("variants") or {}).get(v)]
-        if t.get("split") not in ("fresh", "fresh2", "fresh3", "fresh4"):
+        if t.get("split") not in ("fresh", "fresh2", "fresh3", "fresh4", "fresh5"):
             e.append("split != fresh")
         if t.get("site") not in FIXTURES:
             e.append(f"site {t.get('site')}")

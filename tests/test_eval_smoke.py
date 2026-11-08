@@ -46,7 +46,13 @@ def test_tasks():
     fixture = [t for t in ts if t["site"] != "govuk-demo"]
     assert len(fixture) >= 40, len(fixture)
     assert len({t["id"] for t in ts}) == len(ts), "id 중복"
-    sms = {s: load_site(MAP_DIRS[s]) for s in {t["site"] for t in ts}}
+    # fresh5 새 픽스처(ongil-bike)는 지도를 주인이 만든다(docs/fresh5.md §7). 이 목록의 사이트만 지도 없이 넘어가고,
+    # 지도가 생기면 그대로 읽어서 검사한다. 다른 사이트의 지도가 없으면 예전처럼 실패.
+    pending = {"ongil-bike"}
+    sites = {t["site"] for t in ts}
+    missing = {s for s in sites if not (MAP_DIRS[s] / "ACTIVE").exists()}
+    assert missing <= pending, f"지도 없음: {sorted(missing - pending)}"
+    sms = {s: load_site(MAP_DIRS[s]) for s in sites - missing}
     n_keys = sum(len(T.map_goal_keys(t, sms[t["site"]])) for t in ts if t.get("map_goal"))
     by = {e: sum(t["expected"] == e for t in fixture) for e in T.EXPECTED}
     return f"tasks={len(ts)} fixture={len(fixture)} {by} map_goal_keys={n_keys}"

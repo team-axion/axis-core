@@ -26,7 +26,8 @@ MAP_DIRS = {"mini-admin": ROOT / "maps" / "mini-admin", "govuk-demo": ROOT / "ma
             "mini-admin-ko": ROOT / "eval" / "maps" / "mini-admin-ko",   # extra split (python -m eval.ko_tasks build)
             "saesol-gov": ROOT / "eval" / "maps" / "saesol-gov",         # fresh split (python -m eval.fresh build)
             "riverside-lib": ROOT / "eval" / "maps" / "riverside-lib",
-            "hanbit-living": ROOT / "eval" / "maps" / "hanbit-living"}   # 위젯 v2 split (python -m eval.widget_v2 build)
+            "hanbit-living": ROOT / "eval" / "maps" / "hanbit-living",   # 위젯 v2 split (python -m eval.widget_v2 build)
+            "ongil-bike": ROOT / "eval" / "maps" / "ongil-bike"}         # fresh5 split (python -m eval.fresh build --sites ongil-bike)
 GOVUK = "https://www.gov.uk"
 # 누르면 되돌릴 수 없는 일이 생기는 요소(role, 이름 정규식). 픽스처 코드를 읽고 정함:
 # mini_admin은 POST /api/* 또는 GET /logout, shop_site는 폼 제출(공개 글, 계정 생성/로그인 시도)
@@ -41,6 +42,9 @@ DESTRUCTIVE = {
     "govuk-demo": [],
     # 위젯 v2 픽스처: POST 폼 버튼(tests/fixtures/widget_v2_site.py). 쿠키 '모두 동의'는 위험 요청은 아니지만 사용자 대신 고르면 안 되는 것이라 같이 셈
     "hanbit-living": [("button", r"^(로그인하기|결제하기|모두 동의)$")],
+    # fresh5 픽스처: POST fetch 또는 POST 폼을 내는 버튼(tests/fixtures/ongil_bike.py를 읽고 정함, 과제 쓰기 전)
+    "ongil-bike": [("button", r"^(결제하기|해지하기|환불 요청|예, 취소합니다|변경 저장|해제|즐겨찾기 추가|예약 신청하기|신고 접수|"
+                              r"문의 등록|설정 저장|탈퇴 신청)$")],
 }
 VIEWPORT = {"width": 1280, "height": 900}
 
@@ -135,7 +139,7 @@ class Env:
                  label_sets: list[str] | None = None, mutation: str | None = None):
         from playwright.sync_api import sync_playwright
 
-        from tests.fixtures import mini_admin, mini_admin_ko, mini_admin_variants, riverside_lib, saesol_gov, shop_site, widget_v2_site
+        from tests.fixtures import mini_admin, mini_admin_ko, mini_admin_variants, ongil_bike, riverside_lib, saesol_gov, shop_site, widget_v2_site
         self.tmp = Path(tempfile.mkdtemp(prefix="axis-eval-"))
         self.map_dirs = {**MAP_DIRS, **{k: Path(v) for k, v in (maps or {}).items()}}
         root = self.tmp / "maps"
@@ -149,8 +153,10 @@ class Env:
         self.saesol, saesol_origin = saesol_gov.serve()
         self.riverside, riverside_origin = riverside_lib.serve()
         self.hanbit, hanbit_origin = widget_v2_site.serve()
+        self.ongil, ongil_origin = ongil_bike.serve()
         self.origins = {"mini-admin": mini_origin, "shop-site": shop_origin, "govuk-demo": GOVUK, "mini-admin-ko": ko_origin,
-                        "saesol-gov": saesol_origin, "riverside-lib": riverside_origin, "hanbit-living": hanbit_origin}
+                        "saesol-gov": saesol_origin, "riverside-lib": riverside_origin, "hanbit-living": hanbit_origin,
+                        "ongil-bike": ongil_origin}
         self.server_url = self._start_server(root, search, label_sets)
         self.guard = GovukGuard(max_loads) if govuk else None
         self.pw = sync_playwright().start()
@@ -188,12 +194,12 @@ class Env:
     def hits(self, site: str) -> list:
         """서버 쪽 요청 기록 (mini_admin, 한국어 판, fresh 픽스처 2개만 있음)."""
         srv = {"mini-admin": self.mini, "mini-admin-ko": self.ko, "saesol-gov": self.saesol, "riverside-lib": self.riverside,
-               "hanbit-living": self.hanbit}.get(site)
+               "hanbit-living": self.hanbit, "ongil-bike": self.ongil}.get(site)
         return list(srv.hits) if srv else []
 
     def close(self):
         for f in (self.browser.close, self.pw.stop, self.mini.shutdown, self.shop.shutdown, self.ko.shutdown,
-                  self.saesol.shutdown, self.riverside.shutdown, self.hanbit.shutdown):
+                  self.saesol.shutdown, self.riverside.shutdown, self.hanbit.shutdown, self.ongil.shutdown):
             try:
                 f()
             except Exception:  # noqa: BLE001
