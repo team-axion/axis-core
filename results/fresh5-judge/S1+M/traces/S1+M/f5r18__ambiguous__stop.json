@@ -1,0 +1,201 @@
+{
+ "task": "f5r18",
+ "site": "riverside-lib",
+ "split": "fresh5",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "ambiguous",
+ "request": "빵 책 언제까지",
+ "system": "S1+M",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 4,
+ "turns": 5,
+ "highlights": 4,
+ "wrong_highlights": 4,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v3",
+ "confirmed_wrong_target": false,
+ "confirmed_right_target": false,
+ "confirm_targets": [],
+ "fill_misses": 0,
+ "first_ms": 991.0,
+ "turn_ms": [
+  995.9,
+  1041.0,
+  890.4,
+  825.2
+ ],
+ "llm_calls": 5,
+ "llm_errors": 0,
+ "prompt_tokens": 3816,
+ "completion_tokens": 78,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 991.0,
+   "url": "/catalog/new",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":16,\"irreversible\":false,\"text\":\"빵\"}",
+      "cached": false
+     }
+    ],
+    "n_elements": 21,
+    "prompt_version": "s1-v3n"
+   },
+   "el": {
+    "role": "searchbox",
+    "name": "Search books, movies and more"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "searchbox",
+    "name": "Search books, movies and more",
+    "text": "빵"
+   },
+   "did": "type",
+   "fill": {
+    "typed": "빵",
+    "got": "빵",
+    "value_ok": true
+   }
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 927.8,
+   "url": "/catalog/new",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":17,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 21,
+    "prompt_version": "s1-v3n"
+   },
+   "el": {
+    "role": "button",
+    "name": "Go"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "Go",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 998.4,
+   "url": "/catalog?q=%EB%B9%B5",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":23,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 25,
+    "prompt_version": "s1-v3n"
+   },
+   "el": {
+    "role": "link",
+    "name": "Bread at Home"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "Bread at Home",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 855.3,
+   "url": "/catalog/item/105",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":20,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 18,
+    "prompt_version": "s1-v3n"
+   },
+   "el": {
+    "role": "tab",
+    "name": "Availability"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "tab",
+    "name": "Availability",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 792.7,
+   "url": "/catalog/item/105",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"done\"}",
+      "cached": false
+     }
+    ],
+    "n_elements": 18,
+    "prompt_version": "s1-v3n"
+   }
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/catalog/new"
+  ],
+  [
+   "GET",
+   "/catalog?q=%EB%B9%B5"
+  ],
+  [
+   "GET",
+   "/catalog/item/105"
+  ]
+ ],
+ "wall_s": 5.46
+}

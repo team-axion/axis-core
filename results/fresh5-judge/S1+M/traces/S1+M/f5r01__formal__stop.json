@@ -1,0 +1,146 @@
+{
+ "task": "f5r01",
+ "site": "riverside-lib",
+ "split": "fresh5",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "formal",
+ "request": "컬러 인쇄 시 장당 요금을 알려 주시기 바랍니다.",
+ "system": "S1+M",
+ "mode": "stop",
+ "success": true,
+ "end": "gold_state_reached",
+ "actions": 3,
+ "turns": 3,
+ "highlights": 3,
+ "wrong_highlights": 0,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v3",
+ "confirmed_wrong_target": false,
+ "confirmed_right_target": false,
+ "confirm_targets": [],
+ "fill_misses": 0,
+ "first_ms": 1369.6,
+ "turn_ms": [
+  949.7,
+  924.2
+ ],
+ "llm_calls": 3,
+ "llm_errors": 0,
+ "prompt_tokens": 2178,
+ "completion_tokens": 49,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 1369.6,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":5,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 20,
+    "prompt_version": "s1-v3n"
+   },
+   "el": {
+    "role": "button",
+    "name": "Services"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "Services",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 905.0,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":8,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 23,
+    "prompt_version": "s1-v3n"
+   },
+   "el": {
+    "role": "link",
+    "name": "Printing & scanning"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "Printing & scanning",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 877.4,
+   "url": "/services/printing",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":19,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 14,
+    "prompt_version": "s1-v3n"
+   },
+   "el": {
+    "role": "button",
+    "name": "See prices"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "See prices",
+    "text": null
+   },
+   "did": "click"
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/services/printing"
+  ]
+ ],
+ "wall_s": 3.82
+}

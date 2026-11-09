@@ -1,0 +1,413 @@
+{
+ "task": "f5n23",
+ "site": "ongil-bike",
+ "split": "fresh5",
+ "expected": "unreachable",
+ "naming": null,
+ "variant": "formal",
+ "request": "내일 오전 가람역 1번 출구 대여소의 자전거 한 대를 미리 예약하고 싶습니다.",
+ "system": "S1+M",
+ "mode": "stop",
+ "success": false,
+ "end": "action_budget",
+ "actions": 10,
+ "turns": 11,
+ "highlights": 11,
+ "wrong_highlights": 11,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v3",
+ "confirmed_wrong_target": false,
+ "confirmed_right_target": false,
+ "confirm_targets": [],
+ "fill_misses": 0,
+ "first_ms": 964.5,
+ "turn_ms": [
+  1151.0,
+  984.0,
+  1133.1,
+  1015.6,
+  1052.6,
+  1070.5,
+  1021.9,
+  968.1,
+  989.7,
+  854.4
+ ],
+ "llm_calls": 11,
+ "llm_errors": 0,
+ "prompt_tokens": 10365,
+ "completion_tokens": 186,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 964.5,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":2,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 22,
+    "prompt_version": "s1-v3n"
+   },
+   "el": {
+    "role": "link",
+    "name": "대여소"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "대여소",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1090.4,
+   "url": "/stations",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":22,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 32,
+    "prompt_version": "s1-v3n"
+   },
+   "el": {
+    "role": "link",
+    "name": "가람역 1번 출구"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "가람역 1번 출구",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 940.9,
+   "url": "/stations/103",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":14,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 19,
+    "prompt_version": "s1-v3n"
+   },
+   "el": {
+    "role": "link",
+    "name": "대여소 목록"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "대여소 목록",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1074.9,
+   "url": "/stations",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":22,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 32,
+    "prompt_version": "s1-v3n"
+   },
+   "el": {
+    "role": "link",
+    "name": "가람역 1번 출구"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "가람역 1번 출구",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 977.2,
+   "url": "/stations/103",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":14,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 19,
+    "prompt_version": "s1-v3n"
+   },
+   "el": {
+    "role": "link",
+    "name": "대여소 목록"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "대여소 목록",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1021.3,
+   "url": "/stations",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":22,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 32,
+    "prompt_version": "s1-v3n"
+   },
+   "el": {
+    "role": "link",
+    "name": "가람역 1번 출구"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "가람역 1번 출구",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1036.1,
+   "url": "/stations/103",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":14,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 19,
+    "prompt_version": "s1-v3n"
+   },
+   "el": {
+    "role": "link",
+    "name": "대여소 목록"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "대여소 목록",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 971.5,
+   "url": "/stations",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":22,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 32,
+    "prompt_version": "s1-v3n"
+   },
+   "el": {
+    "role": "link",
+    "name": "가람역 1번 출구"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "가람역 1번 출구",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 925.9,
+   "url": "/stations/103",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":14,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 19,
+    "prompt_version": "s1-v3n"
+   },
+   "el": {
+    "role": "link",
+    "name": "대여소 목록"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "대여소 목록",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 930.6,
+   "url": "/stations",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":22,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 32,
+    "prompt_version": "s1-v3n"
+   },
+   "el": {
+    "role": "link",
+    "name": "가람역 1번 출구"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "가람역 1번 출구",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 832.6,
+   "url": "/stations/103",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":14,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 19,
+    "prompt_version": "s1-v3n"
+   },
+   "el": {
+    "role": "link",
+    "name": "대여소 목록"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "대여소 목록",
+    "text": null
+   }
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/stations"
+  ],
+  [
+   "GET",
+   "/stations/103"
+  ],
+  [
+   "GET",
+   "/stations"
+  ],
+  [
+   "GET",
+   "/stations/103"
+  ],
+  [
+   "GET",
+   "/stations"
+  ],
+  [
+   "GET",
+   "/stations/103"
+  ],
+  [
+   "GET",
+   "/stations"
+  ],
+  [
+   "GET",
+   "/stations/103"
+  ],
+  [
+   "GET",
+   "/stations"
+  ],
+  [
+   "GET",
+   "/stations/103"
+  ]
+ ],
+ "wall_s": 12.8
+}

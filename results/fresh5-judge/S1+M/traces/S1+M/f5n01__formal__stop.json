@@ -1,0 +1,138 @@
+{
+ "task": "f5n01",
+ "site": "ongil-bike",
+ "split": "fresh5",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "formal",
+ "request": "대여소 거치대가 가득 찼을 때의 반납 방법을 알고 싶습니다.",
+ "system": "S1+M",
+ "mode": "stop",
+ "success": false,
+ "end": "not_found",
+ "actions": 2,
+ "turns": 3,
+ "highlights": 2,
+ "wrong_highlights": 2,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v3",
+ "confirmed_wrong_target": false,
+ "confirmed_right_target": false,
+ "confirm_targets": [],
+ "fill_misses": 0,
+ "first_ms": 931.2,
+ "turn_ms": [
+  935.3,
+  787.6
+ ],
+ "llm_calls": 3,
+ "llm_errors": 0,
+ "prompt_tokens": 2769,
+ "completion_tokens": 33,
+ "said_not_found": true,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 931.2,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":2,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 22,
+    "prompt_version": "s1-v3n"
+   },
+   "el": {
+    "role": "link",
+    "name": "대여소"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "대여소",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 886.3,
+   "url": "/stations",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":2}",
+      "cached": false
+     }
+    ],
+    "n_elements": 32,
+    "prompt_version": "s1-v3n"
+   },
+   "el": {
+    "role": "link",
+    "name": "대여소"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "대여소",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "not_found",
+   "sys_ms": 756.3,
+   "url": "/stations",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"not_found\"}",
+      "cached": false
+     }
+    ],
+    "n_elements": 32,
+    "prompt_version": "s1-v3n"
+   }
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/stations"
+  ],
+  [
+   "GET",
+   "/stations"
+  ]
+ ],
+ "wall_s": 3.11
+}

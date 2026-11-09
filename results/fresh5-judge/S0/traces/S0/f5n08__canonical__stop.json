@@ -1,0 +1,100 @@
+{
+ "task": "f5n08",
+ "site": "ongil-bike",
+ "split": "fresh5",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "canonical",
+ "request": "지금 쓰고 있는 정기권, 다음에 자동으로 결제되는 날이 언제야?",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 2,
+ "turns": 3,
+ "highlights": 2,
+ "wrong_highlights": 2,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v3",
+ "confirmed_wrong_target": false,
+ "confirmed_right_target": false,
+ "confirm_targets": [],
+ "fill_misses": 0,
+ "first_ms": 717.0,
+ "turn_ms": [
+  183.8,
+  185.5
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 717.0,
+   "url": "/my/passes",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "대여소"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/stations",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "다음"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 0.0,
+   "url": "/stations?page=2",
+   "note": ""
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/my/passes"
+  ],
+  [
+   "GET",
+   "/stations"
+  ],
+  [
+   "GET",
+   "/stations?page=2"
+  ]
+ ],
+ "wall_s": 1.74
+}

@@ -1,0 +1,83 @@
+{
+ "task": "f5r03",
+ "site": "riverside-lib",
+ "split": "fresh5",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "ambiguous",
+ "request": "평점",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 1,
+ "turns": 2,
+ "highlights": 1,
+ "wrong_highlights": 1,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v3",
+ "confirmed_wrong_target": false,
+ "confirmed_right_target": false,
+ "confirm_targets": [],
+ "fill_misses": 0,
+ "first_ms": 661.4,
+ "turn_ms": [
+  364.1
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 661.4,
+   "url": "/catalog/item/108",
+   "note": "",
+   "el": {
+    "role": "tab",
+    "name": "Availability"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 173.2,
+   "url": "/catalog/item/108",
+   "note": ""
+  }
+ ],
+ "candidates": [
+  [
+   "s_67d49da779",
+   null
+  ]
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/catalog/item/108"
+  ]
+ ],
+ "wall_s": 1.48
+}

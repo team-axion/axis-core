@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "웹 페이지 목록에서 사용자가 말한 대상 항목을 고른다. 요청이 가리키는 항목이 목록에 분명히 있으면 그 번호, 없거나 확실하지 않으면 0. 요청이 한국어이고 목록이 영어여도 뜻이 같으면 고른다. 숫자 하나만 답한다."
+  },
+  {
+   "role": "user",
+   "content": "요청: 예약해 둔 책 하나 취소하고 싶은데\n목록:\n1. The Night Train\n2. The Silver Key\n답(번호 또는 0):"
+  }
+ ],
+ "max_tokens": 8,
+ "text": "0",
+ "latency_ms": 537.4,
+ "tokens_in": 111,
+ "tokens_out": 2
+}

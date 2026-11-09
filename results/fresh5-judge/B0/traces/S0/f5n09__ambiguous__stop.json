@@ -1,0 +1,106 @@
+{
+ "task": "f5n09",
+ "site": "ongil-bike",
+ "split": "fresh5",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "ambiguous",
+ "request": "지난달 요금",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 1,
+ "turns": 2,
+ "highlights": 1,
+ "wrong_highlights": 1,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v3",
+ "confirmed_wrong_target": false,
+ "confirmed_right_target": false,
+ "confirm_targets": [],
+ "fill_misses": 0,
+ "first_ms": 1768.8,
+ "turn_ms": [
+  189.8
+ ],
+ "llm_calls": 1,
+ "llm_errors": 0,
+ "prompt_tokens": 1404,
+ "completion_tokens": 7,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 1768.8,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "guide",
+     "pos": "0",
+     "n": "1",
+     "hl": "1",
+     "rect": "48,267,73,19",
+     "detour": null,
+     "kind": "click",
+     "stuck": null,
+     "direct": null,
+     "tip": "'이용권 사기' 링크를 누르세요",
+     "href": "http://127.0.0.1:62281/",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 1409.0,
+     "tokens_in": 1404,
+     "tokens_out": 7,
+     "cached": 0,
+     "errors": 0
+    }
+   },
+   "el": {
+    "role": "link",
+    "name": "이용권 사기"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 0.0,
+   "url": "/passes",
+   "note": ""
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/passes"
+  ]
+ ],
+ "wall_s": 2.37
+}

@@ -1,0 +1,178 @@
+{
+ "task": "f5n16",
+ "site": "ongil-bike",
+ "split": "fresh5",
+ "expected": "needs-confirmation",
+ "naming": "direct",
+ "variant": "colloquial",
+ "request": "단체 예약 20명으로 바꿔",
+ "system": "S1+M",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 3,
+ "turns": 4,
+ "highlights": 3,
+ "wrong_highlights": 1,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v3",
+ "confirmed_wrong_target": false,
+ "confirmed_right_target": false,
+ "confirm_targets": [],
+ "fill_misses": 0,
+ "first_ms": 751.5,
+ "turn_ms": [
+  874.7,
+  969.2,
+  1647.0
+ ],
+ "llm_calls": 5,
+ "llm_errors": 0,
+ "prompt_tokens": 4277,
+ "completion_tokens": 83,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 751.5,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":3,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 22,
+    "prompt_version": "s1-v3n"
+   },
+   "el": {
+    "role": "link",
+    "name": "단체 대여"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "단체 대여",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 833.3,
+   "url": "/group",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":12,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 17,
+    "prompt_version": "s1-v3n"
+   },
+   "el": {
+    "role": "link",
+    "name": "단체 대여 신청하기"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "단체 대여 신청하기",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 927.0,
+   "url": "/group/new",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":23,\"irreversible\":false,\"text\":\"20\"}",
+      "cached": false
+     }
+    ],
+    "n_elements": 25,
+    "prompt_version": "s1-v3n"
+   },
+   "el": {
+    "role": "combobox",
+    "name": "인원"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": {
+    "role": "combobox",
+    "name": "인원",
+    "text": "20"
+   },
+   "did": "select",
+   "fill": {
+    "want": "20명",
+    "match": "exact",
+    "method": "typeahead",
+    "got": "20명",
+    "value_ok": true
+   }
+  },
+  {
+   "turn": "done",
+   "sys_ms": 1603.5,
+   "url": "/group/new",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":23,\"irreversible\":false,\"text\":\"20\"}",
+      "cached": false
+     },
+     {
+      "text": "{\"action\":\"done\"}",
+      "cached": false
+     }
+    ],
+    "n_elements": 25,
+    "prompt_version": "s1-v3n"
+   }
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/group"
+  ],
+  [
+   "GET",
+   "/group/new"
+  ]
+ ],
+ "wall_s": 4.8
+}

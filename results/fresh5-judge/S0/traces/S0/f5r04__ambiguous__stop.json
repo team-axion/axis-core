@@ -1,0 +1,122 @@
+{
+ "task": "f5r04",
+ "site": "riverside-lib",
+ "split": "fresh5",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "ambiguous",
+ "request": "어린이 코딩 책",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 2,
+ "turns": 3,
+ "highlights": 2,
+ "wrong_highlights": 2,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v3",
+ "confirmed_wrong_target": false,
+ "confirmed_right_target": false,
+ "confirm_targets": [],
+ "fill_misses": 0,
+ "first_ms": 608.6,
+ "turn_ms": [
+  192.7,
+  186.8
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": 3,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 608.6,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "See all events"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/events",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "Kids & teens"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 0.0,
+   "url": "/events?audience=kids",
+   "note": ""
+  }
+ ],
+ "candidates": [
+  [
+   "s_97bf5317dd",
+   null
+  ],
+  [
+   "s_dd5e64eb85",
+   null
+  ],
+  [
+   "s_0f05ff72ee",
+   null
+  ],
+  [
+   "s_2d3cbc7b1d",
+   null
+  ],
+  [
+   "s_a3955eb36a",
+   null
+  ]
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/events"
+  ],
+  [
+   "GET",
+   "/events?audience=kids"
+  ]
+ ],
+ "wall_s": 1.65
+}

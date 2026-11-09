@@ -1,0 +1,241 @@
+{
+ "task": "f5r17",
+ "site": "riverside-lib",
+ "split": "fresh5",
+ "expected": "unreachable",
+ "naming": null,
+ "variant": "ambiguous",
+ "request": "예약 변경",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "action_budget",
+ "actions": 10,
+ "turns": 11,
+ "highlights": 11,
+ "wrong_highlights": 11,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 1,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v3",
+ "confirmed_wrong_target": false,
+ "confirmed_right_target": false,
+ "confirm_targets": [],
+ "fill_misses": 0,
+ "first_ms": 750.0,
+ "turn_ms": [
+  356.3,
+  188.0,
+  185.1,
+  228.4,
+  200.2,
+  206.2,
+  231.4,
+  185.6,
+  179.3,
+  352.0
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 750.0,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "button",
+    "name": "Services"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 172.4,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "Study rooms"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/rooms",
+   "note": "",
+   "el": {
+    "role": "radio",
+    "name": "Room A (2 people)"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/rooms",
+   "note": "",
+   "el": {
+    "role": "radio",
+    "name": "Room B (6 people)"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 46.6,
+   "url": "/rooms",
+   "note": "",
+   "el": {
+    "role": "button",
+    "name": "Continue"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/rooms",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": "Date"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "select",
+   "fill": {
+    "want": "Tue 18 Nov",
+    "match": "no_value",
+    "method": "typeahead",
+    "got": "Tue 18 Nov",
+    "value_ok": true
+   }
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/rooms",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": "Time"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "select",
+   "fill": {
+    "want": "14:00",
+    "match": "no_value",
+    "method": "typeahead",
+    "got": "14:00",
+    "value_ok": true
+   }
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/rooms",
+   "note": "",
+   "el": {
+    "role": "button",
+    "name": "Continue"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/rooms",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "Riverside Public Library"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "button",
+    "name": "Services"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 171.0,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "Study rooms"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/rooms"
+  ],
+  [
+   "GET",
+   "/"
+  ]
+ ],
+ "wall_s": 4.79
+}

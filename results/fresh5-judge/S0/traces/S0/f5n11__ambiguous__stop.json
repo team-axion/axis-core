@@ -1,0 +1,122 @@
+{
+ "task": "f5n11",
+ "site": "ongil-bike",
+ "split": "fresh5",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "ambiguous",
+ "request": "단체 요금",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 2,
+ "turns": 3,
+ "highlights": 2,
+ "wrong_highlights": 2,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v3",
+ "confirmed_wrong_target": false,
+ "confirmed_right_target": false,
+ "confirm_targets": [],
+ "fill_misses": 0,
+ "first_ms": 646.8,
+ "turn_ms": [
+  182.0,
+  188.7
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": 5,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 646.8,
+   "url": "/group/new",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "이용 안내"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/guide",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "추가 요금"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 0.0,
+   "url": "/guide/overtime",
+   "note": ""
+  }
+ ],
+ "candidates": [
+  [
+   "s_ae6f5c0572",
+   null
+  ],
+  [
+   "s_e5ad9ea03a",
+   null
+  ],
+  [
+   "s_beddf2f5ba",
+   null
+  ],
+  [
+   "s_ad27d965b0",
+   null
+  ],
+  [
+   "s_f936f756de",
+   null
+  ]
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/group/new"
+  ],
+  [
+   "GET",
+   "/guide"
+  ],
+  [
+   "GET",
+   "/guide/overtime"
+  ]
+ ],
+ "wall_s": 1.67
+}

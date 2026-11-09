@@ -1,0 +1,106 @@
+{
+ "task": "f5r02",
+ "site": "riverside-lib",
+ "split": "fresh5",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "ambiguous",
+ "request": "책 분실",
+ "system": "S1",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 1,
+ "turns": 2,
+ "highlights": 1,
+ "wrong_highlights": 1,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v3",
+ "confirmed_wrong_target": false,
+ "confirmed_right_target": false,
+ "confirm_targets": [],
+ "fill_misses": 0,
+ "first_ms": 882.8,
+ "turn_ms": [
+  683.6
+ ],
+ "llm_calls": 2,
+ "llm_errors": 0,
+ "prompt_tokens": 1468,
+ "completion_tokens": 29,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 882.8,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":16,\"irreversible\":false,\"text\":\"책 분실\"}",
+      "cached": false
+     }
+    ],
+    "n_elements": 20,
+    "prompt_version": "s1-v3n"
+   },
+   "el": {
+    "role": "searchbox",
+    "name": "Search books, movies and more"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "searchbox",
+    "name": "Search books, movies and more",
+    "text": "책 분실"
+   },
+   "did": "type",
+   "fill": {
+    "typed": "책 분실",
+    "got": "책 분실",
+    "value_ok": true
+   }
+  },
+  {
+   "turn": "done",
+   "sys_ms": 624.9,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"done\"}",
+      "cached": false
+     }
+    ],
+    "n_elements": 20,
+    "prompt_version": "s1-v3n"
+   }
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ]
+ ],
+ "wall_s": 1.81
+}

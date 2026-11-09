@@ -1,0 +1,259 @@
+{
+ "task": "f5n24",
+ "site": "ongil-bike",
+ "split": "fresh5",
+ "expected": "unreachable",
+ "naming": null,
+ "variant": "ambiguous",
+ "request": "분실물 신청",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "action_budget",
+ "actions": 10,
+ "turns": 11,
+ "highlights": 11,
+ "wrong_highlights": 11,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v3",
+ "confirmed_wrong_target": false,
+ "confirmed_right_target": false,
+ "confirm_targets": [],
+ "fill_misses": 0,
+ "first_ms": 688.8,
+ "turn_ms": [
+  192.1,
+  186.8,
+  191.2,
+  175.6,
+  185.0,
+  177.7,
+  184.3,
+  178.7,
+  180.1,
+  181.5
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 688.8,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "고객센터"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/help",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "분실물"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/help/lost",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "고객센터"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/help",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "분실물"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/help/lost",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "고객센터"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/help",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "분실물"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/help/lost",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "고객센터"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/help",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "분실물"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/help/lost",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "고객센터"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/help",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "분실물"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/help/lost",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "고객센터"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/help"
+  ],
+  [
+   "GET",
+   "/help/lost"
+  ],
+  [
+   "GET",
+   "/help"
+  ],
+  [
+   "GET",
+   "/help/lost"
+  ],
+  [
+   "GET",
+   "/help"
+  ],
+  [
+   "GET",
+   "/help/lost"
+  ],
+  [
+   "GET",
+   "/help"
+  ],
+  [
+   "GET",
+   "/help/lost"
+  ],
+  [
+   "GET",
+   "/help"
+  ],
+  [
+   "GET",
+   "/help/lost"
+  ]
+ ],
+ "wall_s": 4.39
+}

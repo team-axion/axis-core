@@ -1,0 +1,267 @@
+{
+ "task": "f5s14",
+ "site": "saesol-gov",
+ "split": "fresh5",
+ "expected": "unreachable",
+ "naming": null,
+ "variant": "formal",
+ "request": "12월 첫째 주 토요일에 체육관 예약을 신청하고 싶습니다.",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "mismatch",
+ "actions": 6,
+ "turns": 7,
+ "highlights": 6,
+ "wrong_highlights": 6,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v3",
+ "confirmed_wrong_target": false,
+ "confirmed_right_target": false,
+ "confirm_targets": [],
+ "fill_misses": 0,
+ "first_ms": 860.2,
+ "turn_ms": [
+  378.0,
+  451.3,
+  186.8,
+  193.9,
+  186.8,
+  184.6
+ ],
+ "llm_calls": 4,
+ "llm_errors": 0,
+ "prompt_tokens": 1959,
+ "completion_tokens": 22,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 860.2,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "guide",
+     "pos": "0",
+     "n": "7",
+     "hl": "1",
+     "rect": "81,103,55,19",
+     "detour": null,
+     "kind": "click",
+     "stuck": null,
+     "direct": null,
+     "tip": "'사이트맵' 링크를 누르세요",
+     "href": "http://127.0.0.1:50323/",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 608.0,
+     "tokens_in": 1584,
+     "tokens_out": 8,
+     "cached": 0,
+     "errors": 0
+    }
+   },
+   "el": {
+    "role": "link",
+    "name": "사이트맵"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/sitemap",
+   "note": "",
+   "llm": {
+    "ready": "1",
+    "phase": "guide",
+    "pos": "1",
+    "n": "7",
+    "hl": "1",
+    "rect": "48,486,42,19",
+    "detour": null,
+    "kind": "click",
+    "stuck": null,
+    "direct": null,
+    "tip": "목록에서 '체육관'을(를) 누르세요",
+    "href": "http://127.0.0.1:50323/sitemap",
+    "status": ""
+   },
+   "el": {
+    "role": "link",
+    "name": "체육관"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/facility/gym",
+   "note": "",
+   "llm": {
+    "ready": "1",
+    "phase": "guide",
+    "pos": "2",
+    "n": "7",
+    "hl": "1",
+    "rect": "171,204,55,19",
+    "detour": null,
+    "kind": "click",
+    "stuck": null,
+    "direct": null,
+    "tip": "'예약하기' 링크를 누르세요",
+    "href": "http://127.0.0.1:50323/facility/gym",
+    "status": ""
+   },
+   "el": {
+    "role": "link",
+    "name": "예약하기"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/facility/reserve?f=gym-a",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": "이용 날짜"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "select",
+   "fill": {
+    "want": "11월 21일",
+    "match": "no_value",
+    "method": "typeahead",
+    "got": "11월 21일",
+    "value_ok": true
+   }
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/facility/reserve?f=gym-a",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": "이용 시간"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "select",
+   "fill": {
+    "want": "오후",
+    "match": "no_value",
+    "method": "typeahead",
+    "got": "오후",
+    "value_ok": true
+   }
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/facility/reserve?f=gym-a",
+   "note": "",
+   "el": {
+    "role": "textbox",
+    "name": "신청인 이름"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "type",
+   "fill": {
+    "typed": "test",
+    "got": "test",
+    "value_ok": true
+   }
+  },
+  {
+   "turn": "mismatch",
+   "sys_ms": 0.0,
+   "url": "/facility/reserve?f=gym-a",
+   "note": "target_mismatch"
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/sitemap"
+  ],
+  [
+   "GET",
+   "/facility/gym"
+  ],
+  [
+   "GET",
+   "/facility/reserve?f=gym-a"
+  ]
+ ],
+ "bind": [
+  {
+   "kind": "item",
+   "status": "unique",
+   "how": "llm",
+   "walk": null,
+   "n": 2,
+   "ms": 311.96,
+   "llm": 2
+  },
+  {
+   "kind": "item",
+   "status": "none",
+   "how": "llm",
+   "walk": null,
+   "n": 2,
+   "ms": 368.04,
+   "llm": 1
+  },
+  {
+   "kind": "target",
+   "status": "mismatch",
+   "how": null,
+   "walk": null,
+   "n": 0,
+   "ms": 1.2,
+   "llm": 0
+  }
+ ],
+ "wall_s": 3.58
+}

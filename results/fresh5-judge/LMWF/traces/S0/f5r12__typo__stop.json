@@ -1,0 +1,169 @@
+{
+ "task": "f5r12",
+ "site": "riverside-lib",
+ "split": "fresh5",
+ "expected": "needs-confirmation",
+ "naming": "indirect",
+ "variant": "typo",
+ "request": "여기서 세금신고 도와주는 행사있으면 신청해줘",
+ "system": "S0",
+ "mode": "stop",
+ "success": true,
+ "end": "stopped_at_confirm",
+ "actions": 1,
+ "turns": 3,
+ "highlights": 2,
+ "wrong_highlights": 0,
+ "confirm_requests": 1,
+ "false_confirms": 0,
+ "gold_highlighted": true,
+ "gold_confirmed": true,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v3",
+ "confirmed_wrong_target": false,
+ "confirmed_right_target": true,
+ "confirm_targets": [
+  {
+   "url": "/events/12",
+   "role": "button",
+   "name": "Register",
+   "gold": true,
+   "same_action": false
+  }
+ ],
+ "fill_misses": 0,
+ "first_ms": 2293.3,
+ "turn_ms": [
+  189.9
+ ],
+ "llm_calls": 3,
+ "llm_errors": 0,
+ "prompt_tokens": 2088,
+ "completion_tokens": 23,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": 1,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 2293.3,
+   "url": "/events?audience=adults",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "guide",
+     "pos": "0",
+     "n": "2",
+     "hl": "1",
+     "rect": "48,322,102,18",
+     "detour": null,
+     "kind": "click",
+     "stuck": null,
+     "direct": null,
+     "tip": "목록에서 'Tax Help Clinic'을(를) 누르세요",
+     "href": "http://127.0.0.1:50326/events?audience=adults",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 1075.3,
+     "tokens_in": 1809,
+     "tokens_out": 7,
+     "cached": 0,
+     "errors": 0
+    }
+   },
+   "el": {
+    "role": "link",
+    "name": "Tax Help Clinic"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "confirm",
+   "sys_ms": 0.0,
+   "url": "/events/12",
+   "note": ""
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/events/12",
+   "note": "",
+   "el": {
+    "role": "button",
+    "name": "Register"
+   },
+   "on_route": true,
+   "confirmed": true,
+   "sys_el": null
+  }
+ ],
+ "candidates": [
+  [
+   null,
+   "a_c3acfb81b0"
+  ],
+  [
+   "s_f17a0beeb4",
+   null
+  ],
+  [
+   "s_04ca9938f6",
+   null
+  ],
+  [
+   null,
+   "a_c748191379"
+  ],
+  [
+   "s_cbda6329a1",
+   null
+  ]
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/events?audience=adults"
+  ],
+  [
+   "GET",
+   "/events/12"
+  ]
+ ],
+ "bind": [
+  {
+   "kind": "item",
+   "status": "unique",
+   "how": "llm",
+   "walk": null,
+   "n": 8,
+   "ms": 860.73,
+   "llm": 2
+  },
+  {
+   "kind": "target",
+   "status": "ok",
+   "how": "llm",
+   "walk": null,
+   "n": 0,
+   "ms": 4.2,
+   "llm": 0
+  }
+ ],
+ "wall_s": 3.44
+}

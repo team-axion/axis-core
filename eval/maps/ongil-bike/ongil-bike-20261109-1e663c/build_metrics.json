@@ -1,0 +1,127 @@
+{
+ "version_id": "ongil-bike-20261109-1e663c",
+ "build_status": "ok",
+ "wall_s": 132.77,
+ "clicks": 37,
+ "page_loads": 136,
+ "goto_loads": 114,
+ "open_pages_at_end": 1,
+ "cap_hits": [],
+ "counters": {
+  "prefetch_rules_neutralized": 0,
+  "occluded_candidates": 0,
+  "consent_elements_skipped": 0,
+  "off_site_links": 34,
+  "safe_form_probes": 0,
+  "href_first_visits": 20,
+  "gate_states_apply": 3,
+  "clicks": 37,
+  "href_inferred": 186,
+  "inferred": 215,
+  "skipped_risky": 15,
+  "safe_form_precommit_links": 2,
+  "form_type": 14,
+  "form_select": 22,
+  "search_submits": 2,
+  "self_loops": 3,
+  "inplace_not_repeated": 15,
+  "href_inferred_budget": 31,
+  "frontier_unexecuted": 2,
+  "doc_requests": 136,
+  "goto_loads": 114,
+  "prefetch_requests_blocked": 0,
+  "settle_calls": 185,
+  "settle_timeouts": 0,
+  "settle_waited_ms": 108789,
+  "settle_ignored_mutations": 0
+ },
+ "volatile_regions": {},
+ "occluded_by_top": [],
+ "inplace_docs": 16,
+ "merged_states_on_final_templating": 0,
+ "duplicate_action_ids_merged": 0,
+ "variant_split_templates": [],
+ "collection_templates": [
+  "/help",
+  "/help/*",
+  "/my/bookings/*",
+  "/notice/*",
+  "/passes/*",
+  "/policy/*",
+  "/stations/*",
+  "/stations?page=*"
+ ],
+ "collection_signature_merges": 0,
+ "items": {
+  "harvested_links": 204,
+  "items": 52,
+  "with_prebind": 8,
+  "states_with_items": 11
+ },
+ "warnings": [],
+ "validator_errors": [],
+ "validator_warnings": [],
+ "validator_metrics": {
+  "states": 34,
+  "actions": 566,
+  "actions_by_kind": {
+   "click": 519,
+   "type": 14,
+   "select": 22,
+   "submit": 11
+  },
+  "entry_states": [
+   "s_df53cddef7"
+  ],
+  "reachable_states": 34,
+  "unreachable_states": 0,
+  "unknown_dst": 66,
+  "unknown_dst_rate": 0.1166,
+  "unknown_dst_rate_transition": 0.1245,
+  "unknown_dst_by_reason": {
+   "off_site": 34,
+   "not_executed_risky": 15,
+   "inferred_inplace": 15,
+   "not_executed_budget": 2
+  },
+  "unknown_dst_rate_excl_offsite": 0.0602,
+  "coverage_loss": {
+   "post_navigation": 0,
+   "robots": 0
+  },
+  "gate": {
+   "auth": 0,
+   "apply": 11,
+   "pay": 0
+  },
+  "gate_states": {
+   "auth": 0,
+   "apply": 3,
+   "pay": 0
+  },
+  "in_place_actions": 69,
+  "inferred_actions(observed_n=0)": 517,
+  "risk": {
+   "yes": 12,
+   "no": 549,
+   "unknown": 5
+  },
+  "risk_yes_by_evidence": {
+   "name_regex": 12,
+   "href_regex": 0,
+   "network": 0,
+   "confirm_dialog": 0,
+   "other": 0
+  },
+  "param_slot_actions": 95,
+  "collection_item_actions": 59,
+  "states_with_volatile_regions": 0,
+  "actions_with_stability": 566,
+  "is_dag(excl. self-loops)": false,
+  "nontrivial_scc": 1,
+  "labels": 0,
+  "label_sets": [],
+  "validation_runs": 0
+ },
+ "skipped_risky_actions": 15
+}

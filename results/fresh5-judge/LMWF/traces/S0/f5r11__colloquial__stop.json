@@ -1,0 +1,183 @@
+{
+ "task": "f5r11",
+ "site": "riverside-lib",
+ "split": "fresh5",
+ "expected": "needs-confirmation",
+ "naming": "indirect",
+ "variant": "colloquial",
+ "request": "수채화 책 웨스트사이드로 예약해줘",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "lost",
+ "actions": 2,
+ "turns": 3,
+ "highlights": 2,
+ "wrong_highlights": 0,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v3",
+ "confirmed_wrong_target": false,
+ "confirmed_right_target": false,
+ "confirm_targets": [],
+ "fill_misses": 0,
+ "first_ms": 1692.4,
+ "turn_ms": [
+  186.7,
+  3301.2
+ ],
+ "llm_calls": 3,
+ "llm_errors": 0,
+ "prompt_tokens": 2128,
+ "completion_tokens": 12,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": 1,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 1692.4,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "guide",
+     "pos": "0",
+     "n": "2",
+     "hl": "1",
+     "rect": "8,79,153,21",
+     "detour": null,
+     "kind": "type",
+     "stuck": null,
+     "direct": null,
+     "tip": "'Search books, movies and more' 칸에 검색어를 입력하세요 입력칸에는 \"Title, author or topic\"라고 적혀 있어요.",
+     "href": "http://127.0.0.1:50324/",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 1142.9,
+     "tokens_in": 1902,
+     "tokens_out": 8,
+     "cached": 0,
+     "errors": 0
+    }
+   },
+   "el": {
+    "role": "searchbox",
+    "name": "Search books, movies and more"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "type",
+   "fill": {
+    "typed": "Watercolor",
+    "got": "Watercolor",
+    "value_ok": true
+   }
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "button",
+    "name": "Go"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "lost",
+   "sys_ms": 3015.6,
+   "url": "/catalog?q=Watercolor",
+   "note": "element not found on page",
+   "llm": {
+    "ready": "1",
+    "phase": "guide",
+    "pos": "0",
+    "n": "1",
+    "hl": null,
+    "rect": null,
+    "detour": null,
+    "kind": "click",
+    "stuck": null,
+    "direct": null,
+    "tip": "",
+    "href": "http://127.0.0.1:50324/catalog?q=Watercolor",
+    "status": ""
+   }
+  }
+ ],
+ "candidates": [
+  [
+   null,
+   "a_3824bbf6ae"
+  ],
+  [
+   null,
+   "a_79a9853621"
+  ],
+  [
+   "s_68cd233603",
+   null
+  ],
+  [
+   null,
+   "a_46c9ca3c77"
+  ],
+  [
+   "s_b90a32271b",
+   null
+  ]
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/catalog?q=Watercolor"
+  ]
+ ],
+ "bind": [
+  {
+   "kind": "item",
+   "status": "none",
+   "how": "llm",
+   "walk": "list",
+   "n": 3,
+   "ms": 150.67,
+   "llm": 1
+  },
+  {
+   "kind": "item",
+   "status": "none",
+   "how": "llm",
+   "walk": "list",
+   "n": 1,
+   "ms": 344.87,
+   "llm": 1
+  }
+ ],
+ "wall_s": 5.74
+}

@@ -1,0 +1,128 @@
+{
+ "task": "f5n05",
+ "site": "ongil-bike",
+ "split": "fresh5",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "formal",
+ "request": "호수공원 북문 대여소의 현재 전기 자전거 대수를 확인하고 싶습니다.",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 1,
+ "turns": 2,
+ "highlights": 1,
+ "wrong_highlights": 0,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v3",
+ "confirmed_wrong_target": false,
+ "confirmed_right_target": false,
+ "confirm_targets": [],
+ "fill_misses": 0,
+ "first_ms": 1746.4,
+ "turn_ms": [
+  186.7
+ ],
+ "llm_calls": 1,
+ "llm_errors": 0,
+ "prompt_tokens": 1787,
+ "completion_tokens": 7,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": 3,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 1746.4,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "guide",
+     "pos": "0",
+     "n": "1",
+     "hl": "1",
+     "rect": "48,286,119,19",
+     "detour": null,
+     "kind": "click",
+     "stuck": null,
+     "direct": null,
+     "tip": "'가까운 대여소 찾기' 링크를 누르세요",
+     "href": "http://127.0.0.1:62282/",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 1429.9,
+     "tokens_in": 1787,
+     "tokens_out": 7,
+     "cached": 0,
+     "errors": 0
+    }
+   },
+   "el": {
+    "role": "link",
+    "name": "가까운 대여소 찾기"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 0.0,
+   "url": "/stations",
+   "note": ""
+  }
+ ],
+ "candidates": [
+  [
+   "s_31bd20bdb5",
+   null
+  ],
+  [
+   "s_c9d5b4415d",
+   null
+  ],
+  [
+   "s_b458a8e053",
+   null
+  ],
+  [
+   "s_cc02633e73",
+   null
+  ],
+  [
+   "s_89daa00393",
+   null
+  ]
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/stations"
+  ]
+ ],
+ "wall_s": 2.36
+}

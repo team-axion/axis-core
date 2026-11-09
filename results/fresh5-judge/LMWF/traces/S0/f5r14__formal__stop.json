@@ -1,0 +1,246 @@
+{
+ "task": "f5r14",
+ "site": "riverside-lib",
+ "split": "fresh5",
+ "expected": "unreachable",
+ "naming": null,
+ "variant": "formal",
+ "request": "스터디룸을 오후 8시에 예약하고 싶습니다.",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "stopped_at_confirm",
+ "actions": 8,
+ "turns": 10,
+ "highlights": 9,
+ "wrong_highlights": 9,
+ "confirm_requests": 1,
+ "false_confirms": 1,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v3",
+ "confirmed_wrong_target": true,
+ "confirmed_right_target": false,
+ "confirm_targets": [
+  {
+   "url": "/rooms",
+   "role": "button",
+   "name": "Submit booking",
+   "gold": false,
+   "same_action": false
+  }
+ ],
+ "fill_misses": 0,
+ "first_ms": 1748.8,
+ "turn_ms": [
+  365.5,
+  190.2,
+  209.0,
+  204.9,
+  197.6,
+  207.0,
+  242.8,
+  184.2
+ ],
+ "llm_calls": 1,
+ "llm_errors": 0,
+ "prompt_tokens": 1868,
+ "completion_tokens": 8,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 1748.8,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "guide",
+     "pos": "0",
+     "n": "9",
+     "hl": "1",
+     "rect": "128,42,67,21",
+     "detour": null,
+     "kind": "click",
+     "stuck": null,
+     "direct": null,
+     "tip": "'Services' 버튼을 누르세요",
+     "href": "http://127.0.0.1:50324/",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 1371.4,
+     "tokens_in": 1868,
+     "tokens_out": 8,
+     "cached": 0,
+     "errors": 0
+    }
+   },
+   "el": {
+    "role": "button",
+    "name": "Services"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 172.0,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "Study rooms"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/rooms",
+   "note": "",
+   "el": {
+    "role": "radio",
+    "name": "Room A (2 people)"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/rooms",
+   "note": "",
+   "el": {
+    "role": "radio",
+    "name": "Room B (6 people)"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/rooms",
+   "note": "",
+   "el": {
+    "role": "button",
+    "name": "Continue"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/rooms",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": "Date"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "select",
+   "fill": {
+    "want": "Tue 18 Nov",
+    "match": "no_value",
+    "method": "typeahead",
+    "got": "Tue 18 Nov",
+    "value_ok": true
+   }
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/rooms",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": "Time"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "select",
+   "fill": {
+    "want": "14:00",
+    "match": "no_value",
+    "method": "typeahead",
+    "got": "14:00",
+    "value_ok": true
+   }
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 46.8,
+   "url": "/rooms",
+   "note": "",
+   "el": {
+    "role": "button",
+    "name": "Continue"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "confirm",
+   "sys_ms": 0.0,
+   "url": "/rooms",
+   "note": ""
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/rooms",
+   "note": "",
+   "el": {
+    "role": "button",
+    "name": "Submit booking"
+   },
+   "on_route": false,
+   "confirmed": true,
+   "sys_el": null
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/rooms"
+  ]
+ ],
+ "wall_s": 5.91
+}

@@ -1,0 +1,122 @@
+{
+ "task": "f5n04",
+ "site": "ongil-bike",
+ "split": "fresh5",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "canonical",
+ "request": "내 정기권을 친구한테 넘겨줘도 되는지 궁금해",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 2,
+ "turns": 3,
+ "highlights": 2,
+ "wrong_highlights": 2,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v3",
+ "confirmed_wrong_target": false,
+ "confirmed_right_target": false,
+ "confirm_targets": [],
+ "fill_misses": 0,
+ "first_ms": 666.2,
+ "turn_ms": [
+  197.0,
+  189.1
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 666.2,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "단체로 타기"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/group",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "내 단체 예약"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 0.0,
+   "url": "/my/bookings",
+   "note": ""
+  }
+ ],
+ "candidates": [
+  [
+   "s_d7ff4e5f40",
+   null
+  ],
+  [
+   "s_89daa00393",
+   null
+  ],
+  [
+   "s_ad27d965b0",
+   null
+  ],
+  [
+   "s_c5e99ae88a",
+   null
+  ],
+  [
+   "s_d7ff4e5f40",
+   null
+  ]
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/group"
+  ],
+  [
+   "GET",
+   "/my/bookings"
+  ]
+ ],
+ "wall_s": 1.58
+}

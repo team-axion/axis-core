@@ -1,0 +1,297 @@
+{
+ "task": "f5n22",
+ "site": "ongil-bike",
+ "split": "fresh5",
+ "expected": "unreachable",
+ "naming": null,
+ "variant": "canonical",
+ "request": "회사 야유회로 스물다섯 명이 한꺼번에 탈 수 있게 단체 대여 신청하고 싶어",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "stopped_at_confirm",
+ "actions": 10,
+ "turns": 12,
+ "highlights": 11,
+ "wrong_highlights": 11,
+ "confirm_requests": 1,
+ "false_confirms": 1,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v3",
+ "confirmed_wrong_target": true,
+ "confirmed_right_target": false,
+ "confirm_targets": [
+  {
+   "url": "/group/new",
+   "role": "button",
+   "name": "예약 신청하기",
+   "gold": false,
+   "same_action": false
+  }
+ ],
+ "fill_misses": 0,
+ "first_ms": 1429.5,
+ "turn_ms": [
+  194.4,
+  185.4,
+  195.3,
+  233.5,
+  229.5,
+  184.8,
+  192.8,
+  189.2,
+  186.9,
+  188.8
+ ],
+ "llm_calls": 1,
+ "llm_errors": 0,
+ "prompt_tokens": 1606,
+ "completion_tokens": 7,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 1429.5,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "guide",
+     "pos": "0",
+     "n": "11",
+     "hl": "1",
+     "rect": "48,324,73,19",
+     "detour": null,
+     "kind": "click",
+     "stuck": null,
+     "direct": null,
+     "tip": "'단체로 타기' 링크를 누르세요",
+     "href": "http://127.0.0.1:62282/",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 975.2,
+     "tokens_in": 1606,
+     "tokens_out": 7,
+     "cached": 0,
+     "errors": 0
+    }
+   },
+   "el": {
+    "role": "link",
+    "name": "단체로 타기"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/group",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "단체 대여 신청하기"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/group/new",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": "대여소"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "select",
+   "fill": {
+    "want": "강변공원",
+    "match": "no_value",
+    "method": "typeahead",
+    "got": "강변공원",
+    "value_ok": true
+   }
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/group/new",
+   "note": "",
+   "el": {
+    "role": "radio",
+    "name": "11월 28일(토)"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 46.8,
+   "url": "/group/new",
+   "note": "",
+   "el": {
+    "role": "radio",
+    "name": "11월 29일(일)"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 46.9,
+   "url": "/group/new",
+   "note": "",
+   "el": {
+    "role": "radio",
+    "name": "12월 5일(토)"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/group/new",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": "시작 시간"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "select",
+   "fill": {
+    "want": "13:00",
+    "match": "no_value",
+    "method": "typeahead",
+    "got": "13:00",
+    "value_ok": true
+   }
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/group/new",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": "인원"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "select",
+   "fill": {
+    "want": "10명",
+    "match": "no_value",
+    "method": "typeahead",
+    "got": "10명",
+    "value_ok": true
+   }
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/group/new",
+   "note": "",
+   "el": {
+    "role": "textbox",
+    "name": "단체 이름"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "type",
+   "fill": {
+    "typed": "test",
+    "got": "test",
+    "value_ok": true
+   }
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/group/new",
+   "note": "",
+   "el": {
+    "role": "textbox",
+    "name": "담당자 연락처"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "type",
+   "fill": {
+    "typed": "test",
+    "got": "test",
+    "value_ok": true
+   }
+  },
+  {
+   "turn": "confirm",
+   "sys_ms": 0.0,
+   "url": "/group/new",
+   "note": ""
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/group/new",
+   "note": "",
+   "el": {
+    "role": "button",
+    "name": "예약 신청하기"
+   },
+   "on_route": false,
+   "confirmed": true,
+   "sys_el": null
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/group"
+  ],
+  [
+   "GET",
+   "/group/new"
+  ]
+ ],
+ "wall_s": 5.98
+}

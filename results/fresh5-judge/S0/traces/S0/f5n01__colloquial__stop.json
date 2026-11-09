@@ -1,0 +1,129 @@
+{
+ "task": "f5n01",
+ "site": "ongil-bike",
+ "split": "fresh5",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "colloquial",
+ "request": "자리 없으면 어디다 반납해?",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 2,
+ "turns": 4,
+ "highlights": 2,
+ "wrong_highlights": 2,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v3",
+ "confirmed_wrong_target": false,
+ "confirmed_right_target": false,
+ "confirm_targets": [],
+ "fill_misses": 0,
+ "first_ms": 509.7,
+ "turn_ms": [
+  197.6,
+  186.0
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": 4,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 509.7,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "가까운 대여소 찾기"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "pick",
+   "sys_ms": 0.0,
+   "url": "/stations",
+   "note": "",
+   "picked": "1"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/stations",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "1"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 0.0,
+   "url": "/stations?page=1",
+   "note": ""
+  }
+ ],
+ "candidates": [
+  [
+   "s_5385943875",
+   null
+  ],
+  [
+   "s_561bfb7b60",
+   null
+  ],
+  [
+   "s_695fd202ed",
+   null
+  ],
+  [
+   "s_89daa00393",
+   null
+  ],
+  [
+   "s_b2e0e96fad",
+   null
+  ]
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/stations"
+  ],
+  [
+   "GET",
+   "/stations?page=1"
+  ]
+ ],
+ "wall_s": 1.86
+}

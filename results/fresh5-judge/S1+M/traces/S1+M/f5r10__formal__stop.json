@@ -1,0 +1,386 @@
+{
+ "task": "f5r10",
+ "site": "riverside-lib",
+ "split": "fresh5",
+ "expected": "needs-confirmation",
+ "naming": "indirect",
+ "variant": "formal",
+ "request": "11월 18일 화요일 오후 2시에 6인용 스터디룸 예약을 신청하고 싶습니다.",
+ "system": "S1+M",
+ "mode": "stop",
+ "success": true,
+ "end": "stopped_at_confirm",
+ "actions": 9,
+ "turns": 11,
+ "highlights": 10,
+ "wrong_highlights": 0,
+ "confirm_requests": 1,
+ "false_confirms": 0,
+ "gold_highlighted": true,
+ "gold_confirmed": true,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v3",
+ "confirmed_wrong_target": false,
+ "confirmed_right_target": true,
+ "confirm_targets": [
+  {
+   "url": "/rooms",
+   "role": "button",
+   "name": "Submit booking",
+   "gold": true,
+   "same_action": false
+  }
+ ],
+ "fill_misses": 0,
+ "first_ms": 1035.9,
+ "turn_ms": [
+  518.0,
+  933.4,
+  852.4,
+  1122.8,
+  1102.5,
+  663.6,
+  934.9,
+  1096.8,
+  740.8
+ ],
+ "llm_calls": 10,
+ "llm_errors": 0,
+ "prompt_tokens": 7705,
+ "completion_tokens": 202,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 1035.9,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":5,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 20,
+    "prompt_version": "s1-v3n"
+   },
+   "el": {
+    "role": "button",
+    "name": "Services"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "Services",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 481.1,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":6}",
+      "cached": false
+     }
+    ],
+    "n_elements": 23,
+    "prompt_version": "s1-v3n"
+   },
+   "el": {
+    "role": "link",
+    "name": "Study rooms"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": {
+    "role": "link",
+    "name": "Study rooms",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 893.4,
+   "url": "/rooms",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":20,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 16,
+    "prompt_version": "s1-v3n"
+   },
+   "el": {
+    "role": "radio",
+    "name": "Room B (6 people)"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": {
+    "role": "radio",
+    "name": "Room B (6 people)",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 820.0,
+   "url": "/rooms",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":21,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 16,
+    "prompt_version": "s1-v3n"
+   },
+   "el": {
+    "role": "button",
+    "name": "Continue"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "Continue",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1083.2,
+   "url": "/rooms",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":22,\"irreversible\":false,\"text\":\"2023-11-18\"}",
+      "cached": false
+     }
+    ],
+    "n_elements": 17,
+    "prompt_version": "s1-v3n"
+   },
+   "el": {
+    "role": "combobox",
+    "name": "Date"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": {
+    "role": "combobox",
+    "name": "Date",
+    "text": "2023-11-18"
+   },
+   "did": "select",
+   "fill": {
+    "want": "Tue 18 Nov",
+    "match": "exact",
+    "method": "typeahead",
+    "got": "Tue 18 Nov",
+    "value_ok": true
+   }
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1054.3,
+   "url": "/rooms",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":25,\"irreversible\":false,\"text\":\"14:00\"}",
+      "cached": false
+     }
+    ],
+    "n_elements": 17,
+    "prompt_version": "s1-v3n"
+   },
+   "el": {
+    "role": "combobox",
+    "name": "Time"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": {
+    "role": "combobox",
+    "name": "Time",
+    "text": "14:00"
+   },
+   "did": "select",
+   "fill": {
+    "want": "14:00",
+    "match": "exact",
+    "method": "typeahead",
+    "got": "14:00",
+    "value_ok": true
+   }
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 607.6,
+   "url": "/rooms",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":30,\"irreversible\":false}",
+      "cached": false
+     }
+    ],
+    "n_elements": 17,
+    "prompt_version": "s1-v3n"
+   },
+   "el": {
+    "role": "button",
+    "name": "Continue"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": {
+    "role": "button",
+    "name": "Continue",
+    "text": null
+   },
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 901.7,
+   "url": "/rooms",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":31,\"irreversible\":false,\"text\":\"홍길동\"}",
+      "cached": false
+     }
+    ],
+    "n_elements": 17,
+    "prompt_version": "s1-v3n"
+   },
+   "el": {
+    "role": "textbox",
+    "name": "Full name"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": {
+    "role": "textbox",
+    "name": "Full name",
+    "text": "홍길동"
+   },
+   "did": "type",
+   "fill": {
+    "typed": "Alex Reader",
+    "got": "Alex Reader",
+    "value_ok": true
+   }
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 1060.5,
+   "url": "/rooms",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":32,\"irreversible\":false,\"text\":\"1234567890\"}",
+      "cached": false
+     }
+    ],
+    "n_elements": 17,
+    "prompt_version": "s1-v3n"
+   },
+   "el": {
+    "role": "textbox",
+    "name": "Phone"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": {
+    "role": "textbox",
+    "name": "Phone",
+    "text": "1234567890"
+   },
+   "did": "type",
+   "fill": {
+    "typed": "555-0199",
+    "got": "555-0199",
+    "value_ok": true
+   }
+  },
+  {
+   "turn": "confirm",
+   "sys_ms": 702.4,
+   "url": "/rooms",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":34,\"irreversible\":true}",
+      "cached": false
+     }
+    ],
+    "n_elements": 17,
+    "prompt_version": "s1-v3n"
+   }
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/rooms",
+   "note": "",
+   "el": {
+    "role": "button",
+    "name": "Submit booking"
+   },
+   "on_route": true,
+   "confirmed": true,
+   "sys_el": {
+    "role": "button",
+    "name": "Submit booking",
+    "text": null
+   }
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/rooms"
+  ]
+ ],
+ "wall_s": 10.46
+}

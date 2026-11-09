@@ -1,0 +1,181 @@
+{
+ "task": "f5s05",
+ "site": "saesol-gov",
+ "split": "fresh5",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "canonical",
+ "request": "시청 건물 엘리베이터 점검한다는 공지가 있었던 것 같은데 찾아 줘",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 2,
+ "turns": 4,
+ "highlights": 2,
+ "wrong_highlights": 1,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v3",
+ "confirmed_wrong_target": false,
+ "confirmed_right_target": false,
+ "confirm_targets": [],
+ "fill_misses": 0,
+ "first_ms": 1863.4,
+ "turn_ms": [
+  185.7,
+  180.7
+ ],
+ "llm_calls": 2,
+ "llm_errors": 0,
+ "prompt_tokens": 1777,
+ "completion_tokens": 9,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": 1,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 1863.4,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "guide",
+     "pos": "0",
+     "n": "2",
+     "hl": "1",
+     "rect": "8,471,78,19",
+     "detour": null,
+     "kind": "click",
+     "stuck": null,
+     "direct": null,
+     "tip": "'공지 더 보기' 링크를 누르세요",
+     "href": "http://127.0.0.1:50322/",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 1375.6,
+     "tokens_in": 1571,
+     "tokens_out": 7,
+     "cached": 0,
+     "errors": 0
+    }
+   },
+   "el": {
+    "role": "link",
+    "name": "공지 더 보기"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "pick",
+   "sys_ms": 0.0,
+   "url": "/news/notice",
+   "note": "",
+   "llm": {
+    "ready": "1",
+    "phase": "pick",
+    "pos": "1",
+    "n": "2",
+    "hl": null,
+    "rect": null,
+    "detour": null,
+    "kind": "click",
+    "stuck": null,
+    "direct": null,
+    "tip": "",
+    "href": "http://127.0.0.1:50322/news/notice",
+    "status": ""
+   },
+   "picked": "11월 민원실 운영 시간 변경 안내",
+   "pick_unmatched": true
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/news/notice",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "11월 민원실 운영 시간 변경 안내"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 0.0,
+   "url": "/news/notice/40",
+   "note": ""
+  }
+ ],
+ "candidates": [
+  [
+   "s_3331893922",
+   null
+  ],
+  [
+   "s_acd55d4939",
+   null
+  ],
+  [
+   "s_3331893922",
+   null
+  ],
+  [
+   "s_cb681b36b7",
+   null
+  ],
+  [
+   null,
+   "a_99d4b674bc"
+  ]
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/news/notice"
+  ],
+  [
+   "GET",
+   "/news/notice/40"
+  ]
+ ],
+ "bind": [
+  {
+   "kind": "item",
+   "status": "none",
+   "how": "llm",
+   "walk": null,
+   "n": 10,
+   "ms": 114.88,
+   "llm": 1
+  }
+ ],
+ "wall_s": 3.31
+}

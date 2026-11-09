@@ -1,0 +1,137 @@
+{
+ "task": "f5r18",
+ "site": "riverside-lib",
+ "split": "fresh5",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "canonical",
+ "request": "지금 빌려 간 빵 만드는 책 언제까지 돌려줘야 하는지 확인해줘",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 3,
+ "turns": 4,
+ "highlights": 3,
+ "wrong_highlights": 3,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v3",
+ "confirmed_wrong_target": false,
+ "confirmed_right_target": false,
+ "confirm_targets": [],
+ "fill_misses": 0,
+ "first_ms": 571.6,
+ "turn_ms": [
+  184.8,
+  355.6,
+  181.4
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 571.6,
+   "url": "/catalog/new",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "Riverside Public Library"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "button",
+    "name": "Services"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 170.7,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "Interlibrary loan"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 0.0,
+   "url": "/services/ill",
+   "note": ""
+  }
+ ],
+ "candidates": [
+  [
+   "s_cbda6329a1",
+   null
+  ],
+  [
+   "s_6a00c1dd17",
+   null
+  ],
+  [
+   "s_0f3469a506",
+   null
+  ],
+  [
+   "s_6312c3c715",
+   null
+  ],
+  [
+   null,
+   "a_690a39b2e2"
+  ]
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/catalog/new"
+  ],
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/services/ill"
+  ]
+ ],
+ "wall_s": 1.96
+}

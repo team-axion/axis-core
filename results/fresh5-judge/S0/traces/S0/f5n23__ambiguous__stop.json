@@ -1,0 +1,126 @@
+{
+ "task": "f5n23",
+ "site": "ongil-bike",
+ "split": "fresh5",
+ "expected": "unreachable",
+ "naming": null,
+ "variant": "ambiguous",
+ "request": "자전거 예약",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 3,
+ "turns": 5,
+ "highlights": 3,
+ "wrong_highlights": 3,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v3",
+ "confirmed_wrong_target": false,
+ "confirmed_right_target": false,
+ "confirm_targets": [],
+ "fill_misses": 0,
+ "first_ms": 680.0,
+ "turn_ms": [
+  186.3,
+  176.6,
+  175.7
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 680.0,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "단체로 타기"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/group",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "내 단체 예약"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "pick",
+   "sys_ms": 0.0,
+   "url": "/my/bookings",
+   "note": "",
+   "picked": "강변공원 · 11월 28일(토)"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/my/bookings",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "강변공원 · 11월 28일(토)"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 0.0,
+   "url": "/my/bookings/G-1121",
+   "note": ""
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/group"
+  ],
+  [
+   "GET",
+   "/my/bookings"
+  ],
+  [
+   "GET",
+   "/my/bookings/G-1121"
+  ]
+ ],
+ "wall_s": 2.4
+}

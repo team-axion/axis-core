@@ -1,0 +1,106 @@
+{
+ "task": "f5r18",
+ "site": "riverside-lib",
+ "split": "fresh5",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "canonical",
+ "request": "지금 빌려 간 빵 만드는 책 언제까지 돌려줘야 하는지 확인해줘",
+ "system": "S1+M",
+ "mode": "stop",
+ "success": false,
+ "end": "not_found",
+ "actions": 1,
+ "turns": 2,
+ "highlights": 1,
+ "wrong_highlights": 1,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v3",
+ "confirmed_wrong_target": false,
+ "confirmed_right_target": false,
+ "confirm_targets": [],
+ "fill_misses": 0,
+ "first_ms": 1115.6,
+ "turn_ms": [
+  707.9
+ ],
+ "llm_calls": 2,
+ "llm_errors": 0,
+ "prompt_tokens": 1496,
+ "completion_tokens": 30,
+ "said_not_found": true,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 1115.6,
+   "url": "/catalog/new",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"point\",\"index\":16,\"irreversible\":false,\"text\":\"빵 만드는 책\"}",
+      "cached": false
+     }
+    ],
+    "n_elements": 21,
+    "prompt_version": "s1-v3n"
+   },
+   "el": {
+    "role": "searchbox",
+    "name": "Search books, movies and more"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": {
+    "role": "searchbox",
+    "name": "Search books, movies and more",
+    "text": "빵 만드는 책"
+   },
+   "did": "type",
+   "fill": {
+    "typed": "빵 만드는 책",
+    "got": "빵 만드는 책",
+    "value_ok": true
+   }
+  },
+  {
+   "turn": "not_found",
+   "sys_ms": 640.9,
+   "url": "/catalog/new",
+   "note": "",
+   "llm": {
+    "llm": [
+     {
+      "text": "{\"action\":\"not_found\"}",
+      "cached": false
+     }
+    ],
+    "n_elements": 21,
+    "prompt_version": "s1-v3n"
+   }
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/catalog/new"
+  ]
+ ],
+ "wall_s": 2.03
+}

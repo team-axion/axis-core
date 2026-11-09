@@ -1,0 +1,118 @@
+{
+ "task": "f5n10",
+ "site": "ongil-bike",
+ "split": "fresh5",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "colloquial",
+ "request": "브레이크 신고한 거 어떻게 됐어?",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 2,
+ "turns": 3,
+ "highlights": 2,
+ "wrong_highlights": 2,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v3",
+ "confirmed_wrong_target": false,
+ "confirmed_right_target": false,
+ "confirm_targets": [],
+ "fill_misses": 0,
+ "first_ms": 605.5,
+ "turn_ms": [
+  193.8,
+  234.6
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 605.5,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "자전거 고장 신고"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/help/report",
+   "note": "",
+   "el": {
+    "role": "radio",
+    "name": "브레이크"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 45.8,
+   "url": "/help/report",
+   "note": ""
+  }
+ ],
+ "candidates": [
+  [
+   null,
+   "a_6107e191aa"
+  ],
+  [
+   "s_413f5420b9",
+   null
+  ],
+  [
+   null,
+   "a_092cbbc678"
+  ],
+  [
+   "s_9b4b0b94e1",
+   null
+  ],
+  [
+   null,
+   "a_2fb74d3837"
+  ]
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/help/report"
+  ]
+ ],
+ "wall_s": 1.67
+}

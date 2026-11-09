@@ -1,0 +1,184 @@
+{
+ "task": "f5s10",
+ "site": "saesol-gov",
+ "split": "fresh5",
+ "expected": "needs-confirmation",
+ "naming": "direct",
+ "variant": "formal",
+ "request": "현재 화면의 회의실을 11월 22일 오전 시간대로 예약 신청하고 싶습니다.",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "mismatch",
+ "actions": 3,
+ "turns": 4,
+ "highlights": 3,
+ "wrong_highlights": 0,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v3",
+ "confirmed_wrong_target": false,
+ "confirmed_right_target": false,
+ "confirm_targets": [],
+ "fill_misses": 0,
+ "first_ms": 1040.4,
+ "turn_ms": [
+  242.8,
+  452.0,
+  188.0
+ ],
+ "llm_calls": 1,
+ "llm_errors": 0,
+ "prompt_tokens": 1586,
+ "completion_tokens": 8,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": 1,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 1040.4,
+   "url": "/facility/reserve?f=room-2",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "guide",
+     "pos": "0",
+     "n": "4",
+     "hl": "1",
+     "rect": "72,240,74,19",
+     "detour": null,
+     "kind": "select",
+     "stuck": null,
+     "direct": null,
+     "tip": "'이용 날짜'에서 원하는 값을 고르세요 고를 수 있는 값: 11월 20일, 11월 21일, 11월 22일",
+     "href": "http://127.0.0.1:50321/facility/reserve?f=room-2",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 573.2,
+     "tokens_in": 1586,
+     "tokens_out": 8,
+     "cached": 0,
+     "errors": 0
+    }
+   },
+   "el": {
+    "role": "combobox",
+    "name": "이용 날짜"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "select",
+   "fill": {
+    "want": "11월 22일",
+    "match": "exact",
+    "method": "typeahead",
+    "got": "11월 22일",
+    "value_ok": true
+   }
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 46.6,
+   "url": "/facility/reserve?f=room-2",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": "이용 시간"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "select",
+   "fill": {
+    "want": "오전",
+    "match": "exact",
+    "method": "already",
+    "got": "오전",
+    "value_ok": true
+   }
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 262.5,
+   "url": "/facility/reserve?f=room-2",
+   "note": "",
+   "el": {
+    "role": "textbox",
+    "name": "신청인 이름"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "type",
+   "fill": {
+    "typed": "김새솔",
+    "got": "김새솔",
+    "value_ok": true
+   }
+  },
+  {
+   "turn": "mismatch",
+   "sys_ms": 0.0,
+   "url": "/facility/reserve?f=room-2",
+   "note": "target_mismatch"
+  }
+ ],
+ "candidates": [
+  [
+   null,
+   "a_4f53734f44"
+  ],
+  [
+   "s_9e504768e0",
+   null
+  ],
+  [
+   "s_207c893dd3",
+   null
+  ],
+  [
+   "s_3331893922",
+   null
+  ],
+  [
+   "s_3331893922",
+   null
+  ]
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/facility/reserve?f=room-2"
+  ]
+ ],
+ "bind": [
+  {
+   "kind": "target",
+   "status": "mismatch",
+   "how": null,
+   "walk": null,
+   "n": 0,
+   "ms": 0.86,
+   "llm": 0
+  }
+ ],
+ "wall_s": 2.59
+}

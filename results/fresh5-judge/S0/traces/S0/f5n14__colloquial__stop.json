@@ -1,0 +1,142 @@
+{
+ "task": "f5n14",
+ "site": "ongil-bike",
+ "split": "fresh5",
+ "expected": "needs-confirmation",
+ "naming": "indirect",
+ "variant": "colloquial",
+ "request": "여기 즐겨찾기 해제",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 4,
+ "turns": 5,
+ "highlights": 4,
+ "wrong_highlights": 4,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v3",
+ "confirmed_wrong_target": false,
+ "confirmed_right_target": false,
+ "confirm_targets": [],
+ "fill_misses": 0,
+ "first_ms": 620.9,
+ "turn_ms": [
+  194.2,
+  193.4,
+  246.0,
+  180.6
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": false,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 620.9,
+   "url": "/stations/112",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "대여소 목록"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/stations",
+   "note": "",
+   "el": {
+    "role": "searchbox",
+    "name": "대여소 이름 검색"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "type",
+   "fill": {
+    "typed": "test",
+    "got": "test",
+    "value_ok": true
+   }
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/stations",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": "구"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "select",
+   "fill": {
+    "want": "중구",
+    "match": "no_value",
+    "method": "typeahead",
+    "got": "중구",
+    "value_ok": true
+   }
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 47.4,
+   "url": "/stations",
+   "note": "",
+   "el": {
+    "role": "button",
+    "name": "찾기"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 0.0,
+   "url": "/stations?q=test&gu=%EC%A4%91%EA%B5%AC",
+   "note": ""
+  }
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/stations/112"
+  ],
+  [
+   "GET",
+   "/stations"
+  ],
+  [
+   "GET",
+   "/stations?q=test&gu=%EC%A4%91%EA%B5%AC"
+  ]
+ ],
+ "wall_s": 2.38
+}

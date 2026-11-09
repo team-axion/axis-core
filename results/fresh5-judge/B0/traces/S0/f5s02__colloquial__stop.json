@@ -1,0 +1,136 @@
+{
+ "task": "f5s02",
+ "site": "saesol-gov",
+ "split": "fresh5",
+ "expected": "reachable",
+ "naming": "direct",
+ "variant": "colloquial",
+ "request": "주차 한 시간 얼마야?",
+ "system": "S0",
+ "mode": "stop",
+ "success": true,
+ "end": "gold_state_reached",
+ "actions": 2,
+ "turns": 2,
+ "highlights": 2,
+ "wrong_highlights": 0,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v3",
+ "confirmed_wrong_target": false,
+ "confirmed_right_target": false,
+ "confirm_targets": [],
+ "fill_misses": 0,
+ "first_ms": 1807.3,
+ "turn_ms": [
+  185.0
+ ],
+ "llm_calls": 1,
+ "llm_errors": 0,
+ "prompt_tokens": 1599,
+ "completion_tokens": 8,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": 1,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 1807.3,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "guide",
+     "pos": "0",
+     "n": "2",
+     "hl": "1",
+     "rect": "48,310,73,19",
+     "detour": null,
+     "kind": "click",
+     "stuck": null,
+     "direct": null,
+     "tip": "'주차장 안내' 링크를 누르세요",
+     "href": "http://127.0.0.1:62272/",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 1437.0,
+     "tokens_in": 1599,
+     "tokens_out": 8,
+     "cached": 0,
+     "errors": 0
+    }
+   },
+   "el": {
+    "role": "link",
+    "name": "주차장 안내"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/life/parking",
+   "note": "",
+   "el": {
+    "role": "button",
+    "name": "요금표 보기"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  }
+ ],
+ "candidates": [
+  [
+   "s_1455108596",
+   null
+  ],
+  [
+   null,
+   "a_f74e23e390"
+  ],
+  [
+   "s_207c893dd3",
+   null
+  ],
+  [
+   null,
+   "a_8242c19945"
+  ],
+  [
+   "s_3331893922",
+   null
+  ]
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/life/parking"
+  ]
+ ],
+ "wall_s": 2.59
+}

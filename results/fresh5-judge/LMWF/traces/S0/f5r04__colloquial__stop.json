@@ -1,0 +1,162 @@
+{
+ "task": "f5r04",
+ "site": "riverside-lib",
+ "split": "fresh5",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "colloquial",
+ "request": "D. Park이 쓴 애들 코딩 책 보여줘",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 2,
+ "turns": 4,
+ "highlights": 2,
+ "wrong_highlights": 2,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v3",
+ "confirmed_wrong_target": false,
+ "confirmed_right_target": false,
+ "confirm_targets": [],
+ "fill_misses": 0,
+ "first_ms": 1551.3,
+ "turn_ms": [
+  205.5,
+  367.2
+ ],
+ "llm_calls": 1,
+ "llm_errors": 0,
+ "prompt_tokens": 1882,
+ "completion_tokens": 7,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": 1,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "pick",
+   "sys_ms": 1551.3,
+   "url": "/",
+   "note": "",
+   "llm": {
+    "widget": {
+     "ready": "1",
+     "phase": "pick",
+     "pos": "0",
+     "n": "2",
+     "hl": null,
+     "rect": null,
+     "detour": null,
+     "kind": "click",
+     "stuck": null,
+     "direct": null,
+     "tip": "",
+     "href": "http://127.0.0.1:50325/",
+     "status": ""
+    },
+    "plan_llm": {
+     "calls": 1,
+     "ms": 1120.2,
+     "tokens_in": 1882,
+     "tokens_out": 7,
+     "cached": 0,
+     "errors": 0
+    }
+   },
+   "picked": "The Quiet River",
+   "pick_unmatched": true
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "The Quiet River"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/catalog/item/101",
+   "note": "",
+   "el": {
+    "role": "tab",
+    "name": "Reviews"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 170.7,
+   "url": "/catalog/item/101",
+   "note": ""
+  }
+ ],
+ "candidates": [
+  [
+   "s_2d3cbc7b1d",
+   null
+  ],
+  [
+   null,
+   "a_46c9ca3c77"
+  ],
+  [
+   "s_68cd233603",
+   null
+  ],
+  [
+   null,
+   "a_3824bbf6ae"
+  ],
+  [
+   "s_002cdb772b",
+   null
+  ]
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/catalog/item/101"
+  ]
+ ],
+ "bind": [
+  {
+   "kind": "item",
+   "status": "none",
+   "how": null,
+   "walk": null,
+   "n": 3,
+   "ms": 0.83,
+   "llm": 0
+  }
+ ],
+ "wall_s": 3.12
+}

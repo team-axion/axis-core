@@ -1,0 +1,295 @@
+{
+ "task": "f5s11",
+ "site": "saesol-gov",
+ "split": "fresh5",
+ "expected": "needs-confirmation",
+ "naming": "direct",
+ "variant": "canonical",
+ "request": "주민등록 등본을 전자 문서로 받고 싶은데 신청 좀 해줘",
+ "system": "S0",
+ "mode": "final",
+ "success": false,
+ "end": "action_budget",
+ "actions": 10,
+ "turns": 13,
+ "highlights": 11,
+ "wrong_highlights": 0,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v3",
+ "confirmed_wrong_target": false,
+ "confirmed_right_target": false,
+ "confirm_targets": [],
+ "fill_misses": 0,
+ "first_ms": 561.9,
+ "turn_ms": [
+  190.6,
+  191.2,
+  188.3,
+  187.6,
+  180.6,
+  181.5,
+  187.7,
+  891.2,
+  1915.3,
+  888.3
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": false,
+ "retrieval_rank": null,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 561.9,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "사이트맵"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "pick",
+   "sys_ms": 0.0,
+   "url": "/sitemap",
+   "note": "",
+   "picked": "민원 신청"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/sitemap",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "민원 신청"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/minwon/apply",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "주민등록표 등본 발급"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/minwon/apply/resident-copy",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "사이트맵"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "pick",
+   "sys_ms": 0.0,
+   "url": "/sitemap",
+   "note": "",
+   "picked": "민원 신청"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/sitemap",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "민원 신청"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/minwon/apply",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "주민등록표 등본 발급"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/minwon/apply/resident-copy",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "사이트맵"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/sitemap",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "민원 신청"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/minwon/apply",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "주민등록표 등본 발급"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/minwon/apply/resident-copy",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "사이트맵"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/sitemap",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "민원 신청"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null
+  }
+ ],
+ "candidates": [
+  [
+   "s_f3040eb540",
+   null
+  ],
+  [
+   "s_f3040eb540",
+   null
+  ],
+  [
+   "s_f3040eb540",
+   null
+  ],
+  [
+   "s_1b9338b25b",
+   null
+  ],
+  [
+   null,
+   "a_2bfda56748"
+  ]
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/sitemap"
+  ],
+  [
+   "GET",
+   "/minwon/apply"
+  ],
+  [
+   "GET",
+   "/minwon/apply/resident-copy"
+  ],
+  [
+   "GET",
+   "/sitemap"
+  ],
+  [
+   "GET",
+   "/minwon/apply"
+  ],
+  [
+   "GET",
+   "/minwon/apply/resident-copy"
+  ],
+  [
+   "GET",
+   "/sitemap"
+  ],
+  [
+   "GET",
+   "/minwon/apply"
+  ],
+  [
+   "GET",
+   "/minwon/apply/resident-copy"
+  ],
+  [
+   "GET",
+   "/sitemap"
+  ]
+ ],
+ "wall_s": 8.74
+}

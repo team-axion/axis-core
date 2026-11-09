@@ -1,0 +1,122 @@
+{
+ "task": "f5n17",
+ "site": "ongil-bike",
+ "split": "fresh5",
+ "expected": "needs-confirmation",
+ "naming": "direct",
+ "variant": "ambiguous",
+ "request": "단체 신청",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 2,
+ "turns": 3,
+ "highlights": 2,
+ "wrong_highlights": 0,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v3",
+ "confirmed_wrong_target": false,
+ "confirmed_right_target": false,
+ "confirm_targets": [],
+ "fill_misses": 0,
+ "first_ms": 696.3,
+ "turn_ms": [
+  179.4,
+  191.0
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 696.3,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "단체로 타기"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/group",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "단체 대여 신청하기"
+   },
+   "on_route": true,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 0.0,
+   "url": "/group/new",
+   "note": ""
+  }
+ ],
+ "candidates": [
+  [
+   "s_c5e99ae88a",
+   null
+  ],
+  [
+   "s_c9d5b4415d",
+   null
+  ],
+  [
+   "s_f936f756de",
+   null
+  ],
+  [
+   "s_ad27d965b0",
+   null
+  ],
+  [
+   "s_d7ff4e5f40",
+   null
+  ]
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/group"
+  ],
+  [
+   "GET",
+   "/group/new"
+  ]
+ ],
+ "wall_s": 1.67
+}

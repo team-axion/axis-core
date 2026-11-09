@@ -1,0 +1,144 @@
+{
+ "task": "f5n02",
+ "site": "ongil-bike",
+ "split": "fresh5",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "canonical",
+ "request": "기본 시간 넘겨서 늦게 반납하면 돈이 얼마씩 더 붙어?",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 3,
+ "turns": 4,
+ "highlights": 3,
+ "wrong_highlights": 3,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v3",
+ "confirmed_wrong_target": false,
+ "confirmed_right_target": false,
+ "confirm_targets": [],
+ "fill_misses": 0,
+ "first_ms": 687.0,
+ "turn_ms": [
+  177.2,
+  186.3,
+  204.1
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 687.0,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "단체로 타기"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/group",
+   "note": "",
+   "el": {
+    "role": "link",
+    "name": "단체 대여 신청하기"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "highlight",
+   "sys_ms": 0.0,
+   "url": "/group/new",
+   "note": "",
+   "el": {
+    "role": "combobox",
+    "name": "시작 시간"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "select",
+   "fill": {
+    "want": "13:00",
+    "match": "no_value",
+    "method": "typeahead",
+    "got": "13:00",
+    "value_ok": true
+   }
+  },
+  {
+   "turn": "done",
+   "sys_ms": 0.0,
+   "url": "/group/new",
+   "note": ""
+  }
+ ],
+ "candidates": [
+  [
+   null,
+   "a_fca60aaa2d"
+  ],
+  [
+   "s_c9d5b4415d",
+   null
+  ],
+  [
+   "s_695fd202ed",
+   null
+  ],
+  [
+   null,
+   "a_25c9ac638d"
+  ],
+  [
+   "s_561bfb7b60",
+   null
+  ]
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ],
+  [
+   "GET",
+   "/group"
+  ],
+  [
+   "GET",
+   "/group/new"
+  ]
+ ],
+ "wall_s": 1.99
+}

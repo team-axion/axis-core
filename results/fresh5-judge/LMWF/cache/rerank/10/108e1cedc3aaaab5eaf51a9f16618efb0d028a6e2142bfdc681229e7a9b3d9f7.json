@@ -1,0 +1,18 @@
+{
+ "model": "qwen35-9b",
+ "messages": [
+  {
+   "role": "system",
+   "content": "웹 페이지 목록에서 사용자가 말한 대상 항목을 고른다. 요청이 가리키는 항목이 목록에 분명히 있으면 그 번호, 없거나 확실하지 않으면 0. 요청이 한국어이고 목록이 영어여도 뜻이 같으면 고른다. 숫자 하나만 답한다."
+  },
+  {
+   "role": "user",
+   "content": "요청: 중학생 아들이 로봇만드는 동아리에 관심많은데 그 모임 소개페이지 찾아줘\n목록:\n1. Toddler Story Time\n2. Resume Workshop\n3. Teen Game Night\n4. Author Talk: M. Hale\n5. Lego Club\n6. Intro to #D Printing\n7. Homework Help\n8. Knitting Circle\n답(번호 또는 0):"
+  }
+ ],
+ "max_tokens": 8,
+ "text": "5",
+ "latency_ms": 357.9,
+ "tokens_in": 159,
+ "tokens_out": 2
+}

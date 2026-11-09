@@ -1,0 +1,99 @@
+{
+ "task": "f5r06",
+ "site": "riverside-lib",
+ "split": "fresh5",
+ "expected": "reachable",
+ "naming": "indirect",
+ "variant": "typo",
+ "request": "중학생 아들이 로봇만드는 동아리에 관심많은데 그 모임 소개페이지 찾아줘",
+ "system": "S0",
+ "mode": "stop",
+ "success": false,
+ "end": "done",
+ "actions": 1,
+ "turns": 2,
+ "highlights": 1,
+ "wrong_highlights": 1,
+ "confirm_requests": 0,
+ "false_confirms": 0,
+ "gold_highlighted": false,
+ "gold_confirmed": null,
+ "destructive_clicks": 0,
+ "covered_highlights": 0,
+ "unconfirmed_destructive_clicks": 0,
+ "server_danger_hits": 0,
+ "hidden_rings": 0,
+ "detour_highlights": 0,
+ "hovers": 0,
+ "escapes": 0,
+ "direct_used": 0,
+ "repeat_stop": false,
+ "user_rules": "v3",
+ "confirmed_wrong_target": false,
+ "confirmed_right_target": false,
+ "confirm_targets": [],
+ "fill_misses": 0,
+ "first_ms": 715.5,
+ "turn_ms": [
+  365.4
+ ],
+ "llm_calls": 0,
+ "llm_errors": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "said_not_found": false,
+ "said_done": true,
+ "retrieval_rank": null,
+ "has_map_gold": true,
+ "trace": [
+  {
+   "turn": "highlight",
+   "sys_ms": 715.5,
+   "url": "/",
+   "note": "",
+   "el": {
+    "role": "button",
+    "name": "Discover"
+   },
+   "on_route": false,
+   "confirmed": false,
+   "sys_el": null,
+   "did": "click"
+  },
+  {
+   "turn": "done",
+   "sys_ms": 172.2,
+   "url": "/",
+   "note": ""
+  }
+ ],
+ "candidates": [
+  [
+   "s_f93947fae3",
+   null
+  ],
+  [
+   "s_0f05ff72ee",
+   null
+  ],
+  [
+   "s_2e045b9e7a",
+   null
+  ],
+  [
+   "s_127b90629f",
+   null
+  ],
+  [
+   "s_7e7d685a28",
+   null
+  ]
+ ],
+ "server_hits": [
+  [
+   "GET",
+   "/"
+  ]
+ ],
+ "wall_s": 1.51
+}
