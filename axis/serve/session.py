@@ -54,6 +54,9 @@ class Guide:
     seen: float = field(default_factory=time.monotonic)
     lock: threading.Lock = field(default_factory=threading.Lock, repr=False)   # 이 세션만 잠금(다른 세션은 안 막음)
     sm: Any = field(default=None, repr=False, compare=False)   # 이 세션이 고정된 지도(SiteMap). 시작 때 ACTIVE
+    # (design-v2 2단계, bind="on"일 때만 채움) want = 요청 대상 구절(bind.want), bound = {"rev:idx": {text, how}} 묶인/고른 항목,
+    # target = {"rev:pos": 지문 글자} 통과한 확인 대상, walked = {"rev:pos": 다음 쪽 수}, detour = {goal, tried} 다른 목록 돌아가기
+    live: dict = field(default_factory=dict)
 
     def step(self) -> Optional[dict]:
         steps = self.plan["steps"] if self.plan else []
@@ -66,6 +69,17 @@ class Guide:
     def set_plan(self, plan: Optional[dict]) -> None:
         self.plan, self.rev, self.pos = plan, self.rev + 1, 0
         self.filled, self.picked, self.nonce = set(), {}, None
+        for k in ("bound", "target", "walked"):     # 경로 판에 묶인 것(키에 rev가 있지만 판이 바뀌면 지움)
+            self.live.pop(k, None)
+
+    def live_key(self, pos: Optional[int] = None) -> str:
+        return f"{self.rev}:{self.pos if pos is None else pos}"
+
+    def needs_target(self) -> bool:
+        """(design-v2 2단계) 지금 확인 단계가 대상 지문 대조를 거쳐야 하는데 아직 안 거침."""
+        st = self.step()
+        return bool(self.live.get("on") and st and st.get("target_check")
+                    and self.live_key() not in (self.live.get("target") or {}))
 
     def reset_loops(self) -> None:
         self.replans, self.replan_from, self.stuck, self.looped = 0, {}, {}, False
@@ -203,7 +217,7 @@ class Sessions:
 
     def confirm(self, g: Guide, nonce: str) -> bool:
         n = g.nonce
-        ok = bool(g.phase == "guide" and g.needs_confirm() and n and n[1:3] == (g.rev, g.pos)
+        ok = bool(g.phase == "guide" and g.needs_confirm() and not g.needs_target() and n and n[1:3] == (g.rev, g.pos)
                   and n[3] > self.clock() and hmac.compare_digest(n[0].encode(), (nonce or "").encode()))
         if ok:
             g.confirmed.add((g.rev, g.pos))
@@ -263,6 +277,12 @@ def view(sessions: Sessions, g: Guide) -> dict:
     out = {"session_id": g.sid, "phase": phase, "pos": g.pos, "rev": g.rev, "n": len(g.plan["steps"]) if g.plan else 0,
            "plan": public_plan(g.plan), "step": public_step(g.step(), phase == "guide"), "picked": g.picked,
            "entry_url": g.result.get("entry_url"), "nonce": None, "nonce_ttl_s": None}
+    if g.live.get("form_pos"):
+        out["form_pos"] = True
+    if g.live.get("on"):      # (design-v2 2단계) 위젯이 묶기/지문 대조를 하게. 요청 대상 구절과 이 단계에서 통과한 대상
+        out["live"] = {"want": (g.live.get("want") or {}).get("text") or "", "kind": (g.live.get("want") or {}).get("kind"),
+                       "target": (g.live.get("target") or {}).get(g.live_key()), "walk": bool(g.live.get("walk")),
+                       "detour": bool(g.live.get("detour"))}
     st = g.step()
     if phase == "guide" and st and st.get("kind") == "hover" and g.pos + 1 < len(g.plan["steps"]):
         # 호버 복합 단계: 펼쳐질 메뉴 안 다음 요소를 같이 그리려고 다음 단계도 준다. 확인이 필요한 단계면 locator는 안 줌(위 규칙 그대로)

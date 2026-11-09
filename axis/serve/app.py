@@ -304,7 +304,7 @@ def create_app(maps_root: Path = ROOT / "maps", db_path: Path = ROOT / "axis.db"
 
     if legacy_api:
         app.include_router(old)
-    app.include_router(guide.router(sites, events, sessions, run_plan, log_event))
+    app.include_router(guide.router(sites, events, sessions, run_plan, log_event, search))
     app.include_router(runtime.router(sites, events, sessions))
 
     def js(p: Path) -> FileResponse:

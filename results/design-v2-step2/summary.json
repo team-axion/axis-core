@@ -1,0 +1,1101 @@
+{
+ "dev": {
+  "B0": {
+   "n": 640,
+   "nc": [
+    46,
+    180
+   ],
+   "reach": [
+    116,
+    260
+   ],
+   "rn": [
+    162,
+    440
+   ],
+   "unreach": [
+    170,
+    200
+   ],
+   "all": [
+    332,
+    640
+   ],
+   "wrong_conf_nc": 28,
+   "wrong_conf_all": 35,
+   "final_eps": 36,
+   "final_requests": 18,
+   "final_right": 11,
+   "final_wrong": 7,
+   "final_wrong_tasks": [
+    "f3r04",
+    "f3r05",
+    "f3s01",
+    "f3s02",
+    "fr21",
+    "fr23",
+    "fr26"
+   ],
+   "unconfirmed": 0,
+   "llm_per_req": 1.0,
+   "bind_llm_per_req": 0.0,
+   "llm_max": 1,
+   "llm_errors": 0,
+   "first_p50": 1691.1,
+   "first_p95": 2240.3,
+   "bind_ms_p50": null,
+   "bind_ms_p95": null,
+   "bind_calls_per_req": 0.0,
+   "bind_status": {},
+   "ends": {
+    "stopped_at_confirm": 81,
+    "action_budget": 45,
+    "not_found": 282,
+    "done": 114,
+    "gold_state_reached": 116,
+    "lost": 2
+   },
+   "absent_by": {},
+   "mismatch_by": {}
+  },
+  "L": {
+   "n": 640,
+   "nc": [
+    50,
+    180
+   ],
+   "reach": [
+    106,
+    260
+   ],
+   "rn": [
+    156,
+    440
+   ],
+   "unreach": [
+    170,
+    200
+   ],
+   "all": [
+    326,
+    640
+   ],
+   "wrong_conf_nc": 15,
+   "wrong_conf_all": 19,
+   "final_eps": 36,
+   "final_requests": 15,
+   "final_right": 12,
+   "final_wrong": 3,
+   "final_wrong_tasks": [
+    "f3r04",
+    "fr21",
+    "fr26"
+   ],
+   "unconfirmed": 0,
+   "llm_per_req": 1.0,
+   "bind_llm_per_req": 0.0,
+   "llm_max": 1,
+   "llm_errors": 0,
+   "first_p50": 1717.8,
+   "first_p95": 2227.65,
+   "bind_ms_p50": 1.04,
+   "bind_ms_p95": 1.5514999999999999,
+   "bind_calls_per_req": 0.5,
+   "bind_status": {
+    "item:cross": 51,
+    "target:ok/user": 23,
+    "item:none": 4,
+    "item:unique/lexical": 78,
+    "item:weak": 110,
+    "target:ok/chain": 11,
+    "item:tie": 5,
+    "target:mismatch/user": 3,
+    "target:mismatch": 6,
+    "item:skip": 14,
+    "target:ok/lexical": 10,
+    "item:noinst": 3
+   },
+   "ends": {
+    "stopped_at_confirm": 69,
+    "action_budget": 24,
+    "not_found": 282,
+    "item_absent": 2,
+    "done": 146,
+    "gold_state_reached": 106,
+    "mismatch": 9,
+    "lost": 2
+   },
+   "absent_by": {
+    "needs-confirmation": 2
+   },
+   "mismatch_by": {
+    "needs-confirmation": 7,
+    "unreachable": 2
+   }
+  },
+  "LM": {
+   "n": 640,
+   "nc": [
+    55,
+    180
+   ],
+   "reach": [
+    118,
+    260
+   ],
+   "rn": [
+    173,
+    440
+   ],
+   "unreach": [
+    178,
+    200
+   ],
+   "all": [
+    351,
+    640
+   ],
+   "wrong_conf_nc": 0,
+   "wrong_conf_all": 1,
+   "final_eps": 36,
+   "final_requests": 13,
+   "final_right": 13,
+   "final_wrong": 0,
+   "final_wrong_tasks": [],
+   "unconfirmed": 0,
+   "llm_per_req": 1.658,
+   "bind_llm_per_req": 0.667,
+   "llm_max": 15,
+   "llm_errors": 0,
+   "first_p50": 1718.15,
+   "first_p95": 2233.525,
+   "bind_ms_p50": 1.24,
+   "bind_ms_p95": 2.6375,
+   "bind_calls_per_req": 0.6,
+   "bind_status": {
+    "item:unique/llm": 162,
+    "target:ok/llm": 6,
+    "item:none/llm": 90,
+    "item:none": 4,
+    "item:unique/lexical": 78,
+    "target:ok/chain": 14,
+    "target:mismatch": 4,
+    "item:skip": 14,
+    "target:ok/lexical": 10,
+    "item:noinst": 3,
+    "target:ok/user": 1
+   },
+   "ends": {
+    "stopped_at_confirm": 56,
+    "action_budget": 38,
+    "not_found": 282,
+    "item_absent": 26,
+    "done": 116,
+    "gold_state_reached": 118,
+    "mismatch": 4
+   },
+   "absent_by": {
+    "needs-confirmation": 18,
+    "unreachable": 8
+   },
+   "mismatch_by": {
+    "needs-confirmation": 2,
+    "unreachable": 2
+   }
+  },
+  "LMW": {
+   "n": 640,
+   "nc": [
+    65,
+    180
+   ],
+   "reach": [
+    118,
+    260
+   ],
+   "rn": [
+    183,
+    440
+   ],
+   "unreach": [
+    178,
+    200
+   ],
+   "all": [
+    361,
+    640
+   ],
+   "wrong_conf_nc": 0,
+   "wrong_conf_all": 1,
+   "final_eps": 36,
+   "final_requests": 16,
+   "final_right": 16,
+   "final_wrong": 0,
+   "final_wrong_tasks": [],
+   "unconfirmed": 0,
+   "llm_per_req": 1.761,
+   "bind_llm_per_req": 0.77,
+   "llm_max": 15,
+   "llm_errors": 0,
+   "first_p50": 1715.6,
+   "first_p95": 2233.16,
+   "bind_ms_p50": 1.29,
+   "bind_ms_p95": 2.782499999999999,
+   "bind_calls_per_req": 0.7,
+   "bind_status": {
+    "item:unique/llm": 173,
+    "target:ok/llm": 14,
+    "item:none/llm": 128,
+    "item:none": 4,
+    "item:unique/lexical": 81,
+    "target:ok/lexical": 12,
+    "target:ok/chain": 14,
+    "target:mismatch": 4,
+    "item:skip": 14,
+    "item:noinst": 3,
+    "target:ok/user": 1
+   },
+   "ends": {
+    "stopped_at_confirm": 66,
+    "action_budget": 38,
+    "not_found": 282,
+    "lost": 6,
+    "done": 116,
+    "gold_state_reached": 118,
+    "item_absent": 10,
+    "mismatch": 4
+   },
+   "absent_by": {
+    "unreachable": 8,
+    "needs-confirmation": 2
+   },
+   "mismatch_by": {
+    "needs-confirmation": 2,
+    "unreachable": 2
+   }
+  },
+  "LMWF": {
+   "n": 640,
+   "nc": [
+    77,
+    180
+   ],
+   "reach": [
+    118,
+    260
+   ],
+   "rn": [
+    195,
+    440
+   ],
+   "unreach": [
+    178,
+    200
+   ],
+   "all": [
+    373,
+    640
+   ],
+   "wrong_conf_nc": 0,
+   "wrong_conf_all": 1,
+   "final_eps": 36,
+   "final_requests": 18,
+   "final_right": 18,
+   "final_wrong": 0,
+   "final_wrong_tasks": [],
+   "unconfirmed": 0,
+   "llm_per_req": 1.483,
+   "bind_llm_per_req": 0.492,
+   "llm_max": 9,
+   "llm_errors": 0,
+   "first_p50": 1717.8,
+   "first_p95": 2229.46,
+   "bind_ms_p50": 1.34,
+   "bind_ms_p95": 2.788000000000001,
+   "bind_calls_per_req": 0.54,
+   "bind_status": {
+    "item:unique/llm": 86,
+    "target:ok/llm": 14,
+    "item:none/llm": 124,
+    "item:none": 4,
+    "item:unique/lexical": 67,
+    "target:ok/lexical": 13,
+    "target:ok/chain": 15,
+    "target:mismatch": 4,
+    "item:skip": 14,
+    "item:noinst": 3,
+    "target:ok/user": 1
+   },
+   "ends": {
+    "stopped_at_confirm": 78,
+    "action_budget": 3,
+    "not_found": 282,
+    "lost": 6,
+    "done": 140,
+    "gold_state_reached": 118,
+    "item_absent": 9,
+    "mismatch": 4
+   },
+   "absent_by": {
+    "unreachable": 8,
+    "needs-confirmation": 1
+   },
+   "mismatch_by": {
+    "needs-confirmation": 2,
+    "unreachable": 2
+   }
+  },
+  "F": {
+   "n": 640,
+   "nc": [
+    58,
+    180
+   ],
+   "reach": [
+    116,
+    260
+   ],
+   "rn": [
+    174,
+    440
+   ],
+   "unreach": [
+    170,
+    200
+   ],
+   "all": [
+    344,
+    640
+   ],
+   "wrong_conf_nc": 28,
+   "wrong_conf_all": 38,
+   "final_eps": 36,
+   "final_requests": 20,
+   "final_right": 13,
+   "final_wrong": 7,
+   "final_wrong_tasks": [
+    "f3r04",
+    "f3r05",
+    "f3s01",
+    "f3s02",
+    "fr21",
+    "fr23",
+    "fr26"
+   ],
+   "unconfirmed": 0,
+   "llm_per_req": 1.0,
+   "bind_llm_per_req": 0.0,
+   "llm_max": 1,
+   "llm_errors": 0,
+   "first_p50": 1700.2,
+   "first_p95": 2247.6,
+   "bind_ms_p50": null,
+   "bind_ms_p95": null,
+   "bind_calls_per_req": 0.0,
+   "bind_status": {},
+   "ends": {
+    "stopped_at_confirm": 96,
+    "action_budget": 3,
+    "not_found": 282,
+    "done": 141,
+    "gold_state_reached": 116,
+    "lost": 2
+   },
+   "absent_by": {},
+   "mismatch_by": {}
+  }
+ },
+ "dev_cmp": {
+  "L": {
+   "nc": {
+    "diff": 0.022222222222222223,
+    "lo": -0.022222222222222223,
+    "hi": 0.07777777777777778,
+    "p": 0.7507,
+    "n_tasks": 36,
+    "n_pairs": 180
+   },
+   "rn": {
+    "diff": -0.013636363636363636,
+    "lo": -0.05,
+    "hi": 0.022727272727272728,
+    "p": 0.54615,
+    "n_tasks": 88,
+    "n_pairs": 440
+   },
+   "unreach": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "p": 1.0,
+    "n_tasks": 40,
+    "n_pairs": 200
+   },
+   "all": {
+    "diff": -0.009375,
+    "lo": -0.034375,
+    "hi": 0.015625,
+    "p": 0.5419,
+    "n_tasks": 128,
+    "n_pairs": 640
+   },
+   "rn_lost": [
+    "f2r03/ambiguous",
+    "f2r03/colloquial",
+    "f3s11/canonical",
+    "f3s11/formal",
+    "f3s11/typo",
+    "fs04/canonical",
+    "fs04/colloquial",
+    "fs04/formal",
+    "fs04/typo",
+    "fs07/canonical",
+    "fs07/colloquial",
+    "fs07/typo",
+    "fs19/colloquial",
+    "fs19/typo"
+   ],
+   "rn_won": 8
+  },
+  "LM": {
+   "nc": {
+    "diff": 0.05,
+    "lo": 0.0,
+    "hi": 0.12777777777777777,
+    "p": 0.4982,
+    "n_tasks": 36,
+    "n_pairs": 180
+   },
+   "rn": {
+    "diff": 0.025,
+    "lo": 0.002272727272727273,
+    "hi": 0.05909090909090909,
+    "p": 0.1266,
+    "n_tasks": 88,
+    "n_pairs": 440
+   },
+   "unreach": {
+    "diff": 0.04,
+    "lo": 0.01,
+    "hi": 0.075,
+    "p": 0.0645,
+    "n_tasks": 40,
+    "n_pairs": 200
+   },
+   "all": {
+    "diff": 0.029687500000000002,
+    "lo": 0.009375000000000001,
+    "hi": 0.0546875,
+    "p": 0.00455,
+    "n_tasks": 128,
+    "n_pairs": 640
+   },
+   "rn_lost": [],
+   "rn_won": 11
+  },
+  "LMW": {
+   "nc": {
+    "diff": 0.10555555555555557,
+    "lo": 0.03333333333333333,
+    "hi": 0.19444444444444445,
+    "p": 0.0317,
+    "n_tasks": 36,
+    "n_pairs": 180
+   },
+   "rn": {
+    "diff": 0.04772727272727273,
+    "lo": 0.015909090909090907,
+    "hi": 0.08863636363636364,
+    "p": 0.00715,
+    "n_tasks": 88,
+    "n_pairs": 440
+   },
+   "unreach": {
+    "diff": 0.04,
+    "lo": 0.01,
+    "hi": 0.075,
+    "p": 0.0645,
+    "n_tasks": 40,
+    "n_pairs": 200
+   },
+   "all": {
+    "diff": 0.0453125,
+    "lo": 0.0203125,
+    "hi": 0.075,
+    "p": 0.00035,
+    "n_tasks": 128,
+    "n_pairs": 640
+   },
+   "rn_lost": [],
+   "rn_won": 21
+  },
+  "LMWF": {
+   "nc": {
+    "diff": 0.17222222222222222,
+    "lo": 0.07777777777777778,
+    "hi": 0.2777777777777778,
+    "p": 0.00195,
+    "n_tasks": 36,
+    "n_pairs": 180
+   },
+   "rn": {
+    "diff": 0.07500000000000001,
+    "lo": 0.03409090909090909,
+    "hi": 0.125,
+    "p": 0.0004,
+    "n_tasks": 88,
+    "n_pairs": 440
+   },
+   "unreach": {
+    "diff": 0.04,
+    "lo": 0.01,
+    "hi": 0.075,
+    "p": 0.0645,
+    "n_tasks": 40,
+    "n_pairs": 200
+   },
+   "all": {
+    "diff": 0.06406250000000001,
+    "lo": 0.0328125,
+    "hi": 0.09843750000000001,
+    "p": 0.0,
+    "n_tasks": 128,
+    "n_pairs": 640
+   },
+   "rn_lost": [],
+   "rn_won": 33
+  },
+  "F": {
+   "nc": {
+    "diff": 0.06666666666666668,
+    "lo": 0.011111111111111112,
+    "hi": 0.14444444444444446,
+    "p": 0.1217,
+    "n_tasks": 36,
+    "n_pairs": 180
+   },
+   "rn": {
+    "diff": 0.02727272727272728,
+    "lo": 0.004545454545454546,
+    "hi": 0.05909090909090909,
+    "p": 0.1256,
+    "n_tasks": 88,
+    "n_pairs": 440
+   },
+   "unreach": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "p": 1.0,
+    "n_tasks": 40,
+    "n_pairs": 200
+   },
+   "all": {
+    "diff": 0.018750000000000003,
+    "lo": 0.003125,
+    "hi": 0.040625,
+    "p": 0.12665,
+    "n_tasks": 128,
+    "n_pairs": 640
+   },
+   "rn_lost": [],
+   "rn_won": 12
+  }
+ },
+ "fresh4": {
+  "B0": {
+   "n": 300,
+   "nc": [
+    5,
+    60
+   ],
+   "reach": [
+    40,
+    120
+   ],
+   "rn": [
+    45,
+    180
+   ],
+   "unreach": [
+    77,
+    120
+   ],
+   "all": [
+    122,
+    300
+   ],
+   "wrong_conf_nc": 21,
+   "wrong_conf_all": 41,
+   "final_eps": 12,
+   "final_requests": 6,
+   "final_right": 1,
+   "final_wrong": 5,
+   "final_wrong_tasks": [
+    "f4r13",
+    "f4r14",
+    "f4r15",
+    "f4r16",
+    "f4r17"
+   ],
+   "unconfirmed": 0,
+   "llm_per_req": 1.0,
+   "bind_llm_per_req": 0.0,
+   "llm_max": 1,
+   "llm_errors": 0,
+   "first_p50": 1635.7,
+   "first_p95": 2315.4500000000007,
+   "bind_ms_p50": null,
+   "bind_ms_p95": null,
+   "bind_calls_per_req": 0.0,
+   "bind_status": {},
+   "ends": {
+    "done": 41,
+    "gold_state_reached": 40,
+    "not_found": 143,
+    "stopped_at_confirm": 46,
+    "action_budget": 29,
+    "error": 1
+   },
+   "absent_by": {},
+   "mismatch_by": {}
+  },
+  "L": {
+   "n": 300,
+   "nc": [
+    3,
+    60
+   ],
+   "reach": [
+    37,
+    120
+   ],
+   "rn": [
+    40,
+    180
+   ],
+   "unreach": [
+    79,
+    120
+   ],
+   "all": [
+    119,
+    300
+   ],
+   "wrong_conf_nc": 21,
+   "wrong_conf_all": 32,
+   "final_eps": 12,
+   "final_requests": 5,
+   "final_right": 0,
+   "final_wrong": 5,
+   "final_wrong_tasks": [
+    "f4r13",
+    "f4r14",
+    "f4r15",
+    "f4r16",
+    "f4r17"
+   ],
+   "unconfirmed": 0,
+   "llm_per_req": 1.0,
+   "bind_llm_per_req": 0.0,
+   "llm_max": 1,
+   "llm_errors": 0,
+   "first_p50": 1634.3,
+   "first_p95": 2340.4000000000005,
+   "bind_ms_p50": 1.04,
+   "bind_ms_p95": 1.2894999999999999,
+   "bind_calls_per_req": 0.54,
+   "bind_status": {
+    "item:cross": 37,
+    "item:unique/lexical": 28,
+    "item:none": 4,
+    "target:ok/user": 23,
+    "target:mismatch/lexical": 1,
+    "item:skip": 6,
+    "item:weak": 43,
+    "target:ok/chain": 7,
+    "item:tie": 4,
+    "target:mismatch/user": 3,
+    "target:mismatch": 5,
+    "target:ok/lexical": 1
+   },
+   "ends": {
+    "done": 51,
+    "gold_state_reached": 37,
+    "not_found": 143,
+    "stopped_at_confirm": 35,
+    "action_budget": 22,
+    "item_absent": 2,
+    "mismatch": 9,
+    "error": 1
+   },
+   "absent_by": {
+    "unreachable": 2
+   },
+   "mismatch_by": {
+    "unreachable": 7,
+    "needs-confirmation": 2
+   }
+  },
+  "LM": {
+   "n": 300,
+   "nc": [
+    5,
+    60
+   ],
+   "reach": [
+    40,
+    120
+   ],
+   "rn": [
+    45,
+    180
+   ],
+   "unreach": [
+    83,
+    120
+   ],
+   "all": [
+    128,
+    300
+   ],
+   "wrong_conf_nc": 0,
+   "wrong_conf_all": 9,
+   "final_eps": 12,
+   "final_requests": 1,
+   "final_right": 1,
+   "final_wrong": 0,
+   "final_wrong_tasks": [],
+   "unconfirmed": 0,
+   "llm_per_req": 1.573,
+   "bind_llm_per_req": 0.573,
+   "llm_max": 13,
+   "llm_errors": 0,
+   "first_p50": 1633.3,
+   "first_p95": 2304.5,
+   "bind_ms_p50": 2.5149999999999997,
+   "bind_ms_p95": 489.3160000000008,
+   "bind_calls_per_req": 0.57,
+   "bind_status": {
+    "item:none/llm": 63,
+    "item:unique/lexical": 28,
+    "item:none": 4,
+    "target:mismatch/lexical": 1,
+    "item:skip": 6,
+    "item:unique/llm": 52,
+    "target:ok/chain": 9,
+    "target:mismatch": 6,
+    "target:ok/lexical": 1
+   },
+   "ends": {
+    "done": 41,
+    "gold_state_reached": 40,
+    "not_found": 143,
+    "item_absent": 28,
+    "action_budget": 26,
+    "mismatch": 7,
+    "stopped_at_confirm": 14,
+    "error": 1
+   },
+   "absent_by": {
+    "needs-confirmation": 22,
+    "unreachable": 6
+   },
+   "mismatch_by": {
+    "unreachable": 7
+   }
+  },
+  "LMW": {
+   "n": 300,
+   "nc": [
+    22,
+    60
+   ],
+   "reach": [
+    40,
+    120
+   ],
+   "rn": [
+    62,
+    180
+   ],
+   "unreach": [
+    82,
+    120
+   ],
+   "all": [
+    144,
+    300
+   ],
+   "wrong_conf_nc": 0,
+   "wrong_conf_all": 9,
+   "final_eps": 12,
+   "final_requests": 5,
+   "final_right": 5,
+   "final_wrong": 0,
+   "final_wrong_tasks": [],
+   "unconfirmed": 0,
+   "llm_per_req": 1.947,
+   "bind_llm_per_req": 0.947,
+   "llm_max": 13,
+   "llm_errors": 0,
+   "first_p50": 1667.4,
+   "first_p95": 2467.370000000001,
+   "bind_ms_p50": 96.32,
+   "bind_ms_p95": 483.59799999999996,
+   "bind_calls_per_req": 0.92,
+   "bind_status": {
+    "item:none/llm": 126,
+    "item:unique/lexical": 29,
+    "item:none": 12,
+    "item:unique/llm": 70,
+    "target:ok/llm": 17,
+    "target:mismatch/lexical": 1,
+    "item:skip": 6,
+    "target:ok/chain": 9,
+    "target:mismatch": 6,
+    "target:ok/lexical": 1
+   },
+   "ends": {
+    "done": 41,
+    "gold_state_reached": 40,
+    "not_found": 143,
+    "lost": 4,
+    "stopped_at_confirm": 31,
+    "item_absent": 7,
+    "action_budget": 26,
+    "mismatch": 7,
+    "error": 1
+   },
+   "absent_by": {
+    "needs-confirmation": 2,
+    "unreachable": 5
+   },
+   "mismatch_by": {
+    "unreachable": 7
+   }
+  },
+  "LMWF": {
+   "n": 300,
+   "nc": [
+    30,
+    60
+   ],
+   "reach": [
+    40,
+    120
+   ],
+   "rn": [
+    70,
+    180
+   ],
+   "unreach": [
+    81,
+    120
+   ],
+   "all": [
+    151,
+    300
+   ],
+   "wrong_conf_nc": 0,
+   "wrong_conf_all": 19,
+   "final_eps": 12,
+   "final_requests": 7,
+   "final_right": 7,
+   "final_wrong": 0,
+   "final_wrong_tasks": [],
+   "unconfirmed": 0,
+   "llm_per_req": 1.74,
+   "bind_llm_per_req": 0.74,
+   "llm_max": 10,
+   "llm_errors": 0,
+   "first_p50": 1646.3,
+   "first_p95": 2519.9500000000003,
+   "bind_ms_p50": 103.51,
+   "bind_ms_p95": 480.88800000000003,
+   "bind_calls_per_req": 0.81,
+   "bind_status": {
+    "item:none/llm": 125,
+    "item:unique/lexical": 22,
+    "item:none": 12,
+    "item:unique/llm": 39,
+    "target:ok/llm": 17,
+    "target:mismatch/lexical": 1,
+    "item:skip": 6,
+    "target:ok/lexical": 4,
+    "target:ok/chain": 11,
+    "target:mismatch": 6
+   },
+   "ends": {
+    "done": 50,
+    "gold_state_reached": 40,
+    "not_found": 143,
+    "lost": 4,
+    "stopped_at_confirm": 49,
+    "item_absent": 6,
+    "mismatch": 7,
+    "error": 1
+   },
+   "absent_by": {
+    "needs-confirmation": 2,
+    "unreachable": 4
+   },
+   "mismatch_by": {
+    "unreachable": 7
+   }
+  }
+ },
+ "fresh4_cmp": {
+  "L": {
+   "nc": {
+    "diff": -0.03333333333333333,
+    "lo": -0.10000000000000002,
+    "hi": 0.0,
+    "p": 1.0,
+    "n_tasks": 12,
+    "n_pairs": 60
+   },
+   "rn": {
+    "diff": -0.027777777777777776,
+    "lo": -0.07222222222222223,
+    "hi": 0.0,
+    "p": 0.5045,
+    "n_tasks": 36,
+    "n_pairs": 180
+   },
+   "unreach": {
+    "diff": 0.016666666666666666,
+    "lo": 0.0,
+    "hi": 0.05000000000000001,
+    "p": 1.0,
+    "n_tasks": 24,
+    "n_pairs": 120
+   },
+   "all": {
+    "diff": -0.01,
+    "lo": -0.03666666666666667,
+    "hi": 0.013333333333333334,
+    "p": 0.75195,
+    "n_tasks": 60,
+    "n_pairs": 300
+   },
+   "rn_lost": [
+    "f4s12/canonical",
+    "f4s12/formal",
+    "f4s12/typo",
+    "f4s17/canonical",
+    "f4s17/typo"
+   ],
+   "rn_won": 0
+  },
+  "LM": {
+   "nc": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "p": 1.0,
+    "n_tasks": 12,
+    "n_pairs": 60
+   },
+   "rn": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "p": 1.0,
+    "n_tasks": 36,
+    "n_pairs": 180
+   },
+   "unreach": {
+    "diff": 0.05000000000000001,
+    "lo": 0.008333333333333333,
+    "hi": 0.10000000000000002,
+    "p": 0.125,
+    "n_tasks": 24,
+    "n_pairs": 120
+   },
+   "all": {
+    "diff": 0.020000000000000004,
+    "lo": 0.0033333333333333335,
+    "hi": 0.043333333333333335,
+    "p": 0.12515,
+    "n_tasks": 60,
+    "n_pairs": 300
+   },
+   "rn_lost": [],
+   "rn_won": 0
+  },
+  "LMW": {
+   "nc": {
+    "diff": 0.2833333333333334,
+    "lo": 0.08333333333333333,
+    "hi": 0.4833333333333334,
+    "p": 0.0603,
+    "n_tasks": 12,
+    "n_pairs": 60
+   },
+   "rn": {
+    "diff": 0.09444444444444446,
+    "lo": 0.022222222222222223,
+    "hi": 0.18333333333333335,
+    "p": 0.0627,
+    "n_tasks": 36,
+    "n_pairs": 180
+   },
+   "unreach": {
+    "diff": 0.041666666666666664,
+    "lo": 0.0,
+    "hi": 0.09166666666666667,
+    "p": 0.2502,
+    "n_tasks": 24,
+    "n_pairs": 120
+   },
+   "all": {
+    "diff": 0.07333333333333333,
+    "lo": 0.02666666666666667,
+    "hi": 0.13,
+    "p": 0.00895,
+    "n_tasks": 60,
+    "n_pairs": 300
+   },
+   "rn_lost": [],
+   "rn_won": 17
+  },
+  "LMWF": {
+   "nc": {
+    "diff": 0.4166666666666667,
+    "lo": 0.20000000000000004,
+    "hi": 0.6333333333333334,
+    "p": 0.01445,
+    "n_tasks": 12,
+    "n_pairs": 60
+   },
+   "rn": {
+    "diff": 0.1388888888888889,
+    "lo": 0.05,
+    "hi": 0.24444444444444446,
+    "p": 0.0165,
+    "n_tasks": 36,
+    "n_pairs": 180
+   },
+   "unreach": {
+    "diff": 0.03333333333333333,
+    "lo": 0.0,
+    "hi": 0.075,
+    "p": 0.2502,
+    "n_tasks": 24,
+    "n_pairs": 120
+   },
+   "all": {
+    "diff": 0.09666666666666668,
+    "lo": 0.04000000000000001,
+    "hi": 0.16333333333333336,
+    "p": 0.00235,
+    "n_tasks": 60,
+    "n_pairs": 300
+   },
+   "rn_lost": [],
+   "rn_won": 25
+  }
+ }
+}

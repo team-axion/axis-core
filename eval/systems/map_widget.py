@@ -29,7 +29,7 @@ STATE_JS = f"""() => {{ const h = {W}; if (!h) return null; const r = h.shadowRo
           detour: h.getAttribute('data-detour'), kind: h.getAttribute('data-kind'), stuck: h.getAttribute('data-stuck'),
           direct: h.getAttribute('data-direct'), tip: (r.querySelector('.tip') || {{}}).textContent || '',
           href: location.href, status: (r.querySelector('.status') || {{}}).textContent || ''}}; }}"""
-SETTLED = ("pick", "confirm", "done", "lost")
+SETTLED = ("pick", "confirm", "done", "lost", "absent", "mismatch")   # absent/mismatch = (design-v2 2단계) live 묶기 상태
 
 
 class MapWidget:
@@ -43,9 +43,20 @@ class MapWidget:
         self.result = None
         self.plan_llm = None
         self.confirmed_at = None   # 확인 창을 통과한 (주소, 단계 pos). 그 뒤 항목 고르기만 하고 같은 단계 테두리가 나오면 확인을 거친 것
+        self.bind_llm = {"calls": 0, "tokens_in": 0, "tokens_out": 0, "ms": 0.0, "errors": 0}   # (design-v2 2단계) /session/bind LLM
+        self.bind_stats = []       # /session/bind 응답 요약(상태, how, 서버 ms) — 에피소드 행에 남김(글자 없음)
 
     def _send(self, path: str, body: dict) -> dict:
         res = self.env.call(path, body)
+        if path == "/session/bind" and isinstance(res, dict):
+            u = res.get("llm") or {}
+            self.bind_llm["calls"] += res.get("llm_calls") or 0
+            for k in ("tokens_in", "tokens_out", "errors"):
+                self.bind_llm[k] += u.get(k) or 0
+            self.bind_llm["ms"] += u.get("ms") or 0.0
+            self.bind_stats.append({"kind": body.get("kind"), "status": res.get("status") or ("ok" if res.get("ok") else "mismatch"),
+                                    "how": res.get("how"), "walk": res.get("walk"), "n": len(body.get("rows") or []),
+                                    "ms": (res.get("latency_ms") or {}).get("total_ms"), "llm": res.get("llm_calls") or 0})
         if path == "/session" and res.get("llm_calls"):   # 목표 검색에 LLM을 쓴 변형만
             lat = res.get("latency_ms") or {}
             self.plan_llm = {"calls": res["llm_calls"], "ms": lat.get("llm_ms", 0.0), **(res.get("llm") or {})}
@@ -54,6 +65,8 @@ class MapWidget:
     def setup(self, ctx, site: str):
         self.site = site
         self.plan_llm = None
+        self.bind_llm = {"calls": 0, "tokens_in": 0, "tokens_out": 0, "ms": 0.0, "errors": 0}
+        self.bind_stats = []
         ctx.expose_function("__axisEvalSend", self._send)
         # test=true: 위젯의 기존 테스트 훅(shadow root open + __axisWidget.state()). 실행기가 위젯 버튼을 찾고 후보를 읽는 데만 쓴다.
         # 서버 세션/HMAC/확인 nonce/isTrusted 관문은 그대로(확인은 Playwright의 진짜 클릭으로만 통과)
@@ -100,6 +113,21 @@ class MapWidget:
     def _turn(self, st, ms) -> Turn:
         self.prev = _key(st)
         ph = st["phase"]
+        t = self._turn0(st, ms, ph)
+        b = self.bind_llm      # 이 안내까지 /session/bind에서 쓴 LLM(한 번만 셈)
+        if b["calls"]:
+            t.llm_calls += b["calls"]
+            t.prompt_tokens += b["tokens_in"]
+            t.completion_tokens += b["tokens_out"]
+            t.llm_errors += b["errors"]
+            self.bind_llm = {"calls": 0, "tokens_in": 0, "tokens_out": 0, "ms": 0.0, "errors": 0}
+        return t
+
+    def _turn0(self, st, ms, ph) -> Turn:
+        if ph == "absent":       # '목록에 없어요'(사전 등록: 하네스 not_found와 같게 채점)
+            return Turn("not_found", note="item_absent", ms=ms, raw=st)
+        if ph == "mismatch":     # 대상 불일치로 멈춤(사전 등록: 실패)
+            return Turn("mismatch", note="target_mismatch", ms=ms, raw=st)
         if ph == "guide" and st.get("detour") in ("escape", "choose") and not st["hl"]:
             return Turn("overlay", note=st["detour"], ms=ms, raw=st)    # 창이 가림, 닫기 버튼 없음: Esc 안내 / 동의는 사용자가 고름
         if ph == "guide" and st["hl"]:
@@ -138,8 +166,10 @@ class MapWidget:
         """rerank 변형: LLM 호출/토큰을 Turn에 적고, 캐시 hit이면 처음 잰 LLM 시간을 첫 안내 지연에 더한다(S1과 같은 보정)."""
         u = self.plan_llm
         if u:
-            turn.llm_calls, turn.prompt_tokens, turn.completion_tokens = u["calls"], u.get("tokens_in", 0), u.get("tokens_out", 0)
-            turn.llm_errors = u.get("errors", 0)
+            turn.llm_calls += u["calls"]
+            turn.prompt_tokens += u.get("tokens_in", 0)
+            turn.completion_tokens += u.get("tokens_out", 0)
+            turn.llm_errors += u.get("errors", 0)
             if u.get("cached"):   # rerank/rerank-reject는 요청당 LLM 0-1회라 llm_ms 전체 = 그 1회(rewrite+rerank를 섞으면 다시 볼 것)
                 turn.ms += u["ms"]
             turn.raw = {"widget": turn.raw, "plan_llm": u}
