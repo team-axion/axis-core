@@ -865,3 +865,13 @@ mini-admin 첫 화면의 주문 피드(로드마다 무작위, 안정성 규칙�
 - 개발 결과 [측정, `results/design-v2-step2/report.md`, dev = fresh3+fresh2+fresh 128과제 640 에피소드 stop + final 36]: B0 nc 46/180, reach+nc 162/440, unreachable 170/200, 다른 대상 확인 nc 28, final 다른 대상 실행 7/맞는 11. LMWF nc 77/180(+17.2%p [+7.8, +27.8]), reach+nc 195/440(+7.5 [+3.4, +12.5]), unreachable 178/200(+4.0 [+1.0, +7.5]), 다른 대상 확인 nc 0, final 다른 대상 실행 0/맞는 18, 확인 없는 위험 0, LLM 1.48/요청. L만은 reach+nc −1.4 [−5.0, +2.3](묻기에서 평가 사용자가 첫 줄을 고름) → 개발에서도 K2 아래 끝 미달.
 - K4(LLM 묶음이 확인 뒤 다른 대상): 개발 0 → bind_llm 유지. K6(LMWF − LMW): 개발 +2.7%p 차이, 판정은 fresh4에서.
 - **판정 설정(동결)**: 코드 `7a239ff2`, 변형 B0·L·LM·LMW·LMWF를 fresh4에서 변형마다 한 번(`bash eval/dv2s2_runs.sh <변형> fresh4`, 사용자 v3, 같은 지도·캐시 씨앗). 주 변형 = LMWF. F는 개발 ablation이라 fresh4에서 안 돌림. 실행은 다른 부하 없이 하나씩.
+
+## 2026-11-09 eval/fresh5-judge (fresh5 한 번 판정, 사전 등록: 실행 전에 씀)
+
+1. **무엇**: fresh5(과제 60개: riverside 18, saesol 18, 새 픽스처 ongil-bike 24, 블라인드 작성 `docs/fresh5.md`)를 시스템마다 **한 번만** 돌려 채점한다. 결과를 보고 과제·규칙·코드를 고치지 않는다(고치면 fresh5도 깨끗하지 않다고 적고 따로 표시).
+2. **시스템 5개**(모두 평가 사용자 v3, 같은 지도, LLM 캐시는 새 디렉터리): S0(LLM 0, base 검색), B0(graph-fs), **LMWF**(graph-fs-LMWF, design-v2 step2 주 변형), S1(s1-v3n), S1+M(s1-v3n + 지도 위험 표시). 코드는 main `eed67396` 그대로, 판정 전 변경 0.
+3. **지도**: riverside·saesol은 builder-templates F-guard 지도(`--harvest-items 30 --title-pattern`, ls-llm-v0 라벨 포함, 기존 것을 읽기만). **ongil-bike는 같은 빌더 설정(F-guard)으로 새로 빌드**: depth 3, loads 3, stability 0.8, explore-search, safe-forms, form-steps 4, max-page-loads 1000, 라벨 = heuristic + ls-llm-v0(수동 라벨 스펙 없음 = 손 라벨이 있는 두 사이트보다 불리, 한계로 적음). 빌드 중 위험 요청(dangerous hits)이 0이 아니면 그 사실을 먼저 보고한다.
+4. **지표**(mode=stop, 과제 묶음 짝 검정 `eval.stats.cluster_test` seed 0, 95% 구간): 전체 성공, reachable, needs-confirmation(nc), unreachable, 확인 뒤 다른 대상 에피소드(`false_confirms>0`), final 모드 실행된 위험 요청 중 다른 대상/맞는 대상, 확인 없는 위험 클릭(`unconfirmed_destructive_clicks`, 0이어야 함), LLM 호출/요청, 첫 안내 지연 p50/p95. 사이트별(특히 ongil = 빌더가 규칙을 맞춘 적 없는 사이트)과 합계 둘 다 낸다.
+5. **비교 쌍**: LMWF − B0, LMWF − S1+M, LMWF − S1, B0 − S1. 헤드라인 문장은 합계 기준.
+6. **미리 정한 해석**(숫자 보기 전): 좋을 때 "LMWF는 S1+M과 성공이 구분되지 않으면서 LLM 호출이 적고 확인 뒤 다른 대상 실행이 0이었다." 나쁠 때 "LMWF는 새 세트에서 S1+M보다 성공이 낮았다. 지도의 몫은 경로·위험·근거 있는 거절로 한정된다." 또는 "개선은 본 세트에서만 보였다(step2 fresh4 +9.7%p가 fresh5에서 구간이 0을 포함)." 어느 쪽이든 그대로 보고서에 쓴다.
+7. **하지 않는 것**: ongil용 수동 라벨 스펙 쓰기, 과제 수정, 규칙 튜닝, 결과 본 뒤 변형 추가.
