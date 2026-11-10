@@ -1,17 +1,11 @@
 {
- "base": "305a8adc",
+ "base": "ee952917",
  "files": {
-  "slides/script.md.tmpl": {
-   "id": {"p": 1},
-   "why": "narrative-v3 리뷰 2 문체 반영: 10장 대본에서 구간 위 끝을 '+0.3이었습니다'로 읽던 것을 단위를 붙여 '{{hs.cl.gfs.vs.S1.hi}}%p로 양수였습니다'로(숫자 뒤 조사가 값에 따라 틀리지 않게). 그 밖에는 조사(graph-v0는, fresh3는)와 문장 나누기만."
-  },
-  "slides/build.py": {
-   "id": {"LLM": -1, "fresh-fresh4": -1, "fresh4": 1, "fresh": 1},
-   "why": "narrative-v3 리뷰 2 문체 반영: 5장 observer.js 상자에서 4장, 9장과 겹치는 문장('경로, 단계, 확인은 지도에서 정하고 LLM을 부르지 않음')을 뺌(강조 상자의 반복 문구, 규칙 1). 'fresh-fresh4'를 범위 표시 'fresh~fresh4'로(한 식별자로 읽히지 않게)."
-  },
   "report/main.tex": {
-   "count": {"세옵": 1},
-   "why": "narrative-v3 리뷰 2 문체 반영: 괄호 숫자가 넷 몰린 문장을 둘로 나누며 '세 옵션의 차이는 각각 …'을 씀(숫자와 \\nm 키는 그대로)."
+   "id": {
+    "S0+G": -1
+   },
+   "why": "narrative-v4 리뷰 2 문체 반영: RQ1 첫 문단의 'S0+G $-$ S1이 …, S0+G $-$ S0+L+R이 …'를 'S0+G에서 S1을 뺀 차이는 …, S0+L+R을 뺀 차이는 …'로(빼기 기호를 주어로 쓰지 않음). 두 번째 비교의 주어 S0+G가 앞 절과 같아 생략됨. 숫자와 \\nm 키는 그대로."
   }
  }
 }

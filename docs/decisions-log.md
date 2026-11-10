@@ -887,4 +887,5 @@ mini-admin 첫 화면의 주문 피드(로드마다 무작위, 안정성 규칙�
 7. **슬라이드 재구성**: 옛 12장(그래프 고르기)과 15장(비용)을 합치고 14장 '확인 대상 묶기와 fresh4', 15장 'fresh5 판정: 성공, 비용, 지연'을 넣음. `tests/test_numbers.py` RESULT_SLIDES 이름과 ALLOW 한 줄("구간이 0을 품 / 0 밖 / 0에 가까", claims가 확인)만 고침. 시스템 이름이 하이픈에서 줄바꿈되지 않게 `T()`가 `<span class="nw">`로 감쌈(deck.css `.nw`).
 8. **narrative_changes.py 고침**: build.py의 f-string 표 행 키도 세게, 값이 바뀐 키와 출처 글만 바뀐 키를 나눔.
 9. **안 바꾼 것**: 결과 파일, 지도, 서버 기본 설정, 기존 numbers 값(msafe 4개 말고), 보고서 표 생성물(`make_tables.py` 다시 돌려 바이트 같음). LLM 호출 0(테스트는 `AXIS_LLM_URL`을 죽은 주소로). main에 안 합침.
-10. **남은 소유자 질문**: 헤드라인 표를 fresh5/v3로 옮길지, clarify/instance 과제의 줄 단위 채점을 만들지, S1+M 하네스 지도 지정 버그(fresh5 S1+M은 riverside·saesol 기본 지도) 고친 뒤 다시 돌릴지, 슬라이드 20 계획(넘기기 구성, 새 세트)을 이대로 둘지.
+10. **리뷰 2 반영**(다른 새 맥락 2명): 줄 단위 채점 빈틈을 5과제로(f5s09는 정답 주소가 `?f=gym-a`로 줄을 정함), 확인 과제 차이가 대상 없는 과제에서만 나온다는 문장(`f5.*.nc_ex_clar`), 넘기기 R1을 fresh5 기록에 건 계산(`f5.hyb.R1*`, 35%, unreachable 66 → 50%, 실행 아님), 초록·결론에 graph-fs fresh5 1건 병기, 1단계는 사용자 v2·fresh5 미적용, 슬라이드 4 가림을 고치고 `slides/export.py`에 상자 겹침 검사를 더함. `tools/polish_expect.json`은 마지막 문체 커밋 기준(ee952917)으로 바꿈(narrative-v3 판은 git 기록에).
+11. **남은 소유자 질문**: 헤드라인 표를 fresh5/v3로 옮길지, clarify/instance 과제의 줄 단위 채점을 만들지, S1+M 하네스 지도 지정 버그(fresh5 S1+M은 riverside·saesol 기본 지도) 고친 뒤 다시 돌릴지, 슬라이드 20 계획(넘기기 구성, 새 세트)을 이대로 둘지.
