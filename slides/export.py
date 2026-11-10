@@ -39,6 +39,17 @@ CHECK_JS = """
       if (el.scrollWidth > el.clientWidth + 2 && cs.overflowX !== 'visible' && el.clientWidth) out.push(`${n}: 가로 넘침 ${tag} "${txt}"`);
       if (el.scrollHeight > el.clientHeight + 2 && cs.overflowY !== 'visible' && el.clientHeight) out.push(`${n}: 세로 넘침 ${tag} "${txt}"`);
     }
+    // 상자(.well)가 그 밖의 글자를 덮는지(넘친 목록 글자가 다음 상자 밑으로 들어가는 경우, narrative-v4에서 더함)
+    const leaves = [...s.querySelectorAll('.slide-body p, .slide-body td, .slide-body th, .slide-body h3')].filter(e => e.textContent.trim());
+    for (const w of s.querySelectorAll('.slide-body .well')) {
+      const wr = w.getBoundingClientRect();
+      for (const el of leaves) {
+        if (w.contains(el) || el.contains(w)) continue;
+        const r = el.getBoundingClientRect();
+        const ox = Math.min(r.right, wr.right) - Math.max(r.left, wr.left), oy = Math.min(r.bottom, wr.bottom) - Math.max(r.top, wr.top);
+        if (ox > 4 && oy > 4) out.push(`${n}: 상자와 겹침 ${el.tagName.toLowerCase()} "${(el.textContent || '').trim().slice(0, 40)}"`);
+      }
+    }
     for (const img of s.querySelectorAll('img')) if (!img.complete || !img.naturalWidth) out.push(`${n}: 그림 못 읽음 ${img.getAttribute('src')}`);
   });
   if (slides.length !== 20) out.push(`슬라이드 ${slides.length}장 (20장이어야 함)`);

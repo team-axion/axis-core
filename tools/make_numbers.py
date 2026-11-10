@@ -1049,7 +1049,7 @@ def map_safety() -> None:
     put("msafe.runs", len(dirs), source=src)
     put("msafe.eps", len(rows), comma(len(rows)), src)
     put("msafe.distinct", len({(r["split"], r["task"], r["variant"], r["mode"]) for r in rows}),
-        source=src + " (서로 다른 (split, 과제, 변형, mode), 나머지는 지도/설정/사용자 규칙을 바꿔 다시 돌린 것)")
+        comma(len({(r["split"], r["task"], r["variant"], r["mode"]) for r in rows})), source=src + " (서로 다른 (split, 과제, 변형, mode), 나머지는 지도/설정/사용자 규칙을 바꿔 다시 돌린 것)")
     put("msafe.splits", ", ".join(sorted({r["split"] for r in rows})), source=src)
 
 
@@ -1164,8 +1164,10 @@ def fresh5() -> None:
                 t = json.loads(ln)
                 tasks[t["id"]] = t
     clar = {k for k, t in tasks.items() if t.get("clarify")}
-    rowless = clar | {k for k, t in tasks.items() if t.get("instance")}
-    tsrc = "eval/tasks/fresh5_*.jsonl (clarify 또는 instance 칸이 있는 과제, docs/fresh5.md §4)"
+    # instance 과제 중 정답 주소가 항목을 가리키면(f5s09 ?f=gym-a) 줄이 주소로 정해지므로 뺀다
+    import re as _re
+    rowless = clar | {k for k, t in tasks.items() if t.get("instance") and not _re.search(r"[?=]|\d", t["goal"].get("url") or "")}
+    tsrc = "eval/tasks/fresh5_*.jsonl (clarify 과제 + 정답 주소가 항목을 안 가리키는 instance 과제, docs/fresh5.md §4)"
     put("f5.rowless.tasks", len(rowless), source=tsrc + ": " + ", ".join(sorted(rowless)))
     put("f5.clarify.tasks", len(clar), source=tsrc + " (clarify만): " + ", ".join(sorted(clar)))
     put("f5.rowless.eps", sum(1 for r in data["S0"] if r["mode"] == "stop" and r["task"] in rowless), source=tsrc + " x results/fresh5-judge/S0 (mode=stop)")
@@ -1173,6 +1175,19 @@ def fresh5() -> None:
     for v, rows in data.items():
         put(f"f5.{v}.final.guess", sum(1 for r in rows if r["mode"] == "final" and r["task"] in clar and danger(r)),
             source=f"results/fresh5-judge/{v}/results.json (mode=final, 대상을 말하지 않은 과제에서 위험 요청이 실행된 에피소드 = 추측 실행)")
+    for v, rows in data.items():
+        x = [r for r in rows if r["mode"] == "stop" and r["expected"] == "needs-confirmation" and r["task"] not in clar]
+        frac(f"f5.{v}.nc_ex_clar", sum(bool(r["success"]) for r in x), len(x),
+             f"results/fresh5-judge/{v}/results.json (mode=stop, 대상을 말하지 않은 과제를 뺀 needs-confirmation)")
+    # 넘기기 R1(eval.ra_report.hybrid와 같은 규칙: graph-fs가 테두리 없이 '못 찾음'이면 같은 과제·변형의 S1 결과)을 fresh5 기록에 걸어 봄(실행 아님)
+    s1k = {(r["task"], r["variant"]): r for r in data["S1"] if r["mode"] == "stop"}
+    hy = []
+    for e in (r for r in data["B0"] if r["mode"] == "stop"):
+        d = e["end"] == "not_found" and not e["highlights"]
+        hy.append((e["expected"], bool(s1k[(e["task"], e["variant"])]["success"] if d else e["success"])))
+    hsrc = "results/fresh5-judge/{B0,S1}/results.json (R1: graph-fs end=not_found이고 테두리 0이면 S1 결과, 계산만)"
+    frac("f5.hyb.R1", sum(x for _, x in hy), len(hy), hsrc)
+    frac("f5.hyb.R1.unreach", sum(x for ex, x in hy if ex == "unreachable"), sum(ex == "unreachable" for ex, _ in hy), hsrc + " unreachable")
     s0 = [r for r in data["S0"] if r["mode"] == "stop"]
     put("f5.n_tasks", len({r["task"] for r in s0}), source="results/fresh5-judge/S0/results.json")
     put("f5.n_sites", len({r["site"] for r in s0}), source="results/fresh5-judge/S0/results.json")
@@ -1284,6 +1299,9 @@ def claims() -> None:
         "fresh5는 S0, S1 모두 fresh보다 성공률이 낮음(세트 사이 수준 비교 안 함)": v("f5.S0.succ.pct") < v("fresh.S0.succ.pct") and v("f5.S1.succ.pct") < v("fresh.S1.succ.pct"),
         "fresh5 graph-fs가 맞는 대상으로 센 요청 중 추측 실행이 있음, LMWF는 추측 실행 0": v("f5.B0.final.guess") > 0 and v("f5.LMWF.final.guess") == 0
         and v("f5.B0.final.guess") <= v("f5.B0.final.right"),
+        "fresh5 LMWF − graph-fs 확인 과제 차이는 대상을 말하지 않은 과제에서만(나머지는 같음)": v("f5.B0.nc_ex_clar.k") == v("f5.LMWF.nc_ex_clar.k")
+        and v("f5.B0.nc.k") > v("f5.LMWF.nc.k"),
+        "fresh5에 R1을 걸면 graph-fs와 거의 같고 unreachable이 깎임": abs(v("f5.hyb.R1.k") - v("f5.B0.succ.k")) <= 3 and v("f5.hyb.R1.unreach.k") < v("f5.B0.unreach.k"),
         "design-v2 1단계 C 이득 에피소드는 모두 작업자가 읽은 과제 안(fresh4)": v("dv1.f4.C.gain_outside_read") == 0 and v("dv1.f4.C.gain_eps") > 0
         and v("dv1.f4.cl.C.unreach.lo") > 0 and v("dv1.f4.cl.C.rn.diff") == 0,
     }
