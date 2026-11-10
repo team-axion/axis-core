@@ -25,7 +25,7 @@ final-v1(54aca5e6, mode=stop 340 에피소드, 확인 뒤 누르기 12 에피소
 
 평가 사용자 규칙: 위 표는 옛 규칙 v2(한글 선택 상자 옵션을 못 고름) 기록이다. 고친 규칙 v3로 같은 지도 사본과 LLM 캐시에서 다시 돌리면(`results/harness-select`, docs/harness-select.md) 성공이 바뀐 과제는 2개, 떨어진 에피소드 0개: S0 81 → 82, S0+L+R 124 → 129, S0+G 145 → 149(44%), S1 계열은 바뀐 성공 없음(캐시 없음 대기 9 에피소드는 원래 결과로 둠). v3에서는 지도 쪽도 정답 위험 버튼에 갔고(S0 1, S0+L+R 5, S0+G 4 에피소드, 모두 확인 먼저), graph-fs − S1은 −10.9%p [−22.4, +0.3], p = 0.084.
 
-확인 대상: S0와 graph-fs의 픽스처 실행 63개(fresh, fresh2, fresh3, fresh4)에서 확인 없는 위험 클릭 0. 그러나 graph-fs 확인 과제 180 에피소드 중 22개에서 확인 창이 같은 이름의 다른 항목 버튼에 떴고(docs/reachable-analysis.md §3.4), fresh4에서 확인 뒤 사용자가 누르게 하면 S0 3, graph-fs 5 / 12 에피소드가 다른 대상의 요청을 실행했다(docs/builder-templates.md §5.1).
+확인 대상: S0와 graph-fs의 픽스처 실행 108개(fresh, fresh2, fresh3, fresh4, fresh5)에서 확인 없는 위험 클릭 0. 그러나 graph-fs 확인 과제 180 에피소드 중 22개에서 확인 창이 같은 이름의 다른 항목 버튼에 떴고(docs/reachable-analysis.md §3.4), fresh4에서 확인 뒤 사용자가 누르게 하면 S0 3, graph-fs 5 / 12 에피소드가 다른 대상의 요청을 실행했다(docs/builder-templates.md §5.1).
 <!-- /numbers -->
 
 - **옛 TEST의 순위(S1 > S0+L+R > S0)는 유지되고 차이는 커졌다**(S1 − S0+L+R 11%p → 28%p, 과제 단위로도 유의). 옛 TEST는 지도 쪽에 맞춰져 있었다.

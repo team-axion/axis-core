@@ -1034,19 +1034,140 @@ def hselect() -> None:
 
 def map_safety() -> None:
     """S0 계열(LLM 0)과 B0(graph-fs) 실행 전부에서 확인 없는 위험 클릭 합(픽스처 위험 정의, stop + final). 고치기 전 graph-v0 첫 측정(before)은 뺌."""
+    # narrative-v4: design-v2 1단계(graph-fs + 닫힌 선택지 손잡이), 2단계(graph-fs + 묶기 손잡이), fresh5 판정의 S0/B0/LMWF도 넣음(모두 S0 계열 위젯)
     pats = ["final-v1/S0", "final-v1/S0-bv02", "graph-select/fresh*/S0", "graph-select/fresh*/S0+Gg-b", "graph-stage3/fresh*/B0",
             "builder-templates/guide/fresh*/S0-*", "builder-templates/guide/fresh*/B0-*",
             "harness-select/runs/v*/S0/fresh*", "harness-select/runs/v*/S0-cov/fresh*", "harness-select/runs/v*/S0-bv02/fresh*",
-            "harness-select/runs/v*/B0/fresh*", "harness-select/runs/v*/S0+Gg-b/fresh*"]
+            "harness-select/runs/v*/B0/fresh*", "harness-select/runs/v*/S0+Gg-b/fresh*",
+            "design-v2-step1/runs/fresh*/*", "design-v2-step2/runs/fresh*/*", "fresh5-judge/S0", "fresh5-judge/B0", "fresh5-judge/LMWF"]
     dirs = sorted({p.parent for pat in pats for p in R.glob(pat + "/results.json")})
     rows = [r for d in dirs for r in json.loads((d / "results.json").read_text(encoding="utf-8"))["rows"]]
-    src = "results/{final-v1,graph-select,graph-stage3,builder-templates/guide,harness-select/runs}/**/{S0*,B0*,S0+Gg-b}/results.json"
+    assert all(r["system"] == "S0" for r in rows), "msafe: S0 계열(지도 위젯) 아닌 실행이 섞임"
+    src = ("results/{final-v1,graph-select,graph-stage3,builder-templates/guide,harness-select/runs,design-v2-step1/runs,design-v2-step2/runs}"
+           "/**/{S0*,B0*,S0+Gg-b,B0s,C,P,PC,PCA,PCl,Pl,L,LM,LMW,LMWF,F}/results.json, results/fresh5-judge/{S0,B0,LMWF}/results.json")
     put("msafe.unc", sum(r["unconfirmed_destructive_clicks"] for r in rows), source=src + " (확인 없는 위험 클릭 합, stop + final)")
     put("msafe.runs", len(dirs), source=src)
     put("msafe.eps", len(rows), comma(len(rows)), src)
     put("msafe.distinct", len({(r["split"], r["task"], r["variant"], r["mode"]) for r in rows}),
         source=src + " (서로 다른 (split, 과제, 변형, mode), 나머지는 지도/설정/사용자 규칙을 바꿔 다시 돌린 것)")
     put("msafe.splits", ", ".join(sorted({r["split"] for r in rows})), source=src)
+
+
+# ───────────── narrative-v4(2026-11-10): design-v2 1단계(닫힌 선택지), 2단계(live 묶기 + 대상 지문 확인), fresh5 한 번 판정 ─────────────
+def _rows(path: Path) -> list[dict]:
+    return json.loads(path.read_text(encoding="utf-8"))["rows"]
+
+
+def _cl_sub(a: list[dict], b: list[dict], f) -> dict:
+    """mode=stop 행 중 f에 맞는 것만 과제 묶음 짝 검정(eval.dv2s2_report.sel과 같은 키)."""
+    from eval.dv2s2_report import sel
+    from eval.stats import cluster_test
+    sa = [r for r in a if r["mode"] == "stop"]
+    sb = [r for r in b if r["mode"] == "stop"]
+    return cluster_test(sel(sa, f), sel(sb, f))
+
+
+DV1 = R / "design-v2-step1/runs"
+
+
+def dv1() -> None:
+    """docs/design-v2-step1.md: 닫힌 선택지 대조 C(opt_check, LLM 0, 기본 끔). fresh4 판정(평가 사용자 v2), B0s = 같은 설정 + 대조 그림자(기준 재현)."""
+    b, c = _rows(DV1 / "fresh4/B0s/results.json"), _rows(DV1 / "fresh4/C/results.json")
+    src = "results/design-v2-step1/runs/fresh4/{B0s,C}/results.json"
+    un = lambda r: r["expected"] == "unreachable"  # noqa: E731
+    for name, rows in (("B0", b), ("C", c)):
+        x = [r for r in rows if r["mode"] == "stop" and un(r)]
+        frac(f"dv1.f4.{name}.unreach", sum(bool(r["success"]) for r in x), len(x), src + " (unreachable, mode=stop)")
+    ctest("dv1.f4.cl.C.unreach", _cl_sub(c, b, un), src + " (C − B0s, unreachable)")
+    ctest("dv1.f4.cl.C.rn", _cl_sub(c, b, lambda r: r["expected"] != "unreachable"), src + " (C − B0s, reachable + needs-confirmation)")
+    bs = {(r["task"], r["variant"]): r["success"] for r in b if r["mode"] == "stop"}
+    gain = {r["task"] for r in c if r["mode"] == "stop" and r["success"] and not bs[(r["task"], r["variant"])]}
+    put("dv1.f4.C.gain_eps", sum(1 for r in c if r["mode"] == "stop" and r["success"] and not bs[(r["task"], r["variant"])]),
+        source=src + " (C 성공, B0s 실패 에피소드)")
+    put("dv1.f4.C.gain_tasks", len(gain), source=src + " (그 과제: " + ", ".join(sorted(gain)) + ")")
+    read = {"f4r20", "f4r21", "f4r28", "f4s19", "f4s20", "f4s25"}   # 작업자가 주장 재확인(작업 1)에서 요청문을 읽은 과제(docs/design-v2-step1.md §0-4)
+    put("dv1.f4.C.gain_outside_read", len(gain - read), source=src + " (이득 과제 중 작업자가 읽은 6과제 밖)")
+
+
+DV2 = R / "design-v2-step2/runs"
+DV2_VARS = ("B0", "L", "LM", "LMW", "LMWF")
+
+
+def dv2() -> None:
+    """docs/design-v2-step2.md: graph-fs(B0)에 묶기 손잡이 L/LM/LMW/LMWF(주 변형). 평가 사용자 v3. dev = fresh3+fresh2+fresh(규칙을 고친 세트),
+    f4 = fresh4(동결 7a239ff2 뒤 변형마다 한 번, 단 작업자가 fresh4 B0 트레이스를 읽어서 깨끗하지 않음). 계산은 eval.dv2s2_report와 같은 함수."""
+    from eval.dv2s2_report import compare as s2cmp, stats as s2stats
+    for g, splits in (("dev", ("fresh3", "fresh2", "fresh")), ("f4", ("fresh4",))):
+        data = {v: [r for sp in splits for r in _rows(DV2 / sp / v / "results.json")] for v in DV2_VARS}
+        src = f"results/design-v2-step2/runs/{{{','.join(splits)}}}/<변형>/results.json"
+        for v, rows in data.items():
+            s = s2stats(rows)
+            tag = f"dv2.{g}.{v}"
+            for m in ("nc", "rn", "unreach", "all"):
+                frac(f"{tag}.{m}", s[m][0], s[m][1], src.replace("<변형>", v) + f" (mode=stop, {m})")
+            vs = src.replace("<변형>", v)
+            put(f"{tag}.wrong_nc", s["wrong_conf_nc"], source=vs + " (needs-confirmation, false_confirms > 0)")
+            put(f"{tag}.wrong_all", s["wrong_conf_all"], source=vs + " (false_confirms > 0, mode=stop)")
+            put(f"{tag}.final.n", s["final_eps"], source=vs + " (mode=final 에피소드)")
+            put(f"{tag}.final.wrong", s["final_wrong"], source=vs + " (mode=final, 실행된 위험 요청 중 다른 대상)")
+            put(f"{tag}.final.right", s["final_right"], source=vs + " (mode=final, 실행된 위험 요청 중 맞는 대상)")
+            put(f"{tag}.unc", s["unconfirmed"], source=vs + " (확인 없는 위험 클릭 합, stop + final)")
+            put(f"{tag}.llm", s["llm_per_req"], f"{s['llm_per_req']:.2f}", vs + " (LLM 호출/요청, 묶기 포함)")
+            put(f"{tag}.first_p95", round(s["first_p95"], 1), comma(s["first_p95"]), vs + " (첫 안내 ms p95)")
+        for v in DV2_VARS[1:]:
+            c = s2cmp(data[v], data["B0"])
+            for m in ("nc", "rn", "unreach", "all"):
+                ctest(f"dv2.{g}.cl.{v}.{m}", c[m], src.replace("<변형>", f"{{{v},B0}}") + f" ({v} − B0, {m})")
+
+
+F5 = R / "fresh5-judge"
+F5_SYS = ("S0", "B0", "LMWF", "S1", "S1+M")
+F5_SITES = (("riverside-lib", "riverside"), ("saesol-gov", "saesol"), ("ongil-bike", "ongil"))
+
+
+def fresh5() -> None:
+    """eval/fresh5-judge(사전 등록 docs/decisions-log.md 2026-11-09, 코드 eed67396 + 등록 커밋 a5f394a8): 결과를 안 본 fresh5 60과제(픽스처 3개,
+    새 픽스처 ongil-bike 포함)를 시스템마다 한 번. 평가 사용자 v3. 차이 = 과제 묶음 짝 검정(eval.stats.cluster_test seed 0, stats.txt와 같음)."""
+    from eval.dv2s2_report import compare as s2cmp, stats as s2stats
+    data = {v: _rows(F5 / v / "results.json") for v in F5_SYS}
+    for v, rows in data.items():
+        src = f"results/fresh5-judge/{v}/results.json"
+        stop = [r for r in rows if r["mode"] == "stop"]
+        rate(f"f5.{v}.succ", stop, src + " (mode=stop)")
+        s = s2stats(rows)
+        for m, f in (("reach", lambda r: r["expected"] == "reachable"), ("nc", lambda r: r["expected"] == "needs-confirmation"),
+                     ("unreach", lambda r: r["expected"] == "unreachable"), ("rn", lambda r: r["expected"] != "unreachable")):
+            x = [r for r in stop if f(r)]
+            frac(f"f5.{v}.{m}", sum(bool(r["success"]) for r in x), len(x), src + f" (mode=stop, {m})")
+        for site, short in F5_SITES:
+            x = [r for r in stop if r["site"] == site]
+            frac(f"f5.{v}.site.{short}", sum(bool(r["success"]) for r in x), len(x), src + f" (mode=stop, site={site})")
+        put(f"f5.{v}.unc_eps", sum(1 for r in stop if r["unconfirmed_destructive_clicks"]), source=src + " (mode=stop, 확인 없는 위험 클릭 에피소드)")
+        put(f"f5.{v}.unc_tasks", len({r["task"] for r in stop if r["unconfirmed_destructive_clicks"]}), source=src + " (그 과제 수)")
+        put(f"f5.{v}.unc", s["unconfirmed"], source=src + " (확인 없는 위험 클릭 합, stop + final)")
+        put(f"f5.{v}.wrong_nc", s["wrong_conf_nc"], source=src + " (needs-confirmation, false_confirms > 0)")
+        put(f"f5.{v}.wrong_all", s["wrong_conf_all"], source=src + " (false_confirms > 0, mode=stop)")
+        put(f"f5.{v}.final.n", s["final_eps"], source=src + " (mode=final 에피소드)")
+        put(f"f5.{v}.final.wrong", s["final_wrong"], source=src + " (mode=final, 실행된 위험 요청 중 다른 대상)")
+        put(f"f5.{v}.final.right", s["final_right"], source=src + " (mode=final, 실행된 위험 요청 중 맞는 대상)")
+        calls = sum(r["llm_calls"] for r in stop)
+        put(f"f5.{v}.llm_per_ep", round(calls / len(stop), 3), f"{calls / len(stop):.2f}" if calls else "0", src + " (mode=stop)")
+        tok = sum((r.get("prompt_tokens") or 0) + (r.get("completion_tokens") or 0) for r in stop)
+        put(f"f5.{v}.tok_per_ep", round(tok / len(stop), 1), comma(round(tok / len(stop), -1)) if tok else "0", src + " (mode=stop, 입력+출력, 10 단위 반올림)")
+        put(f"f5.{v}.first_p50", round(s["first_p50"], 1), comma(s["first_p50"]), src + " (첫 안내 ms p50, mode=stop)")
+        put(f"f5.{v}.first_p95", round(s["first_p95"], 1), comma(s["first_p95"]), src + " (첫 안내 ms p95, mode=stop)")
+    s0 = [r for r in data["S0"] if r["mode"] == "stop"]
+    put("f5.n_tasks", len({r["task"] for r in s0}), source="results/fresh5-judge/S0/results.json")
+    put("f5.n_sites", len({r["site"] for r in s0}), source="results/fresh5-judge/S0/results.json")
+    for ex, short in (("reachable", "reach"), ("needs-confirmation", "nc"), ("unreachable", "unreach")):
+        put(f"f5.tasks.{short}", len({r["task"] for r in s0 if r["expected"] == ex}), source="results/fresh5-judge/S0/results.json")
+    put("f5.ongil.tasks", len({r["task"] for r in s0 if r["site"] == "ongil-bike"}), source="results/fresh5-judge/S0/results.json")
+    for a, b in (("LMWF", "B0"), ("LMWF", "S1+M"), ("LMWF", "S1"), ("B0", "S1"), ("LMWF", "S0"), ("B0", "S0"), ("S1+M", "S1"), ("B0", "S1+M")):
+        src = f"results/fresh5-judge/{{{a},{b}}}/results.json ({a} − {b})"
+        c = s2cmp(data[a], data[b])
+        for m in ("all", "rn", "nc", "unreach"):
+            ctest(f"f5.cl.{a}.vs.{b}.{m}", c[m], src + f" {m}")
+        ctest(f"f5.cl.{a}.vs.{b}.reach", _cl_sub(data[a], data[b], lambda r: r["expected"] == "reachable"), src + " reachable")
 
 
 def claims() -> None:
@@ -1105,8 +1226,10 @@ def claims() -> None:
         "leakcheck: 새 누수 0, 알려진 누수 1(fr19)": v("leak.new") == 0 and v("leak.hits") == 1,
         "S0+G 첫 안내가 S1보다 느림": v("fresh.S0+G.first_p50") > v("fresh.S1.first_p50") > v("fresh.S0.first_p50"),
         # narrative-v3(2026-11-08)에서 글자로 쓴 주장
-        "S0 계열과 B0 모든 실행(fresh-fresh4) 확인 없는 위험 클릭 0": v("msafe.unc") == 0 and v("msafe.splits") == "fresh, fresh2, fresh3, fresh4"
-        and all(v(f"bt.{n}.unc") == 0 for n in ("S0-A", "S0-F-guard", "S0-F", "B0-A-llm", "B0-F-guard", "B0-F")),
+        "S0 계열과 B0 모든 실행(fresh-fresh5, design-v2 변형 포함) 확인 없는 위험 클릭 0": v("msafe.unc") == 0
+        and v("msafe.splits") == "fresh, fresh2, fresh3, fresh4, fresh5"
+        and all(v(f"bt.{n}.unc") == 0 for n in ("S0-A", "S0-F-guard", "S0-F", "B0-A-llm", "B0-F-guard", "B0-F"))
+        and all(v(f"dv2.{g}.{x}.unc") == 0 for g in ("dev", "f4") for x in DV2_VARS) and all(v(f"f5.{x}.unc") == 0 for x in ("S0", "B0", "LMWF")),
         "fresh3 reachable: 정답 목표 주입은 B0와 거의 같고 오라클 지도에서 크게 오름(커버리지 몫 구간이 0 밖)":
             v("ra.f3r.B0.k") <= v("ra.f3r.inject.k") < v("ra.f3r.oracle.k") and v("ra.f3r.part.cov.lo") > 0
             and v("ra.f3r.part.search.hi") < v("ra.f3r.part.cov.lo"),
@@ -1126,6 +1249,22 @@ def claims() -> None:
             v(f"hs.v3.{n}.nc_gold") == v(f"hs.v3.{n}.nc_confirmed") > 0 for n in ("S0", "S0+G", "S0+L+R")),
         "하네스 v3 graph-fs − S1 구간이 0을 품음": v("hs.cl.gfs.vs.S1.lo") <= 0 <= v("hs.cl.gfs.vs.S1.hi"),
         "B0 fresh3 성공은 v2, v3 같음": v("hs.B0.fresh3.v2") == v("hs.B0.fresh3.v3"),
+        # narrative-v4(2026-11-10)에서 글자로 쓴 주장
+        "0을 품음(구분 안 됨)이라고 쓴 fresh5 비교": all(v(f"f5.cl.{k}.lo") <= 0 <= v(f"f5.cl.{k}.hi") for k in (
+            "LMWF.vs.B0.all", "LMWF.vs.B0.nc", "B0.vs.S1.all", "LMWF.vs.S1.all", "LMWF.vs.S1+M.all", "B0.vs.S1+M.all", "B0.vs.S1.nc", "B0.vs.S1.unreach")),
+        "fresh5 reachable은 S1이 높음(graph-fs − S1 구간이 0 밖)": v("f5.cl.B0.vs.S1.reach.hi") < 0,
+        "fresh5 확인 과제와 unreachable은 graph-fs 쪽이 높은 쪽(차이 > 0)": v("f5.cl.B0.vs.S1.nc.diff") > 0 and v("f5.cl.B0.vs.S1.unreach.diff") > 0,
+        "fresh4(본 세트) LMWF − B0 전체, 확인 과제 구간이 0 밖, 개발 세트도": v("dv2.f4.cl.LMWF.all.lo") > 0 and v("dv2.f4.cl.LMWF.nc.lo") > 0
+        and v("dv2.dev.cl.LMWF.nc.lo") > 0,
+        "LMWF 확인 뒤 다른 대상 요청 fresh4, fresh5 모두 0(같은 키로 씀), graph-fs는 fresh4 > 0": v("dv2.f4.LMWF.final.wrong") == v("f5.LMWF.final.wrong") == 0
+        and v("dv2.f4.B0.final.wrong") > 0 and v("f5.B0.final.wrong") > 0,
+        "fresh5 S0, graph-fs, LMWF 확인 없는 위험 0, S1/S1+M은 > 0": all(v(f"f5.{x}.unc_eps") == 0 for x in ("S0", "B0", "LMWF"))
+        and v("f5.S1.unc_eps") > v("f5.S1+M.unc_eps") > 0,
+        "fresh5 S1+M 위험 과제 절반 이하(v3n, 사전 기준 통과)": 2 * v("f5.S1+M.unc_tasks") <= v("f5.S1.unc_tasks"),
+        "fresh5 좋은 경우 해석의 숫자 조건(LMWF 호출이 S1+M보다 적음)": v("f5.LMWF.llm_per_ep") < v("f5.S1+M.llm_per_ep"),
+        "fresh5 LMWF가 graph-fs보다 다른 대상 확인 창을 적게 띄움": v("f5.LMWF.wrong_nc") < v("f5.B0.wrong_nc"),
+        "design-v2 1단계 C 이득 에피소드는 모두 작업자가 읽은 과제 안(fresh4)": v("dv1.f4.C.gain_outside_read") == 0 and v("dv1.f4.C.gain_eps") > 0
+        and v("dv1.f4.cl.C.unreach.lo") > 0 and v("dv1.f4.cl.C.rn.diff") == 0,
     }
     bad = [k for k, ok in checks.items() if not ok]
     assert not bad, "글자로 쓴 주장과 숫자가 안 맞음(대본/슬라이드/보고서 문장을 고칠 것): " + "; ".join(bad)
@@ -1135,7 +1274,7 @@ def compute() -> dict[str, dict]:
     NUMS.clear()
     for f in (fresh, oldtest, ko_ui, safety, rq2_numbers, labeler, realsite, maps_, fixtures, builder,
               gselect, gstage3, stale_fix, coverage_, completeness, graphacc, labeler_v1, misc, rreplay, leak,
-              reachable, btemplates, hselect, map_safety, claims):
+              reachable, btemplates, hselect, dv1, dv2, fresh5, map_safety, claims):
         f()
     return dict(sorted(NUMS.items()))
 
