@@ -31,32 +31,32 @@ python slides/check.py        # (선택) 검사만, 파일은 안 씀
 
 - 결과 숫자는 손으로 적지 않는다: `build.py`는 `F("{{키}}")`/`V("키")`, 차트 행에는 키 이름, 대본은 `{{키}}`로 `results/numbers.json`(`tools/make_numbers.py`가 `results/`에서 계산, 키마다 출처)을 쓴다. `python -m tests.test_numbers`가 결과 슬라이드와 대본에 키가 아닌 숫자가 있거나, 차트 값 자리에 숫자를 손으로 적었거나, `deck/index.html`·`midterm.pptx`가 지금 numbers.json으로 빌드되지 않았으면 실패한다. 데모 슬라이드(19)는 `docs/demo.md` §2 대본. 슬라이드마다 아래 '출처' 줄은 사람이 읽는 위치 안내.
 - 그림은 `docs/figures/*.png`, `docs/demo-assets/*.png` 그대로(`deck/index.html`에서 상대 경로 `../../docs/...`).
-- 결과는 측정값 그대로 쓴다. 주 결과는 final-v1 fresh(키 `fresh.*`, stop 340 에피소드): 성공률은 지도 없는 LLM(S1)이 지도 쪽(S0, S0+L+R, S0+G)보다 높고, LLM 호출과 지연은 LLM을 부르지 않는 S0가 작다. 지도 쪽 위험 클릭 0은 정답 위험 버튼 도달(키 `fresh.*.nc_gold`, v3 `hs.v3.*.nc_gold`)과 확인 뒤 다른 대상(`ra.B0.nc_wrong_same`, `bt.*.final.other`)과 같이 적는다. 승패 말(이긴다/진다)과 장마다 붙이는 구호형 제목은 쓰지 않는다(문체 규칙: `docs/polish-v2.md`).
-- 대본이 가리키는 자리를 지킨다: 3장 그림은 오른쪽, 8장 확인 창 그림은 왼쪽, 13장 막대는 왼쪽, 16장 고친 것 상자는 오른쪽.
+- 결과는 측정값 그대로 쓴다. 주 결과는 final-v1 fresh(키 `fresh.*`, stop 340 에피소드): 성공률은 지도 없는 LLM(S1)이 지도 쪽(S0, S0+L+R, S0+G)보다 높고, LLM 호출과 지연은 LLM을 부르지 않는 S0가 작다. 결과를 보지 않은 fresh5 한 번 판정(키 `f5.*`)에서는 graph-fs, LMWF, S1의 전체 성공이 구분되지 않고 reachable은 S1이 높다. 확인 대상 묶기(키 `dv2.*`)의 fresh4 이득은 본 세트 값으로만 쓰고 fresh5에서 재현되지 않았다고 적는다. 지도 쪽 위험 클릭 0은 정답 위험 버튼 도달(키 `fresh.*.nc_gold`, v3 `hs.v3.*.nc_gold`)과 확인 뒤 다른 대상(`ra.B0.nc_wrong_same`, `bt.*.final.other`)과 같이 적는다. 승패 말(이긴다/진다)과 장마다 붙이는 구호형 제목은 쓰지 않는다(문체 규칙: `docs/polish-v2.md`).
+- 대본이 가리키는 자리를 지킨다: 3장 그림은 오른쪽, 8장 확인 창 그림은 왼쪽, 12장 막대는 왼쪽, 14장 닫힌 선택지 상자는 오른쪽 아래, 15장 비용 열은 오른쪽, 16장 고친 것 상자는 오른쪽.
 
 ## 슬라이드 순서
 
-2026-11-08 narrative-v3에서 다시 짰다(헤드라인 = final-v1 fresh, 하이브리드 서사, 조건부 주장, 지도 표현이 병목이라는 오라클 분석, fresh4의 빌더 고침, 평가 사용자 규칙 v2/v3, 확인 대상 안전 조건). 결정과 이유는 `docs/decisions-log.md` feat/narrative-v3, 바뀐 숫자와 문장은 `docs/narrative-v3.md`.
+2026-11-10 narrative-v4에서 다시 짰다(narrative-v3 구성에 design-v2 2단계 확인 대상 묶기와 fresh5 한 번 판정을 더함. 옛 12장 '목표 고르기에 그래프 쓰기'는 12장 아래 글 한 줄로, 옛 15장 '비용, 지연, 결정성'은 15장 fresh5 표의 비용과 지연 열로 합침). 결정과 이유는 `docs/decisions-log.md` feat/narrative-v4, 바뀐 숫자와 문장은 `docs/narrative-v4.md`와 `results/narrative-v4/`.
 
 | # | 제목 | 주 출처 |
 |---|---|---|
 | 1 | 표지 | - |
 | 2 | 풀려는 문제 | - |
 | 3 | 동작 방식 | demo-assets/w1 |
-| 4 | 실험 요약 | eval §18 (final-v1), reachable-analysis §0, builder-templates §0, harness-select §4 |
+| 4 | 실험 요약 | eval §18 (final-v1), reachable-analysis §0, design-v2-step2 §0, results/fresh5-judge |
 | 5 | 시스템 구성 | README, pipeline, demo §5 |
 | 6 | 지도 스키마 axis-graph/1 | figures/before_after.png |
 | 7 | 빌더와 지도 파이프라인 | map-completeness §0, builder-coverage §0, pipeline §5, eval §16.2 |
-| 8 | 위젯과 보안 | security, graph-select §1 |
-| 9 | RQ1 실험 설정 | eval §2-5, §17-18, harness-select §2, builder-templates §0 |
+| 8 | 위젯과 보안 | security, graph-select §1, design-v2-step2 §3 |
+| 9 | RQ1 실험 설정 | eval §2-5, §17-18, harness-select §2, builder-templates §0, fresh5 |
 | 10 | RQ1 결과: 성공률 | eval §18 (final-v1), harness-select §5-6 |
 | 11 | 기대 결과별 성공률 | review-3 §3.4, harness-select §6 |
-| 12 | 목표 고르기에 그래프 쓰기 | graph-select §0, §2, graph-stage3 §2 |
-| 13 | 지도 안내가 놓친 과제 | reachable-analysis §0, §3.3, §4 |
-| 14 | 빌더 템플릿 고침과 fresh4 | builder-templates §0, §3-5 |
-| 15 | 비용, 지연, 결정성 | eval §18, §12 |
-| 16 | 위험 버튼과 확인 대상 | eval §18, reachable-analysis §3.4, builder-templates §5.1, harness-select §4 |
+| 12 | 지도 안내가 놓친 과제 | reachable-analysis §0, §3.3, §4, graph-stage3 §2 |
+| 13 | 빌더 템플릿 고침과 fresh4 | builder-templates §0, §3-5 |
+| 14 | 확인 대상 묶기와 fresh4 | design-v2-step2 §0, §4, design-v2-step1 §0 |
+| 15 | fresh5 판정: 성공, 비용, 지연 | results/fresh5-judge, decisions-log eval/fresh5-judge, fresh5 |
+| 16 | 위험 버튼과 확인 대상 | eval §18, reachable-analysis §3.4, builder-templates §5.1, design-v2-step2 §4, results/fresh5-judge |
 | 17 | RQ2 결과: 지도 품질과 라벨 | eval §13, graph-accuracy §0, labeler §3, labeler-v1 §0 |
-| 18 | 타당성 위협 | reachable-analysis §4, builder-templates §8, harness-select §1, review-3 §3 |
+| 18 | 타당성 위협 | reachable-analysis §4, design-v2-step2 §1, fresh5 §4, harness-select §1 |
 | 19 | 라이브 데모 (3분) | demo §2 |
-| 20 | 12/12까지 남은 일 | reachable-analysis §6.1, §7 |
+| 20 | 12/12까지 남은 일 | reachable-analysis §6.1, §7, design-v2-step2 §5 |

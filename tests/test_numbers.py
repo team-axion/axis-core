@@ -36,8 +36,8 @@ def _tool(name: str):
 MK = _tool("make_numbers")
 RN = _tool("render_numbers")
 
-RESULT_SLIDES = ("s04_summary", "s07_builder", "s08_widget", "s09_design", "s10_rq1", "s11_expected", "s12_graph",
-                 "s13_reach", "s14_btemplates", "s15_cost", "s16_risk", "s17_rq2", "s18_limits", "s19_demo", "s20_roadmap")
+RESULT_SLIDES = ("s04_summary", "s07_builder", "s08_widget", "s09_design", "s10_rq1", "s11_expected", "s12_reach",
+                 "s13_btemplates", "s14_bind", "s15_fresh5", "s16_risk", "s17_rq2", "s18_limits", "s19_demo", "s20_roadmap")
 TOKEN = re.compile(r"(?<![A-Za-z0-9_.\\])\d+(?:[.,]\d+)*(?![A-Za-z0-9_])")
 UNIT = re.compile(r"(\d)(ms|s)\b")   # 1136ms처럼 단위가 붙은 숫자도 잡게 띄운다
 # 결과가 아닌 숫자(지우고 나서 검사). 결과 모양 숫자를 가리지 않게 설계 문구 그대로 적는다. (패턴, 이유)
