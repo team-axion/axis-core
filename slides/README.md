@@ -31,7 +31,7 @@ python slides/check.py        # (선택) 검사만, 파일은 안 씀
 
 - 결과 숫자는 손으로 적지 않는다: `build.py`는 `F("{{키}}")`/`V("키")`, 차트 행에는 키 이름, 대본은 `{{키}}`로 `results/numbers.json`(`tools/make_numbers.py`가 `results/`에서 계산, 키마다 출처)을 쓴다. `python -m tests.test_numbers`가 결과 슬라이드와 대본에 키가 아닌 숫자가 있거나, 차트 값 자리에 숫자를 손으로 적었거나, `deck/index.html`·`midterm.pptx`가 지금 numbers.json으로 빌드되지 않았으면 실패한다. 데모 슬라이드(19)는 `docs/demo.md` §2 대본. 슬라이드마다 아래 '출처' 줄은 사람이 읽는 위치 안내.
 - 그림은 `docs/figures/*.png`, `docs/demo-assets/*.png` 그대로(`deck/index.html`에서 상대 경로 `../../docs/...`).
-- 결과는 측정값 그대로 쓴다. 주 결과는 final-v1 fresh(키 `fresh.*`, stop 340 에피소드): 성공률은 지도 없는 LLM(S1)이 지도 쪽(S0, S0+L+R, S0+G)보다 높고, LLM 호출과 지연은 LLM을 부르지 않는 S0가 작다. 결과를 보지 않은 fresh5 한 번 판정(키 `f5.*`)에서는 graph-fs, LMWF, S1의 전체 성공이 구분되지 않고 reachable은 S1이 높다. 확인 대상 묶기(키 `dv2.*`)의 fresh4 이득은 본 세트 값으로만 쓰고 fresh5에서 재현되지 않았다고 적는다. 지도 쪽 위험 클릭 0은 정답 위험 버튼 도달(키 `fresh.*.nc_gold`, v3 `hs.v3.*.nc_gold`)과 확인 뒤 다른 대상(`ra.B0.nc_wrong_same`, `bt.*.final.other`)과 같이 적는다. 승패 말(이긴다/진다)과 장마다 붙이는 구호형 제목은 쓰지 않는다(문체 규칙: `docs/polish-v2.md`).
+- 결과는 측정값 그대로 쓴다. 주 결과는 final-v1 fresh(키 `fresh.*`, stop 340 에피소드): 성공률은 지도 없는 LLM(S1)이 지도 쪽(S0, S0+L+R, S0+G)보다 높고, LLM 호출과 지연은 LLM을 부르지 않는 S0가 작다. 결과를 보지 않은 fresh5 한 번 판정(키 `f5.*`)에서는 graph-fs, LMWF, S1의 전체 성공이 구분되지 않고 reachable은 S1 쪽이 높다(구간 위 끝이 0에 가까움). 지도 쪽의 분명한 차이는 확인 없는 위험 클릭이다. 확인 대상 묶기(키 `dv2.*`)의 fresh4 이득은 본 세트 값으로만 쓰고 fresh5에서 재현되지 않았다고 적는다. 지도 쪽 위험 클릭 0은 정답 위험 버튼 도달(키 `fresh.*.nc_gold`, v3 `hs.v3.*.nc_gold`)과 확인 뒤 다른 대상(`ra.B0.nc_wrong_same`, `bt.*.final.other`)과 같이 적는다. 승패 말(이긴다/진다)과 장마다 붙이는 구호형 제목은 쓰지 않는다(문체 규칙: `docs/polish-v2.md`).
 - 대본이 가리키는 자리를 지킨다: 3장 그림은 오른쪽, 8장 확인 창 그림은 왼쪽, 12장 막대는 왼쪽, 14장 닫힌 선택지 상자는 오른쪽 아래, 15장 비용 열은 오른쪽, 16장 고친 것 상자는 오른쪽.
 
 ## 슬라이드 순서

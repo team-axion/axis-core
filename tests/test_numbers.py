@@ -64,7 +64,7 @@ ALLOW = [
     (r"Jaccard[^\n]{0,4}1\.0|재빌드 ID 일치", "결정성 1.0은 '같다'의 뜻"),
     (r"LLM 1회", "S0+G의 정의(요청당 LLM 1회, make_numbers.claims가 fresh.S0+G.llm_per_ep = 1.00을 확인)"),
     (r"대조 예시 2개|이웃 [0-2]칸", "graph-select/graph-stage3 설계(graph-fs 프롬프트 예시 수, 이웃 칸 손잡이 값, docs/graph-stage3.md §1.2)"),
-    (r"구간이 0을 품|구간이 0 밖", "구간이 0을 포함하는지(통계 서술). 해당 문장은 make_numbers.claims가 lo <= 0 <= hi 또는 lo > 0 / hi < 0으로 확인"),
+    (r"구간[이은] 0을 품|구간이 0 밖|구간에 0이 들어|0에 가까", "구간이 0을 포함하는지, 끝이 0에 가까운지(통계 서술). 해당 문장은 make_numbers.claims가 확인"),
 ]
 # build.py 문자열 전체가 이것이면 통과: s07 재빌드 ID 일치 1.0(=완전히 같음), s04·s20 쪽 번호, 차트 숫자 서식, s11 과제 45개·요청 5가지
 ALLOW_BUILD_EXACT = {"1.0", "4", "20", "0.00", '0"%"', "45", "5"}

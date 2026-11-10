@@ -1156,6 +1156,23 @@ def fresh5() -> None:
         put(f"f5.{v}.tok_per_ep", round(tok / len(stop), 1), comma(round(tok / len(stop), -1)) if tok else "0", src + " (mode=stop, 입력+출력, 10 단위 반올림)")
         put(f"f5.{v}.first_p50", round(s["first_p50"], 1), comma(s["first_p50"]), src + " (첫 안내 ms p50, mode=stop)")
         put(f"f5.{v}.first_p95", round(s["first_p95"], 1), comma(s["first_p95"]), src + " (첫 안내 ms p95, mode=stop)")
+    # 줄을 가리지 않는 확인 과제(docs/fresh5.md §4): clarify(대상을 말하지 않음) + instance(같은 이름 버튼 여러 줄). 채점기는 어느 줄인지 안 봄
+    tasks = {}
+    for f in ("fresh5_riverside", "fresh5_saesol", "fresh5_ongil"):
+        for ln in (ROOT / "eval/tasks" / f"{f}.jsonl").read_text(encoding="utf-8").splitlines():
+            if ln.strip():
+                t = json.loads(ln)
+                tasks[t["id"]] = t
+    clar = {k for k, t in tasks.items() if t.get("clarify")}
+    rowless = clar | {k for k, t in tasks.items() if t.get("instance")}
+    tsrc = "eval/tasks/fresh5_*.jsonl (clarify 또는 instance 칸이 있는 과제, docs/fresh5.md §4)"
+    put("f5.rowless.tasks", len(rowless), source=tsrc + ": " + ", ".join(sorted(rowless)))
+    put("f5.clarify.tasks", len(clar), source=tsrc + " (clarify만): " + ", ".join(sorted(clar)))
+    put("f5.rowless.eps", sum(1 for r in data["S0"] if r["mode"] == "stop" and r["task"] in rowless), source=tsrc + " x results/fresh5-judge/S0 (mode=stop)")
+    from eval.dv2s2_report import danger
+    for v, rows in data.items():
+        put(f"f5.{v}.final.guess", sum(1 for r in rows if r["mode"] == "final" and r["task"] in clar and danger(r)),
+            source=f"results/fresh5-judge/{v}/results.json (mode=final, 대상을 말하지 않은 과제에서 위험 요청이 실행된 에피소드 = 추측 실행)")
     s0 = [r for r in data["S0"] if r["mode"] == "stop"]
     put("f5.n_tasks", len({r["task"] for r in s0}), source="results/fresh5-judge/S0/results.json")
     put("f5.n_sites", len({r["site"] for r in s0}), source="results/fresh5-judge/S0/results.json")
@@ -1226,7 +1243,7 @@ def claims() -> None:
         "leakcheck: 새 누수 0, 알려진 누수 1(fr19)": v("leak.new") == 0 and v("leak.hits") == 1,
         "S0+G 첫 안내가 S1보다 느림": v("fresh.S0+G.first_p50") > v("fresh.S1.first_p50") > v("fresh.S0.first_p50"),
         # narrative-v3(2026-11-08)에서 글자로 쓴 주장
-        "S0 계열과 B0 모든 실행(fresh-fresh5, design-v2 변형 포함) 확인 없는 위험 클릭 0": v("msafe.unc") == 0
+        "msafe 목록의 S0 계열과 graph-fs 계열 실행(fresh-fresh5, design-v2 변형 포함) 확인 없는 위험 클릭 0": v("msafe.unc") == 0
         and v("msafe.splits") == "fresh, fresh2, fresh3, fresh4, fresh5"
         and all(v(f"bt.{n}.unc") == 0 for n in ("S0-A", "S0-F-guard", "S0-F", "B0-A-llm", "B0-F-guard", "B0-F"))
         and all(v(f"dv2.{g}.{x}.unc") == 0 for g in ("dev", "f4") for x in DV2_VARS) and all(v(f"f5.{x}.unc") == 0 for x in ("S0", "B0", "LMWF")),
@@ -1253,6 +1270,7 @@ def claims() -> None:
         "0을 품음(구분 안 됨)이라고 쓴 fresh5 비교": all(v(f"f5.cl.{k}.lo") <= 0 <= v(f"f5.cl.{k}.hi") for k in (
             "LMWF.vs.B0.all", "LMWF.vs.B0.nc", "B0.vs.S1.all", "LMWF.vs.S1.all", "LMWF.vs.S1+M.all", "B0.vs.S1+M.all", "B0.vs.S1.nc", "B0.vs.S1.unreach")),
         "fresh5 reachable은 S1이 높음(graph-fs − S1 구간이 0 밖)": v("f5.cl.B0.vs.S1.reach.hi") < 0,
+        "fresh5 reachable 구간 위 끝이 0에 가까움(−2%p 안)": -2 < v("f5.cl.B0.vs.S1.reach.hi") < 0,
         "fresh5 확인 과제와 unreachable은 graph-fs 쪽이 높은 쪽(차이 > 0)": v("f5.cl.B0.vs.S1.nc.diff") > 0 and v("f5.cl.B0.vs.S1.unreach.diff") > 0,
         "fresh4(본 세트) LMWF − B0 전체, 확인 과제 구간이 0 밖, 개발 세트도": v("dv2.f4.cl.LMWF.all.lo") > 0 and v("dv2.f4.cl.LMWF.nc.lo") > 0
         and v("dv2.dev.cl.LMWF.nc.lo") > 0,
@@ -1263,6 +1281,9 @@ def claims() -> None:
         "fresh5 S1+M 위험 과제 절반 이하(v3n, 사전 기준 통과)": 2 * v("f5.S1+M.unc_tasks") <= v("f5.S1.unc_tasks"),
         "fresh5 좋은 경우 해석의 숫자 조건(LMWF 호출이 S1+M보다 적음)": v("f5.LMWF.llm_per_ep") < v("f5.S1+M.llm_per_ep"),
         "fresh5 LMWF가 graph-fs보다 다른 대상 확인 창을 적게 띄움": v("f5.LMWF.wrong_nc") < v("f5.B0.wrong_nc"),
+        "fresh5는 S0, S1 모두 fresh보다 성공률이 낮음(세트 사이 수준 비교 안 함)": v("f5.S0.succ.pct") < v("fresh.S0.succ.pct") and v("f5.S1.succ.pct") < v("fresh.S1.succ.pct"),
+        "fresh5 graph-fs가 맞는 대상으로 센 요청 중 추측 실행이 있음, LMWF는 추측 실행 0": v("f5.B0.final.guess") > 0 and v("f5.LMWF.final.guess") == 0
+        and v("f5.B0.final.guess") <= v("f5.B0.final.right"),
         "design-v2 1단계 C 이득 에피소드는 모두 작업자가 읽은 과제 안(fresh4)": v("dv1.f4.C.gain_outside_read") == 0 and v("dv1.f4.C.gain_eps") > 0
         and v("dv1.f4.cl.C.unreach.lo") > 0 and v("dv1.f4.cl.C.rn.diff") == 0,
     }

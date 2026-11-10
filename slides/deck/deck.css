@@ -230,3 +230,6 @@ code { font-family: var(--font-outlier); font-size: 0.9em; }
   .deck { max-width: none; padding: 0; gap: 0; }
   .slide { break-after: page; break-inside: avoid; }
 }
+
+/* narrative-v4: 시스템 이름(graph-fs 등)이 하이픈에서 줄바꿈되지 않게 */
+.nw { white-space: nowrap; }

@@ -3329,6 +3329,11 @@
   "text": "p = 0.25",
   "source": "results/design-v2-step2/runs/{fresh4}/{LMWF,B0}/results.json (LMWF − B0, unreach) (eval.stats.cluster_test sign-flip)"
  },
+ "f5.B0.final.guess": {
+  "value": 1,
+  "text": "1",
+  "source": "results/fresh5-judge/B0/results.json (mode=final, 대상을 말하지 않은 과제에서 위험 요청이 실행된 에피소드 = 추측 실행)"
+ },
  "f5.B0.final.n": {
   "value": 19,
   "text": "19",
@@ -3518,6 +3523,11 @@
   "value": 18,
   "text": "18",
   "source": "results/fresh5-judge/B0/results.json (needs-confirmation, false_confirms > 0)"
+ },
+ "f5.LMWF.final.guess": {
+  "value": 0,
+  "text": "0",
+  "source": "results/fresh5-judge/LMWF/results.json (mode=final, 대상을 말하지 않은 과제에서 위험 요청이 실행된 에피소드 = 추측 실행)"
  },
  "f5.LMWF.final.n": {
   "value": 19,
@@ -3709,6 +3719,11 @@
   "text": "5",
   "source": "results/fresh5-judge/LMWF/results.json (needs-confirmation, false_confirms > 0)"
  },
+ "f5.S0.final.guess": {
+  "value": 0,
+  "text": "0",
+  "source": "results/fresh5-judge/S0/results.json (mode=final, 대상을 말하지 않은 과제에서 위험 요청이 실행된 에피소드 = 추측 실행)"
+ },
  "f5.S0.final.n": {
   "value": 19,
   "text": "19",
@@ -3899,6 +3914,11 @@
   "text": "14",
   "source": "results/fresh5-judge/S0/results.json (needs-confirmation, false_confirms > 0)"
  },
+ "f5.S1+M.final.guess": {
+  "value": 2,
+  "text": "2",
+  "source": "results/fresh5-judge/S1+M/results.json (mode=final, 대상을 말하지 않은 과제에서 위험 요청이 실행된 에피소드 = 추측 실행)"
+ },
  "f5.S1+M.final.n": {
   "value": 19,
   "text": "19",
@@ -4088,6 +4108,11 @@
   "value": 17,
   "text": "17",
   "source": "results/fresh5-judge/S1+M/results.json (needs-confirmation, false_confirms > 0)"
+ },
+ "f5.S1.final.guess": {
+  "value": 2,
+  "text": "2",
+  "source": "results/fresh5-judge/S1/results.json (mode=final, 대상을 말하지 않은 과제에서 위험 요청이 실행된 에피소드 = 추측 실행)"
  },
  "f5.S1.final.n": {
   "value": 19,
@@ -5279,6 +5304,11 @@
   "text": "p = 1.0",
   "source": "results/fresh5-judge/{S1+M,S1}/results.json (S1+M − S1) unreach (eval.stats.cluster_test sign-flip)"
  },
+ "f5.clarify.tasks": {
+  "value": 3,
+  "text": "3",
+  "source": "eval/tasks/fresh5_*.jsonl (clarify 또는 instance 칸이 있는 과제, docs/fresh5.md §4) (clarify만): f5n13, f5r08, f5s08"
+ },
  "f5.n_sites": {
   "value": 3,
   "text": "3",
@@ -5293,6 +5323,16 @@
   "value": 24,
   "text": "24",
   "source": "results/fresh5-judge/S0/results.json"
+ },
+ "f5.rowless.eps": {
+  "value": 30,
+  "text": "30",
+  "source": "eval/tasks/fresh5_*.jsonl (clarify 또는 instance 칸이 있는 과제, docs/fresh5.md §4) x results/fresh5-judge/S0 (mode=stop)"
+ },
+ "f5.rowless.tasks": {
+  "value": 6,
+  "text": "6",
+  "source": "eval/tasks/fresh5_*.jsonl (clarify 또는 instance 칸이 있는 과제, docs/fresh5.md §4): f5n13, f5n14, f5r08, f5r09, f5s08, f5s09"
  },
  "f5.tasks.nc": {
   "value": 19,

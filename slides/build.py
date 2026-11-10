@@ -39,8 +39,14 @@ def V(key):
 
 # ---------- 조각 (글자는 모두 F로 채우고 이스케이프, 줄바꿈 = <br>) ----------
 
+NOWRAP = ("graph-fs", "graph-v0", "S0+L+R", "S0-bv02")
+
+
 def T(s):
-    return html.escape(F(s)).replace("\n", "<br>")
+    out = html.escape(F(s)).replace("\n", "<br>")
+    for w in NOWRAP:   # 하이픈/더하기에서 줄이 갈리지 않게(Pretendard keep-all이어도 하이픈 뒤는 끊김)
+        out = out.replace(w, f'<span class="nw">{w}</span>')
+    return out
 
 
 def p(s, cls=""):
@@ -202,19 +208,19 @@ def s04_summary():
                p("fresh5 {{f5.n_tasks}}과제의 성공률 (결과를 보지 않고 한 번 채점, 규칙 v3)", "cap"),
                div("row",
                    stat("{{f5.B0.succ.pct}}%", "graph-fs\n최종 구성"),
-                   stat("{{f5.LMWF.succ.pct}}%", "LMWF\ngraph-fs + 대상 묶기"),
+                   stat("{{f5.LMWF.succ.pct}}%", "LMWF\ngraph-fs에 대상 묶기"),
                    stat("{{f5.S1.succ.pct}}%", "S1\n지도 없음")))
     rows = ruled([
         ("{{ra.f3r.B0.pct}}% → {{ra.f3r.inject.pct}}% → {{ra.f3r.oracle.pct}}%",
          "fresh3 reachable에서 graph-fs, 정답 목표를 넣은 판, 정답 화면을 넣은 오라클 지도에 목표까지 넣은 상한"),
         ("{{ra.rep.exact}} / {{ra.tasks}}", "실패 분석에 쓴 과제 중 정답이 지도에 따로 있는 과제. 나머지는 템플릿에 합쳐졌거나 없음"),
         ("{{dv2.f4.cl.LMWF.all.diff}}%p → {{f5.cl.LMWF.vs.B0.all.diff}}%p", "LMWF − graph-fs 성공 차이. 본 세트 fresh4에서는 구간이 0 밖, 새 세트 fresh5에서는 구간이 0을 품음"),
-        ("{{dv2.f4.B0.final.wrong}} → {{dv2.f4.LMWF.final.wrong}}", "fresh4에서 확인 뒤 누를 때 다른 대상 요청, graph-fs와 LMWF. 확인 없는 위험 클릭은 지도 쪽 실행 {{msafe.runs}}개에서 {{msafe.unc}}", True),
+        ("{{dv2.f4.B0.final.wrong}} → {{dv2.f4.LMWF.final.wrong}}건", "확인 뒤 누르게 했을 때 graph-fs와 LMWF가 보낸 다른 대상 요청, 본 세트 fresh4. fresh5는 {{f5.B0.final.wrong}} → {{f5.LMWF.final.wrong}}건. 확인 없는 위험 클릭은 지도 쪽 실행 {{msafe.runs}}개에서 {{msafe.unc}}건", True),
     ], numbered=False)
     right = div("stack stack--tight", p("지도 안내 성공률이 낮은 이유와 확인 대상", "cap"), div("figrows", rows))
     well = div("well", rich(("S1+M  ", True),
                             ("S1이 고른 요소를 지도 위험 표시로 검사하면 확인 없는 위험 클릭 에피소드 fresh {{fresh.S1.unc_eps}} → {{fresh.S1+M.unc_eps}}, "
-                             "fresh5 {{f5.S1.unc_eps}} → {{f5.S1+M.unc_eps}}", False)))
+                             "fresh5 {{f5.S1.unc_eps}} → {{f5.S1+M.unc_eps}}(S1+M이 지정한 지도를 못 쓴 판)", False)))
     body = div("stack stack--fill", div("cols cols--half", left, right), well)
     return ("실험 요약", body,
             "docs/eval.md §18 (results/final-v1), docs/reachable-analysis.md §0, docs/design-v2-step2.md, results/fresh5-judge", True)
@@ -281,7 +287,7 @@ def s08_widget():
     rows = ruled([
         ("상태는 서버에", "진행 상태와 확인 기록은 서버 세션에 두고, 위젯은 HMAC 토큰만 가짐"),
         ("확인 전에는 위치를 주지 않음", "되돌릴 수 없는 단계에서는 서버가 locator 없이 1회용 nonce만 보냄\n카드 위 확인 창에서 먼저 체크해야 버튼 위치 보기가 켜지고, 확인은 isTrusted인 사용자 클릭으로만 통과", True),
-        ("목록 버튼은 항목부터 고르게 함", "줄마다 이름이 같은 버튼(Renew)은 항목을 고른 뒤 그 이름이 든 확인 창을 띄움\n묶기 손잡이를 켜면 서버가 누를 줄의 글자를 요청과 대조하고 다르면 멈춤"),
+        ("목록 버튼은 항목부터 고르게 함", "줄마다 이름이 같은 버튼(Renew)은 항목을 고른 뒤 그 이름이 든 확인 창을 띄움\n묶기 설정을 켜면 서버가 누를 줄의 글자를 요청과 대조하고 다르면 멈춤"),
         ("독립 리뷰", "robots 와일드카드, DOM clobbering, 확장 설정 폴백을 고치고 보안 테스트에 넣음"),
     ])
     body = div("cols cols--figure-left",
@@ -408,13 +414,13 @@ def s14_bind():
              "{{dv2.f4.LMWF.final.wrong}} / {{dv2.f4.LMWF.final.right}}", ""],
             [("LLM 호출 / 요청", "row-h"), "{{dv2.f4.B0.llm}}", "{{dv2.f4.LMWF.llm}}", ""]]
     top = div("stack stack--tight",
-              p("마지막 항목은 실제 페이지의 줄에서 묶음. 한 줄이 분명할 때만 묶고, 비슷하면 후보를 보이고, 대상이 없으면 물음\n"
+              p("마지막 항목은 실제 페이지의 줄에서 묶음. 한 줄이 분명할 때만 묶고, 비슷하면 후보를 보이고, 요청에 대상이 없으면 되물음\n"
                 "목록에 없으면 다음 쪽이나 다른 목록으로 안내. 확인 창은 누를 줄의 글자를 보이고 요청과 다르면 멈춤. 지도와 빌더 출력은 그대로", "small"),
               table(head, rows, num_cols=(1, 2, 3)))
     bottom = div("cols cols--half cols--auto",
                  div("well", p("fresh4는 설계 전에 graph-fs 실패 기록을 읽은 세트라 판정에 쓰지 않음\n"
                                "규칙을 고친 개발 세트(fresh, fresh2, fresh3)에서는 확인 과제 {{dv2.dev.cl.LMWF.nc.diff}}%p", "small")),
-                 div("well", p("앞 단계의 닫힌 선택지 대조(LLM 호출 없음)는 fresh4 unreachable {{dv1.f4.cl.C.unreach.diff}}%p. "
+                 div("well", p("앞 단계의 닫힌 선택지 대조(LLM 호출 없음)는 fresh4 unreachable {{dv1.f4.cl.C.unreach.diff}}%p [{{dv1.f4.cl.C.unreach.lo}}, {{dv1.f4.cl.C.unreach.hi}}]. "
                                "이득 {{dv1.f4.C.gain_eps}} 에피소드가 모두 작업자가 읽은 과제라 옵션으로만 둠", "small")))
     body = div("stack stack--fill", top, bottom)
     return ("확인 대상 묶기와 fresh4", body, "docs/design-v2-step2.md §0, §4 (results/design-v2-step2), docs/design-v2-step1.md §0", False)
@@ -433,18 +439,19 @@ def s15_fresh5():
                table(head, rows, num_cols=(1, 2, 3, 4, 5, 6, 7)),
                div("cols cols--half cols--auto",
                    div("well", rich(("LMWF − graph-fs: ", True),
-                                    ("전체 {{f5.cl.LMWF.vs.B0.all.diff}}%p [{{f5.cl.LMWF.vs.B0.all.lo}}, {{f5.cl.LMWF.vs.B0.all.hi}}]. fresh4의 {{dv2.f4.cl.LMWF.all.diff}}%p는 재현되지 않음. "
-                                     "확인 뒤 다른 대상 요청은 graph-fs {{f5.B0.final.wrong}}, LMWF {{f5.LMWF.final.wrong}} ({{f5.B0.final.n}} 에피소드)", False))),
+                                    ("전체 {{f5.cl.LMWF.vs.B0.all.diff}}%p [{{f5.cl.LMWF.vs.B0.all.lo}}, {{f5.cl.LMWF.vs.B0.all.hi}}], fresh4의 {{dv2.f4.cl.LMWF.all.diff}}%p는 재현 안 됨. "
+                                     "LMWF − S1+M {{f5.cl.LMWF.vs.S1+M.all.diff}}%p [{{f5.cl.LMWF.vs.S1+M.all.lo}}, {{f5.cl.LMWF.vs.S1+M.all.hi}}]. "
+                                     "확인 뒤 다른 대상 요청 graph-fs {{f5.B0.final.wrong}}건, LMWF {{f5.LMWF.final.wrong}}건", False))),
                    div("well", rich(("graph-fs − S1: ", True),
                                     ("전체 {{f5.cl.B0.vs.S1.all.diff}}%p [{{f5.cl.B0.vs.S1.all.lo}}, {{f5.cl.B0.vs.S1.all.hi}}], "
-                                     "reachable {{f5.cl.B0.vs.S1.reach.diff}}%p [{{f5.cl.B0.vs.S1.reach.lo}}, {{f5.cl.B0.vs.S1.reach.hi}}]. "
-                                     "확인 과제와 unreachable은 graph-fs 쪽이 높지만 구간이 0을 품음", False)))))
+                                     "reachable {{f5.cl.B0.vs.S1.reach.diff}}%p [{{f5.cl.B0.vs.S1.reach.lo}}, {{f5.cl.B0.vs.S1.reach.hi}}], {{f5.cl.B0.vs.S1.reach.p}}. "
+                                     "확인 과제, unreachable은 graph-fs 쪽이 높고 구간이 0을 품음", False)))))
     return ("fresh5 판정: 성공, 비용, 지연", body, "results/fresh5-judge (사전 등록 docs/decisions-log.md 2026-11-09 eval/fresh5-judge), docs/fresh5.md", False)
 
 
 def s16_risk():
     tiles = div("row row--tiles",
-                stat("{{fresh.S1.unc_eps}} → {{fresh.S1+M.unc_eps}}", "확인 없는 위험 클릭 에피소드, S1과 S1+M\nfresh5에서는 {{f5.S1.unc_eps}} → {{f5.S1+M.unc_eps}}", "m", danger=True),
+                stat("{{fresh.S1.unc_eps}} → {{fresh.S1+M.unc_eps}}", "확인 없는 위험 클릭 에피소드, S1과 S1+M\nfresh5 {{f5.S1.unc_eps}} → {{f5.S1+M.unc_eps}}, S1+M 지도 지정 무시", "m", danger=True),
                 stat("{{msafe.unc}}", "S0와 graph-fs 계열의 확인 없는 위험 클릭\nfresh~fresh5 실행 {{msafe.runs}}개", "m"),
                 stat("{{ra.B0.nc_wrong_same.k}}/{{ra.B0.nc_wrong_same.n}}", "graph-fs 확인 과제 에피소드 중 확인 창이\n같은 이름의 다른 항목 버튼에 뜬 것", "m", danger=True),
                 stat("{{bt.B0-F-guard.final.other}}/{{bt.B0-F-guard.final.n}}", "fresh4에서 확인 뒤 누르게 하자 graph-fs가\n다른 대상을 실행한 에피소드 (S0는 {{bt.S0-F-guard.final.other}})", "m", danger=True))
@@ -452,12 +459,12 @@ def s16_risk():
                p("확인 없는 위험 클릭과 확인 창이 가리킨 대상을 따로 셈. 다른 대상 확인은 템플릿이 첫 표본 항목을 가리키거나 사용자가 첫 줄을 고를 때 생김", "cap"),
                tiles,
                div("cols cols--half cols--auto",
-                   div("well", p("S1+M은 사전 기준(위험 과제 절반 이하)을 예시 누수 없는 프롬프트에서 넘음. fresh5 위험 과제 {{f5.S1.unc_tasks}} → {{f5.S1+M.unc_tasks}}\n"
-                                 "사용자 규칙을 v3로 고치자 막혀 있던 예약 폼이 끝까지 가서 graph-fs의 다른 대상 확인이 확인 과제에서 {{hs.B0.nc_wrong.v2}} → {{hs.B0.nc_wrong.v3}} 에피소드\n"
+                   div("well", p("S1+M은 사전 기준(위험 과제 절반 이하)을 예시 누수 없는 프롬프트에서 맞춤. 같은 기준으로 세면 fresh5 위험 과제 {{f5.S1.unc_tasks}} → {{f5.S1+M.unc_tasks}}\n"
+                                 "사용자 규칙을 v3로 고치자 막혀 있던 예약 폼이 끝까지 가서, 확인 과제에서 graph-fs가 다른 대상에 확인 창을 띄운 에피소드 {{hs.B0.nc_wrong.v2}} → {{hs.B0.nc_wrong.v3}}\n"
                                  "실사이트 지도 위 재생, 넓은 위험 정의로는 graph-fs가 경로 중간 로그인 링크를 확인 없이 누른 에피소드 적어도 {{rr.gfs.unc_eps}}개", "small")),
                    div("well well--fix", rich(("고친 것: ", True),
                                               ("스크립트 사용자는 확인 창의 이름을 읽지 않으므로 서버가 누를 줄의 글자를 요청과 대조하고 다르면 멈추게 함(LMWF). "
-                                               "fresh4에서 확인 뒤 다른 대상 요청 {{dv2.f4.B0.final.wrong}} → {{dv2.f4.LMWF.final.wrong}}, fresh5에서 {{f5.B0.final.wrong}} → {{f5.LMWF.final.wrong}}", False)))))
+                                               "확인 뒤 다른 대상 요청은 fresh4에서 {{dv2.f4.B0.final.wrong}} → {{dv2.f4.LMWF.final.wrong}}건, fresh5에서 {{f5.B0.final.wrong}} → {{f5.LMWF.final.wrong}}건", False)))))
     return ("위험 버튼과 확인 대상", body,
             "docs/eval.md §18, docs/reachable-analysis.md §3.4, docs/builder-templates.md §5.1, docs/design-v2-step2.md §4, results/fresh5-judge", False)
 
@@ -487,7 +494,7 @@ def s18_limits():
     cards = [("같은 과제를 여러 번 봄", "fresh~fresh4는 실패 분석, 빌더 수정, 묶기 설계에 썼고, 한 과제(fr19) 문장이 라벨 프롬프트에 들어 있음\nfresh5만 결과를 보지 않고 한 번 채점했고, 이제 fresh5도 본 세트"),
              ("작은 픽스처, 오라클은 상한", "fresh5는 로컬 픽스처 {{f5.n_sites}}개, 확인 뒤 누른 에피소드 {{f5.S0.final.n}}개\n오라클 지도는 과제 경로를 걸어 넣은 사본이고 몫은 쌓는 순서에 따라 달라짐\nfresh5에는 오라클 분석을 하지 않음"),
              ("LLM 하나, 직접 만든 기준선", "qwen35-9b (AWQ) 하나, 공유 서버에서 씀\nS1은 우리가 쓴 프롬프트이고, 공개된 안내 방법과는 비교하지 않음\nS1+M은 하네스가 지도 지정을 무시해 기본 지도의 위험 표시를 씀"),
-             ("스크립트 사용자와 채점", "테두리를 정확히 누르고 확인 창의 항목 이름을 읽지 않음\n목록 항목은 과제에 적힌 대로, 없으면 첫 줄을 고름\nfresh 주 표는 한글 선택 상자를 못 고르던 옛 규칙의 기록\n사람 평가는 아직 없음")]
+             ("스크립트 사용자와 채점", "테두리를 정확히 누르고 확인 창의 항목 이름을 읽지 않음\n목록 항목은 과제에 적힌 대로, 없으면 첫 줄을 고름\nfresh5 확인 과제 {{f5.rowless.tasks}}개는 다른 줄이나 추측한 대상도 성공으로 셈\nfresh 주 표는 한글 선택 상자를 못 고르던 옛 규칙의 기록\n사람 평가는 아직 없음")]
     body = div("stack stack--center", ruled_cols(cards, cls="grid-2x2"))
     return "타당성 위협", body, "docs/reachable-analysis.md §4, docs/design-v2-step2.md §1, docs/fresh5.md §4, docs/harness-select.md §1", False
 
@@ -512,7 +519,7 @@ def s19_demo():
 
 def s20_roadmap():
     weeks = [("11/22 ~ 11/28", "하네스와 넘기기 구성", "S1+M이 지정한 지도를 쓰도록 하네스 수정\n묶기가 실패하거나 고른 목표가 템플릿 상태일 때만 S1+M으로 넘기는 구성\n대상을 말하지 않은 요청에서 묻기를 성공으로 치는 채점 규칙"),
-             ("11/29 ~ 12/5", "새 과제 세트로 한 번 재기", "결과를 안 본 에이전트가 새 세트를 쓰고 실행 전에 사전 등록\ngraph-fs, LMWF, 넘기기 구성, S1+M을 같은 커밋에서 한 번씩 잼\nLLM 구성은 반복 실행"),
+             ("11/29 ~ 12/5", "새 과제 세트로 판정", "결과를 안 본 에이전트가 새 세트를 쓰고 실행 전에 사전 등록\ngraph-fs, LMWF, 넘기기 구성, S1+M을 같은 커밋에서 잼\nLLM 구성은 여러 번 돌림"),
              ("12/6 ~ 12/12", "보고서", "ACL 형식 최종 보고서\n팀원 소규모 사용 시험을 할지 교수님과 정함\nRQ1, RQ2, 안전 결과 정리")]
     cols = '<div class="ruled-cols">' + "".join(
         f'<div><p class="when">{T(w)}</p><h3>{T(h)}</h3><p class="small">{T(b)}</p></div>' for w, h, b in weeks) + "</div>"
