@@ -12,6 +12,7 @@ LLM 쪽(선택, 기본 끔): rewrite_prompt/parse_rewrite(질의 바꿔 쓰기),
 from __future__ import annotations
 
 import json
+import os
 import re
 import unicodedata
 from collections import Counter
@@ -145,7 +146,7 @@ class SearchConfig:
     graph_anchor: bool = False         # 화면 순위에 '들어오는 행동 이름' 앵커 문서 점수(max)를 씀(review-3 D3의 앵커 부분)
     llm_url: Optional[str] = None      # None이면 axis.llmclient 기본값
     llm_model: Optional[str] = None
-    llm_timeout: float = 8.0
+    llm_timeout: float = float(os.environ.get("AXIS_LLM_TIMEOUT", "8.0"))   # 기본 8초(그대로). 느린 LLM(agy 어댑터 등)을 평가할 때만 환경변수로 늘림
     cache_dir: Optional[str] = None    # 평가 전용: LLM 응답 디스크 캐시(재현용). 서버 기본은 None(사용자 요청문을 남기지 않음)
     # (labeler-v1, 전부 기본 끔, LLM 0회) docs/labeler-v1.md §4
     fields: Optional[str] = None       # 다필드 BM25: 라벨 view별 색인 + 가중합(FIELD_WEIGHTS 이름). None = 한 색인(예전)

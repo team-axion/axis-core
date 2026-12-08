@@ -889,3 +889,7 @@ mini-admin 첫 화면의 주문 피드(로드마다 무작위, 안정성 규칙�
 9. **안 바꾼 것**: 결과 파일, 지도, 서버 기본 설정, 기존 numbers 값(msafe 4개 말고), 보고서 표 생성물(`make_tables.py` 다시 돌려 바이트 같음). LLM 호출 0(테스트는 `AXIS_LLM_URL`을 죽은 주소로). main에 안 합침.
 10. **리뷰 2 반영**(다른 새 맥락 2명): 줄 단위 채점 빈틈을 5과제로(f5s09는 정답 주소가 `?f=gym-a`로 줄을 정함), 확인 과제 차이가 대상 없는 과제에서만 나온다는 문장(`f5.*.nc_ex_clar`), 넘기기 R1을 fresh5 기록에 건 계산(`f5.hyb.R1*`, 35%, unreachable 66 → 50%, 실행 아님), 초록·결론에 graph-fs fresh5 1건 병기, 1단계는 사용자 v2·fresh5 미적용, 슬라이드 4 가림을 고치고 `slides/export.py`에 상자 겹침 검사를 더함. `tools/polish_expect.json`은 마지막 문체 커밋 기준(ee952917)으로 바꿈(narrative-v3 판은 git 기록에).
 11. **남은 소유자 질문**: 헤드라인 표를 fresh5/v3로 옮길지, clarify/instance 과제의 줄 단위 채점을 만들지, S1+M 하네스 지도 지정 버그(fresh5 S1+M은 riverside·saesol 기본 지도) 고친 뒤 다시 돌릴지, 슬라이드 20 계획(넘기기 구성, 새 세트)을 이대로 둘지.
+
+## 2026-12-09 eval/gemini-hydrogen (모델 민감도: Gemini 4 Hydrogen, 사전 등록)
+
+전문은 `docs/gemini-hydrogen.md`. 요약: Qwen3.5-9B 대신 `agy` CLI로 Gemini 4 Hydrogen(low)을 불러 같은 지도·과제·사용자 규칙(v3)으로 B0, LMWF, S1, S1+M을 돌린다. S0은 LLM 0이라 그대로. 호출당 약 2.3만 토큰 오버헤드와 주간 약 2,000호출 한도 때문에 모든 split을 못 돌릴 수 있고, 순서는 fresh5 → fresh4 → fresh3 → fresh2 → fresh로 미리 고정, 돌린 만큼만 보고한다. 코드 변경은 `AXIS_LLM_TIMEOUT` 환경변수(기본 8초 그대로) 하나. 지연은 비교하지 않는다. 지도 라벨은 Qwen이 만든 그대로.
