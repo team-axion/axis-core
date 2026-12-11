@@ -2,7 +2,7 @@
 
     python -m axis.serve [--maps maps] [--port 8765] [--db axis.db]
 
-GET  /health, /healthz(살아 있음), /readyz(지도 적재 + DB 쓰기), /maps, /widget.js, /observer.js, /demo/
+GET  /health, /healthz(살아 있음), /readyz(지도 적재 + DB 쓰기), /maps, /sites(확장용: 출처 -> 지도), /widget.js, /observer.js, /demo/
 POST /plan    {site, query, current?: {url, ui, signature}, session_id?, client?, k?}     (legacy_api=True일 때만)
 POST /where   {site, snapshot: {url, ui, signature}, expected_state?}                    (legacy_api=True일 때만)
 POST /replan  {site, current, goal: {state_id | action_id}, session_id?}                 (legacy_api=True일 때만)
@@ -29,6 +29,7 @@ import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any, Optional
+from urllib.parse import urlsplit
 
 from fastapi import APIRouter, FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
@@ -201,6 +202,17 @@ def create_app(maps_root: Path = ROOT / "maps", db_path: Path = ROOT / "axis.db"
                     "docs": len(v.docs), "search": search.describe(),
                     "label_sets_used": sorted(set(label_sets) & set(v.gv.label_sets)) if label_sets is not None
                     else sorted(v.gv.label_sets)} for k, v in sites.items()}
+
+    @app.get("/sites")
+    def sites_for_extension():
+        """범용 확장이 어느 페이지에 도움 버튼을 띄울지 정하는 목록: 지금 ACTIVE 지도의 출처(scheme://host[:port]) -> site id.
+        base_url에서 출처를 못 뽑는 지도는 뺀다. 같은 출처 지도가 둘 이상이면 모두 주되 site 이름순(확장은 첫 번째를 씀)."""
+        out = []
+        for k, v in sorted(sites.items()):
+            u = urlsplit(v.gv.manifest.base_url or "")
+            if u.scheme in ("http", "https") and u.netloc:
+                out.append({"site": k, "origin": f"{u.scheme}://{u.netloc}", "version_id": v.gv.manifest.version_id})
+        return {"sites": out}
 
     def run_plan(site_id: str, query: str, current: Optional[Snapshot], client: str, k: int,
                  session_id: Optional[str], lang: str = "ko", sm: Optional[SiteMap] = None) -> dict:
