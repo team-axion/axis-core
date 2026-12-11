@@ -55,7 +55,7 @@
   // 테스트/하네스가 비교하는 문구는 docs/ui-audit.md §4. '찾는 중…'(eval 하네스)과 '마우스를 올려'(executor HOVER_TEXT)는 그대로 둔다.
   var STR = {
     ko: {
-      fab: '도움', fabAria: '도움: 길 안내 열기', title: '길 안내', close: '닫기', closeAria: '길 안내 닫기',
+      fabAria: '도움: 길 안내 열기', title: '길 안내', close: '닫기', closeAria: '길 안내 닫기',
       askLabel: '하려는 일', askPh: '예: 주문 취소', voice: '음성', voiceSoon: '음성 입력은 아직 없어요',
       voiceAria: '음성 입력(아직 없음)', find: '찾기', candsH: '찾은 일', previewH: '가는 길', start: '안내 시작',
       barAria: '단계 안내', stop: '그만하기', dlgTitle: '누르면 되돌릴 수 없어요', dlgTitleUnk: '누른 뒤 되돌리지 못할 수도 있어요',
@@ -127,7 +127,7 @@
         dialog: '창', alertdialog: '창', form: '입력 양식', region: '구역' }
     },
     en: {
-      fab: 'Help', fabAria: 'Help: open the step-by-step guide', title: 'Guide', close: 'Close',
+      fabAria: 'Help: open the step-by-step guide', title: 'Guide', close: 'Close',
       closeAria: 'Close the guide', askLabel: 'What you want to do',
       askPh: 'e.g. cancel an order', voice: 'Voice', voiceSoon: 'Voice input is not available yet', voiceAria: 'Voice input (not available)',
       find: 'Search', candsH: 'Matches', previewH: 'Route', start: 'Start guide',
@@ -536,16 +536,17 @@
   host.setAttribute('data-lang', LANG);
   // closed: 페이지가 위젯 입력칸/버튼에 손대지 못하게. 테스트(data-axis-test / config.test)만 open
   var root = N.apply(N.attach, host, [{ mode: TEST ? 'open' : 'closed' }]);
-  // 모양(docs/ui-redesign.md, 2차 2026-11-07): 흰 바탕 + 부드러운 파랑 하나, 위험은 빨강 한 가지. 반경 8/12/16/20/32/44, 원형 50%.
+  // 모양(docs/ui-redesign.md, 2차 2026-11-07, 색은 2026-12 브랜드 토큰 brand/colors.css로): 흰 바탕 + 오렌지 포인트 하나(글자·버튼용 #C2410C, 안내 테두리 #FF5A1F), 런처·주 버튼은 잉크 #14171F, 위험은 빨강 한 가지. 반경 8/12/16/20/32/44, 원형 50%.
   // 전환 150/300ms cubic-bezier(.3,0,0,1). 떠 있는 표면은 흰 카드 + 얇은 검정 8% 선 + 그림자(흰 페이지에 묻히지 않게, 어두운 페이지에서도 흰 카드).
   // 글자: 버튼·입력 16px 이상, 보조 글자 13px 이상, 대비 4.5:1 이상. 쌓임: 테두리 2147483644 < 말풍선 2147483645 < 버튼·패널·카드 2147483646 < 확인 창 2147483647.
   var CSS = [
     ':host{all:initial;color-scheme:light;' +
       '--bg:#fff;--bg-2:#f5f5f7;--bg-3:#ebebee;--line:rgba(0,0,0,.08);--line-2:rgba(0,0,0,.15);' +
       '--text:#242428;--text-2:#46474a;--muted:#5e5f64;' +
-      '--point:#3d5bd9;--point-2:#3049b8;--point-ink:#2f4bc0;--point-10:#eceffc;--point-20:#d9dffa;' +
+      '--point:#C2410C;--point-2:#9A3412;--point-ink:#C2410C;--point-10:#FFF1EB;--point-20:#FFE0D1;' +
+      '--ring:#FF5A1F;--ring-glow:rgba(255,90,31,.22);--brand-ink:#14171F;--brand-ink-2:#262A36;' +
       '--danger:#d1343f;--danger-2:#b42a34;--danger-ink:#c12e39;--danger-10:#fcedee;' +
-      '--ok:#1f7a40;--warn:#a65300;--warn-ring:#e07400;--warn-10:#fdf1e3;' +
+      '--ok:#1f7a40;--warn:#a65300;--warn-ring:#B7791F;--warn-10:#fdf1e3;' +
       '--halo:#fff;--shadow:0 0 0 1px rgba(0,0,0,.08),0 2px 6px rgba(0,0,0,.08),0 12px 32px rgba(0,0,0,.15);' +
       '--shadow-s:0 0 0 1px rgba(0,0,0,.08),0 4px 12px rgba(0,0,0,.12);' +
       '--sans:"Pretendard","Pretendard Std",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;' +
@@ -561,17 +562,15 @@
     'button:hover{background:#e1e1e5}button:active{transform:scale(.98)}',
     'button:focus-visible,input:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--point);outline-offset:2px;box-shadow:0 0 0 2px var(--halo),0 0 0 6px var(--halo)}',
     'button[disabled],button[disabled]:hover,button[disabled]:active{cursor:not-allowed;background:var(--bg-2);color:var(--muted);transform:none}',
-    'button.primary{background:var(--point);color:#fff}button.primary:hover{background:var(--point-2)}',
+    'button.primary{background:var(--brand-ink);color:#fff}button.primary:hover{background:var(--brand-ink-2)}',
     'button.primary[disabled]{background:var(--bg-3);color:var(--muted)}',
     'a.home{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--r12);background:var(--bg-3);color:var(--text);font-size:16px;font-weight:600;text-decoration:none}',
     'a.home:hover{background:#e1e1e5}',
     // 런처: 56px 원형 + 처음에는 짧은 라벨(10초 뒤 또는 스크롤하면 접힘). 안내 중 접으면 진행 점
-    '.fab{position:fixed;right:24px;bottom:24px;z-index:2147483646;height:56px;min-width:56px;padding:0 20px 0 16px;gap:8px;border-radius:var(--r44);background:var(--point);color:#fff;font-size:17px;font-weight:700;box-shadow:0 0 0 2px var(--halo),0 6px 16px rgba(0,0,0,.18),0 2px 4px rgba(0,0,0,.12);transition:padding var(--d2) var(--ease),background-color var(--d1) var(--ease),transform var(--d1) var(--ease)}',
-    '.fab:hover{background:var(--point-2)}.fab[aria-expanded=true]{background:var(--point-2)}',
-    '.fab:focus-visible{outline:2px solid var(--point);outline-offset:4px;box-shadow:0 0 0 4px var(--halo),0 0 0 8px var(--halo)}',
-    '.fi{width:26px;height:26px;flex:none;background:#fff;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z%27/%3E%3Cpath d=%27M9.5 10.2l1.8 1.8 3.2-3.4%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z%27/%3E%3Cpath d=%27M9.5 10.2l1.8 1.8 3.2-3.4%27/%3E%3C/svg%3E") center/contain no-repeat}',
-    '.fl{display:inline-block;max-width:120px;overflow:hidden;white-space:nowrap;transition:max-width var(--d2) var(--ease),opacity var(--d1) var(--ease)}',
-    ':host([data-fab=compact]) .fab{padding:0;width:56px}:host([data-fab=compact]) .fl{max-width:0;opacity:0}',
+    '.fab{position:fixed;right:24px;bottom:24px;z-index:2147483646;width:56px;height:56px;min-width:56px;padding:0;border-radius:50%;background:var(--brand-ink);color:#fff;box-shadow:0 0 0 2px var(--halo),0 6px 16px rgba(0,0,0,.22),0 2px 4px rgba(0,0,0,.14);transition:background-color var(--d1) var(--ease),transform var(--d1) var(--ease),box-shadow var(--d1) var(--ease)}',
+    '.fab:hover{background:var(--brand-ink-2);transform:scale(1.04)}.fab[aria-expanded=true]{background:var(--brand-ink-2);box-shadow:0 0 0 2px var(--halo),0 0 0 4px var(--ring),0 6px 16px rgba(0,0,0,.22)}',
+    '.fab:focus-visible{outline:2px solid var(--ring);outline-offset:4px;box-shadow:0 0 0 4px var(--halo),0 0 0 8px var(--halo)}',
+    '.fi{display:block;width:34px;height:34px;flex:none}',
     ':host([data-fabside=left]) .fab{right:auto;left:24px}',
     '.fdot{position:absolute;top:-2px;right:-2px;min-width:22px;height:22px;padding:0 6px;border-radius:var(--r44);background:#fff;color:var(--point-ink);font-size:13px;font-weight:700;line-height:22px;box-shadow:0 0 0 1px var(--line-2)}',
     // 패널(라운지): 흰 카드 반경 20. 첫 화면 = 하려는 일 pill + 안내 방식 세 줄 + 최근 찾은 일, 찾으면 같은 화면에서 결과(뒤로 = 첫 화면)
@@ -639,7 +638,7 @@
     '.foot{position:sticky;bottom:0;z-index:1;margin:16px -20px 0;padding:12px 20px 20px;background:var(--bg);box-shadow:0 -1px 0 var(--line)}',
     '.preview .start{width:100%;min-height:52px;border-radius:var(--r44);font-size:17px;font-weight:700}',
     // 코치 카드(말풍선 모양): 지금 / 다음 / 목표를 한 카드 안에서. 모서리에 붙고, 테두리 대상과 겹치면 다른 모서리로(dockBar)
-    '.bar{--tc:var(--point);position:fixed;right:24px;bottom:24px;z-index:2147483646;width:min(372px,calc(100vw - 32px));max-height:min(64vh,calc(100vh - 48px));overflow:auto;overscroll-behavior:contain;background:var(--bg);color:var(--text-2);border-radius:var(--r20) var(--r20) 6px var(--r20);box-shadow:var(--shadow);padding:14px 16px 16px;font-size:15px;line-height:1.5;animation:axis-in var(--d2) var(--ease)}',
+    '.bar{--tc:var(--ring);position:fixed;right:24px;bottom:24px;z-index:2147483646;width:min(372px,calc(100vw - 32px));max-height:min(64vh,calc(100vh - 48px));overflow:auto;overscroll-behavior:contain;background:var(--bg);color:var(--text-2);border-radius:var(--r20) var(--r20) 6px var(--r20);box-shadow:var(--shadow);padding:14px 16px 16px;font-size:15px;line-height:1.5;animation:axis-in var(--d2) var(--ease)}',
     // 테두리 대상이 카드 자리에 있으면 다른 모서리로 옮긴다(place → dockBar). 카드가 대상을 가리면 사용자 클릭이 위젯에 떨어진다
     '.bar[data-dock=tr]{top:24px;bottom:auto;border-radius:var(--r20) 6px var(--r20) var(--r20)}',
     '.bar[data-dock=bl]{right:auto;left:24px;border-radius:var(--r20) var(--r20) var(--r20) 6px}',
@@ -670,15 +669,15 @@
     '.pick:hover{background:var(--point-10);color:var(--point-ink)}',
     '.route{margin:10px 0 0;counter-reset:rt}.route li{counter-increment:rt;position:relative;padding:4px 0 4px 28px;font-size:14px}',
     '.route li::before{content:counter(rt);position:absolute;left:0;top:4px;width:20px;height:20px;border-radius:50%;background:var(--bg-3);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}.route .now{font-weight:700;color:var(--text)}',
-    // 테두리: 대상 반경 + 6px로 둥글게, 파랑 3px + 안팎 흰 띠. 위험 빨강, 호버 부모 점선, 창 닫기 우회 주황
-    '.ring{position:fixed;z-index:2147483644;pointer-events:none;border:3px solid var(--point);border-radius:12px;box-shadow:inset 0 0 0 2px var(--halo),0 0 0 2px var(--halo),0 0 0 6px rgba(61,91,217,.18);transition:left var(--d1) var(--ease),top var(--d1) var(--ease),width var(--d1) var(--ease),height var(--d1) var(--ease)}',
-    '.ring::after{content:"";position:absolute;inset:-3px;border:3px solid var(--point);border-radius:inherit;opacity:0;pointer-events:none}',
+    // 테두리: 대상 반경 + 6px로 둥글게, 브랜드 오렌지 3px + 안팎 흰 띠. 위험 빨강, 호버 부모 점선, 창 닫기 우회 주황
+    '.ring{position:fixed;z-index:2147483644;pointer-events:none;border:3px solid var(--ring);border-radius:12px;box-shadow:inset 0 0 0 2px var(--halo),0 0 0 2px var(--halo),0 0 0 6px var(--ring-glow);transition:left var(--d1) var(--ease),top var(--d1) var(--ease),width var(--d1) var(--ease),height var(--d1) var(--ease)}',
+    '.ring::after{content:"";position:absolute;inset:-3px;border:3px solid var(--ring);border-radius:inherit;opacity:0;pointer-events:none}',
     '.ring.arrive::after{animation:axis-arrive .45s var(--ease) 1}',
     '@keyframes axis-arrive{from{opacity:.8;transform:scale(1.15)}to{opacity:0;transform:scale(1)}}',
     '.ring.danger{border-color:var(--danger);box-shadow:inset 0 0 0 2px var(--halo),0 0 0 2px var(--halo),0 0 0 6px rgba(209,52,63,.2)}.ring.danger::after{border-color:var(--danger)}',
     '.ring.hover{border-style:dashed}.ring.hover::after{border-style:dashed}',
-    '.ring.detour{border-color:var(--warn-ring);box-shadow:inset 0 0 0 2px var(--halo),0 0 0 2px var(--halo),0 0 0 6px rgba(224,116,0,.2)}.ring.detour::after{border-color:var(--warn-ring)}',
-    '.ring2{position:fixed;z-index:2147483644;pointer-events:none;border:3px solid var(--point);border-radius:12px;box-shadow:inset 0 0 0 2px var(--halo),0 0 0 2px var(--halo)}',
+    '.ring.detour{border-color:var(--warn-ring);box-shadow:inset 0 0 0 2px var(--halo),0 0 0 2px var(--halo),0 0 0 6px rgba(183,121,31,.22)}.ring.detour::after{border-color:var(--warn-ring)}',
+    '.ring2{position:fixed;z-index:2147483644;pointer-events:none;border:3px solid var(--ring);border-radius:12px;box-shadow:inset 0 0 0 2px var(--halo),0 0 0 2px var(--halo)}',
     '.ring2.hover{border-style:dashed;border-color:var(--muted)}',
     // 말풍선: 짙은 회색 둥근 상자 + 꼬리. 제목·버튼을 덜 가리는 쪽(아래/위/오른쪽/왼쪽)을 골라 놓음(placeTip)
     '.tip{position:fixed;z-index:2147483645;pointer-events:none;max-width:300px;background:#2a2b2d;color:#fff;font-size:14px;font-weight:500;line-height:1.5;border-radius:var(--r12);padding:9px 13px;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 8px 20px rgba(0,0,0,.2)}',
@@ -716,7 +715,7 @@
       '.dialog{bottom:8px}.bar .text{font-size:17px}}'
   ].join('\n');
   root.innerHTML = [
-    '<button class="fab" type="button" aria-expanded="false" aria-controls="axis-panel" aria-label="' + esc(t('fabAria')) + '"><span class="fi" aria-hidden="true"></span><span class="fl">' + esc(t('fab')) + '</span></button>',
+    '<button class="fab" type="button" aria-expanded="false" aria-controls="axis-panel" aria-label="' + esc(t('fabAria')) + '"><svg class="fi" viewBox="4 4 112 112" aria-hidden="true" focusable="false"><g stroke="#F2F3F5" stroke-width="7" fill="none"><line x1="60" y1="20" x2="43.97" y2="55.62"/><line x1="38.23" y1="68.38" x2="28.1" y2="90.88"/><line x1="60" y1="20" x2="76.03" y2="55.62"/><line x1="81.77" y1="68.38" x2="91.9" y2="90.88"/><line x1="48.1" y1="62" x2="71.9" y2="62"/></g><circle cx="24" cy="100" r="10" fill="none" stroke="#F2F3F5" stroke-width="6"/><circle cx="96" cy="100" r="10" fill="none" stroke="#F2F3F5" stroke-width="6"/><circle cx="41.1" cy="62" r="7" fill="none" stroke="#F2F3F5" stroke-width="5"/><circle cx="78.9" cy="62" r="7" fill="none" stroke="#F2F3F5" stroke-width="5"/><circle cx="60" cy="20" r="14" fill="#FF6A33"/></svg></button>',
     '<section class="panel" id="axis-panel" role="dialog" aria-modal="false" aria-labelledby="axis-title" hidden>',
     ' <div class="head"><button type="button" class="ib back" hidden><span class="sr">' + esc(t('toHome')) + '</span></button><h2 id="axis-title">' + esc(t('title')) + '</h2>',
     '  <button type="button" class="ib x" aria-label="' + esc(t('closeAria')) + '"><span class="sr">' + esc(t('close')) + '</span></button></div>',
@@ -1679,7 +1678,6 @@
       if (!dot) dot = fab.appendChild(el('span', { class: 'fdot', 'aria-hidden': 'true' }));
       dot.textContent = (S.pos + 1) + '/' + n;
       fab.setAttribute('aria-label', t('resumeAria', S.pos + 1, n));
-      host.setAttribute('data-fab', 'compact');
     } else {
       if (dot) dot.remove();
       fab.setAttribute('aria-label', t('fabAria'));
@@ -1984,7 +1982,6 @@
 
   // ───────────── 위젯 자체 버튼 (전부 listen = isTrusted만) ─────────────
   listen($('.fab'), 'click', function () {
-    host.setAttribute('data-fab', 'compact');
     if (S.min) { S.min = false; render(); focusText(); return; }   // 접어 둔 안내 카드를 다시 폄
     if (S.phase === 'closed') S.phase = 'panel';
     else if (S.phase === 'panel' || S.phase === 'preview') S.phase = 'closed';
@@ -2075,15 +2072,8 @@
     render();
     return true;
   }
-  // 런처 라벨('도움')은 처음 10초만. 스크롤하면 바로 접는다(사이트 탐색을 가리지 않게)
-  function fabLabel() {
-    function fold() { host.setAttribute('data-fab', 'compact'); N.apply(N.unlisten, window, ['scroll', fold, true]); }
-    setTimeout(fold, 10000);
-    N.apply(N.listen, window, ['scroll', fold, { capture: true, passive: true }]);
-  }
   function mount() {
     document.documentElement.appendChild(host);
-    fabLabel();
     Promise.all([ensureObserver(), store.get(KEY), store.get(DONE_KEY), store.get(DID_KEY), store.get(REP_KEY)]).then(function (x) {
       showIntegrity(G.axisObserve.integrity ? G.axisObserve.integrity() : null);
       if (typeof x[1] === 'string' && typeof x[4] === 'string') repRestore(x[4]);

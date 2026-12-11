@@ -1,15 +1,15 @@
-/* 확장 팝업/옵션 공용 모양: 위젯과 같은 둥근 언어(widget/axis-widget.js :host 2차). 흰 바탕 + 부드러운 파랑 하나. 외부 글꼴 없음 */
+/* 확장 팝업/옵션 공용 모양: 위젯과 같은 둥근 언어(widget/axis-widget.js :host 2차). 흰 바탕 + 브랜드 오렌지 포인트(색은 brand/colors.css). 외부 글꼴/이미지 없음(로고는 data URI) */
 :root {
   color-scheme: light;
   --bg: #fff; --bg-2: #f5f5f7; --bg-3: #ebebee; --line: rgba(0, 0, 0, .08); --text: #242428; --text-2: #46474a; --muted: #5e5f64;
-  --point: #3d5bd9; --point-ink: #2f4bc0; --point-10: #eceffc; --ok: #1f7a40; --danger: #d1343f;
+  --point: #C2410C; --point-ink: #C2410C; --point-10: #FFF1EB; --ink: #14171F; --ok: #1f7a40; --danger: #d1343f;
   --sans: "Pretendard", "Pretendard Std", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
   --mono: "SF Mono", "SFMono-Regular", Menlo, Consolas, monospace;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg-2); color: var(--text-2); font: 15px/1.5 var(--sans); word-break: keep-all; -webkit-font-smoothing: antialiased; }
 h1 { margin: 0; font-size: 17px; font-weight: 700; color: var(--text); display: inline-flex; align-items: center; gap: 10px; }
-h1::before { content: ""; width: 26px; height: 26px; border-radius: 50%; background: var(--point); box-shadow: inset 0 0 0 6px var(--point), inset 0 0 0 9px #fff; }
+h1::before { content: ""; width: 28px; height: 28px; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%224 4 112 112%22%3E%3Cg stroke=%22%2314171F%22 stroke-width=%227%22 fill=%22none%22%3E%3Cline x1=%2260%22 y1=%2220%22 x2=%2243.97%22 y2=%2255.62%22/%3E%3Cline x1=%2238.23%22 y1=%2268.38%22 x2=%2228.1%22 y2=%2290.88%22/%3E%3Cline x1=%2260%22 y1=%2220%22 x2=%2276.03%22 y2=%2255.62%22/%3E%3Cline x1=%2281.77%22 y1=%2268.38%22 x2=%2291.9%22 y2=%2290.88%22/%3E%3Cline x1=%2248.1%22 y1=%2262%22 x2=%2271.9%22 y2=%2262%22/%3E%3C/g%3E%3Cg fill=%22none%22 stroke=%22%2314171F%22%3E%3Ccircle cx=%2224%22 cy=%22100%22 r=%2210%22 stroke-width=%226%22/%3E%3Ccircle cx=%2296%22 cy=%22100%22 r=%2210%22 stroke-width=%226%22/%3E%3Ccircle cx=%2241.1%22 cy=%2262%22 r=%227%22 stroke-width=%225%22/%3E%3Ccircle cx=%2278.9%22 cy=%2262%22 r=%227%22 stroke-width=%225%22/%3E%3C/g%3E%3Ccircle cx=%2260%22 cy=%2220%22 r=%2214%22 fill=%22%23FF5A1F%22/%3E%3C/svg%3E") center / contain no-repeat; }
 h2 { margin: 20px 0 8px; font-size: 14px; font-weight: 700; color: var(--text-2); }
 .head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 16px 8px; }
 .ver { font: 13px var(--mono); color: var(--muted); }

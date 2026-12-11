@@ -204,7 +204,7 @@ def test_fab_and_candidates(page):
     page.goto(CTX["origin"] + "/")
     wait_attr(page, "data-ready", "1")
     fab = page.locator("axis-help .fab")
-    assert fab.is_visible() and fab.inner_text().strip() == "도움", fab.inner_text()
+    assert fab.is_visible() and fab.inner_text().strip() == "" and "길 안내" in fab.get_attribute("aria-label"), (fab.inner_text(), fab.get_attribute("aria-label"))   # 로고만(글자 없음)
     open_and_ask(page, CANCEL_Q)
     cands = candidates(page)
     # 진행 상태는 서버 세션에 있고 sessionStorage에는 토큰뿐이라, 테스트 훅(data-axis-test)의 state()로 읽는다
@@ -215,7 +215,7 @@ def test_fab_and_candidates(page):
     assert steps and steps[-1]["badge"] and steps[-1]["badgeText"] == "되돌릴 수 없음", steps
     assert not any(s["badge"] for s in steps[:-1]), steps
     warn = page.locator("axis-help .preview .warn").inner_text()
-    RESULTS["i-iii"] = {"fab": "도움", "candidates_top3": cands[:3],
+    RESULTS["i-iii"] = {"fab": "logo only", "candidates_top3": cands[:3],
                         "cancel_goal_rank": goals.index(CTX["cancel_action"]) + 1,
                         "preview": [s["text"] for s in steps], "warning": warn,
                         "server_latency_ms": r["latency_ms"]}

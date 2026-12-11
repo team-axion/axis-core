@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "AXIS 길 안내",
-  "version": "0.4",
+  "version": "0.4.1",
   "description": "서버가 지도를 가진 사이트로 알려 준 페이지에서만(사용자가 허용한 사이트) AXIS 안내 위젯을 격리 월드로 넣는다.",
   "background": {
     "service_worker": "background.js"
@@ -16,11 +16,22 @@
   ],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "AXIS 길 안내"
+    "default_title": "AXIS 길 안내",
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png",
+      "48": "icon48.png"
+    }
   },
   "options_page": "options.html",
   "optional_host_permissions": [
     "http://*/*",
     "https://*/*"
-  ]
+  ],
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
 }

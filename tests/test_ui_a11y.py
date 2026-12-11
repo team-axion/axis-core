@@ -247,7 +247,7 @@ def test_contrast(browser):
                danger_ink_on_tint: ratio(v('--danger-ink'), v('--danger-10')), point_ink_on_tint: ratio(v('--point-ink'), v('--point-10')),
                warn_on_tint: ratio(v('--warn'), v('--warn-10')), point_ring_on_white: ratio(v('--point'), '#fff'),
                danger_ring_on_white: ratio(v('--danger'), '#fff'), warn_ring_on_white: ratio(v('--warn-ring'), '#fff'),
-               halo_on_black: ratio(v('--halo'), '#000') }}; }}"""))
+               halo_on_black: ratio(v('--halo'), '#000'), ring_on_white: ratio(v('--ring'), '#fff'), white_on_brand_ink: ratio('#fff', v('--brand-ink')) }}; }}"""))
     ctx.close()
     RESULTS["contrast"] = {k: ({kk: vv for kk, vv in v.items() if kk != "rows"} if isinstance(v, dict) else v) for k, v in out.items()}
     assert not out["plain"]["low"] and not out["dark_hostile"]["low"], out
@@ -294,7 +294,7 @@ def test_targets(browser):
 
 
 def test_launcher_lounge_ring(browser):
-    """런처 라벨이 스크롤에 접힘, 라운지(첫 화면) → 같은 화면 결과 → '처음 화면으로', 안내 카드 접기/펴기, 테두리 반경이 대상 반경을 따름."""
+    """런처는 로고만(글자 없음, 스크롤해도 그대로), 라운지(첫 화면) → 같은 화면 결과 → '처음 화면으로', 안내 카드 접기/펴기, 테두리 반경이 대상 반경을 따름."""
     ctx = browser.new_context(viewport={"width": 1280, "height": 900})
     page = ctx.new_page()
     out = {}
@@ -302,11 +302,11 @@ def test_launcher_lounge_ring(browser):
         page.goto(CTX["origin"] + "/search?q=widget")                       # 스크롤할 만큼 긴 화면
         wait_attr(page, "data-ready", "1")
         fab = page.locator("axis-help .fab")
-        out["label_before"] = [attr(page, "data-fab"), round(fab.bounding_box()["width"]), fab.inner_text().strip()]
-        page.mouse.wheel(0, 400)
-        page.wait_for_function(f"() => {W}.getAttribute('data-fab') === 'compact'", timeout=3000)
-        page.wait_for_timeout(400)
-        out["label_after_scroll"] = [attr(page, "data-fab"), round(fab.bounding_box()["width"]), fab.inner_text().strip()]
+        out["launcher"] = page.evaluate(f"""() => {{ const f = {W}.shadowRoot.querySelector('.fab'), b = f.getBoundingClientRect(), s = f.querySelector('svg.fi');
+          return [Math.round(b.width), Math.round(b.height), f.innerText.trim(), !!s, f.getAttribute('aria-label'), getComputedStyle(f).backgroundColor]; }}""")
+        page.mouse.wheel(0, 400)                                            # 스크롤해도 모양이 안 바뀐다(예전에는 라벨이 접혔음)
+        page.wait_for_timeout(300)
+        out["launcher_after_scroll"] = [round(fab.bounding_box()["width"]), round(fab.bounding_box()["height"]), fab.inner_text().strip()]
         page.goto(CTX["origin"] + "/")
         wait_attr(page, "data-ready", "1")
         page.locator("axis-help .fab").click()
@@ -342,8 +342,9 @@ def test_launcher_lounge_ring(browser):
     finally:
         ctx.close()
     RESULTS["launcher_lounge_ring"] = out
-    assert out["label_before"][0] is None and out["label_before"][1] > 56 and out["label_before"][2] == "도움", out
-    assert out["label_after_scroll"][0] == "compact" and out["label_after_scroll"][1] == 56 and out["label_after_scroll"][2] == "도움", out
+    w_, h_, txt, svg, aria, bg = out["launcher"]
+    assert (w_, h_) == (56, 56) and txt == "" and svg and aria == "도움: 길 안내 열기" and bg == "rgb(20, 23, 31)", out   # 로고만(글자 없음), 브랜드 잉크 바탕
+    assert out["launcher_after_scroll"] == [56, 56, ""], out
     assert out["home"] == {"home": True, "back": False, "cands": False}, out
     assert out["results"] == {"home": False, "back": True, "cands": True}, out
     assert out["after_back"] == {"home": True, "back": False, "cands": False} and out["query_kept"] == CANCEL_Q, out

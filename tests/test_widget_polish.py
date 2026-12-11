@@ -55,7 +55,7 @@ def test_lang_en(browser):
                    tip=page.evaluate(f"() => {W}.shadowRoot.querySelector('.tip').textContent"),
                    hangul_in_widget_text=[x for x in texts if HANGUL.search(x or "")])
         page.locator("axis-help .stop").click()
-        assert out["fab"] == "Help" and out["lang"] == "en" and out["count"] == "Step 1 of 3", out
+        assert out["fab"] == "" and out["fab_aria"].startswith("Help") and out["lang"] == "en" and out["count"] == "Step 1 of 3", out
         assert steps[0].startswith("Press the 'Orders' link") and "Cannot be undone" in steps[-1], steps
         assert not out["hangul_in_widget_text"], out["hangul_in_widget_text"]
         RESULTS["lang_en"] = out
