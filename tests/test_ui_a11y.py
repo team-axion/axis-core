@@ -343,9 +343,9 @@ def test_launcher_lounge_ring(browser):
         ctx.close()
     RESULTS["launcher_lounge_ring"] = out
     w_, h_, txt, svg, aria, bg = out["launcher"]
-    assert (w_, h_) == (56, 56) and txt == "" and svg and aria == "도움: 길 안내 열기" and bg == "rgb(20, 23, 31)", out   # 로고만(글자 없음), 브랜드 잉크 바탕
+    assert (w_, h_) == (56, 56) and txt == "" and svg and aria == "AXIS 열기" and bg == "rgb(255, 255, 255)", out   # 로고만(글자 없음), 지금 흰 바탕
     assert out["launcher_after_scroll"] == [56, 56, ""], out
-    assert out["home"] == {"home": True, "back": False, "cands": False}, out
+    assert out["home"] == {"home": False, "back": False, "cands": False}, out   # 안내 방식은 (i) 팝오버로 옮겼고, 최근에 찾은 일이 없으면 첫 화면 칸은 비어 숨김
     assert out["results"] == {"home": False, "back": True, "cands": True}, out
     assert out["after_back"] == {"home": True, "back": False, "cands": False} and out["query_kept"] == CANCEL_Q, out
     assert out["recent"] == CANCEL_Q, out

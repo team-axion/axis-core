@@ -55,36 +55,37 @@
   // 테스트/하네스가 비교하는 문구는 docs/ui-audit.md §4. '찾는 중…'(eval 하네스)과 '마우스를 올려'(executor HOVER_TEXT)는 그대로 둔다.
   var STR = {
     ko: {
-      fabAria: '도움: 길 안내 열기', title: '길 안내', close: '닫기', closeAria: '길 안내 닫기',
-      askLabel: '하려는 일', askPh: '예: 주문 취소', voice: '음성', voiceSoon: '음성 입력은 아직 없어요',
-      voiceAria: '음성 입력(아직 없음)', find: '찾기', candsH: '찾은 일', previewH: '가는 길', start: '안내 시작',
+      fabAria: 'AXIS 열기', title: 'AXIS', close: '닫기', closeAria: '길 안내 닫기',
+      askLabel: '찾는 일을 입력하세요', askPh: '주문 취소하기', voice: '음성', voiceSoon: '브라우저의 음성 인식으로 입력해요(Chrome은 음성을 인식 서비스에 보내요)',
+      voiceAria: '음성으로 입력', voiceOn: '듣는 중이에요. 누르면 멈춰요', voiceErrDenied: '마이크 권한이 필요해요. 주소창의 사이트 설정에서 마이크를 허용하세요',
+      voiceErrNone: '말씀이 들리지 않았어요. 다시 눌러 말해 보세요', voiceErrMic: '마이크를 찾지 못했어요', voiceErrNet: '음성 인식에 연결하지 못했어요. 글로 입력하세요', voiceErr: '음성 입력이 안 됐어요. 글로 입력하세요', howAria: '안내 방식 보기', find: '찾기', candsH: '찾은 일', previewH: '가는 길', start: '안내 시작',
       barAria: '단계 안내', stop: '그만하기', dlgTitle: '누르면 되돌릴 수 없어요', dlgTitleUnk: '누른 뒤 되돌리지 못할 수도 있어요',
       ack: '되돌릴 수 없다는 것을 확인했어요', ackUnk: '되돌리지 못할 수도 있다는 것을 확인했어요', show: '버튼 위치 보기', cancel: '그만두기',
       dlgSmall: '버튼은 직접 눌러요. 안내는 대신 누르지 않아요.', dlgNext: '다음 단계', dlgPicked: '고른 항목: {0}', dlgItem: '대상 항목: {0}',
       timeout: '응답 시간 초과', noServer: '서버에 연결하지 못했어요. ({0})', expired: '안내 세션이 끝났어요. 다시 찾으면 처음부터 안내해요.',
-      lostNone: '지도에 없는 화면이에요. 여기서 다시 찾거나 시작 화면으로 가세요.',
-      lostDiff: '예상한 화면과 많이 달라요. 여기서 다시 찾거나 시작 화면으로 가세요.',
-      noRoute: '여기서 목표로 가는 길이 지도에 없어요.',
-      loop: '같은 곳을 맴돌고 있어요. 지도를 만든 뒤 사이트가 바뀌었을 수 있어요. 여기서 다시 찾거나 시작 화면으로 가세요.',
-      replanned: '다른 화면이라 여기서 가는 길을 다시 찾았어요.',
-      restarted: '지금 화면에서 가는 길을 다시 찾았어요.',
-      restartNoRoute: '이 화면은 지도에 없어서 여기서는 길을 찾지 못해요. 시작 화면으로 가서 다시 찾으세요.',
-      back: '앞 단계 화면이에요. 여기서 이어서 안내해요.', onTrack: '',
+      lostNone: '없는 화면이에요. 다시 찾아볼까요?',
+      lostDiff: '예상한 화면과 많이 달라요. 다시 찾아볼까요?',
+      noRoute: '여기서 목표로 갈 수 없어요',
+      loop: '같은 곳을 맴돌고 있어요. 사이트가 바뀌었을 수 있어요. 다시 찾아볼까요?',
+      replanned: '가는 길을 다시 찾았어요.',
+      restarted: '가는 길을 다시 찾았어요.',
+      restartNoRoute: '이 화면에서는 길을 찾을 수 없어요. 시작 화면으로 되돌아가볼까요?',
+      back: '이전 화면이에요.', onTrack: '',
       looksDiff: '화면이 지도와 조금 달라 보여요. 테두리가 맞는지 보고 누르세요.',
       miss: '이 화면에서 안내할 요소를 찾지 못했어요. 화면을 확인한 뒤 "다시 확인"을 누르세요.',
       similar: '지도와 이름이 조금 다른 요소를 표시했어요. 맞는지 보고 누르세요.',
-      doneAction: '직접 눌렀어요. 결과는 사이트 화면에서 확인하세요. 안내는 여기서 끝나요.', doneState: '도착했어요. 안내는 여기서 끝나요.',
+      doneAction: '결과는 사이트 화면에서 확인하세요.', doneState: '도착했어요.',
       confirmAgain: '확인 시간이 지났어요. 확인 창에서 다시 확인하세요.',
       polluted: '이 페이지가 브라우저 기본 기능을 바꿔 놓아서 안내가 틀릴 수 있어요.',
       neutralized: '이 페이지가 브라우저 기본 기능 일부를 바꿨지만, 안내에 영향이 없게 우회했어요.',
-      searching: '찾는 중…', notFound: '지도에서 맞는 일을 찾지 못했어요. 다른 낱말로 적어 보세요.',
-      optMissing: '이 사이트에서 {0}에 \'{1}\'은(는) 고를 수 없어요. 고를 수 있는 값: {2}{3}', optSeen: ' (지도를 만들 때 본 값)', routing: '경로를 찾는 중…',
+      searching: '찾는 중…', notFound: '검색 결과가 없어요. 다른 검색어로 다시 시도해보세요.',
+      optMissing: '이 사이트에서 {0}에 \'{1}\'은(는) 고를 수 없어요. {2}{3}은(는) 고를 수 있어요.', optSeen: '', routing: '경로를 찾는 중…',
       chooseNoRoute: '여기서는 그 일로 가는 길이 지도에 없어요.', nSteps: '{0}단계', unreachable: '여기서 갈 수 없음',
       irrev: '되돌릴 수 없음', needConfirm: '확인 필요', unknownResult: '결과 모름', already: '이미 그 화면에 있어요.',
-      lastWarn: '마지막 단계는 확인을 받은 뒤에 버튼 위치를 보여 줘요. 버튼은 직접 눌러요.', screenOf: '{0} 화면',
+      lastWarn: '마지막 단계는 확인을 받은 뒤에 버튼 위치를 보여 줘요.', screenOf: '{0} 화면',
       done: '안내 끝', lost: '길을 잃었어요', stepOf: '단계 {0} / {1}', closeBar: '닫기',
       moreCands: '다른 후보 {0}개', lessCands: '후보 접기', goal: '목표', next: '다음',
-      toHome: '처음 화면으로', howH: '이렇게 안내해요', how1: '사이트 지도에서 길을 찾아 한 단계씩 표시해요', how2: '버튼은 직접 눌러요. 안내는 누르지 않아요',
+      toHome: '처음으로', howH: '도움말', how1: '웹사이트에서 길을 찾아 한 단계씩 표시해요', how2: '안내에 따라 버튼을 눌러요',
       how3: '되돌릴 수 없는 단계는 먼저 확인을 받아요', recentH: '최근에 찾은 일', min: '접기', minAria: '안내 카드 접기',
       resumeAria: '안내 카드 펼치기, 단계 {0} / {1}', nextLast: '마지막 단계예요', goto: '테두리로 이동', gotoAria: '테두리 친 요소로 키보드 포커스 옮기기',
       restart: '여기서 다시 찾기', home: '시작 화면으로 가기', retry: '다시 확인', filled: '입력을 마쳤어요',
@@ -92,9 +93,9 @@
       pickQ: '어느 항목인가요? 고르면 그 줄에 테두리가 생겨요.', pickFilterAria: '항목 이름으로 찾기',
       pickFilterPh: '이름으로 찾기', pickNone: '맞는 항목이 없어요.',
       // (design-v2 2단계) live 항목 묶기·대상 확인
-      pickTie: '요청과 비슷한 항목이 여럿이에요. 맞는 줄을 고르세요(비슷한 것이 위에 있어요).',
-      pickNoInst: '요청에 어느 항목인지가 없어요. 맞는 줄을 고르세요.',
-      pickCross: '\'{0}\'과(와) 맞는 줄을 글자로 확인하지 못했어요. 맞는 줄을 직접 고르세요.',
+      pickTie: '요청과 비슷한 항목이 여럿이에요. 원하는 항목을 고르세요(비슷한 것이 위에 있어요).',
+      pickNoInst: '요청에 어느 항목인지가 없어요. 원하는 항목을 고르세요.',
+      pickCross: '\'{0}\'과(와) 일치하는 항목을 확인하지 못했어요. 원하는 항목을 고르세요.',
       absent: '\'{0}\'이(가) 이 목록에 안 보여요. 다른 쪽이나 검색으로 찾아보거나, 목록에서 직접 고르세요.',
       absentPick: '목록에서 직접 고르기', absentTitle: '목록에 없어요',
       mismatch: '요청한 \'{0}\'과(와) 지금 누를 대상 \'{1}\'이(가) 달라 보여요. 안내를 멈췄어요.',
@@ -129,7 +130,9 @@
     en: {
       fabAria: 'Help: open the step-by-step guide', title: 'Guide', close: 'Close',
       closeAria: 'Close the guide', askLabel: 'What you want to do',
-      askPh: 'e.g. cancel an order', voice: 'Voice', voiceSoon: 'Voice input is not available yet', voiceAria: 'Voice input (not available)',
+      askPh: 'e.g. cancel an order', voice: 'Voice', voiceSoon: 'Uses the browser’s speech recognition (Chrome sends audio to its recognition service)', voiceAria: 'Speak your request',
+      voiceOn: 'Listening. Press to stop', voiceErrDenied: 'Microphone access is needed. Allow it in the site settings next to the address bar', voiceErrNone: 'Didn’t hear anything. Press and speak again',
+      voiceErrMic: 'No microphone found', voiceErrNet: 'Couldn’t reach speech recognition. Type your request instead', voiceErr: 'Voice input failed. Type your request instead', howAria: 'How the guide works',
       find: 'Search', candsH: 'Matches', previewH: 'Route', start: 'Start guide',
       barAria: 'Step guide', stop: 'Stop', dlgTitle: 'This can’t be undone',
       dlgTitleUnk: 'This may not be reversible', ack: 'I understand this cannot be undone', ackUnk: 'I understand this may not be reversible',
@@ -536,23 +539,25 @@
   host.setAttribute('data-lang', LANG);
   // closed: 페이지가 위젯 입력칸/버튼에 손대지 못하게. 테스트(data-axis-test / config.test)만 open
   var root = N.apply(N.attach, host, [{ mode: TEST ? 'open' : 'closed' }]);
-  // 모양(docs/ui-redesign.md, 2차 2026-11-07, 색은 2026-12 브랜드 토큰 brand/colors.css로): 흰 바탕 + 오렌지 포인트 하나(글자·버튼용 #C2410C, 안내 테두리 #FF5A1F), 런처·주 버튼은 잉크 #14171F, 위험은 빨강 한 가지. 반경 8/12/16/20/32/44, 원형 50%.
+  // 모양(docs/ui-redesign.md, 2차 2026-11-07, 색은 2026-12 브랜드 토큰 brand/colors.css로): 흰 바탕 + 오렌지 포인트 하나(글자·버튼용 #C2410C, 안내 테두리 #FF5A1F), 런처·주 버튼은 잉크 #262A36, 위험은 빨강 한 가지. 반경 8/12/16/20/32/44, 원형 50%.
   // 전환 150/300ms cubic-bezier(.3,0,0,1). 떠 있는 표면은 흰 카드 + 얇은 검정 8% 선 + 그림자(흰 페이지에 묻히지 않게, 어두운 페이지에서도 흰 카드).
   // 글자: 버튼·입력 16px 이상, 보조 글자 13px 이상, 대비 4.5:1 이상. 쌓임: 테두리 2147483644 < 말풍선 2147483645 < 버튼·패널·카드 2147483646 < 확인 창 2147483647.
   // 스타일은 widget/axis-widget.css에 있다. tools/build_widget.py가 이 자리(__AXIS_CSS__)를 CSS 문자열로 바꿔 axis-widget.js를 만든다.
   var CSS = '__AXIS_CSS__';
   root.innerHTML = [
-    '<button class="fab" type="button" aria-expanded="false" aria-controls="axis-panel" aria-label="' + esc(t('fabAria')) + '"><svg class="fi" viewBox="4 4 112 112" aria-hidden="true" focusable="false"><g stroke="#F2F3F5" stroke-width="7" fill="none"><line x1="60" y1="20" x2="43.97" y2="55.62"/><line x1="38.23" y1="68.38" x2="28.1" y2="90.88"/><line x1="60" y1="20" x2="76.03" y2="55.62"/><line x1="81.77" y1="68.38" x2="91.9" y2="90.88"/><line x1="48.1" y1="62" x2="71.9" y2="62"/></g><circle cx="24" cy="100" r="10" fill="none" stroke="#F2F3F5" stroke-width="6"/><circle cx="96" cy="100" r="10" fill="none" stroke="#F2F3F5" stroke-width="6"/><circle cx="41.1" cy="62" r="7" fill="none" stroke="#F2F3F5" stroke-width="5"/><circle cx="78.9" cy="62" r="7" fill="none" stroke="#F2F3F5" stroke-width="5"/><circle cx="60" cy="20" r="14" fill="#FF6A33"/></svg></button>',
+    '<button class="fab" type="button" aria-expanded="false" aria-controls="axis-panel" aria-label="' + esc(t('fabAria')) + '"><svg class="fi" viewBox="4 4 112 112" aria-hidden="true" focusable="false"><g stroke="#262A36" stroke-width="7" fill="none"><line x1="60" y1="20" x2="43.97" y2="55.62"/><line x1="38.23" y1="68.38" x2="28.1" y2="90.88"/><line x1="60" y1="20" x2="76.03" y2="55.62"/><line x1="81.77" y1="68.38" x2="91.9" y2="90.88"/><line x1="48.1" y1="62" x2="71.9" y2="62"/></g><circle cx="24" cy="100" r="10" fill="none" stroke="#262A36" stroke-width="6"/><circle cx="96" cy="100" r="10" fill="none" stroke="#262A36" stroke-width="6"/><circle cx="41.1" cy="62" r="7" fill="none" stroke="#262A36" stroke-width="5"/><circle cx="78.9" cy="62" r="7" fill="none" stroke="#262A36" stroke-width="5"/><circle cx="60" cy="20" r="14" fill="#FF6A33"/></svg></button>',
     '<section class="panel" id="axis-panel" role="dialog" aria-modal="false" aria-labelledby="axis-title" hidden>',
     ' <div class="head"><button type="button" class="ib back" hidden><span class="sr">' + esc(t('toHome')) + '</span></button><h2 id="axis-title">' + esc(t('title')) + '</h2>',
+    '  <button type="button" class="ib info" aria-expanded="false" aria-controls="axis-how" aria-label="' + esc(t('howAria')) + '"></button>',
     '  <button type="button" class="ib x" aria-label="' + esc(t('closeAria')) + '"><span class="sr">' + esc(t('close')) + '</span></button></div>',
     ' <form class="ask"><label for="axis-q">' + esc(t('askLabel')) + '</label>',
     '  <div class="pill"><input id="axis-q" type="text" autocomplete="off" placeholder="' + esc(t('askPh')) + '">',
-    '  <span title="' + esc(t('voiceSoon')) + '"><button type="button" class="voice" disabled aria-disabled="true" aria-label="' + esc(t('voiceAria')) + '"></button></span>',
+    '  <button type="button" class="voice" aria-pressed="false" title="' + esc(t('voiceSoon')) + '" aria-label="' + esc(t('voiceAria')) + '"></button>',
     '  <button type="submit" class="primary go" aria-label="' + esc(t('find')) + '"><span class="sr">' + esc(t('find')) + '</span></button></div></form>',
     ' <p class="status" role="status" aria-live="polite"></p>',
     ' <p class="note integrity" hidden></p>',
-    ' <div class="home"><h3>' + esc(t('howH')) + '</h3><ul class="how"><li>' + esc(t('how1')) + '</li><li>' + esc(t('how2')) + '</li><li class="d">' + esc(t('how3')) + '</li></ul>',
+    ' <div class="howpop" id="axis-how" role="tooltip" hidden><h3>' + esc(t('howH')) + '</h3><ul class="how"><li>' + esc(t('how1')) + '</li><li>' + esc(t('how2')) + '</li><li class="d">' + esc(t('how3')) + '</li></ul></div>',
+    ' <div class="home">',
     '  <div class="recent" hidden><h3>' + esc(t('recentH')) + '</h3><button type="button" class="again"></button></div></div>',
     ' <div class="cands" hidden><h3>' + esc(t('candsH')) + ' <span class="num n-c"></span></h3><ul class="c"></ul></div>',
     ' <div class="preview" hidden><h3>' + esc(t('previewH')) + ' <span class="num n-s"></span></h3><ol></ol><p class="warn" hidden></p>',
@@ -1514,11 +1519,11 @@
     var r = S.result, cands = $('.cands'), prev = $('.preview');
     // 라운지: 결과가 없으면 첫 화면(안내 방식 + 최근 찾은 일), 있으면 같은 화면에 결과와 '처음 화면으로'
     var hasRes = !!(r && (r.candidates.length || S.plan));
-    $('.home').hidden = hasRes;
     $('.back').hidden = !hasRes;
     if (hasRes) host.setAttribute('data-has-result', ''); else host.removeAttribute('data-has-result');
     var rec = $('.recent'), last = !hasRes && S.lastQuery && S.lastQuery !== S.query ? S.lastQuery : '';   // 방금 실패한 요청은 다시 안 보임
     rec.hidden = !last;
+    $('.home').hidden = hasRes || !last;      // 안내 방식은 제목 옆 (i) 팝오버로 옮겼으므로, 최근 항목이 없으면 이 칸은 비어 있다
     if (last) $('.again').textContent = last;
     cands.hidden = !(r && r.candidates.length);
     prev.hidden = !(S.phase === 'preview' && S.plan);
@@ -1826,6 +1831,52 @@
     render();
     $('#axis-q').focus();   // 입력칸은 다시 만들지 않으므로 적던 요청이 그대로 남아 있다
   });
+  // 제목 옆 (i): 안내 방식을 팝오버로. 누르면 열고 닫음, Esc나 다른 곳을 누르면 닫음
+  function setHow(open) {
+    $('.howpop').hidden = !open;
+    if (open) host.setAttribute('data-how', ''); else host.removeAttribute('data-how');   // 열린 동안 패널을 팝오버가 안 잘릴 만큼 키움
+    $('.info').setAttribute('aria-expanded', String(open));
+  }
+  listen($('.info'), 'click', function (e) { e.stopPropagation(); setHow($('.howpop').hidden); });
+  listen(root, 'click', function (e) {
+    var p = e.composedPath ? e.composedPath() : [];
+    if (!$('.howpop').hidden && p.indexOf($('.howpop')) < 0 && p.indexOf($('.info')) < 0) setHow(false);
+  });
+  listen(document, 'pointerdown', function (e) {      // 위젯 밖(페이지) 누름: closed shadow라 경로에는 host만 보인다
+    var p = e.composedPath ? e.composedPath() : [];
+    if (!$('.howpop').hidden && p.indexOf(host) < 0) setHow(false);
+  }, true);
+  // 음성 입력: 브라우저 기본 음성 인식(Web Speech API). 지원하지 않으면 버튼을 뺀다. 인식한 글은 입력칸에만 넣고(자동으로 찾지 않음)
+  // 사용자가 확인한 뒤 '찾기'를 누른다. 페이지가 인식 객체를 바꿔 치기해도 그 글이 바로 서버로 가지 않게 하려는 이유도 있다
+  (function () {
+    var btn = $('.voice'), SR = G.SpeechRecognition || G.webkitSpeechRecognition, rec = null, on = false;
+    if (!SR) { btn.remove(); return; }
+    function stateOff() { on = false; btn.setAttribute('aria-pressed', 'false'); btn.setAttribute('aria-label', t('voiceAria')); }
+    function stop() { try { if (rec) rec.stop(); } catch (e) { /* 이미 끝남 */ } }
+    listen(btn, 'click', function () {
+      if (on) { stop(); return; }
+      try {
+        rec = new SR();
+        rec.lang = LANG === 'en' ? 'en-US' : 'ko-KR';
+        rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
+        rec.onresult = function (ev) {
+          var txt = '';
+          for (var i = 0; i < ev.results.length; i++) txt += ev.results[i][0].transcript;
+          $('#axis-q').value = txt.slice(0, 200);
+        };
+        rec.onerror = function (ev) {
+          var k = ev && ev.error;
+          setStatus(k === 'aborted' ? '' : t(k === 'not-allowed' || k === 'service-not-allowed' ? 'voiceErrDenied' : k === 'no-speech' ? 'voiceErrNone'
+            : k === 'audio-capture' ? 'voiceErrMic' : k === 'network' ? 'voiceErrNet' : 'voiceErr'));
+        };
+        rec.onend = function () { stateOff(); if ($('#axis-q').value) $('#axis-q').focus(); };
+        setStatus('');
+        rec.start();
+        on = true; btn.setAttribute('aria-pressed', 'true'); btn.setAttribute('aria-label', t('voiceOn'));
+        setStatus(t('voiceOn'));
+      } catch (e) { stateOff(); setStatus(t('voiceErr')); }
+    });
+  })();
   // 최근 찾은 일: 위젯 자기 입력칸(shadow root 안)의 기본값으로만 보여 주고 바로 다시 찾는다. 페이지 입력칸은 절대 건드리지 않음
   listen($('.again'), 'click', function () { $('#axis-q').defaultValue = S.lastQuery || ''; ask(S.lastQuery); });
   // 제출은 항상 막고(페이지 이동 방지), 바로 앞에 진짜 사용자 입력(입력칸 Enter / 찾기 버튼 클릭)이 있을 때만 묻는다.
@@ -1849,6 +1900,7 @@
       { plan_step: S.pos, reason: 'confirm', decision: 'user_reject' }, 'user_reject'));
   });
   listen(root, 'keydown', function (e) {
+    if (e.key === 'Escape' && !$('.howpop').hidden) { setHow(false); $('.info').focus(); return; }
     if (e.key === 'Escape' && !$('.panel').hidden) { S.phase = 'closed'; render(); $('.fab').focus(); }
   });
   // 확인 창 "버튼 위치 보기": 진짜 클릭 + 체크 + 서버가 준 1회용 nonce. 서버가 확인을 기록해야 locator를 준다

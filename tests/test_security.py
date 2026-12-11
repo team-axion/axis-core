@@ -611,7 +611,7 @@ def test_csp_sri(browser):
             page.close()
     finally:
         hs.shutdown()
-    styled = "fixed rgb(20, 23, 31)"   # 위젯 런처 배경(브랜드 잉크 #14171F). 스타일시트가 적용됐는지 보는 값
+    styled = "fixed rgb(255, 255, 255)"   # 위젯 런처 배경(지금 흰색). 스타일시트가 적용됐는지 보는 값(position:fixed + 배경). 런처 색을 바꾸면 여기도 맞춘다
     assert out["strict_csp"] == {"ready": "1", "style_violations": 0, "fab": styled, "preview": True}, out
     assert out["strict_csp_sri"] == out["strict_csp"] and out["sri_wrong"]["ready"] is None, out
     assert out["no_connect_src"]["ready"] == "1" and out["no_connect_src"]["preview"] is False, out

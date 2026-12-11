@@ -83,7 +83,7 @@ def test_im_lost(page):
            "msg": page.locator("axis-help .bar .msg").inner_text(), "src0": attr(page, "data-src0"),
            "phase": attr(page, "data-phase")}
     page.locator("axis-help .stop").click()
-    assert out["button"] == "길을 모르겠어요" and out["msg"] == "지금 화면에서 가는 길을 다시 찾았어요." and out["phase"] == "guide", out
+    assert out["button"] == "길을 모르겠어요" and out["msg"] == "가는 길을 다시 찾았어요." and out["phase"] == "guide", out
     assert out["src0"] == CTX["help_state"], out
     RESULTS["im_lost"] = out
 
@@ -117,6 +117,50 @@ def test_reduced_motion_and_sizes(browser):
     RESULTS["reduced_motion_sizes"] = out
 
 
+def test_info_popover_and_voice(browser):
+    """제목 옆 (i)가 안내 방식을 팝오버로 보여 주고(Esc/바깥 누름으로 닫힘), 음성 버튼은 브라우저 음성 인식에 이어지며 없으면 빠진다."""
+    fake = """class FakeSR { constructor() { window.__rec = this; } start() { setTimeout(() => {
+        if (window.__err) { this.onerror({ error: window.__err }); } else { this.onresult({ results: [[{ transcript: '주문 취소하고 싶어' }]] }); } this.onend(); }, 150); }
+      stop() { this.onend(); } }
+      window.SpeechRecognition = FakeSR; window.webkitSpeechRecognition = FakeSR;"""
+    hidden = f"() => {W}.shadowRoot.querySelector('.howpop').hidden"
+    out = {}
+    with_tag("")
+    for name, init in (("ok", fake), ("denied", fake + " window.__err = 'not-allowed';"),
+                       ("none", "delete window.SpeechRecognition; delete window.webkitSpeechRecognition;")):
+        ctx = browser.new_context(viewport={"width": 1280, "height": 900})
+        page = ctx.new_page()
+        page.add_init_script(init)
+        page.goto(CTX["origin"] + "/")
+        wait_attr(page, "data-ready", "1")
+        page.locator("axis-help .fab").click()
+        if name == "ok":
+            assert page.evaluate(hidden), "팝오버는 처음에 닫혀 있다"
+            page.locator("axis-help .info").click()
+            assert not page.evaluate(hidden) and page.locator("axis-help .info").get_attribute("aria-expanded") == "true"
+            body = page.evaluate(f"() => {W}.shadowRoot.querySelector('.howpop').textContent")
+            assert body.startswith("도움말") and "되돌릴 수 없는 단계" in body, body   # 제목은 형이 "도움말"로 바꿈
+            page.keyboard.press("Escape")                         # Esc는 팝오버만 닫고 패널은 둔다
+            assert page.evaluate(hidden) and not page.evaluate(f"() => {W}.shadowRoot.querySelector('.panel').hidden")
+            page.locator("axis-help .info").click()
+            page.mouse.click(40, 400)                             # 페이지를 누르면 닫힌다
+            assert page.evaluate(hidden)
+            page.locator("axis-help .voice").click()
+            page.wait_for_function(f"() => {W}.shadowRoot.querySelector('#axis-q').value === '주문 취소하고 싶어'")
+            page.wait_for_function(f"() => {W}.shadowRoot.querySelector('.voice').getAttribute('aria-pressed') === 'false'")
+            out["voice_text"] = page.locator("axis-help #axis-q").input_value()
+            assert page.evaluate(f"() => !{W}.shadowRoot.querySelector('.panel .preview') || {W}.shadowRoot.querySelector('.preview').hidden"), "음성은 입력칸만 채우고 자동으로 찾지 않는다"
+        elif name == "denied":
+            page.locator("axis-help .voice").click()
+            page.wait_for_function(f"() => {W}.shadowRoot.querySelector('.status').textContent.includes('마이크 권한')")
+            out["denied"] = page.evaluate(f"() => {W}.shadowRoot.querySelector('.status').textContent")
+        else:
+            out["none_voice_buttons"] = page.locator("axis-help .voice").count()
+            assert out["none_voice_buttons"] == 0, "음성 인식이 없는 브라우저에는 마이크 버튼이 없다"
+        ctx.close()
+    RESULTS["info_voice"] = out
+
+
 def run(name, fn, *a):
     t = time.time()
     try:
@@ -146,6 +190,7 @@ def main():
         ok &= run("data-lang=en: all widget UI strings + server step text", test_lang_en, browser)
         ok &= run("I'm lost: restart planning from the current page", test_im_lost, page)
         ok &= run("prefers-reduced-motion + font>=16px / tap>=44px", test_reduced_motion_and_sizes, browser)
+        ok &= run("info popover + voice input", test_info_popover_and_voice, browser)
         browser.close()
     srv.shutdown()
     server.should_exit = True

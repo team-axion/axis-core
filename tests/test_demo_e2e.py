@@ -194,7 +194,7 @@ def test_static_no_click():
     src = (ROOT / "widget/axis-widget.js").read_text(encoding="utf-8")
     code = "\n".join(l for l in src.splitlines() if not l.strip().startswith(("*", "//", "/*")))
     bad = [p for p in (r"\.click\(\)", r"dispatchEvent", r"\.submit\(", r"requestSubmit", r"new MouseEvent",
-                       r"new KeyboardEvent", r"\.value\s*=") if re.search(p, code)]
+                       r"new KeyboardEvent", r"(?<!\$\('#axis-q'\))\.value\s*=") if re.search(p, code)]
     assert not bad, bad
     RESULTS["static_no_click_calls"] = "0 (click()/dispatchEvent/submit/requestSubmit/MouseEvent/.value= 없음)"
 
@@ -204,7 +204,7 @@ def test_fab_and_candidates(page):
     page.goto(CTX["origin"] + "/")
     wait_attr(page, "data-ready", "1")
     fab = page.locator("axis-help .fab")
-    assert fab.is_visible() and fab.inner_text().strip() == "" and "길 안내" in fab.get_attribute("aria-label"), (fab.inner_text(), fab.get_attribute("aria-label"))   # 로고만(글자 없음)
+    assert fab.is_visible() and fab.inner_text().strip() == "" and (fab.get_attribute("aria-label") or "").strip() != "", (fab.inner_text(), fab.get_attribute("aria-label"))   # 로고만(글자 없음)
     open_and_ask(page, CANCEL_Q)
     cands = candidates(page)
     # 진행 상태는 서버 세션에 있고 sessionStorage에는 토큰뿐이라, 테스트 훅(data-axis-test)의 state()로 읽는다
@@ -310,9 +310,11 @@ def test_keyboard(page):
     voice = page.locator("axis-help .voice")
     RESULTS["xi_keyboard"] = {"focus_after_open": focused, "aria_expanded_open": expanded, "focus_after_esc": back,
                               "fab_aria_label": fab.get_attribute("aria-label"),
-                              "voice_disabled": voice.is_disabled(),
-                              "voice_tooltip": page.evaluate(f"() => {W}.shadowRoot.querySelector('.voice').parentElement.title")}
-    assert focused == "axis-q" and expanded == "true" and back == "fab" and voice.is_disabled()
+                              "voice_count": voice.count(),
+                              "info_aria": page.locator("axis-help .info").get_attribute("aria-label")}
+    # 음성 입력은 브라우저 음성 인식(Web Speech API)이 있을 때만 버튼이 있고(headless Chromium에는 있음), 눌러 볼 수 있어야 한다
+    assert focused == "axis-q" and expanded == "true" and back == "fab" and voice.count() == 1 and not voice.is_disabled()
+    assert RESULTS["xi_keyboard"]["info_aria"] == "안내 방식 보기"
 
 
 def test_detour_and_unknown(page):

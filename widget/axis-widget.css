@@ -157,17 +157,17 @@ a.home:hover {
   min-width:56px;
   padding:0;
   border-radius:50%;
-  background:var(--brand-ink);
-  color:#fff;
-  box-shadow:0 0 0 2px var(--halo),0 6px 16px rgba(0,0,0,.22),0 2px 4px rgba(0,0,0,.14);
+  background:var(--bg);
+  color:var(--brand-ink);
+  box-shadow:0 6px 16px rgba(0,0,0,.22),0 2px 4px rgba(0,0,0,.14);
   transition:background-color var(--d1) var(--ease),transform var(--d1) var(--ease),box-shadow var(--d1) var(--ease);
 }
 .fab:hover {
-  background:var(--brand-ink-2);
+  background:var(--bg-2);
   transform:scale(1.04);
 }
 .fab[aria-expanded=true] {
-  background:var(--brand-ink-2);
+  background:var(--bg);
   box-shadow:0 0 0 2px var(--halo),0 0 0 4px var(--ring),0 6px 16px rgba(0,0,0,.22);
 }
 .fab:focus-visible {
@@ -177,8 +177,8 @@ a.home:hover {
 }
 .fi {
   display:block;
-  width:34px;
-  height:34px;
+  width:30px;
+  height:30px;
   flex:none;
 }
 :host([data-fabside=left]) .fab {
@@ -243,6 +243,7 @@ a.home:hover {
   gap:4px;
   padding:12px 10px 8px 20px;
   background:var(--bg);
+  border-radius:var(--r20) var(--r20) 0 0;      /* 팝오버가 열려 overflow가 풀려도 패널의 둥근 모서리 밖으로 안 삐져나오게 */
 }
 .head h2 {
   flex:1;
@@ -271,6 +272,14 @@ a.home:hover {
   background:currentColor;
   -webkit-mask:var(--ic) center/contain no-repeat;
   mask:var(--ic) center/contain no-repeat;
+}
+.info {
+  --ic:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%279%27/%3E%3Cpath d=%27M12 11v5.2%27/%3E%3Ccircle cx=%2712%27 cy=%277.6%27 r=%271%27 fill=%27black%27 stroke=%27none%27/%3E%3C/svg%3E");
+  color:var(--muted);
+}
+.info[aria-expanded=true] {
+  background:var(--bg-2);
+  color:var(--text);
 }
 .x {
   --ic:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.2%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M6 6l12 12M18 6 6 18%27/%3E%3C/svg%3E");
@@ -349,8 +358,23 @@ input[type=text]::placeholder {
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27%3E%3Crect x=%279%27 y=%273%27 width=%276%27 height=%2711%27 rx=%273%27/%3E%3Cpath d=%27M5 11a7 7 0 0 0 14 0M12 18v3%27/%3E%3C/svg%3E") center/contain no-repeat;
   mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27%3E%3Crect x=%279%27 y=%273%27 width=%276%27 height=%2711%27 rx=%273%27/%3E%3Cpath d=%27M5 11a7 7 0 0 0 14 0M12 18v3%27/%3E%3C/svg%3E") center/contain no-repeat;
 }
-.voice[disabled] {
-  background:transparent;
+.voice:hover {
+  background:var(--bg-2);
+}
+.voice[aria-pressed=true] {
+  background:var(--point-10);
+  color:var(--point);
+  animation:vpulse 1.2s ease-in-out infinite;
+}
+@keyframes vpulse {
+  50% {
+    box-shadow:0 0 0 6px var(--ring-glow);
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .voice[aria-pressed=true] {
+    animation:none;
+  }
 }
 .go {
   width:44px;
@@ -391,6 +415,32 @@ input[type=text]::placeholder {
 .panel > .note {
   margin-left:20px;
   margin-right:20px;
+}
+
+/* 안내 방식 팝오버(제목 옆 (i)). 패널은 스크롤 영역이라 열려 있는 동안만 overflow를 풀어 팝오버가 패널 밖으로 넘쳐 보이게 한다 */
+:host([data-how]) .panel {
+  overflow:visible;
+}
+.howpop {
+  position:absolute;
+  z-index:3;
+  top:52px;
+  right:12px;
+  width:min(300px,calc(100% - 24px));
+  padding:10px 16px 6px;
+  border-radius:var(--r16);
+  background:var(--bg);
+  box-shadow:var(--shadow);
+}
+.panel .howpop h3 {
+  margin:0 0 4px;
+}
+.howpop .how {
+  padding:0;
+  background:transparent;
+}
+.howpop .how li {
+  padding:6px 0;
 }
 
 /* 첫 화면 내용 */
@@ -597,6 +647,7 @@ ul.c button[disabled],ul.c button[disabled]:hover {
   margin:16px -20px 0;
   padding:12px 20px 20px;
   background:var(--bg);
+  border-radius:0 0 var(--r20) var(--r20);
   box-shadow:0 -1px 0 var(--line);
 }
 .preview .start {
