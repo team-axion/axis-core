@@ -46,18 +46,27 @@ def build() -> None:
     sync_extension.sync()
 
 
+def _stamp() -> tuple:
+    try:
+        return (CSS.stat().st_mtime_ns, SRC.stat().st_mtime_ns)
+    except OSError:                    # 편집기가 저장하면서 파일을 잠깐 바꿔치는 순간
+        return (-1, -1)
+
+
 def watch() -> None:
     last = None
-    print("watching widget/axis-widget.css, axis-widget.src.js (Ctrl-C로 끝)")
+    print("watching widget/axis-widget.css, axis-widget.src.js (Ctrl-C로 끝)", flush=True)
     while True:
-        cur = (CSS.stat().st_mtime_ns, SRC.stat().st_mtime_ns)
-        if cur != last:
+        cur = _stamp()
+        if cur != last and cur != (-1, -1):
             last = cur
             try:
                 build()
-                print(time.strftime("%H:%M:%S"), "built", OUT.name, f"{OUT.stat().st_size} bytes")
-            except Exception as e:      # 고치는 중 문법이 깨져도 감시는 계속
-                print(time.strftime("%H:%M:%S"), "build failed:", e)
+                print(time.strftime("%H:%M:%S"), "built", OUT.name, f"{OUT.stat().st_size} bytes", flush=True)
+            except BaseException as e:    # 고치는 중 문법이 깨져도 감시는 계속(SystemExit 포함)
+                if isinstance(e, KeyboardInterrupt):
+                    raise
+                print(time.strftime("%H:%M:%S"), "build failed:", e, flush=True)
         time.sleep(0.3)
 
 
