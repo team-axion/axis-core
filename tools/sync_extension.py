@@ -9,13 +9,17 @@ import shutil
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 ROOT = Path(__file__).resolve().parents[1]
 PAIRS = [(ROOT / "observer" / "observer.js", ROOT / "extension" / "observer.js"),
          (ROOT / "widget" / "axis-widget.js", ROOT / "extension" / "axis-widget.js")]
 
 
 def stale() -> list[str]:
-    return [d.name for s, d in PAIRS if not d.exists() or d.read_bytes() != s.read_bytes()]
+    import build_widget
+    bad = ["axis-widget.js(build)"] if build_widget.stale() else []      # css/src를 고치고 빌드를 안 한 경우
+    return bad + [d.name for s, d in PAIRS if not d.exists() or d.read_bytes() != s.read_bytes()]
 
 
 def sync() -> None:
