@@ -1,39 +1,26 @@
 {
   "manifest_version": 3,
-  "name": "AXIS 안내 (데모 주입기)",
-  "version": "0.3",
-  "description": "운영자 <script>가 없는 사이트에 AXIS 안내 위젯(같은 axis-widget.js)을 격리 월드로 넣는다. 서버 http://127.0.0.1:8765.",
+  "name": "AXIS 길 안내",
+  "version": "0.4",
+  "description": "서버가 지도를 가진 사이트로 알려 준 페이지에서만(사용자가 허용한 사이트) AXIS 안내 위젯을 격리 월드로 넣는다.",
   "background": {
     "service_worker": "background.js"
   },
   "host_permissions": [
-    "http://127.0.0.1:8765/*",
-    "http://localhost:8765/*"
-  ],
-  "content_scripts": [
-    {
-      "matches": [
-        "http://127.0.0.1/*",
-        "http://localhost/*",
-        "https://www.gov.uk/*"
-      ],
-      "js": [
-        "config.js",
-        "observer.js",
-        "cs.js",
-        "axis-widget.js"
-      ],
-      "run_at": "document_idle",
-      "all_frames": false
-    }
+    "https://desktop-3u3ct3d.taile2e3e8.ts.net:10000/*"
   ],
   "permissions": [
     "storage",
-    "activeTab"
+    "activeTab",
+    "scripting"
   ],
   "action": {
     "default_popup": "popup.html",
     "default_title": "AXIS 길 안내"
   },
-  "options_page": "options.html"
+  "options_page": "options.html",
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ]
 }

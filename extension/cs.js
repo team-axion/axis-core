@@ -3,10 +3,10 @@
 // 세션 토큰은 페이지 sessionStorage가 아니라 백그라운드의 chrome.storage.session(탭별)에 둔다.
 (function () {
   var c = globalThis.AXIS_EXT_CONFIG;
-  function glob(p) { return new RegExp('^' + p.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*') + '$'); }
-  var hit = c && c.sites.filter(function (s) { return glob(s.match).test(location.href); })[0];
-  if (!hit) {
-    // manifest matches(127.0.0.1 아무 포트 등)에는 들지만 설정에 없는 페이지: 위젯이 페이지 DOM에서 설정을 찾지 않게 표시(리뷰 2 B2)
+  // 어느 사이트인지는 background가 서버 목록(+사용자가 허용한 출처)으로 정해 이 파일보다 먼저 AXIS_EXT_HIT로 둔다.
+  var hit = globalThis.AXIS_EXT_HIT;
+  if (!c || !hit || typeof hit.site !== 'string') {
+    // 위젯이 페이지 DOM에서 설정을 찾지 않게 표시(리뷰 2 B2)
     globalThis.AXIS_WIDGET_CONFIG = Object.freeze({ off: true });
     return;
   }

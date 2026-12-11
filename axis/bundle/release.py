@@ -6,7 +6,7 @@
 확장 검사:
   - config.js의 AXIS_EXT_CONFIG에 `test` 칸이 아예 없어야 함(주석 빼고). test: true면 위젯 shadow root가 열린다(자동 테스트 전용).
   - config.js server가 loopback이 아니면 https만. manifest host_permissions = 그 서버 출처만, <all_urls>/와일드카드 호스트 없음,
-    permissions ⊆ {storage, activeTab}, externally_connectable 없음, content_scripts all_frames=false.
+    permissions ⊆ {storage, activeTab, scripting}, optional_host_permissions는 http/https 전체 두 패턴만(사이트별 사용자 허용 때만 켜짐), externally_connectable 없음, content_scripts all_frames=false.
   - extension/의 위젯/관측기 사본이 원본과 같음(tools/sync_extension.py).
 비밀 검사(레포 루트):
   - git이 추적하는 파일 중 *.key, *.pem, .env, secrets/ 아래 파일, session.key, admin_token 없음.
@@ -21,7 +21,8 @@ import subprocess
 from pathlib import Path
 from urllib.parse import urlparse
 
-ALLOWED_PERMS = {"storage", "activeTab"}
+ALLOWED_PERMS = {"storage", "activeTab", "scripting"}
+OPTIONAL_HOSTS = {"http://*/*", "https://*/*"}     # 사용자가 사이트별로 허용할 때만 생기는 권한(서버 목록 기반 주입)
 DOCKERIGNORE_MUST = (".env", "*.key", "secrets", "axis.db", ".bundle-data", ".venv")
 SECRET_ENV = ("AXIS_ADMIN_TOKEN", "AXIS_SESSION_KEY")
 
@@ -63,6 +64,11 @@ def check_extension(ext: Path) -> list[str]:
             errs.append(f"host_permissions에 와일드카드 호스트: {h}")
         elif su.hostname and hu.hostname != su.hostname and not (_loopback(hu.hostname) and _loopback(su.hostname)):
             errs.append(f"host_permissions가 서버({su.hostname}) 말고 다른 곳: {h}")
+    oh = set(man.get("optional_host_permissions", [])) - OPTIONAL_HOSTS
+    if oh:
+        errs.append(f"optional_host_permissions가 정해진 두 패턴 밖: {sorted(oh)}")
+    if re.search(r"\bsites\s*:\s*\[\s*[^\s\]]", cfg):
+        errs.append("extension/config.js sites(개발용 추가 출처)가 비어 있지 않음: 배포본은 서버 /sites 목록만 쓴다")
     extra = set(man.get("permissions", [])) - ALLOWED_PERMS
     if extra:
         errs.append(f"permissions가 너무 넓음: {sorted(extra)} (허용 {sorted(ALLOWED_PERMS)})")

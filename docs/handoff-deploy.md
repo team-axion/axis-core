@@ -175,16 +175,15 @@ AXIS_DEMO_SITES=0
 
 ## 6. 확장 배포(공개 서버를 쓸 때)
 
-서버 주소가 세 파일에 있다. 하나라도 빠지면 zip은 검사를 통과해도 서버에 닿지 않는다.
+서버 주소가 두 파일에 있다(v0.4부터 `background.js`는 `config.js`를 읽어 쓴다). 하나라도 빠지면 zip은 검사를 통과해도 서버에 닿지 않는다.
 
-- [ ] `extension/config.js`의 `server`를 https 주소로, `sites`를 위젯을 띄울 사이트 주소 패턴으로 바꾼다.
-- [ ] `extension/manifest.json`의 `host_permissions`를 그 서버 하나로, `content_scripts.matches`를 위젯을 띄울 사이트로 바꾼다(loopback이 아닌 http, `<all_urls>`, 와일드카드 호스트는 검사에서 실패).
-- [ ] `extension/background.js`의 `ALLOWED` 정규식(지금 `^http://(127.0.0.1|localhost):8765/`)을 새 서버 출처로 바꾼다. background 워커가 이 정규식에 안 맞는 요청은 버리는데, `check_release`는 이 파일을 보지 않는다 [파일].
+- [ ] `extension/config.js`의 `server`를 https 주소로(사이트 목록은 서버 `GET /sites`가 정하므로 `sites`는 빈 목록으로 둔다. 비어 있지 않으면 검사 실패).
+- [ ] `extension/manifest.json`의 `host_permissions`를 그 서버 하나로. 사이트별 권한은 `optional_host_permissions`(http/https 전체 두 패턴, 사용자가 팝업에서 사이트마다 허용할 때만 켜짐)이라 사이트를 더해도 manifest를 안 고친다. loopback이 아닌 http, `<all_urls>`, 와일드카드 호스트는 `host_permissions`에서 검사 실패.
 - [ ] `config.js`에 `test`라는 낱말을 넣지 않는다. 주석 밖에서 대소문자 상관없이 낱말 `test`가 보이면 실패하므로 `https://test.example.org` 같은 주소도 실패한다 [파일 `axis/bundle/release.py`].
 - [ ] `python scripts/pack_extension.py`를 돌리면 `dist/axis-extension-<버전>.zip`이 생긴다. 검사를 통과할 때만 만들고, zip 안 `cs.js`의 test 훅은 꺼진다.
 - [ ] 데모처럼 로컬 서버만 쓰면 지금 `extension/`을 그대로 쓴다. `chrome://extensions`에서 개발자 모드를 켜고 '압축해제된 확장 프로그램을 로드합니다'로 `extension/` 폴더를 고른다.
 
-[측정] 지금 `extension/`(서버 127.0.0.1)로 `dist/axis-extension-0.3.zip`을 만들었고 파일 11개가 들어갔다. https 서버로 바꾼 판은 만들어 보지 않았다.
+[측정] v0.4(서버 `https://desktop-3u3ct3d.taile2e3e8.ts.net:10000`)로 `scripts/pack_extension.py`가 zip을 만들고 검사를 통과한다(2026-12 팀 서버, `docs/extension.md`).
 
 ## 7. 운영
 

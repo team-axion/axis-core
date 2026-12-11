@@ -14,6 +14,7 @@
 from __future__ import annotations
 
 import io
+import re
 import contextlib
 import json
 import shutil
@@ -104,9 +105,10 @@ def test_d_manifest_widening():
              "wildcard_host": lambda m: m["host_permissions"].append("https://*.example.com/*"),
              "other_server": lambda m: m["host_permissions"].append("https://evil.example/*"),
              "externally_connectable": lambda m: m.update(externally_connectable={"matches": ["https://*.gov.uk/*"]}),
-             "all_frames": lambda m: m["content_scripts"][0].update(all_frames=True),
-             "cs_all_urls": lambda m: m["content_scripts"][0]["matches"].append("<all_urls>"),
-             "more_perms": lambda m: m["permissions"].extend(["tabs", "scripting"])}
+             "all_frames": lambda m: m.update(content_scripts=[{"matches": ["https://a.example/*"], "js": ["cs.js"], "all_frames": True}]),
+             "cs_all_urls": lambda m: m.update(content_scripts=[{"matches": ["<all_urls>"], "js": ["cs.js"]}]),
+             "more_perms": lambda m: m["permissions"].extend(["tabs", "webRequest"]),
+             "optional_hosts_wider": lambda m: m["optional_host_permissions"].append("<all_urls>")}
     for k, f in cases.items():
         d = ext_copy(f"man-{k}")
         m = json.loads((d / "manifest.json").read_text())
@@ -118,13 +120,23 @@ def test_d_manifest_widening():
     RESULTS["d"] = {k: v[0] for k, v in out.items()}
 
 
+def test_d2_dev_sites_blocked():
+    d = ext_copy("ext-devsites")
+    c = (d / "config.js").read_text()
+    (d / "config.js").write_text(c.replace("sites: []", "sites: [{ origin: 'http://127.0.0.1:8000', site: 'mini-admin' }]"))
+    errs = check_extension(d)
+    assert any("sites" in e for e in errs), errs
+    RESULTS["d2"] = {"error": errs[0]}
+
+
 def test_e_http_server():
     d = ext_copy("ext-http")
-    (d / "config.js").write_text((d / "config.js").read_text().replace("http://127.0.0.1:8765", "http://axis.example.org"))
+    srv = re.search(r"server:\s*'([^']+)'", (d / "config.js").read_text()).group(1)
+    (d / "config.js").write_text((d / "config.js").read_text().replace(srv, "http://axis.example.org"))
     errs = check_extension(d)
     assert any("https" in e for e in errs), errs
     d2 = ext_copy("ext-https")
-    (d2 / "config.js").write_text((d2 / "config.js").read_text().replace("http://127.0.0.1:8765", "https://axis.example.org"))
+    (d2 / "config.js").write_text((d2 / "config.js").read_text().replace(srv, "https://axis.example.org"))
     m = json.loads((d2 / "manifest.json").read_text())
     m["host_permissions"] = ["https://axis.example.org/*"]
     (d2 / "manifest.json").write_text(json.dumps(m))
@@ -180,7 +192,7 @@ def test_g_bundle_defaults():
 
 
 def main() -> int:
-    tests = [test_a_repo_ok, test_b_test_true_blocked, test_c_other_spellings, test_d_manifest_widening, test_e_http_server,
+    tests = [test_a_repo_ok, test_b_test_true_blocked, test_c_other_spellings, test_d_manifest_widening, test_d2_dev_sites_blocked, test_e_http_server,
              test_f_secrets, test_g_bundle_defaults]
     passed = 0
     for t in tests:

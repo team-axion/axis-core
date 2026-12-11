@@ -435,17 +435,19 @@ def test_db_and_llm():
 
 # ───────────────────────── 확장(MV3) ─────────────────────────
 def ext_copy(server_port: int, site_port: int) -> Path:
-    """extension/을 임시로 복사해 테스트 포트로 설정만 바꾼다(원본은 8765/8000 고정)."""
+    """extension/을 임시로 복사해 테스트 서버·사이트 포트로 설정만 바꾼다(원본은 운영 서버 주소, 개발용 sites 비어 있음).
+    허용 팝업은 자동 시험이 못 누르므로, 이 사본에서만 loopback 호스트 권한을 manifest에 미리 둔다."""
     from tools.sync_extension import stale
     assert not stale(), f"extension 사본이 오래됨: python tools/sync_extension.py ({stale()})"
     d = TMP / "ext"
     shutil.copytree(ROOT / "extension", d)
-    (d / "config.js").write_text((d / "config.js").read_text().replace("8765", str(server_port))
-                                 .replace("127.0.0.1:8000", f"127.0.0.1:{site_port}")
-                                 .replace("  lang: 'ko',", "  lang: 'ko',\n  test: true,"))   # shadow root open (테스트 훅)
-    (d / "background.js").write_text((d / "background.js").read_text().replace("8765", str(server_port)))
+    cfg = (d / "config.js").read_text()
+    cfg = re.sub(r"server:\s*'[^']+'", f"server: 'http://127.0.0.1:{server_port}'", cfg)
+    cfg = cfg.replace("sites: []", f"sites: [{{ origin: 'http://127.0.0.1:{site_port}', site: 'mini-admin' }}]")
+    cfg = cfg.replace("  lang: 'ko',", "  lang: 'ko',\n  test: true,")   # shadow root open (테스트 훅)
+    (d / "config.js").write_text(cfg)
     man = json.loads((d / "manifest.json").read_text())
-    man["host_permissions"] = [f"http://127.0.0.1:{server_port}/*"]
+    man["host_permissions"] = [f"http://127.0.0.1:{server_port}/*", "http://127.0.0.1/*"]
     (d / "manifest.json").write_text(json.dumps(man, ensure_ascii=False))
     return d
 
@@ -465,6 +467,14 @@ def test_extension(p):
         # 예전에는 여기서 return해서 확장 검사를 못 해도 PASS로 찍혔다(리뷰 1). 건너뛰려면 --no-extension
         raise RuntimeError("extension launch failed (use --no-extension to skip on purpose)") from e
     try:
+        # 위젯은 서비스 워커가 탭 로드 완료를 보고 넣는다(정적 content script가 아님): 워커가 뜬 뒤에 페이지를 연다
+        sw = bctx.service_workers[0] if bctx.service_workers else bctx.wait_for_event("serviceworker", timeout=15000)
+        for _ in range(50):                  # 워커 스크립트가 끝까지 실행돼 리스너가 달린 뒤에(그 전에 온 탭 이벤트는 사라진다)
+            if sw.evaluate("() => typeof getSites") == "function":
+                break
+            time.sleep(0.1)
+        sw.evaluate("() => getSites(true).then(() => 1)")      # 사이트 목록을 미리 받아 둠(첫 탭 로드가 목록 요청을 기다리지 않게)
+        RESULTS["extension_sw"] = sw.url.rsplit("/", 1)[-1]
         page = bctx.new_page()
         srv.hits.clear()
         page.goto(CTX["origin"] + "/")

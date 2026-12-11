@@ -1,7 +1,12 @@
 <!doctype html>
 <html lang="ko">
 <head><meta charset="utf-8"><title>AXIS 길 안내</title><link rel="stylesheet" href="ext.css">
-<style>body { width: 340px; }</style></head>
+<style>body { width: 360px; } .sites { margin: 8px 12px 0; padding: 0; list-style: none; border-radius: 16px; background: var(--bg); box-shadow: 0 0 0 1px var(--line); }
+.sites li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; }
+.sites li + li { box-shadow: 0 -1px 0 var(--line); } .sites .o { font: 13px var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+.sites .n { font-weight: 600; color: var(--text); } .sites button { width: auto; min-height: 34px; padding: 0 14px; font-size: 14px; flex: none; }
+.sites .on { color: var(--ok); font-weight: 600; font-size: 14px; flex: none; } .sites .empty { padding: 12px 14px; color: var(--muted); }
+h2 { margin: 16px 16px 0; }</style></head>
 <body>
 <div class="head"><h1>AXIS 길 안내</h1><span class="ver" id="ver"></span></div>
 <dl>
@@ -9,9 +14,11 @@
   <div><dt>서버</dt><dd><span class="st" id="srv">확인 중</span></dd></div>
   <div><dt>언어</dt><dd id="lang"></dd></div>
 </dl>
+<h2>도움 버튼을 쓸 수 있는 사이트</h2>
+<ul class="sites" id="list"><li class="empty">불러오는 중</li></ul>
 <div class="foot">
-  <button type="button" id="opt">사이트 설정 보기</button>
-  <p class="note" id="hint">도움 버튼은 페이지 오른쪽 아래에 있어요.</p>
+  <button type="button" id="refresh">목록 새로고침</button>
+  <p class="note" id="hint">사이트는 허용해야 도움 버튼이 떠요. 허용하지 않은 사이트에는 아무것도 넣지 않아요.</p>
 </div>
 <script src="config.js"></script>
 <script src="popup.js"></script>

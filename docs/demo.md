@@ -18,7 +18,7 @@ $PY -m tests.fixtures.widget_v2_site --port 8001 --widget http://127.0.0.1:8765/
 
 - 1)은 `maps/` 아래 ACTIVE 지도 6개(mini-admin, govuk-demo, 그리고 평가용 실사이트 지도 datago, govuk, konkuk, sauce) + 한빛 리빙 지도 1개를 읽는다. `--maps`는 지도 루트를 여러 개 받고, ACTIVE가 있는 사이트 폴더를 바로 줘도 된다. 같은 site id가 두 곳에 있으면 시작하지 않는다(오류). `--maps` 없이 띄우면 예전처럼 `maps/`만 읽어서 한빛 리빙에서 물으면 "서버에 연결하지 못했어요. (unknown site hanbit-living)"이 뜬다.
 - 2), 3)은 모든 페이지에 운영자 `<script>` 한 줄을 넣는다. `--skin`은 데모용 겉모습(CSS 블록 하나, DOM과 글자는 그대로, `docs/ui-redesign.md` §8)이고 빼면 평가 때와 같은 모양이다. 3)은 쿠키 배너, 설문 창(/furniture/ 아래), 호버 메뉴가 있는 픽스처다(`tests/fixtures/widget_v2_site.py`, 배너를 끄려면 `--no-overlays`). 한 번 닫은 배너는 같은 탭의 sessionStorage에 남아 다시 안 뜬다. 처음 상태로 보려면 새 탭.
-- 확장(gov.uk용): `chrome://extensions` → 개발자 모드 → "압축해제된 확장 프로그램 로드" → `extension/` 폴더. 확장은 127.0.0.1:8000(mini-admin)과 www.gov.uk에서만 위젯을 넣는다(`extension/config.js`). 운영자 태그가 이미 있는 페이지에서는 먼저 뜬 쪽 하나만 뜬다.
+- 확장(범용, v0.4): `chrome://extensions` → 개발자 모드 → "압축해제된 확장 프로그램 로드" → `extension/` 폴더. 서버가 `GET /sites`로 알려 주는 사이트에서만, 그리고 팝업에서 사이트별로 `허용`을 누른 사이트에서만 위젯을 넣는다(`docs/extension.md`). 서버 주소는 `extension/config.js`의 `server`(지금 `https://desktop-3u3ct3d.taile2e3e8.ts.net:10000`). 로컬 데모 서버(127.0.0.1:8765)로 쓰려면 `server`와 manifest `host_permissions`를 그 주소로 바꾸고 `sites`에 개발용 출처를 적는다. 운영자 태그가 이미 있는 페이지에서는 먼저 뜬 쪽 하나만 뜬다.
 - `demo/index.html`(= `http://127.0.0.1:8765/demo/`)은 3분 진행표, 탭 링크, 태그 한 줄 예시가 있는 시작 페이지다(데모 전용, 평가와 무관). 이 페이지 자체는 지도에 없는 화면이라 여기서 물으면 빨간 "지도에 없는 화면" 안내가 나온다.
 - **한 명령으로(2026-11-08, `docs/server-bundle.md` §9)**: `$PY -m axis.bundle serve --demo-sites`가 위 1)-3)을 한 프로세스로 띄운다(같은 포트 8765/8000/8001 + 리버사이드 도서관 8002, 새솔시 8003, 같은 픽스처와 `--skin`). 데이터는 `.bundle-data/`(레포 `axis.db`와 따로), 요청문은 기록에 안 남김. 도커는 `docker compose up --build`. 데모 대본은 그대로.
 - 자동 확인: `$PY -m tests.test_demo_e2e`(약 20초, 데모 명령 3개를 하위 프로세스로 띄워 보는 검사 포함), 떠 있는 데모에 대고 대본을 따라가는 리허설은 `$PY tools/demo_walk.py`(§2.1).
@@ -157,7 +157,7 @@ curl -s -o /dev/null -w "%{http_code}\n" -m 5 https://www.gov.uk/    # 200이면
 - 위젯은 오른쪽 가장자리의 길 안내 패널(380px, 거의 화면 높이), 모서리의 코치 카드(372px), 카드에 붙는 확인 창이라 그 자리의 페이지 요소를 가릴 수 있다. 카드는 테두리 대상이나 고를 목록과 겹치면 다른 모서리로 옮기고, 테두리 대상은 가운데로 스크롤한다(`docs/ui-redesign.md` §3). 키보드만으로 끝까지 가기, aria-live, 대비(검은 배경 + 자홍 글자 같은 적대적 호스트 포함)는 `tests/test_ui_a11y.py`가 보지만 스크린리더 실사용 확인은 안 했다. 위젯은 Shadow DOM 안에서 호스트 페이지 CSS를 물려받지 않는 자기 스타일을 쓴다(데모 사이트 색과 맞추지 않음). 다만 호스트 CSS가 위젯을 담는 요소 자체를 숨기거나 옮기는 것은 막지 못한다.
 - 운영자 모드에서 위젯은 `addEventListener`/`attachShadow`/`isTrusted` getter를 about:blank realm에서 꺼내 쓴다(2026-11-06). 그 밖의 DOM 함수(`querySelector`, `fetch` 등)는 페이지 realm 것이다.
 - iframe 안 요소, SPA 해시 라우트, 무한 스크롤은 안 다룬다(빌더 한계와 같음).
-- 확장의 `matches`가 `http://127.0.0.1/*`(모든 포트) + gov.uk 고정. 사이트 추가는 `extension/config.js`와 manifest를 같이 고쳐야 한다. 옵션 페이지는 config.js의 사이트 표를 보여 주기만 한다(읽기 전용).
+- 확장 v0.4부터 사이트 목록은 서버(`GET /sites`)가 정한다. 사이트를 더하려면 서버에 지도를 올리면 되고, 사용자는 팝업에서 그 사이트를 한 번 허용한다. 옵션 페이지는 목록과 허용 상태를 보여 주기만 한다(읽기 전용).
 - 지연 숫자는 로컬(같은 맥, 지도 작음) 기준이다. 상태 수천 개 지도, 원격 서버에서는 안 쟀다.
 
 ## 7. 스키마 구멍 / 이율원이 확인할 결정
