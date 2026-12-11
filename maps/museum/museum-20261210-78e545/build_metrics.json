@@ -1,0 +1,210 @@
+{
+ "version_id": "museum-20261210-78e545",
+ "build_status": "partial",
+ "wall_s": 1807.81,
+ "clicks": 128,
+ "page_loads": 359,
+ "goto_loads": 270,
+ "open_pages_at_end": 1,
+ "cap_hits": [
+  "max_wall_s",
+  "page_budget"
+ ],
+ "counters": {
+  "prefetch_rules_neutralized": 0,
+  "occluded_candidates": 75,
+  "hovers": 40,
+  "hover_states": 30,
+  "consent_elements_skipped": 0,
+  "off_site_links": 1292,
+  "href_first_visits": 31,
+  "volatile_regions": 2,
+  "clicks": 128,
+  "page_budget_skipped": 270,
+  "frontier_unexecuted": 270,
+  "inferred": 3741,
+  "gate_states_auth": 1,
+  "inplace_not_repeated": 2204,
+  "popups_closed": 24,
+  "variant_conflicts": 6,
+  "href_inferred": 253,
+  "nonget_blocked": 1,
+  "skipped_risky": 94,
+  "offsite_nav_blocked": 2,
+  "self_loops": 8,
+  "dialogs_dismissed": 1,
+  "form_type": 40,
+  "get_forms_not_filled": 40,
+  "href_first_fallback": 1,
+  "boundary_states_not_expanded": 1,
+  "hover_noop": 10,
+  "form_select": 3,
+  "frame_navigations": 2,
+  "nav_nohref_not_repeated": 4,
+  "doc_requests": 359,
+  "goto_loads": 270,
+  "prefetch_requests_blocked": 0,
+  "settle_calls": 614,
+  "settle_timeouts": 0,
+  "settle_waited_ms": 723421,
+  "settle_ignored_mutations": 869
+ },
+ "volatile_regions": {
+  "s_4bcf213415": [
+   "banner",
+   "contentinfo"
+  ]
+ },
+ "occluded_by_top": [
+  [
+   "ul.depth2",
+   68
+  ],
+  [
+   "ul.depth3",
+   2
+  ],
+  [
+   "a.GNB_M0201010000",
+   1
+  ],
+  [
+   "a.GNB_M0201020000",
+   1
+  ],
+  [
+   "a.GNB_M0202010000.on",
+   1
+  ],
+  [
+   "button.page-top",
+   1
+  ],
+  [
+   "div.depth3-menu",
+   1
+  ]
+ ],
+ "inplace_docs": 170,
+ "merged_states_on_final_templating": 0,
+ "duplicate_action_ids_merged": 0,
+ "variant_split_templates": [],
+ "collection_templates": [
+  "/*/main/index.do",
+  "/MUSEUM/contents/*",
+  "/MUSEUM/contents/*?act=*&exhiSpThemId=*&listType=*&menuId=*&schM=*",
+  "/MUSEUM/contents/*?act=*&schM=*",
+  "/MUSEUM/contents/*?arcDataType=*&arcId=*&catCustomType=*&catId=*&cp=*&schM=*&sv=*&unitedUse=*",
+  "/MUSEUM/contents/*?catCustomType=*&catId=*",
+  "/MUSEUM/contents/*?cp=*&schM=*&showId=*&type=*&typeCode=*",
+  "/MUSEUM/contents/*?exhiContinent=*",
+  "/MUSEUM/contents/*?exhiContinent=*&schM=*",
+  "/MUSEUM/contents/*?exhiSpThemId=*&listType=*&menuId=*&schM=*",
+  "/MUSEUM/contents/*?menuId=*",
+  "/MUSEUM/contents/*?query=*&sc=*&schM=*&searchId=*&startCount=*",
+  "/MUSEUM/contents/*?relicId=*&schM=*",
+  "/MUSEUM/contents/*?showIsCurrent=*&showType=*&showTypeCode=*"
+ ],
+ "collection_signature_merges": 0,
+ "warnings": [
+  "W_REPLAY_MISMATCH replay gave ('/MUSEUM/main/index.do', 'o=;e=;s=', 'da39a3'), expected ('/MUSEUM/main/index.do', 'o=;e=hover:link:Language;s=', 'da39a3')",
+  "W_CANNOT_RESTORE ('/MUSEUM/main/index.do', 'o=;e=hover:link:Language;s=', 'da39a3'); skipping group|page|link|href:/MUSEUM/contents/*?arcId=*&catCustomType=*&catId=*&schM=*",
+  "W_REPLAY_MISMATCH replay gave ('/MUSEUM/main/index.do', 'o=;e=;s=', 'da39a3'), expected ('/MUSEUM/main/index.do', 'o=;e=hover:link:Language;s=', 'da39a3')",
+  "W_CANNOT_RESTORE ('/MUSEUM/main/index.do', 'o=;e=hover:link:Language;s=', 'da39a3'); skipping el|#page|link|국립중앙박물관 어린이박물관 상설전시 아하! 발견과 공감 Children's Museum 어린이박물관|0||same:/C",
+  "W_REPLAY_MISMATCH replay gave ('/MUSEUM/main/index.do', 'o=;e=;s=', 'da39a3'), expected ('/MUSEUM/main/index.do', 'o=;e=hover:link:Language;s=', 'da39a3')",
+  "W_CANNOT_RESTORE ('/MUSEUM/main/index.do', 'o=;e=hover:link:Language;s=', 'da39a3'); skipping group|page|link|나의 박물관(MYSEUM) : 타악 <국립김해박물관 - 아트컴퍼니 구승>",
+  "W_REPLAY_MISMATCH replay gave ('/MUSEUM/main/index.do', 'o=;e=;s=', 'da39a3'), expected ('/MUSEUM/main/index.do', 'o=;e=hover:link:Language;s=', 'da39a3')",
+  "W_CANNOT_RESTORE ('/MUSEUM/main/index.do', 'o=;e=hover:link:Language;s=', 'da39a3'); skipping group|page|link|href:/museum/*/uigwe_virtualtour",
+  "W_REPLAY_MISMATCH replay gave ('/MUSEUM/main/index.do', 'o=;e=;s=', 'da39a3'), expected ('/MUSEUM/main/index.do', 'o=;e=hover:link:Language;s=', 'da39a3')",
+  "W_CANNOT_RESTORE ('/MUSEUM/main/index.do', 'o=;e=hover:link:Language;s=', 'da39a3'); skipping el|#page>banner|link|어린이박물관|0||same:/CHILD",
+  "W_REPLAY_MISMATCH replay gave ('/MUSEUM/main/index.do', 'o=;e=;s=', 'da39a3'), expected ('/MUSEUM/main/index.do', 'o=;e=hover:link:Language;s=', 'da39a3')",
+  "W_CANNOT_RESTORE ('/MUSEUM/main/index.do', 'o=;e=hover:link:Language;s=', 'da39a3'); skipping group|page|link|이전",
+  "W_REPLAY_MISMATCH replay gave ('/MUSEUM/main/index.do', 'o=;e=;s=', 'da39a3'), expected ('/MUSEUM/main/index.do', 'o=;e=hover:link:Language;s=', 'da39a3')",
+  "W_CANNOT_RESTORE ('/MUSEUM/main/index.do', 'o=;e=hover:link:Language;s=', 'da39a3'); skipping group|page|link|#",
+  "W_REPLAY_MISMATCH replay gave ('/MUSEUM/main/index.do', 'o=;e=;s=', 'da39a3'), expected ('/MUSEUM/main/index.do', 'o=;e=hover:link:Language;s=', 'da39a3')",
+  "W_CANNOT_RESTORE ('/MUSEUM/main/index.do', 'o=;e=hover:link:Language;s=', 'da39a3'); skipping group|page|link|슬라이더 정지",
+  "W_VARIANT_CONFLICT ('/MUSEUM/contents/*?menuId=*', 'o=;e=;s=', '') differs from first observation (jaccard 0.3333, parts ['page']); v0 keeps variant=''",
+  "W_VARIANT_CONFLICT ('/MUSEUM/contents/*', 'o=;e=;s=', '') differs from first observation (jaccard 0.589, parts ['page']); v0 keeps variant=''",
+  "W_REPLAY_CLICK ('/MUSEUM/main/index.do', 'o=;e=hover:link:관람 정보;s=', 'da39a3'): TimeoutError",
+  "W_CANNOT_RESTORE ('/MUSEUM/main/index.do', 'o=;e=hover:link:관람 정보;s=', 'da39a3'); skipping el|#page|button|채용 안내|0||:",
+  "W_REPLAY_CLICK ('/MUSEUM/main/index.do', 'o=;e=hover:link:관람 정보;s=', 'da39a3'): TimeoutError",
+  "W_CANNOT_RESTORE ('/MUSEUM/main/index.do', 'o=;e=hover:link:관람 정보;s=', 'da39a3'); skipping el|#page|button|보도자료|0||:",
+  "W_VARIANT_CONFLICT ('/MUSEUM/contents/*?menuId=*', 'o=;e=;s=', '') differs from first observation (jaccard 0.3333, parts ['page']); v0 keeps variant=''",
+  "W_VARIANT_CONFLICT ('/MUSEUM/contents/*?menuId=*', 'o=;e=;s=', '') differs from first observation (jaccard 0.3333, parts ['page']); v0 keeps variant=''",
+  "W_VARIANT_CONFLICT ('/MUSEUM/contents/*', 'o=;e=;s=', '') differs from first observation (jaccard 0.589, parts ['page']); v0 keeps variant=''",
+  "W_HREF_FIRST_FAILED /afile/fileDownloadById/26061545473q0vrG?siteCode=MUSEUM: Error; falling back to click",
+  "W_VARIANT_CONFLICT ('/MUSEUM/contents/*?act=*&schM=*', 'o=;e=;s=', '') differs from first observation (jaccard 0.5897, parts ['page']); v0 keeps variant=''"
+ ],
+ "validator_errors": [],
+ "validator_warnings": [
+  "W_UNREACHABLE 1 states: ['s_37c73798ab']"
+ ],
+ "validator_metrics": {
+  "states": 63,
+  "actions": 6340,
+  "actions_by_kind": {
+   "hover": 309,
+   "click": 5948,
+   "type": 40,
+   "submit": 40,
+   "select": 3
+  },
+  "entry_states": [
+   "s_132a519ac9"
+  ],
+  "reachable_states": 62,
+  "unreachable_states": 1,
+  "unknown_dst": 4888,
+  "unknown_dst_rate": 0.771,
+  "unknown_dst_rate_transition": 0.7762,
+  "unknown_dst_by_reason": {
+   "off_site": 1296,
+   "not_executed_budget": 463,
+   "error": 10,
+   "inferred_inplace": 2483,
+   "nondeterministic": 4,
+   "new_tab": 528,
+   "click_failed": 8,
+   "not_executed_risky": 96
+  },
+  "unknown_dst_rate_excl_offsite": 0.7121,
+  "coverage_loss": {
+   "post_navigation": 0,
+   "robots": 0
+  },
+  "gate": {
+   "auth": 60,
+   "apply": 0,
+   "pay": 0
+  },
+  "gate_states": {
+   "auth": 1,
+   "apply": 0,
+   "pay": 0
+  },
+  "in_place_actions": 175,
+  "inferred_actions(observed_n=0)": 6171,
+  "risk": {
+   "yes": 96,
+   "no": 5763,
+   "unknown": 481
+  },
+  "risk_yes_by_evidence": {
+   "name_regex": 0,
+   "href_regex": 0,
+   "network": 95,
+   "confirm_dialog": 1,
+   "other": 0
+  },
+  "param_slot_actions": 503,
+  "collection_item_actions": 460,
+  "states_with_volatile_regions": 1,
+  "actions_with_stability": 6340,
+  "is_dag(excl. self-loops)": false,
+  "nontrivial_scc": 1,
+  "labels": 0,
+  "label_sets": [],
+  "validation_runs": 0
+ },
+ "skipped_risky_actions": 96
+}

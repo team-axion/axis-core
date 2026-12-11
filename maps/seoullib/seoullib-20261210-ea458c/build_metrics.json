@@ -1,0 +1,243 @@
+{
+ "version_id": "seoullib-20261210-ea458c",
+ "build_status": "partial",
+ "wall_s": 1170.46,
+ "clicks": 176,
+ "page_loads": 320,
+ "goto_loads": 261,
+ "open_pages_at_end": 1,
+ "cap_hits": [
+  "page_budget"
+ ],
+ "counters": {
+  "prefetch_rules_neutralized": 0,
+  "occluded_candidates": 217,
+  "hovers": 33,
+  "hover_states": 8,
+  "hover_noop": 25,
+  "consent_elements_skipped": 0,
+  "off_site_links": 520,
+  "clicks": 176,
+  "popups_closed": 5,
+  "refused_at_click": 4,
+  "href_first_visits": 39,
+  "href_inferred": 313,
+  "robots_skipped": 142,
+  "gate_states_apply": 6,
+  "gate_states_auth": 4,
+  "skipped_risky": 58,
+  "page_budget_skipped": 67,
+  "frontier_unexecuted": 61,
+  "href_inferred_budget": 3,
+  "form_select": 258,
+  "form_type": 78,
+  "get_forms_not_filled": 45,
+  "inferred": 1133,
+  "inplace_not_repeated": 239,
+  "offsite_nav_blocked": 1,
+  "variant_conflicts": 7,
+  "self_loops": 51,
+  "nonget_blocked": 10,
+  "href_first_fallback": 5,
+  "boundary_states_not_expanded": 4,
+  "nav_nohref_not_repeated": 1,
+  "doc_requests": 320,
+  "goto_loads": 261,
+  "prefetch_requests_blocked": 0,
+  "settle_calls": 520,
+  "settle_timeouts": 1,
+  "settle_waited_ms": 440826,
+  "settle_ignored_mutations": 59821
+ },
+ "volatile_regions": {},
+ "occluded_by_top": [
+  [
+   "h2",
+   62
+  ],
+  [
+   "div.guide-backdrop.voice-error-backdrop",
+   31
+  ],
+  [
+   "p",
+   28
+  ],
+  [
+   "ul.menuList",
+   15
+  ],
+  [
+   "a.wise-link",
+   15
+  ],
+  [
+   "dd",
+   15
+  ],
+  [
+   "li",
+   14
+  ],
+  [
+   "div",
+   7
+  ]
+ ],
+ "inplace_docs": 60,
+ "merged_states_on_final_templating": 1,
+ "duplicate_action_ids_merged": 67,
+ "variant_split_templates": [
+  "/*/list",
+  "/chatbot"
+ ],
+ "collection_templates": [
+  "/*/list/*",
+  "/*/list/*?lbrry_seq_no=*",
+  "/*/list/*?pn=*",
+  "/bbs/content/*?countPerPage=*",
+  "/bbs/content/*?countPerPage=*&pn=*",
+  "/bbs/content/*?pn=*",
+  "/lbrrybbs/content/*",
+  "/lbrrybbs/content/*?lbrry_seq_no=*",
+  "/lbrrybbs/content/*?lbrry_seq_no=*&pn=*",
+  "/lecture/applyDetail/*",
+  "/rwww/html/ko/*",
+  "/statistics/*?category=*"
+ ],
+ "collection_signature_merges": 1,
+ "warnings": [
+  "W_VARIANT_CONFLICT ('/', 'o=;e=;s=', 'da39a3') differs from first observation (jaccard 0.5795, parts ['banner', 'banner>form', 'banner>navigation']); v0 keeps variant=''",
+  "W_VARIANT_CONFLICT ('/', 'o=;e=;s=', 'da39a3') differs from first observation (jaccard 0.5056, parts ['banner', 'banner>form', 'banner>navigation']); v0 keeps variant=''",
+  "W_VARIANT_CONFLICT ('/', 'o=;e=;s=', 'da39a3') differs from first observation (jaccard 0.5056, parts ['banner', 'banner>form', 'banner>navigation']); v0 keeps variant=''",
+  "W_VARIANT_CONFLICT ('/', 'o=;e=;s=', 'da39a3') differs from first observation (jaccard 0.5056, parts ['banner', 'banner>form', 'banner>navigation']); v0 keeps variant=''",
+  "W_VARIANT_CONFLICT ('/', 'o=;e=;s=', 'da39a3') differs from first observation (jaccard 0.5056, parts ['banner', 'banner>form', 'banner>navigation']); v0 keeps variant=''",
+  "W_VARIANT_CONFLICT ('/', 'o=;e=;s=', 'da39a3') differs from first observation (jaccard 0.5056, parts ['banner', 'banner>form', 'banner>navigation']); v0 keeps variant=''",
+  "W_VARIANT_CONFLICT ('/', 'o=;e=;s=', 'da39a3') differs from first observation (jaccard 0.5056, parts ['banner', 'banner>form', 'banner>navigation']); v0 keeps variant=''",
+  "W_REPLAY_CLICK ('/', 'o=;e=hover:link:나의공간;s=', 'da39a3'): TimeoutError",
+  "W_CANNOT_RESTORE ('/', 'o=;e=hover:link:나의공간;s=', 'da39a3'); skipping group|page|link|GO >",
+  "W_REPLAY_CLICK ('/', 'o=;e=hover:link:나의공간;s=', 'da39a3'): TimeoutError",
+  "W_CANNOT_RESTORE ('/', 'o=;e=hover:link:나의공간;s=', 'da39a3'); skipping el|#page>banner>navigation|link|자료검색|0||anchor:#",
+  "W_REPLAY_CLICK ('/', 'o=;e=hover:link:나의공간;s=', 'da39a3'): TimeoutError",
+  "W_CANNOT_RESTORE ('/', 'o=;e=hover:link:나의공간;s=', 'da39a3'); skipping el|#page>banner>navigation|link|전자도서관|0||anchor:#",
+  "W_REPLAY_CLICK ('/', 'o=;e=hover:link:나의공간;s=', 'da39a3'): TimeoutError",
+  "W_CANNOT_RESTORE ('/', 'o=;e=hover:link:나의공간;s=', 'da39a3'); skipping el|#page>banner>navigation|link|도서관 이용|0||anchor:#",
+  "W_REPLAY_CLICK ('/', 'o=;e=hover:link:나의공간;s=', 'da39a3'): TimeoutError",
+  "W_CANNOT_RESTORE ('/', 'o=;e=hover:link:나의공간;s=', 'da39a3'); skipping el|#page>banner>navigation|link|신청 · 소식|0||anchor:#",
+  "W_REPLAY_CLICK ('/', 'o=;e=hover:link:나의공간;s=', 'da39a3'): TimeoutError",
+  "W_CANNOT_RESTORE ('/', 'o=;e=hover:link:나의공간;s=', 'da39a3'); skipping el|#page>banner>navigation|link|도서관 정책|0||anchor:#",
+  "W_REPLAY_CLICK ('/', 'o=;e=hover:link:나의공간;s=', 'da39a3'): TimeoutError",
+  "W_CANNOT_RESTORE ('/', 'o=;e=hover:link:나의공간;s=', 'da39a3'); skipping el|#page>banner>navigation|link|독서문화정책|0||anchor:#",
+  "W_REPLAY_CLICK ('/', 'o=;e=hover:link:전자도서관;s=', 'da39a3'): TimeoutError",
+  "W_CANNOT_RESTORE ('/', 'o=;e=hover:link:전자도서관;s=', 'da39a3'); skipping el|#page>banner>navigation|link|자료검색|0||anchor:#",
+  "W_REPLAY_MISS ('/', 'o=;e=hover:link:전자도서관;s=', 'da39a3'): locator not resolved or resolved to a refused element",
+  "W_CANNOT_RESTORE ('/', 'o=;e=hover:link:전자도서관;s=', 'da39a3'); skipping el|#page>banner>navigation|link|전자도서관|0||anchor:#",
+  "W_REPLAY_MISS ('/', 'o=;e=hover:link:전자도서관;s=', 'da39a3'): locator not resolved or resolved to a refused element",
+  "W_CANNOT_RESTORE ('/', 'o=;e=hover:link:전자도서관;s=', 'da39a3'); skipping el|#page>banner>navigation|link|도서관 이용|0||anchor:#",
+  "W_REPLAY_MISS ('/', 'o=;e=hover:link:전자도서관;s=', 'da39a3'): locator not resolved or resolved to a refused element",
+  "W_CANNOT_RESTORE ('/', 'o=;e=hover:link:전자도서관;s=', 'da39a3'); skipping el|#page>banner>navigation|link|신청 · 소식|0||anchor:#",
+  "W_REPLAY_MISS ('/', 'o=;e=hover:link:전자도서관;s=', 'da39a3'): locator not resolved or resolved to a refused element",
+  "W_CANNOT_RESTORE ('/', 'o=;e=hover:link:전자도서관;s=', 'da39a3'); skipping el|#page>banner>navigation|link|도서관 정책|0||anchor:#",
+  "W_REPLAY_MISS ('/', 'o=;e=hover:link:전자도서관;s=', 'da39a3'): locator not resolved or resolved to a refused element",
+  "W_CANNOT_RESTORE ('/', 'o=;e=hover:link:전자도서관;s=', 'da39a3'); skipping el|#page>banner>navigation|link|독서문화정책|0||anchor:#",
+  "W_REPLAY_MISS ('/', 'o=;e=hover:link:신청 · 소식;s=', 'da39a3'): locator not resolved or resolved to a refused element",
+  "W_CANNOT_RESTORE ('/', 'o=;e=hover:link:신청 · 소식;s=', 'da39a3'); skipping el|#page>banner>navigation|link|자료검색|0||anchor:#",
+  "W_REPLAY_MISS ('/', 'o=;e=hover:link:신청 · 소식;s=', 'da39a3'): locator not resolved or resolved to a refused element",
+  "W_CANNOT_RESTORE ('/', 'o=;e=hover:link:신청 · 소식;s=', 'da39a3'); skipping el|#page>banner>navigation|link|전자도서관|0||anchor:#",
+  "W_REPLAY_MISS ('/', 'o=;e=hover:link:신청 · 소식;s=', 'da39a3'): locator not resolved or resolved to a refused element",
+  "W_CANNOT_RESTORE ('/', 'o=;e=hover:link:신청 · 소식;s=', 'da39a3'); skipping el|#page>banner>navigation|link|도서관 이용|0||anchor:#",
+  "W_REPLAY_MISS ('/', 'o=;e=hover:link:신청 · 소식;s=', 'da39a3'): locator not resolved or resolved to a refused element",
+  "W_CANNOT_RESTORE ('/', 'o=;e=hover:link:신청 · 소식;s=', 'da39a3'); skipping el|#page>banner>navigation|link|신청 · 소식|0||anchor:#",
+  "W_REPLAY_MISS ('/', 'o=;e=hover:link:신청 · 소식;s=', 'da39a3'): locator not resolved or resolved to a refused element",
+  "W_CANNOT_RESTORE ('/', 'o=;e=hover:link:신청 · 소식;s=', 'da39a3'); skipping el|#page>banner>navigation|link|도서관 정책|0||anchor:#",
+  "W_REPLAY_MISS ('/', 'o=;e=hover:link:신청 · 소식;s=', 'da39a3'): locator not resolved or resolved to a refused element",
+  "W_CANNOT_RESTORE ('/', 'o=;e=hover:link:신청 · 소식;s=', 'da39a3'); skipping el|#page>banner>navigation|link|독서문화정책|0||anchor:#",
+  "W_REPLAY_MISS ('/', 'o=;e=hover:link:독서문화정책;s=', 'da39a3'): locator not resolved or resolved to a refused element",
+  "W_CANNOT_RESTORE ('/', 'o=;e=hover:link:독서문화정책;s=', 'da39a3'); skipping el|#page>banner>navigation|link|자료검색|0||anchor:#",
+  "W_REPLAY_MISS ('/', 'o=;e=hover:link:독서문화정책;s=', 'da39a3'): locator not resolved or resolved to a refused element",
+  "W_CANNOT_RESTORE ('/', 'o=;e=hover:link:독서문화정책;s=', 'da39a3'); skipping el|#page>banner>navigation|link|전자도서관|0||anchor:#",
+  "W_REPLAY_MISS ('/', 'o=;e=hover:link:독서문화정책;s=', 'da39a3'): locator not resolved or resolved to a refused element",
+  "W_CANNOT_RESTORE ('/', 'o=;e=hover:link:독서문화정책;s=', 'da39a3'); skipping el|#page>banner>navigation|link|도서관 이용|0||anchor:#",
+  "W_REPLAY_MISS ('/', 'o=;e=hover:link:독서문화정책;s=', 'da39a3'): locator not resolved or resolved to a refused element",
+  "W_CANNOT_RESTORE ('/', 'o=;e=hover:link:독서문화정책;s=', 'da39a3'); skipping el|#page>banner>navigation|link|신청 · 소식|0||anchor:#",
+  "W_REPLAY_MISS ('/', 'o=;e=hover:link:독서문화정책;s=', 'da39a3'): locator not resolved or resolved to a refused element",
+  "W_CANNOT_RESTORE ('/', 'o=;e=hover:link:독서문화정책;s=', 'da39a3'); skipping el|#page>banner>navigation|link|도서관 정책|0||anchor:#",
+  "W_REPLAY_MISS ('/', 'o=;e=hover:link:독서문화정책;s=', 'da39a3'): locator not resolved or resolved to a refused element",
+  "W_CANNOT_RESTORE ('/', 'o=;e=hover:link:독서문화정책;s=', 'da39a3'); skipping el|#page>banner>navigation|link|독서문화정책|0||anchor:#",
+  "W_HREF_FIRST_FAILED /slibsrch/excellist: Error; falling back to click",
+  "W_HREF_FIRST_FAILED /bookstore/excellist: Error; falling back to click",
+  "W_HREF_FIRST_FAILED /newarrival/excel?category=&newdays=60&target=child: Error; falling back to click",
+  "W_HREF_FIRST_FAILED /slibsrch/excellist?pn=6: Error; falling back to click",
+  "W_HREF_FIRST_FAILED /bookstore/excellist?pn=6: Error; falling back to click"
+ ],
+ "validator_errors": [],
+ "validator_warnings": [],
+ "validator_metrics": {
+  "states": 50,
+  "actions": 2985,
+  "actions_by_kind": {
+   "hover": 223,
+   "click": 2388,
+   "select": 250,
+   "type": 74,
+   "submit": 50
+  },
+  "entry_states": [
+   "s_df53cddef7"
+  ],
+  "reachable_states": 50,
+  "unreachable_states": 0,
+  "unknown_dst": 1602,
+  "unknown_dst_rate": 0.5367,
+  "unknown_dst_rate_transition": 0.602,
+  "unknown_dst_by_reason": {
+   "off_site": 630,
+   "new_tab": 69,
+   "robots": 169,
+   "not_executed_risky": 67,
+   "not_executed_budget": 106,
+   "inferred_inplace": 451,
+   "click_failed": 86,
+   "error": 24
+  },
+  "unknown_dst_rate_excl_offsite": 0.4127,
+  "coverage_loss": {
+   "post_navigation": 0,
+   "robots": 169
+  },
+  "gate": {
+   "auth": 62,
+   "apply": 133,
+   "pay": 0
+  },
+  "gate_states": {
+   "auth": 4,
+   "apply": 6,
+   "pay": 0
+  },
+  "in_place_actions": 710,
+  "inferred_actions(observed_n=0)": 2787,
+  "risk": {
+   "yes": 61,
+   "no": 2474,
+   "unknown": 450
+  },
+  "risk_yes_by_evidence": {
+   "name_regex": 42,
+   "href_regex": 0,
+   "network": 19,
+   "confirm_dialog": 0,
+   "other": 0
+  },
+  "param_slot_actions": 581,
+  "collection_item_actions": 257,
+  "states_with_volatile_regions": 0,
+  "actions_with_stability": 2985,
+  "is_dag(excl. self-loops)": false,
+  "nontrivial_scc": 1,
+  "labels": 0,
+  "label_sets": [],
+  "validation_runs": 0
+ },
+ "skipped_risky_actions": 67
+}

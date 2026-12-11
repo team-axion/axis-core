@@ -1,0 +1,178 @@
+{
+ "version_id": "museum-20261210-3b87ab",
+ "build_status": "ok",
+ "wall_s": 1724.56,
+ "clicks": 152,
+ "page_loads": 406,
+ "goto_loads": 301,
+ "open_pages_at_end": 1,
+ "cap_hits": [],
+ "counters": {
+  "prefetch_rules_neutralized": 0,
+  "occluded_candidates": 81,
+  "hovers": 60,
+  "hover_states": 33,
+  "consent_elements_skipped": 0,
+  "off_site_links": 1386,
+  "href_first_visits": 32,
+  "clicks": 152,
+  "href_inferred": 373,
+  "popups_closed": 30,
+  "gate_states_auth": 1,
+  "self_loops": 63,
+  "variant_conflicts": 3,
+  "nonget_blocked": 1,
+  "inferred": 4452,
+  "skipped_risky": 103,
+  "offsite_nav_blocked": 2,
+  "dialogs_dismissed": 3,
+  "hover_noop": 27,
+  "form_type": 35,
+  "get_forms_not_filled": 35,
+  "href_first_fallback": 1,
+  "boundary_states_not_expanded": 1,
+  "form_select": 3,
+  "frame_navigations": 2,
+  "nav_nohref_not_repeated": 4,
+  "doc_requests": 406,
+  "goto_loads": 301,
+  "prefetch_requests_blocked": 0,
+  "settle_calls": 620,
+  "settle_timeouts": 0,
+  "settle_waited_ms": 736337,
+  "settle_ignored_mutations": 641
+ },
+ "volatile_regions": {},
+ "occluded_by_top": [
+  [
+   "ul.depth2",
+   72
+  ],
+  [
+   "ul.depth3",
+   2
+  ],
+  [
+   "div.depth3-menu",
+   2
+  ],
+  [
+   "a.GNB_M0201010000",
+   1
+  ],
+  [
+   "a.GNB_M0201020000",
+   1
+  ],
+  [
+   "a.GNB_M0202010000.on",
+   1
+  ],
+  [
+   "button.page-top",
+   1
+  ],
+  [
+   "a.GNB_M0610010000",
+   1
+  ]
+ ],
+ "inplace_docs": 143,
+ "merged_states_on_final_templating": 0,
+ "duplicate_action_ids_merged": 0,
+ "variant_split_templates": [],
+ "collection_templates": [
+  "/*/main/index.do",
+  "/MUSEUM/contents/*",
+  "/MUSEUM/contents/*?act=*&exhiSpThemId=*&listType=*&menuId=*&schM=*",
+  "/MUSEUM/contents/*?act=*&schM=*",
+  "/MUSEUM/contents/*?arcDataType=*&arcId=*&catCustomType=*&catId=*&cp=*&schM=*&sv=*&unitedUse=*",
+  "/MUSEUM/contents/*?arcId=*&catCustomType=*&catId=*&schM=*",
+  "/MUSEUM/contents/*?catCustomType=*&catId=*",
+  "/MUSEUM/contents/*?cp=*&schM=*&showId=*&type=*&typeCode=*",
+  "/MUSEUM/contents/*?exhiContinent=*",
+  "/MUSEUM/contents/*?exhiContinent=*&schM=*",
+  "/MUSEUM/contents/*?exhiSpThemId=*&listType=*&menuId=*&schM=*",
+  "/MUSEUM/contents/*?menuId=*",
+  "/MUSEUM/contents/*?query=*&sc=*&schM=*&searchId=*&startCount=*",
+  "/MUSEUM/contents/*?relicId=*&schM=*",
+  "/MUSEUM/contents/*?showIsCurrent=*&showType=*&showTypeCode=*"
+ ],
+ "collection_signature_merges": 0,
+ "warnings": [
+  "W_VARIANT_CONFLICT ('/MUSEUM/contents/*', 'o=;e=;s=', '') differs from first observation (jaccard 0.589, parts ['page']); v0 keeps variant=''",
+  "W_VARIANT_CONFLICT ('/MUSEUM/contents/*', 'o=;e=;s=', '') differs from first observation (jaccard 0.589, parts ['page']); v0 keeps variant=''",
+  "W_HREF_FIRST_FAILED /afile/fileDownloadById/26061545473q0vrG?siteCode=MUSEUM: Error; falling back to click",
+  "W_VARIANT_CONFLICT ('/MUSEUM/contents/*?act=*&schM=*', 'o=;e=;s=', '') differs from first observation (jaccard 0.5897, parts ['page']); v0 keeps variant=''"
+ ],
+ "validator_errors": [],
+ "validator_warnings": [
+  "W_UNREACHABLE 1 states: ['s_37c73798ab']"
+ ],
+ "validator_metrics": {
+  "states": 68,
+  "actions": 6914,
+  "actions_by_kind": {
+   "hover": 370,
+   "click": 6471,
+   "type": 35,
+   "submit": 35,
+   "select": 3
+  },
+  "entry_states": [
+   "s_132a519ac9"
+  ],
+  "reachable_states": 67,
+  "unreachable_states": 1,
+  "unknown_dst": 2497,
+  "unknown_dst_rate": 0.3612,
+  "unknown_dst_rate_transition": 0.3631,
+  "unknown_dst_by_reason": {
+   "off_site": 1390,
+   "new_tab": 607,
+   "click_failed": 18,
+   "not_executed_risky": 106,
+   "inferred_inplace": 337,
+   "not_executed_budget": 39
+  },
+  "unknown_dst_rate_excl_offsite": 0.2004,
+  "coverage_loss": {
+   "post_navigation": 0,
+   "robots": 0
+  },
+  "gate": {
+   "auth": 67,
+   "apply": 0,
+   "pay": 0
+  },
+  "gate_states": {
+   "auth": 1,
+   "apply": 0,
+   "pay": 0
+  },
+  "in_place_actions": 2865,
+  "inferred_actions(observed_n=0)": 6724,
+  "risk": {
+   "yes": 106,
+   "no": 6755,
+   "unknown": 53
+  },
+  "risk_yes_by_evidence": {
+   "name_regex": 0,
+   "href_regex": 0,
+   "network": 104,
+   "confirm_dialog": 2,
+   "other": 0
+  },
+  "param_slot_actions": 540,
+  "collection_item_actions": 502,
+  "states_with_volatile_regions": 0,
+  "actions_with_stability": 6914,
+  "is_dag(excl. self-loops)": false,
+  "nontrivial_scc": 1,
+  "labels": 0,
+  "label_sets": [],
+  "validation_runs": 0
+ },
+ "skipped_risky_actions": 106
+}
