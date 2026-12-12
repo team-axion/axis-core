@@ -1,10 +1,10 @@
 """헤드라인 숫자를 results/**에서 다시 계산해 results/numbers.json 하나에 모은다(값마다 출처 경로).
 
     python tools/make_numbers.py            # -> results/numbers.json
-    python tools/render_numbers.py          # numbers.json -> slides/script.md, report/numbers.tex, README/docs 블록
+    python tools/render_numbers.py          # numbers.json -> slides/script.md, report/numbers.tex, docs 블록
 
 LLM 0회, 네트워크 0. 계산은 eval/의 함수(load_runs, paired, lat, wilson, rq2, realsite_report)를 그대로 쓴다.
-슬라이드(slides/build.py), 대본(slides/script.md.tmpl), 보고서(report/main.tex의 \\nm{키}), README/docs 블록은 숫자를 손으로 적지 않고
+슬라이드(slides/build.py), 대본(slides/script.md.tmpl), 보고서(report/main.tex의 \\nm{키}), docs 블록은 숫자를 손으로 적지 않고
 여기 키를 쓴다. 검사: python -m tests.test_numbers
 
 항목 = {"value": 계산값, "text": 본문에 들어가는 글자, "source": 출처(경로[, 설명])}.

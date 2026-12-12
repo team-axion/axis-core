@@ -1,4 +1,4 @@
-"""results/numbers.json(tools/make_numbers.py)을 대본/보고서/README/docs에 채운다. 숫자를 손으로 옮겨 적지 않으려고.
+"""results/numbers.json(tools/make_numbers.py)을 대본/보고서/docs에 채운다(README는 손으로 쓴 문서라 채우지 않는다). 숫자를 손으로 옮겨 적지 않으려고.
 
     python tools/make_numbers.py && python tools/render_numbers.py
 
@@ -23,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 NUMBERS = ROOT / "results" / "numbers.json"
 TEMPLATES = [("slides/script.md.tmpl", "slides/script.md")]
-BLOCK_FILES = ["README.md", "docs/eval.md", "docs/realsite.md"]
+BLOCK_FILES = ["docs/eval.md", "docs/realsite.md"]
 BLOCK_DIR = ROOT / "tools" / "numbers_blocks"
 TEX = "report/numbers.tex"
 

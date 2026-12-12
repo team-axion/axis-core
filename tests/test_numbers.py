@@ -4,11 +4,11 @@
     python -m tests.test_numbers
 
 1. results/numbers.json이 results/**에서 다시 계산한 값과 같다(tools/make_numbers.py를 다시 돌릴 필요가 없음).
-2. 렌더 결과(slides/script.md, report/numbers.tex, README/docs 블록)가 최신이다(tools/render_numbers.py --check와 같음).
+2. 렌더 결과(slides/script.md, report/numbers.tex, docs 블록)가 최신이다(tools/render_numbers.py --check와 같음).
 3. 자리표시({{키}}, \\nm{키}, F("{{키}}"))가 가리키는 키가 모두 있다.
 4. 헤드라인 구간의 글자에 numbers.json에서 오지 않은 숫자가 없다: 자리표시를 지운 뒤 남은 숫자 토큰은
    설계 상수(요청 5가지, seed 3개, 상위 5개, 날짜, 발표 시간 …)로 ALLOW에 적힌 것만 허용한다.
-   구간 = 대본 템플릿 '## 1.' 이후 전체, README/docs 블록 템플릿 전체, main.tex의 '% numbers:check-begin' ~ '-end',
+   구간 = 대본 템플릿 '## 1.' 이후 전체, docs 블록 템플릿 전체, main.tex의 '% numbers:check-begin' ~ '-end',
    slides/build.py의 결과 슬라이드 함수(RESULT_SLIDES) 안 문자열과 차트 값 목록.
 5. slides/midterm.pptx(core.xml 설명)와 slides/deck/index.html(meta)이 지금 numbers.json으로 빌드됐다(sha256).
 새 숫자를 쓰려면 tools/make_numbers.py에 키를 더하고 자리표시로 쓴다. 설계 상수라면 ALLOW에 이유와 함께 더한다.
